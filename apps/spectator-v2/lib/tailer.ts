@@ -29,10 +29,12 @@ export class EventLogTailer {
   private onLine: LineCallback;
   private debouncedRead: () => void;
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
+  private retryMs: number;
 
-  constructor(path: string, onLine: LineCallback) {
+  constructor(path: string, onLine: LineCallback, opts?: { retryMs?: number }) {
     this.path = path;
     this.onLine = onLine;
+    this.retryMs = opts?.retryMs ?? 1000;
     this.debouncedRead = debounce(() => this.readNew(), 30);
   }
 
@@ -64,12 +66,16 @@ export class EventLogTailer {
     if (this.watcher) return;
     try {
       this.watcher = watch(this.path, () => this.debouncedRead());
+      // Catch up on anything appended between backfill (or a failed attach
+      // attempt) and the watcher actually attaching — those bytes produce no
+      // watch event, so without this they would never be read.
+      this.readNew();
     } catch {
       // File may not exist yet — retry until it does.
       this.retryTimer = setTimeout(() => {
         this.retryTimer = null;
         this.start();
-      }, 1000);
+      }, this.retryMs);
     }
   }
 

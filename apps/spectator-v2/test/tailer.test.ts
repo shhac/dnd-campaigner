@@ -92,3 +92,28 @@ describe("live tailing", () => {
     tailer.stop();
   });
 });
+
+it("catches up on lines appended before the watcher attaches (file initially absent)", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "tailer-attach-"));
+  const logPath = join(dir, "events.jsonl");
+  const lines: string[] = [];
+  const tailer = new EventLogTailer(logPath, (line) => lines.push(line), { retryMs: 50 });
+
+  // File doesn't exist yet: backfill is a no-op, start() enters the retry loop.
+  tailer.backfill();
+  tailer.start();
+
+  // Everything written while the watcher is still retrying must not be lost.
+  appendFileSync(logPath, '{"n":1}\n{"n":2}\n');
+  await new Promise((r) => setTimeout(r, 150));
+
+  expect(lines).toEqual(['{"n":1}', '{"n":2}']);
+
+  // And live appends still flow after the catch-up.
+  appendFileSync(logPath, '{"n":3}\n');
+  await new Promise((r) => setTimeout(r, 100));
+  expect(lines).toEqual(['{"n":1}', '{"n":2}', '{"n":3}']);
+
+  tailer.stop();
+  rmSync(dir, { recursive: true, force: true });
+});
