@@ -135,3 +135,16 @@ describe("campaign enrichment and metadata", () => {
     expect(agent.character?.ac).toBe(16);
   });
 });
+
+describe("campaign sheet parsing (real sheet formats)", () => {
+  it("reads bold table fields, slash HP, and annotated AC from the-dimming sheets", async () => {
+    const { readCampaign } = await import("../lib/campaign");
+    const campaign = readCampaign(process.cwd(), "the-dimming");
+    const eamon = campaign.characters.find((c) => c.id === "eamon-lightward");
+    expect(eamon).toBeDefined();
+    expect(eamon!.race).toContain("Human");
+    expect(eamon!.class_).toContain("Fighter");
+    expect(eamon!.hp).toEqual({ current: 11, max: 11 });
+    expect(eamon!.ac).toBe(14);
+  });
+});
