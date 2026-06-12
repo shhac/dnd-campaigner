@@ -25,6 +25,81 @@ import {
   type SpectatorEventType,
 } from "./events";
 
+/**
+ * Interpret one envelope into zero or more display events. AskUserQuestion
+ * envelopes yield an ask_player event plus a human_response when the answers
+ * are present; SendMessage envelopes yield at most one event. `nextSeq` is
+ * owned by the caller (session state) so seq stays the canonical total order.
+ */
+export function interpretEnvelope(
+  env: HookEnvelope,
+  nextSeq: () => number,
+  bucket: number
+): SpectatorEvent[] {
+  if (env.tool === "AskUserQuestion") return interpretAsk(env, nextSeq, bucket);
+  const event = interpret(env, nextSeq(), bucket);
+  return event ? [event] : [];
+}
+
+/** Pull the human's answer strings out of an AskUserQuestion tool response. */
+function extractAnswers(response: unknown): string | null {
+  if (!response || typeof response !== "object") return null;
+  const rec = response as Record<string, unknown>;
+  const answers = rec.answers;
+  if (answers && typeof answers === "object") {
+    const parts = Object.values(answers as Record<string, unknown>)
+      .filter((v) => typeof v === "string" && v.trim());
+    if (parts.length) return parts.join("\n");
+  }
+  if (typeof rec.answer === "string") return rec.answer;
+  return null;
+}
+
+function interpretAsk(
+  env: HookEnvelope,
+  nextSeq: () => number,
+  bucket: number
+): SpectatorEvent[] {
+  const from = resolveSender(env, undefined);
+  const questions = (env.input.questions ?? [])
+    .map((q) => q.question)
+    .filter((q): q is string => !!q);
+  if (questions.length === 0) return [];
+
+  const events: SpectatorEvent[] = [];
+  const askSeq = nextSeq();
+  events.push({
+    seq: askSeq,
+    bucket,
+    id: `evt-${askSeq}`,
+    timestamp: env.ts,
+    type: "ask_player",
+    from,
+    to: HUMAN,
+    content: questions.join("\n\n"),
+    summary: env.input.summary,
+    agentType: env.agentType ?? undefined,
+    parsed: { diceRolls: [] },
+  });
+
+  const answer = extractAnswers(env.response);
+  if (answer) {
+    const answerSeq = nextSeq();
+    events.push({
+      seq: answerSeq,
+      bucket,
+      id: `evt-${answerSeq}`,
+      timestamp: env.ts,
+      type: "human_response",
+      from: HUMAN,
+      to: from,
+      content: answer,
+      parsed: { diceRolls: [] },
+    });
+  }
+  return events;
+}
+
 /** Extract the leading protocol tag, e.g. "[NARRATIVE]" -> "NARRATIVE". */
 export function extractTag(content: string): string | undefined {
   const match = content.match(/^\[([A-Z_]+)\]/);

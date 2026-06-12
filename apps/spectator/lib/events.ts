@@ -3,10 +3,11 @@
  *
  * Two layers:
  *  - HookEnvelope: the raw line written by the PostToolUse hook
- *    (apps/spectator-v2/hooks/emit-event.ts). One JSON object per SendMessage.
+ *    (hooks/emit-event.ts). One JSON object per captured tool call
+ *    (SendMessage, AskUserQuestion).
  *  - SpectatorEvent: the interpreted, display-ready event the server keeps in
- *    state and ships to the browser. `seq` is the canonical total order within a
- *    session bucket (= log line index), so the client never has to merge or
+ *    state and ships to the browser. `seq` is the canonical total order
+ *    (assigned in log-file order), so the client never has to merge or
  *    re-sort streams the way v1 did.
  */
 
@@ -14,11 +15,15 @@
 export interface HookEnvelope {
   v: number;
   ts: string;
+  /** "SendMessage" (default for envelopes written before this field existed) or "AskUserQuestion". */
+  tool?: string | null;
   sessionId: string | null;
   agentId: string | null;
   agentType: string | null;
   cwd: string | null;
-  input: SendMessageInput;
+  input: SendMessageInput & AskUserQuestionInput;
+  /** AskUserQuestion only: the tool response carrying the human's answers. */
+  response?: unknown;
 }
 
 /** The SendMessage tool_input shape (only the fields we read). */
@@ -29,6 +34,15 @@ export interface SendMessageInput {
   content?: string;
   summary?: string;
   type?: string;
+}
+
+/** The AskUserQuestion tool_input shape (only the fields we read). */
+export interface AskUserQuestionInput {
+  questions?: Array<{
+    question?: string;
+    header?: string;
+    options?: Array<{ label?: string; description?: string }>;
+  }>;
 }
 
 export type SpectatorEventType =
@@ -43,6 +57,7 @@ export type SpectatorEventType =
   | "command_ack"
   | "session_end"
   | "ask_player"
+  | "human_response"
   | "narrator_note"
   | "system";
 
@@ -57,9 +72,9 @@ export interface ParsedFields {
 }
 
 export interface SpectatorEvent {
-  /** Canonical order within a session bucket (log line index). */
+  /** Canonical total order — assigned in log-file order by the session state. */
   seq: number;
-  /** Session bucket this event belongs to (see session.ts bucketing). */
+  /** Session bucket this event belongs to (see state.ts bucketing). */
   bucket: number;
   id: string;
   timestamp: string;
@@ -95,11 +110,13 @@ export function parseEnvelope(line: string): HookEnvelope | null {
     return {
       v: typeof obj.v === "number" ? obj.v : 1,
       ts: typeof obj.ts === "string" ? obj.ts : new Date().toISOString(),
+      tool: (obj.tool as string) ?? "SendMessage",
       sessionId: (obj.sessionId as string) ?? null,
       agentId: (obj.agentId as string) ?? null,
       agentType: (obj.agentType as string) ?? null,
       cwd: (obj.cwd as string) ?? null,
-      input: (obj.input as SendMessageInput) ?? {},
+      input: (obj.input as SendMessageInput & AskUserQuestionInput) ?? {},
+      response: obj.response,
     };
   } catch {
     return null;

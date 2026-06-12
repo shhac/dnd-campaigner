@@ -1,10 +1,10 @@
 /**
- * Shared utilities for the spectator v2 app.
+ * Shared utilities for the spectator app.
  */
 
 /**
- * Create a debounced version of a function that delays invocation until after
- * `delayMs` milliseconds of inactivity.
+ * Create a debounced version of a function that delays invocation
+ * until after `delayMs` milliseconds of inactivity.
  */
 export function debounce<T extends (...args: unknown[]) => void>(
   fn: T,

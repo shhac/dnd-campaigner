@@ -9,15 +9,15 @@
  * directory via --dir.
  *
  * Usage:
- *   bun apps/spectator-v2/cli.ts ask-player \
+ *   bun apps/spectator/cli.ts ask-player \
  *     --dir playthroughs/the-dimming/playthrough-1/spectator \
  *     --character eamon-lightward \
  *     --prompt "What do you do?" \
  *     --timeout 180 \
  *     --deadline 1710500000000
  *
- *   bun apps/spectator-v2/cli.ts check-interrupt --dir playthroughs/the-dimming/playthrough-1/spectator
- *   bun apps/spectator-v2/cli.ts check-interrupt --dir playthroughs/the-dimming/playthrough-1/spectator --id def456 --clear
+ *   bun apps/spectator/cli.ts check-interrupt --dir playthroughs/the-dimming/playthrough-1/spectator
+ *   bun apps/spectator/cli.ts check-interrupt --dir playthroughs/the-dimming/playthrough-1/spectator --id def456 --clear
  */
 
 import { askPlayer, checkInterrupt, clearInterrupt, type PlayerInputConfig } from "./lib/player-input";

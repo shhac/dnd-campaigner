@@ -54,9 +54,9 @@ export class ServerCore {
     this.pushInputDebounced = debounce(() => this.pushInputState(), 40);
 
     this.tailer = new EventLogTailer(this.eventLogPath, (line) => {
-      const event = this.state.ingestLine(line);
+      const events = this.state.ingestLine(line);
       this.maybeEnrichCampaign();
-      if (event) this.broadcast({ type: "append", events: [event] });
+      if (events.length) this.broadcast({ type: "append", events });
     });
 
     this.state.onStateChange = () => {

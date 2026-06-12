@@ -16,7 +16,7 @@
  */
 
 import { parseEnvelope, BROADCAST, GM, type SpectatorEvent } from "./events";
-import { interpret } from "./interpreter";
+import { interpretEnvelope } from "./interpreter";
 import {
   isVisibleAgent,
   inferRole,
@@ -80,14 +80,14 @@ export class SessionState {
   playthroughPath: string | null = null;
 
   /**
-   * Ingest one raw events.jsonl line. Returns the interpreted event if it is
-   * displayable, else null (malformed line or internal plumbing).
+   * Ingest one raw events.jsonl line. Returns the displayable events it
+   * produced — usually one, two for an answered AskUserQuestion, none for
+   * malformed lines or internal plumbing.
    */
-  ingestLine(line: string): SpectatorEvent | null {
+  ingestLine(line: string): SpectatorEvent[] {
     const env = parseEnvelope(line);
-    if (!env) return null;
+    if (!env) return [];
 
-    const seq = this.seq++;
     const rawContent =
       typeof env.input?.message === "string"
         ? env.input.message
@@ -109,13 +109,13 @@ export class SessionState {
       this.buckets.push({ index: 0, startedAt: env.ts, label: "Session 1" });
     }
 
-    const event = interpret(env, seq, this.bucketIndex);
-    if (!event) return null;
-
-    this.appendEvent(event);
-    this.detectMetadata(event);
-    this.updateDerived(event);
-    return event;
+    const events = interpretEnvelope(env, () => this.seq++, this.bucketIndex);
+    for (const event of events) {
+      this.appendEvent(event);
+      this.detectMetadata(event);
+      this.updateDerived(event);
+    }
+    return events;
   }
 
   private appendEvent(event: SpectatorEvent): void {

@@ -1,8 +1,6 @@
 /**
- * Campaign file reader — extracts character data and campaign metadata from the
- * local campaign directory. Ported from v1 (apps/spectator/lib/campaign.ts); the
- * server enriches agent cards (HP/AC/class) from this when a `campaign:` marker
- * is detected in the event stream.
+ * Campaign file reader — extracts character data and campaign metadata
+ * from the local campaign directory.
  */
 
 import { readFileSync, readdirSync, existsSync } from "fs";
@@ -26,50 +24,47 @@ export interface CampaignInfo {
 }
 
 /**
- * Read a `| Field | value |` table row. Real sheets bold the field name
- * (`| **Race** |`) and pack annotations into values (`14 (Shield active) / 12`,
- * `11/11`), so the field name tolerates `**` and the raw value is returned for
- * the caller to interpret.
+ * Parse a character sheet markdown file for basic stats.
  */
-function tableField(content: string, field: string): string | null {
-  const pattern = new RegExp(
-    `\\|\\s*\\*{0,2}${field}\\*{0,2}\\s*\\|\\s*([^|]+)\\|`,
-    "i"
-  );
-  const match = content.match(pattern);
-  return match ? match[1].replace(/\*\*/g, "").trim() : null;
-}
-
 function parseCharacterSheet(filepath: string): Partial<CharacterInfo> {
   try {
     const content = readFileSync(filepath, "utf-8");
     const info: Partial<CharacterInfo> = {};
 
+    // Name from first heading
     const nameMatch = content.match(/^#\s+(.+)/m);
     if (nameMatch) info.name = nameMatch[1].trim();
 
-    const race = tableField(content, "Race");
-    if (race) info.race = race;
+    // Basic info table: | Race | ... |
+    const raceMatch = content.match(
+      /\|\s*Race\s*\|\s*([^|]+)\|/i
+    );
+    if (raceMatch) info.race = raceMatch[1].trim();
 
-    const cls = tableField(content, "Class");
-    if (cls) info.class_ = cls;
+    const classMatch = content.match(
+      /\|\s*Class\s*\|\s*([^|]+)\|/i
+    );
+    if (classMatch) info.class_ = classMatch[1].trim();
 
-    const level = tableField(content, "Level");
-    if (level && /^\d+/.test(level)) info.level = parseInt(level, 10);
+    const levelMatch = content.match(
+      /\|\s*Level\s*\|\s*(\d+)\s*\|/i
+    );
+    if (levelMatch) info.level = parseInt(levelMatch[1], 10);
 
-    // "11/11" (current/max), or a single number.
-    const hp = tableField(content, "Hit Points");
-    const hpMatch = hp?.match(/(\d+)(?:\s*\/\s*(\d+))?/);
+    // HP
+    const hpMatch = content.match(
+      /\|\s*Hit Points\s*\|\s*(\d+)\s*\|/i
+    );
     if (hpMatch) {
-      const current = parseInt(hpMatch[1], 10);
-      const max = hpMatch[2] ? parseInt(hpMatch[2], 10) : current;
-      info.hp = { current, max };
+      const hp = parseInt(hpMatch[1], 10);
+      info.hp = { current: hp, max: hp };
     }
 
-    // "14 (Energy Shield active) / 12 (offline)" — first number is the headline AC.
-    const ac = tableField(content, "Armor Class");
-    const acMatch = ac?.match(/\d+/);
-    if (acMatch) info.ac = parseInt(acMatch[0], 10);
+    // AC
+    const acMatch = content.match(
+      /\|\s*Armor Class\s*\|\s*(\d+)\s*\|/i
+    );
+    if (acMatch) info.ac = parseInt(acMatch[1], 10);
 
     return info;
   } catch {
@@ -77,10 +72,17 @@ function parseCharacterSheet(filepath: string): Partial<CharacterInfo> {
   }
 }
 
-export function readCampaign(repoRoot: string, campaignName: string): CampaignInfo {
+/**
+ * Read campaign metadata and character sheets.
+ */
+export function readCampaign(
+  repoRoot: string,
+  campaignName: string
+): CampaignInfo {
   const campaignDir = join(repoRoot, "campaigns", campaignName);
   const characters: CharacterInfo[] = [];
 
+  // Read character sheets from party/
   const partyDir = join(campaignDir, "party");
   if (existsSync(partyDir)) {
     const files = readdirSync(partyDir).filter(
@@ -106,6 +108,7 @@ export function readCampaign(repoRoot: string, campaignName: string): CampaignIn
     }
   }
 
+  // Read campaign title from overview.md
   let title = campaignName;
   const overviewPath = join(campaignDir, "overview.md");
   if (existsSync(overviewPath)) {

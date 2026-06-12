@@ -1,14 +1,14 @@
 #!/usr/bin/env bun
 /**
- * E2E session simulator — replays a realistic D&D session into a spectator v2
+ * E2E session simulator — replays a realistic D&D session into a spectator
  * event log, exactly as the capture hook would write it, and exercises the
  * player-input file handshake.
  *
  * Run the server against the same log, open the browser, and you get a live
  * session without spending a single model token:
  *
- *   bun apps/spectator-v2/server.ts --port 3399 --log /tmp/spectator-e2e/events.jsonl
- *   bun apps/spectator-v2/test/e2e/simulate-session.ts \
+ *   bun apps/spectator/server.ts --port 3399 --log /tmp/spectator-e2e/events.jsonl
+ *   bun apps/spectator/test/e2e/simulate-session.ts \
  *     --log /tmp/spectator-e2e/events.jsonl \
  *     --playthrough /tmp/spectator-e2e/playthrough \
  *     [--delay 800] [--with-prompt]
@@ -166,7 +166,7 @@ async function main(): Promise<void> {
     const cli = spawn(
       "bun",
       [
-        "apps/spectator-v2/cli.ts",
+        "apps/spectator/cli.ts",
         "ask-player",
         "--dir", join(args.playthrough, "spectator"),
         "--character", "eamon-lightward",

@@ -82,10 +82,11 @@ Set these up later when you reach the `/audiobook` command. See [QUICKSTART.md](
 apps/spectator/         # Spectator web app (session viewer + player input)
 ├── server.ts           # Bun HTTP + WebSocket server
 ├── cli.ts              # CLI tool (ask-player, check-interrupt commands)
-├── lib/                # Server libraries (parser, watcher, discovery)
-├── public/             # Browser frontend (vanilla HTML/CSS/JS)
+├── hooks/              # PostToolUse capture hook (writes .spectator/events.jsonl)
+├── lib/                # Server libraries (interpreter, tailer, state, input)
+├── public/             # Browser frontend (preact+htm, vendored, no build step)
 ├── docs/               # Architecture documentation
-└── test/               # CLI timeout test server
+└── test/               # Unit suites + e2e session simulator
 
 templates/              # Markdown templates for campaign content
 
@@ -202,7 +203,12 @@ Opens at `http://localhost:3333`. Features:
 - **Per-character control** toggles (human/AI) for each character
 - **Countdown timer** when a prompt is waiting (AI takes over if you don't respond)
 
-The spectator app is optional -- sessions work fine without it (input falls back to the terminal). See `apps/spectator/docs/player-input-architecture.md` for the full design.
+Events come from a `PostToolUse` hook registered in `.claude/settings.json`
+(checked in — works out of the box) that captures every team message into
+`.spectator/events.jsonl`. The server tails that log; it does not read Claude
+Code's internal transcripts.
+
+The spectator app is optional -- sessions work fine without it (input falls back to the terminal). See `apps/spectator/docs/architecture.md` for the full design.
 
 ### What Happens During a Play Session
 

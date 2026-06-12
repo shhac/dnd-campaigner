@@ -1,11 +1,11 @@
 /**
- * Agent identity registry — single source of truth for agent metadata
- * in the spectator app. Maps agent IDs to display names, colors, and roles.
+ * Agent identity registry — single source of truth for system-agent metadata.
+ * Ported from v1 (apps/spectator/lib/agents.ts), trimmed to what v2 uses.
  */
 
-export const SYSTEM_AGENT_IDS = ["gm", "narrator", "team-lead", "human"] as const;
+import { GM, NARRATOR, TEAM_LEAD, HUMAN } from "./events";
 
-export type SystemAgentId = (typeof SYSTEM_AGENT_IDS)[number];
+export const SYSTEM_AGENT_IDS = [GM, NARRATOR, TEAM_LEAD, HUMAN] as const;
 
 export type AgentRole = "gm" | "narrator" | "lead" | "player";
 
@@ -18,73 +18,35 @@ export interface AgentIdentity {
   isSystem: boolean;
 }
 
-const SYSTEM_AGENTS: Record<SystemAgentId, AgentIdentity> = {
-  gm: {
-    id: "gm",
-    displayName: "Game Master",
-    shortName: "GM",
-    color: "gm",
-    role: "gm",
-    isSystem: true,
-  },
-  narrator: {
-    id: "narrator",
-    displayName: "Narrator",
-    shortName: "Narrator",
-    color: "narrator",
-    role: "narrator",
-    isSystem: true,
-  },
-  "team-lead": {
-    id: "team-lead",
-    displayName: "Team Lead",
-    shortName: "Lead",
-    color: "lead",
-    role: "lead",
-    isSystem: true,
-  },
-  human: {
-    id: "human",
-    displayName: "Human Player",
-    shortName: "Human",
-    color: "human",
-    role: "player",
-    isSystem: true,
-  },
+const SYSTEM_AGENTS: Record<string, AgentIdentity> = {
+  [GM]: { id: GM, displayName: "Game Master", shortName: "GM", color: "gm", role: "gm", isSystem: true },
+  [NARRATOR]: { id: NARRATOR, displayName: "Narrator", shortName: "Narrator", color: "narrator", role: "narrator", isSystem: true },
+  [TEAM_LEAD]: { id: TEAM_LEAD, displayName: "Team Lead", shortName: "Lead", color: "lead", role: "lead", isSystem: true },
+  [HUMAN]: { id: HUMAN, displayName: "Human Player", shortName: "Human", color: "human", role: "player", isSystem: true },
 };
 
-/** True if the agent ID is one of the system-level agents (gm, narrator, team-lead, human). */
 export function isSystemAgent(id: string): boolean {
-  return (SYSTEM_AGENT_IDS as readonly string[]).includes(id);
+  return id in SYSTEM_AGENTS;
 }
 
 /**
  * True if the agent should appear in the spectator event stream.
- * Visible: gm, narrator, and any non-system ID (player characters).
- * Hidden: team-lead (orchestration only) and human (input relay, not a character).
+ * Hidden: team-lead (orchestration relay) and human (input relay, not a character).
  */
 export function isVisibleAgent(id: string): boolean {
-  if (id === "team-lead" || id === "human") return false;
-  return true;
+  return id !== TEAM_LEAD && id !== HUMAN;
 }
 
-/** Infer the role for an agent by ID. Non-system agents are players. */
 export function inferRole(id: string): AgentRole {
-  return SYSTEM_AGENTS[id as SystemAgentId]?.role ?? "player";
-}
-
-/** Get the full identity record for a system agent, or null for player agents. */
-export function getIdentity(id: string): AgentIdentity | null {
-  return SYSTEM_AGENTS[id as SystemAgentId] ?? null;
+  return SYSTEM_AGENTS[id]?.role ?? "player";
 }
 
 /**
- * Format an agent ID for display.
- * System agents return their displayName; kebab-case IDs get title-cased.
- * "eamon-lightward" -> "Eamon Lightward"
+ * Format an agent ID for display. System agents return their displayName;
+ * kebab-case IDs get title-cased: "eamon-lightward" -> "Eamon Lightward".
  */
 export function formatAgentName(id: string): string {
-  const known = SYSTEM_AGENTS[id as SystemAgentId];
+  const known = SYSTEM_AGENTS[id];
   if (known) return known.displayName;
   return id
     .split("-")
@@ -92,10 +54,6 @@ export function formatAgentName(id: string): string {
     .join(" ");
 }
 
-/**
- * Serializable snapshot of the system agent registry, suitable for
- * sending to the browser frontend over WebSocket.
- */
 export function getAgentMetadata(): Record<string, AgentIdentity> {
   return { ...SYSTEM_AGENTS };
 }

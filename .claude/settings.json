@@ -2,11 +2,11 @@
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "SendMessage",
+        "matcher": "SendMessage|AskUserQuestion",
         "hooks": [
           {
             "type": "command",
-            "command": "SPECTATOR_CAPTURE_RAW=1 bun \"$CLAUDE_PROJECT_DIR/apps/spectator-v2/hooks/emit-event.ts\""
+            "command": "bun \"$CLAUDE_PROJECT_DIR/apps/spectator/hooks/emit-event.ts\""
           }
         ]
       }

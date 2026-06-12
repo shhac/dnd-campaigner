@@ -29,16 +29,16 @@ function line(opts: {
 describe("ingestion and seq", () => {
   it("assigns monotonic seq across events", () => {
     const s = new SessionState();
-    const a = s.ingestLine(line({ agentType: "gm", to: "*", message: "[NARRATIVE]\n\nOne." }))!;
-    const b = s.ingestLine(line({ agentType: "gm", to: "*", message: "[NARRATIVE]\n\nTwo." }))!;
+    const a = s.ingestLine(line({ agentType: "gm", to: "*", message: "[NARRATIVE]\n\nOne." }))[0];
+    const b = s.ingestLine(line({ agentType: "gm", to: "*", message: "[NARRATIVE]\n\nTwo." }))[0];
     expect(a.seq).toBe(0);
     expect(b.seq).toBe(1);
   });
 
   it("returns null for malformed lines without consuming a seq", () => {
     const s = new SessionState();
-    expect(s.ingestLine("not json")).toBeNull();
-    const e = s.ingestLine(line({ agentType: "gm", to: "*", message: "[NARRATIVE]\n\nReal." }))!;
+    expect(s.ingestLine("not json")).toEqual([]);
+    const e = s.ingestLine(line({ agentType: "gm", to: "*", message: "[NARRATIVE]\n\nReal." }))[0];
     // Unparseable lines never reach the interpreter, so seq stays at 0.
     expect(e.seq).toBe(0);
   });
@@ -49,7 +49,7 @@ describe("ingestion and seq", () => {
       v: 1, ts: "t", sessionId: "s", agentId: "team-lead", agentType: "team-lead", cwd: "/r",
       input: { to: "gm", message: { type: "shutdown_request" } as unknown as string },
     };
-    expect(s.ingestLine(JSON.stringify(env))).toBeNull();
+    expect(s.ingestLine(JSON.stringify(env))).toEqual([]);
   });
 });
 
@@ -146,5 +146,52 @@ describe("campaign sheet parsing (real sheet formats)", () => {
     expect(eamon!.class_).toContain("Fighter");
     expect(eamon!.hp).toEqual({ current: 11, max: 11 });
     expect(eamon!.ac).toBe(14);
+  });
+});
+
+describe("AskUserQuestion envelopes (terminal-mode input)", () => {
+  it("yields an ask_player and a human_response from one answered envelope", () => {
+    const s = new SessionState();
+    const envelope = JSON.stringify({
+      v: 1,
+      ts: "2026-06-12T12:00:00.000Z",
+      tool: "AskUserQuestion",
+      sessionId: "sess",
+      agentId: "x",
+      agentType: "eamon-lightward",
+      cwd: null,
+      input: {
+        questions: [{ question: "Take the job?", header: "Decision", options: [{ label: "Yes" }, { label: "No" }] }],
+      },
+      response: { answers: { "Take the job?": "Yes" } },
+    });
+    const events = s.ingestLine(envelope);
+    expect(events.length).toBe(2);
+    expect(events[0].type).toBe("ask_player");
+    expect(events[0].from).toBe("eamon-lightward");
+    expect(events[0].to).toBe("human");
+    expect(events[0].content).toContain("Take the job?");
+    expect(events[1].type).toBe("human_response");
+    expect(events[1].from).toBe("human");
+    expect(events[1].to).toBe("eamon-lightward");
+    expect(events[1].content).toBe("Yes");
+    expect(events[1].seq).toBe(events[0].seq + 1);
+  });
+
+  it("yields only the ask_player when no answer is present", () => {
+    const s = new SessionState();
+    const envelope = JSON.stringify({
+      v: 1,
+      ts: "2026-06-12T12:00:00.000Z",
+      tool: "AskUserQuestion",
+      sessionId: "sess",
+      agentId: "x",
+      agentType: "korimeth",
+      cwd: null,
+      input: { questions: [{ question: "React how?" }] },
+    });
+    const events = s.ingestLine(envelope);
+    expect(events.length).toBe(1);
+    expect(events[0].type).toBe("ask_player");
   });
 });

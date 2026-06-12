@@ -48,11 +48,12 @@ async function main(): Promise<void> {
     return;
   }
 
-  if (payload.tool_name !== "SendMessage") return;
+  const tool = payload.tool_name;
+  if (tool !== "SendMessage" && tool !== "AskUserQuestion") return;
 
-  // routing (from tool_response) carries canonical sender/target names + UI
-  // colors. Its `content` duplicates tool_input.message, so keep only the
-  // identity fields.
+  // routing (from SendMessage's tool_response) carries canonical sender/target
+  // names + UI colors. Its `content` duplicates tool_input.message, so keep
+  // only the identity fields.
   const response = (payload.tool_response ?? {}) as Record<string, unknown>;
   const rawRouting = (response.routing ?? {}) as Record<string, unknown>;
   const routing = {
@@ -62,10 +63,11 @@ async function main(): Promise<void> {
     targetColor: rawRouting.targetColor ?? null,
   };
 
-  const envelope = {
+  const envelope: Record<string, unknown> = {
     v: 1,
     id: payload.tool_use_id ?? null,
     ts: new Date().toISOString(),
+    tool,
     sessionId: payload.session_id ?? null,
     agentId: payload.agent_id ?? null,
     agentType: payload.agent_type ?? null,
@@ -73,6 +75,12 @@ async function main(): Promise<void> {
     input: payload.tool_input ?? {},
     routing,
   };
+
+  // AskUserQuestion: the human's answers live in the tool response — capture
+  // them so terminal-mode Q&A shows up in the spectator ("You" filter).
+  if (tool === "AskUserQuestion") {
+    envelope.response = payload.tool_response ?? null;
+  }
 
   try {
     appendFileSync(join(dir, "events.jsonl"), JSON.stringify(envelope) + "\n");
