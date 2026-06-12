@@ -3,6 +3,7 @@
 !.claude/agents/
 !.claude/skills/
 !.claude/commands/
+!.claude/settings.json
 
 # OS files
 .DS_Store
@@ -21,6 +22,9 @@ CLAUDE.local.md
 # Project specific
 .ai-cache/
 playthroughs/*/*/
+
+# Spectator event log (runtime capture, written by SendMessage hook)
+.spectator/
 
 # Python
 __pycache__/
