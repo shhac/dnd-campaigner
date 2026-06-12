@@ -2,8 +2,8 @@
 
 The spectator is a local web app for watching Teams-based D&D sessions live and
 providing player input. This is the second-generation design; the retired
-first generation lives in `apps/spectator-v1/` until a real playtest confirms
-parity (then delete it — git history keeps everything).
+transcript-scraping first generation was deleted from the tree (see git
+history at the `feat[spectator]: promote v2` commit if you need it).
 
 ## The core idea: an owned event log
 

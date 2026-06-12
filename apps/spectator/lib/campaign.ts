@@ -1,6 +1,6 @@
 /**
  * Campaign file reader — extracts character data and campaign metadata from the
- * local campaign directory. Ported from v1 (now apps/spectator-v1/lib/campaign.ts); the
+ * local campaign directory. Ported from the retired v1 spectator; the
  * server enriches agent cards (HP/AC/class) from this when a `campaign:` marker
  * is detected in the event stream.
  */
