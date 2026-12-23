@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Wiping his forehead with his wrist, yellow eyes flicking to one side, a stiff smile that has gone wrong, pan drawn in to his belly.",
+  "shows": {
+    "kind": "tiefling man",
+    "age": "grown",
+    "build": "stout, round-shouldered",
+    "hair": "black stubby topknot, goatee",
+    "skin": "brick red",
+    "clothes": "loose turquoise short-sleeved shirt, short white cook's apron, white browband",
+    "carrying": "a small iron pan of fritters and wooden tongs",
+    "marks": "thick dark horns curled like a ram's"
+  },
+  "head": {
+    "x": 0.531,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Wig jolted back from his forehead, painted-looking brows up, mouth an O, cane held out for balance.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "very tall, portly",
+    "hair": "huge curled white wig, pointed grey beard",
+    "skin": "ebony",
+    "clothes": "apricot silk full-skirted coat, long cream waistcoat, white lace",
+    "carrying": "a gold-topped cane and a lace handkerchief",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.429,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

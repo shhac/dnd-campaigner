@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Swollen with outrage, chins up, eyes bulging, cane rapped on the ground, handkerchief crushed in a trembling fist.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "very tall, portly",
+    "hair": "huge curled white wig, pointed grey beard",
+    "skin": "ebony",
+    "clothes": "apricot silk full-skirted coat, long cream waistcoat, white lace",
+    "carrying": "a gold-topped cane and a lace handkerchief",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.494,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

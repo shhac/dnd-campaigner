@@ -1,0 +1,25 @@
+{
+  "who": "10",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Shawl fallen back from her grey head, black eyes like beads, mouth a small dark hole, one hand up.",
+  "shows": {
+    "kind": "human woman",
+    "age": "old",
+    "build": "very small, bent",
+    "hair": "thin grey, parted in the middle, under a shawl",
+    "skin": "dark olive, deeply wrinkled",
+    "clothes": "blush-pink fringed shawl over her head and shoulders, pale grey dress",
+    "carrying": "a short walking stick and a small covered basket",
+    "marks": "a hooked nose; no teeth"
+  },
+  "head": {
+    "x": 0.633,
+    "top": 0.047
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

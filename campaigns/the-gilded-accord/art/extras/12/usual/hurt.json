@@ -1,0 +1,25 @@
+{
+  "who": "12",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Eyes screwed shut, breath hissing through the gap in her teeth, bent at the waist, one hand gripping her side beneath the cloth.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "tall, statuesque, full-hipped",
+    "hair": "hidden under a tall headwrap",
+    "skin": "rich dark brown",
+    "clothes": "bold black-and-white zigzag wrapped dress and tall matching headwrap",
+    "carrying": "three short bolts of cream cloth",
+    "marks": "a gap between her front teeth; big brass earrings"
+  },
+  "head": {
+    "x": 0.613,
+    "top": 0.065
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

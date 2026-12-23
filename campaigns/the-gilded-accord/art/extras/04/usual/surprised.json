@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Fritters leaping from the pan, yellow eyes huge, mouth wide, shoulders up against his horns.",
+  "shows": {
+    "kind": "tiefling man",
+    "age": "grown",
+    "build": "stout, round-shouldered",
+    "hair": "black stubby topknot, goatee",
+    "skin": "brick red",
+    "clothes": "loose turquoise short-sleeved shirt, short white cook's apron, white browband",
+    "carrying": "a small iron pan of fritters and wooden tongs",
+    "marks": "thick dark horns curled like a ram's"
+  },
+  "head": {
+    "x": 0.519,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

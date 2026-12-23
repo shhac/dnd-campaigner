@@ -1,0 +1,25 @@
+{
+  "who": "08",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Shoulders fallen out of their starch, blond head bent, eyes pink, tray hanging at his thigh and the letter in his other hand.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "tall, slim, long-legged",
+    "hair": "white-blond, tied with a black ribbon",
+    "skin": "very fair, pink-cheeked",
+    "clothes": "pale lavender livery coat with silver buttons, white stockings, white gloves",
+    "carrying": "a small silver tray with a folded letter",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.566,
+    "top": 0.042
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

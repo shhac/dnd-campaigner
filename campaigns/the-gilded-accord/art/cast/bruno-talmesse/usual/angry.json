@@ -1,0 +1,27 @@
+{
+  "who": "bruno-talmesse",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "The warmth shut off: chin lifted, white brows down hard, moustache bristling; the account book held flat against his chest and one thick finger tapping its cover.",
+  "shows": {
+    "kind": "human man",
+    "age": "early seventies",
+    "build": "short, big-bellied",
+    "hair": "bald on top, white tufts over the ears, thick white moustache",
+    "skin": "light brown, pink across the nose",
+    "clothes": "burgundy waistcoat over rolled white shirtsleeves, long white apron",
+    "carrying": "a thick account book, a quill behind one ear",
+    "marks": "small round spectacles pushed up on his forehead"
+  },
+  "head": {
+    "x": 0.424,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/bruno-talmesse.md",
+    "sha256": "9c6cffc256898807bd174001baae50590b7d417a5c0a3015b5f6832343d4a1a1"
+  },
+  "approved": true
+}

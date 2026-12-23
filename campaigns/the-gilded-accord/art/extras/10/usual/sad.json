@@ -1,0 +1,25 @@
+{
+  "who": "10",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Face half hidden in the shawl, wet eyes lowered, forehead resting on the hands that hold the stick.",
+  "shows": {
+    "kind": "human woman",
+    "age": "old",
+    "build": "very small, bent",
+    "hair": "thin grey, parted in the middle, under a shawl",
+    "skin": "dark olive, deeply wrinkled",
+    "clothes": "blush-pink fringed shawl over her head and shoulders, pale grey dress",
+    "carrying": "a short walking stick and a small covered basket",
+    "marks": "a hooked nose; no teeth"
+  },
+  "head": {
+    "x": 0.617,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

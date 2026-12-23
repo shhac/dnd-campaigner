@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Handkerchief tucked away in a cuff, heavy lids suddenly gone sharp, cane tapped into one palm, belly pulled in.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "very tall, portly",
+    "hair": "huge curled white wig, pointed grey beard",
+    "skin": "ebony",
+    "clothes": "apricot silk full-skirted coat, long cream waistcoat, white lace",
+    "carrying": "a gold-topped cane and a lace handkerchief",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.49,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "arratz-mendibilez",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Staff planted, beard thrust out, fist struck to his chest in salute, eyes hard and straight ahead.",
+  "shows": {
+    "kind": "dwarf man",
+    "age": "late middle age, like a human of sixty",
+    "build": "short, as wide as a door",
+    "hair": "shaved head, short square white beard with one thin braid",
+    "skin": "dark umber",
+    "clothes": "stiff pale buff ox-hide coat, stone-grey sash, copper throat-plate",
+    "carrying": "a short iron-tipped staff",
+    "marks": "a flattened nose; one copper ring in his beard"
+  },
+  "head": {
+    "x": 0.464,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/arratz-mendibilez.md",
+    "sha256": "168582a1fe02e308daf3e8c3d826fc57de26365fbb709614c2717b432c4a37fe"
+  },
+  "approved": true
+}

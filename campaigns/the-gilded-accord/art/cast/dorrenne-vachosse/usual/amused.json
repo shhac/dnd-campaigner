@@ -1,0 +1,27 @@
+{
+  "who": "dorrenne-vachosse",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Caught out: lips pressed together against a smile, eyes warm and dropped to the side, chin tucked, the rolled paper raised to hide her mouth.",
+  "shows": {
+    "kind": "human woman",
+    "age": "early forties",
+    "build": "tall, athletic",
+    "hair": "black with a grey streak at one temple, short tail",
+    "skin": "light olive",
+    "clothes": "bright white uniform coat, steel breastplate edged in copper, copper sash",
+    "carrying": "a rolled paper, a slender sheathed sword",
+    "marks": "a grey streak in her hair"
+  },
+  "head": {
+    "x": 0.534,
+    "top": 0.044
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/dorrenne-vachosse.md",
+    "sha256": "2ea842c16bf59c54f4a305091faf9ac955d07cab4ed7ef73d890aa5d3a07f7b0"
+  },
+  "approved": true
+}

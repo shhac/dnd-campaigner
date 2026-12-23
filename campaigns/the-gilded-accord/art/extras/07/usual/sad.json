@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Wig bowed forward hiding his cheeks, full lower lip sagging, both hands folded on the cane, handkerchief trailing.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "very tall, portly",
+    "hair": "huge curled white wig, pointed grey beard",
+    "skin": "ebony",
+    "clothes": "apricot silk full-skirted coat, long cream waistcoat, white lace",
+    "carrying": "a gold-topped cane and a lace handkerchief",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.516,
+    "top": 0.042
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,0 +1,25 @@
+{
+  "who": "01",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Fingers hooked in his chin strap, eyes sliding aside, brows up, lantern lifted a little as if he had heard something.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "solid, square-shouldered",
+    "hair": "short brown, under a helmet, stubble",
+    "skin": "light tan",
+    "clothes": "guard's coat halved in stone grey and copper, white crossbelt, round steel helmet",
+    "carrying": "a small lantern and a sheathed short sword",
+    "marks": "a cleft chin"
+  },
+  "head": {
+    "x": 0.517,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

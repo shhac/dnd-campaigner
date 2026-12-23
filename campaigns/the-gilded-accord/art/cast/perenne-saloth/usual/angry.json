@@ -1,0 +1,27 @@
+{
+  "who": "perenne-saloth",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Bellowing across water: mouth wide, neck taut, brows black and low, spyglass held out like a baton, the other hand cupped beside her mouth.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late forties",
+    "build": "tall, rangy",
+    "hair": "long, wavy black, tied low and blown over one shoulder",
+    "skin": "golden brown, wind-burned",
+    "clothes": "terracotta greatcoat with a double shoulder cape, black three-cornered hat",
+    "carrying": "a closed brass spyglass",
+    "marks": "deep creases at the corners of her eyes"
+  },
+  "head": {
+    "x": 0.495,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/perenne-saloth.md",
+    "sha256": "3bc7d374d7ca765f0b92070dfbe1668c9db41ef36bd17c2d220a9bd808846309"
+  },
+  "approved": true
+}

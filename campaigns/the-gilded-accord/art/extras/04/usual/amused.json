@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Belly laugh, yellow eyes shut, sharp white grin splitting the goatee, tongs clacking in the air.",
+  "shows": {
+    "kind": "tiefling man",
+    "age": "grown",
+    "build": "stout, round-shouldered",
+    "hair": "black stubby topknot, goatee",
+    "skin": "brick red",
+    "clothes": "loose turquoise short-sleeved shirt, short white cook's apron, white browband",
+    "carrying": "a small iron pan of fritters and wooden tongs",
+    "marks": "thick dark horns curled like a ram's"
+  },
+  "head": {
+    "x": 0.492,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

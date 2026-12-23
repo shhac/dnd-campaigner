@@ -1,0 +1,25 @@
+{
+  "who": "06",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Chewing the end of a loose plait, blue eyes lifted under raised brows, candles drawn against her smock.",
+  "shows": {
+    "kind": "dwarf woman",
+    "age": "grown",
+    "build": "short, sturdy, strong",
+    "hair": "fiery ginger, plaits in a crown round her head",
+    "skin": "fair, freckled, flushed",
+    "clothes": "full pale primrose-yellow smock, sleeves tied up, wide leather belt",
+    "carrying": "a bunch of white candles",
+    "marks": "a dimpled chin"
+  },
+  "head": {
+    "x": 0.442,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

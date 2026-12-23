@@ -1,0 +1,27 @@
+{
+  "who": "dolenne-the-elder",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Looking down at the netting needle lying in her open palm, mouth soft, eyes shining, shoulders fallen, the net sliding down her arm.",
+  "shows": {
+    "kind": "human woman",
+    "age": "mid-fifties",
+    "build": "lean, straight-backed, strong forearms",
+    "hair": "thick brown curls going grey, under a headscarf",
+    "skin": "tawny brown, weathered",
+    "clothes": "marine-blue working dress with hitched skirt, madder-red headscarf",
+    "carrying": "a fishing net over one shoulder, a wooden netting needle",
+    "marks": "callused, nicked fingers"
+  },
+  "head": {
+    "x": 0.49,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/dolenne-the-elder.md",
+    "sha256": "a476749919233b83e4fc0728ada6c05af220dfa5e711e0aab83b983df377ca37"
+  },
+  "approved": true
+}

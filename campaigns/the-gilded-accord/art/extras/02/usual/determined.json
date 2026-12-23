@@ -1,0 +1,25 @@
+{
+  "who": "02",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Hat pushed back, bare forearm flexed, basket swung onto her hip, lips shut tight and nostrils wide.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "big, broad, powerful arms",
+    "hair": "sandy, in a thick bun",
+    "skin": "ruddy fair, red cheeks",
+    "clothes": "bold blue-and-white striped dress with full skirt, white kerchief, broad straw hat",
+    "carrying": "a basket of fish",
+    "marks": "one tooth missing"
+  },
+  "head": {
+    "x": 0.47,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

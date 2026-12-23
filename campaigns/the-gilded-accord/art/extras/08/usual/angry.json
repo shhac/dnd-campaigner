@@ -1,0 +1,25 @@
+{
+  "who": "08",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Two red spots on pale cheeks, chin tucked, icy stare down his nose, tray snapped flat against his side.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "tall, slim, long-legged",
+    "hair": "white-blond, tied with a black ribbon",
+    "skin": "very fair, pink-cheeked",
+    "clothes": "pale lavender livery coat with silver buttons, white stockings, white gloves",
+    "carrying": "a small silver tray with a folded letter",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.523,
+    "top": 0.041
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

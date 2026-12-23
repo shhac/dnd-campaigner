@@ -1,0 +1,25 @@
+{
+  "who": "05",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Beard bobbing, cheeks like apples, eyes closed in delight, book patted against his round stomach.",
+  "shows": {
+    "kind": "human man",
+    "age": "old",
+    "build": "short, round, soft",
+    "hair": "long fluffy white beard, soft cap",
+    "skin": "warm brown",
+    "clothes": "long loose quilted raspberry-pink house-gown, matching round cap",
+    "carrying": "a thick small book and a magnifying glass",
+    "marks": "a big curved nose"
+  },
+  "head": {
+    "x": 0.426,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}
