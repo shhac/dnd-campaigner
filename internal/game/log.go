@@ -17,11 +17,17 @@ import (
 // Log is a game's events, on disk and in memory. One process holds it at a time.
 type Log struct {
 	mu     sync.Mutex
-	file   *os.File
+	file   logFile
+	size   int64 // how much of the file holds whole events
 	events []Event
 	now    func() time.Time
 	// Recorded, when set, is told of each event once it is saved.
 	Recorded func(Event)
+}
+
+type logFile interface {
+	io.WriteCloser
+	Truncate(size int64) error
 }
 
 // OpenLog opens a game's log, creating it if need be.
@@ -34,12 +40,12 @@ func OpenLog(file string) (*Log, error) {
 		_ = f.Close()
 		return nil, errors.New("this game is already being played")
 	}
-	events, err := repair(f)
+	events, size, err := repair(f)
 	if err != nil {
 		_ = f.Close()
 		return nil, err
 	}
-	return &Log{file: f, events: events, now: time.Now}, nil
+	return &Log{file: f, size: size, events: events, now: time.Now}, nil
 }
 
 // ReadLog reads a game's events without opening the game.
@@ -58,12 +64,12 @@ func ReadLog(file string) ([]Event, error) {
 
 // repair drops a last line that was cut short by a crash, so the next event
 // isn't joined to it.
-func repair(f *os.File) ([]Event, error) {
+func repair(f *os.File) ([]Event, int64, error) {
 	events, good, err := read(f)
 	if err != nil {
-		return nil, err
+		return nil, 0, err
 	}
-	return events, f.Truncate(good)
+	return events, good, f.Truncate(good)
 }
 
 // read returns the events and how many bytes hold whole ones.
@@ -111,9 +117,13 @@ func (l *Log) save(e Event) (Event, error) {
 	if err != nil {
 		return e, err
 	}
-	if _, err := l.file.Write(append(line, '\n')); err != nil {
-		return e, fmt.Errorf("saving the game: %w", err)
+	line = append(line, '\n')
+	if _, err := l.file.Write(line); err != nil {
+		// Take back a part-written line, or the next event would be joined to it
+		// and the whole game would be unreadable.
+		return e, fmt.Errorf("saving the game: %w", errors.Join(err, l.file.Truncate(l.size)))
 	}
+	l.size += int64(len(line))
 	l.events = append(l.events, e)
 	return e, nil
 }

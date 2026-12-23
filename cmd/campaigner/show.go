@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"slices"
@@ -138,14 +139,12 @@ func gamesCommand() *cobra.Command {
 		Short: "List saved games, newest first",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
-			games, err := store().List()
-			if err != nil {
-				return err
-			}
+			games, unread := store().List()
 			for _, g := range games {
 				events, err := game.ReadLog(store().LogFile(g.ID))
 				if err != nil {
-					return fmt.Errorf("%s: %w", g.ID, err)
+					unread = errors.Join(unread, fmt.Errorf("%s: %w", g.ID, err))
+					continue
 				}
 				s := game.Replay(events)
 				state := "finished its last session"
@@ -154,7 +153,7 @@ func gamesCommand() *cobra.Command {
 				}
 				fmt.Fprintf(cmd.OutOrStdout(), "%s  sessions: %d, %s\n", g.ID, s.Sessions, state)
 			}
-			return nil
+			return unread
 		},
 	}
 }

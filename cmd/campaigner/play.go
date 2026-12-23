@@ -116,7 +116,7 @@ func chosen(args []string) (game.Game, error) {
 	}
 	games, err := store().List()
 	if err != nil {
-		return game.Game{}, err
+		return game.Game{}, fmt.Errorf("name the game you want, because the newest can't be told while one is unreadable: %w", err)
 	}
 	if len(games) == 0 {
 		return game.Game{}, errors.New("there are no saved games. Start one with: campaigner play CAMPAIGN")

@@ -132,7 +132,7 @@ func (d *designer) tools() []seat.Tool {
 			seat.Object(seat.Text("file", "Its path inside the campaign, such as common/world.md."), seat.Text("text", "The whole file, in Markdown.")),
 			guard(d, func(_ context.Context, a writeArgs) (string, error) {
 				if err := d.desk.write(a.File, a.Text); err != nil {
-					return "", seat.Refuse("%v", err)
+					return "", err
 				}
 				d.Owner.Status("Wrote " + a.File)
 				return "Saved to the draft.", nil
@@ -160,7 +160,7 @@ func (d *designer) tools() []seat.Tool {
 func guard[T any](d *designer, do func(context.Context, T) (string, error)) func(context.Context, T) (string, error) {
 	return func(ctx context.Context, a T) (string, error) {
 		answer, err := do(ctx, a)
-		if _, refused := err.(seat.Refusal); err != nil && !refused {
+		if err != nil && !seat.Refused(err) {
 			d.fault = err
 		}
 		return answer, err

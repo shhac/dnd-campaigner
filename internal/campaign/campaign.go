@@ -21,9 +21,10 @@ type Doc struct{ Path, Text string }
 
 // Character is one member of the party.
 type Character struct {
-	ID    string // the folder's name
-	Name  string // as people at the table say it
-	Sheet Sheet
+	ID       string // the folder's name
+	Name     string // as people at the table say it
+	FullName string
+	Sheet    Sheet
 
 	sheet, appearance, notes Doc
 	answersTo                []string
@@ -99,7 +100,7 @@ func (c *Campaign) party() ([]Character, error) {
 		id := path.Base(folder)
 		full := heading(d.Text, id)
 		party = append(party, Character{
-			ID: id, Name: shortName(full), Sheet: sheet,
+			ID: id, Name: shortName(full), FullName: full, Sheet: sheet,
 			sheet: d, appearance: appearance, notes: notes, answersTo: names(id, full),
 		})
 	}
@@ -160,14 +161,25 @@ func (c *Campaign) Character(id string) (Character, bool) {
 	return c.Party[i], true
 }
 
-// Resolve finds a party member by any name they answer to.
+// Resolve finds the one party member who answers to a name. A name that two of
+// them share finds neither, since guessing could tell one of them a secret meant
+// for the other.
 func (c *Campaign) Resolve(name string) (Character, bool) {
-	wanted := fold(name)
-	i := slices.IndexFunc(c.Party, func(m Character) bool { return slices.Contains(m.answersTo, wanted) })
-	if i < 0 {
+	found := c.answering(fold(name))
+	if len(found) != 1 {
 		return Character{}, false
 	}
-	return c.Party[i], true
+	return found[0], true
+}
+
+func (c *Campaign) answering(folded string) []Character {
+	var found []Character
+	for _, m := range c.Party {
+		if slices.Contains(m.answersTo, folded) {
+			found = append(found, m)
+		}
+	}
+	return found
 }
 
 // Mentioned reports whether spoken text names this character.

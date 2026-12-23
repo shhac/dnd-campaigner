@@ -12,29 +12,39 @@ const (
 	sessionOver = seat.Refusal("The session is over. Only your private record is still open.")
 )
 
-// during runs a tool for whoever's turn it is. Calls that arrive after a turn
-// has ended, or outside the private records once the session is over, are
-// refused. A fault that isn't the model's stops the table.
-func during[T any](t *Table, who string, private bool, do func(*turn, T) (string, error)) func(context.Context, T) (string, error) {
+// use is what a tool is for, which decides when it's open and what it counts as.
+type use int
+
+const (
+	playing   use = iota // moves the game on: closed once the session is over
+	wondering            // tells only the one who asked, and never counts as a turn
+	recording            // a private record, which is what the last turn is for
+)
+
+// during runs a tool for whoever's turn it is, and refuses calls that arrive
+// after it. A fault that isn't the model's closes the turn and stops the table.
+func during[T any](t *Table, who string, kind use, do func(*turn, T) (string, error)) func(context.Context, T) (string, error) {
 	return func(_ context.Context, arguments T) (string, error) {
 		t.mu.Lock()
 		defer t.mu.Unlock()
 		now := t.turn
-		if now == nil || now.who != who {
+		if now == nil || now.who != who || now.failure != nil {
 			return "", notYourTurn
 		}
-		if now.closing && !private {
+		if now.closing && kind == playing {
 			return "", sessionOver
 		}
 		answer, err := do(now, arguments)
-		if _, refused := err.(seat.Refusal); err != nil && !refused {
+		if err != nil && !seat.Refused(err) {
 			now.failure = err
+		}
+		if err != nil {
 			return "", err
 		}
-		if err == nil && (now.closing || !private) {
+		if kind == playing || (now.closing && kind == recording) {
 			now.acted = true
 		}
-		return answer, err
+		return answer, nil
 	}
 }
 

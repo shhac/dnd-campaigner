@@ -54,18 +54,18 @@ func (t *Table) playerTools(id string) []seat.Tool {
 			seat.Object(
 				seat.Text("text", "Only the words spoken, without quotation marks."),
 				seat.Maybe(seat.List("to", "Names, to say it quietly so that only they hear. Leave out to speak normally."))),
-			during(t, id, false, func(now *turn, a sayArgs) (string, error) { return t.say(now, id, a) })),
+			during(t, id, playing, func(now *turn, a sayArgs) (string, error) { return t.say(now, id, a) })),
 		seat.NewTool("act", "Do something that can't fail. One or two sentences, third person, present tense.",
 			seat.Object(seat.Text("text", "What your character does."), hidden),
-			during(t, id, false, func(now *turn, a actArgs) (string, error) { return t.act(now, id, a) })),
+			during(t, id, playing, func(now *turn, a actArgs) (string, error) { return t.act(now, id, a) })),
 		seat.NewTool("try", "Attempt something that might fail. The Game Master settles how it goes, so end your turn afterwards.",
 			seat.Object(
 				seat.Text("skill", "The skill, ability, saving throw or tool that fits best: "+campaign.Checks()+"."),
 				seat.Text("doing", "What you are attempting and how, never how it turns out."), hidden),
-			during(t, id, false, func(now *turn, a tryArgs) (string, error) { return t.try(now, id, a) })),
+			during(t, id, playing, func(now *turn, a tryArgs) (string, error) { return t.try(now, id, a) })),
 		seat.NewTool("torn", "Roll privately when you honestly can't decide. Nobody else learns that you rolled.",
 			seat.Object(seat.OneOf("over", "Which of your inner conflicts this is.", conflicts...)),
-			during(t, id, true, func(_ *turn, a tornArgs) (string, error) {
+			during(t, id, wondering, func(_ *turn, a tornArgs) (string, error) {
 				row, ok := character.Sheet.Conflict(a.Over)
 				if !ok {
 					return "", seat.Refuse("That isn't on your sheet. Choose from: %s", strings.Join(conflicts, "; "))
@@ -74,14 +74,14 @@ func (t *Table) playerTools(id string) []seat.Tool {
 			})),
 		seat.NewTool("journal", "Write in your private journal. Nobody else ever reads it, the Game Master included.",
 			seat.Object(seat.Text("text", "What you want to remember.")),
-			during(t, id, true, func(_ *turn, a textArgs) (string, error) {
+			during(t, id, recording, func(_ *turn, a textArgs) (string, error) {
 				if err := needs(a.Text); err != nil {
 					return "", err
 				}
 				return t.record(game.Event{Kind: game.Journal, Actor: id, Text: a.Text, SeenBy: []string{id}}, "Written.")
 			})),
 		seat.NewTool("pass", "Let the moment go by.", seat.Object(),
-			during(t, id, false, func(*turn, noArgs) (string, error) { return "End your turn here.", nil })),
+			during(t, id, playing, func(*turn, noArgs) (string, error) { return "End your turn here.", nil })),
 	}
 }
 

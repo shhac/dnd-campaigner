@@ -15,6 +15,7 @@ import (
 	"strings"
 
 	"github.com/shhac/dnd-campaigner/internal/campaign"
+	"github.com/shhac/dnd-campaigner/internal/seat"
 )
 
 // Kind is what is being designed.
@@ -55,23 +56,24 @@ func newDesk(kind Kind, campaigns, id, draft string) (*desk, error) {
 	return &desk{kind: kind, campaigns: campaigns, id: id, draft: draft}, os.MkdirAll(draft, 0o700)
 }
 
-// write saves one file of the draft.
+// write saves one file of the draft. A Refusal says what is wrong with the
+// request, and any other error is a fault.
 func (d *desk) write(name, text string) error {
 	if !filepath.IsLocal(name) || path.Clean(name) != name || path.Ext(name) != ".md" {
-		return fmt.Errorf("%q should be a path inside the campaign that ends in .md, such as common/world.md", name)
+		return seat.Refuse("%q should be a path inside the campaign that ends in .md, such as common/world.md", name)
 	}
 	top, _, nested := strings.Cut(name, "/")
 	if !nested || !slices.Contains([]string{"common", "gm", "party"}, top) {
-		return fmt.Errorf("%q should be inside common/, gm/ or party/, because the folder decides who reads it", name)
+		return seat.Refuse("%q should be inside common/, gm/ or party/, because the folder decides who reads it", name)
 	}
 	if strings.TrimSpace(text) == "" {
-		return errors.New("there is nothing to write")
+		return seat.Refuse("there is nothing to write")
 	}
 	if d.kind == Character && !additions.MatchString(name) {
-		return errors.New("a new character can only add their own folder in party/, or one file in gm/npcs/")
+		return seat.Refuse("a new character can only add their own folder in party/, or one file in gm/npcs/")
 	}
 	if _, err := os.Stat(filepath.Join(d.campaigns, d.id, filepath.FromSlash(name))); err == nil {
-		return fmt.Errorf("%s already exists, and existing files aren't changed here", name)
+		return seat.Refuse("%s already exists, and existing files aren't changed here", name)
 	}
 	file := filepath.Join(d.draft, filepath.FromSlash(name))
 	if err := os.MkdirAll(filepath.Dir(file), 0o700); err != nil {

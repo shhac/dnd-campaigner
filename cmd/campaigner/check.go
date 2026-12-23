@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"os"
-	"path/filepath"
 
 	"github.com/spf13/cobra"
 
@@ -62,11 +61,7 @@ func doctorCommand() *cobra.Command {
 		Short: "Prove that sessions on this machine are sealed, without using a model",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
-			ids, err := campaignIDs(cmd)
-			if err != nil || len(ids) == 0 {
-				return errors.Join(err, errors.New("there is no campaign to check with"))
-			}
-			design, err := campaign.Load(filepath.Join(campaignsFolder(cmd), ids[0]))
+			design, err := playable(cmd)
 			if err != nil {
 				return err
 			}
@@ -84,6 +79,20 @@ func doctorCommand() *cobra.Command {
 	}
 	cmd.Flags().StringSliceVar(&models, "model", []string{"claude:opus", "claude:sonnet"}, "the models to check, as engine:model")
 	return cmd
+}
+
+// playable is any campaign with a character in it.
+func playable(cmd *cobra.Command) (*campaign.Campaign, error) {
+	ids, err := campaignIDs(cmd)
+	if err != nil {
+		return nil, err
+	}
+	for _, id := range ids {
+		if c, err := loadCampaign(cmd, id); err == nil && len(c.Starting) > 0 {
+			return c, nil
+		}
+	}
+	return nil, errors.New("there is no campaign with a character to check with")
 }
 
 // prove checks the two kinds of seat a real game has.

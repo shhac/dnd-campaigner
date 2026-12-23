@@ -63,7 +63,12 @@ func (s Store) Save(g Game) error {
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(filepath.Join(s.Dir, g.ID, "game.json"), append(data, '\n'), 0o600)
+	// Written beside and swapped in, so a crash can't leave half a file.
+	file := filepath.Join(s.Dir, g.ID, "game.json")
+	if err := os.WriteFile(file+".new", append(data, '\n'), 0o600); err != nil {
+		return err
+	}
+	return os.Rename(file+".new", file)
 }
 
 // Get finds a saved game.
@@ -82,7 +87,8 @@ func (s Store) Get(id string) (Game, error) {
 	return g, json.Unmarshal(data, &g)
 }
 
-// List is every saved game, newest first.
+// List is every saved game, newest first. An error names any that couldn't be
+// read, and the rest are still returned.
 func (s Store) List() ([]Game, error) {
 	entries, err := os.ReadDir(s.Dir)
 	if errors.Is(err, fs.ErrNotExist) {
@@ -92,15 +98,20 @@ func (s Store) List() ([]Game, error) {
 		return nil, err
 	}
 	var games []Game
+	var unread error
 	for _, e := range entries {
+		if !e.IsDir() {
+			continue
+		}
 		g, err := s.Get(e.Name())
 		if err != nil {
-			return nil, err
+			unread = errors.Join(unread, fmt.Errorf("%s: %w", e.Name(), err))
+			continue
 		}
 		games = append(games, g)
 	}
 	slices.SortFunc(games, func(a, b Game) int { return b.Created.Compare(a.Created) })
-	return games, nil
+	return games, unread
 }
 
 // LogFile is where a game's events are kept.

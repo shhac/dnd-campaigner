@@ -203,3 +203,60 @@ func TestLongHistoryKeepsTheNewestEvents(t *testing.T) {
 		t.Errorf("%.80s", got)
 	}
 }
+
+func TestTheGMsLastSummaryIsKept(t *testing.T) {
+	fake := newFake(t, func(who string, _ int, told string, use call) error {
+		if strings.Contains(told, "closing image") {
+			use("end_beat", m{"summary": "The gate held."})
+			return nil
+		}
+		if who == game.GM && !closing(told) {
+			use("hand_over", handTo("Ossara"))
+		}
+		return nil
+	})
+	log := openLog(t)
+	if err := ember(t, log, 1, fake).Play(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	var summaries []string
+	for _, e := range log.Events() {
+		if e.Kind == game.Beat {
+			summaries = append(summaries, e.Text)
+		}
+	}
+	if !slices.Equal(summaries, []string{"The gate held."}) {
+		t.Errorf("%q", summaries)
+	}
+}
+
+func TestLookingSomethingUpIsNotARecord(t *testing.T) {
+	fake := newFake(t, func(who string, _ int, told string, use call) error {
+		switch {
+		case strings.Contains(told, "Write it with journal"):
+			use("journal", m{"text": "Remember this."})
+		case strings.Contains(told, "Write it with note"):
+			use("note", m{"text": "Remember this."})
+		case closing(told) && who == game.GM:
+			use("read", m{"file": "ayantu.md"})
+		case closing(told):
+			use("torn", m{"over": "Going along with a plan"})
+		}
+		return nil
+	})
+	log := openLog(t)
+	if err := ember(t, log, 1, fake).Play(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	if count(log, game.Journal) != 4 || count(log, game.Note) != 1 {
+		t.Errorf("%d journals and %d notes", count(log, game.Journal), count(log, game.Note))
+	}
+}
+
+func TestACampaignWithNobodyInItIsRefused(t *testing.T) {
+	table := ember(t, openLog(t), 1, newFake(t, nil))
+	table.Campaign.Party, table.Campaign.Starting = nil, nil
+	if err := table.Play(t.Context()); err == nil || !strings.Contains(err.Error(), "nobody to play") {
+		t.Errorf("%v", err)
+	}
+}

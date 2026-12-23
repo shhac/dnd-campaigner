@@ -51,7 +51,8 @@ type Table struct {
 
 	chairs map[string]*chair
 	// quiet counts the rounds since each character's last turn, and rounds
-	// those since the scene began. Both start afresh when a game is continued.
+	// those since the scene began, so it is 0 until somebody has played in it.
+	// Both start afresh when a game is continued.
 	quiet  map[string]int
 	rounds int
 
@@ -66,12 +67,11 @@ type turn struct {
 	who     string
 	closing bool // the session is over: only private records are open
 
-	acted       bool
-	said, did   int
-	tried       bool
-	handed      []string // characters the GM handed over to
-	sceneClosed bool
-	failure     error // a fault of the table's own, such as a full disk
+	acted     bool
+	said, did int
+	tried     bool
+	handed    []string // characters the GM handed over to
+	failure   error    // a fault of the table's own, such as a full disk
 }
 
 // New prepares a table.
@@ -120,6 +120,9 @@ func (t *Table) begin() error {
 	if len(present) == 0 {
 		present = t.Campaign.Starting
 	}
+	if len(present) == 0 {
+		return fmt.Errorf("%s has nobody to play. Add someone with: campaigner new character %s", t.Campaign.Title, t.Campaign.ID)
+	}
 	if _, err := t.Log.Record(game.Event{Kind: game.Session, Who: present, SeenBy: withGM(present)}); err != nil {
 		return err
 	}
@@ -137,10 +140,7 @@ func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	if done.sceneClosed {
-		t.rounds = 0
-	}
-	if last && !done.sceneClosed {
+	if last && t.rounds > 0 {
 		if err := t.closeScene(ctx); err != nil {
 			return nil, err
 		}
@@ -155,7 +155,7 @@ func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
 // closeScene ends a scene that has run its length. The last one of a session
 // gets a final word from the GM, so it doesn't stop mid-breath.
 func (t *Table) closeScene(ctx context.Context) error {
-	t.rounds = 0
+	defer func() { t.rounds = 0 }()
 	if t.state().Beats+1 >= t.Settings.Beats {
 		if _, err := t.take(ctx, &turn{who: game.GM}, lastWord, ""); err != nil {
 			return err

@@ -38,13 +38,13 @@ func newFake(t *testing.T, play script) *fakeOpener {
 	return &fakeOpener{t: t, play: play, given: map[string]*strings.Builder{}, turns: map[string]int{}, opened: map[string]int{}}
 }
 
-var playing = regexp.MustCompile(`^You are ([^,]+), a character`)
+var openingLine = regexp.MustCompile(`^You are ([^,]+), a character`)
 
 func (f *fakeOpener) Open(_ context.Context, spec seat.Spec) (seat.Seat, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	who := game.GM
-	if m := playing.FindStringSubmatch(spec.Instructions); m != nil {
+	if m := openingLine.FindStringSubmatch(spec.Instructions); m != nil {
 		who = m[1]
 	}
 	f.opened[who]++

@@ -98,7 +98,7 @@ func (t *Table) gmTools() []seat.Tool {
 			gmTool(t, t.arrive)),
 		seat.NewTool("read", "Open one of the campaign's files.",
 			seat.Object(seat.Text("file", "A path from the list you were given.")),
-			during(t, game.GM, true, func(_ *turn, a readArgs) (string, error) {
+			during(t, game.GM, wondering, func(_ *turn, a readArgs) (string, error) {
 				d, err := t.Campaign.ReadForGM(a.File, t.Settings.Act)
 				if err != nil {
 					return "", seat.Refuse("%v", err)
@@ -107,7 +107,7 @@ func (t *Table) gmTools() []seat.Tool {
 			})),
 		seat.NewTool("note", "Write a private note to yourself. You'll have it in later sessions.",
 			seat.Object(seat.Text("text", "What to remember.")),
-			during(t, game.GM, true, func(_ *turn, a textArgs) (string, error) {
+			during(t, game.GM, recording, func(_ *turn, a textArgs) (string, error) {
 				if err := needs(a.Text); err != nil {
 					return "", err
 				}
@@ -128,7 +128,7 @@ func (t *Table) gmTools() []seat.Tool {
 // gmTool is one that moves the game on, which stops once the GM has handed over
 // or the last scene is closed.
 func gmTool[T any](t *Table, do func(*turn, T) (string, error)) func(context.Context, T) (string, error) {
-	return during(t, game.GM, false, func(now *turn, a T) (string, error) {
+	return during(t, game.GM, playing, func(now *turn, a T) (string, error) {
 		if len(now.handed) > 0 {
 			return "", handedOver
 		}
@@ -147,13 +147,22 @@ func (t *Table) party(names []string) ([]string, error) {
 	for _, name := range names {
 		c, ok := t.Campaign.Resolve(name)
 		if !ok || !slices.Contains(present, c.ID) {
-			return nil, seat.Refuse("%s isn't a party member in the game. They are: %s", name, strings.Join(t.names(present), ", "))
+			return nil, seat.Refuse("%s isn't one party member in the game. Use a full name from: %s", name, strings.Join(t.fullNames(present), ", "))
 		}
 		if !slices.Contains(ids, c.ID) {
 			ids = append(ids, c.ID)
 		}
 	}
 	return ids, nil
+}
+
+func (t *Table) fullNames(ids []string) []string {
+	var all []string
+	for _, id := range ids {
+		c, _ := t.Campaign.Character(id)
+		all = append(all, c.FullName)
+	}
+	return all
 }
 
 func (t *Table) member(name string) (campaign.Character, error) {
@@ -315,19 +324,19 @@ func (t *Table) arrive(_ *turn, a arriveArgs) (string, error) {
 	return c.Name + " is in the game. Narrate their arrival.\n\n" + strings.Join(sheets, "\n\n"), nil
 }
 
-func (t *Table) endBeat(now *turn, a struct {
+func (t *Table) endBeat(_ *turn, a struct {
 	Summary string `json:"summary"`
 }) (string, error) {
-	if now.sceneClosed || t.rounds == 0 {
+	if t.rounds == 0 {
 		return "", seat.Refuse("Nobody has played in this scene yet. Hand over first.")
 	}
 	if err := t.nothingPending(); err != nil {
 		return "", err
 	}
-	now.sceneClosed = true
-	if _, err := t.record(game.Event{Kind: game.Beat, Actor: game.GM, Text: a.Summary, SeenBy: []string{game.GM}}, ""); err != nil {
+	if _, err := t.Log.Record(game.Event{Kind: game.Beat, Actor: game.GM, Text: a.Summary, SeenBy: []string{game.GM}}); err != nil {
 		return "", err
 	}
+	t.rounds = 0
 	if t.finished() {
 		return "That was the last scene of the session. End your turn here.", nil
 	}

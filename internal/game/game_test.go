@@ -1,9 +1,11 @@
 package game
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 	"time"
 )
@@ -100,5 +102,54 @@ func TestStore(t *testing.T) {
 		if _, err := s.Get(id); err == nil {
 			t.Errorf("%q is not a game", id)
 		}
+	}
+}
+
+// fragile is a file whose next write stops half-way, like a full disk's.
+type fragile struct {
+	*os.File
+	failing bool
+}
+
+func (f *fragile) Write(b []byte) (int, error) {
+	if !f.failing {
+		return f.File.Write(b)
+	}
+	f.failing = false
+	n, _ := f.File.Write(b[:len(b)/2])
+	return n, errors.New("no space left on device")
+}
+
+func TestAFailedWriteDoesNotSpoilTheNext(t *testing.T) {
+	file := filepath.Join(t.TempDir(), "log.jsonl")
+	l := open(t, file)
+	record(t, l, Event{Kind: Note, Text: "one", SeenBy: []string{GM}})
+	l.file = &fragile{File: l.file.(*os.File), failing: true}
+	if _, err := l.Record(Event{Kind: Note, Text: "lost", SeenBy: []string{GM}}); err == nil {
+		t.Fatal("the write should have failed")
+	}
+	record(t, l, Event{Kind: Note, Text: "two", SeenBy: []string{GM}})
+	l.Close()
+	events, err := ReadLog(file)
+	if err != nil || len(events) != 2 || events[1].Text != "two" {
+		t.Errorf("%+v, %v", events, err)
+	}
+}
+
+func TestOneBadGameDoesNotHideTheRest(t *testing.T) {
+	s := Store{Dir: t.TempDir()}
+	good, err := s.Create("the-inn", DefaultSettings(), time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	os.WriteFile(filepath.Join(s.Dir, ".DS_Store"), []byte("x"), 0o600)
+	if games, err := s.List(); err != nil || len(games) != 1 {
+		t.Errorf("a stray file: %+v, %v", games, err)
+	}
+	os.MkdirAll(filepath.Join(s.Dir, "broken"), 0o700)
+	os.WriteFile(filepath.Join(s.Dir, "broken", "game.json"), []byte("{"), 0o600)
+	games, err := s.List()
+	if err == nil || !strings.Contains(err.Error(), "broken") || len(games) != 1 || games[0].ID != good.ID {
+		t.Errorf("%+v, %v", games, err)
 	}
 }

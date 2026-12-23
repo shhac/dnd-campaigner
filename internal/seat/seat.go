@@ -49,6 +49,13 @@ func (r Refusal) Error() string { return string(r) }
 // Refuse makes a Refusal.
 func Refuse(format string, args ...any) error { return Refusal(fmt.Sprintf(format, args...)) }
 
+// Refused reports whether an error is the model's to put right, rather than a
+// fault of the game's.
+func Refused(err error) bool {
+	_, ok := errors.AsType[Refusal](err)
+	return ok
+}
+
 // Answer is what a seat sees after a call. Any error that isn't a Refusal is
 // replaced, since its text was written for the owner.
 func (t Tool) Answer(ctx context.Context, arguments json.RawMessage) (text string, failed bool) {

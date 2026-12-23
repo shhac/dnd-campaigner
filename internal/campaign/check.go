@@ -21,7 +21,6 @@ func (c *Campaign) Problems() []string {
 	if len(c.Party) == 0 {
 		found = append(found, NoParty)
 	}
-	answers := map[string]string{}
 	for _, m := range c.Party {
 		if m.notes.Text == "" {
 			found = append(found, "party/"+m.ID+"/gm.md is missing or empty")
@@ -29,11 +28,9 @@ func (c *Campaign) Problems() []string {
 		for _, skill := range m.Sheet.unscored {
 			found = append(found, fmt.Sprintf("party/%s/sheet.md lists %s without its total bonus, so it would roll as if untrained", m.ID, skill))
 		}
-		first := fold(m.Name)
-		if other, taken := answers[first]; taken {
-			found = append(found, fmt.Sprintf("%s and %s are both called %s, so the table couldn't tell them apart", other, m.ID, m.Name))
+		if len(c.answering(fold(m.Name))) > 1 {
+			found = append(found, fmt.Sprintf("party/%s is called %s at the table, and so is someone else, so neither could be spoken to by that name", m.ID, m.Name))
 		}
-		answers[first] = m.ID
 	}
 	for _, d := range c.docs {
 		found = append(found, misplaced(d)...)
