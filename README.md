@@ -22,4 +22,4 @@ In [Claude Code](https://claude.com/claude-code), from this folder:
 
 Rolling ability scores uses [toss](https://github.com/shhac/toss): `brew install shhac/tap/toss`.
 
-[campaigns/](campaigns/README.md) has six campaigns, and explains how they're laid out. Mind the spoilers.
+[campaigns/](campaigns/README.md) has the campaigns, and explains how they're laid out. Mind the spoilers.

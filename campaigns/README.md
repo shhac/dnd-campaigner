@@ -1,0 +1,48 @@
+# Campaigns
+
+Each folder is a campaign's design: the world, its secrets and the characters who could play it. Playing never changes these files. A game in progress lives in `playthroughs/`, which isn't committed.
+
+**Spoilers:** if you want to play one of these, read only its `common/` folder and your own character's `sheet.md`.
+
+## Who can read what
+
+The folder decides, and nothing else does. A file outside `common/` and `party/` is for the GM alone.
+
+| Path | Read by |
+|---|---|
+| `common/**` | every player and the GM |
+| `party/{character}/appearance.md` | every player and the GM |
+| `party/{character}/sheet.md` | that character's player and the GM |
+| `party/{character}/gm.md` | the GM |
+| `gm/**` | the GM |
+| `gm/story-arcs/act-N.md` | the GM, once `UNLOCK.md` says the act is open |
+
+A player only ever sees those files and what happens in front of them. So a sheet is written from inside the character's head. It holds their secrets and their mistaken beliefs, never the truth behind them, and never a list of what they don't know.
+
+## What's in a campaign
+
+| Path | Holds |
+|---|---|
+| `common/world.md` | what anyone living there knows |
+| `common/opening.md` | the party's situation as play begins |
+| `gm/overview.md` | pitch, factions, threat, shape |
+| `gm/opening.md` | what's really true as play begins |
+| `gm/style.md` | prose style, tone and content |
+| `gm/story-arcs/` | secrets by act, and what unlocks each one |
+| `gm/npcs/`, `locations/`, `factions/`, `items/`, `beats/` | the world in detail |
+| `gm/mechanics/` | rules of the campaign's own, where it has any |
+
+Paths written inside these files are relative to the campaign folder or to `gm/`.
+
+Make new ones with `/new-campaign` and `/new-character`.
+
+## The campaigns
+
+| Campaign | Characters | In a line |
+|---|---|---|
+| The Dimming | 4 | A dying investigator's compass, on a world slowly forgetting itself |
+| The Ember Tithe | 9, usually 3 to 5 at once | Dark romance horror among the survivors of a conquered kingdom. Mature themes |
+| The Gilded Accord | 4 | Rival factions' operatives share one murder investigation and a thirty-day clock |
+| The Rot Beneath | 4 | Goods and people are hollowing out in Baldur's Gate's Lower City |
+| The Starving Reach | 4 | Forty soldiers followed a hum into the tundra and didn't come back. **Not here yet:** still being split; the original is in the archive |
+| The Vault of Echoes | 4 | Four strangers in debt, one impossible vault, in a city where contracts bind by magic |
