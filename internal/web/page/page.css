@@ -128,6 +128,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-
 #hand{position:absolute;left:50%;translate:-50% 0;bottom:var(--keys,0px);width:min(640px,100vw);max-height:calc(100% - var(--keys,0px));overflow:auto;z-index:10;display:none;gap:9px;background:var(--ink);border-top:6px solid var(--c);padding:10px 14px 14px}#hand.open{display:grid}
 #hand header{display:flex;align-items:center;justify-content:space-between}#hand h2{font:800 20px/1.1 var(--head);margin:0}#hand header button{width:44px;display:grid;place-items:center;padding:0;margin:-4px -6px -4px 0}
 #hand .ways{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}#hand .ways button{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 4px;font-size:16px;background:color-mix(in srgb,var(--paper) 12%,var(--ink))}#hand .ways .icon{width:20px;height:20px}
+@media(max-width:480px){#hand .ways:has(:nth-child(5)) button{flex-direction:column;gap:2px;font-size:14px;padding:5px 0}}
 #hand [aria-pressed=true]{background:var(--c)!important;color:var(--ink)}
 #hand textarea{width:100%;resize:none;font:19px/1.35 var(--read);color:var(--ink);background:var(--paper);border:0;border-radius:0;padding:9px 12px;display:block}#hand textarea::placeholder{color:color-mix(in srgb,var(--ink) 66%,var(--paper));opacity:1}
 #hand textarea:focus-visible,#hand select:focus-visible{outline:3px solid var(--c);outline-offset:2px}

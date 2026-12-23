@@ -141,7 +141,7 @@ func wearing(s game.State, id string) string { return cmp.Or(s.Wearing[id], art.
 // dressed is what an outfit is for.
 func dressed(o art.Outfit) string {
 	if o.Look == art.Usual {
-		return "dressed as usual"
+		return "in their usual clothes"
 	}
 	return "dressed " + cmp.Or(o.For, "in something else")
 }
@@ -151,23 +151,13 @@ func (t *Table) changed(to string, e game.Event) string {
 	var each []string
 	for i, name := range t.namesTo(to, e.Who) {
 		o, _ := t.Gallery.Outfit(e.Who[i], e.Look)
-		each = append(each, fmt.Sprintf("%s %s %s", subject(to, e.Who[i], name), e.Text, about(o)))
+		subject := name + " is"
+		if to == e.Who[i] {
+			subject = "You are"
+		}
+		each = append(each, subject+" now wearing "+cmp.Or(o.Clothes, "something else"))
 	}
 	return "[" + strings.Join(each, "; ") + "]"
-}
-
-func subject(to, id, name string) string {
-	if to == id {
-		return "You're now"
-	}
-	return name + " is now"
-}
-
-func about(o art.Outfit) string {
-	if o.Clothes == "" {
-		return ""
-	}
-	return "in " + o.Clothes
 }
 
 // clothes reminds somebody, as their turn starts, of anyone with them who isn't

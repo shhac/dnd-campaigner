@@ -43,7 +43,7 @@ export function hand() {
   if (!open) return void (drawn = '')
   box.style.setProperty('--c', whose().colour)
   $('#turn').style.setProperty('--c', whose().colour)
-  const wanted = [nudged, now.live.yours, way(), folded, ...world().stage.people].join(' ')
+  const wanted = [nudged, now.live.yours, way(), folded, wearing(), ...world().stage.people].join(' ')
   if (wanted === drawn) return
   const first = !drawn
   drawn = wanted
@@ -89,6 +89,8 @@ function tabs(doing) {
   }))
 }
 
+const wearing = () => world().people.get(now.game.as)?.look
+
 function details(doing) {
   const { checks, conflicts } = now.game.self || { checks: [], conflicts: [] }
   const signed = n => (n < 0 ? '−' + -n : '+' + n)
@@ -96,7 +98,7 @@ function details(doing) {
   if (doing === 'act') return [unseen(), face()]
   if (doing === 'try') return [choose('skill', 'With', checks.map(c => [c.name, `${c.name} ${signed(c.bonus)}`])), unseen(), face()]
   if (doing === 'torn') return [choose('over', 'Over', conflicts.map(c => [c, c]))]
-  if (doing === 'wear') return [choose('outfit', 'Into', now.game.self.outfits.map(o => [o.look, o.for ? o.for.replace(/^./, c => c.toUpperCase()) : 'Your usual clothes']))]
+  if (doing === 'wear') return [choose('outfit', 'Into', now.game.self.outfits.filter(o => o.look !== wearing()).map(o => [o.look, o.for ? o.for.replace(/^./, c => c.toUpperCase()) : 'Your usual clothes']))]
   return []
 }
 
