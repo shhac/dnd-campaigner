@@ -6,6 +6,9 @@ import (
 	"strings"
 )
 
+// NoParty is the problem of a campaign that has no characters yet.
+const NoParty = "party/ has nobody to play"
+
 // Problems lists what would stop this campaign being played well, or would let a
 // player read something they shouldn't.
 func (c *Campaign) Problems() []string {
@@ -16,12 +19,15 @@ func (c *Campaign) Problems() []string {
 		}
 	}
 	if len(c.Party) == 0 {
-		found = append(found, "party/ has nobody to play")
+		found = append(found, NoParty)
 	}
 	answers := map[string]string{}
 	for _, m := range c.Party {
 		if m.notes.Text == "" {
 			found = append(found, "party/"+m.ID+"/gm.md is missing or empty")
+		}
+		for _, skill := range m.Sheet.unscored {
+			found = append(found, fmt.Sprintf("party/%s/sheet.md lists %s without its total bonus, so it would roll as if untrained", m.ID, skill))
 		}
 		first := fold(m.Name)
 		if other, taken := answers[first]; taken {

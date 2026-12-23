@@ -123,10 +123,10 @@ type sealed struct {
 
 // Turn implements Seat. The turn belongs to the session's life rather than to
 // ctx, because ending the context a turn started with ends the whole session.
-func (s *sealed) Turn(ctx context.Context, text string) error {
+func (s *sealed) Turn(ctx context.Context, text string) (string, error) {
 	t, err := s.session.StartTurn(s.life, session.Input{Text: text})
 	if err != nil {
-		return err
+		return "", err
 	}
 	drained := make(chan struct{})
 	go func() {
@@ -141,12 +141,12 @@ func (s *sealed) Turn(ctx context.Context, text string) error {
 	}
 	<-drained
 	if err != nil {
-		return err
+		return "", err
 	}
 	if result.Status != "completed" {
-		return fmt.Errorf("the turn ended as %q", result.Status)
+		return "", fmt.Errorf("the turn ended as %q", result.Status)
 	}
-	return nil
+	return result.Text, nil
 }
 
 // interrupt stops a turn and waits until none of its tool calls can still land.

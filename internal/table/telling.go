@@ -147,9 +147,9 @@ func (t *Table) tell(to string, e game.Event) string {
 	case game.Speech:
 		return fmt.Sprintf("%s: “%s”", t.speaker(to, who, e), e.Text)
 	case game.Action:
-		return fmt.Sprintf("%s: %s", who+hidden(to, e), e.Text)
+		return t.deed(e, who) + hidden(to, e)
 	case game.Attempt:
-		return fmt.Sprintf("%s, trying something that might fail: %s", who+hidden(to, e), e.Text)
+		return t.deed(e, who) + hidden(to, e) + " [This might fail. How it goes isn't settled yet.]"
 	case game.Roll:
 		return fmt.Sprintf("[Roll] %s, %s", who, e.Text)
 	case game.Ruling:
@@ -167,6 +167,14 @@ func (t *Table) tell(to string, e game.Event) string {
 		return "[" + e.Text + "]"
 	}
 	return "" // sessions and arrivals are shown by what they change
+}
+
+// deed is something done, saying who did it if the words don't.
+func (t *Table) deed(e game.Event, who string) string {
+	if c, ok := t.Campaign.Character(e.Actor); ok && c.Mentioned(e.Text) {
+		return e.Text
+	}
+	return who + ": " + e.Text
 }
 
 func (t *Table) speaker(to, who string, e game.Event) string {
@@ -193,7 +201,7 @@ func hidden(to string, e game.Event) string {
 	if len(e.SeenBy) > 2 || (to != game.GM && to != e.Actor) {
 		return ""
 	}
-	return " (nobody else sees this)"
+	return " [Nobody else sees this.]"
 }
 
 // gmBriefing is what the GM needs to run the next moment.

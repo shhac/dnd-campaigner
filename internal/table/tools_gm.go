@@ -63,7 +63,7 @@ type (
 )
 
 func (t *Table) gmTools() []seat.Tool {
-	to := seat.Maybe(seat.List("to", "Which party members perceive this. Leave out only when the whole party is in one place and all of them would."))
+	to := seat.List("to", "Who perceives this: the names of party members, or \"everyone\". If it's said quietly, or only some are close enough or sharp enough to catch it, name them.")
 	seenBy := seat.Maybe(seat.List("seen_by", "Other party members who would see the roll. The one rolling always does."))
 	return []seat.Tool{
 		seat.NewTool("narrate", "Describe what the party perceives.",
@@ -165,16 +165,23 @@ func (t *Table) member(name string) (campaign.Character, error) {
 	return c, nil
 }
 
-// audience is who perceives something. While the party is split it must be
-// spelt out, so that nothing carries to another room by default.
+// everyone is how the GM says that the whole party perceives something. It has
+// to be said: given a default, a GM describes a murmur and lets the room hear.
+const everyone = "everyone"
+
+// audience is who perceives something. "Everyone" isn't an answer while the
+// party is split, so that nothing carries to another room.
 func (t *Table) audience(to []string) ([]string, error) {
-	if len(to) > 0 {
+	if len(to) == 0 {
+		return nil, seat.Refuse("Say who perceives this in to.")
+	}
+	if !slices.ContainsFunc(to, func(name string) bool { return strings.EqualFold(name, everyone) }) {
 		ids, err := t.party(to)
 		return withGM(ids), err
 	}
 	s := t.state()
 	if !s.Together() {
-		return nil, seat.Refuse("The party is split up, so say who perceives this in to.")
+		return nil, seat.Refuse("The party is split up, so name who perceives this.")
 	}
 	return withGM(s.Present()), nil
 }

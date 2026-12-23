@@ -98,13 +98,13 @@ func whispered(company, me string) string {
 
 func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 	const everyone, below = "GVDLO", "GDLO"
-	split, above := false, "GV"
+	split, above, all := false, "GV", []string{"everyone"}
 	fake := newFake(t, nil)
 	fake.play = func(who string, turn int, told string, use call) error {
 		say := func(label, to string) string { return fmt.Sprintf("<<%s%d=%s>>", label, turn, to) }
 		if strings.Contains(told, "The session is over") {
 			if who == game.GM {
-				use("narrate", m{"text": say("late", "")})
+				use("narrate", m{"text": say("late", ""), "to": all})
 				use("note", m{"text": say("note", "G")})
 				return nil
 			}
@@ -138,9 +138,10 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		use("read", m{"file": "story-arcs/act-2.md"})
 		switch turn {
 		case 1:
-			use("narrate", m{"text": say("opening", everyone)})
+			use("narrate", m{"text": say("opening", everyone), "to": all})
 			use("narrate", m{"text": say("noticed", "GO"), "to": []string{"Ossara"}})
-			use("speak_as", m{"as": "Currodze", "text": say("npc", everyone)})
+			use("narrate", m{"text": say("unaddressed", "")})
+			use("speak_as", m{"as": "Currodze", "text": say("npc", everyone), "to": all})
 			use("hand_over", m{"turns": []m{
 				{"who": "Verdakho", "prompt": say("ask-v", "GV"), "decision": true},
 				{"who": "Drakkenne", "prompt": say("ask-d", "GD"), "decision": false},
@@ -150,7 +151,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		case 2:
 			use("move", m{"who": []string{"Verdakho"}, "place": "<<tower=GVT>>"})
 			split = true
-			use("narrate", m{"text": say("nowhere", "")})
+			use("narrate", m{"text": say("nowhere", ""), "to": all})
 			use("narrate", m{"text": say("above", above), "to": []string{"Verdakho"}})
 			use("roll", m{"dice": "1d6", "for": say("damage", "GV"), "seen_by": []string{"Verdakho"}})
 			use("end_beat", m{"summary": say("summary", "G")})

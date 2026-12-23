@@ -183,8 +183,11 @@ func (c *Campaign) ForPlayer(id string) []Doc {
 	if !ok {
 		return nil
 	}
-	return append(c.under("common/"), m.sheet)
+	return append(c.Common(), m.sheet)
 }
+
+// Common is what everyone at the table may read.
+func (c *Campaign) Common() []Doc { return c.under("common/") }
 
 // Appearance is what anyone present can see of a character.
 func (c *Campaign) Appearance(id string) Doc {
@@ -194,7 +197,7 @@ func (c *Campaign) Appearance(id string) Doc {
 
 // ForGM is what the Game Master always has to hand for this party.
 func (c *Campaign) ForGM(present []string, act int) []Doc {
-	docs := c.under("common/")
+	docs := c.Common()
 	for _, p := range []string{"gm/overview.md", "gm/opening.md", "gm/style.md", "gm/story-arcs/UNLOCK.md", fmt.Sprintf("gm/story-arcs/act-%d.md", act)} {
 		if d, ok := c.doc(p); ok {
 			docs = append(docs, d)

@@ -17,6 +17,8 @@ type Sheet struct {
 	Saves     map[string]int
 	Skills    map[string]int // listed bonuses, by lower-case skill
 	Conflicts []Conflict
+
+	unscored []string // skills listed without a bonus
 }
 
 // Conflict is one row of the Inner Conflict table: a d20 that settles what a
@@ -156,6 +158,12 @@ func ParseSheet(text string) (Sheet, error) {
 			name := strings.ToLower(m[1])
 			bonus, _ := strconv.Atoi(m[2])
 			s.Skills[name] = max(bonus, valueOr(s.Skills, name, bonus))
+			continue
+		}
+		name := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(line), "- "))
+		bare, _, _ := strings.Cut(name, " (")
+		if _, known := skillAbility[strings.ToLower(bare)]; known {
+			s.unscored = append(s.unscored, bare)
 		}
 	}
 	conflicts, err := parseConflicts(section(text, "Inner Conflict"))

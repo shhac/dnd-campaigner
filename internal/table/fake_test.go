@@ -70,15 +70,15 @@ func (s *fakeSeat) give(text string) { s.f.given[s.who].WriteString(text + "\n")
 
 // Turn behaves as if the conversation had just been compacted every time, so the
 // context is given again at every possible point.
-func (s *fakeSeat) Turn(ctx context.Context, text string) error {
+func (s *fakeSeat) Turn(ctx context.Context, text string) (string, error) {
 	background, err := s.spec.Context()
 	if err != nil {
-		return err
+		return "", err
 	}
 	s.give(background)
 	s.give(text)
 	s.f.turns[s.who]++
-	return s.f.play(s.who, s.f.turns[s.who], text, func(name string, arguments any) string {
+	return "", s.f.play(s.who, s.f.turns[s.who], text, func(name string, arguments any) string {
 		raw, _ := json.Marshal(arguments)
 		for _, tool := range s.spec.Tools {
 			if tool.Name == name {

@@ -23,8 +23,9 @@ type Spec struct {
 
 // Seat is one open session.
 type Seat interface {
-	// Turn sends text and waits until the model has finished with it.
-	Turn(ctx context.Context, text string) error
+	// Turn sends text, waits until the model has finished with it, and returns
+	// what it wrote outside its tools.
+	Turn(ctx context.Context, text string) (string, error)
 	Close()
 }
 

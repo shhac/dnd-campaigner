@@ -50,7 +50,7 @@ func TestTheGMMustSettleWhatPlayersTry(t *testing.T) {
 			}
 			use("end_beat", m{"summary": "Done."})
 			use("hand_over", handTo("Lasinne"))
-			refusals = append(refusals, use("narrate", m{"text": "And another thing."}))
+			refusals = append(refusals, use("narrate", m{"text": "And another thing.", "to": []string{"everyone"}}))
 		}
 		return nil
 	})

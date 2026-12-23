@@ -38,6 +38,9 @@ func (p printer) line(e game.Event) string {
 		}
 		return fmt.Sprintf("%s%s: “%s”", p.only(e), who, e.Text)
 	case game.Action, game.Attempt:
+		if c, ok := p.campaign.Character(e.Actor); ok && c.Mentioned(e.Text) {
+			return p.only(e) + e.Text
+		}
 		return fmt.Sprintf("%s%s: %s", p.only(e), who, e.Text)
 	case game.Roll:
 		return fmt.Sprintf("  [%s, %s]", who, e.Text)

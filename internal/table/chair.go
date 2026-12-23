@@ -87,7 +87,7 @@ func (t *Table) Specs() map[string]seat.Spec {
 func (c *chair) turn(ctx context.Context, ask string) error {
 	parts := []string{c.table.news(c.id, c.told), ask}
 	message := strings.TrimSpace(strings.Join(parts, "\n\n"))
-	err := c.seat.Turn(ctx, message)
+	_, err := c.seat.Turn(ctx, message) // at the table, words outside a tool go nowhere
 	c.told = len(c.table.Log.Events())
 	return err
 }
