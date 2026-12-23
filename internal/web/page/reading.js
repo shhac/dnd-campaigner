@@ -97,18 +97,26 @@ function cut(text, from, size) {
   return space > from ? space : from + size
 }
 
-function breaks(text, size) {
+function breaks(text, size, most) {
   const ends = []
   let from = 0, to = 0
   for (const { segment, index } of sentences.segment(text)) {
     if (to > from && index + segment.trimEnd().length - from > size) { ends.push(to); from = to }
     to = index + segment.length
-    while (to - from > size * 1.7) { from = cut(text, from, size); ends.push(from) }
+    while (to - from > most) { from = cut(text, from, size); ends.push(from) }
   }
   return [...ends, text.length]
 }
 
-export const parts = l => breaks(plain(l), kind(l).room || Infinity)
+// A small screen has less space above people's heads, and a bubble that is too
+// tall hides the face of whoever is talking.
+const small = matchMedia('(max-width:860px),(max-height:500px)')
+export function parts(l) {
+  const { room = Infinity, boxed } = kind(l)
+  if (!small.matches || room === Infinity) return breaks(plain(l), room, room * 1.7)
+  const size = boxed ? 220 : 115
+  return breaks(plain(l), size, size * 1.25)
+}
 // range is which letters of a line are being shown.
 export function range(l) {
   const ends = parts(l)

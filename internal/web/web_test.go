@@ -260,3 +260,21 @@ func TestTheOpeningIsCalledByItsOwnName(t *testing.T) {
 		t.Errorf("without a picture, places are called %q", got)
 	}
 }
+
+func TestCaptionsStayShort(t *testing.T) {
+	beat := game.Event{Kind: game.Beat, Actor: game.GM}
+	s := open(t, "the-rot-beneath", game.Event{Kind: game.Session},
+		game.Event{Kind: game.Move, Actor: game.GM, Who: []string{"corwin-voss", "tilda-brannock"}, Place: "a yard", SeenBy: []string{"corwin-voss"}},
+		game.Event{Kind: game.Move, Actor: game.GM, Who: []string{"corwin-voss", "tilda-brannock", "gideon-harrowmoor", "seraphine-duskhollow", "cast/osmer-pell", "cast/lysara-vendrath"}, Place: "a yard", SeenBy: []string{"corwin-voss"}},
+		beat, beat, game.Event{Kind: game.Session, Closed: true})
+	lines := through(s, "").catchUp()
+	if few := lines[1].FromName; few != "Corwin, Tilda" {
+		t.Errorf("two people moving are called %q", few)
+	}
+	if many := lines[2].FromName; many != "Corwin, Tilda, Gideon, Seraphine and 2 others" {
+		t.Errorf("a crowd moving is called %q", many)
+	}
+	if end := lines[len(lines)-1]; end.Scene != 2 {
+		t.Errorf("after two scenes, the session ends in scene %d", end.Scene)
+	}
+}

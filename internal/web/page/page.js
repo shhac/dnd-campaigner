@@ -222,7 +222,11 @@ addEventListener('keydown', e => {
   else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); pressed($('#play')) }
   else if (/^[1-9]$/.test(e.key)) $('#party').children[e.key - 1]?.click()
 })
-addEventListener('resize', () => now.game && render())
+addEventListener('resize', () => {
+  if (!current()) return
+  now.part = Math.min(now.part, lastPart(current())) // a turned phone breaks lines elsewhere
+  render()
+})
 document.addEventListener('visibilitychange', () => now.game && carryOn())
 menu()
 wake()

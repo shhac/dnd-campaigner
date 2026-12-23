@@ -1,6 +1,7 @@
 package web
 
 import (
+	"fmt"
 	"regexp"
 	"slices"
 	"strings"
@@ -24,7 +25,7 @@ func (v *view) word(e game.Event, line *Line) {
 		line.Roll = &Roll{What: e.RolledFor(), Dice: e.Roll.Dice, Kept: e.Roll.Kept, Modifier: e.Roll.Modifier, Total: e.Roll.Total, Sides: e.Roll.Sides()}
 		line.Text = nil
 	case game.Move:
-		line.From, line.FromName, line.Text = "", v.names(e.Who), nil
+		line.From, line.FromName, line.Text = "", v.crowd(e.Who), nil
 		line.How = game.NowAt(e.Place)
 		if name := v.placeName(e.Place); name != "" {
 			line.How = game.NowAt(name)
@@ -33,7 +34,7 @@ func (v *view) word(e game.Event, line *Line) {
 	case game.Session:
 		line.From, line.FromName, line.How, line.Text = "", "", "The session begins", nil
 		if e.Closed {
-			line.How = "The session ends"
+			line.How, line.Scene = "The session ends", v.state.Beats
 		}
 		return
 	case game.Beat:
@@ -145,6 +146,15 @@ func (v *view) names(ids []string) string {
 		all = append(all, v.name(id))
 	}
 	return strings.Join(all, ", ")
+}
+
+// crowd names the first few of a crowd and counts the rest, for a caption.
+func (v *view) crowd(ids []string) string {
+	const most = 4
+	if len(ids) <= most+1 {
+		return v.names(ids)
+	}
+	return fmt.Sprintf("%s and %d others", v.names(ids[:most]), len(ids)-most)
 }
 
 // Span is a stretch of text. One with a person in it is their name, and a

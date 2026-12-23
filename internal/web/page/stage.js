@@ -98,7 +98,7 @@ function bubble(l) {
   return el('div', { className: 'body' }, quoted && now.part === 0 ? '“' : '', ...words(l, ...range(l)), quoted && now.part === last ? '”' : '')
 }
 
-const under = e => e.offsetTop + e.offsetHeight + 34
+const under = e => e.offsetTop + e.offsetHeight + Math.min(34, innerHeight * .06)
 
 export function say(l) {
   const box = $('#say'), count = parts(l).length, who = figureOf(l.from)

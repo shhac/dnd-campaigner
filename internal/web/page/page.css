@@ -128,7 +128,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-
 #sheet h3{font:800 21px/1 var(--head);margin:22px 0 6px}#sheet p{white-space:pre-line;margin:0}
 #sheet ul{list-style:none;padding:0;margin:0;font:600 17px/1.7 var(--head)}#sheet li{display:flex;justify-content:space-between;border-bottom:1px solid color-mix(in srgb,var(--paper) 18%,var(--ink));text-transform:capitalize}
 
-@media(max-height:780px){:root{--tall:min(48vh,70vw)}#where{top:10px}#where b{font-size:25px}#say .body{font-size:22px}}
+@media(max-height:900px){:root{--tall:min(48vh,70vw)}}
+@media(max-height:780px){:root{--tall:min(46vh,70vw)}#where{top:10px}#where b{font-size:25px}#say .body{font-size:22px}}
 @media(max-width:1279px){.card small{display:none}}
 @media(min-width:861px) and (max-width:1279px){#party{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.many#party{grid-template-columns:repeat(4,minmax(0,1fr))}.card{height:46px;max-width:none;grid-template-columns:42px 1fr}.card .face{font-size:22px}.card:hover,.card.live{translate:0 -3px}}
 @media(max-width:860px){:root{--foot:180px;--tall:min(40vh,66vw)}
@@ -137,5 +138,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-
  #keys{min-height:48px;justify-content:center;gap:5px}#keys button{padding:0 9px;font-size:14px}#keys #play{min-width:62px}#keys #speed,#keys #cog{width:46px}
  #where{max-width:88vw}#where #crowd{display:none}#where b{font-size:23px}#eyes{left:12px;right:12px;top:92px;max-width:none;flex-wrap:nowrap;justify-content:start;overflow-x:auto}#eyes button{flex:none}
  .who.deaf{opacity:0}#say .body{font-size:20px;padding:26px 24px 20px}#say .tag{font-size:18px}#say:not(.plate) .body{min-width:min(280px,78vw)}#say.told .body,#say.journal .body{font-size:19px}}
+@media(max-width:860px) and (max-height:720px){:root{--tall:min(27vh,60vw)}}
+/* a phone on its side */
+@media(max-height:500px){:root{--foot:56px;--tall:44vh}
+ #where{top:6px;max-width:40vw;padding:6px 26px 7px 34px}#where b{font-size:18px}#where span{font-size:13px}#where #crowd{display:none}
+ #eyes{left:auto;right:10px;top:6px;max-width:56vw;flex-wrap:nowrap;justify-content:start;overflow-x:auto;gap:4px;font-size:14px}#eyes button{flex:none;min-height:36px;padding:0 10px}
+ #foot{flex-direction:row;align-items:end;justify-content:space-between;gap:10px;padding:0 10px 5px}#keys{min-height:46px;gap:5px}#keys button{min-height:44px;padding:0 10px;font-size:14px}#keys #play{min-width:62px}#keys #speed,#keys #cog{width:46px}
+ #party,.many#party{display:flex;flex:none;gap:5px}.card,.many .card{width:46px;height:46px;grid-template-columns:46px;border-bottom-width:4px}.many .card .face{display:grid;font-size:20px}.card .is,.card.away{display:none}.card:hover,.card.live{translate:0 -4px}
+ #say .body{font-size:18px;padding:18px 20px 12px}#say.action .body,#say.attempt .body,#say.inner .body{font-size:18px;line-height:1.28}#say.told .body,#say.journal .body{font-size:17px;line-height:1.3}#say.plate .body{font-size:24px}#say .tag{font-size:15px;top:-13px}#say .tag b,#say .tag span{padding:5px 10px 6px}#say .more{font-size:14px;padding:4px 9px 5px}
+ #dice .sum{font-size:24px;gap:8px}#dice .sum small{font-size:17px}#dice .die,#dice .die.d6{width:54px;height:54px;font-size:25px}}
 @media(pointer:coarse){button{touch-action:manipulation}#back,#next{min-width:48px}#options p{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
