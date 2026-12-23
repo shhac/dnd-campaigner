@@ -147,7 +147,7 @@ Hard constraints:
 Intent: %s
 `
 
-const backdrop = `Scene/backdrop: perfectly flat, uniform pure green #00FF00 everywhere outside the outline. No shadow, gradient, texture or green light on the figure. Any green clothing is a dull, dark or greyish green, far from the backdrop's.
+const backdrop = `Scene/backdrop: perfectly flat, uniform pure green #00FF00 everywhere outside the outline. No shadow, gradient, texture or green light on the figure. Green clothing is still plainly green, but deep and muted: bottle, olive or sea green, never bright.
 Text (verbatim): none
 `
 
@@ -165,9 +165,21 @@ Composition/framing: portrait 2:3, one person from mid-thigh up, three-quarter v
 ` + backdrop + `Subject, exactly as described and nothing special added: ` + art.Describe(shows) + `.
 Pose: relaxed and natural for who they are, hands and waist in view, facing slightly to one side.
 Colour: the main clothing colour must be plain to see at a glance, even when the picture is tiny.
-Constraints: fully and plainly dressed. The person's sex and age must be clear at a glance from face and figure.
+Constraints: fully and plainly dressed. ` + glance(shows["kind"]) + ` Their age must be clear at a glance too.
 Avoid: text, readable symbols, logos, watermark, extra people, extra limbs, glamour posing, cropped head or hands, a hand or strap showing through or in front of a worn shield.
 ` + ending
+}
+
+// glance is what a stranger must be able to tell at once. Left to itself, a
+// drawing of a strong or plainly dressed woman often reads as a man.
+func glance(kind string) string {
+	switch {
+	case strings.HasSuffix(kind, " woman"):
+		return "She reads as a woman at first glance, in face, neck and figure, however strong, old or plainly dressed she is."
+	case strings.HasSuffix(kind, " man"):
+		return "He reads as a man at first glance, in face, neck and figure."
+	}
+	return "They are androgynous on purpose: face and figure read as neither man nor woman."
 }
 
 func changed(mood string) string {
