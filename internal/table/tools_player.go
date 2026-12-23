@@ -103,7 +103,7 @@ func (t *Table) sayTool(id string) seat.Tool {
 
 func (t *Table) actTool(id, about string) seat.Tool {
 	return seat.NewTool("act", about,
-		seat.Object(seat.Text("text", "What your character does."), hiddenFlag(), moodField()),
+		seat.Object(seat.Text("text", "What your character does, as a full sentence that names them."), hiddenFlag(), moodField()),
 		during(t, id, playing, func(now *turn, a actArgs) (string, error) { return t.act(now, id, a) }))
 }
 

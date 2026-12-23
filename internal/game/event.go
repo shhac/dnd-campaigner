@@ -15,6 +15,9 @@ import (
 // folder names, which are never this.
 const GM = "gm"
 
+// OpeningPlace is where the party is until the GM moves someone.
+const OpeningPlace = "where the story opens"
+
 // castPrefix marks someone outside the party. No folder's name has a slash in it.
 const castPrefix = "cast/"
 

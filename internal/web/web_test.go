@@ -226,3 +226,25 @@ func TestEveryCampaignHasALookThatCanBeRead(t *testing.T) {
 		t.Error("two unlike campaigns look alike")
 	}
 }
+
+func TestTheOpeningIsCalledByItsOwnName(t *testing.T) {
+	arrival := game.Event{Kind: game.Arrival, Who: []string{"corwin-voss", "tilda-brannock"}, Place: game.OpeningPlace, SeenBy: []string{"corwin-voss", "tilda-brannock"}}
+	speech := game.Event{Kind: game.Speech, Actor: "corwin-voss", Text: "Evening.", SeenBy: arrival.SeenBy}
+	move := game.Event{Kind: game.Move, Actor: game.GM, Who: arrival.Who, Place: "a doorway", SeenBy: arrival.SeenBy}
+	shown := func(s *Server) (all []string) {
+		for _, l := range through(s, "").catchUp() {
+			if l.Stage != nil {
+				all = append(all, l.Stage.Place)
+			}
+		}
+		return all
+	}
+	s := open(t, "the-rot-beneath", arrival, speech, move, speech)
+	if got := shown(s); !slices.Equal(got, []string{"The Back Booth", "a doorway"}) {
+		t.Errorf("places are called %q", got)
+	}
+	s.look.gallery = art.Gallery{}
+	if got := shown(s); !slices.Equal(got, []string{"", "a doorway"}) {
+		t.Errorf("without a picture, places are called %q", got)
+	}
+}

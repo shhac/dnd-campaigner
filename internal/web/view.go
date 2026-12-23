@@ -150,7 +150,7 @@ func (v *view) take(e game.Event) {
 	line.Met = append(line.Met, v.meetStage()...)
 	if v.told == nil || v.told.Place != v.stage.Place || v.told.Picture != v.stage.Picture || !slices.Equal(v.told.People, v.stage.People) {
 		now := v.stage
-		v.told, line.Stage = &now, &Stage{Place: now.Place, Picture: now.Picture, People: v.handles(now.People)}
+		v.told, line.Stage = &now, &Stage{Place: v.placeName(now.Place), Picture: now.Picture, People: v.handles(now.People)}
 	}
 	v.word(e, &line)
 	line.N = len(v.lines) + 1
@@ -336,6 +336,16 @@ func (v *view) backdrop(place string) string {
 	handle := v.look.handle(file)
 	v.backdrops[handle] = file
 	return handle
+}
+
+// placeName is what to call a place on the page. The party starts somewhere that
+// play has no name for, but the campaign's picture of it may.
+func (v *view) placeName(place string) string {
+	if place != game.OpeningPlace {
+		return place
+	}
+	opening, _, _ := v.look.gallery.Shown(place, game.Look{})
+	return opening.Name
 }
 
 // focus is whoever's place an event happens in, for someone watching the table.

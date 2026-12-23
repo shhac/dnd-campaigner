@@ -19,8 +19,6 @@ import (
 )
 
 const (
-	// openingPlace is where the party is until the GM moves someone.
-	openingPlace = "where the story opens"
 	// maxRounds is how many times play goes round before a scene is closed for
 	// the GM.
 	maxRounds = 6
@@ -154,7 +152,7 @@ func (t *Table) begin() error {
 	if len(s.Places) > 0 {
 		return nil
 	}
-	_, err := t.Log.Record(game.Event{Kind: game.Arrival, Who: present, Place: openingPlace, SeenBy: withGM(present)})
+	_, err := t.Log.Record(game.Event{Kind: game.Arrival, Who: present, Place: game.OpeningPlace, SeenBy: withGM(present)})
 	return err
 }
 

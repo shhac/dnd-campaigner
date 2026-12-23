@@ -20,8 +20,8 @@ func TestEveryDrawnCampaignOpensOnAPicture(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if _, _, ok := gallery.Shown(openingPlace, game.Look{}); !ok {
-				t.Errorf("nothing is shown for %q: one place.json should list it under called", openingPlace)
+			if _, _, ok := gallery.Shown(game.OpeningPlace, game.Look{}); !ok {
+				t.Errorf("nothing is shown for %q: one place.json should list it under called", game.OpeningPlace)
 			}
 		})
 	}
