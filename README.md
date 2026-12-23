@@ -6,24 +6,61 @@ Play a D&D campaign where the Game Master and the rest of the party are AIs, and
 
 ## Play
 
-You need Go and a signed-in [Claude Code](https://claude.com/claude-code). A session is many model turns: two scenes with a party of four took about eight minutes.
+You need Go and a signed-in [Claude Code](https://claude.com/claude-code). Playing counts towards your Claude usage.
 
 ```
-go build -o bin/campaigner ./cmd/campaigner
+go build -o bin/campaigner ./cmd/campaigner   # again after each update
 
-bin/campaigner play the-ember-tithe      # start a game and play its first session
-bin/campaigner continue                  # play the next session, or finish one that was stopped
-bin/campaigner games                     # list saved games
-bin/campaigner show --as Lasinne         # read a game back as one character knows it
+bin/campaigner play the-ember-tithe           # start a game and play its first session
+bin/campaigner continue                       # play the newest game's next session
 ```
 
-Each session has its own settings, kept until you change them:
+`play` takes a campaign's folder name: `the-dimming`, `the-ember-tithe`, `the-gilded-accord`, `the-rot-beneath`, `the-starving-reach` or `the-vault-of-echoes`. [campaigns/](campaigns/README.md) says what each is about.
+
+For now you watch: the AIs play everyone. A scene takes roughly 5 to 10 minutes, and a session is four unless you say otherwise, so try `--beats 1` first.
+
+**Stop at any time with Ctrl-C.** Everything so far is saved, and `continue` picks up where it stopped. Each `play` starts a separate game, so with several on the go, name the one you want:
+
+```
+bin/campaigner games                                    # list saved games, newest first
+bin/campaigner continue the-ember-tithe-2026-12-23-2
+```
+
+### What you see
+
+Each block says who it came from and who noticed. Speech is in quotes and actions are in italics. Each party member has a colour, and everyone outside the party shares another.
+
+```
+the innkeeper → everyone
+  “We're shut.”
+
+Lasinne → Ossara · quietly
+  “She's afraid.”
+
+Verdakho → nobody else
+  Verdakho tries the back door.
+  ⚄ stealth: 1d20+5 rolled [9], total 14
+```
+
+To read a game back, which uses no model:
+
+```
+bin/campaigner show                  # the newest game, or name one
+bin/campaigner show --as Lasinne     # only what Lasinne knows, journal included
+bin/campaigner show --reveal         # everything, secrets too
+```
+
+Colour is left out when the output goes to a file, or when `NO_COLOR` is set.
+
+### Settings
+
+Give these to `play` or `continue`. All but `--reveal` are saved with the game until you change them.
 
 | Flag | Does |
 |---|---|
-| `--beats 4` | how many scenes to play |
+| `--beats 4` | how many scenes to play this session |
 | `--fade-to-black=false` | stops cutting away from intimate scenes. On by default |
-| `--act 2` | lets the Game Master read the campaign's secrets up to that act |
+| `--act 2` | lets the Game Master read the campaign's secrets up to that act. Starts at 1, and only you can raise it |
 | `--gm`, `--players`, `--npcs` | which model plays the Game Master, the party, and everyone else. `claude:opus`, `claude:opus` and `claude:sonnet` unless you say |
 | `--model Lasinne=claude:sonnet` | a different model for one person, in the party or with a page in `cast/`. Repeat it for more |
 | `--reveal` | also prints journals, private rolls and the Game Master's notes. **Spoilers** |
@@ -35,10 +72,11 @@ Games are saved outside this folder, in `~/.local/state/app.paulie.dnd-campaigne
 ```
 bin/campaigner new campaign the-last-ferry "three strangers miss the last boat"
 bin/campaigner new character the-last-ferry
-bin/campaigner check
+bin/campaigner check                     # look for mistakes in every campaign
+bin/campaigner play the-last-ferry
 ```
 
-Each is a conversation with a designer that asks, proposes, then writes the files. A second reader, given only the pages players see, looks for spoilers. Nothing reaches `campaigns/` until the files pass the checks and you say yes.
+Each `new` is a conversation with a designer that asks, proposes, then writes the files. A second reader, given only the pages the party would see, looks for spoilers. Nothing reaches `campaigns/` until the files pass the checks and you say yes. If you leave early, the same command picks up the draft.
 
 [campaigns/](campaigns/README.md) has the campaigns, and explains how they're laid out. Mind the spoilers.
 

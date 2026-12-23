@@ -23,7 +23,7 @@ func newCommand() *cobra.Command {
 		designCommand(design.Campaign, "campaign FOLDER [IDEA...]", "Design a new campaign",
 			"Design a new campaign in conversation. FOLDER names it, such as the-ember-tithe."),
 		designCommand(design.Character, "character CAMPAIGN [IDEA...]", "Add a character to a campaign",
-			"Design a party member, or someone the Game Master plays, for a campaign that exists."),
+			"Design a party member, or someone else in the world, for a campaign that exists."),
 	)
 	return cmd
 }

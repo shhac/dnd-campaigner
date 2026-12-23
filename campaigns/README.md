@@ -43,11 +43,13 @@ Make new ones with `campaigner new campaign` and `campaigner new character`, and
 
 ## The campaigns
 
-| Campaign | Characters | In a line |
-|---|---|---|
-| The Dimming | 4 | A dying investigator's compass, on a world slowly forgetting itself |
-| The Ember Tithe | 9, usually 3 to 5 at once | Dark romance horror among the survivors of a conquered kingdom. Mature themes |
-| The Gilded Accord | 4 | Rival factions' operatives share one murder investigation and a thirty-day clock |
-| The Rot Beneath | 4 | Goods and people are hollowing out in Baldur's Gate's Lower City |
-| The Starving Reach | 4 | Forty soldiers followed a hum into the tundra and didn't come back |
-| The Vault of Echoes | 4 | Four strangers in debt, one impossible vault, in a city where contracts bind by magic |
+Start one from the repo's root with `bin/campaigner play` and its folder name. [The main README](../README.md#play) has the rest.
+
+| Campaign | Folder | Characters | In a line |
+|---|---|---|---|
+| The Dimming | `the-dimming` | 4 | A dying investigator's compass, on a world slowly forgetting itself |
+| The Ember Tithe | `the-ember-tithe` | 9, usually 3 to 5 at once | Dark romance horror among the survivors of a conquered kingdom. Mature themes |
+| The Gilded Accord | `the-gilded-accord` | 4 | Rival factions' operatives share one murder investigation and a thirty-day clock |
+| The Rot Beneath | `the-rot-beneath` | 4 | Goods and people are hollowing out in Baldur's Gate's Lower City |
+| The Starving Reach | `the-starving-reach` | 4 | Forty soldiers followed a hum into the tundra and didn't come back |
+| The Vault of Echoes | `the-vault-of-echoes` | 4 | Four strangers in debt, one impossible vault, in a city where contracts bind by magic |

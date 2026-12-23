@@ -247,7 +247,7 @@ func (d *designer) done(ctx context.Context, a doneArgs) (string, error) {
 }
 
 // visible is what a player would be given from the draft: what the party shares, and
-// each new character's own sheet. Someone the GM plays has nothing to look at.
+// each new character's own sheet. People outside the party aren't in it.
 func (d *designer) visible(design *campaign.Campaign) string {
 	files, _ := d.desk.files()
 	drafted := strings.Join(files, "\n")

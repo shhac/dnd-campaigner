@@ -28,6 +28,6 @@ The game does arithmetic with the sheet, so keep the shape of Ability Scores, Sa
 
 Someone who has read only `common/` and the new sheet should be asked what they suspect is really going on. If they name something the character is meant to discover, fix the file that told them.
 
-## People the GM plays
+## People outside the party
 
 Settle their role, what they want, what they fear, how they speak, and what they know. An NPC has a player of their own, so split them by who may know what. Write `cast/{kebab-name}.md` from `campaign-templates/cast.md`: all that whoever plays them is given, so nothing they don't know. Write `gm/npcs/{kebab-name}.md` from `campaign-templates/npc.md` for the rest. Skip the stat block unless a fight is likely.
