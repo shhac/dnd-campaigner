@@ -1,0 +1,25 @@
+{
+  "who": "09",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Eyes closed, head bowed, both hands holding the jar at her heart.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "medium height, solid",
+    "hair": "very long black plait streaked with grey",
+    "skin": "warm brown",
+    "clothes": "white linen robe, broad sunflower-yellow stole",
+    "carrying": "a clay jar and a bundle of bandages",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.48,
+    "top": 0.043
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

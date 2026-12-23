@@ -6,6 +6,8 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -25,8 +27,15 @@ func TestEveryPictureInTheRepoIsTaggedAndUpToDate(t *testing.T) {
 			t.Error(err)
 		}
 		for name, p := range g.pictures {
-			if want := strings.TrimPrefix(strings.TrimPrefix(name, "party/"), "cast/"); want != strings.Join([]string{p.Who, p.Look, p.Mood}, "/") {
+			if _, want, _ := strings.Cut(name, "/"); want != strings.Join([]string{p.Who, p.Look, p.Mood}, "/") {
 				t.Errorf("%s is tagged as %s, %s, %s", name, p.Who, p.Look, p.Mood)
+			}
+			if p.Head.X <= 0 || p.Head.X >= 1 {
+				t.Errorf("%s doesn't say where the head is", name)
+			}
+			if strings.HasPrefix(name, extras) {
+				nobody(t, name, p)
+				continue
 			}
 			text, err := fs.ReadFile(os.DirFS(dir), p.Made.From)
 			if err != nil {
@@ -35,16 +44,26 @@ func TestEveryPictureInTheRepoIsTaggedAndUpToDate(t *testing.T) {
 			if sum := fmt.Sprintf("%x", sha256.Sum256(text)); sum != p.Made.SHA256 {
 				t.Errorf("%s has changed since %s was drawn from it. Its sum is now %s", p.Made.From, name, sum)
 			}
-			if p.Head.X <= 0 || p.Head.X >= 1 {
-				t.Errorf("%s doesn't say where the head is", name)
-			}
 		}
+	}
+}
+
+// nobody checks that an extra is only a face, and can be found by it.
+func nobody(t *testing.T, name string, p Picture) {
+	t.Helper()
+	if _, err := strconv.Atoi(p.Who); err != nil || p.Made.From != "" {
+		t.Errorf("%s says who somebody is", name)
+	}
+	kind := p.Shows["kind"]
+	i := strings.LastIndex(kind, " ")
+	if i < 0 || !slices.Contains(Sexes, kind[i+1:]) || !slices.Contains(Ages, p.Shows["age"]) {
+		t.Errorf("nobody would find %s: it's tagged as %q, %q", name, kind, p.Shows["age"])
 	}
 }
 
 func TestEverythingDrawnKeepsItsReference(t *testing.T) {
 	var folders []string
-	for _, pattern := range []string{"party/*/usual", "cast/*/usual", "places/*/place.json"} {
+	for _, pattern := range []string{"party/*/usual", "cast/*/usual", "extras/*/usual", "places/*/place.json"} {
 		found, err := filepath.Glob(filepath.Join("..", "..", "campaigns", "*", "art", filepath.FromSlash(pattern)))
 		if err != nil || len(found) == 0 {
 			t.Fatalf("nothing found for %s, %v", pattern, err)

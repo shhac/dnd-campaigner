@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Brows tilted up, mouth trembling, bowl clutched to her chest with both arms.",
+  "shows": {
+    "kind": "human woman",
+    "age": "old",
+    "build": "soft, round-shouldered",
+    "hair": "fluffy white, under a cap",
+    "skin": "fair, pink, lined",
+    "clothes": "pale duck-egg blue dress, white bib apron and cap, grey shawl",
+    "carrying": "a wooden bowl and spoon",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.527,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

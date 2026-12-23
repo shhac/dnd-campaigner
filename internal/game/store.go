@@ -21,6 +21,8 @@ type Settings struct {
 	Beats int `json:"beats"`
 	// Act is the furthest act the GM may read.
 	Act int `json:"act"`
+	// Draw has people made up during play drawn, when no picture suits them.
+	Draw bool `json:"draw,omitempty"`
 	// GM, Players and NPCs say which model plays each, as engine:model.
 	GM      string `json:"gm"`
 	Players string `json:"players"`

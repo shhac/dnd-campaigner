@@ -1,0 +1,25 @@
+{
+  "who": "06",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Lip pushed out and wobbling, wiping an eye with a corner of the headscarf, tray drooping.",
+  "shows": {
+    "kind": "halfling woman",
+    "age": "grown",
+    "build": "very short, plump",
+    "hair": "curly chestnut, under a headscarf",
+    "skin": "rosy tan",
+    "clothes": "apricot-orange headscarf and apron, white blouse",
+    "carrying": "a tray of pies",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.478,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

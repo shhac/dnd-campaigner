@@ -1,0 +1,25 @@
+{
+  "who": "03",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Jaw clenched, eyes front, right hand gripping the hilt of the sheathed sword, chest out.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "medium height, trim",
+    "hair": "short sandy-red",
+    "skin": "fair, freckled",
+    "clothes": "faded brick-red tabard edged in black over a padded cream jacket",
+    "carrying": "a plain iron helmet and a short sword",
+    "marks": "a nose broken once"
+  },
+  "head": {
+    "x": 0.492,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

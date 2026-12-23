@@ -1,0 +1,25 @@
+{
+  "who": "11",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Fan snapped shut and pointed like a dagger, lips curled, eyes blazing.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "tall, full-figured",
+    "hair": "silver-black, piled high with pearls",
+    "skin": "rich brown",
+    "clothes": "peacock-turquoise silk gown, puffed sleeves, standing lace collar, pearls",
+    "carrying": "a feather fan",
+    "marks": "a beauty spot by her mouth"
+  },
+  "head": {
+    "x": 0.527,
+    "top": 0.029
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

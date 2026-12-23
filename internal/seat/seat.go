@@ -162,5 +162,12 @@ func Each(name, about string, fields ...Field) Field {
 	return Field{Name: name, Type: t}
 }
 
+// Group is a required set of arguments that belong together.
+func Group(name, about string, fields ...Field) Field {
+	t := Object(fields...)
+	t["description"] = about
+	return Field{Name: name, Type: t}
+}
+
 // Maybe makes a field optional.
 func Maybe(f Field) Field { f.Optional = true; return f }

@@ -1,0 +1,25 @@
+{
+  "who": "06",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Mouth and eyes perfectly round, both hands off the tray, a pie in mid-air.",
+  "shows": {
+    "kind": "halfling woman",
+    "age": "grown",
+    "build": "very short, plump",
+    "hair": "curly chestnut, under a headscarf",
+    "skin": "rosy tan",
+    "clothes": "apricot-orange headscarf and apron, white blouse",
+    "carrying": "a tray of pies",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.432,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

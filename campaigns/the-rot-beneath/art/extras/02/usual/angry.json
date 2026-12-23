@@ -1,0 +1,25 @@
+{
+  "who": "02",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Leaning in, brows low, jaw pushed out, both big fists raised at her waist.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "broad, tall, powerful",
+    "hair": "black cornrows gathered into a long braid",
+    "skin": "deep brown",
+    "clothes": "olive-khaki felt jerkin over a sleeveless cream shirt, leather wrist wraps",
+    "carrying": "a loader's hook at her belt",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.525,
+    "top": 0.042
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

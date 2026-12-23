@@ -6,7 +6,6 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/shhac/dnd-campaigner/internal/art"
 	"github.com/shhac/dnd-campaigner/internal/tailnet"
 	"github.com/shhac/dnd-campaigner/internal/web"
 )
@@ -35,7 +34,7 @@ func openPage(cmd *cobra.Command, c web.Config, v viewing) (*web.Server, func(),
 	if c.Theme, err = web.ReadTheme(dir); err != nil {
 		return nil, nil, err
 	}
-	if c.Gallery, err = art.Load(dir); err != nil {
+	if c.Gallery, err = pictures(cmd, c.Campaign.ID); err != nil {
 		return nil, nil, err
 	}
 	page, err := web.Start(c)

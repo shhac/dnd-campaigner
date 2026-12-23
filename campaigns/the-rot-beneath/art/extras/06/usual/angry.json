@@ -1,0 +1,25 @@
+{
+  "who": "06",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Cheeks scarlet, shouting, brandishing the pie as if to throw it, other fist on the tray.",
+  "shows": {
+    "kind": "halfling woman",
+    "age": "grown",
+    "build": "very short, plump",
+    "hair": "curly chestnut, under a headscarf",
+    "skin": "rosy tan",
+    "clothes": "apricot-orange headscarf and apron, white blouse",
+    "carrying": "a tray of pies",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.546,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

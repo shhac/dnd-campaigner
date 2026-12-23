@@ -12,6 +12,7 @@ import (
 	"path"
 	"path/filepath"
 	"strings"
+	"sync"
 )
 
 const (
@@ -33,18 +34,20 @@ type Tags struct {
 	Stance string `json:"stance"`
 	// Shows is what is in the picture: age, build, hair and so on.
 	Shows map[string]string `json:"shows"`
-	// Head is where the head is, as parts of the picture's width and height.
-	Head struct {
-		X   float64 `json:"x"`
-		Top float64 `json:"top"`
-	} `json:"head"`
-	Made struct {
+	Head  Head              `json:"head"`
+	Made  struct {
 		By     string `json:"by"`
 		On     string `json:"on"`
-		From   string `json:"from"`   // the description it was drawn from
-		SHA256 string `json:"sha256"` // of that description, to tell when it changes
+		From   string `json:"from,omitempty"`   // the description it was drawn from
+		SHA256 string `json:"sha256,omitempty"` // of that description, to tell when it changes
 	} `json:"made"`
 	Approved bool `json:"approved"`
+}
+
+// Head is where the head is, as parts of the picture's width and height.
+type Head struct {
+	X   float64 `json:"x"`
+	Top float64 `json:"top"`
 }
 
 // Picture is a file and its tags.
@@ -53,35 +56,49 @@ type Picture struct {
 	File string
 }
 
-// Gallery is a campaign's approved pictures.
+// Gallery is a campaign's approved pictures. Copies of one share its pictures, so
+// what is added to it during play is seen by everyone who has it.
 type Gallery struct {
+	mu       *sync.RWMutex // guards pictures
 	pictures map[string]Picture
 	places   []Place
 }
 
 // Load reads the tags of every picture in a campaign's folder.
 func Load(dir string) (Gallery, error) {
-	g := Gallery{pictures: map[string]Picture{}}
-	root := os.DirFS(dir)
-	for _, folder := range []string{"party", "cast"} {
-		files, err := fs.Glob(root, path.Join("art", folder, "*", "*", "*.webp"))
-		if err != nil {
+	g := Gallery{mu: &sync.RWMutex{}, pictures: map[string]Picture{}}
+	for _, folder := range []string{"party", "cast", "extras"} {
+		if err := g.add(filepath.Join(dir, "art"), folder); err != nil {
 			return g, err
-		}
-		for _, file := range files {
-			p, err := read(root, file)
-			if err != nil {
-				return g, err
-			}
-			p.File = filepath.Join(dir, filepath.FromSlash(file))
-			if p.Approved {
-				g.pictures[strings.TrimSuffix(strings.TrimPrefix(file, "art/"), ".webp")] = p
-			}
 		}
 	}
 	var err error
 	g.places, err = loadPlaces(dir)
 	return g, err
+}
+
+// Stock adds the extras kept on this computer.
+func (g Gallery) Stock(dir string) error { return g.add(dir, "extras") }
+
+func (g Gallery) add(dir, folder string) error {
+	root := os.DirFS(dir)
+	files, err := fs.Glob(root, path.Join(folder, "*", "*", "*.webp"))
+	if err != nil {
+		return err
+	}
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	for _, file := range files {
+		p, err := read(root, file)
+		if err != nil {
+			return err
+		}
+		p.File = filepath.Join(dir, filepath.FromSlash(file))
+		if p.Approved {
+			g.pictures[strings.TrimSuffix(file, ".webp")] = p
+		}
+	}
+	return nil
 }
 
 func read(root fs.FS, file string) (Picture, error) {
@@ -100,11 +117,17 @@ func read(root fs.FS, file string) (Picture, error) {
 }
 
 // Of finds a picture of someone as the log refers to them: a party member by
-// folder name, and anyone else with cast/ in front.
+// folder name, anyone else with cast/ in front, and an extra by what Extras calls
+// them.
 func (g Gallery) Of(id, look, mood string) (Picture, bool) {
-	if !strings.HasPrefix(id, "cast/") {
+	if !strings.Contains(id, "/") {
 		id = "party/" + id
 	}
+	if g.mu == nil {
+		return Picture{}, false
+	}
+	g.mu.RLock()
+	defer g.mu.RUnlock()
 	p, ok := g.pictures[id+"/"+look+"/"+mood]
 	return p, ok
 }

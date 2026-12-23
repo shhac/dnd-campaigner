@@ -1,0 +1,25 @@
+{
+  "who": "05",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "One corner of the mouth up, eyelids lower still, two gloved fingers hiding a smile.",
+  "shows": {
+    "kind": "human man",
+    "age": "old",
+    "build": "tall, thin, ramrod straight",
+    "hair": "close-cropped white, clean-shaven",
+    "skin": "ebony",
+    "clothes": "black tailcoat with gold buttons, white sash, white gloves",
+    "carrying": "a silver tray",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.482,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,6 +1,7 @@
 package web
 
 import (
+	"cmp"
 	"slices"
 	"strings"
 
@@ -124,6 +125,7 @@ type view struct {
 // known is somebody this viewer has met, by what they last heard them called.
 type known struct {
 	id, name, colour string
+	face             string // whose pictures show them
 	party            bool
 }
 
@@ -147,7 +149,7 @@ func (v *view) take(e game.Event) {
 	if !shown {
 		return
 	}
-	line.Met = append(line.Met, v.meetStage()...)
+	line.Met = append(append(line.Met, v.meetStage()...), v.redrawn()...)
 	if v.told == nil || v.told.Place != v.stage.Place || v.told.Picture != v.stage.Picture || !slices.Equal(v.told.People, v.stage.People) {
 		now := v.stage
 		v.told, line.Stage = &now, &Stage{Place: v.placeName(now.Place), Picture: now.Picture, People: v.handles(now.People)}
@@ -188,7 +190,15 @@ func (v *view) meet(e game.Event) []Person {
 	if party {
 		name = c.Name
 	}
-	return v.learn(known{id: e.Actor, name: name, party: party})
+	return v.learn(known{id: e.Actor, name: name, face: v.face(e.Actor), party: party})
+}
+
+// face is whose pictures show someone: their own, or an extra's.
+func (v *view) face(id string) string {
+	if _, drawn := v.look.gallery.Of(id, art.Usual, art.Neutral); drawn {
+		return id
+	}
+	return cmp.Or(v.state.Faces[id], id)
 }
 
 // called is what this viewer knows someone outside the party as, by the end of
@@ -213,15 +223,27 @@ func (v *view) meetStage() []Person {
 	var met []Person
 	for _, id := range v.stage.People {
 		if c, ok := v.campaign.Character(id); ok {
-			met = append(met, v.learn(known{id: id, name: c.Name, party: true})...)
+			met = append(met, v.learn(known{id: id, name: c.Name, face: id, party: true})...)
 		}
 	}
 	return met
 }
 
+// redrawn is everyone this viewer already knows whose picture has changed.
+func (v *view) redrawn() []Person {
+	var changed []Person
+	for _, k := range slices.Clone(v.people) {
+		if face := v.face(k.id); face != k.face {
+			k.face = face
+			changed = append(changed, v.learn(k)...)
+		}
+	}
+	return changed
+}
+
 func (v *view) learn(k known) []Person {
 	i := slices.IndexFunc(v.people, func(p known) bool { return p.id == k.id })
-	if i >= 0 && v.people[i].name == k.name {
+	if i >= 0 && v.people[i].name == k.name && v.people[i].face == k.face {
 		return nil
 	}
 	if i >= 0 {
@@ -251,9 +273,9 @@ func (v *view) colour(k known) string {
 
 func (v *view) person(k known) Person {
 	p := Person{ID: v.look.handle(k.id), Name: k.name, Party: k.party, Colour: k.colour}
-	if drawn, ok := v.look.gallery.Of(k.id, art.Usual, art.Neutral); ok {
+	if drawn, ok := v.look.gallery.Of(k.face, art.Usual, art.Neutral); ok {
 		p.Head = &Head{X: drawn.Head.X, Top: drawn.Head.Top}
-		p.Moods = v.look.gallery.MoodsOf(k.id, art.Usual)
+		p.Moods = v.look.gallery.MoodsOf(k.face, art.Usual)
 	}
 	c, ok := v.campaign.Character(k.id)
 	if !ok {
@@ -410,14 +432,14 @@ func (v *view) thinker(id string) string {
 	return game.GM
 }
 
-// met is who a handle means, if this viewer has met them. Only then may they
-// have a picture of them.
+// met is whose pictures show the person a handle means, if this viewer has met
+// them. Only then may they have one.
 func (v *view) met(handle string) (string, bool) {
 	i := slices.IndexFunc(v.people, func(k known) bool { return v.look.handle(k.id) == handle })
 	if i < 0 {
 		return "", false
 	}
-	return v.people[i].id, true
+	return v.people[i].face, true
 }
 
 func (v *view) handles(ids []string) []string {

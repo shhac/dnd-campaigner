@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Eyebrows like thunder, roaring, hammer raised high in his fist.",
+  "shows": {
+    "kind": "dwarf man",
+    "age": "middle-aged",
+    "build": "short, very broad, thick-armed",
+    "hair": "bald crown, copper-red beard in two braids",
+    "skin": "weathered bronze",
+    "clothes": "indigo shirt, long dark leather apron, brass eyeglass on his forehead",
+    "carrying": "a small hammer",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.296,
+    "top": 0.005
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

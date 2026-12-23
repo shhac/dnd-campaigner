@@ -1,0 +1,25 @@
+{
+  "who": "01",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Mouth open without sound, eyes shut tight, both hands pressed to the sides of his head.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "tall, narrow, stoop-shouldered",
+    "hair": "lank mouse-brown fringe, clean-shaven",
+    "skin": "sallow",
+    "clothes": "long plain ash-grey hooded coat",
+    "carrying": "nothing",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.485,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

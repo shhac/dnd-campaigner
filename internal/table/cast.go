@@ -29,6 +29,7 @@ type (
 		As    string `json:"as"`
 		Brief string `json:"brief"`
 		Place string `json:"place"`
+		looksArgs
 	}
 	cueArgs struct {
 		Who    string `json:"who"`
@@ -41,13 +42,15 @@ type (
 
 // castGMTools let the GM bring in people who then speak for themselves.
 func (t *Table) castGMTools() []seat.Tool {
+	whom := []seat.Field{
+		seat.Text("who", "Who they are, by name if they have one. Only you and their player see this."),
+		seat.Maybe(seat.Text("as", "What the party would call them now. Use a description until they've learnt the name.")),
+		seat.Maybe(seat.Text("brief", "What they know, want, hide and sound like, spoken to them as \"you\". This, what everyone knows, and their own page in cast/ if they have one, is all they have. Required for someone without a page.")),
+		seat.Maybe(seat.Text("place", "Where they are. Leave out if they are with the party.")),
+	}
 	return []seat.Tool{
 		seat.NewTool("enter", "Bring someone outside the party into play, with a player of their own who speaks and acts for them. Use it again to tell them more, or when the party learns what to call them.",
-			seat.Object(
-				seat.Text("who", "Who they are, by name if they have one. Only you and their player see this."),
-				seat.Maybe(seat.Text("as", "What the party would call them now. Use a description until they've learnt the name.")),
-				seat.Maybe(seat.Text("brief", "What they know, want, hide and sound like, spoken to them as \"you\". This, what everyone knows, and their own page in cast/ if they have one, is all they have. Required for someone without a page.")),
-				seat.Maybe(seat.Text("place", "Where they are. Leave out if they are with the party."))),
+			seat.Object(append(whom, t.looksFields()...)...),
 			gmTool(t, t.enter)),
 		seat.NewTool("cue", "Give someone you've brought in a moment to speak or act, and hear what they do. They've seen and heard what happened around them.",
 			seat.Object(
@@ -104,13 +107,26 @@ func (t *Table) enter(_ *turn, a enterArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	if _, err := t.Log.Record(game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{id}, Name: name, Voice: as, Place: place, Text: brief, SeenBy: []string{game.GM, id}}); err != nil {
+	looks, err := t.appearance(id, name, a.looksArgs, !returning && len(pages) == 0)
+	if err != nil {
 		return "", err
 	}
+	if looks.self != "" {
+		brief = strings.TrimSpace(brief + "\n\nHow you look: " + looks.self + ".")
+	}
+	if _, err := t.Log.Record(game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{id}, Name: name, Voice: as, Place: place, Look: looks.look, Text: brief, SeenBy: []string{game.GM, id}}); err != nil {
+		return "", err
+	}
+	if looks.draw {
+		t.commission(id, a.Looks)
+	}
 	if returning {
-		return fmt.Sprintf("%s is known as %q, at %s.", name, as, place), nil
+		return strings.TrimSpace(fmt.Sprintf("%s is known as %q, at %s. %s", name, as, place, looks.news)), nil
 	}
 	parts := []string{fmt.Sprintf("%s is in play, known as %q, at %s. Narrate what the party sees, then cue them.", name, as, place)}
+	if looks.news != "" {
+		parts = append(parts, looks.news)
+	}
 	for _, d := range pages {
 		parts = append(parts, t.document(game.GM, d))
 	}

@@ -178,8 +178,8 @@ func (s *Server) picture(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	id, ok := p.met(r.PathValue("person"))
-	drawn, found := s.Gallery.Of(id, art.Usual, r.PathValue("mood"))
+	face, ok := p.met(r.PathValue("person"))
+	drawn, found := s.Gallery.Of(face, art.Usual, r.PathValue("mood"))
 	if !ok || !found {
 		http.NotFound(w, r)
 		return

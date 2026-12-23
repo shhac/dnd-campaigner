@@ -1,0 +1,25 @@
+{
+  "who": "01",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Calm and hard, chin level, one arm stretched out with an open hand, inviting someone to follow.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "tall, narrow, stoop-shouldered",
+    "hair": "lank mouse-brown fringe, clean-shaven",
+    "skin": "sallow",
+    "clothes": "long plain ash-grey hooded coat",
+    "carrying": "nothing",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.475,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -13,6 +13,9 @@ type State struct {
 	Beats    int  // beats closed this session
 	// Cast is everyone outside the party who has a player of their own just now.
 	Cast map[string]Role
+	// Faces are the extras that people outside the party look like, whether or
+	// not they're in play.
+	Faces map[string]string
 	// Settings are the places whose look the GM has chosen, and Light is day or
 	// night, which falls on every place at once.
 	Settings map[string]Look
@@ -30,13 +33,16 @@ const (
 	Night = "night"
 )
 
+// Unlike is the look of someone whom none of the extras resemble.
+const Unlike = "none"
+
 // Role is someone outside the party: who they are, what the party calls them,
 // and where they are.
 type Role struct{ Name, Called, Place string }
 
 // Begin is a game in which nothing has happened.
 func Begin() State {
-	return State{Places: map[string]string{}, Cast: map[string]Role{}, Settings: map[string]Look{}}
+	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Settings: map[string]Look{}}
 }
 
 // Replay works out the state after some events.
@@ -66,6 +72,11 @@ func (s *State) Apply(e Event) {
 	case Enter:
 		for _, id := range e.Who {
 			s.Cast[id] = Role{Name: e.Name, Called: e.Voice, Place: e.Place}
+			s.face(id, e.Look)
+		}
+	case Face:
+		for _, id := range e.Who {
+			s.face(id, e.Look)
 		}
 	case Exit:
 		for _, id := range e.Who {
@@ -79,6 +90,16 @@ func (s *State) Apply(e Event) {
 		s.Pending = append(s.Pending, e)
 	case Ruling:
 		s.Pending = slices.DeleteFunc(s.Pending, func(a Event) bool { return a.Seq == e.Settle })
+	}
+}
+
+func (s *State) face(id, look string) {
+	switch look {
+	case "":
+	case Unlike:
+		delete(s.Faces, id)
+	default:
+		s.Faces[id] = look
 	}
 }
 

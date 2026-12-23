@@ -1,0 +1,25 @@
+{
+  "who": "11",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Face turned aside, eyes lowered, closed fan held loosely against her heart.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "tall, full-figured",
+    "hair": "silver-black, piled high with pearls",
+    "skin": "rich brown",
+    "clothes": "peacock-turquoise silk gown, puffed sleeves, standing lace collar, pearls",
+    "carrying": "a feather fan",
+    "marks": "a beauty spot by her mouth"
+  },
+  "head": {
+    "x": 0.48,
+    "top": 0.029
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

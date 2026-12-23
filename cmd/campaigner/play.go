@@ -10,6 +10,7 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/shhac/dnd-campaigner/internal/art"
 	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
@@ -35,6 +36,7 @@ func (c *choices) flags(cmd *cobra.Command) {
 	f.BoolVar(&c.settings.FadeToBlack, "fade-to-black", d.FadeToBlack, "cut away from intimate scenes at the threshold")
 	f.IntVar(&c.settings.Beats, "beats", d.Beats, "how many scenes the session runs")
 	f.IntVar(&c.settings.Act, "act", d.Act, "the furthest act the Game Master may read")
+	f.BoolVar(&c.settings.Draw, "draw", d.Draw, "in the browser, have Codex draw people the Game Master makes up, when no picture suits them")
 	f.StringVar(&c.settings.GM, "gm", d.GM, "who plays the Game Master, as engine:model")
 	f.StringVar(&c.settings.Players, "players", d.Players, "who plays the party, as engine:model")
 	f.StringVar(&c.settings.NPCs, "npcs", d.NPCs, "who plays everyone else in the world, as engine:model")
@@ -54,6 +56,9 @@ func (c *choices) over(cmd *cobra.Command, design *campaign.Campaign, saved game
 	}
 	if cmd.Flags().Changed("act") {
 		saved.Act = c.settings.Act
+	}
+	if cmd.Flags().Changed("draw") {
+		saved.Draw = c.settings.Draw
 	}
 	if cmd.Flags().Changed("gm") {
 		saved.GM = c.settings.GM
@@ -225,6 +230,13 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 	if !c.view.inBrowser() {
 		return stopped(table.New(config).Play(ctx), g)
 	}
+	if g.Settings.Draw {
+		hand, err := drawing(cmd, design)
+		if err != nil {
+			return err
+		}
+		config.Draw = hand.Draw
+	}
 	page, closePage, err := openPage(cmd, web.Config{Campaign: design, Scenes: g.Settings.Beats, Events: log.Events, Private: c.reveal}, c.view)
 	if err != nil {
 		return err
@@ -233,7 +245,13 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 	// The game runs ahead of whoever is reading the page, so none of it is
 	// printed here.
 	log.Recorded, config.Hold, config.Thinking = page.Recorded, page.Hold, page.Thinking
-	config.Gallery = page.Gallery // nobody sees a place in the terminal
+	config.Gallery = page.Gallery // nobody sees a picture in the terminal
+	if draw := config.Draw; draw != nil {
+		config.Draw = func(ctx context.Context, looks art.Looks) (string, error) {
+			extra, err := draw(ctx, looks)
+			return extra, errors.Join(err, page.Gallery.Stock(stockFolder(design.ID)))
+		}
+	}
 	err = table.New(config).Play(ctx)
 	page.Over()
 	if err == nil {

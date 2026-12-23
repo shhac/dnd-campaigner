@@ -42,6 +42,9 @@ type Config struct {
 	NPC      seat.Model
 	// Own is a model for one person alone, by the name the log gives them.
 	Own map[string]seat.Model
+	// Draw makes a picture of someone nobody has drawn and says which extra it
+	// is, for an owner who wants that.
+	Draw func(context.Context, art.Looks) (string, error)
 	// TurnLimit is how long one turn may take.
 	TurnLimit time.Duration
 	// Status is told what the table is doing, for the owner to watch.
@@ -66,6 +69,8 @@ type Table struct {
 	// Both start afresh when a game is continued.
 	quiet  map[string]int
 	rounds int
+
+	portraits portraits
 
 	// mu guards turn: tool calls arrive on another goroutine while the table
 	// waits for the model to finish.
@@ -101,7 +106,7 @@ func New(c Config) *Table {
 	if c.Hold == nil {
 		c.Hold = func(context.Context) error { return nil }
 	}
-	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}}
+	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, portraits: newPortraits()}
 }
 
 // Play runs the session until it ends or ctx is cancelled. A cancelled session
@@ -291,6 +296,9 @@ func (t *Table) end(ctx context.Context) error {
 // it. A cue isn't one, because the GM's time is running while it's taken.
 func (t *Table) next(ctx context.Context, now *turn, ask, reminder string) (*turn, error) {
 	if err := t.Hold(ctx); err != nil {
+		return now, err
+	}
+	if err := t.hang(); err != nil {
 		return now, err
 	}
 	t.Thinking(now.who)

@@ -1,0 +1,25 @@
+{
+  "who": "09",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Brows drawn together, bending forward to look closely, fingers to her lips.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "medium height, solid",
+    "hair": "very long black plait streaked with grey",
+    "skin": "warm brown",
+    "clothes": "white linen robe, broad sunflower-yellow stole",
+    "carrying": "a clay jar and a bundle of bandages",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.491,
+    "top": 0.054
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}
