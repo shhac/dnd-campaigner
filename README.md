@@ -36,13 +36,16 @@ The game waits for you: while you read one turn, the next is being prepared, and
 |---|---|
 | pause, or go on | space, or **Pause** |
 | go back or forward | the arrow keys, or ◀ ▶ |
-| change how long each line stays | **Reading speed**. It can also wait for you to press ▶, or let the game run on without you |
+| change how long each line stays | the dial, for slow, normal or fast. The cog has two more: wait until you press ▶, or let the game run on without you |
+| turn the sound off, or change its volume | M, or the cog |
 | see only what one character knows | press their name at the top |
 | see journals, private rolls and the Game Master's notes | **Secrets**. **Spoilers** |
 | read a character's sheet | press them |
 | reread or jump back | **Story so far** |
 
 Three dots over someone's head mean they're thinking. A character who is somewhere else has only a small card on the right, with "???" for how they're doing.
+
+Dice, speech, whispers, comings and goings and the end of a scene each have a sound. Your browser may keep them off until you've clicked somewhere on the page.
 
 Every campaign here has pictures: faces change with how people feel, and the Game Master chooses the place shown behind them, by day or by night.
 

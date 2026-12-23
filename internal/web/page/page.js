@@ -4,6 +4,8 @@ import { $, el } from './dom.js'
 import { now, forget, current, shown, finished, lastPart, isPlate, wordsShown } from './reading.js'
 import { backdrop, drawPeople, drawThinking, say, thread, dice } from './stage.js'
 import { where, party, status, story, sheet } from './panels.js'
+import { controls, menu, toggle, faster } from './options.js'
+import { sound, play, mute, turn, wake } from './sound.js'
 
 const typefaces = {
   poster: '"Avenir Next Condensed","DIN Condensed","Arial Narrow",sans-serif',
@@ -53,6 +55,7 @@ function onward() {
   if (finished()) return carryOn() // the last line stays until there is another
   now.part = 0
   render()
+  play(current())
 }
 
 function backward() {
@@ -70,6 +73,7 @@ function pause(on) {
 
 function pace(speed) {
   now.speed = localStorage.speed = speed
+  controls()
   runFree()
   carryOn()
 }
@@ -108,6 +112,7 @@ function open(as, secrets) {
     if (!waiting) { drawThinking(); return status() }
     now.part = 0
     render()
+    play(current())
   })
   opened.addEventListener('live', e => {
     const { paused } = now.live
@@ -127,7 +132,6 @@ function dress() {
   const { style: s, title, as, eyes, private: secrets } = now.game, root = document.documentElement.style
   for (const [k, v] of Object.entries({ sky: s.sky, ground: s.ground, ink: s.ink, paper: s.paper, hush: s.hush, slant: s.slant, ragged: s.ragged, move: s.movement, dots: s.dots, head: typefaces[s.heading], read: typefaces[s.reading] })) root.setProperty('--' + k, v)
   document.title = title
-  $('#speed select').value = now.speed
   const choice = (name, pressed, css = {}) => {
     const b = el('button', { css }, el('i', {}, name))
     b.setAttribute('aria-pressed', pressed)
@@ -141,7 +145,16 @@ function dress() {
 
 // ---- hands ----
 
-const close = () => document.querySelectorAll('.open').forEach(x => x.classList.remove('open'))
+function close() {
+  document.querySelectorAll('.side.open').forEach(x => x.classList.remove('open'))
+  toggle(false)
+}
+
+function silence(off) {
+  mute(off)
+  controls()
+  status()
+}
 
 function jump(line) {
   now.at = line
@@ -157,6 +170,10 @@ function pressed(b) {
   if (b.dataset.line) return jump(+b.dataset.line)
   if (b.id === 'secret') return open('', !now.game.private)
   if (b.id === 'next') return onward()
+  if (b.id === 'cog') return toggle()
+  if (b.id === 'mute') return silence(sound.on)
+  if (b.id === 'speed') return pace(faster(now.speed))
+  if (b.dataset.speed) return pace(b.dataset.speed)
   if (b.id === 'play') return pause(!now.live.paused)
   if (b.id === 'story') { $('#log').classList.toggle('open'); return story() }
   if (b.id !== 'back') return
@@ -166,17 +183,24 @@ function pressed(b) {
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button')
+  if (!e.target.closest('#options,#cog')) toggle(false)
+  if (e.detail) e.target.closest('button,input')?.blur() // or space would press it again
   if (b && now.game) pressed(b)
 })
-$('#speed select').addEventListener('change', e => { pace(e.target.value); e.target.blur() })
+$('#options').addEventListener('input', e => turn(+e.target.value))
+$('#options').addEventListener('change', () => play({ kind: 'speech' })) // so the new volume can be judged
+for (const touch of ['pointerdown', 'keydown']) addEventListener(touch, () => wake()?.then(status), { capture: true })
 addEventListener('keydown', e => {
   if (e.key === 'Escape') return close()
   if (!now.game || e.target.matches('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return
   if (e.key === 'ArrowRight') onward()
   else if (e.key === 'ArrowLeft') pressed($('#back'))
+  else if (e.key === 'm' || e.key === 'M') silence(sound.on)
   else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); pressed($('#play')) }
   else if (/^[1-9]$/.test(e.key)) $('#party').children[e.key - 1]?.click()
 })
 addEventListener('resize', () => now.game && render())
 document.addEventListener('visibilitychange', () => now.game && carryOn())
+menu()
+wake()
 open('')

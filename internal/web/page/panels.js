@@ -3,6 +3,7 @@
 import { $, el } from './dom.js'
 import { now, world, colour, kind, shown, finished, words, route, thinker } from './reading.js'
 import { dots, face } from './stage.js'
+import { waiting } from './sound.js'
 
 const signed = n => (n < 0 ? '−' + -n : '+' + n)
 const short = s => s?.replace(/ \(.*/, '')
@@ -43,6 +44,7 @@ function message() {
   if (live.over && shown() === lines.length - 1) return 'That’s all of it, for now.'
   if (who) return `${who === 'gm' ? 'The Game Master' : world().people.get(who)?.name || 'Someone'} is thinking`
   if (live.held && speed === 'wait' && !finished()) return 'Press ▶ when you’re ready.'
+  if (waiting()) return 'Click anywhere to hear the sound.'
   return ''
 }
 
