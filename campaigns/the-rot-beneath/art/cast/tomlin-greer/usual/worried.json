@@ -1,0 +1,27 @@
+{
+  "who": "tomlin-greer",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Eyes huge and fixed to one side, mouth a little open, both arms locked round himself, shoulders up at his ears.",
+  "shows": {
+    "kind": "human man",
+    "age": "late twenties",
+    "build": "strong frame gone thin",
+    "hair": "matted dark brown, stubble",
+    "skin": "light brown, pale and clammy",
+    "clothes": "filthy navy knitted jersey, torn at one elbow, leather loading pad on one shoulder",
+    "carrying": "nothing",
+    "marks": "deep shadows under his eyes; scraped knuckles"
+  },
+  "head": {
+    "x": 0.465,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/tomlin-greer.md",
+    "sha256": "0fdb28158e27cb49a9a77ef08b616366a8da649946742a1463a01229aca11941"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "agathe-salt",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Thin lips folded over a smile, one white eyebrow up, eyes bright, tankard tipped in a tiny toast.",
+  "shows": {
+    "kind": "human woman",
+    "age": "seventies",
+    "build": "small, spare, upright",
+    "hair": "snow-white, in a high knot with two wooden pins",
+    "skin": "fair, papery, lined",
+    "clothes": "high-collared lavender dress, long black bar apron, spectacles on a cord",
+    "carrying": "a pewter tankard and a white cloth",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.493,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/agathe-salt.md",
+    "sha256": "e5a7910438e0f6ba49ac72a7fd21c8e01774017728a7d4cd3228990314b7a062"
+  },
+  "approved": true
+}

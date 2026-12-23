@@ -1,0 +1,27 @@
+{
+  "who": "corris-tane",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Eyes cut hard over his shoulder, brow creased, scarf tugged loose with one finger, coin hidden in his palm.",
+  "shows": {
+    "kind": "human man",
+    "age": "mid-forties",
+    "build": "lean, easy",
+    "hair": "black, greying at the temples, neat moustache",
+    "skin": "golden tan",
+    "clothes": "short burnt-copper corduroy coat, black waistcoat, cream scarf, flat cap",
+    "carrying": "a copper coin",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.52,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/corris-tane.md",
+    "sha256": "7ffbee0b137322fa3c96fa4a5d40adf8c744cd67bd7c26f4f6f82e8dd68804dd"
+  },
+  "approved": true
+}

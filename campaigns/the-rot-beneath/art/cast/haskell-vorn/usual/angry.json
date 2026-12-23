@@ -1,0 +1,27 @@
+{
+  "who": "haskell-vorn",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Red-faced, brows down, bellowing as if across a deck, lantern thrust forward, free arm flung out pointing.",
+  "shows": {
+    "kind": "human man",
+    "age": "mid-fifties",
+    "build": "thickset, barrel-chested",
+    "hair": "thinning sandy hair, short grizzled beard",
+    "skin": "ruddy, wind-burnt",
+    "clothes": "cream and sky-blue striped sailor's smock, wide black belt, cloth knotted at his neck",
+    "carrying": "a brass lantern and a ring of keys",
+    "marks": "heavy bags under his eyes; rope-scarred hands"
+  },
+  "head": {
+    "x": 0.521,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/haskell-vorn.md",
+    "sha256": "fc914dd467aeb23eb42c649c25bef7b09d7453e8572d631f2d4284ac35adb40a"
+  },
+  "approved": true
+}
