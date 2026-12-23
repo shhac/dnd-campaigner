@@ -1,0 +1,104 @@
+package main
+
+import (
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+
+	"github.com/spf13/cobra"
+
+	"github.com/shhac/dnd-campaigner/internal/campaign"
+	"github.com/shhac/dnd-campaigner/internal/dice"
+	"github.com/shhac/dnd-campaigner/internal/game"
+	"github.com/shhac/dnd-campaigner/internal/seat"
+	"github.com/shhac/dnd-campaigner/internal/table"
+)
+
+func checkCommand() *cobra.Command {
+	return &cobra.Command{
+		Use:   "check [CAMPAIGN]",
+		Short: "Look for problems in a campaign's files, or in all of them",
+		Args:  cobra.MaximumNArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ids, err := campaignIDs(cmd)
+			if err != nil {
+				return err
+			}
+			if len(args) == 1 {
+				ids = args
+			}
+			bad := false
+			for _, id := range ids {
+				problems, summary := check(cmd, id)
+				for _, p := range problems {
+					bad = true
+					fmt.Fprintf(cmd.OutOrStdout(), "%s: %s\n", id, p)
+				}
+				if len(problems) == 0 {
+					fmt.Fprintf(cmd.OutOrStdout(), "%s: ready, %s\n", id, summary)
+				}
+			}
+			if bad {
+				return errors.New("some campaigns need fixing")
+			}
+			return nil
+		},
+	}
+}
+
+func check(cmd *cobra.Command, id string) (problems []string, summary string) {
+	c, err := loadCampaign(cmd, id)
+	if err != nil {
+		return []string{err.Error()}, ""
+	}
+	return c.Problems(), fmt.Sprintf("%d characters, %d of them there at the start", len(c.Party), len(c.Starting))
+}
+
+func doctorCommand() *cobra.Command {
+	var models []string
+	cmd := &cobra.Command{
+		Use:   "doctor",
+		Short: "Prove that sessions on this machine are sealed, without using a model",
+		Args:  cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, _ []string) error {
+			ids, err := campaignIDs(cmd)
+			if err != nil || len(ids) == 0 {
+				return errors.Join(err, errors.New("there is no campaign to check with"))
+			}
+			design, err := campaign.Load(filepath.Join(campaignsFolder(cmd), ids[0]))
+			if err != nil {
+				return err
+			}
+			for _, name := range models {
+				model, err := seat.ParseModel(name)
+				if err != nil {
+					return err
+				}
+				if err := prove(cmd, design, model); err != nil {
+					return fmt.Errorf("%s: %w", model, err)
+				}
+			}
+			return nil
+		},
+	}
+	cmd.Flags().StringSliceVar(&models, "model", []string{"claude:opus", "claude:sonnet"}, "the models to check, as engine:model")
+	return cmd
+}
+
+// prove checks the two kinds of seat a real game has.
+func prove(cmd *cobra.Command, design *campaign.Campaign, model seat.Model) error {
+	folder, err := sessionsFolder()
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(folder)
+	specs := table.New(table.Config{Campaign: design, Settings: game.DefaultSettings(), Roll: dice.Fair, GM: model, Player: model}).Specs()
+	for who, spec := range specs {
+		if err := (seat.Sealed{Dir: folder}).Prove(cmd.Context(), spec); err != nil {
+			return fmt.Errorf("the seat for %s isn't sealed: %w", who, err)
+		}
+		fmt.Fprintf(cmd.OutOrStdout(), "%s: the seat for %s has only the game's tools and what it was given\n", model, who)
+	}
+	return nil
+}
