@@ -132,6 +132,50 @@ func TestAStrangerGetsThePictureOfSomeoneLikeThem(t *testing.T) {
 	}
 }
 
+// Sharing a build and a colour of hair isn't enough to be taken for somebody.
+func TestADifferentTradeIsNotAMatch(t *testing.T) {
+	gallery := stocked(t, map[string]map[string]string{"01": {"kind": "human man", "age": "old", "build": "tall, stooped", "hair": "white", "clothes": "ink-stained robe"}})
+	ids, close := gallery.Suiting(art.Looks{People: "human", Sex: "man", Age: "old", Build: "tall and stooped", Hair: "white", Skin: "pale", Clothes: "a sailor's jersey"}, func(string) bool { return false })
+	if len(ids) != 1 || close != 0 {
+		t.Errorf("offered %v, %d of them unasked", ids, close)
+	}
+}
+
+// When the GM turns a picture down, the person is drawn as they were described.
+func TestSomeoneWhosePictureIsTurnedDownIsDrawn(t *testing.T) {
+	asked := make(chan art.Looks, 1)
+	fake := newFake(t, func(who string, turn int, told string, use call) error {
+		if closing(told) || who != game.GM {
+			return nil
+		}
+		if turn == 1 {
+			use("enter", person("Pell", "the lamplighter", nil))
+			use("enter", m{"who": "Pell", "picture": game.Unlike})
+			use("hand_over", handTo("Ossara"))
+			return nil
+		}
+		use("end_beat", m{"summary": "Done."})
+		return nil
+	})
+	table := ember(t, openLog(t), 1, fake)
+	table.Gallery = stocked(t, map[string]map[string]string{"01": {"kind": "human man", "age": "old", "build": "tall, stooped", "clothes": "long grey coat"}})
+	table.Draw = func(_ context.Context, looks art.Looks) (string, error) {
+		asked <- looks
+		return "", context.Canceled
+	}
+	if err := table.Play(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case looks := <-asked:
+		if looks.Clothes != "a long grey coat" {
+			t.Errorf("drawn from the wrong description: %+v", looks)
+		}
+	case <-time.After(5 * time.Second):
+		t.Error("nobody was asked to draw them")
+	}
+}
+
 func TestSomeoneNoPictureSuitsHasNone(t *testing.T) {
 	var got string
 	fake := newFake(t, func(who string, turn int, told string, use call) error {

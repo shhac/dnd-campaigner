@@ -18,6 +18,7 @@ const (
 // portraits are the pictures being drawn while play goes on without them.
 type portraits struct {
 	asked int
+	looks map[string]art.Looks // how the GM first described each person
 	desks chan struct{}
 	done  chan portrait
 }
@@ -25,16 +26,17 @@ type portraits struct {
 type portrait struct{ id, extra string }
 
 func newPortraits() portraits {
-	return portraits{desks: make(chan struct{}, maxDrawing), done: make(chan portrait, maxDrawn)}
+	return portraits{looks: map[string]art.Looks{}, desks: make(chan struct{}, maxDrawing), done: make(chan portrait, maxDrawn)}
 }
 
 // commission has someone drawn, if the owner wants that. Nothing waits for it,
 // and if it fails they stay a plain shape.
-func (t *Table) commission(id string, looks art.Looks) {
+func (t *Table) commission(id string) {
 	if t.Draw == nil || t.portraits.asked == maxDrawn {
 		return
 	}
 	t.portraits.asked++
+	looks := t.portraits.looks[id]
 	go func(ctx context.Context) {
 		select {
 		case t.portraits.desks <- struct{}{}:

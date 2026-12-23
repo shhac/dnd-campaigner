@@ -118,7 +118,7 @@ func (t *Table) enter(_ *turn, a enterArgs) (string, error) {
 		return "", err
 	}
 	if looks.draw {
-		t.commission(id, a.Looks)
+		t.commission(id)
 	}
 	if returning {
 		return strings.TrimSpace(fmt.Sprintf("%s is known as %q, at %s. %s", name, as, place, looks.news)), nil

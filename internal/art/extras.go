@@ -18,8 +18,9 @@ var Sexes = []string{"man", "woman", "neither"}
 const (
 	extras = "extras/"
 	// alike is how many words two descriptions have to share before one picture
-	// can stand for the other.
-	alike = 2
+	// can stand for the other unasked, and one of them has to be about clothes:
+	// a scribe with his scrolls isn't a smuggler of the same build.
+	alike = 3
 )
 
 // Looks is how somebody the Game Master has made up would strike a stranger.
@@ -71,7 +72,7 @@ func (g Gallery) Extra(id string) (Picture, bool) {
 // Suiting are the extras who could be mistaken for someone at a glance, the
 // likest first. Close is how many of those are near enough to use unasked.
 func (g Gallery) Suiting(want Looks, taken func(id string) bool) (ids []string, close int) {
-	likeness := map[string]int{}
+	likeness, dressed := map[string]int{}, map[string]bool{}
 	for _, id := range g.Extras() {
 		p, _ := g.Extra(id)
 		if taken(id) || !p.passes(want) {
@@ -80,16 +81,28 @@ func (g Gallery) Suiting(want Looks, taken func(id string) bool) (ids []string, 
 		for _, of := range []string{"build", "hair", "skin", "clothes"} {
 			likeness[id] += shared(want.Shows()[of], p.Shows[of])
 		}
+		dressed[id] = shared(want.Clothes, p.Shows["clothes"]) > 0
 		ids = append(ids, id)
 	}
 	rand.Shuffle(len(ids), func(i, j int) { ids[i], ids[j] = ids[j], ids[i] })
-	slices.SortStableFunc(ids, func(a, b string) int { return cmp.Compare(likeness[b], likeness[a]) })
-	for _, id := range ids {
-		if likeness[id] >= alike {
-			close++
+	near := func(id string) bool { return dressed[id] && likeness[id] >= alike }
+	slices.SortStableFunc(ids, func(a, b string) int {
+		if near(a) != near(b) {
+			return cmp.Compare(btoi(near(b)), btoi(near(a)))
 		}
+		return cmp.Compare(likeness[b], likeness[a])
+	})
+	for _, id := range ids {
+		close += btoi(near(id))
 	}
 	return ids, close
+}
+
+func btoi(b bool) int {
+	if b {
+		return 1
+	}
+	return 0
 }
 
 func (p Picture) passes(want Looks) bool {

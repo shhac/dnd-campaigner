@@ -53,13 +53,17 @@ func (t *Table) appearance(id, who string, a looksArgs, made bool) (appearance, 
 	if _, drawn := t.Gallery.Of(id, art.Usual, art.Neutral); drawn || !t.pictured() {
 		return appearance{}, nil
 	}
+	problem := unseen(a.Looks, who)
+	if problem == "" {
+		t.portraits.looks[id] = a.Looks
+	}
 	if a.Picture != "" {
 		return t.repicture(id, strings.TrimSpace(a.Picture))
 	}
 	if t.state().Faces[id] != "" {
 		return appearance{}, nil
 	}
-	if problem := unseen(a.Looks, who); problem != "" {
+	if problem != "" {
 		if made || a.Looks != (art.Looks{}) {
 			return appearance{}, seat.Refuse("%s", problem)
 		}
@@ -91,7 +95,11 @@ func unseen(l art.Looks, who string) string {
 
 func (t *Table) repicture(id, picture string) (appearance, error) {
 	if picture == game.Unlike {
-		return appearance{look: game.Unlike, news: "No picture shows them now."}, nil
+		wanted := appearance{look: game.Unlike, news: "No picture shows them now."}
+		if looks, ok := t.portraits.looks[id]; ok {
+			wanted.self, wanted.draw = art.Describe(looks.Shows()), t.Draw != nil
+		}
+		return wanted, nil
 	}
 	p, ok := t.Gallery.Extra(picture)
 	if !ok {
