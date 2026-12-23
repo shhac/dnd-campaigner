@@ -25,11 +25,6 @@ func main() {
 		}
 		return
 	}
-	// Claude Code keeps notes between conversations, and every seat signs in as
-	// the same person, so one character could read what another wrote. The
-	// library passes this on but doesn't let a session set it.
-	_ = os.Setenv("CLAUDE_CODE_DISABLE_AUTO_MEMORY", "1")
-
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	if err := root().ExecuteContext(ctx); err != nil {

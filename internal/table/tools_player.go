@@ -2,7 +2,6 @@ package table
 
 import (
 	"fmt"
-	"slices"
 	"strings"
 
 	"github.com/shhac/dnd-campaigner/internal/campaign"
@@ -85,6 +84,15 @@ func (t *Table) playerTools(id string) []seat.Tool {
 	}
 }
 
+// allows is what every public act has to pass: something to say, and nothing
+// left for the GM to settle first.
+func (n *turn) allows(text string) error {
+	if n.tried {
+		return waiting
+	}
+	return needs(text)
+}
+
 func needs(text string) error {
 	if strings.TrimSpace(text) == "" {
 		return seat.Refuse("There was nothing in it.")
@@ -93,11 +101,8 @@ func needs(text string) error {
 }
 
 func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
-	if err := needs(a.Text); err != nil {
+	if err := now.allows(a.Text); err != nil {
 		return "", err
-	}
-	if now.tried {
-		return "", waiting
 	}
 	if now.said == maxSaid {
 		return "", seat.Refuse("That's plenty for one turn. Let someone answer.")
@@ -106,36 +111,9 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 	return t.record(game.Event{Kind: game.Speech, Actor: id, Text: a.Text, To: a.To, SeenBy: t.hears(id, a.To)}, "Said.")
 }
 
-// hears is who catches something said. Naming someone who isn't there simply
-// reaches nobody: refusing would tell the speaker who is and isn't in earshot.
-func (t *Table) hears(id string, to []string) []string {
-	beside := t.state().Beside(id)
-	if len(to) == 0 {
-		return withGM(beside)
-	}
-	heard := []string{game.GM, id}
-	for _, name := range to {
-		c, ok := t.Campaign.Resolve(name)
-		if ok && slices.Contains(beside, c.ID) && !slices.Contains(heard, c.ID) {
-			heard = append(heard, c.ID)
-		}
-	}
-	return heard
-}
-
-func (t *Table) sees(id string, hidden bool) []string {
-	if hidden {
-		return []string{game.GM, id}
-	}
-	return withGM(t.state().Beside(id))
-}
-
 func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
-	if err := needs(a.Text); err != nil {
+	if err := now.allows(a.Text); err != nil {
 		return "", err
-	}
-	if now.tried {
-		return "", waiting
 	}
 	if now.did == maxDid {
 		return "", seat.Refuse("That's plenty for one turn. Let the moment land.")
@@ -145,11 +123,8 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 }
 
 func (t *Table) try(now *turn, id string, a tryArgs) (string, error) {
-	if err := needs(a.Doing); err != nil {
+	if err := now.allows(a.Doing); err != nil {
 		return "", err
-	}
-	if now.tried {
-		return "", waiting
 	}
 	character, _ := t.Campaign.Character(id)
 	if _, err := character.Sheet.Modifier(a.Skill); err != nil {

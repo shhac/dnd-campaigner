@@ -48,6 +48,12 @@ func (o Sealed) Open(ctx context.Context, spec Spec) (Seat, error) {
 }
 
 func (o Sealed) options(spec Spec) (session.Options, string, error) {
+	// Claude Code keeps notes between conversations, and every seat signs in as
+	// the same person, so one character could read what another wrote. A session
+	// can't set this for itself, but it inherits it from this program.
+	if err := os.Setenv("CLAUDE_CODE_DISABLE_AUTO_MEMORY", "1"); err != nil {
+		return session.Options{}, "", err
+	}
 	bridge, err := ownCommand()
 	if err != nil {
 		return session.Options{}, "", err

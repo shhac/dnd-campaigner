@@ -29,7 +29,6 @@ func (p printer) event(e game.Event) {
 
 func (p printer) line(e game.Event) string {
 	who := p.name(e.Actor)
-	private := ""
 	switch e.Kind {
 	case game.Narration:
 		return p.only(e) + e.Text
@@ -50,14 +49,16 @@ func (p printer) line(e game.Event) string {
 	case game.Arrival:
 		return ""
 	case game.Prompt:
-		private = "asks " + strings.Join(p.names(e.Who), ", ")
-	default:
-		private = string(e.Kind)
+		return p.private(who, "asks "+strings.Join(p.names(e.Who), ", "), e.Text)
 	}
+	return p.private(who, string(e.Kind), e.Text)
+}
+
+func (p printer) private(who, what, text string) string {
 	if !p.reveal {
 		return ""
 	}
-	return fmt.Sprintf("  {%s, %s: %s}", who, private, e.Text)
+	return fmt.Sprintf("  {%s, %s: %s}", who, what, text)
 }
 
 func (p printer) session(e game.Event) string {

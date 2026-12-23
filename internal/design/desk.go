@@ -4,7 +4,6 @@
 package design
 
 import (
-	"errors"
 	"fmt"
 	"io/fs"
 	"os"
@@ -109,7 +108,7 @@ func (d *desk) assembled() (string, error) {
 			return parent, err
 		}
 	}
-	return parent, copyInto(whole, d.draft)
+	return parent, os.CopyFS(whole, os.DirFS(d.draft))
 }
 
 // load reads the assembled campaign.
@@ -172,35 +171,9 @@ func (d *desk) partial(files []string) []string {
 
 // publish moves the draft into the campaigns folder.
 func (d *desk) publish() error {
-	if err := copyInto(filepath.Join(d.campaigns, d.id), d.draft); err != nil {
+	// CopyFS never replaces a file that is already there.
+	if err := os.CopyFS(filepath.Join(d.campaigns, d.id), os.DirFS(d.draft)); err != nil {
 		return err
 	}
 	return os.RemoveAll(d.draft)
-}
-
-// copyInto adds files to a folder, and never replaces one.
-func copyInto(to, from string) error {
-	names, err := markdown(os.DirFS(from))
-	if err != nil {
-		return err
-	}
-	for _, name := range names {
-		text, err := os.ReadFile(filepath.Join(from, filepath.FromSlash(name)))
-		if err != nil {
-			return err
-		}
-		file := filepath.Join(to, filepath.FromSlash(name))
-		if err := os.MkdirAll(filepath.Dir(file), 0o755); err != nil {
-			return err
-		}
-		f, err := os.OpenFile(file, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o644)
-		if err != nil {
-			return err
-		}
-		_, err = f.Write(text)
-		if err := errors.Join(err, f.Close()); err != nil {
-			return err
-		}
-	}
-	return nil
 }

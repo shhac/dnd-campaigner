@@ -52,14 +52,11 @@ func (r Result) String() string { return fmt.Sprintf("%s: %v → %d", r.Expr, r.
 
 // D20 rolls a check with a modifier.
 func (r Roller) D20(modifier int, mode Mode) Result {
-	count, keep := 1, ""
-	switch mode {
-	case Advantage:
-		count, keep = 2, "kh1"
-	case Disadvantage:
-		count, keep = 2, "kl1"
+	e := expression{count: 1, sides: 20, modifier: modifier}
+	if mode == Advantage || mode == Disadvantage {
+		e.count, e.keep, e.lowest = 2, 1, mode == Disadvantage
 	}
-	return r.roll(expression{count: count, sides: 20, keep: keep, modifier: modifier})
+	return r.roll(e)
 }
 
 // Roll rolls an expression such as "2d6+3", "4d6kh3" or "d8".
@@ -73,16 +70,23 @@ func (r Roller) Roll(text string) (Result, error) {
 
 type expression struct {
 	count, sides int
-	keep         string
+	keep         int  // how many dice count, or 0 for all of them
+	lowest       bool // keep the lowest rather than the highest
 	modifier     int
 }
 
 func (e expression) String() string {
-	s := fmt.Sprintf("%dd%d%s", e.count, e.sides, e.keep)
-	if e.modifier == 0 {
-		return s
+	s := fmt.Sprintf("%dd%d", e.count, e.sides)
+	if e.keep > 0 && e.lowest {
+		s += fmt.Sprintf("kl%d", e.keep)
 	}
-	return fmt.Sprintf("%s%+d", s, e.modifier)
+	if e.keep > 0 && !e.lowest {
+		s += fmt.Sprintf("kh%d", e.keep)
+	}
+	if e.modifier != 0 {
+		s += fmt.Sprintf("%+d", e.modifier)
+	}
+	return s
 }
 
 var pattern = regexp.MustCompile(`^(\d{0,4})d(\d{1,4})(?:(k[hl]?)(\d{1,4}))?([+-]\d{1,4})?$`)
@@ -99,15 +103,10 @@ func parse(text string) (expression, error) {
 	if m[3] == "" {
 		return e, nil
 	}
-	keep := number(m[4], 0)
-	if keep < 1 || keep > e.count {
-		return expression{}, fmt.Errorf("%q keeps %d of %d dice", text, keep, e.count)
+	e.keep, e.lowest = number(m[4], 0), m[3] == "kl"
+	if e.keep < 1 || e.keep > e.count {
+		return expression{}, fmt.Errorf("%q keeps %d of %d dice", text, e.keep, e.count)
 	}
-	direction := "kh"
-	if m[3] == "kl" {
-		direction = "kl"
-	}
-	e.keep = direction + strconv.Itoa(keep)
 	return e, nil
 }
 
@@ -124,7 +123,7 @@ func (r Roller) roll(e expression) Result {
 	for i := range rolled {
 		rolled[i] = r(e.sides)
 	}
-	kept := keep(rolled, e.keep)
+	kept := e.kept(rolled)
 	total := e.modifier
 	for _, d := range kept {
 		total += d
@@ -132,14 +131,13 @@ func (r Roller) roll(e expression) Result {
 	return Result{Expr: e.String(), Dice: rolled, Kept: kept, Modifier: e.modifier, Total: total}
 }
 
-func keep(rolled []int, rule string) []int {
-	if rule == "" {
+func (e expression) kept(rolled []int) []int {
+	if e.keep == 0 {
 		return rolled
 	}
 	sorted := slices.Sorted(slices.Values(rolled))
-	n := number(rule[2:], len(sorted))
-	if strings.HasPrefix(rule, "kl") {
-		return sorted[:n]
+	if e.lowest {
+		return sorted[:e.keep]
 	}
-	return sorted[len(sorted)-n:]
+	return sorted[len(sorted)-e.keep:]
 }

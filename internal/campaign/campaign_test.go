@@ -136,3 +136,10 @@ func TestOnlyTheStartingPartyStarts(t *testing.T) {
 		t.Errorf("%d in the party, starting %v", len(c.Party), c.Starting)
 	}
 }
+
+func TestSkillsKeepTheHigherBonusAndNoticeAMissingOne(t *testing.T) {
+	bonuses, unscored := parseSkills("**Proficient**:\n- Persuasion (CHA) +5\n- Stealth (DEX)\n- Arcana (INT) -1\n**Expertise**:\n- Persuasion (CHA) +7\n- None\n")
+	if bonuses["persuasion"] != 7 || bonuses["arcana"] != -1 || !slices.Equal(unscored, []string{"Stealth"}) {
+		t.Errorf("%v, %v", bonuses, unscored)
+	}
+}

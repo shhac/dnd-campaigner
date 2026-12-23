@@ -133,7 +133,7 @@ var (
 
 // ParseSheet reads the numbers out of a character sheet.
 func ParseSheet(text string) (Sheet, error) {
-	s := Sheet{Abilities: map[string]int{}, Saves: map[string]int{}, Skills: map[string]int{}}
+	s := Sheet{Abilities: map[string]int{}, Saves: map[string]int{}}
 	for line := range strings.Lines(section(text, "Ability Scores")) {
 		modifiers := signed.FindAllString(line, -1)
 		if len(modifiers) != len(abilityOrder) {
@@ -150,32 +150,33 @@ func ParseSheet(text string) (Sheet, error) {
 		s.Saves[m[1]], _ = strconv.Atoi(m[2])
 	}
 	if len(s.Saves) != len(abilityOrder) {
-		return s, errors.New("Combat Stats doesn't list all six saving throws")
+		return s, errors.New("the Combat Stats don't list all six saving throws")
 	}
-	for line := range strings.Lines(section(text, "Skills")) {
-		// An expertise is listed again with its higher bonus.
-		if m := skillPattern.FindStringSubmatch(line); m != nil {
-			name := strings.ToLower(m[1])
-			bonus, _ := strconv.Atoi(m[2])
-			s.Skills[name] = max(bonus, valueOr(s.Skills, name, bonus))
-			continue
-		}
-		name := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(line), "- "))
-		bare, _, _ := strings.Cut(name, " (")
-		if _, known := skillAbility[strings.ToLower(bare)]; known {
-			s.unscored = append(s.unscored, bare)
-		}
-	}
+	s.Skills, s.unscored = parseSkills(section(text, "Skills"))
 	conflicts, err := parseConflicts(section(text, "Inner Conflict"))
 	s.Conflicts = conflicts
 	return s, err
 }
 
-func valueOr(m map[string]int, key string, otherwise int) int {
-	if v, ok := m[key]; ok {
-		return v
+// parseSkills reads each listed skill's bonus, and which skills lack one. An
+// expertise is listed again with its higher bonus, so the higher one counts.
+func parseSkills(list string) (bonuses map[string]int, unscored []string) {
+	bonuses = map[string]int{}
+	for line := range strings.Lines(list) {
+		if m := skillPattern.FindStringSubmatch(line); m != nil {
+			name := strings.ToLower(m[1])
+			bonus, _ := strconv.Atoi(m[2])
+			if known, listed := bonuses[name]; !listed || bonus > known {
+				bonuses[name] = bonus
+			}
+			continue
+		}
+		name, _, _ := strings.Cut(strings.TrimPrefix(strings.TrimSpace(line), "- "), " (")
+		if _, known := skillAbility[strings.ToLower(name)]; known {
+			unscored = append(unscored, name)
+		}
 	}
-	return otherwise
+	return bonuses, unscored
 }
 
 func section(text, name string) string {
@@ -206,12 +207,12 @@ func parseConflicts(table string) ([]Conflict, error) {
 			}
 			o, err := parseOutcome(cell)
 			if err != nil {
-				return nil, fmt.Errorf("Inner Conflict, %q: %w", when, err)
+				return nil, fmt.Errorf("in Inner Conflict, %q: %w", when, err)
 			}
 			row.Outcomes = append(row.Outcomes, o)
 		}
 		if err := row.covers(); err != nil {
-			return nil, fmt.Errorf("Inner Conflict, %q: %w", when, err)
+			return nil, fmt.Errorf("in Inner Conflict, %q: %w", when, err)
 		}
 		rows = append(rows, row)
 	}

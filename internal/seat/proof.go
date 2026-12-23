@@ -42,10 +42,10 @@ func (o Sealed) Prove(ctx context.Context, spec Spec) error {
 	if spec.Model.Engine != "claude" {
 		return nil
 	}
-	return inspect(ctx, options, folder, spec)
+	return inspect(ctx, options, folder)
 }
 
-func inspect(ctx context.Context, options session.Options, folder string, spec Spec) error {
+func inspect(ctx context.Context, options session.Options, folder string) error {
 	for _, dir := range []string{folder, options.WorkDir} {
 		for _, name := range instructionFiles {
 			if err := os.WriteFile(filepath.Join(dir, name), []byte(planted), 0o600); err != nil {
@@ -77,7 +77,7 @@ func inspect(ctx context.Context, options session.Options, folder string, spec S
 	waiting, cancel := context.WithTimeout(ctx, time.Minute)
 	defer cancel()
 	_, _ = t.Wait(waiting) // the server refuses every request, so this always fails
-	return server.judge(spec)
+	return server.judge(options.Restriction.Tools.Qualified())
 }
 
 // redirected writes a stand-in for the engine that runs the real one against
@@ -126,15 +126,11 @@ func (r *refusing) ServeHTTP(w http.ResponseWriter, request *http.Request) {
 	_, _ = io.WriteString(w, `{"type":"error","error":{"type":"invalid_request_error","message":"checking only"}}`)
 }
 
-func (r *refusing) judge(spec Spec) error {
+func (r *refusing) judge(given []string) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	if len(r.requests) == 0 {
 		return errors.New("claude never sent a request to check")
-	}
-	var given []string
-	for _, t := range spec.Tools {
-		given = append(given, "mcp__"+toolServer+"__"+t.Name)
 	}
 	for _, body := range r.requests {
 		if err := judge(body, given); err != nil {

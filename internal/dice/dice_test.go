@@ -12,16 +12,17 @@ func TestRoll(t *testing.T) {
 		expr  string
 		dice  []int
 		total int
+		shown string
 	}{
-		{"2d6+3", []int{4, 5}, 12},
-		{"d8", []int{7}, 7},
-		{"4d6kh3", []int{1, 6, 5, 4}, 15},
-		{"4d6k3", []int{1, 6, 5, 4}, 15},
-		{"2d20kl1 - 1", []int{18, 3}, 2},
+		{"2d6+3", []int{4, 5}, 12, "2d6+3"},
+		{"d8", []int{7}, 7, "1d8"},
+		{"4d6kh3", []int{1, 6, 5, 4}, 15, "4d6kh3"},
+		{"4d6k3", []int{1, 6, 5, 4}, 15, "4d6kh3"},
+		{"2d20kl1 - 1", []int{18, 3}, 2, "2d20kl1-1"},
 	} {
 		got, err := fixed(c.dice...).Roll(c.expr)
-		if err != nil || got.Total != c.total {
-			t.Errorf("%s = %v, %v; want %d", c.expr, got, err, c.total)
+		if err != nil || got.Total != c.total || got.Expr != c.shown {
+			t.Errorf("%s = %v, %v; want %s: %d", c.expr, got, err, c.shown, c.total)
 		}
 	}
 }

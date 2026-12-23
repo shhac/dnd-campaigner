@@ -320,5 +320,3 @@ func (t *Table) names(ids []string) []string {
 	}
 	return all
 }
-
-func withGM(ids []string) []string { return append([]string{game.GM}, ids...) }
