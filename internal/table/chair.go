@@ -87,6 +87,9 @@ func (t *Table) model(id string, usual seat.Model) seat.Model {
 // Specs is what each kind of seat would be opened with before anything
 // has happened, for checking that the installed engines keep them sealed.
 func (t *Table) Specs() map[string]seat.Spec {
+	unplayed := t.Config
+	unplayed.Log = &game.Log{}
+	t = New(unplayed)
 	empty := func() (string, error) { return "", nil }
 	gm, player := t.spec(&chair{id: game.GM}), t.spec(&chair{id: t.Campaign.Starting[0]})
 	other := t.spec(&chair{id: game.CastID("someone")})
