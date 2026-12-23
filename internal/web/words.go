@@ -15,7 +15,7 @@ const narrator = "Game Master"
 // word puts an event into words for this viewer.
 func (v *view) word(e game.Event, line *Line) {
 	line.From, line.FromName = v.from(e)
-	line.Text = v.spans(e.Text)
+	line.Text, line.Mood = v.spans(e.Text), e.Mood
 	switch e.Kind {
 	case game.Speech:
 		line.Text = v.spans(strings.Trim(e.Text, "“”\""))

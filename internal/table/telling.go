@@ -159,7 +159,7 @@ func (t *Table) tell(to string, e game.Event) string {
 	case game.Narration:
 		return e.Text
 	case game.Speech:
-		return fmt.Sprintf("%s: “%s”", t.speaker(to, who, e), e.Text)
+		return fmt.Sprintf("%s%s: “%s”", t.speaker(to, who, e), looking(e), e.Text)
 	case game.Action:
 		return t.deed(e, who) + hidden(to, e)
 	case game.Attempt:
@@ -187,6 +187,14 @@ func (t *Table) tell(to string, e game.Event) string {
 		}
 	}
 	return "" // sessions and arrivals are shown by what they change
+}
+
+// looking is what someone's face showed as they spoke.
+func looking(e game.Event) string {
+	if e.Mood == "" {
+		return ""
+	}
+	return " (" + e.Mood + ")"
 }
 
 func entrance(to string, e game.Event) string {
@@ -234,7 +242,7 @@ func (t *Table) gmBriefing(last bool) string {
 	s := t.state()
 	lines := []string{"[The table]", fmt.Sprintf("Scene %d of %d this session.", s.Beats+1, t.Settings.Beats)}
 	for _, place := range places(s) {
-		lines = append(lines, fmt.Sprintf("At %q: %s.", place, strings.Join(t.names(s.At(place)), ", ")))
+		lines = append(lines, fmt.Sprintf("At %q: %s.%s", place, strings.Join(t.names(s.At(place)), ", "), t.scenery(s, place)))
 	}
 	for _, id := range slices.Sorted(maps.Keys(s.Cast)) {
 		role := s.Cast[id]

@@ -52,6 +52,14 @@ func (p *page) met(handle string) (string, bool) {
 	return p.view.met(handle)
 }
 
+// backdrop is the picture of a place its viewer has been in.
+func (p *page) backdrop(handle string) (string, bool) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	file, ok := p.view.backdrops[handle]
+	return file, ok
+}
+
 // upTo is how many lines come from the first so many events.
 func upTo(lines []Line, seq int) int {
 	i := slices.IndexFunc(lines, func(l Line) bool { return l.seq > seq })

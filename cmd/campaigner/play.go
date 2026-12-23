@@ -233,6 +233,7 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 	// The game runs ahead of whoever is reading the page, so none of it is
 	// printed here.
 	log.Recorded, config.Hold, config.Thinking = page.Recorded, page.Hold, page.Thinking
+	config.Gallery = page.Gallery // nobody sees a place in the terminal
 	err = table.New(config).Play(ctx)
 	page.Over()
 	if err == nil {

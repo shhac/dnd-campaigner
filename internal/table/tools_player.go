@@ -5,6 +5,7 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/shhac/dnd-campaigner/internal/art"
 	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
@@ -27,15 +28,18 @@ type (
 	sayArgs struct {
 		Text string   `json:"text"`
 		To   []string `json:"to"`
+		Mood string   `json:"mood"`
 	}
 	actArgs struct {
 		Text   string `json:"text"`
 		Hidden bool   `json:"hidden"`
+		Mood   string `json:"mood"`
 	}
 	tryArgs struct {
 		Skill  string `json:"skill"`
 		Doing  string `json:"doing"`
 		Hidden bool   `json:"hidden"`
+		Mood   string `json:"mood"`
 	}
 	tornArgs struct {
 		Over string `json:"over"`
@@ -58,7 +62,7 @@ func (t *Table) playerTools(id string) []seat.Tool {
 		seat.NewTool("try", "Attempt something that might fail. The Game Master settles how it goes, so end your turn afterwards.",
 			seat.Object(
 				seat.Text("skill", "The skill, ability, saving throw or tool that fits best: "+campaign.Checks()+"."),
-				seat.Text("doing", "What you are attempting and how, never how it turns out."), hiddenFlag()),
+				seat.Text("doing", "What you are attempting and how, never how it turns out."), hiddenFlag(), moodField()),
 			during(t, id, playing, func(now *turn, a tryArgs) (string, error) { return t.try(now, id, a) })),
 		seat.NewTool("torn", "Roll privately when you honestly can't decide. Nobody else learns that you rolled.",
 			seat.Object(seat.OneOf("over", "Which of your inner conflicts this is.", conflicts...)),
@@ -85,17 +89,21 @@ func hiddenFlag() seat.Field {
 	return seat.Maybe(seat.Flag("hidden", "true if nobody else should notice. The Game Master always knows."))
 }
 
+func moodField() seat.Field {
+	return seat.Maybe(seat.OneOf("mood", "What your face shows as you do it, to anyone who can see you. Leave out if it shows nothing much.", art.Moods...))
+}
+
 func (t *Table) sayTool(id string) seat.Tool {
 	return seat.NewTool("say", "Say something aloud, in your character's voice. Everyone with you hears it.",
 		seat.Object(
 			seat.Text("text", "Only the words spoken, without quotation marks."),
-			seat.Maybe(seat.List("to", "Names, to say it quietly so that only they hear. Leave out to speak normally."))),
+			seat.Maybe(seat.List("to", "Names, to say it quietly so that only they hear. Leave out to speak normally.")), moodField()),
 		during(t, id, playing, func(now *turn, a sayArgs) (string, error) { return t.say(now, id, a) }))
 }
 
 func (t *Table) actTool(id, about string) seat.Tool {
 	return seat.NewTool("act", about,
-		seat.Object(seat.Text("text", "What your character does."), hiddenFlag()),
+		seat.Object(seat.Text("text", "What your character does."), hiddenFlag(), moodField()),
 		during(t, id, playing, func(now *turn, a actArgs) (string, error) { return t.act(now, id, a) }))
 }
 
@@ -131,7 +139,7 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 		return "", seat.Refuse("That's plenty for one turn. Let someone answer.")
 	}
 	now.said++
-	return t.record(game.Event{Kind: game.Speech, Actor: id, Voice: t.voice(id), Text: a.Text, To: a.To, SeenBy: t.hears(id, a.To)}, "Said.")
+	return t.record(game.Event{Kind: game.Speech, Actor: id, Voice: t.voice(id), Text: a.Text, To: a.To, Mood: a.Mood, SeenBy: t.hears(id, a.To)}, "Said.")
 }
 
 func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
@@ -148,7 +156,7 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 		return "", seat.Refuse("That's plenty for one turn. Let the moment land.")
 	}
 	now.did++
-	return t.record(game.Event{Kind: game.Action, Actor: id, Voice: t.voice(id), Text: a.Text, SeenBy: t.sees(id, a.Hidden)}, "Done.")
+	return t.record(game.Event{Kind: game.Action, Actor: id, Voice: t.voice(id), Text: a.Text, Mood: a.Mood, SeenBy: t.sees(id, a.Hidden)}, "Done.")
 }
 
 func (t *Table) try(now *turn, id string, a tryArgs) (string, error) {
@@ -160,7 +168,7 @@ func (t *Table) try(now *turn, id string, a tryArgs) (string, error) {
 		return "", seat.Refuse("%v", err)
 	}
 	now.tried = true
-	return t.record(game.Event{Kind: game.Attempt, Actor: id, Text: fmt.Sprintf("%s (%s)", a.Doing, a.Skill), SeenBy: t.sees(id, a.Hidden)},
+	return t.record(game.Event{Kind: game.Attempt, Actor: id, Text: fmt.Sprintf("%s (%s)", a.Doing, a.Skill), Mood: a.Mood, SeenBy: t.sees(id, a.Hidden)},
 		"The Game Master will settle it. End your turn here.")
 }
 

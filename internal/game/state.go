@@ -13,16 +13,31 @@ type State struct {
 	Beats    int  // beats closed this session
 	// Cast is everyone outside the party who has a player of their own just now.
 	Cast map[string]Role
+	// Settings are the places whose look the GM has chosen, and Light is day or
+	// night, which falls on every place at once.
+	Settings map[string]Look
+	Light    string
 	// Pending are attempts the GM hasn't settled, oldest first.
 	Pending []Event
 }
+
+// Look is the picture chosen for a place, and its light if that is its own: a
+// cellar's darkness has nothing to do with the hour.
+type Look struct{ Picture, Light string }
+
+const (
+	Day   = "day"
+	Night = "night"
+)
 
 // Role is someone outside the party: who they are, what the party calls them,
 // and where they are.
 type Role struct{ Name, Called, Place string }
 
 // Begin is a game in which nothing has happened.
-func Begin() State { return State{Places: map[string]string{}, Cast: map[string]Role{}} }
+func Begin() State {
+	return State{Places: map[string]string{}, Cast: map[string]Role{}, Settings: map[string]Look{}}
+}
 
 // Replay works out the state after some events.
 func Replay(events []Event) State {
@@ -56,6 +71,8 @@ func (s *State) Apply(e Event) {
 		for _, id := range e.Who {
 			delete(s.Cast, id)
 		}
+	case Setting:
+		s.set(e)
 	case Beat:
 		s.Beats++
 	case Attempt:
@@ -63,6 +80,24 @@ func (s *State) Apply(e Event) {
 	case Ruling:
 		s.Pending = slices.DeleteFunc(s.Pending, func(a Event) bool { return a.Seq == e.Settle })
 	}
+}
+
+func (s *State) set(e Event) {
+	if e.Light == Day || e.Light == Night {
+		s.Light = e.Light
+		s.Settings[e.Place] = Look{Picture: e.Look}
+		return
+	}
+	s.Settings[e.Place] = Look{Picture: e.Look, Light: e.Light}
+}
+
+// Scenery is the picture chosen for a place, if one was, and the light there.
+func (s State) Scenery(place string) Look {
+	look := s.Settings[place]
+	if look.Light == "" {
+		look.Light = s.Light
+	}
+	return look
 }
 
 func (s *State) put(id, place string) {

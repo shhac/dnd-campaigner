@@ -11,6 +11,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/shhac/dnd-campaigner/internal/art"
 	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
@@ -33,6 +34,7 @@ const (
 // Config is what a session is played with.
 type Config struct {
 	Campaign *campaign.Campaign
+	Gallery  art.Gallery // the campaign's pictures, if it has any
 	Log      *game.Log
 	Settings game.Settings
 	Opener   seat.Opener

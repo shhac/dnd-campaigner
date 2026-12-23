@@ -37,8 +37,10 @@ type Line struct {
 	From     string `json:"from,omitempty"`
 	FromName string `json:"fromName,omitempty"`
 	// How says who it was for, in words.
-	How   string   `json:"how,omitempty"`
-	Quiet bool     `json:"quiet,omitempty"`
+	How   string `json:"how,omitempty"`
+	Quiet bool   `json:"quiet,omitempty"`
+	// Mood is what the face of whoever did it shows.
+	Mood  string   `json:"mood,omitempty"`
 	Aimed []string `json:"aimed,omitempty"`
 	// Deaf are those on stage who are known not to have perceived it.
 	Deaf  []string `json:"deaf,omitempty"`
@@ -67,6 +69,8 @@ type Roll struct {
 type Stage struct {
 	Place  string   `json:"place"`
 	People []string `json:"people"`
+	// Picture is a handle for what the place looks like, if it has been drawn.
+	Picture string `json:"picture,omitempty"`
 }
 
 // Person is somebody this viewer has met. ID is a handle that means nothing
@@ -81,6 +85,8 @@ type Person struct {
 	Numbers *Numbers `json:"numbers,omitempty"`
 	// Head is where the head is in their picture, if they have one.
 	Head *Head `json:"head,omitempty"`
+	// Moods are what else they have been drawn as.
+	Moods []string `json:"moods,omitempty"`
 }
 
 // Head is a place in a picture, as parts of its width and height.
@@ -112,6 +118,7 @@ type view struct {
 	people    []known
 	seen      map[string]bool // people outside the party who have shown themselves where they are
 	spellings []spelling
+	backdrops map[string]string // files, by their handles
 }
 
 // known is somebody this viewer has met, by what they last heard them called.
@@ -121,7 +128,7 @@ type known struct {
 }
 
 func newView(v Viewer, c *campaign.Campaign, l *look) *view {
-	return &view{Viewer: v, campaign: c, look: l, state: game.Begin(), seen: map[string]bool{}}
+	return &view{Viewer: v, campaign: c, look: l, state: game.Begin(), seen: map[string]bool{}, backdrops: map[string]string{}}
 }
 
 // take adds the line an event makes for this viewer, if it makes one.
@@ -141,9 +148,9 @@ func (v *view) take(e game.Event) {
 		return
 	}
 	line.Met = append(line.Met, v.meetStage()...)
-	if v.told == nil || v.told.Place != v.stage.Place || !slices.Equal(v.told.People, v.stage.People) {
+	if v.told == nil || v.told.Place != v.stage.Place || v.told.Picture != v.stage.Picture || !slices.Equal(v.told.People, v.stage.People) {
 		now := v.stage
-		v.told, line.Stage = &now, &Stage{Place: now.Place, People: v.handles(now.People)}
+		v.told, line.Stage = &now, &Stage{Place: now.Place, Picture: now.Picture, People: v.handles(now.People)}
 	}
 	v.word(e, &line)
 	line.N = len(v.lines) + 1
@@ -228,6 +235,7 @@ func (v *view) person(k known) Person {
 	p := Person{ID: v.look.handle(k.id), Name: k.name, Party: k.party, Colour: k.colour}
 	if drawn, ok := v.look.gallery.Of(k.id, art.Usual, art.Neutral); ok {
 		p.Head = &Head{X: drawn.Head.X, Top: drawn.Head.Top}
+		p.Moods = v.look.gallery.MoodsOf(k.id, art.Usual)
 	}
 	c, ok := v.campaign.Character(k.id)
 	if !ok {
@@ -312,7 +320,20 @@ func (v *view) lookAround(who string) {
 	if at := v.placeOf(who); at != "" {
 		place = at
 	}
-	v.stage = Stage{Place: place, People: slices.DeleteFunc(v.state.Company(place), v.unseen)}
+	v.stage = Stage{Place: place, Picture: v.backdrop(place), People: slices.DeleteFunc(v.state.Company(place), v.unseen)}
+}
+
+// backdrop is a handle for a place's picture, which this viewer may have from
+// now on. It says nothing itself, because a picture's name could.
+func (v *view) backdrop(place string) string {
+	drawn, light, ok := v.look.gallery.Shown(place, v.state.Scenery(place))
+	if !ok {
+		return ""
+	}
+	file := drawn.File(light)
+	handle := v.look.handle(file)
+	v.backdrops[handle] = file
+	return handle
 }
 
 // focus is whoever's place an event happens in, for someone watching the table.

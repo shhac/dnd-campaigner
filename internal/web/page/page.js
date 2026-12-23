@@ -2,7 +2,7 @@
 // have read. It decides nothing about who may know what.
 import { $, el } from './dom.js'
 import { now, forget, current, shown, finished, lastPart, isPlate, wordsShown } from './reading.js'
-import { drawPeople, drawThinking, say, thread, dice } from './stage.js'
+import { backdrop, drawPeople, drawThinking, say, thread, dice } from './stage.js'
 import { where, party, status, story, sheet } from './panels.js'
 
 const typefaces = {
@@ -18,7 +18,7 @@ let told = 0 // the last line the server has been told is read
 
 function render() {
   const l = current()
-  if (l) { where(); drawPeople(l); say(l); thread(l); dice(l); party(l); story() }
+  if (l) { where(); backdrop(); drawPeople(l); say(l); thread(l); dice(l); party(l); story() }
   carryOn()
 }
 

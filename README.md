@@ -44,6 +44,8 @@ The game waits for you: while you read one turn, the next is being prepared, and
 
 Three dots over someone's head mean they're thinking. A character who is somewhere else has only a small card on the right, with "???" for how they're doing.
 
+In a campaign that has pictures, faces change with how people feel, and the Game Master chooses the place shown behind them, by day or by night.
+
 ### In the terminal
 
 Each block says who it came from and who noticed. Speech is in quotes and actions are in italics. Each party member has a colour, and everyone outside the party shares another.

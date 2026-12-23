@@ -40,7 +40,7 @@ export const finished = () => now.at >= now.lines.length
 
 let known
 export function forget() {
-  known = { upTo: 0, people: new Map(), stage: { place: '', people: [] }, order: [], scene: 1 }
+  known = { upTo: 0, people: new Map(), moods: new Map(), stage: { place: '', people: [] }, order: [], scene: 1 }
 }
 forget()
 
@@ -51,15 +51,24 @@ export function world() {
     const l = now.lines[known.upTo]
     for (const p of l.met || []) known.people.set(p.id, p)
     if (l.stage) {
+      if (l.stage.place !== known.stage.place) known.moods.clear()
       const here = l.stage.people
       known.stage = l.stage
       known.order = [...known.order.filter(id => here.includes(id)), ...here.filter(id => !known.order.includes(id))]
     }
     if (l.quiet && l.aimed?.length) known.order = beside(known.order, l.from, l.aimed[0])
+    if (['speech', 'action', 'attempt'].includes(l.kind)) known.moods.set(l.from, l.mood)
+    if (l.kind === 'beat') known.moods.clear()
     if (l.kind === 'session') known.scene = 1
     if (l.scene) known.scene = l.scene + 1
   }
   return known
+}
+
+// A mood lasts until somebody says or does something in another.
+export function moodOf(p) {
+  const mood = world().moods.get(p.id)
+  return p.moods?.includes(mood) ? mood : 'neutral'
 }
 
 // Nobody has a place of their own. People stand as they turned up, and somebody

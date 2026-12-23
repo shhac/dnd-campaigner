@@ -44,6 +44,7 @@ const (
 	Session   Kind = "session" // a session opened or closed
 	Enter     Kind = "enter"   // the GM gave someone outside the party a player, or told them more
 	Exit      Kind = "exit"    // that player isn't needed any more
+	Setting   Kind = "setting" // the GM chose how a place looks
 )
 
 // Event is one thing that happened. SeenBy lists everyone who knows of it, the
@@ -65,6 +66,9 @@ type Event struct {
 	Name   string       `json:"name,omitempty"`   // for an entrance: who they really are
 	Settle int          `json:"settle,omitempty"` // for a ruling: the attempt it answers
 	Closed bool         `json:"closed,omitempty"` // for a session: this ended it
+	Mood   string       `json:"mood,omitempty"`   // how the actor looks as they do it, to whoever sees them
+	Look   string       `json:"look,omitempty"`   // for a setting: which picture shows the place
+	Light  string       `json:"light,omitempty"`  // for a setting: day, night or another light it has been drawn in
 }
 
 // Witnessed reports whether someone knows of the event.

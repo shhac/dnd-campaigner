@@ -90,6 +90,7 @@ func (s *Server) handler() http.Handler {
 	mux.Handle("GET "+root, http.StripPrefix(root, http.FileServerFS(assets)))
 	mux.HandleFunc("GET "+root+"events", s.events)
 	mux.HandleFunc("GET "+root+"art/{page}/{person}/{mood}", s.picture)
+	mux.HandleFunc("GET "+root+"place/{page}/{picture}", s.backdrop)
 	mux.HandleFunc("POST "+root+"read", s.reading)
 	mux.HandleFunc("POST "+root+"pace", s.pacing)
 	return s.guard(mux)
@@ -135,8 +136,27 @@ func (s *Server) picture(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
+	send(w, r, drawn.File)
+}
+
+// backdrop gives a page a picture of somewhere its viewer has been.
+func (s *Server) backdrop(w http.ResponseWriter, r *http.Request) {
+	p := s.pace.page(r.PathValue("page"))
+	if p == nil {
+		http.NotFound(w, r)
+		return
+	}
+	file, ok := p.backdrop(r.PathValue("picture"))
+	if !ok {
+		http.NotFound(w, r)
+		return
+	}
+	send(w, r, file)
+}
+
+func send(w http.ResponseWriter, r *http.Request, picture string) {
 	w.Header().Set("Cache-Control", "private, max-age=600")
-	http.ServeFile(w, r, drawn.File)
+	http.ServeFile(w, r, picture)
 }
 
 // request is anything the page can ask for.

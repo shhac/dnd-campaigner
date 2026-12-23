@@ -1,0 +1,69 @@
+package table
+
+import (
+	"fmt"
+	"slices"
+	"strings"
+
+	"github.com/shhac/dnd-campaigner/internal/game"
+	"github.com/shhac/dnd-campaigner/internal/seat"
+)
+
+type settingArgs struct {
+	Place   string `json:"place"`
+	Picture string `json:"picture"`
+	Light   string `json:"light"`
+}
+
+// sceneryTools let the GM choose what players see behind the people, in a
+// campaign that has pictures of its places.
+func (t *Table) sceneryTools() []seat.Tool {
+	var ids, all []string
+	for _, p := range t.Gallery.Places() {
+		ids = append(ids, p.ID)
+		all = append(all, fmt.Sprintf("%s (%s)", p.ID, strings.Join(p.Lights, ", ")))
+	}
+	if len(ids) == 0 {
+		return nil
+	}
+	return []seat.Tool{
+		seat.NewTool("show_place", "Choose the picture behind a place where people are, and its light. Do it when they go somewhere that has a picture, and when day turns to night. The pictures, with the light each has: "+strings.Join(all, "; ")+".",
+			seat.Object(
+				seat.Text("place", "The place, by the name it has in play."),
+				seat.OneOf("picture", "The one that shows it. If none does, leave it as it is.", ids...),
+				seat.Maybe(seat.Text("light", "One of the lights that picture has."))),
+			gmTool(t, t.setting)),
+	}
+}
+
+func (t *Table) setting(_ *turn, a settingArgs) (string, error) {
+	p, ok := t.Gallery.Place(a.Picture)
+	if !ok {
+		return "", seat.Refuse("There is no picture called %s.", a.Picture)
+	}
+	if strings.TrimSpace(a.Place) == "" {
+		return "", seat.Refuse("Say which place it shows.")
+	}
+	s := t.state()
+	if a.Light != "" && !slices.Contains(p.Lights, a.Light) {
+		return "", seat.Refuse("%s has been drawn in: %s.", p.ID, strings.Join(p.Lights, ", "))
+	}
+	if a.Light == "" {
+		a.Light = s.Light
+	}
+	_, light, _ := t.Gallery.Shown(a.Place, game.Look{Picture: p.ID, Light: a.Light})
+	place := t.samePlace(a.Place)
+	return t.record(game.Event{Kind: game.Setting, Actor: game.GM, Place: place, Look: p.ID, Light: light, SeenBy: withGM(s.Company(place))}, "Shown.")
+}
+
+// scenery tells the GM what the players see behind the people somewhere.
+func (t *Table) scenery(s game.State, place string) string {
+	if len(t.Gallery.Places()) == 0 {
+		return ""
+	}
+	p, light, ok := t.Gallery.Shown(place, s.Scenery(place))
+	if !ok {
+		return " No picture is shown. Use show_place if one fits."
+	}
+	return fmt.Sprintf(" The picture is %s, %s.", p.ID, light)
+}

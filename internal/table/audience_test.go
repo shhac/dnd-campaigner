@@ -10,9 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/shhac/dnd-campaigner/internal/campaign"
+	"github.com/shhac/dnd-campaigner/internal/art"
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
+	"github.com/shhac/dnd-campaigner/internal/web"
 )
 
 var marker = regexp.MustCompile(`<<([^<>]+)>>`)
@@ -39,6 +40,18 @@ func planted(t *testing.T) string {
 	})
 	if err != nil {
 		t.Fatal(err)
+	}
+	for id, who := range map[string]string{"planted-square": everyoneHere, "planted-belfry": "GVTM"} {
+		dir := filepath.Join(to, "art", "places", id)
+		if err := os.MkdirAll(dir, 0o700); err != nil {
+			t.Fatal(err)
+		}
+		tags := fmt.Sprintf(`{"name": %q, "lights": ["day", "night"], "approved": true}`, id)
+		for name, text := range map[string]string{"place.json": tags, "day.webp": "<<" + id + "-day=" + who + ">>", "night.webp": "<<" + id + "-night=" + who + ">>"} {
+			if err := os.WriteFile(filepath.Join(dir, name), []byte(text), 0o600); err != nil {
+				t.Fatal(err)
+			}
+		}
 	}
 	return to
 }
@@ -112,7 +125,7 @@ const everyoneHere = "GVDLOC"
 
 // plantedGame plays two sessions in which everything anyone does carries a marker
 // saying who may know of it.
-func plantedGame(t *testing.T) (*campaign.Campaign, *game.Log, *fakeOpener) {
+func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 	t.Helper()
 	const everyone, below = everyoneHere, "GDLOC"
 	split, above, all := false, "GV", []string{"everyone"}
@@ -140,7 +153,7 @@ func plantedGame(t *testing.T) (*campaign.Campaign, *game.Log, *fakeOpener) {
 			use("say", m{"text": say(me+"-aloud", company)})
 			use("say", m{"text": say(me+"-whisper", whispered(company, me)), "to": []string{"Lasinne"}})
 			use("act", m{"text": say(me+"-act", company)})
-			use("act", m{"text": say(me+"-hidden", "G"+me), "hidden": true})
+			use("act", m{"text": say(me+"-hidden", "G"+me), "hidden": true, "mood": "hurt"})
 			use("act", m{"text": who + " waves. " + say(me+"-named", "")})
 			return nil
 		}
@@ -156,7 +169,7 @@ func plantedGame(t *testing.T) (*campaign.Campaign, *game.Log, *fakeOpener) {
 			use("say", m{"text": say(me+"-aloud", company)})
 			use("say", m{"text": say(me+"-whisper", whispered(company, me)), "to": []string{"Lasinne", "Takkele <<name-tried=G" + me + ">>"}})
 			use("act", m{"text": say(me+"-act", company)})
-			use("act", m{"text": say(me+"-hidden", "G"+me), "hidden": true})
+			use("act", m{"text": say(me+"-hidden", "G"+me), "hidden": true, "mood": "hurt"})
 			use("act", m{"text": say(me+"-misplaced", ""), "to": []string{"Lasinne"}})
 			use("torn", m{"over": "Going along with a plan"})
 			use("try", m{"skill": "stealth", "doing": say(me+"-try", "G"+me), "hidden": true})
@@ -170,6 +183,7 @@ func plantedGame(t *testing.T) (*campaign.Campaign, *game.Log, *fakeOpener) {
 		use("read", m{"file": "story-arcs/act-2.md"})
 		switch turn {
 		case 1:
+			use("show_place", m{"place": "where the story opens", "picture": "planted-square", "light": "day"})
 			use("narrate", m{"text": say("opening", everyone), "to": all})
 			use("narrate", m{"text": say("noticed", "GO"), "to": []string{"Ossara"}})
 			use("narrate", m{"text": say("unaddressed", "")})
@@ -187,6 +201,7 @@ func plantedGame(t *testing.T) (*campaign.Campaign, *game.Log, *fakeOpener) {
 		case 2:
 			use("move", m{"who": []string{"Verdakho"}, "place": "<<tower=GVTM>>"})
 			split = true
+			use("show_place", m{"place": "<<tower=GVTM>>", "picture": "planted-belfry", "light": "night"})
 			use("narrate", m{"text": say("nowhere", ""), "to": all})
 			use("narrate", m{"text": say("above", above), "to": []string{"Verdakho"}})
 			use("enter", m{"who": "Mardvex", "as": "the watchman", "place": "<<tower=GVTM>>", "brief": say("brief-m", "GM")})
@@ -209,21 +224,25 @@ func plantedGame(t *testing.T) (*campaign.Campaign, *game.Log, *fakeOpener) {
 		return nil
 	}
 
-	design := load(t, planted(t))
-	log := openLog(t)
+	dir := planted(t)
+	design, log := load(t, dir), openLog(t)
+	gallery, err := art.Load(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
 	for range 2 { // the second session starts from the log alone
-		table := New(Config{Campaign: design, Log: log, Opener: fake, Roll: dice.Fair, TurnLimit: time.Minute,
+		table := New(Config{Campaign: design, Gallery: gallery, Log: log, Opener: fake, Roll: dice.Fair, TurnLimit: time.Minute,
 			Settings: game.Settings{Beats: 2, Act: 1}})
 		if err := table.Play(t.Context()); err != nil {
 			t.Fatal(err)
 		}
 	}
-	return design, log, fake
+	return web.Config{Campaign: design, Gallery: gallery, Theme: theme(t), Scenes: 2, Events: log.Events}, fake
 }
 
 func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 	const everyone = everyoneHere
-	_, _, fake := plantedGame(t)
+	_, fake := plantedGame(t)
 	seen := map[string]bool{}
 	for who, given := range fake.given {
 		for _, found := range marker.FindAllStringSubmatch(given.String(), -1) {
@@ -255,6 +274,11 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 	for who, given := range fake.given {
 		if who != game.GM && who != "Mardvex" && strings.Contains(given.String(), "Mardvex") {
 			t.Errorf("%s was told a name nobody has given them", who)
+		}
+	}
+	for who, given := range fake.given {
+		if who != game.GM && (strings.Contains(given.String(), "planted-") || strings.Contains(given.String(), "(hurt)")) {
+			t.Errorf("%s was told which picture is shown, or how someone unseen looked", who)
 		}
 	}
 	if strings.Contains(fake.given[game.GM].String(), "you rolled") {

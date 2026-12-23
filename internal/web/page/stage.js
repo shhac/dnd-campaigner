@@ -1,6 +1,6 @@
 // The people, and what they say and do.
 import { $, el, draw } from './dom.js'
-import { now, world, colour, kind, isPlate, parts, range, words, route, thinker } from './reading.js'
+import { now, world, colour, moodOf, kind, isPlate, parts, range, words, route, thinker } from './reading.js'
 
 // Whoever has no picture is a plain shape with their initial.
 const shapes = [
@@ -41,6 +41,21 @@ function cast(l) {
   return { standing: here.filter(id => standing.has(id)), rest: here.filter(id => !standing.has(id)) }
 }
 
+// backdrop shows where they are. The last place stays until the next is ready,
+// and one fades into the other, so that nothing flashes.
+export async function backdrop() {
+  const box = $('#place'), picture = world().stage.picture || ''
+  if (box.dataset.picture === picture) return
+  box.dataset.picture = picture
+  const next = el('img', { src: picture ? `place/${now.game.page}/${picture}` : '', alt: '' })
+  if (picture) await next.decode().catch(() => {})
+  if (box.dataset.picture !== picture) return // they have moved on since
+  $('#stage').classList.toggle('drawn', !!picture)
+  const before = [...box.children]
+  if (picture) box.append(next)
+  setTimeout(() => before.forEach(e => e.remove()), 1300)
+}
+
 export function drawPeople(l) {
   const { people } = world(), { standing, rest } = cast(l), box = $('#people')
   for (const e of [...box.children]) if (!standing.includes(e.dataset.id) || e.getAttribute('aria-label') !== people.get(e.dataset.id).name) e.remove()
@@ -48,6 +63,8 @@ export function drawPeople(l) {
   standing.forEach((id, i) => {
     let e = figureOf(id)
     if (!e) box.append((e = figure(people.get(id))))
+    const p = people.get(id), src = p.head && picture(p, moodOf(p)), img = e.querySelector('img')
+    if (src && img.getAttribute('src') !== src) img.src = src
     const x = standing.length === 1 ? 50 : edge + ((100 - 2 * edge) * i) / (standing.length - 1)
     e.style.setProperty('--x', x + '%')
     e.className = 'who'

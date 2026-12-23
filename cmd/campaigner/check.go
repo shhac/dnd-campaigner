@@ -116,7 +116,11 @@ func prove(cmd *cobra.Command, design *campaign.Campaign, model seat.Model) erro
 		return err
 	}
 	defer os.RemoveAll(folder)
-	specs := table.New(table.Config{Campaign: design, Settings: game.DefaultSettings(), Roll: dice.Fair, GM: model, Player: model, NPC: model}).Specs()
+	gallery, err := art.Load(filepath.Join(campaignsFolder(cmd), design.ID))
+	if err != nil {
+		return err
+	}
+	specs := table.New(table.Config{Campaign: design, Gallery: gallery, Settings: game.DefaultSettings(), Roll: dice.Fair, GM: model, Player: model, NPC: model}).Specs()
 	for who, spec := range specs {
 		if err := (seat.Sealed{Dir: folder}).Prove(cmd.Context(), spec); err != nil {
 			return fmt.Errorf("the seat for %s isn't sealed: %w", who, err)

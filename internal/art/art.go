@@ -21,6 +21,9 @@ const (
 	Neutral = "neutral"
 )
 
+// Moods are how someone can look besides neutral.
+var Moods = []string{"amused", "angry", "worried", "sad", "surprised", "determined", "hurt"}
+
 // Tags describe a picture. They hold only what the party could see for
 // themselves, because choices the players notice are made from them.
 type Tags struct {
@@ -50,8 +53,11 @@ type Picture struct {
 	File string
 }
 
-// Gallery is a campaign's approved pictures of people.
-type Gallery struct{ pictures map[string]Picture }
+// Gallery is a campaign's approved pictures.
+type Gallery struct {
+	pictures map[string]Picture
+	places   []Place
+}
 
 // Load reads the tags of every picture in a campaign's folder.
 func Load(dir string) (Gallery, error) {
@@ -73,7 +79,9 @@ func Load(dir string) (Gallery, error) {
 			}
 		}
 	}
-	return g, nil
+	var err error
+	g.places, err = loadPlaces(dir)
+	return g, err
 }
 
 func read(root fs.FS, file string) (Picture, error) {
@@ -99,4 +107,15 @@ func (g Gallery) Of(id, look, mood string) (Picture, bool) {
 	}
 	p, ok := g.pictures[id+"/"+look+"/"+mood]
 	return p, ok
+}
+
+// MoodsOf are the moods someone has been drawn in, for a given look.
+func (g Gallery) MoodsOf(id, look string) []string {
+	var drawn []string
+	for _, mood := range Moods {
+		if _, ok := g.Of(id, look, mood); ok {
+			drawn = append(drawn, mood)
+		}
+	}
+	return drawn
 }

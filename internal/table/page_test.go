@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"slices"
 	"strings"
@@ -33,8 +34,12 @@ type pageLine struct {
 	N              int
 	Kind, FromName string
 	Text           []struct{ T string }
-	Stage          *struct{ People []string }
-	Deaf, Aimed    []string
+	From, Mood     string
+	Stage          *struct {
+		People  []string
+		Picture string
+	}
+	Deaf, Aimed []string
 }
 
 type openPage struct {
@@ -73,9 +78,24 @@ func look(t *testing.T, address string) (string, openPage) {
 	}
 }
 
+func fetch(t *testing.T, address string) string {
+	t.Helper()
+	answer, err := http.Get(address)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer answer.Body.Close()
+	body, err := io.ReadAll(answer.Body)
+	if err != nil || answer.StatusCode != http.StatusOK {
+		t.Fatalf("%s for %s, %v", answer.Status, address, err)
+	}
+	return string(body)
+}
+
 func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
-	design, log, _ := plantedGame(t)
-	page, err := web.Start(web.Config{Campaign: design, Theme: theme(t), Scenes: 2, Events: log.Events, Finished: true})
+	shown, _ := plantedGame(t)
+	shown.Finished = true
+	page, err := web.Start(shown)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -96,8 +116,22 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 				t.Fatalf("%s's line %d is numbered %d, which says something was left out", eyes.Name, i+1, l.N)
 			}
 		}
+		for _, l := range through.Lines {
+			if l.Mood == "hurt" && l.From != eyes.ID {
+				t.Errorf("%s's page shows how somebody looked doing something unseen", eyes.Name)
+			}
+			if l.Stage == nil || l.Stage.Picture == "" {
+				continue
+			}
+			for _, found := range marker.FindAllStringSubmatch(fetch(t, page.URL()+"place/"+through.Page+"/"+l.Stage.Picture), -1) {
+				seen[eyes.Name+" "+found[1]] = true
+				if !allowed(eyes.Name, found[1]) {
+					t.Errorf("%s's page has the picture %s", eyes.Name, found[1])
+				}
+			}
+		}
 		for _, given := range []string{given, public} {
-			for _, secret := range []string{"cast/", "Mardvex", "mardvex", "Currodze", "currodze", " DC ", "seen_by", `"at":"`} {
+			for _, secret := range []string{"cast/", "Mardvex", "mardvex", "Currodze", "currodze", " DC ", "seen_by", `"at":"`, "planted-"} {
 				if strings.Contains(given, secret) {
 					t.Errorf("a page has %q in it", secret)
 				}
@@ -108,6 +142,7 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 	for _, want := range []string{
 		"Ossara noticed1=GO", "Lasinne O-whisper1=GLO", "Verdakho V-journal1=V", "Verdakho V-hidden1=GV", "Ossara ask-o1=GO",
 		"Drakkenne C-aloud1=" + everyoneHere, "Verdakho M-aloud1=GVM", "Ossara file:party/lasinne/appearance.md",
+		"Ossara planted-square-day=" + everyoneHere, "Verdakho planted-belfry-night=GVTM", "Tsveri planted-belfry-night=GVTM",
 	} {
 		if !seen[want] {
 			t.Errorf("never shown: %s", want)
@@ -125,10 +160,11 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 
 // During play lines arrive one at a time, by another way than the first ones.
 func TestThePageShowsNoMoreDuringPlay(t *testing.T) {
-	design, log, _ := plantedGame(t)
-	all := log.Events()
+	shown, _ := plantedGame(t)
+	all := shown.Events()
 	var happened atomic.Int32
-	page, err := web.Start(web.Config{Campaign: design, Theme: theme(t), Scenes: 2, Events: func() []game.Event { return all[:happened.Load()] }})
+	shown.Events = func() []game.Event { return all[:happened.Load()] }
+	page, err := web.Start(shown)
 	if err != nil {
 		t.Fatal(err)
 	}
