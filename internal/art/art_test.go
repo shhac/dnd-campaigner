@@ -42,6 +42,22 @@ func TestEveryPictureInTheRepoIsTaggedAndUpToDate(t *testing.T) {
 	}
 }
 
+func TestEverythingDrawnKeepsItsReference(t *testing.T) {
+	var folders []string
+	for _, pattern := range []string{"party/*/usual", "cast/*/usual", "places/*/place.json"} {
+		found, err := filepath.Glob(filepath.Join("..", "..", "campaigns", "*", "art", filepath.FromSlash(pattern)))
+		if err != nil || len(found) == 0 {
+			t.Fatalf("nothing found for %s, %v", pattern, err)
+		}
+		folders = append(folders, found...)
+	}
+	for _, f := range folders {
+		if _, err := os.Stat(filepath.Join(filepath.Dir(f), "reference.webp")); err != nil {
+			t.Error(err)
+		}
+	}
+}
+
 func TestAPictureNeedsTagsAndApproval(t *testing.T) {
 	dir := t.TempDir()
 	folder := filepath.Join(dir, "art", "cast", "bo", Usual)

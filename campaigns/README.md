@@ -39,6 +39,7 @@ A player only ever sees those files and what happens in front of them. So a shee
 | `art/theme.json` | how the campaign looks in the browser: colours, lettering, how slanted and lively. Optional |
 | `art/party/{character}/usual/`, `art/cast/{name}/usual/` | pictures of people: `neutral`, and one for each mood (`amused`, `angry`, `worried`, `sad`, `surprised`, `determined`, `hurt`). Each `.webp` with a `.json` beside it saying what it shows and which description it was drawn from. Optional |
 | `art/places/{place}/` | pictures of a place, one for each light it's seen in, such as `day.webp` and `night.webp`. `place.json` says what a Game Master would call it, and which light is usual. Optional |
+| `reference.webp`, beside a person's `usual/` and in each place's folder | the drawing every other picture of them was made from, untouched. New moods, lights and looks start from it, and it's never shown in play |
 
 Pictures show only what the party could see for themselves, and are never shared between campaigns.
 
