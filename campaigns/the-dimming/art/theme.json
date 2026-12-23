@@ -1,0 +1,13 @@
+{
+  "sky": "#232a45",
+  "ground": "#7d86ab",
+  "ink": "#10131f",
+  "paper": "#e9ebf4",
+  "hush": "#2c2550",
+  "slant": 0,
+  "ragged": 0,
+  "movement": 0.35,
+  "dots": 0,
+  "heading": "plain",
+  "reading": "serif"
+}

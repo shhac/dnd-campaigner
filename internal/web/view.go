@@ -1,0 +1,318 @@
+package web
+
+import (
+	"slices"
+	"strings"
+
+	"github.com/shhac/dnd-campaigner/internal/art"
+	"github.com/shhac/dnd-campaigner/internal/campaign"
+	"github.com/shhac/dnd-campaigner/internal/game"
+)
+
+// This file decides what someone looking at the page is given. They get lines
+// made for them, never the log's own events, because anything sent to a browser
+// can be read there.
+
+// Viewer is whose eyes the page looks through.
+type Viewer struct {
+	// As is a party member, or nobody for the whole table.
+	As string
+	// Private adds journals, private rolls and the Game Master's side for
+	// someone watching the whole table. A character always has their own.
+	Private bool
+}
+
+// Line is one thing to show. N counts only what this viewer is shown, since a gap
+// would say that something happened elsewhere.
+type Line struct {
+	N    int       `json:"n"`
+	Kind game.Kind `json:"kind"`
+	// From is whoever did it, and FromName what they were called at the time.
+	From     string `json:"from,omitempty"`
+	FromName string `json:"fromName,omitempty"`
+	// How says who it was for, in words.
+	How   string   `json:"how,omitempty"`
+	Quiet bool     `json:"quiet,omitempty"`
+	Aimed []string `json:"aimed,omitempty"`
+	// Deaf are those on stage who are known not to have perceived it.
+	Deaf  []string `json:"deaf,omitempty"`
+	Text  []Span   `json:"text,omitempty"`
+	Roll  *Roll    `json:"roll,omitempty"`
+	Scene int      `json:"scene,omitempty"`
+	// Stage is who can be seen and where, when that has changed.
+	Stage *Stage `json:"stage,omitempty"`
+	// Met are people to draw from now on, or who are now called something else.
+	Met []Person `json:"met,omitempty"`
+
+	seq int // where it came from in the log, which the page is never told
+}
+
+// Roll is a throw of the dice. Whether it was enough is known only to the GM.
+type Roll struct {
+	What     string `json:"what"`
+	Dice     []int  `json:"dice"`
+	Kept     []int  `json:"kept"`
+	Modifier int    `json:"modifier"`
+	Total    int    `json:"total"`
+	Sides    string `json:"sides"`
+}
+
+// Stage is a place and the people in it.
+type Stage struct {
+	Place  string   `json:"place"`
+	People []string `json:"people"`
+}
+
+// Person is somebody this viewer has met. ID is a handle that means nothing
+// outside this run, because the log's own name for someone can be a name nobody
+// has learnt.
+type Person struct {
+	ID      string   `json:"id"`
+	Name    string   `json:"name"`
+	Party   bool     `json:"party,omitempty"`
+	Colour  string   `json:"colour"`
+	Looks   string   `json:"looks,omitempty"`
+	Numbers *Numbers `json:"numbers,omitempty"`
+	// Head is where the head is in their picture, if they have one.
+	Head *Head `json:"head,omitempty"`
+}
+
+// Head is a place in a picture, as parts of its width and height.
+type Head struct {
+	X   float64 `json:"x"`
+	Top float64 `json:"top"`
+}
+
+// Numbers are what a character's own player has on their sheet.
+type Numbers struct {
+	Class     string         `json:"class,omitempty"`
+	Level     string         `json:"level"`
+	Armour    string         `json:"armour"`
+	HitPoints string         `json:"hitPoints"`
+	Abilities map[string]int `json:"abilities"`
+	Skills    map[string]int `json:"skills"`
+}
+
+// view turns a game's events into one viewer's lines, taking each event once.
+type view struct {
+	Viewer
+	campaign *campaign.Campaign
+	look     *look
+	state    game.State
+
+	lines     []Line
+	stage     Stage  // by the log's names
+	told      *Stage // the stage as the page last had it
+	people    []known
+	spellings []spelling
+}
+
+// known is somebody this viewer has met, by what they last heard them called.
+type known struct {
+	id, name, colour string
+	party            bool
+}
+
+func newView(v Viewer, c *campaign.Campaign, l *look) *view {
+	return &view{Viewer: v, campaign: c, look: l, state: game.Begin()}
+}
+
+// everyone is whether the page is looking at the table, not through a character.
+func (v *view) everyone() bool { return v.As == "" }
+
+// take adds the line an event makes for this viewer, if it makes one.
+func (v *view) take(e game.Event) {
+	v.state.Apply(e)
+	if !v.everyone() && !e.Witnessed(v.As) {
+		return
+	}
+	line := Line{Kind: e.Kind, seq: e.Seq}
+	shown := v.shows(e)
+	if shown {
+		line.Met = v.meet(e)
+	}
+	if v.changesStage(e, shown) {
+		v.setStage(e)
+	}
+	if !shown {
+		return
+	}
+	line.Met = append(line.Met, v.meetStage()...)
+	if v.told == nil || v.told.Place != v.stage.Place || !slices.Equal(v.told.People, v.stage.People) {
+		now := v.stage
+		v.told, line.Stage = &now, &Stage{Place: now.Place, People: v.handles(now.People)}
+	}
+	v.word(e, &line)
+	line.N = len(v.lines) + 1
+	v.lines = append(v.lines, line)
+}
+
+// shows says whether an event this viewer knows of makes a line.
+func (v *view) shows(e game.Event) bool {
+	switch e.Kind {
+	case game.Narration, game.Speech, game.Action, game.Attempt, game.Roll, game.Move, game.Session:
+		return e.Kind != game.Roll || e.Roll != nil
+	case game.Beat:
+		return v.everyone()
+	case game.Prompt, game.Inner, game.Journal:
+		return !v.everyone() || v.Private
+	case game.Ruling, game.Note, game.Enter, game.Exit:
+		return v.everyone() && v.Private
+	}
+	return false
+}
+
+// meet is what an event teaches this viewer about whoever acts in it. People
+// outside the party are known only once they've been seen to do something, so
+// that a name isn't given away and nobody hidden is.
+func (v *view) meet(e game.Event) []Person {
+	if e.Actor == "" || e.Actor == game.GM {
+		return nil
+	}
+	name := e.Voice
+	c, party := v.campaign.Character(e.Actor)
+	if party {
+		name = c.Name
+	}
+	return v.learn(known{id: e.Actor, name: name, party: party})
+}
+
+func (v *view) meetStage() []Person {
+	var met []Person
+	for _, id := range v.stage.People {
+		if c, ok := v.campaign.Character(id); ok {
+			met = append(met, v.learn(known{id: id, name: c.Name, party: true})...)
+		}
+	}
+	return met
+}
+
+func (v *view) learn(k known) []Person {
+	i := slices.IndexFunc(v.people, func(p known) bool { return p.id == k.id })
+	if i >= 0 && v.people[i].name == k.name {
+		return nil
+	}
+	if i >= 0 {
+		k.colour = v.people[i].colour
+		v.people[i] = k
+	} else {
+		k.colour = v.colour(k)
+		v.people = append(v.people, k)
+	}
+	v.spellings = v.spell()
+	return []Person{v.person(k)}
+}
+
+// colour is a party member's own, or the next one kept for people outside it.
+func (v *view) colour(k known) string {
+	if k.party {
+		return v.look.party[k.id]
+	}
+	outsiders := 0
+	for _, p := range v.people {
+		if !p.party {
+			outsiders++
+		}
+	}
+	return v.look.theme.Others[outsiders%len(v.look.theme.Others)]
+}
+
+func (v *view) person(k known) Person {
+	p := Person{ID: v.look.handle(k.id), Name: k.name, Party: k.party, Colour: k.colour}
+	if drawn, ok := v.look.gallery.Of(k.id, art.Usual, art.Neutral); ok {
+		p.Head = &Head{X: drawn.Head.X, Top: drawn.Head.Top}
+	}
+	c, ok := v.campaign.Character(k.id)
+	if !ok {
+		return p
+	}
+	p.Looks = body(v.campaign.Appearance(k.id).Text)
+	if v.everyone() || v.As == k.id {
+		p.Numbers = numbers(c, !v.everyone() || v.Private)
+	}
+	return p
+}
+
+// numbers leaves out the class unless its owner is looking, since it can be the
+// secret itself: a deserter's says so.
+func numbers(c campaign.Character, private bool) *Numbers {
+	n := &Numbers{Level: c.Fact("Level"), Armour: c.Fact("Armor Class"), HitPoints: c.Fact("Hit Points"), Abilities: c.Sheet.Abilities}
+	if private {
+		n.Class, n.Skills = c.Fact("Class"), c.Sheet.Skills
+	}
+	return n
+}
+
+// body is a page without its heading.
+func body(text string) string {
+	if rest, ok := strings.CutPrefix(text, "# "); ok {
+		_, text, _ = strings.Cut(rest, "\n")
+	}
+	return strings.TrimSpace(text)
+}
+
+// changesStage is when this viewer finds out who is around. The log doesn't tell
+// those left behind that someone has gone, so a character notices when the GM next
+// describes something, or when they go somewhere themselves.
+func (v *view) changesStage(e game.Event, shown bool) bool {
+	if v.everyone() {
+		return shown
+	}
+	moved := (e.Kind == game.Move || e.Kind == game.Arrival) && slices.Contains(e.Who, v.As)
+	return moved || e.Kind == game.Session || e.Kind == game.Narration || v.appears(e)
+}
+
+// appears is whether someone who wasn't on stage has just been seen to act.
+func (v *view) appears(e game.Event) bool {
+	return e.Actor != "" && e.Actor != game.GM && !slices.Contains(v.stage.People, e.Actor) && v.placeOf(e.Actor) == v.placeOf(v.As)
+}
+
+func (v *view) setStage(e game.Event) {
+	if !v.everyone() && v.appears(e) && e.Kind != game.Narration {
+		v.stage.People = append(slices.Clone(v.stage.People), e.Actor)
+		return
+	}
+	place := v.stage.Place
+	if at := v.placeOf(v.focus(e)); at != "" {
+		place = at
+	}
+	v.stage = Stage{Place: place, People: slices.DeleteFunc(v.state.Company(place), func(id string) bool {
+		_, outside := game.InCast(id)
+		return outside && !v.knows(id)
+	})}
+}
+
+// focus is whoever's place an event happens in.
+func (v *view) focus(e game.Event) string {
+	if !v.everyone() {
+		return v.As
+	}
+	if e.Actor != "" && e.Actor != game.GM {
+		return e.Actor
+	}
+	for _, id := range append(slices.Clone(e.Who), e.SeenBy...) {
+		if id != game.GM && v.placeOf(id) != "" {
+			return id
+		}
+	}
+	return ""
+}
+
+func (v *view) placeOf(id string) string {
+	if place, ok := v.state.Places[id]; ok {
+		return place
+	}
+	return v.state.Cast[id].Place
+}
+
+func (v *view) knows(id string) bool {
+	return slices.ContainsFunc(v.people, func(k known) bool { return k.id == id })
+}
+
+func (v *view) handles(ids []string) []string {
+	all := make([]string, 0, len(ids))
+	for _, id := range ids {
+		all = append(all, v.look.handle(id))
+	}
+	return all
+}

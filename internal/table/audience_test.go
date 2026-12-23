@@ -10,6 +10,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
 )
@@ -107,8 +108,13 @@ func whispered(company, me string) string {
 	return heard
 }
 
-func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
-	const everyone, below = "GVDLOC", "GDLOC"
+const everyoneHere = "GVDLOC"
+
+// plantedGame plays two sessions in which everything anyone does carries a marker
+// saying who may know of it.
+func plantedGame(t *testing.T) (*campaign.Campaign, *game.Log, *fakeOpener) {
+	t.Helper()
+	const everyone, below = everyoneHere, "GDLOC"
 	split, above, all := false, "GV", []string{"everyone"}
 	fake := newFake(t, nil)
 	fake.play = func(who string, turn int, told string, use call) error {
@@ -203,16 +209,21 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		return nil
 	}
 
-	campaign := load(t, planted(t))
+	design := load(t, planted(t))
 	log := openLog(t)
 	for range 2 { // the second session starts from the log alone
-		table := New(Config{Campaign: campaign, Log: log, Opener: fake, Roll: dice.Fair, TurnLimit: time.Minute,
+		table := New(Config{Campaign: design, Log: log, Opener: fake, Roll: dice.Fair, TurnLimit: time.Minute,
 			Settings: game.Settings{Beats: 2, Act: 1}})
 		if err := table.Play(t.Context()); err != nil {
 			t.Fatal(err)
 		}
 	}
+	return design, log, fake
+}
 
+func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
+	const everyone = everyoneHere
+	_, _, fake := plantedGame(t)
 	seen := map[string]bool{}
 	for who, given := range fake.given {
 		for _, found := range marker.FindAllStringSubmatch(given.String(), -1) {

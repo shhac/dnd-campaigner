@@ -2,7 +2,7 @@
 
 Play a D&D campaign where the Game Master and the rest of the party are AIs, and nobody at the table knows what they shouldn't.
 
-**Being rebuilt.** An all-AI party can play today, in the terminal. A seat for you is next. The earlier system, which ran on Claude Code Teams, is under `archive/2026-h1/` and in its original layout at the tag `2026-H1-system`.
+**Being rebuilt.** An all-AI party can play today, and you can watch in your browser or the terminal. A seat for you is next. The earlier system, which ran on Claude Code Teams, is under `archive/2026-h1/` and in its original layout at the tag `2026-H1-system`.
 
 ## Play
 
@@ -11,8 +11,8 @@ You need Go and a signed-in [Claude Code](https://claude.com/claude-code). Playi
 ```
 go build -o bin/campaigner ./cmd/campaigner   # again after each update
 
-bin/campaigner play the-ember-tithe           # start a game and play its first session
-bin/campaigner continue                       # play the newest game's next session
+bin/campaigner play the-ember-tithe --web     # start a game, play its first session and watch it in your browser
+bin/campaigner continue --web                 # play the newest game's next session
 ```
 
 `play` takes a campaign's folder name: `the-dimming`, `the-ember-tithe`, `the-gilded-accord`, `the-rot-beneath`, `the-starving-reach` or `the-vault-of-echoes`. [campaigns/](campaigns/README.md) says what each is about.
@@ -26,7 +26,25 @@ bin/campaigner games                                    # list saved games, newe
 bin/campaigner continue the-ember-tithe-2026-12-23-2
 ```
 
-### What you see
+### In your browser
+
+With `--web`, the program prints an address to open on this computer. Without it, the game is printed in the terminal instead.
+
+The game waits for you: while you read one turn, the next is being prepared, and nothing goes further until you get there. Closing the page holds the game too.
+
+| To | Do |
+|---|---|
+| pause, or go on | space, or **Pause** |
+| go back or forward | the arrow keys, or ◀ ▶ |
+| change how long each line stays | **Reading speed**. It can also wait for you to press ▶, or let the game run on without you |
+| see only what one character knows | press their name at the top |
+| see journals, private rolls and the Game Master's notes | **Secrets**. **Spoilers** |
+| read a character's sheet | press them |
+| reread or jump back | **Story so far** |
+
+Three dots over someone's head mean they're thinking. A character who is somewhere else has only a small card on the right, with "???" for how they're doing.
+
+### In the terminal
 
 Each block says who it came from and who noticed. Speech is in quotes and actions are in italics. Each party member has a colour, and everyone outside the party shares another.
 
@@ -45,6 +63,7 @@ Verdakho → nobody else
 To read a game back, which uses no model:
 
 ```
+bin/campaigner show --web            # in your browser, from the beginning
 bin/campaigner show                  # the newest game, or name one
 bin/campaigner show --as Lasinne     # only what Lasinne knows, journal included
 bin/campaigner show --reveal         # everything, secrets too
@@ -54,10 +73,11 @@ Colour is left out when the output goes to a file, or when `NO_COLOR` is set.
 
 ### Settings
 
-Give these to `play` or `continue`. All but `--reveal` are saved with the game until you change them.
+Give these to `play` or `continue`. All but `--web` and `--reveal` are saved with the game until you change them.
 
 | Flag | Does |
 |---|---|
+| `--web` | shows the game in your browser instead of the terminal |
 | `--beats 4` | how many scenes to play this session |
 | `--fade-to-black=false` | stops cutting away from intimate scenes. On by default |
 | `--act 2` | lets the Game Master read the campaign's secrets up to that act. Starts at 1, and only you can raise it |
@@ -86,12 +106,12 @@ A Go program runs the table. It holds the story so far, rolls the dice, decides 
 
 The Game Master sees every sheet and page, but never a journal or a private roll.
 
-- `go test ./...` plays a game with a secret planted in every private place, and fails if one reaches the wrong session.
+- `go test ./...` plays a game with a secret planted in every private place, and fails if one reaches the wrong session, or the page of someone looking through the wrong eyes.
 - `bin/campaigner doctor` checks that real sessions on your machine get only the game's tools. Claude Code also tells each session your account's email address, which can't be turned off.
 
 ## The plan
 
 1. **The table**: an all-AI session in the terminal. *Works now*
-2. **Your seat**: play a character yourself, in a web page
+2. **Your seat**: play a character yourself, in a web page. *You can watch there now*
 3. **LitRPG**: turn a played game, with its real rolls, into chapters
 4. **Audiobook**: turn the chapters into audio

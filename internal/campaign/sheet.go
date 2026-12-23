@@ -179,6 +179,18 @@ func parseSkills(list string) (bonuses map[string]int, unscored []string) {
 	return bonuses, unscored
 }
 
+// Fact is a row of the sheet's tables, such as Class or Hit Points, as it is
+// written there.
+func (m Character) Fact(row string) string {
+	for line := range strings.Lines(m.sheet.Text) {
+		cells := strings.Split(strings.Trim(strings.TrimSpace(line), "|"), "|")
+		if len(cells) == 2 && strings.Trim(cells[0], " *") == row {
+			return strings.TrimSpace(cells[1])
+		}
+	}
+	return ""
+}
+
 func section(text, name string) string {
 	_, after, found := strings.Cut("\n"+text, "\n## "+name+"\n")
 	if !found {

@@ -1,0 +1,19 @@
+{
+  "sky": "#33211d",
+  "ground": "#ff4f1a",
+  "ink": "#120e0d",
+  "paper": "#f6ecda",
+  "hush": "#0c3b40",
+  "slant": 2.5,
+  "ragged": 1,
+  "movement": 1,
+  "dots": 1,
+  "heading": "poster",
+  "reading": "serif",
+  "people": {
+    "verdakho": "#35c9cf",
+    "drakkenne": "#8fd04a",
+    "lasinne": "#ff7fbd",
+    "ossara": "#6f9bff"
+  }
+}

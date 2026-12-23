@@ -2,6 +2,7 @@ package campaign
 
 import (
 	"regexp"
+	"slices"
 	"strings"
 	"unicode"
 )
@@ -57,3 +58,42 @@ func words(text string) []string {
 	}
 	return found
 }
+
+// titles go in front of a name, or stand in for one, and belong to nobody.
+var titles = strings.Fields("the a an of and captain commander corporal councillor director doctor dr elder father general guildmaster high inspector king lady lieutenant lord madam magister master mistress mother old prince princess private professor queen quiet reeve saint sergeant sister brother sir speaker warden young")
+
+// Spellings are the ways a name can be written in a text, exactly as they would
+// be: whole, by nickname, and by any proper name inside it that isn't a title. A
+// description such as "the woman with the ladle" has none.
+func Spellings(full string) []string {
+	var all []string
+	add := func(name string) {
+		if name != "" && !slices.Contains(all, name) {
+			all = append(all, name)
+		}
+	}
+	plain := strings.Join(strings.Fields(nickname.ReplaceAllString(full, "")), " ")
+	parts := strings.Fields(plain)
+	if len(parts) == 0 || !unicode.IsUpper([]rune(parts[0])[0]) || slices.Contains(articles, strings.ToLower(parts[0])) {
+		return nil
+	}
+	if len(parts) > 1 {
+		add(plain)
+	}
+	if m := nickname.FindStringSubmatch(full); m != nil {
+		add(m[1])
+	}
+	for _, w := range parts {
+		w = strings.Trim(w, ",.()\"“”")
+		if w == "" || !unicode.IsUpper([]rune(w)[0]) || slices.Contains(titles, strings.ToLower(w)) {
+			continue
+		}
+		add(w)
+		if before, _, inside := strings.Cut(strings.ReplaceAll(w, "’", "'"), "'"); inside && len([]rune(before)) > 3 {
+			add(before)
+		}
+	}
+	return all
+}
+
+var articles = []string{"the", "a", "an"}

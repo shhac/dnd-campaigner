@@ -15,8 +15,8 @@ The project is being rebuilt around a Go program using `lib-agent-harness`. `REA
 ## The code
 
 - `internal/table` runs a session. Every event records who perceived it when it happens, and `audience.go` has all those rules. `internal/campaign` decides which files each reader gets.
-- `internal/seat` seals a session, `internal/game` saves and replays the log, and `internal/design` holds the conversations that make campaigns and characters. `internal/screen` prints play in the terminal.
-- **If you change who can know something, plant a secret for it** in `internal/table/audience_test.go`, then break the rule on purpose and see the test fail.
+- `internal/seat` seals a session, `internal/game` saves and replays the log, and `internal/design` holds the conversations that make campaigns and characters. `internal/screen` prints play in the terminal. `internal/web` shows it in a browser, and `view.go` there decides what each viewer is sent. `internal/art` finds a campaign's pictures.
+- **If you change who can know something, plant a secret for it** in `internal/table/audience_test.go`, which the browser page is tested with too, then break the rule on purpose and see the test fail.
 - After changing `internal/seat`, or updating the harness or Claude Code, run `campaigner doctor`.
 - Choices about a session, such as fading to black or which model plays whom, are settings the user picks each time, not rules in a campaign's files.
 - When a command, a flag or what play looks like changes, update `README.md` in the same commit.

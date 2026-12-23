@@ -1,0 +1,261 @@
+package table
+
+import (
+	"bufio"
+	"context"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"slices"
+	"strings"
+	"sync/atomic"
+	"testing"
+	"time"
+
+	"github.com/shhac/dnd-campaigner/internal/dice"
+	"github.com/shhac/dnd-campaigner/internal/game"
+	"github.com/shhac/dnd-campaigner/internal/web"
+)
+
+// These tests are here, not beside the page, because they need a game to look at.
+
+func theme(t *testing.T) web.Theme {
+	t.Helper()
+	look, err := web.ReadTheme("../../campaigns/the-ember-tithe")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return look
+}
+
+type pageLine struct {
+	N              int
+	Kind, FromName string
+	Text           []struct{ T string }
+	Stage          *struct{ People []string }
+	Deaf, Aimed    []string
+}
+
+type openPage struct {
+	Page  string
+	Eyes  []struct{ ID, Name string }
+	Lines []pageLine
+}
+
+// look opens the page through someone's eyes, and returns every byte of what it
+// was first sent.
+func look(t *testing.T, address string) (string, openPage) {
+	t.Helper()
+	ctx, done := context.WithCancel(t.Context())
+	t.Cleanup(done)
+	r, _ := http.NewRequestWithContext(ctx, http.MethodGet, address, nil)
+	answer, err := http.DefaultClient.Do(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if answer.StatusCode != http.StatusOK {
+		t.Fatalf("%s for %s", answer.Status, address)
+	}
+	lines := bufio.NewReader(answer.Body)
+	for {
+		line, err := lines.ReadString('\n')
+		if err != nil {
+			t.Fatal(err)
+		}
+		if data, ok := strings.CutPrefix(line, "data: "); ok {
+			var p openPage
+			if err := json.Unmarshal([]byte(data), &p); err != nil {
+				t.Fatal(err)
+			}
+			return strings.NewReplacer(`\u003c`, "<", `\u003e`, ">").Replace(data), p
+		}
+	}
+}
+
+func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
+	design, log, _ := plantedGame(t)
+	page, err := web.Start(web.Config{Campaign: design, Theme: theme(t), Scenes: 2, Events: log.Events, Finished: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer page.Close()
+	public, table := look(t, page.URL()+"events")
+	_, revealed := look(t, page.URL()+"events?private")
+	seen := map[string]bool{}
+	for _, eyes := range table.Eyes {
+		given, through := look(t, page.URL()+"events?as="+eyes.ID)
+		for _, found := range marker.FindAllStringSubmatch(given, -1) {
+			seen[eyes.Name+" "+found[1]] = true
+			if !allowed(eyes.Name, found[1]) {
+				t.Errorf("%s's page has %s", eyes.Name, found[1])
+			}
+		}
+		for i, l := range through.Lines {
+			if l.N != i+1 {
+				t.Fatalf("%s's line %d is numbered %d, which says something was left out", eyes.Name, i+1, l.N)
+			}
+		}
+		for _, given := range []string{given, public} {
+			for _, secret := range []string{"cast/", "Mardvex", "mardvex", "Currodze", "currodze", " DC ", "seen_by", `"at":"`} {
+				if strings.Contains(given, secret) {
+					t.Errorf("a page has %q in it", secret)
+				}
+			}
+		}
+	}
+	// A page that showed nothing would pass everything above.
+	for _, want := range []string{
+		"Ossara noticed1=GO", "Lasinne O-whisper1=GLO", "Verdakho V-journal1=V", "Verdakho V-hidden1=GV", "Ossara ask-o1=GO",
+		"Drakkenne C-aloud1=" + everyoneHere, "Verdakho M-aloud1=GVM", "Ossara file:party/lasinne/appearance.md",
+	} {
+		if !seen[want] {
+			t.Errorf("never shown: %s", want)
+		}
+	}
+	for _, private := range []string{"journal", "note", "ask-", "brief-", "cue-", "why-", "summary", "file:party/ossara/sheet.md"} {
+		if strings.Contains(public, private) {
+			t.Errorf("the whole table's page has %s without being asked for it", private)
+		}
+	}
+	if !slices.ContainsFunc(revealed.Lines, func(l pageLine) bool { return l.Kind == "journal" }) {
+		t.Error("asking for the private parts didn't show them")
+	}
+}
+
+// Someone brought in quietly must not turn up on the page before they do
+// anything, and nobody finds out that a companion has slipped away until the GM
+// says something.
+func TestThePageDoesNotGiveAwayWhoIsAround(t *testing.T) {
+	log := openLog(t)
+	all := []string{"verdakho", "ossara"}
+	const lurker = "cast/currodze"
+	for _, e := range []game.Event{
+		{Kind: game.Session, Who: all, SeenBy: withGM(all)},
+		{Kind: game.Arrival, Who: all, Place: "the inn", SeenBy: withGM(all)},
+		{Kind: game.Enter, Actor: game.GM, Who: []string{lurker}, Name: "Currodze", Voice: "a shadow", Place: "the inn", SeenBy: []string{game.GM, lurker}},
+		{Kind: game.Speech, Actor: "ossara", Text: "Quiet tonight.", SeenBy: withGM(append(all, lurker))},
+		{Kind: game.Move, Actor: game.GM, Who: []string{"verdakho"}, Place: "the yard", SeenBy: []string{game.GM, "verdakho"}},
+		{Kind: game.Speech, Actor: "ossara", Text: "Too quiet.", To: []string{"Verdakho"}, SeenBy: []string{game.GM, "ossara"}},
+		{Kind: game.Narration, Actor: game.GM, Text: "The back door is open.", SeenBy: []string{game.GM, "ossara", lurker}},
+		{Kind: game.Speech, Actor: lurker, Voice: "a shadow", Text: "He left.", SeenBy: []string{game.GM, "ossara", lurker}},
+	} {
+		if _, err := log.Record(e); err != nil {
+			t.Fatal(err)
+		}
+	}
+	page, err := web.Start(web.Config{Campaign: load(t, "../../campaigns/the-ember-tithe"), Theme: theme(t), Scenes: 1, Events: log.Events, Finished: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer page.Close()
+	_, table := look(t, page.URL()+"events")
+	ids := map[string]string{}
+	for _, eyes := range table.Eyes {
+		ids[eyes.Name] = eyes.ID
+	}
+	_, ossara := look(t, page.URL()+"events?as="+ids["Ossara"])
+	var story []string
+	around := 0
+	for _, l := range ossara.Lines {
+		if l.Stage != nil {
+			around = len(l.Stage.People)
+		}
+		text := ""
+		if len(l.Text) > 0 {
+			text = l.Text[0].T
+		}
+		story = append(story, fmt.Sprintf("%s: %d around, %d didn't hear", text, around, len(l.Deaf)))
+		if text == "Too quiet." && len(l.Aimed) != 1 {
+			t.Error("the page told Ossara that nobody was there to hear a whisper")
+		}
+	}
+	want := []string{
+		": 0 around, 0 didn't hear", "Quiet tonight.: 2 around, 0 didn't hear", "Too quiet.: 2 around, 0 didn't hear",
+		"The back door is open.: 1 around, 0 didn't hear", "He left.: 2 around, 0 didn't hear",
+	}
+	if !slices.Equal(story, want) {
+		t.Errorf("Ossara's page went\n%s\nwant\n%s", strings.Join(story, "\n"), strings.Join(want, "\n"))
+	}
+}
+
+func tell(t *testing.T, page *web.Server, what, body string) int {
+	t.Helper()
+	r, _ := http.NewRequest(http.MethodPost, page.URL()+what, strings.NewReader(body))
+	r.Header.Set("Content-Type", "application/json")
+	r.Header.Set("Origin", "http://"+r.URL.Host)
+	answer, err := http.DefaultClient.Do(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	answer.Body.Close()
+	return answer.StatusCode
+}
+
+func TestTheGameWaitsToBeRead(t *testing.T) {
+	log := openLog(t)
+	page, err := web.Start(web.Config{Campaign: load(t, "../../campaigns/the-ember-tithe"), Theme: theme(t), Scenes: 1, Events: log.Events})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer page.Close()
+	log.Recorded = page.Recorded
+	var turns atomic.Int32
+	table := New(Config{Campaign: load(t, "../../campaigns/the-ember-tithe"), Log: log, Roll: dice.Fair, TurnLimit: time.Minute,
+		Settings: game.Settings{Beats: 1, Act: 1}, Hold: page.Hold, Thinking: page.Thinking,
+		Opener: newFake(t, func(who string, _ int, told string, use call) error {
+			turns.Add(1)
+			switch {
+			case strings.Contains(told, "The session is over"):
+			case who != game.GM:
+				use("act", m{"text": "Waits."})
+			case strings.Contains(told, "last scene of the session and it has run"), strings.Contains(told, "Bring it to a close"):
+				use("end_beat", m{"summary": "Done."})
+			default:
+				use("narrate", m{"text": "Rain.", "to": []string{"everyone"}})
+				use("hand_over", handTo("Verdakho", "Ossara"))
+			}
+			return nil
+		})})
+	over := make(chan error, 1)
+	go func() { over <- table.Play(t.Context()) }()
+	settle := func(want int32, why string) {
+		t.Helper()
+		for range 200 {
+			if turns.Load() == want {
+				break
+			}
+			time.Sleep(5 * time.Millisecond)
+		}
+		time.Sleep(60 * time.Millisecond) // long enough for one too many
+		if got := turns.Load(); got != want {
+			t.Fatalf("%s: %d turns, want %d", why, got, want)
+		}
+	}
+	settle(0, "with no page open")
+	_, open := look(t, page.URL()+"events")
+	read := func(n int) {
+		t.Helper()
+		if code := tell(t, page, "read", fmt.Sprintf(`{"page":%q,"n":%d}`, open.Page, n)); code != http.StatusNoContent {
+			t.Fatalf("reading line %d: %d", n, code)
+		}
+	}
+	settle(1, "with nothing read")
+	read(1) // the session begins
+	settle(2, "while the GM's turn is read")
+	read(2) // Rain.
+	settle(3, "while Verdakho's turn is read")
+	tell(t, page, "pace", fmt.Sprintf(`{"page":%q,"paused":true}`, open.Page))
+	read(3)
+	settle(3, "while paused")
+	tell(t, page, "pace", fmt.Sprintf(`{"page":%q,"paused":false}`, open.Page))
+	settle(4, "once it goes on")
+	tell(t, page, "pace", fmt.Sprintf(`{"page":%q,"free":true}`, open.Page))
+	select {
+	case err := <-over:
+		if err != nil {
+			t.Fatal(err)
+		}
+	case <-time.After(10 * time.Second):
+		t.Fatal("the game never ended, though it was told not to wait")
+	}
+}

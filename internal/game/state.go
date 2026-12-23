@@ -21,16 +21,20 @@ type State struct {
 // and where they are.
 type Role struct{ Name, Called, Place string }
 
+// Begin is a game in which nothing has happened.
+func Begin() State { return State{Places: map[string]string{}, Cast: map[string]Role{}} }
+
 // Replay works out the state after some events.
 func Replay(events []Event) State {
-	s := State{Places: map[string]string{}, Cast: map[string]Role{}}
+	s := Begin()
 	for _, e := range events {
-		s.apply(e)
+		s.Apply(e)
 	}
 	return s
 }
 
-func (s *State) apply(e Event) {
+// Apply takes in the next event.
+func (s *State) Apply(e Event) {
 	switch e.Kind {
 	case Session:
 		s.Open = !e.Closed

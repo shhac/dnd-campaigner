@@ -178,6 +178,8 @@ func (t *Table) cue(ctx context.Context, a cueArgs) (string, error) {
 	}
 	before := len(t.Log.Events())
 	asks, reminder := t.asks(id)
+	t.Thinking(id)
+	defer t.Thinking(game.GM)
 	if _, err := t.take(gm.ctx, &turn{who: id}, asks, reminder); err != nil {
 		t.fail(gm, err)
 		return "", err

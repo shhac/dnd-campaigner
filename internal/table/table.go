@@ -46,6 +46,11 @@ type Config struct {
 	TurnLimit time.Duration
 	// Status is told what the table is doing, for the owner to watch.
 	Status func(string)
+	// Thinking is told whose turn it is as each one starts, and nobody when one
+	// ends. It must not wait for anything.
+	Thinking func(who string)
+	// Hold is asked before each turn, and returns when play may go on.
+	Hold func(context.Context) error
 }
 
 // Table is one session under way.
@@ -86,6 +91,12 @@ type turn struct {
 func New(c Config) *Table {
 	if c.Status == nil {
 		c.Status = func(string) {}
+	}
+	if c.Thinking == nil {
+		c.Thinking = func(string) {}
+	}
+	if c.Hold == nil {
+		c.Hold = func(context.Context) error { return nil }
 	}
 	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}}
 }
@@ -144,7 +155,7 @@ func (t *Table) begin() error {
 // gmTurn gives the GM a turn and returns who goes next.
 func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
 	last := t.rounds >= maxRounds
-	done, err := t.take(ctx, &turn{who: game.GM}, t.gmBriefing(last), gmReminder)
+	done, err := t.next(ctx, &turn{who: game.GM}, t.gmBriefing(last), gmReminder)
 	if err != nil {
 		return nil, err
 	}
@@ -165,7 +176,7 @@ func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
 func (t *Table) closeScene(ctx context.Context) error {
 	defer func() { t.rounds = 0 }()
 	if t.state().Beats+1 >= t.Settings.Beats {
-		if _, err := t.take(ctx, &turn{who: game.GM}, lastWord, ""); err != nil {
+		if _, err := t.next(ctx, &turn{who: game.GM}, lastWord, ""); err != nil {
 			return err
 		}
 	}
@@ -200,7 +211,7 @@ func (t *Table) round(ctx context.Context, queue []string) error {
 		t.quiet[id] = 0
 		before := len(t.Log.Events())
 		asks, reminder := t.asks(id)
-		if _, err := t.take(ctx, &turn{who: id}, asks, reminder); err != nil {
+		if _, err := t.next(ctx, &turn{who: id}, asks, reminder); err != nil {
 			return err
 		}
 		for _, spokenTo := range t.addressed(t.Log.Events()[before:]) {
@@ -264,12 +275,23 @@ func (t *Table) end(ctx context.Context) error {
 		if id == game.GM {
 			asks, reminder = notePrompt, "Write it with note."
 		}
-		if _, err := t.take(ctx, &turn{who: id, closing: true}, asks, reminder); err != nil {
+		if _, err := t.next(ctx, &turn{who: id, closing: true}, asks, reminder); err != nil {
 			return err
 		}
 	}
 	_, err := t.Log.Record(game.Event{Kind: game.Session, Closed: true, SeenBy: withGM(present)})
 	return err
+}
+
+// next gives someone a turn of their own, once whoever is watching is ready for
+// it. A cue isn't one, because the GM's time is running while it's taken.
+func (t *Table) next(ctx context.Context, now *turn, ask, reminder string) (*turn, error) {
+	if err := t.Hold(ctx); err != nil {
+		return now, err
+	}
+	t.Thinking(now.who)
+	defer t.Thinking("")
+	return t.take(ctx, now, ask, reminder)
 }
 
 // take gives someone a turn. One that does nothing gets a single reminder.

@@ -10,10 +10,11 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/screen"
+	"github.com/shhac/dnd-campaigner/internal/web"
 )
 
 func showCommand() *cobra.Command {
-	var reveal bool
+	var reveal, page bool
 	var as string
 	cmd := &cobra.Command{
 		Use:   "show [GAME]",
@@ -32,6 +33,18 @@ func showCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
+			if page && as != "" {
+				return errors.New("choose whose eyes to look through on the page itself, not with --as")
+			}
+			if page {
+				server, err := openPage(cmd, web.Config{Campaign: design, Scenes: g.Settings.Beats, Events: func() []game.Event { return events }, Finished: true, Private: reveal})
+				if err != nil {
+					return err
+				}
+				defer server.Close()
+				<-cmd.Context().Done()
+				return nil
+			}
 			witness, err := witnessing(design, as)
 			if err != nil {
 				return err
@@ -48,6 +61,7 @@ func showCommand() *cobra.Command {
 		},
 	}
 	cmd.Flags().BoolVar(&reveal, "reveal", false, "also show journals, private rolls and the Game Master's notes")
+	cmd.Flags().BoolVar(&page, "web", false, "play it back in your browser")
 	cmd.Flags().StringVar(&as, "as", "", "show only what this character knows of, private parts included")
 	return cmd
 }

@@ -16,6 +16,7 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/screen"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 	"github.com/shhac/dnd-campaigner/internal/table"
+	"github.com/shhac/dnd-campaigner/internal/web"
 )
 
 const turnLimit = 6 * time.Minute
@@ -25,6 +26,7 @@ type choices struct {
 	settings game.Settings
 	own      map[string]string
 	reveal   bool
+	web      bool
 }
 
 func (c *choices) flags(cmd *cobra.Command) {
@@ -38,6 +40,7 @@ func (c *choices) flags(cmd *cobra.Command) {
 	f.StringVar(&c.settings.NPCs, "npcs", d.NPCs, "who plays everyone else in the world, as engine:model")
 	f.StringToStringVar(&c.own, "model", nil, "who plays one person, as NAME=engine:model, for someone in party/ or cast/")
 	f.BoolVar(&c.reveal, "reveal", false, "also show journals, private rolls and the Game Master's notes")
+	f.BoolVar(&c.web, "web", false, "show the game in your browser, where it waits for you to read")
 }
 
 // over applies what was set on the command line to a saved game's settings, so
@@ -131,7 +134,7 @@ func playCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			return c.session(cmd.Context(), design, g)
+			return c.session(cmd, design, g)
 		},
 	}
 	c.flags(cmd)
@@ -160,7 +163,7 @@ func continueCommand() *cobra.Command {
 			if err := store().Save(g); err != nil {
 				return err
 			}
-			return c.session(cmd.Context(), design, g)
+			return c.session(cmd, design, g)
 		},
 	}
 	c.flags(cmd)
@@ -190,7 +193,7 @@ func status(play *screen.Screen) func(string) {
 	return func(s string) { fmt.Fprintf(os.Stderr, "· %s\n", s) }
 }
 
-func (c *choices) session(ctx context.Context, design *campaign.Campaign, g game.Game) error {
+func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.Game) error {
 	who, err := playedBy(g.Settings)
 	if err != nil {
 		return err
@@ -212,12 +215,35 @@ func (c *choices) session(ctx context.Context, design *campaign.Campaign, g game
 	}
 	log.Recorded = play.Event
 	fmt.Printf("%s\nSaved as %s\n\n", design.Title, g.ID)
-	err = table.New(table.Config{
+	config := table.Config{
 		Campaign: design, Log: log, Settings: g.Settings,
 		Opener: seat.Sealed{Dir: folder}, Roll: dice.Fair,
 		GM: who.gm, Player: who.players, NPC: who.npcs, Own: who.own, TurnLimit: turnLimit,
 		Status: status(play),
-	}).Play(ctx)
+	}
+	ctx := cmd.Context()
+	if !c.web {
+		return stopped(table.New(config).Play(ctx), g)
+	}
+	page, err := openPage(cmd, web.Config{Campaign: design, Scenes: g.Settings.Beats, Events: log.Events, Private: c.reveal})
+	if err != nil {
+		return err
+	}
+	defer page.Close()
+	// The game runs ahead of whoever is reading the page, so none of it is
+	// printed here.
+	log.Recorded, config.Hold, config.Thinking = page.Recorded, page.Hold, page.Thinking
+	err = table.New(config).Play(ctx)
+	page.Over()
+	if err == nil {
+		fmt.Println("\nThe session is over. The page stays open until you press Ctrl-C.")
+		<-ctx.Done()
+	}
+	return stopped(err, g)
+}
+
+// stopped says how to go on after the owner stops a game.
+func stopped(err error, g game.Game) error {
 	if errors.Is(err, context.Canceled) {
 		fmt.Printf("\nStopped. Pick it up again with: campaigner continue %s\n", g.ID)
 		return nil
