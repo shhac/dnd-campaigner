@@ -13,6 +13,8 @@ import (
 	"mime"
 	"net"
 	"net/http"
+	"path"
+	"strings"
 	"sync/atomic"
 	"time"
 
@@ -93,6 +95,7 @@ func (s *Server) handler() http.Handler {
 	assets, _ := fs.Sub(files, "page") // the folder is built in
 	mux := http.NewServeMux()
 	mux.Handle("GET /", http.FileServerFS(assets))
+	mux.HandleFunc("GET /fonts/{file}", lettering(assets))
 	mux.HandleFunc("GET /run", s.running)
 	mux.HandleFunc("GET /events", s.events)
 	mux.HandleFunc("GET /art/{page}/{person}/{mood}", s.picture)
@@ -121,7 +124,7 @@ func (s *Server) entrance(host string, inside http.Handler) (way http.Handler, o
 func (s *Server) guard(inside http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		h := w.Header()
-		h.Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+		h.Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 		h.Set("X-Content-Type-Options", "nosniff")
 		h.Set("Referrer-Policy", "no-referrer")
 		h.Set("Cache-Control", "no-store")
@@ -152,6 +155,17 @@ func (s *Server) guard(inside http.Handler) http.Handler {
 func elsewhere(r *http.Request) bool {
 	site := r.Header.Get("Sec-Fetch-Site")
 	return site != "" && site != "same-origin" && site != "none" && r.Header.Get("Sec-Fetch-Mode") != "navigate"
+}
+
+// lettering is kept by the browser, because it never changes while a game is on.
+func lettering(assets fs.FS) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "private, max-age=86400")
+		if strings.HasSuffix(r.URL.Path, ".woff2") {
+			w.Header().Set("Content-Type", "font/woff2")
+		}
+		http.ServeFileFS(w, r, assets, path.Join("fonts", r.PathValue("file")))
+	}
 }
 
 // running tells a page that lost the game whether the same one is back.

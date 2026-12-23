@@ -12,8 +12,7 @@
 <body>
 <main id="stage">
  <div id="place"></div><div id="ground"></div>
- <header id="where"><b id="spot"></b><span id="when"></span><span id="crowd"></span></header>
- <div id="eyes" role="group" aria-label="Whose eyes to watch through"></div>
+ <header id="where"><b id="spot"></b><span id="when"></span><button id="eyes" hidden></button><span id="crowd"></span></header>
  <div id="people"></div>
  <svg id="thread" aria-hidden="true"></svg>
  <div id="say" aria-live="polite"></div>
@@ -22,14 +21,15 @@
  <footer id="foot">
   <div id="party"></div>
   <div id="keys">
-   <button id="back" aria-label="Back">◀</button>
-   <button id="play">Pause</button>
-   <button id="next" aria-label="Next">▶</button>
+   <button id="back"></button>
+   <button id="play"></button>
+   <button id="next"></button>
    <button id="speed"></button>
-   <button id="story">Story so far</button>
+   <button id="story"></button>
    <button id="cog" aria-expanded="false" aria-controls="options"></button>
   </div>
  </footer>
+ <aside id="choices" aria-label="What to do"></aside>
  <aside id="options" aria-label="Options"></aside>
  <aside id="sheet" class="side" aria-label="Character"></aside>
  <aside id="log" class="side" aria-label="Story so far"></aside>

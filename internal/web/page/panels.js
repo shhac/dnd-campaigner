@@ -3,16 +3,24 @@
 import { $, el } from './dom.js'
 import { now, world, colour, kind, shown, finished, words, route, thinker } from './reading.js'
 import { dots, face } from './stage.js'
+import { icon, label } from './icons.js'
 import { waiting } from './sound.js'
 
 const signed = n => (n < 0 ? '−' + -n : '+' + n)
 const short = s => s?.replace(/ \(.*/, '')
-const shut = () => el('button', { className: 'x' }, 'Close')
+const top = title => el('header', {}, el('h2', {}, title), label(el('button', { className: 'x' }), 'close', 'Close'))
 
 export function where() {
   const { stage: { place }, scene } = world(), { title, scenes, as } = now.game
   $('#spot').textContent = place ? place[0].toUpperCase() + place.slice(1) : title
   $('#when').textContent = (place ? title : '') + (as || !place ? '' : `, scene ${Math.min(scene, scenes)} of ${scenes}`)
+  const eyes = now.game.eyes.find(p => p.id === as), back = $('#eyes')
+  back.hidden = !eyes
+  if (!eyes) return
+  back.style.setProperty('--c', eyes.colour)
+  back.replaceChildren(icon('eye'), `${eyes.name}’s eyes`, icon('close'))
+  back.dataset.eyes = ''
+  back.title = 'Watch everyone again'
 }
 
 // Somebody elsewhere goes last, and nothing is said about how they are doing,
@@ -40,10 +48,10 @@ function card(p, state, facts) {
 function message() {
   const { live, lines, lost, speed } = now, who = thinker()
   if (lost) return 'The game isn’t answering. It may have been stopped in the terminal.'
-  if (live.paused) return live.over ? 'Paused.' : 'Paused. The table waits for you.'
+  if (live.paused) return live.over ? '' : 'Paused. The table waits for you.'
   if (live.over && shown() === lines.length - 1) return 'That’s all of it, for now.'
   if (who) return `${who === 'gm' ? 'The Game Master' : world().people.get(who)?.name || 'Someone'} is thinking`
-  if (live.held && speed === 'wait' && !finished()) return 'Press ▶ when you’re ready.'
+  if (live.held && speed === 'wait' && !finished()) return 'Go on when you’re ready.'
   if (waiting()) return `${matchMedia('(pointer:coarse)').matches ? 'Tap' : 'Click'} anywhere to hear the sound.`
   return ''
 }
@@ -51,14 +59,14 @@ function message() {
 export function status() {
   $('#status').textContent = message()
   $('#status').classList.toggle('stop', !!now.live.paused || now.lost)
-  $('#play').textContent = now.live.paused ? 'Play' : 'Pause'
+  label($('#play'), now.live.paused ? 'play' : 'pause', now.live.paused ? 'Play' : 'Pause')
 }
 
 export function story() {
   const box = $('#log')
   if (!box.classList.contains('open')) return
   const eyes = now.game.eyes.find(p => p.id === now.game.as)
-  box.replaceChildren(shut(), el('h2', {}, 'Story so far'), eyes ? `Only what ${eyes.name} knows` : '', ...now.lines.slice(0, shown() + 1).map(entry))
+  box.replaceChildren(top('Story so far'), eyes ? `Only what ${eyes.name} knows` : '', ...now.lines.slice(0, shown() + 1).map(entry))
   box.scrollTop = box.scrollHeight
 }
 
@@ -72,11 +80,32 @@ function entry(l, i) {
   return e
 }
 
+// choices is what can be done with one of the party, beside whatever was touched.
+export function choices(id, touched) {
+  const box = $('#choices'), p = now.game.eyes.find(p => p.id === id), again = box.classList.contains('open') && box.dataset.of === id
+  box.classList.toggle('open', !!p && !again)
+  if (!p) return sheet(id)
+  if (again) return
+  const choice = (name, says, data) => {
+    const b = el('button', {}, icon(name), says)
+    Object.assign(b.dataset, data)
+    return b
+  }
+  box.dataset.of = id
+  box.style.setProperty('--c', p.colour)
+  box.replaceChildren(el('h3', {}, p.name), choice('sheet', 'Character sheet', { sheet: id }),
+    now.game.as === id ? choice('everyone', 'Watch everyone', { eyes: '' }) : choice('eye', 'See through their eyes', { eyes: id }))
+  const at = touched.getBoundingClientRect(), above = Math.max(8, Math.min(at.top, innerHeight * .8) - box.offsetHeight - 8)
+  box.style.setProperty('left', Math.max(8, Math.min(at.left, innerWidth - box.offsetWidth - 8)) + 'px')
+  box.style.setProperty('top', above + 'px')
+  box.querySelector('button').focus()
+}
+
 export function sheet(id) {
   const p = world().people.get(id), box = $('#sheet')
   if (!p) return
   box.style.setProperty('--c', p.colour)
-  box.replaceChildren(shut(), el('h2', {}, p.name), ...numbers(p.numbers), p.looks ? el('h3', {}, 'What people see') : '', p.looks ? el('p', {}, p.looks) : '')
+  box.replaceChildren(top(p.name), ...numbers(p.numbers), p.looks ? el('h3', {}, 'What people see') : '', p.looks ? el('p', {}, p.looks) : '')
   box.classList.add('open')
 }
 

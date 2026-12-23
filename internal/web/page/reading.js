@@ -97,11 +97,14 @@ function cut(text, from, size) {
   return space > from ? space : from + size
 }
 
+// A new paragraph takes up as much of a bubble as a line of words.
+const height = text => text.length + 30 * (text.match(/\n+/g) || []).length
+
 function breaks(text, size, most) {
   const ends = []
   let from = 0, to = 0
   for (const { segment, index } of sentences.segment(text)) {
-    if (to > from && index + segment.trimEnd().length - from > size) { ends.push(to); from = to }
+    if (to > from && height(text.slice(from, index) + segment.trimEnd()) > size) { ends.push(to); from = to }
     to = index + segment.length
     while (to - from > most) { from = cut(text, from, size); ends.push(from) }
   }

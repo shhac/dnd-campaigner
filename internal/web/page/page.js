@@ -1,17 +1,18 @@
 // The page draws what the server sends for one viewer and reports how far they
 // have read. It decides nothing about who may know what.
-import { $, el } from './dom.js'
+import { $ } from './dom.js'
 import { now, forget, current, shown, finished, lastPart, isPlate, wordsShown } from './reading.js'
 import { backdrop, drawPeople, drawThinking, say, thread, dice } from './stage.js'
-import { where, party, status, story, sheet } from './panels.js'
+import { where, party, status, story, sheet, choices } from './panels.js'
+import { label } from './icons.js'
 import { controls, menu, toggle, faster } from './options.js'
 import { sound, play, mute, turn, wake } from './sound.js'
 
 const typefaces = {
-  poster: '"Avenir Next Condensed","DIN Condensed","Arial Narrow",sans-serif',
-  plain: '"Avenir Next","Segoe UI",system-ui,sans-serif',
-  serif: '"Iowan Old Style",Charter,Georgia,serif',
-  typewriter: '"American Typewriter","Courier Prime",Courier,monospace',
+  poster: '"Barlow Condensed","Arial Narrow",sans-serif',
+  plain: 'Figtree,system-ui,sans-serif',
+  serif: 'Literata,Georgia,serif',
+  typewriter: 'Bitter,Georgia,serif',
 }
 const perMinute = { slow: 150, normal: 215, fast: 320, free: 215 }
 
@@ -152,24 +153,16 @@ async function find(as) {
 }
 
 function dress() {
-  const { style: s, title, as, eyes, private: secrets } = now.game, root = document.documentElement.style
+  const { style: s, title } = now.game, root = document.documentElement.style
   for (const [k, v] of Object.entries({ sky: s.sky, ground: s.ground, ink: s.ink, paper: s.paper, hush: s.hush, slant: s.slant, ragged: s.ragged, move: s.movement, dots: s.dots, head: typefaces[s.heading], read: typefaces[s.reading] })) root.setProperty('--' + k, v)
   document.title = title
-  const choice = (name, pressed, css = {}) => {
-    const b = el('button', { css }, el('i', {}, name))
-    b.setAttribute('aria-pressed', pressed)
-    return b
-  }
-  const eye = (id, name, css) => { const b = choice(name, id === as, css); b.dataset.eyes = id; return b }
-  const secret = choice('Secrets', secrets)
-  secret.id = 'secret'
-  $('#eyes').replaceChildren(eye('', 'Everyone'), ...eyes.map(p => eye(p.id, p.name, { '--c': p.colour })), as ? '' : secret)
+  controls()
 }
 
 // ---- hands ----
 
 function close() {
-  document.querySelectorAll('.side.open').forEach(x => x.classList.remove('open'))
+  document.querySelectorAll('.side.open,#choices.open').forEach(x => x.classList.remove('open'))
   toggle(false)
 }
 
@@ -188,7 +181,8 @@ function jump(line) {
 
 function pressed(b) {
   if (b.classList.contains('x')) return close()
-  if (b.classList.contains('who') || b.classList.contains('card')) return sheet(b.dataset.id)
+  if (b.classList.contains('who') || b.classList.contains('card')) return choices(b.dataset.id, b)
+  if (b.dataset.sheet) return sheet(b.dataset.sheet)
   if ('eyes' in b.dataset) return open(b.dataset.eyes, false)
   if (b.dataset.line) return jump(+b.dataset.line)
   if (b.id === 'secret') return open('', !now.game.private)
@@ -207,8 +201,11 @@ function pressed(b) {
 document.addEventListener('click', e => {
   const b = e.target.closest('button')
   if (!e.target.closest('#options,#cog')) toggle(false)
+  if (!e.target.closest('#choices,.card,.who')) $('#choices').classList.remove('open')
   if (e.detail) e.target.closest('button,input')?.blur() // or space would press it again
-  if (b && now.game) pressed(b)
+  if (!b || !now.game) return
+  if (b.closest('#choices')) $('#choices').classList.remove('open')
+  pressed(b)
 })
 $('#options').addEventListener('input', e => turn(+e.target.value))
 $('#options').addEventListener('change', () => play({ kind: 'speech' })) // so the new volume can be judged
@@ -229,5 +226,7 @@ addEventListener('resize', () => {
 })
 document.addEventListener('visibilitychange', () => now.game && carryOn())
 menu()
+for (const [id, says] of [['back', 'Back'], ['next', 'Next'], ['story', 'Story so far']]) label($('#' + id), id, says)
+document.fonts.addEventListener('loadingdone', () => current() && say(current())) // bubbles are placed by their size
 wake()
 open('')

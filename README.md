@@ -34,14 +34,14 @@ The game waits for you: while you read one turn, the next is being prepared, and
 
 | To | Do |
 |---|---|
-| pause, or go on | space, or **Pause** |
-| go back or forward | the arrow keys, or ◀ ▶ |
-| change how long each line stays | the dial, for slow, normal or fast. The cog has two more: wait until you press ▶, or let the game run on without you |
+| pause, or go on | space, or ⏸ and ▶ in the middle |
+| go back or forward | the arrow keys, or the arrows either side |
+| change how long each line stays | the dial, for slow, normal or fast. The cog has two more: wait until you go on yourself, or let the game run on without you |
 | turn the sound off, or change its volume | M, or the cog |
-| see only what one character knows | press their name at the top |
-| see journals, private rolls and the Game Master's notes | **Secrets**. **Spoilers** |
-| read a character's sheet | press them |
-| reread or jump back | **Story so far** |
+| see only what one character knows | press them, then **See through their eyes**. Their name at the top, with an ×, takes you back |
+| see journals, private rolls and the Game Master's notes | the cog, then **Everybody's secrets**. **Spoilers** |
+| read a character's sheet | press them, then **Character sheet** |
+| reread or jump back | the open book |
 
 Three dots over someone's head mean they're thinking. A character who is somewhere else has only a small card on the right, with "???" for how they're doing.
 
@@ -102,7 +102,7 @@ Give these to `play` or `continue`. All but `--web` and `--reveal` are saved wit
 | `--act 2` | lets the Game Master read the campaign's secrets up to that act. Starts at 1, and only you can raise it |
 | `--gm`, `--players`, `--npcs` | which model plays the Game Master, the party, and everyone else. `claude:opus`, `claude:opus` and `claude:sonnet` unless you say |
 | `--model Lasinne=claude:sonnet` | a different model for one person, in the party or with a page in `cast/`. Repeat it for more |
-| `--reveal` | also shows journals, private rolls and the Game Master's notes. In the browser, it starts with **Secrets** on. **Spoilers** |
+| `--reveal` | also shows journals, private rolls and the Game Master's notes. In the browser, it starts with everybody's secrets on. **Spoilers** |
 
 Games are saved outside this folder, in `~/.local/state/app.paulie.dnd-campaigner/games/`.
 

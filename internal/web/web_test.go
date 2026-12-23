@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
@@ -276,5 +277,27 @@ func TestCaptionsStayShort(t *testing.T) {
 	}
 	if end := lines[len(lines)-1]; end.Scene != 2 {
 		t.Errorf("after two scenes, the session ends in scene %d", end.Scene)
+	}
+}
+
+func TestTheLetteringComesWithThePage(t *testing.T) {
+	style, err := files.ReadFile("page/page.css")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := open(t, "the-rot-beneath")
+	fonts := regexp.MustCompile(`url\((fonts/[^)]+)\)`).FindAllStringSubmatch(string(style), -1)
+	if len(fonts) == 0 {
+		t.Fatal("the page brings no lettering of its own")
+	}
+	for _, f := range fonts {
+		answer, err := http.Get(s.URL() + f[1])
+		if err != nil {
+			t.Fatal(err)
+		}
+		answer.Body.Close()
+		if kind := answer.Header.Get("Content-Type"); answer.StatusCode != http.StatusOK || kind != "font/woff2" {
+			t.Errorf("%s: %d, %q", f[1], answer.StatusCode, kind)
+		}
 	}
 }

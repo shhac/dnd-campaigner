@@ -106,7 +106,7 @@ export function say(l) {
   const plate = isPlate(l), told = !plate && (kind(l).boxed || !who), how = route(l)
   box.className = [l.kind, l.quiet ? 'quiet' : '', plate ? 'plate' : told ? 'told' : ''].join(' ')
   box.style.setProperty('--c', colour(l.from))
-  box.style.setProperty('--below', Math.max(under($('#where')), under($('#eyes'))) + 'px')
+  box.style.setProperty('--below', under($('#where')) + 'px')
   box.replaceChildren(el('div', { className: now.part ? '' : told || l.quiet ? 'seep' : 'pop' },
     el('div', { className: 'tag' }, el('b', {}, l.fromName || ''), how ? el('span', {}, how) : ''), bubble(l), el('div', { className: 'tail' }),
     count > 1 ? el('div', { className: 'more' }, `${now.part + 1} of ${count}`) : ''))
@@ -120,7 +120,7 @@ function place(box, l, who) {
   const aside = (half + innerWidth * .11) * (x > innerWidth * .45 ? -1 : 1)
   const centre = journal && innerWidth > 860 ? x + aside : x
   const left = Math.min(innerWidth - half - 20, Math.max(half + 20, centre))
-  const top = left - half < $('#where').offsetWidth ? Math.max(under($('#where')), under($('#eyes'))) : under($('#eyes'))
+  const top = left - half < $('#where').offsetWidth ? under($('#where')) : 40
   const overhead = parseFloat(getComputedStyle(who).bottom) + who.offsetHeight * 1.08 * parseFloat(who.style.getPropertyValue('--h'))
   const bottom = journal ? innerHeight * .27 : Math.min(overhead, innerHeight - box.offsetHeight - top)
   box.style.setProperty('--bx', left + 'px')
