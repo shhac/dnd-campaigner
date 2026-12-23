@@ -170,7 +170,7 @@ func (v *view) shows(e game.Event) bool {
 		return v.secrets() || slices.ContainsFunc(e.SeenBy, v.inParty)
 	case game.Beat:
 		return v.everyone()
-	case game.Prompt, game.Inner, game.Journal:
+	case game.Prompt, game.Inner, game.Journal, game.Nudge:
 		return v.secrets()
 	case game.Ruling, game.Note, game.Enter, game.Exit:
 		return v.everyone() && v.Private

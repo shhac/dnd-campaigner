@@ -138,12 +138,12 @@ func (s *Screen) Event(e game.Event) {
 		s.private(s.name(game.GM), "brings in "+e.Name+", known as “"+e.Voice+"”", e.Text)
 	case game.Exit:
 		s.private(s.name(game.GM), "lets "+s.called[e.Who[0]]+" go", "")
-	case game.Ruling, game.Note, game.Journal, game.Inner:
+	case game.Ruling, game.Note, game.Journal, game.Inner, game.Nudge:
 		s.private(s.name(e.Actor), labels[e.Kind], e.Text)
 	}
 }
 
-var labels = map[game.Kind]string{game.Ruling: "ruling", game.Note: "note", game.Journal: "journal", game.Inner: "private roll"}
+var labels = map[game.Kind]string{game.Ruling: "ruling", game.Note: "note", game.Journal: "journal", game.Inner: "private roll", game.Nudge: "nudge"}
 
 func quietly(e game.Event) string {
 	if len(e.To) > 0 {

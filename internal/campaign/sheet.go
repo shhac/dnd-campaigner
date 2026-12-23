@@ -1,6 +1,7 @@
 package campaign
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
 	"maps"
@@ -55,6 +56,8 @@ var skillAbility = map[string]string{
 	"stealth": "DEX", "survival": "WIS",
 }
 
+var abilities = []string{"strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"}
+
 var abilityName = map[string]string{
 	"strength": "STR", "dexterity": "DEX", "constitution": "CON",
 	"intelligence": "INT", "wisdom": "WIS", "charisma": "CHA",
@@ -63,6 +66,24 @@ var abilityName = map[string]string{
 // Checks names every check a sheet can answer, for a tool's description.
 func Checks() string {
 	return strings.Join(slices.Sorted(maps.Keys(skillAbility)), ", ") + ", an ability such as strength, a save such as wisdom save, or a tool on their sheet"
+}
+
+// Everything is each check this character can try, those they are good at first.
+func (s Sheet) Everything() []string {
+	listed := maps.Clone(skillAbility)
+	for name := range s.Skills {
+		listed[name] = ""
+	}
+	bonus := func(name string) int { b, _ := s.Modifier(name); return b }
+	all := slices.SortedFunc(maps.Keys(listed), func(a, b string) int {
+		return cmp.Or(cmp.Compare(bonus(b), bonus(a)), cmp.Compare(a, b))
+	})
+	for _, ending := range []string{"", " save"} {
+		for _, a := range abilities {
+			all = append(all, a+ending)
+		}
+	}
+	return all
 }
 
 // Modifier is the bonus for a skill, tool, ability or saving throw.

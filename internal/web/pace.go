@@ -13,6 +13,7 @@ type pace struct {
 	moved chan struct{} // closed and replaced whenever something here changes
 	pages []*page       // open pages, the one in charge last
 	live
+	taking
 
 	read     int // the last event the reader is done with
 	last     int // how much had happened when the latest turn began
@@ -26,6 +27,11 @@ type live struct {
 	Free     bool   `json:"free"` // the game doesn't wait for a reader
 	Held     bool   `json:"held"` // the table is waiting for the reader
 	Over     bool   `json:"over"`
+	Open     bool   `json:"open"` // people can sit down
+	// Played are the characters that people are playing, and Yours is what the
+	// one this page looks through has to do now: a turn, or their journal.
+	Played []string `json:"played,omitempty"`
+	Yours  string   `json:"yours,omitempty"`
 }
 
 func newPace(already int) *pace {
@@ -41,12 +47,12 @@ func (p *pace) change(do func()) {
 	p.moved = make(chan struct{})
 }
 
-// now is what is going on, how far the reader has got, and what to wait on for
-// either to change.
-func (p *pace) now() (live, int, chan struct{}) {
+// now is what is going on and who takes part, how far the reader has got, and
+// what to wait on for any of it to change.
+func (p *pace) now() (live, taking, int, chan struct{}) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	return p.live, p.read, p.moved
+	return p.live, p.taking, p.read, p.moved
 }
 
 // hold waits until the reader is ready for another turn. happened is how many

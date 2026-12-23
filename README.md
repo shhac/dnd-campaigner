@@ -17,7 +17,7 @@ bin/campaigner continue --web                 # play the newest game's next sess
 
 `play` takes a campaign's folder name: `the-dimming`, `the-ember-tithe`, `the-gilded-accord`, `the-rot-beneath`, `the-starving-reach` or `the-vault-of-echoes`. [campaigns/](campaigns/README.md) says what each is about.
 
-For now you watch: the AIs play everyone. A scene takes roughly 5 to 10 minutes, and a session is four unless you say otherwise, so try `--beats 1` first.
+The AIs play everyone, unless you [play a character yourself](#playing-a-character) or nudge one, which you can do in the browser at any point. A scene takes roughly 5 to 10 minutes, and a session is four unless you say otherwise, so try `--beats 1` first.
 
 **Stop at any time with Ctrl-C.** Everything so far is saved, and `continue` picks up where it stopped. Each `play` starts a separate game, so with several on the go, name the one you want:
 
@@ -55,6 +55,30 @@ With `--draw`, someone no picture suits is drawn while you play. Until that's do
 bin/campaigner extras the-rot-beneath                   # who has been drawn, and where to look at them
 bin/campaigner extras keep the-rot-beneath 1766530000   # move one into the campaign's folder, to commit
 ```
+
+### Playing a character
+
+Everything here is in the menu that opens when you press a character, while a game is being played with `--web`. Nothing needs deciding before you start.
+
+| To | Do |
+|---|---|
+| take a character over | **Play as** them. If they're in the middle of a turn and haven't said or done anything yet, it becomes yours |
+| hand them back | **Hand them back**. An AI carries on from there, knowing what the character knows |
+| have a word with whoever an AI is playing | **Nudge them**, with a sentence such as "be blunter with her". They do it on their next turn, which comes sooner, in their own way. Nobody else at the table hears it |
+| speak before your turn comes | the raised hand, beside the arrows, while you're playing somebody |
+
+When your turn comes, a panel opens once you've read what led up to it:
+
+- **Say** something aloud, or quietly to people you pick.
+- **Do** something, openly or unnoticed.
+- **Try** something that might fail, and which skill you're trying it with. The Game Master decides how hard it is, and the dice decide the rest.
+- **Torn**: roll for one of your character's own conflicts, when you'd rather they decided for themselves.
+
+Do as many as you like in one turn, then press **I'm done**. The arrow in the corner puts the panel away while you reread something. You have as long as you want, and the game waits. It has the same rules for you as for an AI, and tells you when something isn't allowed.
+
+You see only what your character sees while you play, and their sheet shows you everything they know, including what they'd rather keep to themselves. If you've been watching everyone, you'll know more than they do. At the end of the session you can write their journal, or leave it.
+
+You can play more than one character, each in a browser tab of their own, and somebody else can play from another device.
 
 ### On your phone
 

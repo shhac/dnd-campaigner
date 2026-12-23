@@ -43,8 +43,8 @@ func shelve(t *testing.T, extras, id string, shows map[string]string) {
 	}
 }
 
-// person is what the GM says of an old lamplighter, tall and stooped.
-func person(who, as string, more m) m {
+// stranger is what the GM says of an old lamplighter, tall and stooped.
+func stranger(who, as string, more m) m {
 	looks := m{"people": "Human", "sex": "man", "age": "old", "build": "Tall and stooped", "hair": "white", "skin": "pale", "clothes": "a long grey coat"}
 	for k, v := range more {
 		looks[k] = v
@@ -70,21 +70,21 @@ func TestAStrangerGetsThePictureOfSomeoneLikeThem(t *testing.T) {
 			if refused := use("enter", m{"who": "Pell", "as": "the lamplighter", "brief": "You want your share."}); !strings.Contains(refused, "how they look") {
 				t.Errorf("nobody asked what a stranger looks like: %s", refused)
 			}
-			if refused := use("enter", person("Pell", "the lamplighter", m{"clothes": "a coat with Pell sewn on it"})); !strings.Contains(refused, "see a name") {
+			if refused := use("enter", stranger("Pell", "the lamplighter", m{"clothes": "a coat with Pell sewn on it"})); !strings.Contains(refused, "see a name") {
 				t.Errorf("a name was let into what a stranger can see: %s", refused)
 			}
-			if got := use("enter", person("Pell", "the lamplighter", nil)); !strings.Contains(got, "carrying a lantern") {
+			if got := use("enter", stranger("Pell", "the lamplighter", nil)); !strings.Contains(got, "carrying a lantern") {
 				t.Errorf("the GM wasn't told what the picture shows: %s", got)
 			}
 			use("cue", m{"who": "Pell", "prompt": "They look up."})
 			// The same looks again: the only one who fits has been somebody else.
-			if got := use("enter", person("Brack", "the other lamplighter", nil)); strings.Contains(got, "players see") || !strings.Contains(got, "extras/02") {
+			if got := use("enter", stranger("Brack", "the other lamplighter", nil)); strings.Contains(got, "players see") || !strings.Contains(got, "extras/02") {
 				t.Errorf("a second person got a picture, or wasn't offered one: %s", got)
 			}
 			if refused := use("enter", m{"who": "Brack", "picture": "extras/01"}); !strings.Contains(refused, "already been someone else") {
 				t.Errorf("one picture was two people: %s", refused)
 			}
-			if got := use("enter", person("Dunn", "the beggar", m{"striking": "no arms"})); strings.Contains(got, "picture") {
+			if got := use("enter", stranger("Dunn", "the beggar", m{"striking": "no arms"})); strings.Contains(got, "picture") {
 				t.Errorf("somebody striking was given an ordinary picture: %s", got)
 			}
 			if got := use("enter", m{"who": "Brack", "picture": "extras/02"}); !strings.Contains(got, "wooden leg") {
@@ -149,7 +149,7 @@ func TestSomeoneWhosePictureIsTurnedDownIsDrawn(t *testing.T) {
 			return nil
 		}
 		if turn == 1 {
-			use("enter", person("Pell", "the lamplighter", nil))
+			use("enter", stranger("Pell", "the lamplighter", nil))
 			use("enter", m{"who": "Pell", "picture": game.Unlike})
 			use("hand_over", handTo("Ossara"))
 			return nil
@@ -183,7 +183,7 @@ func TestSomeoneNoPictureSuitsHasNone(t *testing.T) {
 			return nil
 		}
 		if turn == 1 {
-			use("enter", person("Pell", "the lamplighter", nil))
+			use("enter", stranger("Pell", "the lamplighter", nil))
 			got = use("enter", m{"who": "Pell", "picture": game.Unlike})
 			use("hand_over", handTo("Ossara"))
 			return nil
@@ -222,7 +222,7 @@ func TestAStrangerIsDrawnWhilePlayGoesOn(t *testing.T) {
 			use("say", m{"text": "Is that your ladder?"})
 			close(drawing)
 		case who == game.GM && turn == 1:
-			use("enter", person("Pell", "the lamplighter", nil))
+			use("enter", stranger("Pell", "the lamplighter", nil))
 			use("cue", m{"who": "Pell", "prompt": "They look up."})
 			use("hand_over", handTo("Ossara"))
 		case who == game.GM:

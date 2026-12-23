@@ -1,10 +1,11 @@
 // Everything around the stage: the party's cards, the state of play, and the
 // two panels that slide in.
 import { $, el } from './dom.js'
-import { now, world, colour, kind, shown, finished, words, route, thinker } from './reading.js'
+import { now, world, colour, kind, shown, finished, words, route, thinker, playing } from './reading.js'
 import { dots, face } from './stage.js'
 import { icon, label } from './icons.js'
 import { waiting } from './sound.js'
+import { prose } from './prose.js'
 
 const signed = n => (n < 0 ? '−' + -n : '+' + n)
 const short = s => s?.replace(/ \(.*/, '')
@@ -18,6 +19,14 @@ export function where() {
   back.hidden = !eyes
   if (!eyes) return
   back.style.setProperty('--c', eyes.colour)
+  delete back.dataset.eyes
+  delete back.dataset.id
+  if (playing()) {
+    back.replaceChildren(icon('raise'), `Playing ${eyes.name}`)
+    back.dataset.id = eyes.id
+    back.title = 'What you can do'
+    return
+  }
   back.replaceChildren(icon('eye'), `${eyes.name}’s eyes`, icon('close'))
   back.dataset.eyes = ''
   back.title = 'Watch everyone again'
@@ -50,6 +59,8 @@ function message() {
   if (lost) return 'The game isn’t answering. It may have been stopped in the terminal.'
   if (live.paused) return live.over ? '' : 'Paused. The table waits for you.'
   if (live.over && shown() === lines.length - 1) return 'That’s all of it, for now.'
+  if (live.yours && !now.acting) return 'Your turn is next, once you’ve read this.'
+  if (now.notice) return now.notice
   if (who) return `${who === 'gm' ? 'The Game Master' : world().people.get(who)?.name || 'Someone'} is thinking`
   if (live.held && speed === 'wait' && !finished()) return 'Go on when you’re ready.'
   if (waiting()) return `${matchMedia('(pointer:coarse)').matches ? 'Tap' : 'Click'} anywhere to hear the sound.`
@@ -93,8 +104,12 @@ export function choices(id, touched) {
   }
   box.dataset.of = id
   box.style.setProperty('--c', p.colour)
-  box.replaceChildren(el('h3', {}, p.name), choice('sheet', 'Character sheet', { sheet: id }),
-    now.game.as === id ? choice('everyone', 'Watch everyone', { eyes: '' }) : choice('eye', 'See through their eyes', { eyes: id }))
+  const { open, played } = now.live, theirs = played?.includes(id), through = now.game.as === id
+  box.replaceChildren(el('h3', {}, p.name), choice('sheet', theirs && through ? 'Your character' : 'Character sheet', { sheet: id }),
+    through ? choice('everyone', 'Watch everyone', { eyes: '' }) : choice('eye', theirs ? 'Go back to playing them' : 'See through their eyes', { eyes: id }),
+    open && !theirs ? choice('nudge', 'Nudge them', { nudge: id }) : '',
+    open && !theirs ? choice('raise', `Play as ${p.name}`, { sit: id }) : '',
+    open && theirs ? choice('out', 'Hand them back', { rise: id }) : '')
   const at = touched.getBoundingClientRect(), above = Math.max(8, Math.min(at.top, innerHeight * .8) - box.offsetHeight - 8)
   box.style.setProperty('left', Math.max(8, Math.min(at.left, innerWidth - box.offsetWidth - 8)) + 'px')
   box.style.setProperty('top', above + 'px')
@@ -102,11 +117,13 @@ export function choices(id, touched) {
 }
 
 export function sheet(id) {
-  const p = world().people.get(id), box = $('#sheet')
+  const p = world().people.get(id), box = $('#sheet'), own = id === now.game.as && now.game.self
   if (!p) return
   box.style.setProperty('--c', p.colour)
-  box.replaceChildren(top(p.name), ...numbers(p.numbers), p.looks ? el('h3', {}, 'What people see') : '', p.looks ? el('p', {}, p.looks) : '')
+  box.replaceChildren(top(p.name), ...numbers(p.numbers), p.looks ? el('h3', {}, 'What people see') : '', p.looks ? el('p', {}, p.looks) : '',
+    ...(own ? own.pages.map(({ title, text }, i) => el('details', { open: !i }, el('summary', {}, title), ...prose(text))) : []))
   box.classList.add('open')
+  box.scrollTop = 0
 }
 
 function numbers(n) {

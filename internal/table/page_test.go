@@ -79,6 +79,20 @@ func look(t *testing.T, address string) (string, openPage) {
 	}
 }
 
+func withoutNotes(t *testing.T, given string) string {
+	t.Helper()
+	var all map[string]json.RawMessage
+	if err := json.Unmarshal([]byte(given), &all); err != nil {
+		t.Fatal(err)
+	}
+	if len(all["self"]) == 0 {
+		t.Error("a character's page has nothing to play them from")
+	}
+	delete(all, "self")
+	rest, _ := json.Marshal(all)
+	return string(rest)
+}
+
 func fetch(t *testing.T, address string) string {
 	t.Helper()
 	answer, err := http.Get(address)
@@ -134,7 +148,8 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 				}
 			}
 		}
-		for _, given := range []string{given, public} {
+		// What they were given to play from can name people they haven't met.
+		for _, given := range []string{withoutNotes(t, given), public} {
 			for _, secret := range []string{"cast/", "Mardvex", "mardvex", "Currodze", "currodze", " DC ", "seen_by", `"at":"`, "planted-"} {
 				if strings.Contains(given, secret) {
 					t.Errorf("a page has %q in it", secret)
@@ -144,7 +159,7 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 	}
 	// A page that showed nothing would pass everything above.
 	for _, want := range []string{
-		"Ossara noticed1=GO", "Lasinne O-whisper1=GLO", "Verdakho V-journal1=V", "Verdakho V-hidden1=GV", "Ossara ask-o1=GO",
+		"Ossara noticed1=GO", "Lasinne O-whisper1=GLO", "Verdakho V-journal1=V", "Verdakho V-hidden1=GV", "Ossara ask-o1=GO", "Lasinne nudge-V1=L",
 		"Drakkenne C-aloud1=" + everyoneHere, "Verdakho M-aloud1=GVM", "Ossara file:party/lasinne/appearance.md",
 		"Ossara planted-square-day=" + everyoneHere, "Verdakho planted-belfry-night=GVTM", "Tsveri planted-belfry-night=GVTM",
 	} {
@@ -161,7 +176,7 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 	if belfry == "" || answer.StatusCode != http.StatusNotFound {
 		t.Errorf("Ossara's page answered %s for the picture of a place she hasn't been", answer.Status)
 	}
-	for _, private := range []string{"journal", "note", "ask-", "brief-", "cue-", "why-", "summary", "file:party/ossara/sheet.md"} {
+	for _, private := range []string{"journal", "nudge", "note", "ask-", "brief-", "cue-", "why-", "summary", "file:party/ossara/sheet.md"} {
 		if strings.Contains(public, private) {
 			t.Errorf("the whole table's page has %s without being asked for it", private)
 		}

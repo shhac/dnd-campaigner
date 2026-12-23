@@ -52,7 +52,7 @@ func (v *view) word(e game.Event, line *Line) {
 	case game.Exit:
 		line.How = "lets " + e.Voice + " go"
 		return
-	case game.Inner, game.Journal, game.Note, game.Ruling:
+	case game.Inner, game.Journal, game.Note, game.Ruling, game.Nudge:
 		return
 	}
 	if v.everyone() {

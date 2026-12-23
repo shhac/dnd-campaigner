@@ -131,6 +131,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 	const everyone, below = everyoneHere, "GDLOC"
 	split, above, all := false, "GV", []string{"everyone"}
 	fake := newFake(t, nil)
+	var table *Table
 	fake.play = func(who string, turn int, told string, use call) error {
 		say := func(label, to string) string { return fmt.Sprintf("<<%s%d=%s>>", label, turn, to) }
 		if strings.Contains(told, "The session is over") {
@@ -159,6 +160,9 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			return nil
 		}
 		if who != game.GM {
+			if err := table.Nudge("lasinne", say("nudge-"+initial(who), "L")); err != nil {
+				t.Error(err)
+			}
 			me, company := initial(who), below
 			switch {
 			case !split:
@@ -232,7 +236,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 		t.Fatal(err)
 	}
 	for range 2 { // the second session starts from the log alone
-		table := New(Config{Campaign: design, Gallery: gallery, Log: log, Opener: fake, Roll: dice.Fair, TurnLimit: time.Minute,
+		table = New(Config{Campaign: design, Gallery: gallery, Log: log, Opener: fake, Roll: dice.Fair, TurnLimit: time.Minute,
 			Settings: game.Settings{Beats: 2, Act: 1}})
 		if err := table.Play(t.Context()); err != nil {
 			t.Fatal(err)
@@ -262,6 +266,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"gm V-hidden1=GV", "Drakkenne O-aloud1=" + everyone, "Verdakho T-aloud1=GVTM",
 		"Currodze file:cast/currodze.md", "Currodze O-aloud1=" + everyone, "Drakkenne C-aloud1=" + everyone, "gm C-hidden1=GC",
 		"Verdakho M-aloud1=GVM", "Mardvex brief-m2=GM", "Mardvex T-aloud1=GVTM", "Lasinne C-whisper1=GLC",
+		"Lasinne nudge-V1=L",
 	} {
 		if !seen[want] {
 			t.Errorf("never happened: %s", want)

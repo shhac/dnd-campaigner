@@ -54,6 +54,9 @@ type Config struct {
 	Thinking func(who string)
 	// Hold is asked before each turn, and returns when play may go on.
 	Hold func(context.Context) error
+	// Asking is told when it is up to a person what a character does, and nobody
+	// once they have done it. Journal is whether only that is left to write.
+	Asking func(who string, journal bool)
 }
 
 // Table is one session under way.
@@ -72,10 +75,11 @@ type Table struct {
 
 	portraits portraits
 
-	// mu guards turn: tool calls arrive on another goroutine while the table
-	// waits for the model to finish.
-	mu   sync.Mutex
-	turn *turn
+	// mu guards turn and played: tool calls arrive on another goroutine while the
+	// table waits for the model to finish, and people come and go as they like.
+	mu     sync.Mutex
+	turn   *turn
+	played played
 }
 
 // turn is the one now being taken.
@@ -93,6 +97,12 @@ type turn struct {
 	cues   int             // turns the GM has given others inside this one
 	nested sync.WaitGroup  // those still being taken
 	ctx    context.Context // ends when this turn's time does
+
+	began  int  // how much had happened when it started
+	person bool // a person is taking it, and closes done when they have
+	done   chan struct{}
+	passed bool // somebody else has the character now, and starts it again
+	cancel context.CancelFunc
 }
 
 // New prepares a table.
@@ -106,7 +116,10 @@ func New(c Config) *Table {
 	if c.Hold == nil {
 		c.Hold = func(context.Context) error { return nil }
 	}
-	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, portraits: newPortraits()}
+	if c.Asking == nil {
+		c.Asking = func(string, bool) {}
+	}
+	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, portraits: newPortraits(), played: newPlayed()}
 }
 
 // Play runs the session until it ends or ctx is cancelled. A cancelled session
@@ -213,9 +226,15 @@ func (t *Table) round(ctx context.Context, queue []string) error {
 		}
 	}
 	turns := map[string]int{}
-	for len(queue) > 0 {
+	for {
+		first := t.keen(turns)
+		queue = append(first, slices.DeleteFunc(queue, func(id string) bool { return slices.Contains(first, id) })...)
+		if len(queue) == 0 {
+			return nil
+		}
 		id := queue[0]
 		queue = queue[1:]
+		t.served(id)
 		turns[id]++
 		t.quiet[id] = 0
 		before := len(t.Log.Events())
@@ -229,7 +248,6 @@ func (t *Table) round(ctx context.Context, queue []string) error {
 			}
 		}
 	}
-	return nil
 }
 
 // turnsEach is how often someone can go in a round. The scene is the party's, so
@@ -308,11 +326,18 @@ func (t *Table) next(ctx context.Context, now *turn, ask, reminder string) (*tur
 
 // take gives someone a turn. One that does nothing gets a single reminder.
 func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*turn, error) {
-	t.Status(t.name(now.who) + " is thinking")
+	if err := t.stir(now.who); err != nil {
+		return now, err
+	}
+	if t.seated(now.who) {
+		t.Status("It's up to whoever is playing " + t.name(now.who))
+	} else {
+		t.Status(t.name(now.who) + " is thinking")
+	}
 	if err := t.ask(ctx, now, ask); err != nil {
 		return now, err
 	}
-	if reminder != "" && !t.served(now) {
+	if reminder != "" && !t.fulfilled(now) {
 		if err := t.ask(ctx, now, reminder); err != nil {
 			return now, err
 		}
@@ -320,9 +345,9 @@ func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*tur
 	return now, nil
 }
 
-// served is whether a turn did what it was for: any act from a player, and a
+// fulfilled is whether a turn did what it was for: any act from a player, and a
 // hand-over from the GM unless there is nothing left to hand over.
-func (t *Table) served(n *turn) bool {
+func (t *Table) fulfilled(n *turn) bool {
 	if n.who == game.GM && !n.closing {
 		return len(n.handed) > 0 || t.finished()
 	}
@@ -354,30 +379,51 @@ func (t *Table) ask(ctx context.Context, now *turn, text string) error {
 	return nil
 }
 
+// send has a turn taken by whoever has the character, and again if they change
+// before anything has come of it.
 func (t *Table) send(ctx context.Context, now *turn, text string) error {
-	c, err := t.chair(now.who)
-	if err != nil {
-		return err
+	for {
+		err := t.attempt(ctx, now, text)
+		if !now.passed || ctx.Err() != nil {
+			return err
+		}
+		t.stand(now.who)
 	}
-	limit := t.TurnLimit
-	if _, ok := game.InCast(now.who); ok {
-		limit = min(limit, cueLimit)
-	}
-	limited, cancel := context.WithTimeout(ctx, limit)
+}
+
+func (t *Table) attempt(ctx context.Context, now *turn, text string) error {
+	limited, cancel := t.limited(ctx, now.who)
 	defer cancel()
-	previous := t.start(now, limited)
-	err = c.turn(limited, text)
+	// Whoever sits down from here on finds this turn already begun, so nobody can
+	// take a seat between its being chosen and used.
+	previous := t.start(now, limited, cancel)
+	c, err := t.chair(now.who)
+	if err == nil {
+		err = c.turn(limited, text)
+	}
 	cancel()
 	t.finish(now, previous)
 	return errors.Join(now.failure, err)
 }
 
+// limited is how long somebody has. A person has as long as they like.
+func (t *Table) limited(ctx context.Context, who string) (context.Context, context.CancelFunc) {
+	if t.seated(who) {
+		return context.WithCancel(ctx)
+	}
+	if _, ok := game.InCast(who); ok {
+		return context.WithTimeout(ctx, min(t.TurnLimit, cueLimit))
+	}
+	return context.WithTimeout(ctx, t.TurnLimit)
+}
+
 // start makes this the turn being taken, and returns the one it interrupts.
-func (t *Table) start(now *turn, ctx context.Context) *turn {
+func (t *Table) start(now *turn, ctx context.Context, cancel context.CancelFunc) *turn {
 	t.mu.Lock()
 	defer t.mu.Unlock()
 	previous := t.turn
-	now.over, now.ctx = false, ctx
+	now.over, now.passed, now.ctx, now.cancel = false, false, ctx, cancel
+	now.began, now.person, now.done = len(t.Log.Events()), t.played.seated[now.who], make(chan struct{})
 	t.turn = now
 	return previous
 }

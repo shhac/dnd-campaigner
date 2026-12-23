@@ -1,12 +1,13 @@
 // The page draws what the server sends for one viewer and reports how far they
 // have read. It decides nothing about who may know what.
 import { $ } from './dom.js'
-import { now, forget, current, shown, finished, lastPart, isPlate, wordsShown } from './reading.js'
+import { now, forget, current, shown, finished, lastPart, isPlate, wordsShown, playing } from './reading.js'
 import { backdrop, drawPeople, drawThinking, say, thread, dice } from './stage.js'
 import { where, party, status, story, sheet, choices } from './panels.js'
 import { label } from './icons.js'
 import { controls, menu, toggle, faster } from './options.js'
 import { sound, play, mute, turn, wake } from './sound.js'
+import { hand, nudge, drop, take } from './hand.js'
 
 const typefaces = {
   poster: '"Barlow Condensed","Arial Narrow",sans-serif',
@@ -30,6 +31,7 @@ function render() {
 function carryOn() {
   clearTimeout(timer)
   drawThinking()
+  hand()
   status()
   light(!now.live.paused && !now.lost && !document.hidden && !(now.live.over && finished()))
   if (now.live.paused || now.speed === 'wait' || now.lost || finished() || document.hidden) return
@@ -39,6 +41,7 @@ function carryOn() {
 function dwell(l) {
   if (l.roll) return 3800
   if (isPlate(l)) return 2200
+  if (playing() && l.from === now.game.as) return 1200 // they wrote it themselves
   return 1100 + (wordsShown(l) / perMinute[now.speed]) * 60000
 }
 
@@ -56,7 +59,29 @@ function light(on) {
 // ---- moving through it ----
 
 function post(what, body) {
-  fetch(what, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ page: now.game.page, ...body }) }).catch(() => {})
+  return fetch(what, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ page: now.game.page, ...body }) })
+    .then(async r => ({ ok: r.ok, says: (await r.text()).trim() }), () => ({ ok: false, says: '' }))
+}
+
+function tell(says) { now.notice = says; status() }
+
+// sit has the reader play somebody, which they do through that character's eyes.
+async function sit(id) {
+  const answer = await post('seat', { who: id, do: 'sit' })
+  if (!answer.ok) return tell(answer.says)
+  localStorage.playing = sessionStorage.playing = id
+  open(id, false)
+}
+
+async function rise(id) {
+  const answer = await post('seat', { who: id, do: 'rise' })
+  if (!answer.ok) return tell(answer.says)
+  localStorage.playing = sessionStorage.playing = ''
+}
+
+async function raise() {
+  const answer = await post('seat', { who: now.game.as, do: 'ask' })
+  tell(answer.ok ? 'You’re next, as soon as this turn is over.' : answer.says)
 }
 
 function onward() {
@@ -108,6 +133,8 @@ function open(as, secrets) {
     before?.close()
     const game = JSON.parse(e.data)
     if (now.game && now.game.run !== game.run) return location.reload() // another game is on at this address
+    const back = sessionStorage.playing ?? localStorage.playing // whoever they were playing when the page closed
+    if (!now.game && game.live.played?.includes(back)) { now.game = game; return open(back, false) }
     now.game = game; now.live = game.live; now.lines = game.lines; now.lost = false
     if (!again) now.at = game.at
     now.at = Math.min(now.at, now.lines.length)
@@ -123,6 +150,7 @@ function open(as, secrets) {
   opened.addEventListener('lines', e => {
     const waiting = finished()
     now.lines.push(...JSON.parse(e.data))
+    now.notice = ''
     if (!waiting) { drawThinking(); return status() }
     now.part = 0
     render()
@@ -132,7 +160,9 @@ function open(as, secrets) {
     const { paused } = now.live
     now.live = JSON.parse(e.data)
     if (paused !== now.live.paused) return carryOn()
+    where()
     drawThinking()
+    hand()
     status()
   })
   opened.onerror = () => {
@@ -162,6 +192,7 @@ function dress() {
 // ---- hands ----
 
 function close() {
+  drop()
   document.querySelectorAll('.side.open,#choices.open').forEach(x => x.classList.remove('open'))
   toggle(false)
 }
@@ -183,7 +214,12 @@ function pressed(b) {
   if (b.classList.contains('x')) return close()
   if (b.classList.contains('who') || b.classList.contains('card')) return choices(b.dataset.id, b)
   if (b.dataset.sheet) return sheet(b.dataset.sheet)
-  if ('eyes' in b.dataset) return open(b.dataset.eyes, false)
+  if ('eyes' in b.dataset) { sessionStorage.playing = b.dataset.eyes; return open(b.dataset.eyes, false) }
+  if (b.dataset.nudge) return nudge(b.dataset.nudge)
+  if (b.dataset.sit) return sit(b.dataset.sit)
+  if (b.dataset.rise) return rise(b.dataset.rise)
+  if (b.id === 'eyes') return choices(b.dataset.id, b)
+  if (b.id === 'raise') return raise()
   if (b.dataset.line) return jump(+b.dataset.line)
   if (b.id === 'secret') return open('', !now.game.private)
   if (b.id === 'next') return onward()
@@ -201,9 +237,9 @@ function pressed(b) {
 document.addEventListener('click', e => {
   const b = e.target.closest('button')
   if (!e.target.closest('#options,#cog')) toggle(false)
-  if (!e.target.closest('#choices,.card,.who')) $('#choices').classList.remove('open')
+  if (!e.target.closest('#choices,.card,.who,#eyes')) $('#choices').classList.remove('open')
   if (e.detail) e.target.closest('button,input')?.blur() // or space would press it again
-  if (!b || !now.game) return
+  if (!b || !now.game || b.closest('#hand,#turn')) return // hand.js has those
   if (b.closest('#choices')) $('#choices').classList.remove('open')
   pressed(b)
 })
@@ -228,5 +264,6 @@ document.addEventListener('visibilitychange', () => now.game && carryOn())
 menu()
 for (const [id, says] of [['back', 'Back'], ['next', 'Next'], ['story', 'Story so far']]) label($('#' + id), id, says)
 document.fonts.addEventListener('loadingdone', () => current() && say(current())) // bubbles are placed by their size
+take(post, carryOn)
 wake()
 open('')

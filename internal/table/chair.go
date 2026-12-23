@@ -14,6 +14,7 @@ import (
 type chair struct {
 	id    string
 	table *Table
+	mine  bool // a person's
 	seat  seat.Seat
 	told  int // the last event this conversation has had
 }
@@ -40,9 +41,10 @@ func (t *Table) sit() error {
 }
 
 func (t *Table) chair(id string) (*chair, error) {
-	if c, ok := t.chairs[id]; ok {
+	if c, ok := t.chairs[id]; ok && c.mine == t.seated(id) {
 		return c, nil
 	}
+	t.stand(id)
 	c, err := t.open(t.life, id)
 	if err != nil {
 		return nil, err
@@ -53,6 +55,10 @@ func (t *Table) chair(id string) (*chair, error) {
 
 func (t *Table) open(ctx context.Context, id string) (*chair, error) {
 	c := &chair{id: id, table: t, told: len(t.Log.Events())}
+	if t.seated(id) {
+		c.mine, c.seat = true, person{t, id}
+		return c, nil
+	}
 	s, err := t.Opener.Open(ctx, t.spec(c))
 	if err != nil {
 		return nil, err

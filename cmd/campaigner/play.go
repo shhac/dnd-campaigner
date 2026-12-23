@@ -244,7 +244,7 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 	defer closePage()
 	// The game runs ahead of whoever is reading the page, so none of it is
 	// printed here.
-	log.Recorded, config.Hold, config.Thinking = page.Recorded, page.Hold, page.Thinking
+	log.Recorded, config.Hold, config.Thinking, config.Asking = page.Recorded, page.Hold, page.Thinking, page.Asking
 	config.Gallery = page.Gallery // nobody sees a picture in the terminal
 	if draw := config.Draw; draw != nil {
 		config.Draw = func(ctx context.Context, looks art.Looks) (string, error) {
@@ -252,7 +252,9 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 			return extra, errors.Join(err, page.Gallery.Stock(stockFolder(design.ID)))
 		}
 	}
-	err = table.New(config).Play(ctx)
+	at := table.New(config)
+	page.Seat(at)
+	err = at.Play(ctx)
 	page.Over()
 	if err == nil {
 		fmt.Println("\nThe session is over. The page stays open until you press Ctrl-C.")

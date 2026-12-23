@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"reflect"
 	"strconv"
 	"time"
 
@@ -25,6 +26,7 @@ type hello struct {
 	At      int      `json:"at"`   // how many lines come before the one to show
 	Lines   []Line   `json:"lines"`
 	Live    live     `json:"live"`
+	Self    *self    `json:"self,omitempty"` // for whoever is being looked through
 }
 
 // viewer is who a request looks as. Someone watching the whole table starts with
@@ -35,12 +37,8 @@ func (s *Server) viewer(r *http.Request) (Viewer, bool) {
 		private, err := strconv.ParseBool(r.URL.Query().Get("private"))
 		return Viewer{Private: private || (err != nil && s.Private)}, true
 	}
-	for _, id := range s.present() {
-		if s.look.handle(id) == as {
-			return Viewer{As: id}, true
-		}
-	}
-	return Viewer{}, false
+	id, ok := s.whose(as)
+	return Viewer{As: id}, ok
 }
 
 func (s *Server) present() []string {
@@ -93,12 +91,12 @@ func (s *Server) events(w http.ResponseWriter, r *http.Request) {
 	out := stream{w, http.NewResponseController(w)}
 	// What to wait on is always fetched before the lines are, so that anything
 	// happening in between is noticed.
-	now, read, moved := s.pace.now()
+	now, part, read, moved := s.pace.now()
 	if moment == 0 {
 		moment = read
 	}
 	lines := p.catchUp()
-	now.Thinking = p.thinker(now.Thinking)
+	now = s.seen(p, now, part)
 	if out.send("hello", s.greeting(p, moment, lines, now)) != nil {
 		return
 	}
@@ -109,7 +107,7 @@ func (s *Server) greeting(p *page, moment int, lines []Line, now live) hello {
 	h := hello{Run: s.run, Page: p.id, Title: s.Campaign.Title, Scenes: s.Scenes, Style: s.Theme.Style, Private: p.view.secrets(),
 		Eyes: s.eyes(), At: upTo(lines, moment), Lines: lines, Live: now}
 	if !p.view.everyone() {
-		h.As = s.look.handle(p.view.As)
+		h.As, h.Self = s.look.handle(p.view.As), s.selfOf(p.view.As)
 	}
 	return h
 }
@@ -130,15 +128,16 @@ func (s *Server) follow(ctx context.Context, out stream, p *page, sent int, now 
 		case <-moved:
 		}
 		var then live
-		then, _, moved = s.pace.now()
+		var part taking
+		then, part, _, moved = s.pace.now()
 		if lines := p.catchUp(); len(lines) > sent {
 			if out.send("lines", lines[sent:]) != nil {
 				return
 			}
 			sent = len(lines)
 		}
-		then.Thinking = p.thinker(then.Thinking)
-		if then == now {
+		then = s.seen(p, then, part)
+		if reflect.DeepEqual(then, now) {
 			continue
 		}
 		if out.send("live", then) != nil {

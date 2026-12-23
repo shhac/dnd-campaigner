@@ -7,7 +7,6 @@ import (
 	"context"
 	"crypto/rand"
 	"embed"
-	"encoding/json"
 	"fmt"
 	"io/fs"
 	"mime"
@@ -89,7 +88,9 @@ func (s *Server) Thinking(who string) { s.pace.change(func() { s.pace.Thinking =
 func (s *Server) Hold(ctx context.Context) error { return s.pace.hold(ctx, len(s.Events())) }
 
 // Over says that no more is coming. The page stays, so it can be read to the end.
-func (s *Server) Over() { s.pace.change(func() { s.pace.Over, s.pace.Thinking = true, "" }) }
+func (s *Server) Over() {
+	s.pace.change(func() { s.pace.Over, s.pace.Thinking, s.pace.taking = true, "", taking{} })
+}
 
 func (s *Server) handler() http.Handler {
 	assets, _ := fs.Sub(files, "page") // the folder is built in
@@ -102,6 +103,8 @@ func (s *Server) handler() http.Handler {
 	mux.HandleFunc("GET /place/{page}/{picture}", s.backdrop)
 	mux.HandleFunc("POST /read", s.reading)
 	mux.HandleFunc("POST /pace", s.pacing)
+	mux.HandleFunc("POST /seat", s.seating)
+	mux.HandleFunc("POST /move", s.moving)
 	return s.guard(mux)
 }
 
@@ -144,7 +147,7 @@ func (s *Server) guard(inside http.Handler) http.Handler {
 				http.Error(w, "Only the page itself can do that.", http.StatusForbidden)
 				return
 			}
-			r.Body = http.MaxBytesReader(w, r.Body, 4<<10)
+			r.Body = http.MaxBytesReader(w, r.Body, 16<<10)
 		}
 		way.ServeHTTP(w, r)
 	})
@@ -218,8 +221,7 @@ type request struct {
 // asked reads a request, and finds the open page it comes from.
 func (s *Server) asked(w http.ResponseWriter, r *http.Request) (request, *page) {
 	var a request
-	if err := json.NewDecoder(r.Body).Decode(&a); err != nil {
-		http.Error(w, "That didn't make sense.", http.StatusBadRequest)
+	if !s.asks(w, r, &a) {
 		return a, nil
 	}
 	p := s.pace.page(a.Page)

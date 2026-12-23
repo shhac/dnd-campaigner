@@ -56,6 +56,7 @@ const (
 	Enter     Kind = "enter"   // the GM gave someone outside the party a player, or told them more
 	Exit      Kind = "exit"    // that player isn't needed any more
 	Setting   Kind = "setting" // the GM chose how a place looks
+	Nudge     Kind = "nudge"   // the owner telling one character's model which way to lean
 	Face      Kind = "face"    // someone outside the party has been drawn since they came in
 )
 

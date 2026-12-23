@@ -175,6 +175,8 @@ func (t *Table) tell(to string, e game.Event) string {
 		return "[The Game Master asks you] " + e.Text
 	case game.Inner:
 		return "[Private roll, known only to you] " + e.Text
+	case game.Nudge:
+		return "[Which way you're leaning] " + e.Text
 	case game.Journal, game.Note, game.Beat:
 		return e.Text
 	case game.Move:

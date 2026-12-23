@@ -9,6 +9,8 @@ export const now = {
   part: 0, // a long line is told a few sentences at a time
   speed: localStorage.speed || 'normal',
   lost: false,
+  acting: false, // whether they have been shown that it's their turn
+  notice: '', // something to say until the next line comes
 }
 
 // How each kind of line is told. Room is how many letters go in one part.
@@ -23,6 +25,7 @@ const kinds = {
   inner: { room: 230, done: true, label: 'a private roll' },
   speech: { room: 175, quoted: true },
   journal: { done: true, label: 'journal' },
+  nudge: { room: 230, done: true, label: 'a nudge' },
   beat: { boxed: true, plate: true },
   move: { plate: true },
   session: { plate: true },
@@ -35,6 +38,10 @@ export const isPlate = l => !!kind(l).plate && !l.text?.length
 export const shown = () => Math.min(now.at, now.lines.length - 1)
 export const current = () => now.lines[shown()]
 export const finished = () => now.at >= now.lines.length
+// caughtUp is having all of the last line in front of you, read or not.
+export const caughtUp = () => { const l = current(); return !!l && shown() === now.lines.length - 1 && now.part === lastPart(l) }
+// playing is whether whoever is being looked through is played by a person.
+export const playing = () => !!now.game?.as && !!now.live.played?.includes(now.game.as)
 
 // ---- what the viewer knows by the line being read ----
 
@@ -141,11 +148,9 @@ export function words(l, from = 0, to = Infinity) {
   return out
 }
 
-export const route = l => kind(l).label || (l.how || '').replace(/^to /, '→ ') + (l.quiet ? ', quietly' : '')
+const you = how => (playing() && now.game.as !== current()?.from ? how.replace(world().people.get(now.game.as)?.name || '\0', 'you') : how)
+export const route = l => kind(l).label || you(l.how || '').replace(/^to /, '→ ') + (l.quiet ? ', quietly' : '')
 
 // Whoever is thinking is working on what comes next, so it's shown only to
 // somebody who has caught up.
-export function thinker() {
-  const l = current()
-  return l && shown() === now.lines.length - 1 && now.part === lastPart(l) ? now.live.thinking : ''
-}
+export const thinker = () => (caughtUp() && !now.live.yours ? now.live.thinking : '')
