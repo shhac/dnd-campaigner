@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Poncho thrown back over one shoulder to free a strong arm, chin down, eyes wide awake, basket set on her hip.",
+  "shows": {
+    "kind": "firbolg woman",
+    "age": "old",
+    "build": "over seven feet tall, heavy, broad, soft",
+    "hair": "white, in two coils over the ears",
+    "skin": "pale blue-grey, lined",
+    "clothes": "a huge square pale lilac wool poncho with a violet border, a grey dress",
+    "carrying": "a birch-bark basket of dried roots",
+    "marks": "long drooping ears"
+  },
+  "head": {
+    "x": 0.492,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

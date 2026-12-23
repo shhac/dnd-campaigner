@@ -1,0 +1,25 @@
+{
+  "who": "12",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Rocking on his heels in a wheezing giggle, whiskers spread, nose shining, kettle hugged to his bouncing belly.",
+  "shows": {
+    "kind": "forest gnome man",
+    "age": "middle-aged",
+    "build": "three feet tall, barrel-round, short-legged",
+    "hair": "bald crown, ginger-blond tufts and mutton-chop whiskers",
+    "skin": "peachy tan",
+    "clothes": "a pale dusty sage swallow-tailed jacket, a cream knitted waistcoat, checked knee-breeches",
+    "carrying": "a dented copper kettle and a small screwdriver",
+    "marks": "a big round nose; long pointed ears"
+  },
+  "head": {
+    "x": 0.442,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

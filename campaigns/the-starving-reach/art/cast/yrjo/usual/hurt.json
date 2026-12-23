@@ -1,0 +1,27 @@
+{
+  "who": "yrjo",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Teeth clenched, eyes squeezed shut, folded forward with one hand braced on the small of his back and the scale pressed to his ribs.",
+  "shows": {
+    "kind": "half-elf man",
+    "age": "looks late forties",
+    "build": "tall, narrow, slightly stooped",
+    "hair": "black going silver, tied at the nape, clean-shaven",
+    "skin": "light brown",
+    "clothes": "a knee-length sleeveless plum wool waistcoat over a cream shirt with sleeve bands",
+    "carrying": "a small brass hand-scale",
+    "marks": "pointed ears"
+  },
+  "head": {
+    "x": 0.387,
+    "top": 0.088
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/yrjo.md",
+    "sha256": "624a2d26856d0b802a941ed4bdb235371c7a6f53a19355003725931e53e37621"
+  },
+  "approved": true
+}

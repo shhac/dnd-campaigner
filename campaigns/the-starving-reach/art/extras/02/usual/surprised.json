@@ -1,0 +1,25 @@
+{
+  "who": "02",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Head jerked up on its long neck, eyes bulging, moustache blown out, one big hand clapped on top of his bald head.",
+  "shows": {
+    "kind": "human man",
+    "age": "old",
+    "build": "long-boned, lean, bent",
+    "hair": "bald, enormous drooping white moustache",
+    "skin": "fair, ruddy, leathery",
+    "clothes": "a very long knitted pullover in broad black and cream bands",
+    "carrying": "a short-handled peat spade",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.527,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

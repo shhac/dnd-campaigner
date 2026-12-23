@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Voice cracking in a shout, brows one thick black line, neck stretched, one long arm bent with the palm shoved out to stop you.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "tall, lanky",
+    "hair": "short black curls, thin first moustache",
+    "skin": "warm mid-brown",
+    "clothes": "a long straw-yellow padded coat with a dark green collar, a wide-brimmed iron hat",
+    "carrying": "a blanket roll and a short sword",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.516,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

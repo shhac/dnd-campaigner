@@ -1,0 +1,25 @@
+{
+  "who": "01",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Eyes down and brimming, lips pressed, one plait held against her cheek, harness trailing from a slack hand.",
+  "shows": {
+    "kind": "human woman",
+    "age": "young",
+    "build": "medium height, compact, springy",
+    "hair": "two long black plaits",
+    "skin": "golden tan",
+    "clothes": "a sky-blue pull-on wool parka with a huge silver-grey fur ruff",
+    "carrying": "a leather dog harness",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.565,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

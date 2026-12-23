@@ -1,0 +1,25 @@
+{
+  "who": "09",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Collar turned up, shoulders square, steady eyes, lantern held high and still, the cudgel drawn and resting against her shoulder.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "tall, square-shouldered, strong",
+    "hair": "black, in close rows, short tail at the nape",
+    "skin": "deep umber",
+    "clothes": "a belted midnight-navy watch coat flaring in pleats, a tall collar, a small iron cap with a fur band",
+    "carrying": "a horn lantern, a cudgel at her belt",
+    "marks": "tired shadows under her eyes"
+  },
+  "head": {
+    "x": 0.541,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

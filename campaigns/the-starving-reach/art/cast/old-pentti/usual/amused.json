@@ -1,0 +1,27 @@
+{
+  "who": "old-pentti",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Cackling with his gummy mouth wide open, eyes lost in creases, one mitten slapping his bowed knee, the other on the stick.",
+  "shows": {
+    "kind": "human man",
+    "age": "eighty-four",
+    "build": "tiny, bow-legged, bent",
+    "hair": "white tufts and a wispy white beard, under a fur hat",
+    "skin": "tanned brown, deeply creased",
+    "clothes": "a short, boxy, hooded poppy-red felt coat, a round grey fur hat",
+    "carrying": "a peeled birch stick",
+    "marks": "very few teeth; big ears"
+  },
+  "head": {
+    "x": 0.561,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/old-pentti.md",
+    "sha256": "2e9903a8cb4efb5bb139b6a6803995e796332ca4c8ee529b20f95a245f73b4c0"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "yrjo",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Chin up and stoop gone, eyes direct, jaw firm, the scale tucked into his pocket and both hands tugging the waistcoat straight.",
+  "shows": {
+    "kind": "half-elf man",
+    "age": "looks late forties",
+    "build": "tall, narrow, slightly stooped",
+    "hair": "black going silver, tied at the nape, clean-shaven",
+    "skin": "light brown",
+    "clothes": "a knee-length sleeveless plum wool waistcoat over a cream shirt with sleeve bands",
+    "carrying": "a small brass hand-scale",
+    "marks": "pointed ears"
+  },
+  "head": {
+    "x": 0.492,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/yrjo.md",
+    "sha256": "624a2d26856d0b802a941ed4bdb235371c7a6f53a19355003725931e53e37621"
+  },
+  "approved": true
+}

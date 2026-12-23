@@ -1,0 +1,25 @@
+{
+  "who": "11",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Yarn wound round and round her fingers, brows peaked, lips sucked in, black eyes hopping from side to side.",
+  "shows": {
+    "kind": "human woman",
+    "age": "old",
+    "build": "small, wiry, quick",
+    "hair": "silver, braided in a crown round her head",
+    "skin": "light olive, finely wrinkled",
+    "clothes": "a big fringed raspberry-pink wool shawl over a black bodice and narrow charcoal skirt",
+    "carrying": "a drop spindle and a tuft of fleece",
+    "marks": "a hooked nose"
+  },
+  "head": {
+    "x": 0.519,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

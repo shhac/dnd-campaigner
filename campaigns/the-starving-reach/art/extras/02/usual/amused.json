@@ -1,0 +1,25 @@
+{
+  "who": "02",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Moustache spread wide and lifting at both ends, eyes shut to slits, bony shoulders jerking, one hand wiping an eye.",
+  "shows": {
+    "kind": "human man",
+    "age": "old",
+    "build": "long-boned, lean, bent",
+    "hair": "bald, enormous drooping white moustache",
+    "skin": "fair, ruddy, leathery",
+    "clothes": "a very long knitted pullover in broad black and cream bands",
+    "carrying": "a short-handled peat spade",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.436,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

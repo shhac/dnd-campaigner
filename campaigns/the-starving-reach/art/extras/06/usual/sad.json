@@ -1,0 +1,25 @@
+{
+  "who": "06",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Tall hat held over his heart, eyes lowered, cheeks sagging, beard sunk on the fur collar.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "tall, stout, big-bellied",
+    "hair": "dark brown, glossy pointed beard, tall fur hat",
+    "skin": "fair, rosy",
+    "clothes": "an ankle-length pale apricot quilted coat with a white fur collar, a cream sash",
+    "carrying": "a small brass-cornered box",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.525,
+    "top": 0.097
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

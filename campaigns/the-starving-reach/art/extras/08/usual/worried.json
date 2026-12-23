@@ -1,0 +1,25 @@
+{
+  "who": "08",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Shoulders hunched up, eyes sliding away, lower lip bitten, picking at the rope with two careful fingers.",
+  "shows": {
+    "kind": "goliath man",
+    "age": "middle-aged",
+    "build": "seven and a half feet tall, slab-chested, thick-waisted",
+    "hair": "bald, short square iron-grey beard",
+    "skin": "ash grey, mottled on the brow",
+    "clothes": "a loose, square olive canvas smock with tan leather shoulder pads",
+    "carrying": "a great coil of pale rope across his chest",
+    "marks": "one cauliflower ear"
+  },
+  "head": {
+    "x": 0.468,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

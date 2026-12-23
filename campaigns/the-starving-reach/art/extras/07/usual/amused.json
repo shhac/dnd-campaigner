@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Whole poncho quaking with a deep silent chuckle, cheeks high, eyes gone, long ears bobbing, the root pointed teasingly.",
+  "shows": {
+    "kind": "firbolg woman",
+    "age": "old",
+    "build": "over seven feet tall, heavy, broad, soft",
+    "hair": "white, in two coils over the ears",
+    "skin": "pale blue-grey, lined",
+    "clothes": "a huge square pale lilac wool poncho with a violet border, a grey dress",
+    "carrying": "a birch-bark basket of dried roots",
+    "marks": "long drooping ears"
+  },
+  "head": {
+    "x": 0.481,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

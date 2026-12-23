@@ -1,0 +1,25 @@
+{
+  "who": "02",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Bald head flushed red, white brows driven down, moustache bristling, the spade thumped on the ground with one fist raised by his shoulder.",
+  "shows": {
+    "kind": "human man",
+    "age": "old",
+    "build": "long-boned, lean, bent",
+    "hair": "bald, enormous drooping white moustache",
+    "skin": "fair, ruddy, leathery",
+    "clothes": "a very long knitted pullover in broad black and cream bands",
+    "carrying": "a short-handled peat spade",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.424,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

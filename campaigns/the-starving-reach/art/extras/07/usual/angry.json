@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Risen to her full height, wide mouth turned down, brows heavy, ears laid flat back, one great flat palm lowered like a gate.",
+  "shows": {
+    "kind": "firbolg woman",
+    "age": "old",
+    "build": "over seven feet tall, heavy, broad, soft",
+    "hair": "white, in two coils over the ears",
+    "skin": "pale blue-grey, lined",
+    "clothes": "a huge square pale lilac wool poncho with a violet border, a grey dress",
+    "carrying": "a birch-bark basket of dried roots",
+    "marks": "long drooping ears"
+  },
+  "head": {
+    "x": 0.51,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

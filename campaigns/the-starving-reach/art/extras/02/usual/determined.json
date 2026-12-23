@@ -1,0 +1,25 @@
+{
+  "who": "02",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Sleeves shoved up his forearms, spade gripped across his body in both fists, eyes steady under low brows.",
+  "shows": {
+    "kind": "human man",
+    "age": "old",
+    "build": "long-boned, lean, bent",
+    "hair": "bald, enormous drooping white moustache",
+    "skin": "fair, ruddy, leathery",
+    "clothes": "a very long knitted pullover in broad black and cream bands",
+    "carrying": "a short-handled peat spade",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.479,
+    "top": 0.041
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

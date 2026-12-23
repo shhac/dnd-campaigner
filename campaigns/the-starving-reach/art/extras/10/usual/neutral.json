@@ -1,0 +1,25 @@
+{
+  "who": "10",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "ducking politely, both hands on a short crook",
+  "shows": {
+    "kind": "firbolg man",
+    "age": "grown",
+    "build": "almost eight feet tall, slender, long-limbed",
+    "hair": "shaggy sandy-fawn mane, clean-shaven",
+    "skin": "warm russet brown",
+    "clothes": "a long, narrow, wrapped coat of pale silver-grey felt, a dark blue sash",
+    "carrying": "a short herding crook, a coil of hide line",
+    "marks": "long ears hanging to the jaw"
+  },
+  "head": {
+    "x": 0.608,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

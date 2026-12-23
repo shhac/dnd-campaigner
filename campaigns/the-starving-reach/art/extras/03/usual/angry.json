@@ -1,0 +1,25 @@
+{
+  "who": "03",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Eyes blazing, chin forward, lips pushed out, the ladle aimed at you like a club, other fist hard on her hip.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "short, round, full-figured",
+    "hair": "tight black curls touched with grey, under a headcloth",
+    "skin": "rich dark brown",
+    "clothes": "a full-skirted coral-pink wool dress and headcloth, a cream bib apron",
+    "carrying": "a wooden ladle and a folded cloth",
+    "marks": "dimples"
+  },
+  "head": {
+    "x": 0.487,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

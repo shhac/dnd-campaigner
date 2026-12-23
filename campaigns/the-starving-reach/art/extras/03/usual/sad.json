@@ -1,0 +1,25 @@
+{
+  "who": "03",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Mouth trembling, head to one side, dabbing one eye with the cloth, ladle hanging down in her skirts.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "short, round, full-figured",
+    "hair": "tight black curls touched with grey, under a headcloth",
+    "skin": "rich dark brown",
+    "clothes": "a full-skirted coral-pink wool dress and headcloth, a cream bib apron",
+    "carrying": "a wooden ladle and a folded cloth",
+    "marks": "dimples"
+  },
+  "head": {
+    "x": 0.425,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

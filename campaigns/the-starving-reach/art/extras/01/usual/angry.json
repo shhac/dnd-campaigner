@@ -1,0 +1,25 @@
+{
+  "who": "01",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Two fingers thrust out as if ordering a dog down, brows sharp, teeth showing, harness gripped in her other fist.",
+  "shows": {
+    "kind": "human woman",
+    "age": "young",
+    "build": "medium height, compact, springy",
+    "hair": "two long black plaits",
+    "skin": "golden tan",
+    "clothes": "a sky-blue pull-on wool parka with a huge silver-grey fur ruff",
+    "carrying": "a leather dog harness",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.543,
+    "top": 0.04
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

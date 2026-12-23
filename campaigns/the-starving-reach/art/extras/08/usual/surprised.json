@@ -1,0 +1,25 @@
+{
+  "who": "08",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Rocking back, brow lifted so the small eyes show white all round, jaw dropped in the beard, palms up by his shoulders.",
+  "shows": {
+    "kind": "goliath man",
+    "age": "middle-aged",
+    "build": "seven and a half feet tall, slab-chested, thick-waisted",
+    "hair": "bald, short square iron-grey beard",
+    "skin": "ash grey, mottled on the brow",
+    "clothes": "a loose, square olive canvas smock with tan leather shoulder pads",
+    "carrying": "a great coil of pale rope across his chest",
+    "marks": "one cauliflower ear"
+  },
+  "head": {
+    "x": 0.477,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}
