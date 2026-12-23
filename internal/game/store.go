@@ -1,0 +1,107 @@
+package game
+
+import (
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"time"
+)
+
+// Settings are the owner's choices for a game. Each session may change them, and
+// the next one starts from what the last one used.
+type Settings struct {
+	// FadeToBlack cuts away from an intimate scene at its threshold.
+	FadeToBlack bool `json:"fade_to_black"`
+	// Beats is how many scenes a session runs before the table closes it.
+	Beats int `json:"beats"`
+	// Act is the furthest act the GM may read.
+	Act int `json:"act"`
+}
+
+// DefaultSettings are a new game's.
+func DefaultSettings() Settings { return Settings{FadeToBlack: true, Beats: 4, Act: 1} }
+
+// Game is a saved game: which campaign, and how the owner wants it played.
+type Game struct {
+	ID       string    `json:"-"`
+	Campaign string    `json:"campaign"`
+	Created  time.Time `json:"created"`
+	Settings Settings  `json:"settings"`
+}
+
+// Store is the private folder saved games live in. It is outside this repository
+// because the repository is public and played games aren't.
+type Store struct{ Dir string }
+
+// Create starts a new saved game.
+func (s Store) Create(campaign string, settings Settings, now time.Time) (Game, error) {
+	for n := 1; ; n++ {
+		id := fmt.Sprintf("%s-%s-%d", campaign, now.Format("2006-01-02"), n)
+		if err := os.MkdirAll(s.Dir, 0o700); err != nil {
+			return Game{}, err
+		}
+		err := os.Mkdir(filepath.Join(s.Dir, id), 0o700)
+		if errors.Is(err, fs.ErrExist) {
+			continue
+		}
+		if err != nil {
+			return Game{}, err
+		}
+		g := Game{ID: id, Campaign: campaign, Created: now.UTC(), Settings: settings}
+		return g, s.Save(g)
+	}
+}
+
+// Save writes a game's settings.
+func (s Store) Save(g Game) error {
+	data, err := json.MarshalIndent(g, "", "  ")
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(filepath.Join(s.Dir, g.ID, "game.json"), append(data, '\n'), 0o600)
+}
+
+// Get finds a saved game.
+func (s Store) Get(id string) (Game, error) {
+	if !filepath.IsLocal(id) || strings.ContainsRune(id, filepath.Separator) {
+		return Game{}, fmt.Errorf("%q isn't a saved game", id)
+	}
+	data, err := os.ReadFile(filepath.Join(s.Dir, id, "game.json"))
+	if errors.Is(err, fs.ErrNotExist) {
+		return Game{}, fmt.Errorf("there is no saved game called %q. List them with: campaigner games", id)
+	}
+	if err != nil {
+		return Game{}, err
+	}
+	g := Game{ID: id}
+	return g, json.Unmarshal(data, &g)
+}
+
+// List is every saved game, newest first.
+func (s Store) List() ([]Game, error) {
+	entries, err := os.ReadDir(s.Dir)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	var games []Game
+	for _, e := range entries {
+		g, err := s.Get(e.Name())
+		if err != nil {
+			return nil, err
+		}
+		games = append(games, g)
+	}
+	slices.SortFunc(games, func(a, b Game) int { return b.Created.Compare(a.Created) })
+	return games, nil
+}
+
+// LogFile is where a game's events are kept.
+func (s Store) LogFile(id string) string { return filepath.Join(s.Dir, id, "log.jsonl") }
