@@ -1,0 +1,20 @@
+{
+  "name": "The Back Booth",
+  "called": [
+    "the back booths",
+    "the booth",
+    "Vendrath's booth",
+    "the back of the Mermaid",
+    "where the story opens"
+  ],
+  "lights": [
+    "night",
+    "day"
+  ],
+  "shows": "The rear corner of a smoky tavern: a deep private booth with high dark wooden backs curving round it and a heavy dull-red curtain drawn aside on one rail. A plain worn table stands far back between the benches, with one oil lamp and a few empty pewter cups. Low black beams above, dark panelled walls either side, an open stretch of bare floorboards in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

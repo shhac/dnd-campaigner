@@ -1,0 +1,27 @@
+{
+  "who": "sergeant-korvus-thane",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Whole face sagging, eyes wet and lowered, lower lip loose; belly and shoulders slumped and collar sunk around his chin, handkerchief hanging forgotten from his fingers.",
+  "shows": {
+    "kind": "human man",
+    "age": "late forties",
+    "build": "heavyset, running to fat",
+    "hair": "thinning red, moustache",
+    "skin": "blotchy pink, sweating",
+    "clothes": "tight crimson velvet doublet with black fur collar and trim, black breeches",
+    "carrying": "a white handkerchief and a fat coin purse",
+    "marks": "bloodshot eyes; gold rings on three fingers"
+  },
+  "head": {
+    "x": 0.474,
+    "top": 0.044
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/sergeant-korvus-thane.md",
+    "sha256": "b4d9b581ba58a1d0713345c1301ac1143cc9d2f26e6f8bfa3141a93782147393"
+  },
+  "approved": true
+}

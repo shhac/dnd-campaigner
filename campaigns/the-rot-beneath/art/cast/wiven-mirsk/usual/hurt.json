@@ -1,0 +1,27 @@
+{
+  "who": "wiven-mirsk",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Face crumpled like paper, eyes shut, gappy teeth bared in a hiss; hanging his weight on the stick, left glove clamped to the small of his back, one shoulder dropped.",
+  "shows": {
+    "kind": "human man",
+    "age": "sixties",
+    "build": "small and wiry",
+    "hair": "sparse white tufts, short white beard",
+    "skin": "creased, parchment-yellow",
+    "clothes": "flaring tarred brown canvas coat with a shoulder cape, waders, black gauntlets",
+    "carrying": "a hooked wooden stick and a coil of rope",
+    "marks": "most of his left ear is missing; two missing teeth; a permanent squint"
+  },
+  "head": {
+    "x": 0.453,
+    "top": 0.046
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/wiven-mirsk.md",
+    "sha256": "7ee0d7b478ced2d6922f8d0c0cda4527ccd409ad8bdd0f39df07c5d1bab5ed28"
+  },
+  "approved": true
+}

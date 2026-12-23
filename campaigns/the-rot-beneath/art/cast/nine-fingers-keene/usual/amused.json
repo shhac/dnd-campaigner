@@ -1,0 +1,27 @@
+{
+  "who": "nine-fingers-keene",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "A slow closed smile spreading at one side, eyes half shut and gleaming, head tipped; a low private chuckle, left hand resting on the waistcoat as before, right hand turned up.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late forties",
+    "build": "short and compact, a little soft",
+    "hair": "long black locs streaked grey, knotted back",
+    "skin": "dark brown, weathered",
+    "clothes": "long open forest-green coat, dark brocade waistcoat, cream shirt",
+    "carrying": "nothing",
+    "marks": "her left hand has only a thumb, the four fingers long gone"
+  },
+  "head": {
+    "x": 0.487,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/nine-fingers-keene.md",
+    "sha256": "02a12d75fd995fbff64006d1caa029fdb05a7a4d1d02a963e1e5d9203be3d56e"
+  },
+  "approved": true
+}

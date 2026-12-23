@@ -1,0 +1,27 @@
+{
+  "who": "lieutenant-moira-ashford",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Head snapped round to face the viewer, eyes wide, brows high, lips parted; left hand clamped by reflex on the sword hilt, case slipping under her elbow.",
+  "shows": {
+    "kind": "human woman",
+    "age": "mid thirties",
+    "build": "tall, broad-shouldered, muscular",
+    "hair": "brown, close-cropped, greying at the temples",
+    "skin": "sun-darkened",
+    "clothes": "faded brick-red tabard edged in black over chain mail, black chest strap",
+    "carrying": "a sword and a closed leather document case",
+    "marks": "a thin old scar along her jawline"
+  },
+  "head": {
+    "x": 0.517,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/lieutenant-moira-ashford.md",
+    "sha256": "fbc17b38909358e65e99f8a789f040c9b12cc33821b37c0061f6a325345a789e"
+  },
+  "approved": true
+}

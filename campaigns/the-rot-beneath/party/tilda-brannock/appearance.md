@@ -1,6 +1,6 @@
 # Tilda Brannock
 
-A human woman in chain mail, with a longsword, two handaxes and a shield. The shield bears no insignia: whatever emblem it once carried has been scraped off.
+A human woman in chain mail over a thick ochre-yellow quilted coat, with a longsword, two handaxes and a shield. The shield bears no insignia: whatever emblem it once carried has been scraped off.
 
 She carries herself like a soldier and stands like one, stepping forward rather than back when there's trouble.
 

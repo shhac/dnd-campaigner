@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A heavyset man running to fat, with thinning red hair and a face that was probably handsome before drink and stress bloated it. His uniform is expensive - too expensive for his rank - and he wears gold rings on three fingers. His eyes are bloodshot and he sweats more than the weather warrants. He looks like a man who hasn't slept well in months.
+A heavyset man running to fat, with thinning red hair and a face that was probably handsome before drink and stress bloated it. His uniform is crimson velvet with a fur collar - too expensive for his rank - and he wears gold rings on three fingers. His eyes are bloodshot and he sweats more than the weather warrants. He looks like a man who hasn't slept well in months.
 
 ## Personality
 

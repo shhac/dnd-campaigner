@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A wiry old man with a permanent squint from decades in dark tunnels and skin the color of old parchment. He's missing two teeth and most of his left ear (rats, he says, but he's lying - it was a knife fight). His clothes are practical and waterproof, stained with things best not examined. He moves through the sewers like water through pipes - naturally, without thought.
+A wiry old man with a permanent squint from decades in dark tunnels and skin the color of old parchment. He's missing two teeth and most of his left ear (rats, he says, but he's lying - it was a knife fight). His clothes are practical and waterproof - a stiff tarred brown coat over waders - and stained with things best not examined. He moves through the sewers like water through pipes - naturally, without thought.
 
 ## Personality
 

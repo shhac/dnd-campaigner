@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A gaunt man who might have been vital once, now seemingly hollowed himself - though he insists he's more full than he ever was. His skin is pale grey, stretched tight over sharp bones. His eyes are the strangest thing: not empty like the hollowed, but somehow too deep, as if there's more darkness behind them than a skull should hold. He wears grey robes that were once a priest's vestments, all holy symbols removed, and his voice echoes slightly even in small rooms.
+A gaunt man who might have been vital once, now seemingly hollowed himself - though he insists he's more full than he ever was. His skin is pale grey, stretched tight over sharp bones. His eyes are the strangest thing: not empty like the hollowed, but somehow too deep, as if there's more darkness behind them than a skull should hold. He wears charcoal-grey robes that were once a priest's vestments, all holy symbols removed, and his voice echoes slightly even in small rooms.
 
 ## Personality
 

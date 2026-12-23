@@ -1,0 +1,27 @@
+{
+  "who": "aldric-portyr",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Shocked and affronted by pain: eyes screwed up, mouth stretched and trembling, head turned away; right hand clutching his left forearm, back bent, glass shaking at an angle.",
+  "shows": {
+    "kind": "human man",
+    "age": "late twenties",
+    "build": "tall and slim",
+    "hair": "wavy dark brown, carefully styled",
+    "skin": "pale",
+    "clothes": "tailored rose-pink silk coat with gold embroidery, white neckcloth, purple sash",
+    "carrying": "a glass of golden wine",
+    "marks": "none; manicured hands and a smile that never reaches his eyes"
+  },
+  "head": {
+    "x": 0.444,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/aldric-portyr.md",
+    "sha256": "25921cd34fd964a41a17d0cb04bbdadb85450c941287c5623582151c224ef260"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "tilda-brannock",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "square and planted, shield at hip, hand on sword pommel",
+  "shows": {
+    "kind": "human woman",
+    "age": "mid-twenties",
+    "build": "sturdy and broad-shouldered",
+    "hair": "straw-blonde braid pinned round her head",
+    "skin": "fair and freckled",
+    "clothes": "thick ochre-yellow quilted coat under a chain mail shirt, wide tan belt",
+    "carrying": "a longsword, two handaxes and a round shield",
+    "marks": "the middle of her shield is scraped to bare metal"
+  },
+  "head": {
+    "x": 0.47,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/tilda-brannock/appearance.md",
+    "sha256": "ce4a0585a941d5dc9c5380efa1191f3a4883e73430d627afdf92ce137ad4b845"
+  },
+  "approved": true
+}

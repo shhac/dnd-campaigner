@@ -1,6 +1,6 @@
 # Seraphine Duskhollow
 
-A half-elf woman in chain mail, with a shield and a mace. Where cloth shows, it is grey and silver. Around her neck hangs an amulet in the shape of a skeletal arm holding a set of scales, the holy symbol of Kelemvor, Lord of the Dead.
+A tall, fair-skinned half-elf woman with long, waving black hair, in chain mail, with a shield and a mace. Over the mail hangs a long surcoat of pale silver-grey, with a short grey mantle at her shoulders. Around her neck hangs an amulet in the shape of a skeletal arm holding a set of scales, the holy symbol of Kelemvor, Lord of the Dead.
 
 She is serious and very calm, and does not seem to hurry for anything.
 

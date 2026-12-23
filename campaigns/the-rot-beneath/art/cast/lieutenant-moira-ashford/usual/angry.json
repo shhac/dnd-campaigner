@@ -1,0 +1,27 @@
+{
+  "who": "lieutenant-moira-ashford",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Mouth open on a sworn word, brows slammed down, scarred jaw tight, eyes blazing; leaning in, the leather case pulled out and gripped in front of her in her right fist.",
+  "shows": {
+    "kind": "human woman",
+    "age": "mid thirties",
+    "build": "tall, broad-shouldered, muscular",
+    "hair": "brown, close-cropped, greying at the temples",
+    "skin": "sun-darkened",
+    "clothes": "faded brick-red tabard edged in black over chain mail, black chest strap",
+    "carrying": "a sword and a closed leather document case",
+    "marks": "a thin old scar along her jawline"
+  },
+  "head": {
+    "x": 0.512,
+    "top": 0.041
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/lieutenant-moira-ashford.md",
+    "sha256": "fbc17b38909358e65e99f8a789f040c9b12cc33821b37c0061f6a325345a789e"
+  },
+  "approved": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "The Blushing Mermaid",
+  "called": [
+    "the Mermaid",
+    "the tavern",
+    "the taproom",
+    "the common room",
+    "the bar"
+  ],
+  "lights": [
+    "night",
+    "day"
+  ],
+  "shows": "The taproom of an old dockside tavern: a low ceiling of heavy beams black with decades of smoke, a long bar on the left polished to a shine, plain bottles and barrels behind it. Scarred, mismatched tables and stools pushed to the sides, a small smoky hearth at the back, narrow leaded windows on the right. Tall curtained booths fade into the gloom at the rear. Wide bare floorboards in front.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

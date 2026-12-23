@@ -1,0 +1,19 @@
+{
+  "name": "Vendrath Warehouse",
+  "called": [
+    "the warehouse",
+    "District 7",
+    "Vendrath's warehouse",
+    "the storage floor"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "The ground floor of a big stone-and-timber dockside warehouse, three storeys high inside, with massive posts and a loading hoist hanging from the rafters. Crates, sacks and barrels stand in rows along both walls; a few have split open and spilled dull grey dust. Patches of grey-green mould creep up the stone in the corners. High small windows caked with grime, big closed doors at the far end, a wide empty plank floor.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

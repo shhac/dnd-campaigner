@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A broad-shouldered woman with sun-darkened skin and close-cropped brown hair starting to show grey at the temples. She has the build of someone who trained with sword and shield and still drills regularly. A scar runs along her jawline from a street fight years ago. Her uniform is always clean but worn at the edges - she can't afford a new one on her salary, and she won't take bribes for one.
+A broad-shouldered woman with sun-darkened skin and close-cropped brown hair starting to show grey at the temples. She has the build of someone who trained with sword and shield and still drills regularly. A scar runs along her jawline from a street fight years ago. Her uniform, a faded red tabard over chain mail, is always clean but worn at the edges - she can't afford a new one on her salary, and she won't take bribes for one.
 
 ## Personality
 

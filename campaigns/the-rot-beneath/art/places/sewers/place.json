@@ -1,0 +1,21 @@
+{
+  "name": "The Sewers",
+  "called": [
+    "the tunnels",
+    "underground",
+    "the drains",
+    "below the city",
+    "the Guild tunnels"
+  ],
+  "lights": [
+    "day",
+    "night",
+    "flooded"
+  ],
+  "shows": "A broad, ancient sewer tunnel of mossy brick and older stone, its round vault receding straight into darkness. A slow channel of black water runs along the left side, a wide, damp stone walkway on the right and across the foreground. Smaller arched openings lead off either side, iron rungs climb to a street grate high above, and water drips from the vault. Worn stone, simple shapes, nothing else on the path.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

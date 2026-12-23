@@ -89,7 +89,7 @@
 
 ### Pack Contents
 - Burglar's pack (backpack, bag of 1,000 ball bearings, 10 ft of string, bell, 5 candles, crowbar, hammer, 10 pitons, hooded lantern, 2 flasks of oil, 5 days rations, tinderbox, waterskin, 50 ft hempen rope)
-- Dark common clothes with hood
+- A dull teal dockhand's jacket with a hood, and dark trousers
 - Playing cards (marked - old habit)
 
 ### Currency

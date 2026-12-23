@@ -1,0 +1,27 @@
+{
+  "who": "lysara-vendrath",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Gaze lowered to the gloves held in both hands, brows drawn up, mouth tight at the corners as she holds her face in order; shoulders for once not straight.",
+  "shows": {
+    "kind": "human woman",
+    "age": "early forties",
+    "build": "lean and upright",
+    "hair": "iron-grey, cropped short",
+    "skin": "fair, lightly weathered",
+    "clothes": "fitted navy-blue double-breasted coat with silver buttons, white shirt, slate trousers",
+    "carrying": "a pair of worn leather work gloves",
+    "marks": "a silver ring on her right hand; callused hands"
+  },
+  "head": {
+    "x": 0.526,
+    "top": 0.04
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/lysara-vendrath.md",
+    "sha256": "a55828e63c986ad5278f81254663f6ccecd22e2992eefd8692ab84e63bc75183"
+  },
+  "approved": true
+}

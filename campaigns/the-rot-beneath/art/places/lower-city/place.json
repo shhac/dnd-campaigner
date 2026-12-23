@@ -1,0 +1,21 @@
+{
+  "name": "The Lower City",
+  "called": [
+    "the streets",
+    "an alley",
+    "the docks",
+    "the marketplace",
+    "outside the Mermaid",
+    "outside the warehouse"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A cramped, crooked street in an old port city, running downhill to the harbour. Tall, leaning timber-and-plaster houses crowd in on both sides until their upper windows nearly touch, washing strung between them. Shuttered stalls and a handcart stand against the walls, smoke rises from crooked chimneys, and ships' masts and grey water show in the gap at the end. Broad wet cobbles fill the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

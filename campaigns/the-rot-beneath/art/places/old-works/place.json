@@ -1,0 +1,19 @@
+{
+  "name": "The Old Works",
+  "called": [
+    "the old tunnels",
+    "the ancient tunnels",
+    "the deep tunnels",
+    "the lower tunnels"
+  ],
+  "lights": [
+    "lit",
+    "dim"
+  ],
+  "shows": "A much older underground hall, deep below the brick drains: huge, squared stone blocks, thick plain pillars worn smooth, part of the roof fallen in a rubble slope on the right where raw cave rock shows. Tall, dark doorways stand open at the back. The walls are bare and weathered, with no carving that can be made out. Dust lies over a wide, level floor of cracked slabs, open and empty in front.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A handsome young man with the polished look of old money - perfectly tailored clothes, manicured hands, carefully styled dark hair. He cultivates an air of elegant boredom, as if everything and everyone is slightly beneath his notice. But there's something wrong with his smile: it never quite reaches his eyes, which have a flat, hungry quality that observant people find unsettling.
+A handsome young man with the polished look of old money - a perfectly tailored coat of rose-pink silk, manicured hands, carefully styled dark hair. He cultivates an air of elegant boredom, as if everything and everyone is slightly beneath his notice. But there's something wrong with his smile: it never quite reaches his eyes, which have a flat, hungry quality that observant people find unsettling.
 
 ## Personality
 

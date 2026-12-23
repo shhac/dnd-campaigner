@@ -1,0 +1,19 @@
+{
+  "name": "The Shrine of Suffering",
+  "called": [
+    "the shrine",
+    "the temple of Ilmater",
+    "the sick ward",
+    "the infirmary"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A small, poor stone temple turned into a sick ward. Two rows of narrow empty cots with folded grey-white blankets run along the side walls toward a simple bare stone altar with a few candles. Thin pointed windows of clear glass, plain round arches, clay water jugs and clean linen on a bench. Patched plaster, scrubbed and orderly. A broad clear aisle of worn flagstones comes toward the viewer.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

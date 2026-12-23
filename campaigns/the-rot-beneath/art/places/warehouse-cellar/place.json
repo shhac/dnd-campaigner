@@ -1,0 +1,18 @@
+{
+  "name": "The Warehouse Cellar",
+  "called": [
+    "the cellar of the warehouse",
+    "below the warehouse",
+    "the storage cellar"
+  ],
+  "lights": [
+    "lit",
+    "dark"
+  ],
+  "shows": "A long, low storage cellar with a barrel-vaulted ceiling of old damp stone, held on squat pillars down each side. Dusty barrels, coiled rope and empty crates are stacked against the side walls; a steep wooden stair comes down on the left. Patches of grey-green mould on the lower stones. The far end is simply deep, plain shadow. Bare, uneven flagstones in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

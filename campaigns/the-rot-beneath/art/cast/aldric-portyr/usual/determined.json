@@ -1,0 +1,27 @@
+{
+  "who": "aldric-portyr",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Pose dropped: standing straight and square, head lowered, eyes fixed on the viewer from under level brows, lips closed; right hand held out palm up in invitation, glass still.",
+  "shows": {
+    "kind": "human man",
+    "age": "late twenties",
+    "build": "tall and slim",
+    "hair": "wavy dark brown, carefully styled",
+    "skin": "pale",
+    "clothes": "tailored rose-pink silk coat with gold embroidery, white neckcloth, purple sash",
+    "carrying": "a glass of golden wine",
+    "marks": "none; manicured hands and a smile that never reaches his eyes"
+  },
+  "head": {
+    "x": 0.497,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/aldric-portyr.md",
+    "sha256": "25921cd34fd964a41a17d0cb04bbdadb85450c941287c5623582151c224ef260"
+  },
+  "approved": true
+}

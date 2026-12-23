@@ -1,0 +1,27 @@
+{
+  "who": "veris-mourncrow",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "stooped, one open palm offered, head inclined kindly",
+  "shows": {
+    "kind": "human man",
+    "age": "fifties",
+    "build": "tall, gaunt and stooped",
+    "hair": "bald on top, thin white at the sides",
+    "skin": "pale grey, tight over the bones",
+    "clothes": "long loose charcoal-grey robe with wide sleeves, cut like a priest's vestment, no ornament",
+    "carrying": "nothing",
+    "marks": "very dark, strangely deep eyes"
+  },
+  "head": {
+    "x": 0.421,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/veris-mourncrow.md",
+    "sha256": "4ded4e52783ede8a0ceefafb9473edf82c993326f20551b76e7af3a1195e6f01"
+  },
+  "approved": true
+}

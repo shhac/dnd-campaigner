@@ -1,0 +1,20 @@
+{
+  "name": "The Flaming Fist Barracks",
+  "called": [
+    "the barracks",
+    "the precinct",
+    "Lieutenant Ashford's office",
+    "Sergeant Thane's office",
+    "the guardhouse"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A plain duty office in a stone soldiers' barracks: whitewashed walls gone grey, a heavy oak desk pushed far back under tall stacks of tied paper, shelves of bundled files behind it. A rack of spears and plain round shields on the left, a dull red cloth hanging beside the door on the right, a barred window looking on a drill yard. A bare, scuffed floor in front.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

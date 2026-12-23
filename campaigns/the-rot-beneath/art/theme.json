@@ -1,0 +1,19 @@
+{
+  "sky": "#1b2a33",
+  "ground": "#c7c23c",
+  "ink": "#0e1316",
+  "paper": "#f0eedd",
+  "hush": "#38253f",
+  "slant": 1,
+  "ragged": 0.6,
+  "movement": 0.45,
+  "dots": 0.6,
+  "heading": "typewriter",
+  "reading": "serif",
+  "people": {
+    "corwin-voss": "#2ec9bd",
+    "gideon-harrowmoor": "#cc86ee",
+    "seraphine-duskhollow": "#b8cdf0",
+    "tilda-brannock": "#ffb02e"
+  }
+}

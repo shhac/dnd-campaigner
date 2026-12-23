@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A compact woman with a fighter's build gone slightly soft, dark skin weathered by years of hard living. Her left hand is missing four fingers - only the thumb remains - the result of a punishment that failed to break her and instead made her legend. She dresses well but practically, favoring dark colors that don't show stains. Her eyes are her most striking feature: patient and calculating, like a cat watching a mouse hole.
+A compact woman with a fighter's build gone slightly soft, dark skin weathered by years of hard living. Her left hand is missing four fingers - only the thumb remains - the result of a punishment that failed to break her and instead made her legend. She dresses well but practically, favoring dark colors that don't show stains: a long coat of deep forest green over a brocade waistcoat. Her eyes are her most striking feature: patient and calculating, like a cat watching a mouse hole.
 
 ## Personality
 
