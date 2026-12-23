@@ -44,7 +44,7 @@ function message() {
   if (live.over && shown() === lines.length - 1) return 'That’s all of it, for now.'
   if (who) return `${who === 'gm' ? 'The Game Master' : world().people.get(who)?.name || 'Someone'} is thinking`
   if (live.held && speed === 'wait' && !finished()) return 'Press ▶ when you’re ready.'
-  if (waiting()) return 'Click anywhere to hear the sound.'
+  if (waiting()) return `${matchMedia('(pointer:coarse)').matches ? 'Tap' : 'Click'} anywhere to hear the sound.`
   return ''
 }
 

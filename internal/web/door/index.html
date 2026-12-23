@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Campaigner</title>
+<link rel="stylesheet" href="door/door.css">
+<script type="module" src="door/door.js"></script>
+</head>
+<body>
+<form>
+ <h1>Who goes there?</h1>
+ <label for="pin">Type the PIN shown where the game was started.</label>
+ <input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required autofocus>
+ <button>Come in</button>
+ <p role="alert"></p>
+</form>
+</body>
+</html>

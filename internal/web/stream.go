@@ -14,6 +14,7 @@ import (
 
 // hello is the first thing an open page is sent.
 type hello struct {
+	Run     string   `json:"run"`
 	Page    string   `json:"page"`
 	Title   string   `json:"title"`
 	Scenes  int      `json:"scenes"`
@@ -105,7 +106,7 @@ func (s *Server) events(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) greeting(p *page, moment int, lines []Line, now live) hello {
-	h := hello{Page: p.id, Title: s.Campaign.Title, Scenes: s.Scenes, Style: s.Theme.Style, Private: p.view.secrets(),
+	h := hello{Run: s.run, Page: p.id, Title: s.Campaign.Title, Scenes: s.Scenes, Style: s.Theme.Style, Private: p.view.secrets(),
 		Eyes: s.eyes(), At: upTo(lines, moment), Lines: lines, Live: now}
 	if !p.view.everyone() {
 		h.As = s.look.handle(p.view.As)

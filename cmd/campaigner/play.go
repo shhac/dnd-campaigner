@@ -26,7 +26,7 @@ type choices struct {
 	settings game.Settings
 	own      map[string]string
 	reveal   bool
-	web      bool
+	view     viewing
 }
 
 func (c *choices) flags(cmd *cobra.Command) {
@@ -40,7 +40,7 @@ func (c *choices) flags(cmd *cobra.Command) {
 	f.StringVar(&c.settings.NPCs, "npcs", d.NPCs, "who plays everyone else in the world, as engine:model")
 	f.StringToStringVar(&c.own, "model", nil, "who plays one person, as NAME=engine:model, for someone in party/ or cast/")
 	f.BoolVar(&c.reveal, "reveal", false, "also show journals, private rolls and the Game Master's notes")
-	f.BoolVar(&c.web, "web", false, "show the game in your browser, where it waits for you to read")
+	c.view.flags(cmd, "show the game in your browser, where it waits for you to read")
 }
 
 // over applies what was set on the command line to a saved game's settings, so
@@ -222,14 +222,14 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 		Status: status(play),
 	}
 	ctx := cmd.Context()
-	if !c.web {
+	if !c.view.inBrowser() {
 		return stopped(table.New(config).Play(ctx), g)
 	}
-	page, err := openPage(cmd, web.Config{Campaign: design, Scenes: g.Settings.Beats, Events: log.Events, Private: c.reveal})
+	page, closePage, err := openPage(cmd, web.Config{Campaign: design, Scenes: g.Settings.Beats, Events: log.Events, Private: c.reveal}, c.view)
 	if err != nil {
 		return err
 	}
-	defer page.Close()
+	defer closePage()
 	// The game runs ahead of whoever is reading the page, so none of it is
 	// printed here.
 	log.Recorded, config.Hold, config.Thinking = page.Recorded, page.Hold, page.Thinking

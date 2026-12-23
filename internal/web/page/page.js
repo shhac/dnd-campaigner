@@ -30,6 +30,7 @@ function carryOn() {
   clearTimeout(timer)
   drawThinking()
   status()
+  light(!now.live.paused && !now.lost && !document.hidden && !(now.live.over && finished()))
   if (now.live.paused || now.speed === 'wait' || now.lost || finished() || document.hidden) return
   timer = setTimeout(onward, dwell(current()))
 }
@@ -38,6 +39,17 @@ function dwell(l) {
   if (l.roll) return 3800
   if (isPlate(l)) return 2200
   return 1100 + (wordsShown(l) / perMinute[now.speed]) * 60000
+}
+
+// light keeps a phone from locking itself while the story reads itself out, or
+// while the next turn is prepared. A paused one may sleep.
+let lamp
+function light(on) {
+  if (!navigator.wakeLock || on === !!lamp) return
+  if (!on) { lamp.then(l => l?.release()); lamp = null; return }
+  const lit = lamp = navigator.wakeLock.request('screen').catch(() => null)
+  const out = () => { if (lamp === lit) lamp = null }
+  lit.then(l => l ? l.addEventListener('release', out) : out())
 }
 
 // ---- moving through it ----
@@ -94,6 +106,7 @@ function open(as, secrets) {
   opened.addEventListener('hello', e => {
     before?.close()
     const game = JSON.parse(e.data)
+    if (now.game && now.game.run !== game.run) return location.reload() // another game is on at this address
     now.game = game; now.live = game.live; now.lines = game.lines; now.lost = false
     if (!again) now.at = game.at
     now.at = Math.min(now.at, now.lines.length)
@@ -125,7 +138,17 @@ function open(as, secrets) {
     if (opened !== source) return
     now.lost = true
     carryOn()
+    if (opened.readyState === EventSource.CLOSED) setTimeout(() => opened === source && find(as), 3000)
   }
+}
+
+// find looks for a game that the browser has given up on, as it does when a
+// proxy answers for it.
+async function find(as) {
+  const [status, run] = await fetch('run').then(async r => [r.status, await r.text()], () => [0, ''])
+  if (status === 401 || (status === 200 && run !== now.game?.run)) return location.reload()
+  if (status === 200) return open(as, now.game.private)
+  setTimeout(find, 3000, as)
 }
 
 function dress() {

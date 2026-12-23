@@ -1,6 +1,6 @@
-// Package web shows a game in a browser on this computer, to somebody watching
-// the whole table or looking through one character's eyes, and keeps the game
-// from running ahead of them.
+// Package web shows a game in a browser, to somebody watching the whole table or
+// looking through one character's eyes, and keeps the game from running ahead of
+// them. It answers this computer, and the owner's Tailscale network if shared.
 package web
 
 import (
@@ -13,6 +13,7 @@ import (
 	"mime"
 	"net"
 	"net/http"
+	"sync/atomic"
 	"time"
 
 	"github.com/shhac/dnd-campaigner/internal/art"
@@ -20,7 +21,7 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
-//go:embed page
+//go:embed page door
 var files embed.FS
 
 // Config is a game to show.
@@ -44,10 +45,12 @@ type Server struct {
 	pace  *pace
 	token string
 	host  string
+	run   string // tells an open page that this isn't the game it was showing
+	door  atomic.Pointer[door]
 	http  *http.Server
 }
 
-// Start serves the page on this computer only, until Close.
+// Start serves the page on this computer only, until Close or unless Share.
 func Start(c Config) (*Server, error) {
 	listener, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
@@ -57,7 +60,7 @@ func Start(c Config) (*Server, error) {
 	if c.Finished {
 		already = 0
 	}
-	s := &Server{Config: c, look: newLook(c.Campaign, c.Theme, c.Gallery), pace: newPace(already), token: rand.Text(), host: listener.Addr().String()}
+	s := &Server{Config: c, look: newLook(c.Campaign, c.Theme, c.Gallery), pace: newPace(already), token: rand.Text(), run: rand.Text(), host: listener.Addr().String()}
 	s.pace.Over = c.Finished
 	s.http = &http.Server{Handler: s.handler(), ReadHeaderTimeout: 10 * time.Second}
 	go s.http.Serve(listener) // it ends when the server is closed
@@ -67,6 +70,9 @@ func Start(c Config) (*Server, error) {
 // URL is where to open the page. Whoever has it can see the game, so it is
 // different each time.
 func (s *Server) URL() string { return "http://" + s.host + "/" + s.token + "/" }
+
+// Address is where on this computer it listens.
+func (s *Server) Address() string { return s.host }
 
 func (s *Server) Close() { _ = s.http.Close() }
 
@@ -86,20 +92,33 @@ func (s *Server) Over() { s.pace.change(func() { s.pace.Over, s.pace.Thinking = 
 func (s *Server) handler() http.Handler {
 	assets, _ := fs.Sub(files, "page") // the folder is built in
 	mux := http.NewServeMux()
-	root := "/" + s.token + "/"
-	mux.Handle("GET "+root, http.StripPrefix(root, http.FileServerFS(assets)))
-	mux.HandleFunc("GET "+root+"events", s.events)
-	mux.HandleFunc("GET "+root+"art/{page}/{person}/{mood}", s.picture)
-	mux.HandleFunc("GET "+root+"place/{page}/{picture}", s.backdrop)
-	mux.HandleFunc("POST "+root+"read", s.reading)
-	mux.HandleFunc("POST "+root+"pace", s.pacing)
+	mux.Handle("GET /", http.FileServerFS(assets))
+	mux.HandleFunc("GET /run", s.running)
+	mux.HandleFunc("GET /events", s.events)
+	mux.HandleFunc("GET /art/{page}/{person}/{mood}", s.picture)
+	mux.HandleFunc("GET /place/{page}/{picture}", s.backdrop)
+	mux.HandleFunc("POST /read", s.reading)
+	mux.HandleFunc("POST /pace", s.pacing)
 	return s.guard(mux)
 }
 
+// entrance is the way in at the address a browser asked for, and the origin a
+// page there has. On this computer that is a token nobody could guess, and over
+// Tailscale it is who they are.
+func (s *Server) entrance(host string, inside http.Handler) (way http.Handler, origin string) {
+	if host == s.host {
+		return http.StripPrefix("/"+s.token, inside), "http://" + host
+	}
+	if d := s.door.Load(); d != nil && host == d.host {
+		return d.admit(inside), "https://" + host
+	}
+	return nil, ""
+}
+
 // guard turns away anything but this page. A website open in the same browser can
-// send requests to this computer, so the address has to be exact, the token in
-// it unguessable, and anything that changes the game sent by the page itself.
-func (s *Server) guard(next http.Handler) http.Handler {
+// send requests here as the owner, so the address has to be exact, and anything
+// but arriving has to come from the page itself.
+func (s *Server) guard(inside http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		h := w.Header()
 		h.Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
@@ -107,21 +126,36 @@ func (s *Server) guard(next http.Handler) http.Handler {
 		h.Set("Referrer-Policy", "no-referrer")
 		h.Set("Cache-Control", "no-store")
 		h.Set("Cross-Origin-Resource-Policy", "same-origin")
-		if r.Host != s.host {
-			http.Error(w, "This page is only for this computer.", http.StatusForbidden)
+		way, origin := s.entrance(r.Host, inside)
+		if way == nil {
+			http.Error(w, "This page isn't at that address.", http.StatusForbidden)
+			return
+		}
+		if elsewhere(r) {
+			http.Error(w, "Only the page itself can ask for that.", http.StatusForbidden)
 			return
 		}
 		if r.Method == http.MethodPost {
 			kind, _, _ := mime.ParseMediaType(r.Header.Get("Content-Type"))
-			if r.Header.Get("Origin") != "http://"+s.host || kind != "application/json" {
+			if r.Header.Get("Origin") != origin || kind != "application/json" {
 				http.Error(w, "Only the page itself can do that.", http.StatusForbidden)
 				return
 			}
 			r.Body = http.MaxBytesReader(w, r.Body, 4<<10)
 		}
-		next.ServeHTTP(w, r)
+		way.ServeHTTP(w, r)
 	})
 }
+
+// elsewhere is whether a browser says another website's page is asking, other
+// than by a link to here.
+func elsewhere(r *http.Request) bool {
+	site := r.Header.Get("Sec-Fetch-Site")
+	return site != "" && site != "same-origin" && site != "none" && r.Header.Get("Sec-Fetch-Mode") != "navigate"
+}
+
+// running tells a page that lost the game whether the same one is back.
+func (s *Server) running(w http.ResponseWriter, _ *http.Request) { fmt.Fprint(w, s.run) }
 
 // picture gives a page a picture of somebody its viewer has met.
 func (s *Server) picture(w http.ResponseWriter, r *http.Request) {

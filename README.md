@@ -49,6 +49,20 @@ Dice, speech, whispers, comings and goings and the end of a scene each have a so
 
 Every campaign here has pictures: faces change with how people feel, and the Game Master chooses the place shown behind them, by day or by night.
 
+### On your phone
+
+With `--tailscale`, the game is also at an address that your other devices can open from anywhere, over your private [Tailscale](https://tailscale.com) network. It is never on the public internet.
+
+```
+bin/campaigner play the-ember-tithe --tailscale
+```
+
+This computer needs Tailscale running, with [HTTPS turned on](https://tailscale.com/kb/1153/enabling-https) for your network, and it has to stay awake. On a Mac, put `caffeinate -i` in front of the command.
+
+Devices signed in to Tailscale as you go straight in. Anybody else on your network needs the PIN printed when the game starts, which is new each time. The address stays the same from one game to the next, so it's worth a bookmark. If something else uses port 8443, choose another with `--tailscale-port`.
+
+`continue` and `show` take `--tailscale` too.
+
 ### In the terminal
 
 Each block says who it came from and who noticed. Speech is in quotes and actions are in italics. Each party member has a colour, and everyone outside the party shares another.

@@ -14,7 +14,8 @@ import (
 )
 
 func showCommand() *cobra.Command {
-	var reveal, page bool
+	var reveal bool
+	var view viewing
 	var as string
 	cmd := &cobra.Command{
 		Use:   "show [GAME]",
@@ -33,15 +34,15 @@ func showCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if page && as != "" {
+			if view.inBrowser() && as != "" {
 				return errors.New("choose whose eyes to look through on the page itself, not with --as")
 			}
-			if page {
-				server, err := openPage(cmd, web.Config{Campaign: design, Scenes: g.Settings.Beats, Events: func() []game.Event { return events }, Finished: true, Private: reveal})
+			if view.inBrowser() {
+				_, closePage, err := openPage(cmd, web.Config{Campaign: design, Scenes: g.Settings.Beats, Events: func() []game.Event { return events }, Finished: true, Private: reveal}, view)
 				if err != nil {
 					return err
 				}
-				defer server.Close()
+				defer closePage()
 				<-cmd.Context().Done()
 				return nil
 			}
@@ -61,7 +62,7 @@ func showCommand() *cobra.Command {
 		},
 	}
 	cmd.Flags().BoolVar(&reveal, "reveal", false, "also show journals, private rolls and the Game Master's notes")
-	cmd.Flags().BoolVar(&page, "web", false, "play it back in your browser")
+	view.flags(cmd, "play it back in your browser")
 	cmd.Flags().StringVar(&as, "as", "", "show only what this character knows of, private parts included")
 	return cmd
 }
