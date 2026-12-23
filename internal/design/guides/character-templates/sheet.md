@@ -30,8 +30,6 @@
 | **Initiative** | {Mod} |
 | **Proficiency Bonus** | +{PB} |
 
-> Note: Proficiency bonus is +2 at levels 1-4, +3 at 5-8, +4 at 9-12, +5 at 13-16, +6 at 17-20
-
 **Death Saves**: Successes [ ][ ][ ] | Failures [ ][ ][ ]
 
 ### Saving Throws
@@ -46,11 +44,11 @@
 ## Skills
 
 **Proficient** (add proficiency bonus +{PB}):
-- {Skill 1} ({Ability})
-- {Skill 2} ({Ability})
+- {Skill 1} ({ABILITY}) +{total bonus}
+- {Skill 2} ({ABILITY}) +{total bonus}
 
 **Expertise** (double proficiency):
-- {Skill if any}
+- {Skill, listed again} ({ABILITY}) +{total bonus}
 
 ## Languages
 - {Language 1}
@@ -69,7 +67,7 @@
 ### Background Feature
 - **{Feature Name}**: {Description}
 
-## Spellcasting (if applicable)
+## Spellcasting
 
 **Spellcasting Ability**: {Ability}
 **Spell Save DC**: {DC}

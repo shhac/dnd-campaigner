@@ -47,6 +47,6 @@ func root() *cobra.Command {
 		SilenceErrors: true,
 	}
 	c.PersistentFlags().String("campaigns", "campaigns", "the folder campaigns are in")
-	c.AddCommand(playCommand(), continueCommand(), gamesCommand(), showCommand(), checkCommand(), doctorCommand())
+	c.AddCommand(playCommand(), continueCommand(), gamesCommand(), showCommand(), checkCommand(), doctorCommand(), newCommand())
 	return c
 }
