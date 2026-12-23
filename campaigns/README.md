@@ -44,5 +44,5 @@ Make new ones with `/new-campaign` and `/new-character`.
 | The Ember Tithe | 9, usually 3 to 5 at once | Dark romance horror among the survivors of a conquered kingdom. Mature themes |
 | The Gilded Accord | 4 | Rival factions' operatives share one murder investigation and a thirty-day clock |
 | The Rot Beneath | 4 | Goods and people are hollowing out in Baldur's Gate's Lower City |
-| The Starving Reach | 4 | Forty soldiers followed a hum into the tundra and didn't come back. **Not here yet:** still being split; the original is in the archive |
+| The Starving Reach | 4 | Forty soldiers followed a hum into the tundra and didn't come back. |
 | The Vault of Echoes | 4 | Four strangers in debt, one impossible vault, in a city where contracts bind by magic |
