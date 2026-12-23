@@ -1,0 +1,25 @@
+{
+  "who": "10",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Roaring, mouth wide, head tipped back under the great headwrap, a hand flapping in front of her face.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "large, tall, wide-hipped",
+    "hair": "greying black curls under a big headwrap",
+    "skin": "warm reddish brown",
+    "clothes": "pale sky-blue dress and apron, sleeves rolled, high knotted headwrap to match",
+    "carrying": "a wide wicker basket of white linen",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.395,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

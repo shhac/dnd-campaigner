@@ -1,0 +1,25 @@
+{
+  "who": "10",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Basket dumped at her feet, both fists on her hips, chin lowered into her neck, one eyebrow up, a look to stop a street.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "large, tall, wide-hipped",
+    "hair": "greying black curls under a big headwrap",
+    "skin": "warm reddish brown",
+    "clothes": "pale sky-blue dress and apron, sleeves rolled, high knotted headwrap to match",
+    "carrying": "a wide wicker basket of white linen",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.441,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

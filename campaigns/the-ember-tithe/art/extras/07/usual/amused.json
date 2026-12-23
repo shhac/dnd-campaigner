@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Snorting with laughter, nose wrinkled, ponytail flying, brush pressed to her stomach.",
+  "shows": {
+    "kind": "human woman",
+    "age": "young",
+    "build": "small, sturdy, quick",
+    "hair": "straight straw-blonde ponytail",
+    "skin": "light tan, freckled",
+    "clothes": "short raspberry-pink felt jacket with black frogging, charcoal riding breeches, tall boots",
+    "carrying": "a bridle over one shoulder and a grooming brush",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.625,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

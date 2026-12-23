@@ -1,0 +1,27 @@
+{
+  "who": "ossivane",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Chin drawn in, grey brows shot up, eyes wide, the hand with the map stopped halfway.",
+  "shows": {
+    "kind": "human man",
+    "age": "around sixty",
+    "build": "tall, heavy-shouldered, upright",
+    "hair": "iron-grey, combed back, full square beard",
+    "skin": "golden brown, weathered",
+    "clothes": "polished steel breastplate, long deep navy cape from one shoulder, black riding boots, white gloves",
+    "carrying": "a folded map and a sheathed cavalry sword",
+    "marks": "an old scar across the bridge of his nose"
+  },
+  "head": {
+    "x": 0.436,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/ossivane.md",
+    "sha256": "e6f966e4f397518a8a78633339ef43e2ab4ec1503ca23dee6baef3541b7307a3"
+  },
+  "approved": true
+}

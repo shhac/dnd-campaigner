@@ -1,0 +1,27 @@
+{
+  "who": "lavrenne",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Drawn to her full height, eyes flashing, nostrils tight, lips barely parted, the crop gripped in both fists across her skirt.",
+  "shows": {
+    "kind": "human woman",
+    "age": "around thirty",
+    "build": "medium height, very upright",
+    "hair": "black, braided into a high smooth crown",
+    "skin": "rich brown",
+    "clothes": "light rose-pink riding habit with a full skirt, short white fur cape, white gloves",
+    "carrying": "a slim riding crop",
+    "marks": "a stitched thumb on one white glove; small pearl earrings"
+  },
+  "head": {
+    "x": 0.497,
+    "top": 0.03
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/lavrenne.md",
+    "sha256": "a85b97df27dc743f40a4732436e317a07dfea4d498da7a982de98c456f44abfb"
+  },
+  "approved": true
+}

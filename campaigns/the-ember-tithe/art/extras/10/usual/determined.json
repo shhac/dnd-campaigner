@@ -1,0 +1,25 @@
+{
+  "who": "10",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Rolling a sleeve higher over a mighty forearm, lips pressed, nodding once, basket shoved up on the hip.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "large, tall, wide-hipped",
+    "hair": "greying black curls under a big headwrap",
+    "skin": "warm reddish brown",
+    "clothes": "pale sky-blue dress and apron, sleeves rolled, high knotted headwrap to match",
+    "carrying": "a wide wicker basket of white linen",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.443,
+    "top": 0.04
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Face like stone, eyes glittering slits, moustache pulled down, one hand slowly closing round the coil of snares.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "short, solid, bow-legged",
+    "hair": "single black braid, thin black moustache with long ends",
+    "skin": "ruddy golden tan",
+    "clothes": "fringed golden buckskin coat with bone toggles, big round cream fur hat",
+    "carrying": "hare pelts over one shoulder and a coil of snares",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.482,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "brenakho",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "leaning on his short upright spear, both hands on it",
+  "shows": {
+    "kind": "human man",
+    "age": "early sixties",
+    "build": "big, thick-waisted, sloping shoulders",
+    "hair": "bald, long drooping white moustache",
+    "skin": "fair, ruddy, weathered",
+    "clothes": "pale lilac sleeveless surcoat edged in silver-grey over ring mail, black belt",
+    "carrying": "a short plain spear; a steel cap at his belt",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.627,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/brenakho.md",
+    "sha256": "ae04bfad35ebbe9468ae1bb4097e16eb8e84b6838e936f51c6081e6a75c57c7f"
+  },
+  "approved": true
+}

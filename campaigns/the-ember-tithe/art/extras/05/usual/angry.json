@@ -1,0 +1,25 @@
+{
+  "who": "05",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Purple in the face, cheeks blown out, wooden spoon pulled from his belt and brandished at shoulder height, loaf held behind him.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "very stout, short",
+    "hair": "bald crown with a grey fringe, small pointed grey goatee",
+    "skin": "fair, pink, shining",
+    "clothes": "chalk-white double-breasted baker's jacket, tall soft white cap, checked trousers",
+    "carrying": "a round loaf wrapped in a cloth",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.393,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

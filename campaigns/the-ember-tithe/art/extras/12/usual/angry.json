@@ -1,0 +1,25 @@
+{
+  "who": "12",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Stick thumped down, round back straightened, chin wobbling, eyes snapping, one finger pointed at your nose.",
+  "shows": {
+    "kind": "human woman",
+    "age": "old",
+    "build": "short, round-backed, broad-hipped",
+    "hair": "thin silver plait wound flat on her crown",
+    "skin": "pale ivory, age-spotted, rosy cheeks",
+    "clothes": "full deep chocolate-brown dress, enormous white lacy knitted shawl",
+    "carrying": "a short knobbed walking stick and a linen bag",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.524,
+    "top": 0.03
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

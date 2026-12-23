@@ -1,0 +1,25 @@
+{
+  "who": "01",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Ears and cheeks burning, lower jaw stuck out, brows down, axe let hang and one big fist shaken at chest height.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "raw-boned, broad, big hands",
+    "hair": "thick curly ginger, ginger stubble",
+    "skin": "fair, wind-reddened",
+    "clothes": "tomato-red hood and shoulder cape, dark grey belted jerkin",
+    "carrying": "a short axe and a bundle of firewood",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.439,
+    "top": 0.04
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

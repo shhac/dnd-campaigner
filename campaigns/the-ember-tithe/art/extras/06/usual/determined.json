@@ -1,0 +1,25 @@
+{
+  "who": "06",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Cap tugged down, fleece thrown back, belt hitched, the crook held firmly out to one side at waist height to bar the way.",
+  "shows": {
+    "kind": "human man",
+    "age": "old",
+    "build": "tall, stringy",
+    "hair": "long straight white hair, long white beard",
+    "skin": "reddish brown, leathery",
+    "clothes": "long deep indigo felt coat, plaited straw belt, flat round cap, a fleece on one shoulder",
+    "carrying": "a short crook and a wooden pipe",
+    "marks": "one drooping eyelid"
+  },
+  "head": {
+    "x": 0.464,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

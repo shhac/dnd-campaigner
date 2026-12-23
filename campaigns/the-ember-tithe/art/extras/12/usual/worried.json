@@ -1,0 +1,25 @@
+{
+  "who": "12",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Peering up, brows knit, head tilting, the back of her hand held out as if to feel a hot forehead.",
+  "shows": {
+    "kind": "human woman",
+    "age": "old",
+    "build": "short, round-backed, broad-hipped",
+    "hair": "thin silver plait wound flat on her crown",
+    "skin": "pale ivory, age-spotted, rosy cheeks",
+    "clothes": "full deep chocolate-brown dress, enormous white lacy knitted shawl",
+    "carrying": "a short knobbed walking stick and a linen bag",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.475,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

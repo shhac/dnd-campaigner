@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Hat slipping over one eyebrow, eyes truly open for once, both arms unfolded and hanging in the air.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "short, solid, bow-legged",
+    "hair": "single black braid, thin black moustache with long ends",
+    "skin": "ruddy golden tan",
+    "clothes": "fringed golden buckskin coat with bone toggles, big round cream fur hat",
+    "carrying": "hare pelts over one shoulder and a coil of snares",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.472,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

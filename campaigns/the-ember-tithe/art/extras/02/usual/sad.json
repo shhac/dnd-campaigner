@@ -1,0 +1,25 @@
+{
+  "who": "02",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Chin on his chest, eyes squeezed at the corners, lips trembling, helmet held upside down against his stomach.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "wiry, long-necked",
+    "hair": "shaved, dark shadow of stubble",
+    "skin": "sallow olive",
+    "clothes": "soldier's uniform of the Communion, burnt-orange tabard over quilted ash-grey sleeves",
+    "carrying": "a pointed iron helmet and a sheathed short sword",
+    "marks": "joined black eyebrows; large ears"
+  },
+  "head": {
+    "x": 0.553,
+    "top": 0.063
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Standing, doubled over to one side, lips peeled back, eyes shut, both hands clamped to his thigh, weight on the other leg.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "short, solid, bow-legged",
+    "hair": "single black braid, thin black moustache with long ends",
+    "skin": "ruddy golden tan",
+    "clothes": "fringed golden buckskin coat with bone toggles, big round cream fur hat",
+    "carrying": "hare pelts over one shoulder and a coil of snares",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.646,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

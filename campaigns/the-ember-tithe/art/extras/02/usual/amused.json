@@ -1,0 +1,25 @@
+{
+  "who": "02",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Fighting a grin and losing, lips folded in, ears lifted, eyes slid sideways to an unseen friend.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "wiry, long-necked",
+    "hair": "shaved, dark shadow of stubble",
+    "skin": "sallow olive",
+    "clothes": "soldier's uniform of the Communion, burnt-orange tabard over quilted ash-grey sleeves",
+    "carrying": "a pointed iron helmet and a sheathed short sword",
+    "marks": "joined black eyebrows; large ears"
+  },
+  "head": {
+    "x": 0.516,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "gavrinne",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Spectacles flashing, nose lifted, mouth a dash, the pencil jabbed downward like a full stop, elbow clamped on the box.",
+  "shows": {
+    "kind": "human woman",
+    "age": "mid-fifties",
+    "build": "short, narrow, neat",
+    "hair": "dark streaked with silver, centre parting, rolled over each ear",
+    "skin": "light olive",
+    "clothes": "straight buttoned primrose-yellow gown, black sleeve-guards, lilac ribbon at the collar",
+    "carrying": "an iron-bound document box and a pencil",
+    "marks": "small square spectacles"
+  },
+  "head": {
+    "x": 0.487,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/gavrinne.md",
+    "sha256": "2b45c7b2a95a0a73ae07d958fc9722533b8264a8ddefa64cf1b2224e0d59ff5e"
+  },
+  "approved": true
+}

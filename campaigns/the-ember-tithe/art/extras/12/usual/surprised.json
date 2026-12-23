@@ -1,0 +1,25 @@
+{
+  "who": "12",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Both hands off the stick and up at her cheeks, the stick toppling, mouth a soft round O.",
+  "shows": {
+    "kind": "human woman",
+    "age": "old",
+    "build": "short, round-backed, broad-hipped",
+    "hair": "thin silver plait wound flat on her crown",
+    "skin": "pale ivory, age-spotted, rosy cheeks",
+    "clothes": "full deep chocolate-brown dress, enormous white lacy knitted shawl",
+    "carrying": "a short knobbed walking stick and a linen bag",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.561,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

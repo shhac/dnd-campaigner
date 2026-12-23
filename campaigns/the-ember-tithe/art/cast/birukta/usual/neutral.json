@@ -1,0 +1,27 @@
+{
+  "who": "birukta",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "bent over her staff, both hands on top, looking up",
+  "shows": {
+    "kind": "human woman",
+    "age": "late eighties",
+    "build": "tiny, bent",
+    "hair": "pure white, dozens of long thin plaits to the waist",
+    "skin": "deep brown, finely creased",
+    "clothes": "floor-length wrapped mantle of black undyed wool, wide carved wooden collar",
+    "carrying": "a pale twisted staff no taller than she is",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.433,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/birukta.md",
+    "sha256": "00302eacd992c4aebc232d271153152568602338dab3d3534b914f56f0e63db8"
+  },
+  "approved": true
+}

@@ -1,0 +1,25 @@
+{
+  "who": "08",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Lacing the guard tight on her forearm with teeth and fingers, eyes level over it.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "long-legged, lean, strong",
+    "hair": "black flat braids in a low knot",
+    "skin": "cool dark brown",
+    "clothes": "belted fox-russet leather hunting coat with a red fox-fur collar, laced boots",
+    "carrying": "a short bow and quiver on her back, a brace of birds at her belt",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.51,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

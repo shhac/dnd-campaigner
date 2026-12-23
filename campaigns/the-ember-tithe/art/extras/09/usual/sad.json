@@ -1,0 +1,25 @@
+{
+  "who": "09",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Weeping openly, face tilted down, the end of the white kerchief pressed under one eye.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "plump, soft, medium height",
+    "hair": "glossy black, fringe, two looped plaits pinned up",
+    "skin": "light golden",
+    "clothes": "apricot cotton gown with puffed sleeves and laced bodice, white kerchief at the neck",
+    "carrying": "a covered sewing basket, needle and thread",
+    "marks": "a pincushion on one wrist"
+  },
+  "head": {
+    "x": 0.54,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

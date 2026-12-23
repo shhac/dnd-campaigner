@@ -1,0 +1,25 @@
+{
+  "who": "10",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Twisting a dry white cloth between both hands at her waist, brows drawn up, eyes searching past you, lips parted. The laundry basket is out of the picture.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "large, tall, wide-hipped",
+    "hair": "greying black curls under a big headwrap",
+    "skin": "warm reddish brown",
+    "clothes": "pale sky-blue dress and apron, sleeves rolled, high knotted headwrap to match",
+    "carrying": "a wide wicker basket of white linen",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.444,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

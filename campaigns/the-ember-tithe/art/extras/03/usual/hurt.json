@@ -1,0 +1,25 @@
+{
+  "who": "03",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Neck pulled in, eyes clenched, a groan showing all his teeth, one hand reaching behind to hold his own shoulder blade.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "tall, deep-chested, loose-limbed",
+    "hair": "black locks tied up on top, short neat beard",
+    "skin": "very dark brown",
+    "clothes": "billowing turquoise shirt, broad cream sash, wide cream canvas trousers",
+    "carrying": "a thick coil of rope over one shoulder",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.499,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

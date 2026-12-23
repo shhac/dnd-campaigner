@@ -1,0 +1,25 @@
+{
+  "who": "08",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Looking away over her shoulder, eyes long and wet, the fox collar held shut at her throat with one hand.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "long-legged, lean, strong",
+    "hair": "black flat braids in a low knot",
+    "skin": "cool dark brown",
+    "clothes": "belted fox-russet leather hunting coat with a red fox-fur collar, laced boots",
+    "carrying": "a short bow and quiver on her back, a brace of birds at her belt",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.502,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

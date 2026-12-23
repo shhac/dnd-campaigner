@@ -1,0 +1,25 @@
+{
+  "who": "11",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "A crooked gap-toothed cackle, one eye shut, slapping a gauntlet on her thigh.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "spare, tough, long-armed",
+    "hair": "silver-grey, two long loose plaits",
+    "skin": "fair, tanned brick-brown, lined",
+    "clothes": "long sleeveless overcoat in broad black-and-white stripes, wide flat black hat",
+    "carrying": "a coiled driving whip and a small brass bell",
+    "marks": "a missing top tooth"
+  },
+  "head": {
+    "x": 0.49,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

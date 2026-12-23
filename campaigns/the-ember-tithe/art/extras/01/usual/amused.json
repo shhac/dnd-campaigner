@@ -1,0 +1,25 @@
+{
+  "who": "01",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Head thrown back, huge guffaw, cheeks scarlet, one mitten-sized hand slapping his own chest.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "raw-boned, broad, big hands",
+    "hair": "thick curly ginger, ginger stubble",
+    "skin": "fair, wind-reddened",
+    "clothes": "tomato-red hood and shoulder cape, dark grey belted jerkin",
+    "carrying": "a short axe and a bundle of firewood",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.408,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

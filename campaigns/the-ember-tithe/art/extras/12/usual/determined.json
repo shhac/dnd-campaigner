@@ -1,0 +1,25 @@
+{
+  "who": "12",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Shawl knotted tighter, sleeves pushed up plump arms, linen bag open, lips folded, a brisk clear eye.",
+  "shows": {
+    "kind": "human woman",
+    "age": "old",
+    "build": "short, round-backed, broad-hipped",
+    "hair": "thin silver plait wound flat on her crown",
+    "skin": "pale ivory, age-spotted, rosy cheeks",
+    "clothes": "full deep chocolate-brown dress, enormous white lacy knitted shawl",
+    "carrying": "a short knobbed walking stick and a linen bag",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.558,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}
