@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"time"
 
@@ -12,6 +13,7 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
+	"github.com/shhac/dnd-campaigner/internal/screen"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 	"github.com/shhac/dnd-campaigner/internal/table"
 )
@@ -20,9 +22,9 @@ const turnLimit = 6 * time.Minute
 
 // choices are what the owner can set for one session.
 type choices struct {
-	settings   game.Settings
-	gm, player string
-	reveal     bool
+	settings game.Settings
+	own      map[string]string
+	reveal   bool
 }
 
 func (c *choices) flags(cmd *cobra.Command) {
@@ -31,14 +33,16 @@ func (c *choices) flags(cmd *cobra.Command) {
 	f.BoolVar(&c.settings.FadeToBlack, "fade-to-black", d.FadeToBlack, "cut away from intimate scenes at the threshold")
 	f.IntVar(&c.settings.Beats, "beats", d.Beats, "how many scenes the session runs")
 	f.IntVar(&c.settings.Act, "act", d.Act, "the furthest act the Game Master may read")
-	f.StringVar(&c.gm, "gm", "claude:opus", "who plays the Game Master, as engine:model")
-	f.StringVar(&c.player, "players", "claude:sonnet", "who plays the party, as engine:model")
+	f.StringVar(&c.settings.GM, "gm", d.GM, "who plays the Game Master, as engine:model")
+	f.StringVar(&c.settings.Players, "players", d.Players, "who plays the party, as engine:model")
+	f.StringVar(&c.settings.NPCs, "npcs", d.NPCs, "who plays everyone else in the world, as engine:model")
+	f.StringToStringVar(&c.own, "model", nil, "who plays one person, as NAME=engine:model, for someone in party/ or cast/")
 	f.BoolVar(&c.reveal, "reveal", false, "also show journals, private rolls and the Game Master's notes")
 }
 
 // over applies what was set on the command line to a saved game's settings, so
 // anything left out stays as it was last session.
-func (c *choices) over(cmd *cobra.Command, saved game.Settings) (game.Settings, error) {
+func (c *choices) over(cmd *cobra.Command, design *campaign.Campaign, saved game.Settings) (game.Settings, error) {
 	if cmd.Flags().Changed("fade-to-black") {
 		saved.FadeToBlack = c.settings.FadeToBlack
 	}
@@ -48,10 +52,64 @@ func (c *choices) over(cmd *cobra.Command, saved game.Settings) (game.Settings, 
 	if cmd.Flags().Changed("act") {
 		saved.Act = c.settings.Act
 	}
+	if cmd.Flags().Changed("gm") {
+		saved.GM = c.settings.GM
+	}
+	if cmd.Flags().Changed("players") {
+		saved.Players = c.settings.Players
+	}
+	if cmd.Flags().Changed("npcs") {
+		saved.NPCs = c.settings.NPCs
+	}
+	saved.Models = maps.Clone(saved.Models)
+	for name, model := range c.own {
+		id, err := personCalled(design, name)
+		if err != nil {
+			return saved, err
+		}
+		if saved.Models == nil {
+			saved.Models = map[string]string{}
+		}
+		saved.Models[id] = model
+	}
+	if _, err := playedBy(saved); err != nil {
+		return saved, err
+	}
 	if saved.Beats < 1 || saved.Act < 1 {
 		return saved, errors.New("--beats and --act start from 1")
 	}
 	return saved, nil
+}
+
+// personCalled is how the log refers to someone in the party or in cast/.
+func personCalled(design *campaign.Campaign, name string) (string, error) {
+	if c, ok := design.Resolve(name); ok {
+		return c.ID, nil
+	}
+	if people := design.People(name); len(people) == 1 && !design.Answers(name) {
+		return game.CastID(people[0].ID), nil
+	}
+	return "", fmt.Errorf("--model: %q isn't one person in this campaign's party/ or cast/", name)
+}
+
+// models are who plays whom.
+type models struct {
+	gm, players, npcs seat.Model
+	own               map[string]seat.Model
+}
+
+func playedBy(s game.Settings) (models, error) {
+	m := models{own: map[string]seat.Model{}}
+	var errs [3]error
+	m.gm, errs[0] = seat.ParseModel(s.GM)
+	m.players, errs[1] = seat.ParseModel(s.Players)
+	m.npcs, errs[2] = seat.ParseModel(s.NPCs)
+	err := errors.Join(errs[:]...)
+	for id, name := range s.Models {
+		own, bad := seat.ParseModel(name)
+		m.own[id], err = own, errors.Join(err, bad)
+	}
+	return m, err
 }
 
 func playCommand() *cobra.Command {
@@ -65,7 +123,7 @@ func playCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			settings, err := c.over(cmd, game.DefaultSettings())
+			settings, err := c.over(cmd, design, game.DefaultSettings())
 			if err != nil {
 				return err
 			}
@@ -96,7 +154,7 @@ func continueCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if g.Settings, err = c.over(cmd, g.Settings); err != nil {
+			if g.Settings, err = c.over(cmd, design, g.Settings); err != nil {
 				return err
 			}
 			if err := store().Save(g); err != nil {
@@ -124,12 +182,16 @@ func chosen(args []string) (game.Game, error) {
 	return games[0], nil
 }
 
-func (c *choices) session(ctx context.Context, design *campaign.Campaign, g game.Game) error {
-	gm, err := seat.ParseModel(c.gm)
-	if err != nil {
-		return err
+// status passes by on a terminal. Anywhere else it's kept apart from the story.
+func status(play *screen.Screen) func(string) {
+	if play.Live {
+		return play.Status
 	}
-	player, err := seat.ParseModel(c.player)
+	return func(s string) { fmt.Fprintf(os.Stderr, "· %s\n", s) }
+}
+
+func (c *choices) session(ctx context.Context, design *campaign.Campaign, g game.Game) error {
+	who, err := playedBy(g.Settings)
 	if err != nil {
 		return err
 	}
@@ -144,14 +206,17 @@ func (c *choices) session(ctx context.Context, design *campaign.Campaign, g game
 	}
 	defer os.RemoveAll(folder)
 
-	show := printer{out: os.Stdout, campaign: design, reveal: c.reveal}
-	log.Recorded = show.event
+	play := screen.New(os.Stdout, design, screen.For(os.Stdout, c.reveal))
+	for _, e := range log.Events() {
+		play.Meet(e)
+	}
+	log.Recorded = play.Event
 	fmt.Printf("%s\nSaved as %s\n\n", design.Title, g.ID)
 	err = table.New(table.Config{
 		Campaign: design, Log: log, Settings: g.Settings,
 		Opener: seat.Sealed{Dir: folder}, Roll: dice.Fair,
-		GM: gm, Player: player, TurnLimit: turnLimit,
-		Status: func(s string) { fmt.Fprintf(os.Stderr, "· %s\n", s) },
+		GM: who.gm, Player: who.players, NPC: who.npcs, Own: who.own, TurnLimit: turnLimit,
+		Status: status(play),
 	}).Play(ctx)
 	if errors.Is(err, context.Canceled) {
 		fmt.Printf("\nStopped. Pick it up again with: campaigner continue %s\n", g.ID)

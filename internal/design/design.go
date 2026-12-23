@@ -246,7 +246,7 @@ func (d *designer) done(ctx context.Context, a doneArgs) (string, error) {
 	return "Saved. Say goodbye in a line.", nil
 }
 
-// visible is what a player would be given from the draft: the common files, and
+// visible is what a player would be given from the draft: what the party shares, and
 // each new character's own sheet. Someone the GM plays has nothing to look at.
 func (d *designer) visible(design *campaign.Campaign) string {
 	files, _ := d.desk.files()
@@ -261,7 +261,7 @@ func (d *designer) visible(design *campaign.Campaign) string {
 		}
 	}
 	if len(parts) == 0 && d.Kind == Campaign {
-		for _, doc := range design.Common() {
+		for _, doc := range design.ForParty() {
 			parts = append(parts, doc.Text)
 		}
 	}

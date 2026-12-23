@@ -2,7 +2,7 @@
 
 What is true as play begins, including what the party can't see.
 
-**Where and when**: {as in common/opening.md}
+**Where and when**: {as in party/opening.md}
 **Actually happening**: {what the party doesn't know yet}
 
 ## Quests

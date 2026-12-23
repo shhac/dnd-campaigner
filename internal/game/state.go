@@ -11,13 +11,19 @@ type State struct {
 	Sessions int
 	Open     bool // a session is under way
 	Beats    int  // beats closed this session
+	// Cast is everyone outside the party who has a player of their own just now.
+	Cast map[string]Role
 	// Pending are attempts the GM hasn't settled, oldest first.
 	Pending []Event
 }
 
+// Role is someone outside the party: who they are, what the party calls them,
+// and where they are.
+type Role struct{ Name, Called, Place string }
+
 // Replay works out the state after some events.
 func Replay(events []Event) State {
-	s := State{Places: map[string]string{}}
+	s := State{Places: map[string]string{}, Cast: map[string]Role{}}
 	for _, e := range events {
 		s.apply(e)
 	}
@@ -36,7 +42,15 @@ func (s *State) apply(e Event) {
 		s.Beats = 0
 	case Arrival, Move:
 		for _, id := range e.Who {
-			s.Places[id] = e.Place
+			s.put(id, e.Place)
+		}
+	case Enter:
+		for _, id := range e.Who {
+			s.Cast[id] = Role{Name: e.Name, Called: e.Voice, Place: e.Place}
+		}
+	case Exit:
+		for _, id := range e.Who {
+			delete(s.Cast, id)
 		}
 	case Beat:
 		s.Beats++
@@ -47,19 +61,38 @@ func (s *State) apply(e Event) {
 	}
 }
 
-// Present is every character in the game, in a steady order.
-func (s State) Present() []string { return slices.Sorted(maps.Keys(s.Places)) }
-
-// Beside is everyone in the same place as a character, themselves included.
-func (s State) Beside(id string) []string {
-	place, ok := s.Places[id]
+func (s *State) put(id, place string) {
+	role, ok := s.Cast[id]
 	if !ok {
-		return nil
+		s.Places[id] = place
+		return
 	}
-	return s.At(place)
+	role.Place = place
+	s.Cast[id] = role
 }
 
-// At is everyone in a place.
+// Present is every party member in the game, in a steady order.
+func (s State) Present() []string { return slices.Sorted(maps.Keys(s.Places)) }
+
+// Beside is everyone in the same place as someone, in the party or not,
+// themselves included.
+func (s State) Beside(id string) []string {
+	if place, ok := s.Places[id]; ok {
+		return s.Company(place)
+	}
+	if role, ok := s.Cast[id]; ok {
+		return s.Company(role.Place)
+	}
+	return nil
+}
+
+// Company is everyone in a place, the party first.
+func (s State) Company(place string) []string {
+	others := slices.DeleteFunc(slices.Sorted(maps.Keys(s.Cast)), func(id string) bool { return s.Cast[id].Place != place })
+	return append(s.At(place), others...)
+}
+
+// At is every party member in a place.
 func (s State) At(place string) []string {
 	return slices.DeleteFunc(s.Present(), func(id string) bool { return s.Places[id] != place })
 }
@@ -67,5 +100,5 @@ func (s State) At(place string) []string {
 // Together reports whether the whole party is in one place.
 func (s State) Together() bool {
 	present := s.Present()
-	return len(present) > 0 && len(s.Beside(present[0])) == len(present)
+	return len(present) > 0 && len(s.At(s.Places[present[0]])) == len(present)
 }

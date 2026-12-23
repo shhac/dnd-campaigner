@@ -4,6 +4,8 @@
 **Location**: The Hollow Heart (cult sanctum beneath the city)
 **Campaign**: The Rot Beneath
 
+**Their own page**: `cast/veris-mourncrow.md`, which is all that whoever plays them is given
+
 ## Quick Reference
 
 | | |
@@ -13,41 +15,9 @@
 | **Age** | 50s |
 | **Status** | Alive |
 
-## Appearance
+## What they don't know
 
-A gaunt man who might have been vital once, now seemingly hollowed himself - though he insists he's more full than he ever was. His skin is pale grey, stretched tight over sharp bones. His eyes are the strangest thing: not empty like the hollowed, but somehow too deep, as if there's more darkness behind them than a skull should hold. He wears grey robes that were once a priest's vestments, all holy symbols removed, and his voice echoes slightly even in small rooms.
-
-## Personality
-
-**Demeanor**: Serene, genuinely peaceful - he believes absolutely in what he's doing
-**Motivation**: End suffering by ending everything that can suffer
-**Fear**: Nothing - he's already given everything to The Absence. Fear requires something to lose.
-
-**Personality Traits**:
-- Terrifyingly rational about his philosophy
-- Kind in manner even while doing monstrous things
-- Remembers who he was and considers that person unenlightened, not wrong
-
-## Voice & Mannerisms
-
-**Speech Pattern**: Soft, measured, never raised. Speaks of the void with gentle reverence. Uses medical language for hollowing - "treatment," "relief," "peace."
-**Mannerisms**: Moves slowly, deliberately. Often closes his eyes when speaking, as if listening to something. Touches people gently on the shoulder or head.
-**Sample Dialogue**: "You're suffering. I can see it in you - the noise, the wanting, the fear. I'm offering you quiet. True quiet. Isn't that what you've always wanted, in your worst moments? To simply... stop?"
-
-## What They Know
-
-### Public Knowledge
-- Nothing - Veris Mourncrow officially died in a plague outbreak seven years ago
-
-### Private Knowledge (requires trust/persuasion)
-- He won't hide anything - he believes totally and will explain his philosophy to anyone who listens
-
-### Secrets (GM only)
-- He was a devoted priest of Kelemvor until his wife and two children died of plague
-- His faith broke, and in the silence of his grief, something answered
-- The Absence is real, but even Veris doesn't fully understand what it is
-- He genuinely loves his followers and believes he's saving them
-- There's a fragment of his old self still present - it might be reachable
+- There's a fragment of his old self still present, and it might be reachable. He would say that man is gone.
 
 ## Relationship to Party
 

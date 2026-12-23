@@ -2,31 +2,19 @@
 
 **Role**: {ally, rival, quest giver...}
 **Found**: {where}
-**People, work, age**: {brief}
 
-## What you see
-## Who they are
-**Wants**: {want}
-**Fears**: {fear}
+Their own page is `cast/{kebab-name}.md`. This one is what they don't know, or what only the GM needs.
 
-## Voice
-{Rhythm, vocabulary, habits}
-> "{A line only they would say}"
+## What they don't know
+- {the truth behind something they believe, or what others are hiding from them}
 
-## What they know
-**Shares freely**
-- {fact}
-
-**Shares if persuaded**
+## Getting them to talk
 | What | How | DC |
 |---|---|---|
-| {fact} | {check, or what earns it} | {10-12 routine, 13-14 hard, 15+ very hard} |
+| {something they hold back} | {check, or what earns it} | {10-12 routine, 13-14 hard, 15+ very hard} |
 
-**Never tells**
-- {secret, and how it could come out anyway}
-
-## Towards the party
-{First impression, and what would change it}
+## In the story
+{Why they matter, and how their secret could come out anyway}
 
 ## In a fight
 {Only if likely: stat block to use, AC, HP, one notable thing}

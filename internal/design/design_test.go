@@ -82,7 +82,7 @@ func setup(t *testing.T, kind Kind, id string, f *fake, o *owner) Config {
 	return Config{Kind: kind, Campaigns: campaigns, ID: id, Draft: filepath.Join(t.TempDir(), "draft"), Opener: f, Owner: o, Roll: dice.Fair}
 }
 
-var campaignFiles = []string{"common/world.md", "common/opening.md", "gm/overview.md", "gm/opening.md", "gm/style.md", "gm/story-arcs/UNLOCK.md", "gm/story-arcs/act-1.md"}
+var campaignFiles = []string{"common/world.md", "party/opening.md", "gm/overview.md", "gm/opening.md", "gm/style.md", "gm/story-arcs/UNLOCK.md", "gm/story-arcs/act-1.md"}
 
 func TestACampaignIsSavedOnlyOnceCheckedReadAndAgreed(t *testing.T) {
 	var early, first, second string

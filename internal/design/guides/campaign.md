@@ -32,10 +32,11 @@ Paths are inside the campaign's folder. Templates are in `campaign-templates/`.
 | File | From |
 |---|---|
 | `common/world.md` | `world.md` |
-| `common/opening.md` | `common-opening.md` |
+| `party/opening.md` | `party-opening.md` |
 | `gm/overview.md`, `gm/opening.md`, `gm/style.md` | `overview.md`, `gm-opening.md`, `style.md` |
 | `gm/story-arcs/UNLOCK.md`, `act-1.md` to `act-3.md` | `unlock.md`, `act.md` |
-| `gm/npcs/`: the two or three people met first | `npc.md` |
+| `cast/`: the two or three people met first, each as they know themselves | `cast.md` |
+| `gm/npcs/`: the same people, as only the GM knows them | `npc.md` |
 | `gm/locations/`: where it starts | `location.md` |
 | `gm/factions/`: each major faction | `faction.md` |
 | `gm/items/`: only items that matter to the story | `item.md` |

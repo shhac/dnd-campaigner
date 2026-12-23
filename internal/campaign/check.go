@@ -13,7 +13,7 @@ const NoParty = "party/ has nobody to play"
 // player read something they shouldn't.
 func (c *Campaign) Problems() []string {
 	var found []string
-	for _, p := range []string{"common/world.md", "common/opening.md", "gm/overview.md", "gm/opening.md", "gm/style.md", "gm/story-arcs/UNLOCK.md", "gm/story-arcs/act-1.md"} {
+	for _, p := range []string{"common/world.md", "party/opening.md", "gm/overview.md", "gm/opening.md", "gm/style.md", "gm/story-arcs/UNLOCK.md", "gm/story-arcs/act-1.md"} {
 		if d, ok := c.doc(p); !ok || d.Text == "" {
 			found = append(found, p+" is missing or empty")
 		}
@@ -43,9 +43,9 @@ func misplaced(d Doc) []string {
 	switch top, _, _ := strings.Cut(d.Path, "/"); top {
 	case "gm":
 		return nil
-	case "common", "party":
+	case "common", "party", "cast":
 	default:
-		return []string{d.Path + " is outside common/, party/ and gm/, so only the GM will see it"}
+		return []string{d.Path + " is outside common/, party/, cast/ and gm/, so only the GM will see it"}
 	}
 	if path.Base(d.Path) == "gm.md" {
 		return nil
@@ -53,7 +53,7 @@ func misplaced(d Doc) []string {
 	var found []string
 	for _, pointer := range []string{"gm/", "gm.md", "story-arcs/"} {
 		if strings.Contains(d.Text, pointer) {
-			found = append(found, fmt.Sprintf("%s is read by players but mentions %q", d.Path, pointer))
+			found = append(found, fmt.Sprintf("%s is read by whoever plays, not only the GM, but mentions %q", d.Path, pointer))
 		}
 	}
 	return found

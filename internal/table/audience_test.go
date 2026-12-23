@@ -44,7 +44,8 @@ func planted(t *testing.T) string {
 
 // mayRead is the rule in campaigns/README.md, written out again on its own so
 // that a mistake in the campaign package can't excuse itself here. In this game
-// the starting four meet, and Tsveri arrives where only Verdakho is.
+// the starting four meet, and Tsveri arrives where only Verdakho is. Currodze is
+// with the four, and Mardvex, who has no page, is where Verdakho goes.
 func mayRead(who, file string) bool {
 	parts := strings.Split(file, "/")
 	switch {
@@ -54,6 +55,10 @@ func mayRead(who, file string) bool {
 		return true
 	case parts[0] == "common":
 		return true
+	case file == "party/opening.md":
+		return who != "Currodze" && who != "Mardvex"
+	case parts[0] == "cast":
+		return parts[1] == strings.ToLower(who)+".md"
 	case parts[0] != "party":
 		return false
 	case parts[2] == "sheet.md":
@@ -61,6 +66,12 @@ func mayRead(who, file string) bool {
 	case parts[2] == "appearance.md":
 		starters := []string{"verdakho", "drakkenne", "lasinne", "ossara"}
 		self := strings.ToLower(who)
+		if who == "Currodze" {
+			return slices.Contains(starters, parts[1])
+		}
+		if who == "Mardvex" {
+			return slices.Contains([]string{"tsveri", "verdakho"}, parts[1])
+		}
 		if slices.Contains(starters, parts[1]) && slices.Contains(starters, self) {
 			return true
 		}
@@ -97,7 +108,7 @@ func whispered(company, me string) string {
 }
 
 func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
-	const everyone, below = "GVDLO", "GDLO"
+	const everyone, below = "GVDLOC", "GDLOC"
 	split, above, all := false, "GV", []string{"everyone"}
 	fake := newFake(t, nil)
 	fake.play = func(who string, turn int, told string, use call) error {
@@ -110,6 +121,21 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 			}
 			use("say", m{"text": say("late", "")})
 			use("journal", m{"text": say("journal", initial(who))})
+			return nil
+		}
+		if who == "Currodze" || who == "Mardvex" {
+			me, company := initial(who), below
+			switch {
+			case who == "Mardvex":
+				company = above
+			case !split:
+				company = everyone
+			}
+			use("say", m{"text": say(me+"-aloud", company)})
+			use("say", m{"text": say(me+"-whisper", whispered(company, me)), "to": []string{"Lasinne"}})
+			use("act", m{"text": say(me+"-act", company)})
+			use("act", m{"text": say(me+"-hidden", "G"+me), "hidden": true})
+			use("act", m{"text": who + " waves. " + say(me+"-named", "")})
 			return nil
 		}
 		if who != game.GM {
@@ -141,7 +167,11 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 			use("narrate", m{"text": say("opening", everyone), "to": all})
 			use("narrate", m{"text": say("noticed", "GO"), "to": []string{"Ossara"}})
 			use("narrate", m{"text": say("unaddressed", "")})
-			use("speak_as", m{"as": "Currodze", "text": say("npc", everyone), "to": all})
+			use("cue", m{"who": "Currodze", "prompt": say("too-soon", "")})
+			use("enter", m{"who": "Currodze", "as": "the woman at the crates", "brief": say("brief-c", "GC")})
+			use("cue", m{"who": "Currodze", "prompt": say("cue-c", "GC")})
+			use("narrate", m{"text": say("with-c", everyone), "to": all})
+			use("narrate", m{"text": say("only-c", "GC"), "to": []string{"the woman at the crates"}})
 			use("hand_over", m{"turns": []m{
 				{"who": "Verdakho", "prompt": say("ask-v", "GV"), "decision": true},
 				{"who": "Drakkenne", "prompt": say("ask-d", "GD"), "decision": false},
@@ -149,18 +179,24 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 				{"who": "Ossara", "prompt": say("ask-o", "GO"), "decision": true},
 			}})
 		case 2:
-			use("move", m{"who": []string{"Verdakho"}, "place": "<<tower=GVT>>"})
+			use("move", m{"who": []string{"Verdakho"}, "place": "<<tower=GVTM>>"})
 			split = true
 			use("narrate", m{"text": say("nowhere", ""), "to": all})
 			use("narrate", m{"text": say("above", above), "to": []string{"Verdakho"}})
+			use("enter", m{"who": "Mardvex", "as": "the watchman", "place": "<<tower=GVTM>>", "brief": say("brief-m", "GM")})
+			above = "GVM"
+			use("cue", m{"who": "the watchman", "prompt": say("cue-m", "GM")})
+			use("cue", m{"who": "Currodze", "prompt": say("cue-c", "GC")})
 			use("roll", m{"dice": "1d6", "for": say("damage", "GV"), "seen_by": []string{"Verdakho"}})
 			use("end_beat", m{"summary": say("summary", "G")})
 			use("hand_over", handTo("Verdakho", "Drakkenne", "Lasinne", "Ossara"))
 		case 3:
-			use("arrive", m{"who": "Tsveri", "place": "<<TOWER=GVT>>"})
-			above = "GVT"
+			use("arrive", m{"who": "Tsveri", "place": "<<TOWER=GVTM>>"})
+			above = "GVTM"
 			use("hand_over", handTo("Verdakho", "Tsveri", "Drakkenne"))
 		default:
+			use("cue", m{"who": "Currodze", "prompt": say("cue-c", "GC")})
+			use("cue", m{"who": "Mardvex", "prompt": say("cue-m", "GM")})
 			use("end_beat", m{"summary": say("summary", "G")})
 			use("hand_over", handTo("Lasinne"))
 		}
@@ -188,11 +224,13 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 	}
 	// A test that withheld everything would pass the check above.
 	for _, want := range []string{
-		"Ossara file:party/ossara/sheet.md", "Ossara file:common/world.md", "Ossara file:party/lasinne/appearance.md",
+		"Ossara file:party/ossara/sheet.md", "Ossara file:common/world.md", "Ossara file:party/opening.md", "Currodze file:common/world.md", "Ossara file:party/lasinne/appearance.md",
 		"Tsveri file:party/verdakho/appearance.md", "Verdakho file:party/tsveri/appearance.md",
 		"gm file:party/tsveri/gm.md", "gm file:gm/npcs/ayantu.md", "gm file:gm/story-arcs/act-1.md",
 		"Ossara noticed1=GO", "Lasinne O-whisper1=GLO", "Verdakho V-journal1=V",
-		"gm V-hidden1=GV", "Drakkenne O-aloud1=" + everyone, "Verdakho T-aloud1=GVT",
+		"gm V-hidden1=GV", "Drakkenne O-aloud1=" + everyone, "Verdakho T-aloud1=GVTM",
+		"Currodze file:cast/currodze.md", "Currodze O-aloud1=" + everyone, "Drakkenne C-aloud1=" + everyone, "gm C-hidden1=GC",
+		"Verdakho M-aloud1=GVM", "Mardvex brief-m2=GM", "Mardvex T-aloud1=GVTM", "Lasinne C-whisper1=GLC",
 	} {
 		if !seen[want] {
 			t.Errorf("never happened: %s", want)
@@ -201,6 +239,11 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 	for who, given := range fake.given {
 		if who != game.GM && strings.Contains(given.String(), " DC ") {
 			t.Errorf("%s was told a DC", who)
+		}
+	}
+	for who, given := range fake.given {
+		if who != game.GM && who != "Mardvex" && strings.Contains(given.String(), "Mardvex") {
+			t.Errorf("%s was told a name nobody has given them", who)
 		}
 	}
 	if strings.Contains(fake.given[game.GM].String(), "you rolled") {

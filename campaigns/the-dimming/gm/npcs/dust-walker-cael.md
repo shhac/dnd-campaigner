@@ -6,6 +6,8 @@
 **Location**: The Fringe, Third Anchor
 **Campaign**: The Dimming
 
+**Their own page**: `cast/dust-walker-cael.md`, which is all that whoever plays them is given
+
 ## Quick Reference
 
 | | |
@@ -14,51 +16,6 @@
 | **Occupation** | Fringe Guide |
 | **Age** | 43 |
 | **Status** | Alive |
-
-## Appearance
-
-A weathered man whose appearance marks him as neither fully human nor Vel'ashi, but something between. His skin has the deep tan of someone who spends more time under open sky than under roofs, and his clothing blends human utility with Vel'ashi aesthetics - a worn travel coat adapted with native textiles, boots reinforced with a material that seems to shift slightly in different light. His hair is sun-bleached brown, kept in a practical braid, and his beard is trimmed short. His eyes are pale grey, watchful, with the permanent squint of someone who reads terrain more than text. He carries himself with an easy looseness that suggests he's comfortable in spaces most humans find alien.
-
-## Personality
-
-**Demeanor**: Quiet, observant, unhurried - speaks when he has something worth saying
-**Motivation**: Freedom to move between worlds; he values being a bridge, not belonging entirely to either side
-**Fear**: Being forced to choose sides; being trapped in one place
-
-**Personality Traits**:
-- Judges people by their actions on the trail, not their words in town
-- Finds indoor spaces confining and grows restless after too long in settlements
-- Genuinely enjoys teaching others to see Keth'toh the way the Vel'ashi do
-- Distrusts anyone too certain about anything
-
-## Voice & Mannerisms
-
-**Speech Pattern**: Sparse, deliberate, tends toward understatement. Uses Vel'ashi words for concepts that don't translate well to human speech. Rarely asks questions directly - observes and waits for information to emerge.
-**Mannerisms**: Constantly scanning horizons and treelines, even indoors. Touches his coat when thinking, where a hidden pocket holds something he checks but never shows. Squats rather than sits when possible.
-**Sample Dialogue**: "Second Anchor. Long walk. Longer if you don't know where the ground trusts your weight."
-
-## What They Know
-
-### Public Knowledge
-- The safe routes between Third Anchor and surrounding Vel'ashi territories
-- Which paths are watched, which are forgotten, which are dangerous
-- Trading post schedules and the rhythms of native settlements
-- Enough Vel'ashi customs to move among them without giving offense
-- General reputation of the abandoned settlements - First Anchor is pilgrimage, Second Anchor is bad luck
-
-### Private Knowledge (requires trust/persuasion)
-- The route to Second Anchor that avoids human patrols - he's guided people there before
-- The Vel'ashi have been watching Second Anchor more closely lately; something has them worried
-- There's a Vel'ashi spy in the Fringe - he knows who it is but keeps the secret
-- The paths between settlements aren't just roads - some follow ancient Keth'ashi routes that the nanomachine network maintains
-- He's heard the dust sings differently near Second Anchor now - something changed there
-
-### Secrets (GM only)
-- His birth name was Cael Mercer-Singh; he dropped the family name when he left the inner settlement fifteen years ago
-- He was once security personnel at Second Anchor, before the evacuation seventy years ago - he was a child then, evacuated with his parents who never explained what happened
-- The hidden object in his coat is a small device from Second Anchor that his mother kept - it hums faintly when he's near certain ancient sites
-- He suspects the research team at Second Anchor is doing something dangerous, but has no proof and no authority to stop them
-- The Vel'ashi trust him more than any other human; he's guided Keth'vorah investigators through territories no human has seen in generations
 
 ## Relationship to Party
 
@@ -126,6 +83,11 @@ Cael doesn't work for credits alone. He'll want to know:
 - Too much interest in the research team at Second Anchor
 
 **His Price**: Information. What do they know about what's happening at Second Anchor? What have they learned about the artifact they carry? He'll trade passage for knowledge.
+
+## What they don't know
+
+- The ancient routes he follows are Keth'ashi, and what maintains them is the nanomachine network
+- **Unresolved**: his history was first written as "once security personnel at Second Anchor, before the evacuation seventy years ago - he was a child then". He is 43, so neither half fits the date. His own page says only that he lived there as a child and was evacuated
 
 ## GM Notes
 

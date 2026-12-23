@@ -4,6 +4,8 @@
 **Location**: Flaming Fist barracks, Lower City precinct
 **Campaign**: The Rot Beneath
 
+**Their own page**: `cast/lieutenant-moira-ashford.md`, which is all that whoever plays them is given
+
 ## Quick Reference
 
 | | |
@@ -13,45 +15,10 @@
 | **Age** | Mid 30s |
 | **Status** | Alive |
 
-## Appearance
+## What they don't know
 
-A broad-shouldered woman with sun-darkened skin and close-cropped brown hair starting to show grey at the temples. She has the build of someone who trained with sword and shield and still drills regularly. A scar runs along her jawline from a street fight years ago. Her uniform is always clean but worn at the edges - she can't afford a new one on her salary, and she won't take bribes for one.
-
-## Personality
-
-**Demeanor**: Tired but determined - she hasn't given up yet, but she's running on fumes
-**Motivation**: Actually protect the people of the Lower City, do the job she signed up for
-**Fear**: Becoming like the corrupt officers she despises, giving up
-
-**Personality Traits**:
-- Genuinely believes in justice, which makes her rare in the Flaming Fist
-- Stubborn to a fault - won't let go of a problem
-- Terrible at politics - too honest for her own good
-
-## Voice & Mannerisms
-
-**Speech Pattern**: Direct, military cadence. Swears under her breath when frustrated. Speaks louder when she's trying to convince herself of something.
-**Mannerisms**: Rubs the scar on her jaw when thinking. Stands at parade rest out of habit. Keeps her hand near her sword hilt in unfamiliar situations.
-**Sample Dialogue**: "I've filed twelve reports on this. Twelve. They keep getting 'lost in processing.' Tell me that's coincidence."
-
-## What They Know
-
-### Public Knowledge
-- Strange illnesses spreading through the Lower City
-- Vendrath Holdings and other businesses have filed complaints
-- The Fist's official position is "disease, not crime"
-
-### Private Knowledge (requires trust/persuasion)
-- Her reports keep disappearing - someone high up is burying them
-- The sick aren't just sick - she's seen them, they're hollow somehow
-- Sergeant Thane specifically reassigned her investigation to "lower priority"
-- Three of her people went into the sewers investigating a tip and only one came back - wrong
-
-### Secrets (GM only)
-- She suspects Thane specifically but has no proof
-- She's been conducting an unofficial investigation on her own time
-- She found a hollow charm on one of the sick workers and has it hidden at home
-- She's close to being transferred or forced out for asking too many questions
+- The amulet she has hidden at home is a hollow charm. She knows only that it's strange.
+- Why Thane buries her reports: the cult is blackmailing him. She has no idea there is a cult.
 
 ## Relationship to Party
 

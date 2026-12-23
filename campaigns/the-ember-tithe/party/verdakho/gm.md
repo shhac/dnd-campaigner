@@ -9,7 +9,7 @@ Verdakho is the hero that the rest of the `gm/` folder refers to: the bearer of 
 - Others know what it is. They haven't told him.
 - What the Rootbound are or what they protect.
 - The Mark didn't choose him for his qualities. It chose him because he was standing over a broken channel junction at the wrong moment. Every heroic thing he does from here is earned, not destined.
-- The frontier trader Pellinaste at Gorundtzal is from the same family as his former employers. He hasn't recognized her yet: she married into a branch family and uses a different given name. She has recognized him (`gm/npcs/pellinaste.md`). Everyone at Gorundtzal calls her Pellinaste, the name of his old house, so expect him to ask.
+- The frontier trader Pellinaste at Gorundtzal is from the same family as his former employers. He hasn't recognized her yet: she married into a branch family and uses a different given name. She has recognized him (`cast/pellinaste.md`). Everyone at Gorundtzal calls her Pellinaste, the name of his old house, so expect him to ask.
 
 He underestimates himself.
 

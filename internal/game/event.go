@@ -5,6 +5,7 @@ package game
 
 import (
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/shhac/dnd-campaigner/internal/dice"
@@ -13,6 +14,15 @@ import (
 // GM is the Game Master's name in an event's audience. Characters use their
 // folder names, which are never this.
 const GM = "gm"
+
+// castPrefix marks someone outside the party. No folder's name has a slash in it.
+const castPrefix = "cast/"
+
+// CastID is how the log refers to someone outside the party.
+func CastID(name string) string { return castPrefix + name }
+
+// InCast is the name inside a CastID, and whether it was one.
+func InCast(id string) (string, bool) { return strings.CutPrefix(id, castPrefix) }
 
 // Kind is what sort of thing happened.
 type Kind string
@@ -32,6 +42,8 @@ const (
 	Arrival   Kind = "arrival"
 	Beat      Kind = "beat"    // the GM closed a scene
 	Session   Kind = "session" // a session opened or closed
+	Enter     Kind = "enter"   // the GM gave someone outside the party a player, or told them more
+	Exit      Kind = "exit"    // that player isn't needed any more
 )
 
 // Event is one thing that happened. SeenBy lists everyone who knows of it, the
@@ -42,14 +54,15 @@ type Event struct {
 	At     time.Time `json:"at"`
 	Kind   Kind      `json:"kind"`
 	Actor  string    `json:"actor,omitempty"` // a character, or GM
-	Voice  string    `json:"voice,omitempty"` // the NPC speaking, for the GM's speech
+	Voice  string    `json:"voice,omitempty"` // what the party calls the actor, or the one entering, if they are outside it
 	Text   string    `json:"text"`
 	To     []string  `json:"to,omitempty"` // for a whisper: who it was meant for
 	SeenBy []string  `json:"seen_by"`
 
 	Roll   *dice.Result `json:"roll,omitempty"`
-	Who    []string     `json:"who,omitempty"`    // for a move, an arrival or a session
-	Place  string       `json:"place,omitempty"`  // for a move or an arrival
+	Who    []string     `json:"who,omitempty"`    // for a move, an arrival, an entrance, an exit or a session
+	Place  string       `json:"place,omitempty"`  // for a move, an arrival or an entrance
+	Name   string       `json:"name,omitempty"`   // for an entrance: who they really are
 	Settle int          `json:"settle,omitempty"` // for a ruling: the attempt it answers
 	Closed bool         `json:"closed,omitempty"` // for a session: this ended it
 }

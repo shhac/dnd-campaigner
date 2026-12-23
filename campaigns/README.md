@@ -2,22 +2,24 @@
 
 Each folder is a campaign's design: the world, its secrets and the characters who could play it. Playing never changes these files. Saved games are kept outside this repo.
 
-**Spoilers:** if you want to play one of these, read only its `common/` folder and your own character's `sheet.md`.
+**Spoilers:** if you want to play one of these, read only its `common/` folder, `party/opening.md` and your own character's `sheet.md`.
 
 ## Who can read what
 
-The folder decides, and nothing else does. A file outside `common/` and `party/` is for the GM alone.
+The folder decides, and nothing else does. A file outside `common/`, `party/` and `cast/` is for the GM alone.
 
 | Path | Read by |
 |---|---|
-| `common/**` | every player and the GM |
+| `common/**` | everyone who plays anybody, and the GM |
+| `party/opening.md` | every player in the party, and the GM |
 | `party/{character}/appearance.md` | every player and the GM |
 | `party/{character}/sheet.md` | that character's player and the GM |
 | `party/{character}/gm.md` | the GM |
+| `cast/{name}.md` | whoever plays that person, and the GM |
 | `gm/**` | the GM |
 | `gm/story-arcs/act-N.md` | the GM, up to the act the game is set to with `--act` |
 
-A player only ever sees those files and what happens in front of them. So a sheet is written from inside the character's head. It holds their secrets and their mistaken beliefs, never the truth behind them, and never a list of what they don't know.
+A player only ever sees those files and what happens in front of them. So a sheet is written from inside the character's head. It holds their secrets and their mistaken beliefs, never the truth behind them, and never a list of what they don't know. The same goes for a page in `cast/`, because each of those people has a sealed session too.
 
 ## What's in a campaign
 
@@ -25,12 +27,14 @@ A player only ever sees those files and what happens in front of them. So a shee
 |---|---|
 | `campaign.json` | who is in the party at the start, if not everyone |
 | `common/world.md` | what anyone living there knows |
-| `common/opening.md` | the party's situation as play begins |
+| `party/opening.md` | the party's situation as play begins |
 | `gm/overview.md` | pitch, factions, threat, shape |
 | `gm/opening.md` | what's really true as play begins |
 | `gm/style.md` | prose style, tone and content |
 | `gm/story-arcs/` | secrets by act, and what unlocks each one |
-| `gm/npcs/`, `locations/`, `factions/`, `items/`, `beats/` | the world in detail |
+| `cast/` | people the party might meet, each as they know themselves |
+| `gm/npcs/` | the same people, as only the GM knows them |
+| `gm/locations/`, `factions/`, `items/`, `beats/` | the world in detail |
 | `gm/mechanics/` | rules of the campaign's own, where it has any |
 
 Paths written inside these files are relative to the campaign folder or to `gm/`.

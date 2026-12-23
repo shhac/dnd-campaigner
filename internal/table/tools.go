@@ -28,7 +28,7 @@ func during[T any](t *Table, who string, kind use, do func(*turn, T) (string, er
 		t.mu.Lock()
 		defer t.mu.Unlock()
 		now := t.turn
-		if now == nil || now.who != who || now.failure != nil {
+		if now == nil || now.who != who || now.over || now.failure != nil {
 			return "", notYourTurn
 		}
 		if now.closing && kind == playing {

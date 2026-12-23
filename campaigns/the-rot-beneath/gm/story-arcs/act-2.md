@@ -11,7 +11,7 @@ The party must venture into the sewers and subterranean depths to find the cult'
 - The cult once worshipped Bhaal. Now it worships nothingness itself (`factions/hollow-congregation.md`)
 
 ## NPC Hidden Motivations
-See the Secrets sections of `npcs/aldric-portyr.md`, `npcs/nine-fingers-keene.md` and `npcs/wiven-mirsk.md`.
+See what they keep to themselves in `cast/aldric-portyr.md`, `cast/nine-fingers-keene.md` and `cast/wiven-mirsk.md`.
 
 ## Key Challenges
 - Gaining Guild trust/passage through their territory

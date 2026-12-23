@@ -37,7 +37,7 @@ type desk struct {
 var (
 	plainName = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
 	// additions are the only files a new character may bring.
-	additions = regexp.MustCompile(`^(party/[a-z0-9-]+/(sheet|appearance|gm)|gm/npcs/[a-z0-9-]+)\.md$`)
+	additions = regexp.MustCompile(`^(party/[a-z0-9-]+/(sheet|appearance|gm)|(cast|gm/npcs)/[a-z0-9-]+)\.md$`)
 )
 
 func newDesk(kind Kind, campaigns, id, draft string) (*desk, error) {
@@ -62,14 +62,14 @@ func (d *desk) write(name, text string) error {
 		return seat.Refuse("%q should be a path inside the campaign that ends in .md, such as common/world.md", name)
 	}
 	top, _, nested := strings.Cut(name, "/")
-	if !nested || !slices.Contains([]string{"common", "gm", "party"}, top) {
-		return seat.Refuse("%q should be inside common/, gm/ or party/, because the folder decides who reads it", name)
+	if !nested || !slices.Contains([]string{"common", "gm", "party", "cast"}, top) {
+		return seat.Refuse("%q should be inside common/, party/, cast/ or gm/, because the folder decides who reads it", name)
 	}
 	if strings.TrimSpace(text) == "" {
 		return seat.Refuse("there is nothing to write")
 	}
 	if d.kind == Character && !additions.MatchString(name) {
-		return seat.Refuse("a new character can only add their own folder in party/, or one file in gm/npcs/")
+		return seat.Refuse("a new character can only add their own folder in party/, or for someone outside the party, one page each in cast/ and gm/npcs/")
 	}
 	if _, err := os.Stat(filepath.Join(d.campaigns, d.id, filepath.FromSlash(name))); err == nil {
 		return seat.Refuse("%s already exists, and existing files aren't changed here", name)
@@ -162,7 +162,7 @@ func (d *desk) partial(files []string) []string {
 	var found []string
 	for _, name := range files {
 		folder := path.Dir(name)
-		if strings.HasPrefix(name, "party/") && !slices.Contains(files, folder+"/sheet.md") {
+		if strings.HasPrefix(folder, "party/") && !slices.Contains(files, folder+"/sheet.md") {
 			found = append(found, folder+" has no sheet.md")
 		}
 	}

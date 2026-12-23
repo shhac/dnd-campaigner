@@ -2,6 +2,7 @@ package table
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 
 	"github.com/shhac/dnd-campaigner/internal/campaign"
@@ -15,6 +16,10 @@ const (
 	maxSaid = 3
 	maxDid  = 3
 )
+
+// aside is a stage direction written into speech. A word or two between
+// asterisks is only emphasis.
+var aside = regexp.MustCompile(`\*[^*]*\S\s+\S+\s+\S[^*]*\*`)
 
 const waiting = seat.Refusal("The Game Master has to settle what you just tried. End your turn here.")
 
@@ -47,20 +52,13 @@ func (t *Table) playerTools(id string) []seat.Tool {
 	for _, c := range character.Sheet.Conflicts {
 		conflicts = append(conflicts, c.When)
 	}
-	hidden := seat.Maybe(seat.Flag("hidden", "true if nobody else should notice. The Game Master always knows."))
 	return []seat.Tool{
-		seat.NewTool("say", "Say something aloud, in your character's voice. Everyone with you hears it.",
-			seat.Object(
-				seat.Text("text", "Only the words spoken, without quotation marks."),
-				seat.Maybe(seat.List("to", "Names, to say it quietly so that only they hear. Leave out to speak normally."))),
-			during(t, id, playing, func(now *turn, a sayArgs) (string, error) { return t.say(now, id, a) })),
-		seat.NewTool("act", "Do something that can't fail. One or two sentences, third person, present tense.",
-			seat.Object(seat.Text("text", "What your character does."), hidden),
-			during(t, id, playing, func(now *turn, a actArgs) (string, error) { return t.act(now, id, a) })),
+		t.sayTool(id),
+		t.actTool(id, "Do something that can't fail. One or two sentences, third person, present tense."),
 		seat.NewTool("try", "Attempt something that might fail. The Game Master settles how it goes, so end your turn afterwards.",
 			seat.Object(
 				seat.Text("skill", "The skill, ability, saving throw or tool that fits best: "+campaign.Checks()+"."),
-				seat.Text("doing", "What you are attempting and how, never how it turns out."), hidden),
+				seat.Text("doing", "What you are attempting and how, never how it turns out."), hiddenFlag()),
 			during(t, id, playing, func(now *turn, a tryArgs) (string, error) { return t.try(now, id, a) })),
 		seat.NewTool("torn", "Roll privately when you honestly can't decide. Nobody else learns that you rolled.",
 			seat.Object(seat.OneOf("over", "Which of your inner conflicts this is.", conflicts...)),
@@ -79,9 +77,31 @@ func (t *Table) playerTools(id string) []seat.Tool {
 				}
 				return t.record(game.Event{Kind: game.Journal, Actor: id, Text: a.Text, SeenBy: []string{id}}, "Written.")
 			})),
-		seat.NewTool("pass", "Let the moment go by.", seat.Object(),
-			during(t, id, playing, func(*turn, noArgs) (string, error) { return "End your turn here.", nil })),
+		t.passTool(id),
 	}
+}
+
+func hiddenFlag() seat.Field {
+	return seat.Maybe(seat.Flag("hidden", "true if nobody else should notice. The Game Master always knows."))
+}
+
+func (t *Table) sayTool(id string) seat.Tool {
+	return seat.NewTool("say", "Say something aloud, in your character's voice. Everyone with you hears it.",
+		seat.Object(
+			seat.Text("text", "Only the words spoken, without quotation marks."),
+			seat.Maybe(seat.List("to", "Names, to say it quietly so that only they hear. Leave out to speak normally."))),
+		during(t, id, playing, func(now *turn, a sayArgs) (string, error) { return t.say(now, id, a) }))
+}
+
+func (t *Table) actTool(id, about string) seat.Tool {
+	return seat.NewTool("act", about,
+		seat.Object(seat.Text("text", "What your character does."), hiddenFlag()),
+		during(t, id, playing, func(now *turn, a actArgs) (string, error) { return t.act(now, id, a) }))
+}
+
+func (t *Table) passTool(id string) seat.Tool {
+	return seat.NewTool("pass", "Let the moment go by.", seat.Object(),
+		during(t, id, playing, func(*turn, noArgs) (string, error) { return "End your turn here.", nil }))
 }
 
 // allows is what every public act has to pass: something to say, and nothing
@@ -104,22 +124,31 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 	if err := now.allows(a.Text); err != nil {
 		return "", err
 	}
+	if aside.MatchString(a.Text) {
+		return "", seat.Refuse("Put only the words spoken in text. Use act for the rest, or to if it's said quietly.")
+	}
 	if now.said == maxSaid {
 		return "", seat.Refuse("That's plenty for one turn. Let someone answer.")
 	}
 	now.said++
-	return t.record(game.Event{Kind: game.Speech, Actor: id, Text: a.Text, To: a.To, SeenBy: t.hears(id, a.To)}, "Said.")
+	return t.record(game.Event{Kind: game.Speech, Actor: id, Voice: t.voice(id), Text: a.Text, To: a.To, SeenBy: t.hears(id, a.To)}, "Said.")
 }
 
 func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 	if err := now.allows(a.Text); err != nil {
 		return "", err
 	}
+	if spoken.MatchString(a.Text) {
+		return "", seat.Refuse("Use say for the words, and act for what goes with them.")
+	}
+	if err := t.unknown(id, a.Text); err != nil {
+		return "", err
+	}
 	if now.did == maxDid {
 		return "", seat.Refuse("That's plenty for one turn. Let the moment land.")
 	}
 	now.did++
-	return t.record(game.Event{Kind: game.Action, Actor: id, Text: a.Text, SeenBy: t.sees(id, a.Hidden)}, "Done.")
+	return t.record(game.Event{Kind: game.Action, Actor: id, Voice: t.voice(id), Text: a.Text, SeenBy: t.sees(id, a.Hidden)}, "Done.")
 }
 
 func (t *Table) try(now *turn, id string, a tryArgs) (string, error) {

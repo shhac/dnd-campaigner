@@ -3,6 +3,7 @@ package table
 import (
 	"context"
 	"fmt"
+	"regexp"
 	"slices"
 	"strings"
 
@@ -12,15 +13,14 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/seat"
 )
 
+// spoken is speech inside narration: three words or more between quotation marks.
+// Fewer are usually a name or a turn of phrase.
+var spoken = regexp.MustCompile(`["“][^"“”]*\S\s+\S+\s+\S[^"“”]*["”]`)
+
 const handedOver = seat.Refusal("You've handed over. End your turn here and let them play.")
 
 type (
 	narrateArgs struct {
-		Text string   `json:"text"`
-		To   []string `json:"to"`
-	}
-	speakArgs struct {
-		As   string   `json:"as"`
 		Text string   `json:"text"`
 		To   []string `json:"to"`
 	}
@@ -63,19 +63,17 @@ type (
 )
 
 func (t *Table) gmTools() []seat.Tool {
-	to := seat.List("to", "Who perceives this: the names of party members, or \"everyone\". If it's said quietly, or only some are close enough or sharp enough to catch it, name them.")
+	to := seat.List("to", "Who perceives this: names, or \"everyone\". If it's said quietly, or only some are close enough or sharp enough to catch it, name them.")
 	seenBy := seat.Maybe(seat.List("seen_by", "Other party members who would see the roll. The one rolling always does."))
-	return []seat.Tool{
-		seat.NewTool("narrate", "Describe what the party perceives.",
+	return append(t.castGMTools(),
+		seat.NewTool("narrate", "Describe what the party perceives. People speak for themselves, so don't write their words here: cue them.",
 			seat.Object(seat.Text("text", "Prose for the players. No DCs, no numbers, nothing they couldn't perceive."), to),
 			gmTool(t, func(_ *turn, a narrateArgs) (string, error) {
+				if spoken.MatchString(a.Text) {
+					return "", seat.Refuse("Someone speaks in that. Leave their words out and cue them instead. If it's something written, put it in *asterisks*.")
+				}
 				return t.gmSays(game.Event{Kind: game.Narration, Text: a.Text}, a.To)
 			})),
-		seat.NewTool("speak_as", "Speak aloud as someone who isn't in the party.",
-			seat.Object(
-				seat.Text("as", "What the listeners would call the speaker. Use a description until they've learnt the name."),
-				seat.Text("text", "Only the words spoken, without quotation marks."), to),
-			gmTool(t, t.speakAs)),
 		seat.NewTool("check", "Have a party member roll against a DC. The bonus comes from their sheet. This settles what they last tried, if they are waiting on you.",
 			seat.Object(
 				seat.Text("who", "The party member rolling."),
@@ -90,8 +88,8 @@ func (t *Table) gmTools() []seat.Tool {
 		seat.NewTool("roll", "Roll other dice, such as damage or an enemy's attack.",
 			seat.Object(seat.Text("dice", "Such as 2d6+3."), seat.Text("for", "What it is for."), seenBy),
 			gmTool(t, t.rollFor)),
-		seat.NewTool("move", "Put party members in a different place from the others, or bring them back. They hear and see only what happens where they are. Only those who move are told, so narrate what anyone left behind sees.",
-			seat.Object(seat.List("who", "The party members who move."), seat.Text("place", "A short name for where they are now. Use the same name to bring people together.")),
+		seat.NewTool("move", "Put people in a different place from the others, or bring them back. They hear and see only what happens where they are. Only those who move are told, so narrate what anyone left behind sees.",
+			seat.Object(seat.List("who", "Everyone who moves, in the party or brought in with enter."), seat.Text("place", "A short name for where they are now. Use the same name to bring people together.")),
 			gmTool(t, t.move)),
 		seat.NewTool("arrive", "Bring someone into the party who hasn't been in the game yet. You'll be given their sheet.",
 			seat.Object(seat.Text("who", "Their name."), seat.Text("place", "Where they are.")),
@@ -122,7 +120,7 @@ func (t *Table) gmTools() []seat.Tool {
 				seat.Text("prompt", "What is in front of them, in a sentence. Only they see this."),
 				seat.Flag("decision", "true if they are being asked to agree to, commit to or go along with something."))),
 			gmTool(t, t.handOver)),
-	}
+	)
 }
 
 // gmTool is one that moves the game on, which stops once the GM has handed over
@@ -149,13 +147,6 @@ func (t *Table) gmSays(e game.Event, to []string) (string, error) {
 	}
 	e.Actor, e.SeenBy = game.GM, seenBy
 	return t.record(e, "Told to "+strings.Join(t.names(seenBy[1:]), ", ")+".")
-}
-
-func (t *Table) speakAs(_ *turn, a speakArgs) (string, error) {
-	if c, ok := t.Campaign.Resolve(a.As); ok {
-		return "", seat.Refuse("%s is in the party, so only their player speaks for them.", c.Name)
-	}
-	return t.gmSays(game.Event{Kind: game.Speech, Voice: a.As, Text: a.Text}, a.To)
 }
 
 func (t *Table) check(_ *turn, a checkArgs) (string, error) {
@@ -226,7 +217,7 @@ func (t *Table) rollFor(_ *turn, a rollArgs) (string, error) {
 }
 
 func (t *Table) move(_ *turn, a moveArgs) (string, error) {
-	ids, err := t.party(a.Who)
+	ids, err := t.people(a.Who)
 	if err != nil {
 		return "", err
 	}
@@ -242,7 +233,12 @@ func (t *Table) move(_ *turn, a moveArgs) (string, error) {
 // doesn't leave two people in one room unable to hear each other.
 func (t *Table) samePlace(name string) string {
 	name = strings.TrimSpace(name)
-	for _, known := range places(t.state()) {
+	s := t.state()
+	known := places(s)
+	for _, role := range s.Cast {
+		known = append(known, role.Place)
+	}
+	for _, known := range known {
 		if strings.EqualFold(known, name) {
 			return known
 		}

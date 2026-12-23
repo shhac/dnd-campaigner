@@ -15,7 +15,7 @@ The party investigates the warehouse thefts and strange blight for Vendrath Hold
 - The Guild is losing people too and might help. Nine-Fingers is aware something supernatural is happening and is looking for allies
 
 ## NPC Hidden Motivations
-See the Secrets sections of `npcs/lysara-vendrath.md`, `npcs/sergeant-korvus-thane.md`, `npcs/lieutenant-moira-ashford.md` and `npcs/nine-fingers-keene.md`.
+See what they keep to themselves in `cast/lysara-vendrath.md`, `cast/sergeant-korvus-thane.md`, `cast/lieutenant-moira-ashford.md` and `cast/nine-fingers-keene.md`.
 
 ## Planned Events
 - Lysara will offer 50gp per party member upfront, 200gp each upon completion

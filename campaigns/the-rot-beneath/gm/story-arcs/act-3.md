@@ -10,7 +10,7 @@ The party descends to the cult's sanctum - the Hollow Heart - where "The Absence
 The nature of The Absence, the identity of the Hollow Voice and the ritual's timeline are in the GM Notes of `factions/hollow-congregation.md`.
 
 ## NPC Hidden Motivations
-See the Secrets section and GM Notes of `npcs/veris-mourncrow.md`.
+See what they keep to themselves in `cast/veris-mourncrow.md`, and the GM Notes of `gm/npcs/veris-mourncrow.md`.
 
 ## Climax Possibilities
 - Direct confrontation with The Absence

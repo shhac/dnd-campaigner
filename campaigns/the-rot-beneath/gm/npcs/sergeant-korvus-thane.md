@@ -4,6 +4,8 @@
 **Location**: Flaming Fist headquarters, or wherever investigations need to be suppressed
 **Campaign**: The Rot Beneath
 
+**Their own page**: `cast/sergeant-korvus-thane.md`, which is all that whoever plays them is given
+
 ## Quick Reference
 
 | | |
@@ -13,43 +15,10 @@
 | **Age** | Late 40s |
 | **Status** | Alive |
 
-## Appearance
+## What they don't know
 
-A heavyset man running to fat, with thinning red hair and a face that was probably handsome before drink and stress bloated it. His uniform is expensive - too expensive for his rank - and he wears gold rings on three fingers. His eyes are bloodshot and he sweats more than the weather warrants. He looks like a man who hasn't slept well in months.
-
-## Personality
-
-**Demeanor**: Blustering, defensive, using aggression to cover fear
-**Motivation**: Survival - covering his crimes, protecting himself from the cult
-**Fear**: Being exposed, what the cult will do if he stops being useful
-
-**Personality Traits**:
-- Coward who uses his position as a shield
-- Once had principles, buried them long ago under compromises
-- Desperately trying to convince himself he's still in control
-
-## Voice & Mannerisms
-
-**Speech Pattern**: Loud, talks over people, asks aggressive questions to put them on defensive. When rattled, his voice goes higher and faster.
-**Mannerisms**: Mops his face with a handkerchief constantly. Jingling the coins in his pocket. Won't meet eyes for long when lying.
-**Sample Dialogue**: "You want to file a report? Fine, file it. I've got a stack of reports that high - yours will get handled when it gets handled. Now get out of my office."
-
-## What They Know
-
-### Public Knowledge
-- He's in charge of investigating "sensitive matters" in the Lower City
-- He's expensive - everyone knows he takes bribes
-- He's connected - complaints against him go nowhere
-
-### Private Knowledge (requires trust/persuasion)
-- He won't share anything willingly - he's too scared of both exposure and the cult
-
-### Secrets (GM only)
-- The cult has evidence of a murder he committed fifteen years ago - killed a man in a gambling dispute, covered it up
-- He doesn't know the full scope of the cult's activities - he thinks he's covering for corrupt nobles, not an apocalyptic plot
-- He's been suppressing investigations for eight months
-- He's been drinking himself to sleep every night and is deteriorating
-- Part of him wants to be caught - he can't live like this much longer
+- The full scope of the cult's activities. He thinks he's covering for corrupt nobles, not an apocalyptic plot.
+- That Lieutenant Ashford suspects him and is still investigating on her own time.
 
 ## Relationship to Party
 

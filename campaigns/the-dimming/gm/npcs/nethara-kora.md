@@ -4,6 +4,8 @@
 **Location**: Died at the Layered Rest in Dustmeet
 **Campaign**: The Dimming
 
+**Their own page**: `cast/nethara-kora.md`, which is all that whoever plays them is given
+
 ## Quick Reference
 
 | | |
@@ -12,43 +14,6 @@
 | **Occupation** | Keth'vorah Investigator |
 | **Age** | Middle-aged (equivalent) |
 | **Status** | Dead |
-
-## Appearance
-
-A lean Vel'ashi woman with skin that still carries traces of traveling camouflage - mottled grays and browns that never fully faded back to her natural blue-green. Her features are sharp, her eyes (now closed forever) were described by those who knew her as "seeing too much." Deep claw wounds mar her shoulder and side—the unmistakable marks of a glintcat, though she traveled too carefully to have been caught unawares by a wild one.
-
-## Personality
-
-**Demeanor**: Was known for quiet intensity and uncomfortable questions
-**Motivation**: Uncovering truth, protecting her people from forgotten dangers
-**Fear**: That the old mistakes would repeat, that she would fail her order
-
-**Personality Traits**:
-- Asked questions others avoided
-- Rarely smiled, but when she did it transformed her face
-- Kept detailed journals (currently missing)
-
-## Voice & Mannerisms
-
-**Speech Pattern**: Precise, economical with words, occasionally archaic phrasing
-**Mannerisms**: Touched her shoulder when thinking, tilted her head when listening
-**Sample Dialogue**: "The comfortable answer is rarely the true one."
-
-## What They Know
-
-### Public Knowledge
-- She was investigating disturbances in the western reaches
-- She had been traveling alone for weeks
-- She was respected within the Keth'vorah
-
-### Private Knowledge (requires trust/persuasion)
-- N/A (deceased)
-
-### Secrets (GM only)
-- She discovered the humans at Second Anchor were experimenting with the nanomachine network
-- She realized "magic" was technology and was deeply shaken by this
-- She was attacked by human mercenaries who wanted the Eth'koru; they used a trained glintcat to track and wound her
-- Her journals contain detailed observations about Second Anchor's experiments - they are somewhere on her trail
 
 ## Relationship to Party
 
@@ -72,6 +37,8 @@ A lean Vel'ashi woman with skin that still carries traces of traveling camouflag
 - The mercenaries who killed her may still be seeking the artifact
 
 ## GM Notes
+
+Her own page describes her as she was in her last days, alive. In play she is dead: her eyes are closed, her journals are missing, and there is no one left to win over. The claw marks are a clue, since she traveled too carefully to have been caught unawares by a wild glintcat.
 
 Nethara'kora discovered something that challenged everything she believed about her world. In the days before her death, she realized that the "magic" the Vel'ashi take for granted - their shape-shifting, the bioluminescent growths, the subtle technologies everyone uses without understanding - all came from an ancient nanomachine network. And humans at Second Anchor were trying to turn it off.
 

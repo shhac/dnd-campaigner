@@ -4,6 +4,8 @@
 **Location**: Research Dome, Second Anchor (abandoned settlement)
 **Campaign**: The Dimming
 
+**Their own page**: `cast/hessa-tolvren-nakamura.md`, which is all that whoever plays them is given
+
 ## Quick Reference
 
 | | |
@@ -12,51 +14,6 @@
 | **Occupation** | Lead Researcher, Planetary Substrate Studies |
 | **Age** | 52 |
 | **Status** | Alive |
-
-## Appearance
-
-A sharp-featured woman whose cybernetic implants tell the story of a dedicated scientist. Her left eye has been replaced with an ocular suite - a pale blue lens that glows faintly when processing data - and thin dermal circuitry traces from her temples down to her jawline like silver veins. Her natural eye is dark brown, intense, always watching. Her hair, once black, has gone steel-grey and is kept short and practical. She moves with the precise economy of someone who has spent decades in laboratories, every gesture purposeful.
-
-## Personality
-
-**Demeanor**: Quietly intense, patient until she isn't, treats everyone like a colleague worth convincing
-**Motivation**: Protect humanity - and all sentient life on Keth'toh - from what she believes is a dormant alien threat
-**Fear**: That she'll hesitate too long and everyone will die; that her caution cost lives
-
-**Personality Traits**:
-- Explains her reasoning thoroughly, as if teaching a class
-- Admits uncertainty freely, but acts decisively once she's made a choice
-- Remembers every colleague she's lost to this planet - all four names
-- Struggles to understand why the Vel'ashi don't want to know the truth about their "magic"
-
-## Voice & Mannerisms
-
-**Speech Pattern**: Measured, academic, fond of rhetorical questions. Occasionally slips into data-speak ("The probability envelope suggests..."). Her voice is low and calm, rarely raised.
-**Mannerisms**: Touches her implant eye when thinking. Draws diagrams in the air while explaining. Leans forward when listening to disagreement, genuinely wanting to understand.
-**Sample Dialogue**: "I know how this sounds. Believe me - I spent three years hoping I was wrong. I'm not asking you to trust me. I'm asking you to look at the data and tell me what *you* see."
-
-## What They Know
-
-### Public Knowledge
-- She leads the settlement's research into the planetary nanomachine network (called the "substrate")
-- She arrived 15 years ago with advanced scanning equipment; relocated to Second Anchor 5 years ago for better facilities and privacy
-- She believes the substrate is dangerous alien technology, not native to Keth'toh
-- She's developed some kind of countermeasure, though details are classified
-
-### Private Knowledge (requires trust/persuasion)
-- The nanomachine network responds to her experiments - it's become more active over the past year
-- She's detected what she interprets as "control signals" originating from ancient sites
-- She hired mercenaries to recover the Eth'koru after detecting its activation - she needs it to complete her research
-- Several of her colleagues have expressed doubts; she's heard them out but remains convinced
-- The shutdown protocol is ready but requires final calibration data
-
-### Secrets (GM only)
-- Her fundamental assumption is wrong: she believes the network is an invasive alien system controlling the native population. In truth, the Keth'ashi *built* it - it's their legacy, not their prison.
-- Her scanner interpretations are biased by her hypothesis; she sees "control" where there is "maintenance"
-- The "danger readings" she's detected are the network responding to her interference, not evidence of hostile intent
-- She has nightmares about the network "waking up" and taking direct control of the Vel'ashi - this fear drives her urgency
-- She genuinely doesn't know the mercenaries killed Nethara'kora; she authorized "recovery by any means" and didn't ask questions
-- Part of her hesitation isn't scientific - she's afraid of what happens if she's wrong
 
 ## Relationship to Party
 
@@ -162,6 +119,14 @@ Hessa is a scientist. She follows evidence. But her current hypothesis is deeply
 If Hessa is forced to accept she's wrong, her first reaction will be horror. She nearly killed a world. She killed people to get the artifact. She spent fifteen years building a weapon against something that wasn't a threat.
 
 How she handles this determines whether she becomes an ally or destroys herself. The party can help her find a way forward - redirecting her research toward understanding rather than destruction. Or they can leave her to collapse under the weight of what she nearly did.
+
+## What they don't know
+
+- Her fundamental assumption is wrong. The network is not an invasive alien system controlling the native population: the Keth'ashi *built* it - it's their legacy, not their prison
+- Her scanner interpretations are biased by her hypothesis; she sees "control" where there is "maintenance"
+- The network's activity over the past year, and the "danger readings" she's detected, are it responding to her experiments, not evidence of hostile intent
+- The mercenaries killed Nethara'kora. She genuinely doesn't know. The opening position under Hessa's Arguments, where she owns to deaths, only fits once she has learned it
+- The shutdown is not reversible in any way that matters: it would cause ecological collapse
 
 ## GM Notes
 

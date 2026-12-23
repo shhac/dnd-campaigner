@@ -24,7 +24,8 @@ Each session has its own settings, kept until you change them:
 | `--beats 4` | how many scenes to play |
 | `--fade-to-black=false` | stops cutting away from intimate scenes. On by default |
 | `--act 2` | lets the Game Master read the campaign's secrets up to that act |
-| `--gm`, `--players` | which models play, such as `claude:opus` |
+| `--gm`, `--players`, `--npcs` | which model plays the Game Master, the party, and everyone else. `claude:opus`, `claude:opus` and `claude:sonnet` unless you say |
+| `--model Lasinne=claude:sonnet` | a different model for one person, in the party or with a page in `cast/`. Repeat it for more |
 | `--reveal` | also prints journals, private rolls and the Game Master's notes. **Spoilers** |
 
 Games are saved outside this folder, in `~/.local/state/app.paulie.dnd-campaigner/games/`.
@@ -43,9 +44,9 @@ Each is a conversation with a designer that asks, proposes, then writes the file
 
 ## How secrets stay secret
 
-A Go program runs the table. It holds the story so far, rolls the dice, decides whose turn it is, and gives each character a sealed AI session of their own. That session is given the character's own sheet, what everyone knows, and what the character has witnessed. It has no other way to look anything up, so secrets, motives and journals stay private because nothing else can reach them, not because a prompt asked nicely.
+A Go program runs the table. It holds the story so far, rolls the dice, decides whose turn it is, and gives each character a sealed AI session of their own. People outside the party get one too, whenever the Game Master brings them in, so an innkeeper can only give away what the innkeeper knows. A character's session is given the character's own sheet, what everyone knows, and what the character has witnessed. It has no other way to look anything up, so secrets, motives and journals stay private because nothing else can reach them, not because a prompt asked nicely.
 
-The Game Master sees every sheet, but never a journal or a private roll.
+The Game Master sees every sheet and page, but never a journal or a private roll.
 
 - `go test ./...` plays a game with a secret planted in every private place, and fails if one reaches the wrong session.
 - `bin/campaigner doctor` checks that real sessions on your machine get only the game's tools. Claude Code also tells each session your account's email address, which can't be turned off.

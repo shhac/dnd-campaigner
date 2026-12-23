@@ -21,10 +21,18 @@ type Settings struct {
 	Beats int `json:"beats"`
 	// Act is the furthest act the GM may read.
 	Act int `json:"act"`
+	// GM, Players and NPCs say which model plays each, as engine:model.
+	GM      string `json:"gm"`
+	Players string `json:"players"`
+	NPCs    string `json:"npcs"`
+	// Models are exceptions for one person, by the name the log gives them.
+	Models map[string]string `json:"models,omitempty"`
 }
 
 // DefaultSettings are a new game's.
-func DefaultSettings() Settings { return Settings{FadeToBlack: true, Beats: 4, Act: 1} }
+func DefaultSettings() Settings {
+	return Settings{FadeToBlack: true, Beats: 4, Act: 1, GM: "claude:opus", Players: "claude:opus", NPCs: "claude:sonnet"}
+}
 
 // Game is a saved game: which campaign, and how the owner wants it played.
 type Game struct {
@@ -83,7 +91,7 @@ func (s Store) Get(id string) (Game, error) {
 	if err != nil {
 		return Game{}, err
 	}
-	g := Game{ID: id}
+	g := Game{ID: id, Settings: DefaultSettings()} // for what an older game didn't save
 	return g, json.Unmarshal(data, &g)
 }
 

@@ -4,6 +4,8 @@
 **Location**: Northern Nalkamaa, surviving alone between Kylmaharju and Tsikhe-Dzveli
 **Campaign**: The Starving Reach
 
+**Their own page**: `cast/aino-lahtinen.md`, which is all that whoever plays them is given
+
 ## Quick Reference
 
 | | |
@@ -13,49 +15,12 @@
 | **Age** | 29 |
 | **Status** | Alive — barely. Malnourished, paranoid, carrying the Humming Stone. |
 
-## Appearance
+## What they don't know
 
-Gaunt and weathered beyond her years. Dark hair hacked short with a knife for practicality. Fingers stained with charcoal and ink — she hasn't stopped mapping, even while running. Her clothes are layers of salvaged expedition gear, patched and repatched. She moves like prey: quick, low, always checking behind her. Her eyes are sharp but sunken. She carries a leather map case like a lifeline.
-
-## Personality
-
-**Demeanor**: Wary, brittle, competent beneath the trauma
-**Motivation**: Get the Humming Stone to someone who understands what it is. Survive long enough to warn people.
-**Fear**: Being found by whatever followed her from the ruin. Being forced to go back.
-
-**Personality Traits**:
-- Maps everything compulsively — terrain, camps, ruin layouts. It's how she processes fear: if she can map it, she can understand it.
-- Trusts actions over words. She'll watch what the party does before deciding whether to reveal what she knows.
-- Dark, sudden humor that catches people off guard — a survival mechanism from weeks alone.
-
-## Voice & Mannerisms
-
-**Speech Pattern**: Rapid, clipped, prone to tangents when stressed. She starts sentences in the middle of thoughts, assuming the listener has been following her internal monologue. When she calms down, she's precise and articulate — the training shows through.
-
-**Mannerisms**: Draws in the dirt while talking. Touches the map case repeatedly. Flinches at subsonic vibrations.
-
-**Sample Dialogue**:
-- "You're from the Crown. How many did they send? Four. They sent four. That's — that's not a rescue party. That's a scouting party. They don't want us back, they want data."
-- "I can show you where the camp was. I can show you where they went in. I will not go back inside."
-- "The stone hums louder when you face north. I've been walking south. Draw your own conclusions."
-
-## What They Know
-
-### Public Knowledge
-- Skilled cartographer attached to Seppanen's expedition
-- Known in the Cartographic Survey as meticulous and stubborn about accuracy
-
-### Private Knowledge (requires trust/persuasion)
-- The expedition split on the eighth night. She was with the group that went deeper initially but turned back when the architecture stopped making sense — rooms connecting to places they shouldn't, corridors that curved upward but felt level
-- She broke the Humming Stone from the central pillar in a moment of panicked vandalism — she was trying to break line-of-sight from something she could feel watching her
-- Commander Seppanen ordered the retreat but was visibly struggling. She thinks he was hearing things before anyone else.
-- Two "soldiers" in the expedition — Ilmari and Esko — had separate communications equipment and were mapping different things than the rest of the survey team
-
-### Secrets (GM only)
-- She is at Drift 1 and doesn't know the concept exists. She attributes her unease and broken sleep to normal trauma.
-- The Humming Stone is partially protecting her — its resonance creates a small zone of disruption that the Chorus has difficulty penetrating. She doesn't know this consciously but has noticed she sleeps better holding it.
-- Her maps of Tsikhe-Dzveli's interior are the most accurate record in existence. They show structural impossibilities that suggest the ruin reconfigures itself.
-- She saw Eero Pellervo among those who descended deeper. Eero was lucid but insistent — said the voices "made sense" if you listened long enough. She hasn't shared this because she doesn't know Ruska is in the party.
+- She is at Drift 1 and doesn't know the concept exists. She puts her unease and broken sleep down to normal trauma.
+- The Humming Stone is partially protecting her: its resonance creates a small zone of disruption that the Chorus has difficulty penetrating. She has only noticed that she sleeps better holding it. It also marks her location (`story-arcs/act-1.md`).
+- Ruska, Eero's sibling, is in the party. That's the only reason she hasn't mentioned seeing Eero.
+- Corporal Maki and Private Nurmi are Ilmari Niskanen and Esko Haapala. She knows them only by those names.
 
 ## Relationship to Party
 

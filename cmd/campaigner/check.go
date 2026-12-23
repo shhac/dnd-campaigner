@@ -98,14 +98,14 @@ func playable(cmd *cobra.Command) (*campaign.Campaign, error) {
 	return nil, errors.New("there is no campaign with a character to check with")
 }
 
-// prove checks the two kinds of seat a real game has.
+// prove checks each kind of seat a real game has.
 func prove(cmd *cobra.Command, design *campaign.Campaign, model seat.Model) error {
 	folder, err := sessionsFolder()
 	if err != nil {
 		return err
 	}
 	defer os.RemoveAll(folder)
-	specs := table.New(table.Config{Campaign: design, Settings: game.DefaultSettings(), Roll: dice.Fair, GM: model, Player: model}).Specs()
+	specs := table.New(table.Config{Campaign: design, Settings: game.DefaultSettings(), Roll: dice.Fair, GM: model, Player: model, NPC: model}).Specs()
 	for who, spec := range specs {
 		if err := (seat.Sealed{Dir: folder}).Prove(cmd.Context(), spec); err != nil {
 			return fmt.Errorf("the seat for %s isn't sealed: %w", who, err)

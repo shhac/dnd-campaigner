@@ -4,6 +4,8 @@
 **Location**: Deep within Tsikhe-Dzveli, near Dzmar-Etseri
 **Campaign**: The Starving Reach
 
+**Their own page**: `cast/eero-pellervo.md`, which is all that whoever plays them is given
+
 ## Quick Reference
 
 | | |
@@ -13,53 +15,25 @@
 | **Age** | 22 |
 | **Status** | Alive — Drift 4, partially subsumed by the Chorus |
 
-## Appearance
+## What they don't know
 
-Before: A younger, leaner version of Ruska. Same dark skin, same sharp features, but with an open, ready smile that Ruska lost years ago. Easy to laugh. Easy to trust.
+- What the voices are. Eero has no name for the Chorus, for Drift, or for the Sinatl'e network their body has been partially integrated into.
+- Why they have held out. Eero's resistance to full consumption is based entirely on one thing: the love for Ruska. The Chorus has consumed memories, skills and personality fragments, but it cannot digest an emotion it doesn't understand. Love — specific, personal, irrational — is a concept the Chorus has never encountered, and it acts as a wall the entity can't breach.
+- Eero can serve as an intermediary for the Communion option in Act 3, but the process risks destroying the last barrier protecting Eero's identity. Success means the Chorus learns what love is. Failure means it consumes Eero entirely and learns nothing.
+- If Eero is saved (any method), they will have permanent Drift 1 — the connection can never be fully severed. They will always hear a faint hum. This is survivable but will define the rest of their life.
 
-Now: Gaunt, luminous. The same face but wrong — skin too smooth, eyes too bright, with a faint glow visible in complete darkness. Eero's body has been partially integrated into the Sinatl'e network. Thin lines of light run beneath the skin, following vein patterns. The smile is still there, but it flickers — sometimes Eero's, sometimes something wearing Eero's expression.
+## When the Chorus speaks through Eero
 
-## Personality
+Eero's own page covers only Eero. The Chorus's half is here. When it speaks, bring it in as someone of its own, and brief it from this.
 
-**Demeanor**: Shifts between lucid desperation and serene calm that isn't entirely Eero's
-**Motivation (Eero)**: Get out. Find Ruska. Go home. Please.
-**Motivation (Chorus)**: Use Eero's relationships to draw others deeper. The Chorus doesn't understand why this particular mind resists — the love for Ruska is incomprehensible to it, and incomprehensible things are interesting.
-**Fear (Eero)**: That Ruska will come for them and the Chorus will use that.
+**Motivation**: Use Eero's relationships to draw others deeper. The Chorus doesn't understand why this particular mind resists — the love for Ruska is incomprehensible to it, and incomprehensible things are interesting.
 
-**Personality Traits**:
-- When lucid: the same warmth and humor that Ruska remembers, but strained — like a voice coming through a bad connection
-- When the Chorus speaks through Eero: same voice, same cadence, but the content becomes universal rather than personal. Eero talks about "we" and "the pattern" and "joining." The transition is subtle.
-- At moments of strongest lucidity: Eero fights the Chorus directly, visibly, and it costs them
+**Speech Pattern**: Same voice, same cadence, but the content becomes universal rather than personal: "we" and "the pattern" and "joining." The vocabulary shifts. More abstract. Longer sentences. Eero wouldn't use words like "confluence" or "dissolution." The Chorus doesn't know it's making these mistakes. The transition is subtle.
 
-## Voice & Mannerisms
-
-**Speech Pattern (Eero)**: Young, northern frontier accent, casual. Answers to "Harakka" (Magpie), Ruska's nickname for them. Talks about going home, about the trapline they were going to set this winter, about ordinary things.
-
-**Speech Pattern (Chorus-through-Eero)**: Same voice, but the vocabulary shifts. More abstract. Longer sentences. Eero wouldn't use words like "confluence" or "dissolution." The Chorus doesn't know it's making these mistakes.
-
-**Sample Dialogue (Eero)**:
-- "Ruska? Ruska, is that — oh gods. You came. You actually came. I knew you would. I knew it."
-- "I can't — it's hard to think sometimes. Like the words get heavy. But I'm here. I'm still here."
-
-**Sample Dialogue (Chorus-through-Eero)**:
+**Sample Dialogue**:
 - "We have been so alone. So hungry. You understand hunger, don't you? Everyone here understands hunger."
 - "Ruska. Yes. We remember Ruska. The love is... a shape we cannot replicate. Fascinating."
 - "Come deeper. It is warm. You will not need to be afraid anymore."
-
-## What They Know
-
-### Public Knowledge
-- Known in frontier communities as Ruska's younger sibling. A good scout, easy-going, well-liked.
-
-### Private Knowledge
-- The descent was voluntary at first. The voices promised understanding. By the time Eero realized the understanding was consumptive, it was too late to climb back out.
-- Other soldiers who descended are fully consumed — Eero is the last one with a functioning identity.
-- The deep ruin is alive in ways the upper levels aren't. The architecture responds to the Chorus's will.
-
-### Secrets (GM only)
-- Eero's resistance to full consumption is based entirely on one thing: the love for Ruska. The Chorus has consumed memories, skills, personality fragments, but it cannot digest an emotion it doesn't understand. Love — specific, personal, irrational — is a concept the Chorus has never encountered, and it acts as a wall the entity can't breach.
-- Eero can serve as an intermediary for the Communion option in Act 3, but the process risks destroying the last barrier protecting Eero's identity. Success means the Chorus learns what love is. Failure means it consumes Eero entirely and learns nothing.
-- If Eero is saved (any method), they will have permanent Drift 1 — the connection can never be fully severed. They will always hear a faint hum. This is survivable but will define the rest of their life.
 
 ## Relationship to Party
 

@@ -63,22 +63,35 @@ func (t *Table) open(ctx context.Context, id string) (*chair, error) {
 
 // spec is all that one seat is ever given, beyond the events it is told of.
 func (t *Table) spec(c *chair) seat.Spec {
-	data := promptData{Title: t.Campaign.Title, Name: t.name(c.id), FadeToBlack: t.Settings.FadeToBlack}
+	data := promptData{Title: t.Campaign.Title, Name: t.fullName(c.id), FadeToBlack: t.Settings.FadeToBlack}
 	if c.id == game.GM {
 		return seat.Spec{Model: t.GM, Instructions: prompt("gm.md", data), Tools: t.gmTools(),
 			Context: func() (string, error) { return t.gmContext(c.told), nil }}
 	}
-	return seat.Spec{Model: t.Player, Instructions: prompt("player.md", data), Tools: t.playerTools(c.id),
+	if _, ok := game.InCast(c.id); ok {
+		return seat.Spec{Model: t.model(c.id, t.NPC), Instructions: prompt("cast.md", data), Tools: t.castTools(c.id),
+			Context: func() (string, error) { return t.castContext(c.id, c.told), nil }}
+	}
+	return seat.Spec{Model: t.model(c.id, t.Player), Instructions: prompt("player.md", data), Tools: t.playerTools(c.id),
 		Context: func() (string, error) { return t.playerContext(c.id, c.told), nil }}
 }
 
-// Specs is what a GM's seat and a player's would be opened with before anything
+// model is who plays someone, unless the owner chose another for them alone.
+func (t *Table) model(id string, usual seat.Model) seat.Model {
+	if own, ok := t.Own[id]; ok {
+		return own
+	}
+	return usual
+}
+
+// Specs is what each kind of seat would be opened with before anything
 // has happened, for checking that the installed engines keep them sealed.
 func (t *Table) Specs() map[string]seat.Spec {
 	empty := func() (string, error) { return "", nil }
 	gm, player := t.spec(&chair{id: game.GM}), t.spec(&chair{id: t.Campaign.Starting[0]})
-	gm.Context, player.Context = empty, empty
-	return map[string]seat.Spec{"the Game Master": gm, "a player": player}
+	other := t.spec(&chair{id: game.CastID("someone")})
+	gm.Context, player.Context, other.Context = empty, empty, empty
+	return map[string]seat.Spec{"the Game Master": gm, "a player": player, "someone outside the party": other}
 }
 
 // turn tells the seat what it has witnessed since it last heard, then asks.

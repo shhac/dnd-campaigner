@@ -4,6 +4,8 @@
 **Location**: The Pallisette — the Accord Chamber and its adjacent offices
 **Campaign**: The Gilded Accord
 
+**Their own page**: `cast/arro-themelisse.md`, which is all that whoever plays them is given
+
 ## Quick Reference
 
 | | |
@@ -12,47 +14,6 @@
 | **Occupation** | Custodian of the Accord Chamber |
 | **Age** | 63 |
 | **Status** | Alive |
-
-## Appearance
-
-A small, neat man with the careful posture of someone who has spent a lifetime maintaining precious things. Thinning white hair combed precisely. Clean-shaven. Hands that tremble slightly since the morning he found the body. He wears the custodian's traditional charcoal coat with brass buttons — the same style the position has worn for two centuries — and keeps it immaculate despite everything. His eyes are red-rimmed and tired. He has not been sleeping well.
-
-## Personality
-
-**Demeanor**: Nervous but cooperative. Wants desperately to be helpful and equally desperately wants all of this to be over.
-**Motivation**: Duty to the Accord Chamber itself — not the politics, but the physical space. He has maintained it for over forty years and considers it sacred.
-**Fear**: That someone will blame him. That the wards failed because of something he missed. That the Chamber will never feel safe again.
-
-**Personality Traits**:
-- Meticulous about details — remembers exactly where every object belongs, which tiles were replaced when, how the light falls at different hours. This precision makes him a surprisingly good witness.
-- Apologizes constantly, even when he hasn't done anything wrong. A lifetime of serving powerful people has taught him that apologies are cheaper than consequences.
-
-## Voice & Mannerisms
-
-**Speech Pattern**: Formal, slightly old-fashioned diction. Speaks in complete sentences even under stress. Voice goes quiet when he's frightened, which is most of the time right now. Uses honorifics reflexively — "ser," "councillor," "officer." Tends to over-explain, circling back to correct minor details in his own statements.
-
-**Mannerisms**: Wrings his hands when anxious. Straightens objects that are already straight. Stands when others sit, unless explicitly told to sit down. Looks at the floor when addressing anyone he perceives as authority.
-
-**Sample Dialogue**: "I locked the Chamber at half-past the ninth bell, as I always do, ser. I checked the display case — the Seal was there, I'm certain of it. Or — I believe I'm certain. I looked at the case. I always look at the case. It was there. I would have noticed if it wasn't."
-
-## What They Know
-
-### Public Knowledge
-- He found the body at dawn on Day 1, when he arrived to open the Chamber for the morning session
-- The Chamber was locked from outside — he used his key as he does every morning
-- Councillor Caudressô often worked late in the Chamber; this was not unusual
-- He has been custodian for forty-two years, inheriting the position from his uncle
-
-### Private Knowledge (requires trust/persuasion)
-- The Seal was in its case when he locked up the previous evening — he is almost certain, but the doubt eats at him
-- He noticed nothing unusual about the wards, but he has no training to assess them
-- Caudressô had been working later than usual in the weeks before his death, often alone
-- He heard voices in the Chamber one evening, about a week before the murder — Caudressô and someone else, arguing. He didn't recognize the second voice. He didn't report it because councillors are entitled to private meetings.
-
-### Secrets (GM only)
-- He is genuinely innocent. He has no connection to the conspiracy.
-- The voices he heard were Caudressô and Zubeldia Galarreta arguing about what to do with their discovery about the Accord's founding text.
-- He possesses a spare key to the Chamber that he has never reported — his uncle gave it to him as a backup. It has never been copied, and he keeps it in his quarters. This key is not relevant to the murder (the wards, not the lock, were the real barrier) but its existence would make him look suspicious if discovered.
 
 ## Relationship to Party
 
@@ -75,6 +36,12 @@ A small, neat man with the careful posture of someone who has spent a lifetime m
 - The overheard argument is a lead to Zubeldia Galarreta
 - If treated well, he becomes a reliable ongoing source — he notices things in the Pallisette that others overlook
 - The spare key is a red herring that could waste investigation time or, if handled carefully, build trust (he'll confess it if asked directly and treated kindly)
+
+## What they don't know
+
+- The voices he heard were Caudressô and Zubeldia Galarreta arguing about what to do with their discovery about the Accord's founding text.
+- There is a conspiracy at all. He has no connection to it.
+- His spare key is not relevant to the murder: the wards, not the lock, were the real barrier.
 
 ## GM Notes
 

@@ -39,6 +39,9 @@ type Config struct {
 	Roll     dice.Roller
 	GM       seat.Model
 	Player   seat.Model
+	NPC      seat.Model
+	// Own is a model for one person alone, by the name the log gives them.
+	Own map[string]seat.Model
 	// TurnLimit is how long one turn may take.
 	TurnLimit time.Duration
 	// Status is told what the table is doing, for the owner to watch.
@@ -72,6 +75,11 @@ type turn struct {
 	tried     bool
 	handed    []string // characters the GM handed over to
 	failure   error    // a fault of the table's own, such as a full disk
+
+	over   bool            // the model has finished, so a late call is refused
+	cues   int             // turns the GM has given others inside this one
+	nested sync.WaitGroup  // those still being taken
+	ctx    context.Context // ends when this turn's time does
 }
 
 // New prepares a table.
@@ -191,11 +199,12 @@ func (t *Table) round(ctx context.Context, queue []string) error {
 		turns[id]++
 		t.quiet[id] = 0
 		before := len(t.Log.Events())
-		if _, err := t.take(ctx, &turn{who: id}, playerBriefing, playerReminder); err != nil {
+		asks, reminder := t.asks(id)
+		if _, err := t.take(ctx, &turn{who: id}, asks, reminder); err != nil {
 			return err
 		}
 		for _, spokenTo := range t.addressed(t.Log.Events()[before:]) {
-			if turns[spokenTo] < maxTurnsEach && !slices.Contains(queue, spokenTo) {
+			if turns[spokenTo] < t.turnsEach(spokenTo) && !slices.Contains(queue, spokenTo) {
 				queue = append(queue, spokenTo)
 			}
 		}
@@ -203,7 +212,24 @@ func (t *Table) round(ctx context.Context, queue []string) error {
 	return nil
 }
 
-// addressed is every character who heard someone in the party speak to them.
+// turnsEach is how often someone can go in a round. The scene is the party's, so
+// anyone else gets one answer unless the GM cues them.
+func (t *Table) turnsEach(id string) int {
+	if _, ok := game.InCast(id); ok {
+		return 1
+	}
+	return maxTurnsEach
+}
+
+func (t *Table) asks(id string) (ask, reminder string) {
+	if _, ok := game.InCast(id); ok {
+		return fmt.Sprintf(castBriefing, t.called(id)), castReminder
+	}
+	return playerBriefing, playerReminder
+}
+
+// addressed is everyone who heard somebody speak to them. The GM's own words
+// come with a hand-over, so they don't count.
 func (t *Table) addressed(events []game.Event) []string {
 	var found []string
 	for _, e := range events {
@@ -211,16 +237,23 @@ func (t *Table) addressed(events []game.Event) []string {
 			continue
 		}
 		for _, id := range e.SeenBy {
-			c, ok := t.Campaign.Character(id)
-			if !ok || id == e.Actor || slices.Contains(found, id) {
+			if id == game.GM || id == e.Actor || slices.Contains(found, id) {
 				continue
 			}
-			if len(e.To) > 0 || c.Mentioned(e.Text) {
+			if len(e.To) > 0 || t.mentioned(id, e.Text) {
 				found = append(found, id)
 			}
 		}
 	}
 	return found
+}
+
+func (t *Table) mentioned(id, text string) bool {
+	if c, ok := t.Campaign.Character(id); ok {
+		return c.Mentioned(text)
+	}
+	role, ok := t.state().Cast[id]
+	return ok && campaign.Named(text, role.Name, role.Called)
 }
 
 // end lets everyone write their private record, then closes the session.
@@ -292,25 +325,57 @@ func (t *Table) send(ctx context.Context, now *turn, text string) error {
 	if err != nil {
 		return err
 	}
-	t.setTurn(now)
-	limited, cancel := context.WithTimeout(ctx, t.TurnLimit)
+	limit := t.TurnLimit
+	if _, ok := game.InCast(now.who); ok {
+		limit = min(limit, cueLimit)
+	}
+	limited, cancel := context.WithTimeout(ctx, limit)
 	defer cancel()
+	previous := t.start(now, limited)
 	err = c.turn(limited, text)
-	t.setTurn(nil)
+	cancel()
+	t.finish(now, previous)
 	return errors.Join(now.failure, err)
 }
 
-func (t *Table) setTurn(now *turn) {
+// start makes this the turn being taken, and returns the one it interrupts.
+func (t *Table) start(now *turn, ctx context.Context) *turn {
 	t.mu.Lock()
 	defer t.mu.Unlock()
+	previous := t.turn
+	now.over, now.ctx = false, ctx
 	t.turn = now
+	return previous
+}
+
+// finish closes a turn to further calls, waits for any taken inside it, and
+// gives the table back to whoever had it.
+func (t *Table) finish(now, previous *turn) {
+	t.mu.Lock()
+	now.over = true
+	t.mu.Unlock()
+	now.nested.Wait()
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	t.turn = previous
 }
 
 func (t *Table) name(id string) string {
 	if c, ok := t.Campaign.Character(id); ok {
 		return c.Name
 	}
+	if _, ok := game.InCast(id); ok {
+		return t.called(id)
+	}
 	return "The Game Master"
+}
+
+// fullName is who someone knows themselves to be.
+func (t *Table) fullName(id string) string {
+	if role, ok := t.state().Cast[id]; ok {
+		return role.Name
+	}
+	return t.name(id)
 }
 
 func (t *Table) names(ids []string) []string {

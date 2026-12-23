@@ -35,6 +35,7 @@ type Campaign struct {
 	ID, Title string
 	Party     []Character
 	Starting  []string
+	Cast      []Person
 
 	docs []Doc
 }
@@ -62,6 +63,7 @@ func Load(dir string) (*Campaign, error) {
 	if c.Starting, err = c.starting(dir); err != nil {
 		return nil, err
 	}
+	c.Cast = c.people()
 	return c, nil
 }
 
@@ -188,14 +190,24 @@ func (m Character) Mentioned(text string) bool {
 }
 
 // ForPlayer is everything in the campaign one character's player may read: the
-// common files and their own sheet. What others look like comes separately,
+// common files, how the party's story opens, and their own sheet. What others look like comes separately,
 // because it depends on who has been met.
 func (c *Campaign) ForPlayer(id string) []Doc {
 	m, ok := c.Character(id)
 	if !ok {
 		return nil
 	}
-	return append(c.Common(), m.sheet)
+	return append(c.ForParty(), m.sheet)
+}
+
+// ForParty is what everyone in the party may read: what anyone knows, and their
+// own situation, which nobody outside the party would.
+func (c *Campaign) ForParty() []Doc {
+	d, ok := c.doc("party/opening.md")
+	if !ok {
+		return c.Common()
+	}
+	return append(c.Common(), d)
 }
 
 // Common is what everyone at the table may read.
@@ -209,7 +221,7 @@ func (c *Campaign) Appearance(id string) Doc {
 
 // ForGM is what the Game Master always has to hand for this party.
 func (c *Campaign) ForGM(present []string, act int) []Doc {
-	docs := c.Common()
+	docs := c.ForParty()
 	for _, p := range []string{"gm/overview.md", "gm/opening.md", "gm/style.md", "gm/story-arcs/UNLOCK.md", fmt.Sprintf("gm/story-arcs/act-%d.md", act)} {
 		if d, ok := c.doc(p); ok {
 			docs = append(docs, d)
@@ -256,7 +268,7 @@ func (c *Campaign) GMFiles(act int) []string {
 func (c *Campaign) ReadForGM(name string, act int) (Doc, error) {
 	files := c.GMFiles(act)
 	wanted := strings.TrimPrefix(path.Clean("/"+strings.TrimSpace(name)), "/")
-	for _, p := range []string{wanted, "gm/" + wanted} {
+	for _, p := range []string{wanted, "gm/" + wanted, "gm/npcs/" + wanted} {
 		if slices.Contains(files, p) {
 			d, _ := c.doc(p)
 			return d, nil

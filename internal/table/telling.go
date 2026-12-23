@@ -2,6 +2,7 @@ package table
 
 import (
 	"fmt"
+	"maps"
 	"slices"
 	"strings"
 
@@ -16,6 +17,8 @@ const maxHistory = 120_000
 const (
 	playerBriefing = "It's your turn. What do you do?"
 	playerReminder = "Nobody heard that: only your tools reach the table. Use say, act or try, or pass."
+	castBriefing   = "It's your moment. The people around you know you as %q. What do you do?"
+	castReminder   = "Nobody heard that: only your tools reach anyone. Use say or act, or pass."
 	gmReminder     = "The table is waiting. Text outside your tools reaches nobody. Settle anything still open, then hand_over to someone."
 	lastWord       = "This is the last scene of the session and it has run its length. Narrate one closing image, then use end_beat."
 	journalPrompt  = "The session is over. Write one journal entry, as your character would write it tonight, in the past tense: what mattered, what you think of the others now, and what you're keeping to yourself. It is private, and it is what you'll remember next time."
@@ -25,8 +28,11 @@ const (
 // playerContext is what one player's conversation starts from: the files their
 // character may read, who they have met, and what they witnessed.
 func (t *Table) playerContext(id string, upTo int) string {
+	return t.contextWith(id, t.Campaign.ForPlayer(id), upTo)
+}
+
+func (t *Table) contextWith(id string, docs []campaign.Doc, upTo int) string {
 	events := t.Log.Events()[:upTo]
-	docs := t.Campaign.ForPlayer(id)
 	for _, other := range met(events, id) {
 		docs = append(docs, t.Campaign.Appearance(other))
 	}
@@ -50,7 +56,7 @@ func (t *Table) context(id string, docs []campaign.Doc, events []game.Event) str
 		line := t.tell(id, e)
 		switch {
 		case line == "":
-		case e.Kind == game.Journal || e.Kind == game.Note || e.Kind == game.Beat:
+		case e.Kind == game.Journal || e.Kind == game.Note || e.Kind == game.Beat || (e.Kind == game.Enter && id != game.GM):
 			records = append(records, line)
 		default:
 			story = append(story, line)
@@ -79,6 +85,10 @@ func playerLabel(path string) string {
 	switch {
 	case strings.HasSuffix(path, "/sheet.md"):
 		return "your character sheet"
+	case path == "party/opening.md":
+		return "how your story opens"
+	case strings.HasPrefix(path, "cast/"):
+		return "who you are"
 	case strings.HasSuffix(path, "/appearance.md"):
 		return "someone you have met"
 	}
@@ -98,15 +108,16 @@ func recent(story []string) string {
 	return "(Earlier events are left out. Your own record is what you have of them.)\n\n" + text
 }
 
-// met is everyone a character has shared a place with, except themselves.
+// met is every party member someone has shared a place with, except themselves.
 func met(events []game.Event, id string) []string {
 	var known []string
 	for i, e := range events {
-		if e.Kind != game.Arrival && e.Kind != game.Move {
+		if e.Kind != game.Arrival && e.Kind != game.Move && e.Kind != game.Enter {
 			continue
 		}
-		for _, other := range game.Replay(events[:i+1]).Beside(id) {
-			if other != id && !slices.Contains(known, other) {
+		s := game.Replay(events[:i+1])
+		for _, other := range s.Beside(id) {
+			if _, member := s.Places[other]; member && other != id && !slices.Contains(known, other) {
 				known = append(known, other)
 			}
 		}
@@ -138,7 +149,10 @@ func (t *Table) news(id string, since int) string {
 // tell puts one event into words for someone who witnessed it.
 func (t *Table) tell(to string, e game.Event) string {
 	who := t.name(e.Actor)
-	if e.Actor == to {
+	if e.Voice != "" {
+		who = e.Voice
+	}
+	if e.Actor == to && to != game.GM {
 		who = "You"
 	}
 	switch e.Kind {
@@ -165,8 +179,21 @@ func (t *Table) tell(to string, e game.Event) string {
 		return e.Text
 	case game.Move:
 		return "[" + e.Text + "]"
+	case game.Enter:
+		return entrance(to, e)
+	case game.Exit:
+		if to == game.GM {
+			return "[" + who + " is out of play]"
+		}
 	}
 	return "" // sessions and arrivals are shown by what they change
+}
+
+func entrance(to string, e game.Event) string {
+	if to != game.GM {
+		return e.Text
+	}
+	return strings.TrimSpace(fmt.Sprintf("[%s is in play, known as %q, at %s] %s", e.Name, e.Voice, e.Place, e.Text))
 }
 
 // deed is something done, saying who did it if the words don't.
@@ -174,13 +201,13 @@ func (t *Table) deed(e game.Event, who string) string {
 	if c, ok := t.Campaign.Character(e.Actor); ok && c.Mentioned(e.Text) {
 		return e.Text
 	}
+	if e.Voice != "" && campaign.Named(e.Text, e.Voice) {
+		return e.Text
+	}
 	return who + ": " + e.Text
 }
 
 func (t *Table) speaker(to, who string, e game.Event) string {
-	if e.Voice != "" {
-		who = e.Voice
-	}
 	if len(e.To) == 0 {
 		return who
 	}
@@ -210,6 +237,10 @@ func (t *Table) gmBriefing(last bool) string {
 	lines := []string{"[The table]", fmt.Sprintf("Scene %d of %d this session.", s.Beats+1, t.Settings.Beats)}
 	for _, place := range places(s) {
 		lines = append(lines, fmt.Sprintf("At %q: %s.", place, strings.Join(t.names(s.At(place)), ", ")))
+	}
+	for _, id := range slices.Sorted(maps.Keys(s.Cast)) {
+		role := s.Cast[id]
+		lines = append(lines, fmt.Sprintf("In play: %s, known as %q, at %q.", role.Name, role.Called, role.Place))
 	}
 	var quiet []string
 	for _, id := range s.Present() {

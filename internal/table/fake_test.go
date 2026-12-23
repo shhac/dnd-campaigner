@@ -38,7 +38,7 @@ func newFake(t *testing.T, play script) *fakeOpener {
 	return &fakeOpener{t: t, play: play, given: map[string]*strings.Builder{}, turns: map[string]int{}, opened: map[string]int{}}
 }
 
-var openingLine = regexp.MustCompile(`^You are ([^,]+), a character`)
+var openingLine = regexp.MustCompile(`^You are ([^,]+), (?:a character|someone living)`)
 
 func (f *fakeOpener) Open(_ context.Context, spec seat.Spec) (seat.Seat, error) {
 	f.mu.Lock()

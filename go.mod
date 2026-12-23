@@ -6,6 +6,7 @@ require (
 	github.com/shhac/lib-agent-cli v0.28.1
 	github.com/shhac/lib-agent-harness v0.34.0
 	github.com/spf13/cobra v1.10.2
+	golang.org/x/term v0.49.0
 )
 
 require (
