@@ -4,14 +4,12 @@ import (
 	"context"
 	"embed"
 	"errors"
-	"fmt"
 	"io/fs"
 	"os"
 	"path"
 	"strings"
 	"text/template"
 
-	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 )
@@ -50,8 +48,8 @@ type Config struct {
 type designer struct {
 	Config
 	desk *desk
-	// examined is what the draft held when a fresh reader last saw it.
-	examined string
+	// examined is what each fresh reader was last given, by whose player they were.
+	examined map[string]string
 	finished bool
 	fault    error
 }
@@ -62,7 +60,7 @@ func Run(ctx context.Context, c Config) error {
 	if err != nil {
 		return err
 	}
-	d := &designer{Config: c, desk: desk}
+	d := &designer{Config: c, desk: desk, examined: map[string]string{}}
 	var brief strings.Builder
 	if err := instructions.Execute(&brief, c); err != nil {
 		return err
@@ -228,9 +226,12 @@ func (d *designer) done(ctx context.Context, a doneArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	visible := d.visible(design)
-	if visible != "" && visible != d.examined {
-		return d.examine(ctx, visible)
+	all, err := d.readings(design)
+	if err != nil {
+		return "", err
+	}
+	if report, err := d.examine(ctx, all); err != nil || report != "" {
+		return report, err
 	}
 	yes, err := d.Owner.Agree(strings.TrimSpace(a.Summary) + "\nSave it to campaigns/" + d.ID + "?")
 	if err != nil {
@@ -244,52 +245,4 @@ func (d *designer) done(ctx context.Context, a doneArgs) (string, error) {
 	}
 	d.finished = true
 	return "Saved. Say goodbye in a line.", nil
-}
-
-// visible is what a player would be given from the draft: what the party shares, and
-// each new character's own sheet. People outside the party aren't in it.
-func (d *designer) visible(design *campaign.Campaign) string {
-	files, _ := d.desk.files()
-	drafted := strings.Join(files, "\n")
-	var parts []string
-	for _, c := range design.Party {
-		if !strings.Contains(drafted, "party/"+c.ID+"/") {
-			continue
-		}
-		for _, doc := range design.ForPlayer(c.ID) {
-			parts = append(parts, doc.Text)
-		}
-	}
-	if len(parts) == 0 && d.Kind == Campaign {
-		for _, doc := range design.ForParty() {
-			parts = append(parts, doc.Text)
-		}
-	}
-	return strings.Join(parts, "\n\n")
-}
-
-// examine has someone who knows nothing else read what a player would.
-func (d *designer) examine(ctx context.Context, visible string) (string, error) {
-	d.Owner.Status("A fresh reader is looking for spoilers")
-	reader, err := d.Opener.Open(ctx, seat.Spec{
-		Model:        d.Model,
-		Instructions: "You are about to play in a Dungeons & Dragons campaign, and you are sharp at guessing plots. Nothing here is about software.",
-		Context:      func() (string, error) { return visible, nil },
-		Tools: []seat.Tool{seat.NewTool("note", "Keep a note while you think.", seat.Object(seat.Text("text", "The note.")),
-			func(context.Context, struct {
-				Text string `json:"text"`
-			}) (string, error) {
-				return "Noted.", nil
-			})},
-	})
-	if err != nil {
-		return "", err
-	}
-	defer reader.Close()
-	guess, err := reader.Turn(ctx, "That is everything a player has been given before the first session. What do you suspect is really going on? List your guesses, most confident first, and quote the line that led you to each. Reply with the list and nothing else.")
-	if err != nil {
-		return "", fmt.Errorf("the fresh reader stopped: %w", err)
-	}
-	d.examined = visible
-	return "Someone who has read only what a player would says:\n\n" + strings.TrimSpace(guess) + "\n\nIf any of that is meant to be discovered in play, fix the file that gave it away. If it's all fair, use done again.", nil
 }

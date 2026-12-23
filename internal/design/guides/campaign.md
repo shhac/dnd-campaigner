@@ -50,4 +50,4 @@ Put a secret in the latest act that needs it. The GM isn't given an act until th
 
 ## 4. Check for spoilers
 
-Someone who has read only `common/` should be asked what they suspect is really going on. If they name something the players are meant to discover, fix the file that told them.
+When you finish, everyone new who will be played, in the party or in `cast/`, is read by someone given only what their player would be. If one of them knows something that person is meant to discover, fix the file that told them.

@@ -8,4 +8,4 @@ Your tools:
 - `write` saves a file of your draft, by its path inside the campaign, such as `common/world.md`. Writing it again replaces it. {{if eq .Kind "campaign"}}The party can wait: characters are added separately.{{else}}You can add the character's own three files in `party/`, or one file in `gm/npcs/`. You can't change anything that already exists.{{end}}
 - `check` finds problems with the draft.
 - `roll` rolls dice.
-- `done` finishes. Use it once they are happy and `check` is clean. The first time, someone who has read only what players can read says what they suspect. If that gives away something meant to be discovered, fix the file that did it. If it doesn't, use `done` again, and the owner is asked whether to save.
+- `done` finishes. Use it once they are happy and `check` is clean. The first time, each person you've added in `party/` or `cast/` gets a fresh reader, who has only what that person's player would and says what they know and suspect. If one of them knows something they should discover in play, fix the file that gave it away. If it doesn't, use `done` again, and the owner is asked whether to save.

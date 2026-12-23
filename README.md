@@ -76,7 +76,7 @@ bin/campaigner check                     # look for mistakes in every campaign
 bin/campaigner play the-last-ferry
 ```
 
-Each `new` is a conversation with a designer that asks, proposes, then writes the files. A second reader, given only the pages the party would see, looks for spoilers. Nothing reaches `campaigns/` until the files pass the checks and you say yes. If you leave early, the same command picks up the draft.
+Each `new` is a conversation with a designer that asks, proposes, then writes the files. Then everyone new who will be played gets a fresh reader, given only what their player would be, to look for spoilers. Nothing reaches `campaigns/` until the files pass the checks and you say yes. If you leave early, the same command picks up the draft.
 
 [campaigns/](campaigns/README.md) has the campaigns, and explains how they're laid out. Mind the spoilers.
 

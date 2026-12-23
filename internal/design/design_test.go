@@ -6,7 +6,9 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/shhac/dnd-campaigner/internal/dice"
@@ -19,6 +21,7 @@ type use func(tool string, arguments any) string
 type fake struct {
 	t       *testing.T
 	play    func(message string, use use) string
+	mu      sync.Mutex
 	readers []string // what each fresh reader was given
 }
 
@@ -36,6 +39,8 @@ func (s *fakeSeat) Close() {}
 func (s *fakeSeat) Turn(ctx context.Context, message string) (string, error) {
 	if strings.Contains(s.spec.Instructions, "sharp at guessing") {
 		given, _ := s.spec.Context()
+		s.f.mu.Lock()
+		defer s.f.mu.Unlock()
 		s.f.readers = append(s.f.readers, given)
 		return "The innkeeper did it.", nil
 	}
@@ -163,6 +168,57 @@ func TestACharacterIsReadWithTheirOwnSheetOnly(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(c.Campaigns, "the-ember-tithe/party/bo/gm.md")); err != nil {
 		t.Error(err)
+	}
+}
+
+// Each page of a draft must be read by whoever will be played from it, and by
+// nobody who won't be given it.
+func TestEveryNewPersonHasAReaderOfTheirOwn(t *testing.T) {
+	sheet, _ := os.ReadFile("../../campaigns/the-ember-tithe/party/lasinne/sheet.md")
+	as := func(name string) string { return strings.Replace(string(sheet), "# Lasinne", "# "+name, 1) }
+	f := &fake{t: t}
+	var again, saved string
+	f.play = func(_ string, use use) string {
+		for _, name := range campaignFiles {
+			use("write", m{"file": name, "text": "# The Inn\n\nTRUTH"})
+		}
+		use("write", m{"file": "common/world.md", "text": "# World\n\nWORLD"})
+		use("write", m{"file": "party/opening.md", "text": "# Opening\n\nOPENING"})
+		for _, name := range []string{"Bo", "Cy"} {
+			folder := "party/" + strings.ToLower(name)
+			use("write", m{"file": folder + "/sheet.md", "text": as(name) + "\n" + strings.ToUpper(name) + "-SHEET"})
+			use("write", m{"file": folder + "/appearance.md", "text": "# " + name + "\n\n" + strings.ToUpper(name) + "-LOOKS"})
+			use("write", m{"file": folder + "/gm.md", "text": "# " + name + ": GM notes\n\nTRUTH"})
+		}
+		for _, name := range []string{"Dee", "Eff"} {
+			id := strings.ToLower(name)
+			use("write", m{"file": "cast/" + id + ".md", "text": "# " + name + "\n\n" + strings.ToUpper(name) + "-PAGE"})
+			use("write", m{"file": "gm/npcs/" + id + ".md", "text": "# " + name + "\n\nTRUTH"})
+		}
+		use("done", m{"summary": "An inn."})
+		use("write", m{"file": "cast/dee.md", "text": "# Dee\n\nDEE-PAGE, put right"})
+		again = use("done", m{"summary": "An inn."})
+		saved = use("done", m{"summary": "An inn."})
+		return "Goodbye."
+	}
+	if err := Run(t.Context(), setup(t, Campaign, "the-inn", f, &owner{agrees: true})); err != nil {
+		t.Fatal(err)
+	}
+	marks := []string{"WORLD", "OPENING", "BO-SHEET", "CY-SHEET", "BO-LOOKS", "CY-LOOKS", "DEE-PAGE", "EFF-PAGE", "TRUTH", "put right"}
+	var got []string
+	for _, given := range f.readers {
+		got = append(got, strings.Join(slices.DeleteFunc(slices.Clone(marks), func(m string) bool { return !strings.Contains(given, m) }), " "))
+	}
+	slices.Sort(got)
+	want := []string{
+		"WORLD DEE-PAGE", "WORLD DEE-PAGE put right", "WORLD EFF-PAGE",
+		"WORLD OPENING BO-SHEET BO-LOOKS CY-LOOKS", "WORLD OPENING CY-SHEET BO-LOOKS CY-LOOKS",
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("the readers were given\n%s\nwant\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+	if !strings.Contains(again, "## As Dee") || strings.Contains(again, "## As Eff") || !strings.HasPrefix(saved, "Saved") {
+		t.Errorf("after a fix, done said %q and then %q", again, saved)
 	}
 }
 
