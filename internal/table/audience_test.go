@@ -63,6 +63,7 @@ func planted(t *testing.T) string {
 // with the four, and Mardvex, who has no page, is where Verdakho goes.
 func mayRead(who, file string) bool {
 	parts := strings.Split(file, "/")
+	starters := []string{"verdakho", "drakkenne", "lasinne", "ossara"}
 	switch {
 	case strings.Contains(file, "act-2.md"), strings.Contains(file, "act-3.md"):
 		return false
@@ -71,7 +72,7 @@ func mayRead(who, file string) bool {
 	case parts[0] == "common":
 		return true
 	case file == "party/opening.md":
-		return who != "Currodze" && who != "Mardvex"
+		return slices.Contains(starters, strings.ToLower(who))
 	case parts[0] == "cast":
 		return parts[1] == strings.ToLower(who)+".md"
 	case parts[0] != "party":
@@ -79,7 +80,6 @@ func mayRead(who, file string) bool {
 	case parts[2] == "sheet.md":
 		return parts[1] == strings.ToLower(who)
 	case parts[2] == "appearance.md":
-		starters := []string{"verdakho", "drakkenne", "lasinne", "ossara"}
 		self := strings.ToLower(who)
 		if who == "Currodze" {
 			return slices.Contains(starters, parts[1])

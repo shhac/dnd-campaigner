@@ -11,7 +11,7 @@ The folder decides, and nothing else does. A file outside `common/`, `party/` an
 | Path | Read by |
 |---|---|
 | `common/**` | everyone who plays anybody, and the GM |
-| `party/opening.md` | every player in the party, and the GM |
+| `party/opening.md` | the players of whoever is there at the start, and the GM. Someone who joins later learns it from the others |
 | `party/{character}/appearance.md` | every player and the GM |
 | `party/{character}/sheet.md` | that character's player and the GM |
 | `party/{character}/gm.md` | the GM |
@@ -27,7 +27,7 @@ A player only ever sees those files and what happens in front of them. So a shee
 |---|---|
 | `campaign.json` | who is in the party at the start, if not everyone |
 | `common/world.md` | what anyone living there knows |
-| `party/opening.md` | the party's situation as play begins |
+| `party/opening.md` | the starting party's situation as play begins |
 | `gm/overview.md` | pitch, factions, threat, shape |
 | `gm/opening.md` | what's really true as play begins |
 | `gm/style.md` | prose style, tone and content |

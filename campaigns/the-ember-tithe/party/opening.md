@@ -1,6 +1,6 @@
 # Opening: Gorundtzal
 
-How things stand as the story begins. Not everyone in the party is here yet: if you reach Gorundtzal later, this is the place as people will tell you it was.
+How things stand as the story begins.
 
 ## Where and When
 

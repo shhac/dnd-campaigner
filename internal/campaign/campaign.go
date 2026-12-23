@@ -190,17 +190,21 @@ func (m Character) Mentioned(text string) bool {
 }
 
 // ForPlayer is everything in the campaign one character's player may read: the
-// common files, how the party's story opens, and their own sheet. What others look like comes separately,
-// because it depends on who has been met.
+// common files, their own sheet, and how the story opens if they are there when
+// it does. What others look like comes separately, because it depends on who has
+// been met.
 func (c *Campaign) ForPlayer(id string) []Doc {
 	m, ok := c.Character(id)
 	if !ok {
 		return nil
 	}
+	if !slices.Contains(c.Starting, id) {
+		return append(c.Common(), m.sheet)
+	}
 	return append(c.ForParty(), m.sheet)
 }
 
-// ForParty is what everyone in the party may read: what anyone knows, and their
+// ForParty is what everyone there at the start may read: what anyone knows, and their
 // own situation, which nobody outside the party would.
 func (c *Campaign) ForParty() []Doc {
 	d, ok := c.doc("party/opening.md")

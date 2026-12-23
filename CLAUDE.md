@@ -6,7 +6,7 @@ The project is being rebuilt around a Go program using `lib-agent-harness`. `REA
 
 ## Rules that hold everywhere
 
-- **Knowledge is separated by what a session is given, never by instructions.** A player's session gets `common/`, `party/opening.md`, its own `sheet.md`, everyone's `appearance.md`, and events its character witnessed. Someone outside the party gets `common/`, their own page in `cast/`, what the GM briefs them with, and what they witnessed. No session has file, shell or network tools. If isolation depends on a prompt, it isn't isolation.
+- **Knowledge is separated by what a session is given, never by instructions.** A player's session gets `common/`, `party/opening.md` if its character is there at the start, its own `sheet.md`, everyone's `appearance.md`, and events its character witnessed. Someone outside the party gets `common/`, their own page in `cast/`, what the GM briefs them with, and what they witnessed. No session has file, shell or network tools. If isolation depends on a prompt, it isn't isolation.
 - **The folder decides the audience** in `campaigns/`: see `campaigns/README.md`. Before writing to `common/`, `cast/` or a `sheet.md`, ask whether that reader's character would know it. Author commentary goes in `gm/` or `gm.md`.
 - **Code runs the game, models play it.** Turn order, dice, session end, saving and who hears what belong to the daemon. Don't fix a procedural fault by adding instructions to a prompt.
 - **Friction is a feature.** Left alone, AI characters agree with everything. Keep what makes them object, hesitate and act on their flaws.
