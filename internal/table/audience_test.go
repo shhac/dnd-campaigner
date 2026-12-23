@@ -209,7 +209,8 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("show_place", m{"place": "<<tower=GVTM>>", "picture": "planted-belfry", "light": "night"})
 			use("narrate", m{"text": say("nowhere", ""), "to": all})
 			use("narrate", m{"text": say("above", above), "to": []string{"Verdakho"}})
-			use("enter", m{"who": "Mardvex", "as": "the watchman", "place": "<<tower=GVTM>>", "brief": say("brief-m", "GM")})
+			use("enter", m{"who": "Mardvex", "as": "the watchman", "place": "<<tower=GVTM>>", "brief": say("brief-m", "GM"),
+				"looks": m{"people": "human", "sex": "man", "age": "old", "build": "bent", "hair": "none", "skin": "grey", "clothes": say("look-m", "GVTM")}})
 			above = "GVM"
 			use("cue", m{"who": "the watchman", "prompt": say("cue-m", "GM")})
 			use("cue", m{"who": "Currodze", "prompt": say("cue-c", "GC")})
@@ -265,7 +266,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Ossara noticed1=GO", "Lasinne O-whisper1=GLO", "Verdakho V-journal1=V",
 		"gm V-hidden1=GV", "Drakkenne O-aloud1=" + everyone, "Verdakho T-aloud1=GVTM",
 		"Currodze file:cast/currodze.md", "Currodze O-aloud1=" + everyone, "Drakkenne C-aloud1=" + everyone, "gm C-hidden1=GC",
-		"Verdakho M-aloud1=GVM", "Mardvex brief-m2=GM", "Mardvex T-aloud1=GVTM", "Lasinne C-whisper1=GLC",
+		"Verdakho M-aloud1=GVM", "Mardvex brief-m2=GM", "Mardvex look-m2=GVTM", "Mardvex T-aloud1=GVTM", "Lasinne C-whisper1=GLC",
 		"Lasinne nudge-V1=L",
 	} {
 		if !seen[want] {
