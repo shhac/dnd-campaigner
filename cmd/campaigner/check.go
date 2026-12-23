@@ -59,7 +59,10 @@ func doctorCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "doctor",
 		Short: "Prove that sessions on this machine are sealed, without using a model",
-		Args:  cobra.NoArgs,
+		Long: `Start each kind of seat the way a game does, and check that it's offered only the game's tools. For Claude, the first request is also caught on this machine and read, so nothing is sent to a model.
+
+It can't see what Claude Code adds once you're signed in, which is your account's email address. Every seat is told it, and there is no documented way to leave it out. It says nothing about the game.`,
+		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			design, err := playable(cmd)
 			if err != nil {
@@ -107,7 +110,7 @@ func prove(cmd *cobra.Command, design *campaign.Campaign, model seat.Model) erro
 		if err := (seat.Sealed{Dir: folder}).Prove(cmd.Context(), spec); err != nil {
 			return fmt.Errorf("the seat for %s isn't sealed: %w", who, err)
 		}
-		fmt.Fprintf(cmd.OutOrStdout(), "%s: the seat for %s has only the game's tools and what it was given\n", model, who)
+		fmt.Fprintf(cmd.OutOrStdout(), "%s: the seat for %s has only the game's tools\n", model, who)
 	}
 	return nil
 }

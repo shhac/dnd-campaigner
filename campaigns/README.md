@@ -1,6 +1,6 @@
 # Campaigns
 
-Each folder is a campaign's design: the world, its secrets and the characters who could play it. Playing never changes these files. A game in progress lives in `playthroughs/`, which isn't committed.
+Each folder is a campaign's design: the world, its secrets and the characters who could play it. Playing never changes these files. Saved games are kept outside this repo.
 
 **Spoilers:** if you want to play one of these, read only its `common/` folder and your own character's `sheet.md`.
 
@@ -15,7 +15,7 @@ The folder decides, and nothing else does. A file outside `common/` and `party/`
 | `party/{character}/sheet.md` | that character's player and the GM |
 | `party/{character}/gm.md` | the GM |
 | `gm/**` | the GM |
-| `gm/story-arcs/act-N.md` | the GM, once `UNLOCK.md` says the act is open |
+| `gm/story-arcs/act-N.md` | the GM, up to the act the game is set to with `--act` |
 
 A player only ever sees those files and what happens in front of them. So a sheet is written from inside the character's head. It holds their secrets and their mistaken beliefs, never the truth behind them, and never a list of what they don't know.
 
@@ -23,6 +23,7 @@ A player only ever sees those files and what happens in front of them. So a shee
 
 | Path | Holds |
 |---|---|
+| `campaign.json` | who is in the party at the start, if not everyone |
 | `common/world.md` | what anyone living there knows |
 | `common/opening.md` | the party's situation as play begins |
 | `gm/overview.md` | pitch, factions, threat, shape |
@@ -34,7 +35,7 @@ A player only ever sees those files and what happens in front of them. So a shee
 
 Paths written inside these files are relative to the campaign folder or to `gm/`.
 
-Make new ones with `/new-campaign` and `/new-character`.
+Make new ones with `campaigner new campaign` and `campaigner new character`, and look for mistakes with `campaigner check`.
 
 ## The campaigns
 
@@ -44,5 +45,5 @@ Make new ones with `/new-campaign` and `/new-character`.
 | The Ember Tithe | 9, usually 3 to 5 at once | Dark romance horror among the survivors of a conquered kingdom. Mature themes |
 | The Gilded Accord | 4 | Rival factions' operatives share one murder investigation and a thirty-day clock |
 | The Rot Beneath | 4 | Goods and people are hollowing out in Baldur's Gate's Lower City |
-| The Starving Reach | 4 | Forty soldiers followed a hum into the tundra and didn't come back. |
+| The Starving Reach | 4 | Forty soldiers followed a hum into the tundra and didn't come back |
 | The Vault of Echoes | 4 | Four strangers in debt, one impossible vault, in a city where contracts bind by magic |

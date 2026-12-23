@@ -2,7 +2,7 @@
 
 Play D&D with an AI Game Master and AI party members, then turn the played game into a LitRPG novel and an audiobook. The play is the point; the novel and audiobook are a pipeline that follows it. Leave out anything that serves neither.
 
-The project is being rebuilt around a Go daemon using `lib-agent-harness`. `README.md` has the stages and what works today.
+The project is being rebuilt around a Go program using `lib-agent-harness`. `README.md` has the stages and what works today.
 
 ## Rules that hold everywhere
 
@@ -10,7 +10,15 @@ The project is being rebuilt around a Go daemon using `lib-agent-harness`. `READ
 - **The folder decides the audience** in `campaigns/`: see `campaigns/README.md`. Before writing to `common/` or a `sheet.md`, ask whether that reader's character would know it. Author commentary goes in `gm/` or `gm.md`.
 - **Code runs the game, models play it.** Turn order, dice, session end, saving and who hears what belong to the daemon. Don't fix a procedural fault by adding instructions to a prompt.
 - **Friction is a feature.** Left alone, AI characters agree with everything. Keep what makes them object, hesitate and act on their flaws.
-- **This repo is public; played games are private.** Never commit anything from `playthroughs/`. Don't spoil a campaign's plot in the README, commit messages or conversation with someone who may play it.
+- **This repo is public; played games are private.** Games are saved in the user's state folder; never commit one, or anything from the older `playthroughs/`. Don't spoil a campaign's plot in the README, commit messages or conversation with someone who may play it.
+
+## The code
+
+- `internal/table` runs a session. Every event records who perceived it when it happens, and `audience.go` has all those rules. `internal/campaign` decides which files each reader gets.
+- `internal/seat` seals a session, `internal/game` saves and replays the log, and `internal/design` holds the conversations that make campaigns and characters.
+- **If you change who can know something, plant a secret for it** in `internal/table/audience_test.go`, then break the rule on purpose and see the test fail.
+- After changing `internal/seat`, or updating the harness or Claude Code, run `campaigner doctor`.
+- Choices about a session, such as fading to black, are settings the user picks each time, not rules in a campaign's files.
 
 ## Archive
 
