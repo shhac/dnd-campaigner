@@ -58,6 +58,9 @@ type Table struct {
 	Config
 
 	chairs map[string]*chair
+	// life is the whole session's context. A seat opened in the middle of someone
+	// else's turn has to outlive that turn.
+	life context.Context
 	// quiet counts the rounds since each character's last turn, and rounds
 	// those since the scene began, so it is 0 until somebody has played in it.
 	// Both start afresh when a game is continued.
@@ -105,10 +108,11 @@ func New(c Config) *Table {
 // can be picked up where it stopped.
 func (t *Table) Play(ctx context.Context) error {
 	defer t.leave()
+	t.life = ctx
 	if err := t.begin(); err != nil {
 		return err
 	}
-	if err := t.sit(ctx); err != nil {
+	if err := t.sit(); err != nil {
 		return err
 	}
 	for {
@@ -343,7 +347,7 @@ func (t *Table) ask(ctx context.Context, now *turn, text string) error {
 }
 
 func (t *Table) send(ctx context.Context, now *turn, text string) error {
-	c, err := t.chair(ctx, now.who)
+	c, err := t.chair(now.who)
 	if err != nil {
 		return err
 	}

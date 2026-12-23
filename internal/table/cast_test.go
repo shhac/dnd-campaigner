@@ -174,3 +174,31 @@ func TestWordsBelongToWhoeverSpeaks(t *testing.T) {
 		}
 	}
 }
+
+func TestSomeoneCuedInTwoTurnsKeepsTheirSession(t *testing.T) {
+	fake := newFake(t, func(who string, turn int, told string, use call) error {
+		switch {
+		case closing(told):
+		case who == "the barley man":
+			use("say", m{"text": "Mine."})
+		case who != game.GM:
+			use("act", m{"text": "Waits."})
+		case turn == 1:
+			use("enter", m{"who": "the barley man", "as": "a man with a sack", "brief": "You want your share."})
+			use("cue", m{"who": "the barley man", "prompt": "They reach for the sack."})
+			use("hand_over", handTo("Ossara"))
+		case turn == 2:
+			use("cue", m{"who": "the barley man", "prompt": "They reach again."})
+			use("hand_over", handTo("Ossara"))
+		default:
+			use("end_beat", m{"summary": "Done."})
+		}
+		return nil
+	})
+	if err := ember(t, openLog(t), 1, fake).Play(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	if fake.turns["the barley man"] < 2 || fake.opened["the barley man"] != 1 {
+		t.Errorf("the barley man had %d turns in %d sessions", fake.turns["the barley man"], fake.opened["the barley man"])
+	}
+}

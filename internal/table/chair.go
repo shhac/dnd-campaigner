@@ -19,13 +19,13 @@ type chair struct {
 }
 
 // sit opens the first seats side by side, since each one takes a few seconds.
-func (t *Table) sit(ctx context.Context) error {
+func (t *Table) sit() error {
 	t.Status("Opening a sealed session for everyone")
 	ids := withGM(t.state().Present())
 	chairs, errs := make([]*chair, len(ids)), make([]error, len(ids))
 	var wait sync.WaitGroup
 	for i, id := range ids {
-		wait.Go(func() { chairs[i], errs[i] = t.open(ctx, id) })
+		wait.Go(func() { chairs[i], errs[i] = t.open(t.life, id) })
 	}
 	wait.Wait()
 	var failed error
@@ -39,11 +39,11 @@ func (t *Table) sit(ctx context.Context) error {
 	return failed
 }
 
-func (t *Table) chair(ctx context.Context, id string) (*chair, error) {
+func (t *Table) chair(id string) (*chair, error) {
 	if c, ok := t.chairs[id]; ok {
 		return c, nil
 	}
-	c, err := t.open(ctx, id)
+	c, err := t.open(t.life, id)
 	if err != nil {
 		return nil, err
 	}

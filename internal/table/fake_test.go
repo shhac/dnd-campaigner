@@ -40,7 +40,7 @@ func newFake(t *testing.T, play script) *fakeOpener {
 
 var openingLine = regexp.MustCompile(`^You are ([^,]+), (?:a character|someone living)`)
 
-func (f *fakeOpener) Open(_ context.Context, spec seat.Spec) (seat.Seat, error) {
+func (f *fakeOpener) Open(life context.Context, spec seat.Spec) (seat.Seat, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	who := game.GM
@@ -51,7 +51,7 @@ func (f *fakeOpener) Open(_ context.Context, spec seat.Spec) (seat.Seat, error) 
 	if f.given[who] == nil {
 		f.given[who] = &strings.Builder{}
 	}
-	s := &fakeSeat{f: f, who: who, spec: spec}
+	s := &fakeSeat{f: f, who: who, spec: spec, life: life}
 	s.give(spec.Instructions)
 	for _, tool := range spec.Tools {
 		schema, _ := json.Marshal(tool.Schema)
@@ -64,13 +64,18 @@ type fakeSeat struct {
 	f    *fakeOpener
 	who  string
 	spec seat.Spec
+	life context.Context
 }
 
 func (s *fakeSeat) give(text string) { s.f.given[s.who].WriteString(text + "\n") }
 
 // Turn behaves as if the conversation had just been compacted every time, so the
-// context is given again at every possible point.
+// context is given again at every possible point. Like a real session, it is gone
+// once the context it was opened with ends.
 func (s *fakeSeat) Turn(ctx context.Context, text string) (string, error) {
+	if err := s.life.Err(); err != nil {
+		return "", err
+	}
 	background, err := s.spec.Context()
 	if err != nil {
 		return "", err
