@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A stocky man with the weathered complexion of someone who grew up in a settlement rather than climate-controlled quarters. His grey-streaked brown hair is kept short and practical, and his square jaw is often set in an expression of patient consideration. He dresses in practical clothes that split the difference between official and approachable - neat enough to command respect, plain enough to suggest he's not above the people he governs. His hands are calloused from a youth spent doing manual work before politics found him.
+A stocky man with the weathered complexion of someone who grew up in a settlement rather than climate-controlled quarters. His grey-streaked brown hair is kept short and practical, and his square jaw is often set in an expression of patient consideration. He dresses in a plain wine-red wool jacket and waistcoat that split the difference between official and approachable - neat enough to command respect, plain enough to suggest he's not above the people he governs. His hands are calloused from a youth spent doing manual work before politics found him.
 
 ## Personality
 

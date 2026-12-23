@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A weathered man with the bearing of someone who spent twenty years taking orders before giving them. His dark hair is cropped short in military fashion, now shot through with grey at the temples. A thin scar runs from his left eyebrow to his hairline—old shrapnel, he says, from a mining accident that wasn't quite an accident. His eyes are brown and watchful, the kind that check exits and count heads without conscious thought. He keeps his uniform clean but practical, Third Anchor military insignia removed, replaced with nothing.
+A weathered man with the bearing of someone who spent twenty years taking orders before giving them. His dark hair is cropped short in military fashion, now shot through with grey at the temples. A thin scar runs from his left eyebrow to his hairline—old shrapnel, he says, from a mining accident that wasn't quite an accident. His eyes are brown and watchful, the kind that check exits and count heads without conscious thought. He keeps his plain sand-colored uniform clean but practical, Third Anchor military insignia removed, replaced with nothing.
 
 ## Personality
 

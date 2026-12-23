@@ -1,0 +1,27 @@
+{
+  "who": "nethara-kora",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Eyes half shut and swimming, looking past you, brows slanted, lips parted without words; head sinks toward the hand on her shoulder, mottling faded to ash grey, body gone soft.",
+  "shows": {
+    "kind": "Vel'ashi woman",
+    "age": "middle-aged",
+    "build": "lean, short",
+    "hair": "black-teal, chin length, tangled",
+    "skin": "blue-green, mottled grey and brown",
+    "clothes": "a slanted heather-purple wind-cape over grey, torn by claws",
+    "carrying": "a flat travelling bag",
+    "marks": "claw wounds at the left shoulder and side"
+  },
+  "head": {
+    "x": 0.466,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/nethara-kora.md",
+    "sha256": "a0f0d2fc21a89adc777e2a4ea2fa2ddfaee2bb8ab639aa5b90fa14cba59b5a40"
+  },
+  "approved": true
+}

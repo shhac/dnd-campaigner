@@ -1,0 +1,27 @@
+{
+  "who": "oriel-vance",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Everything drops at once: head hanging, hair over one eye, mouth crumpled as if saying sorry, eyes down; raised hand fallen across the tool belt, pad dangling, back curved.",
+  "shows": {
+    "kind": "human, photosynthetic, androgynous",
+    "age": "28",
+    "build": "slight",
+    "hair": "brown with gold-green streaks, tousled, chin length",
+    "skin": "greenish, fading to grey",
+    "clothes": "baggy buttercup-yellow coveralls and a low tool belt",
+    "carrying": "a data pad, small tools",
+    "marks": "dark circles under the eyes"
+  },
+  "head": {
+    "x": 0.41,
+    "top": 0.048
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/oriel-vance.md",
+    "sha256": "8334f9336f7a9815f6f8f3c5c478cac5440db1176be5e5bbbd51dfc458e4f032"
+  },
+  "approved": true
+}

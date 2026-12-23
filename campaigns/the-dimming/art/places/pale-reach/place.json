@@ -1,0 +1,20 @@
+{
+  "name": "The Pale Reach",
+  "called": [
+    "the Windswept Heights",
+    "the Watch Rock",
+    "the highland trail",
+    "the western highlands"
+  ],
+  "lights": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "shows": "Wide, exposed highland under an enormous sky. Rolling slopes of short pale grass and heather, bent one way by constant wind, with a few low wind-shaped trees. A tall natural outcrop of stacked grey rock rises at the right. A thin track crosses from the foreground toward layered blue ridges, and beyond them, small and far away, the notched edge of a canyon country. The near ground is a plain, open sweep of grass.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

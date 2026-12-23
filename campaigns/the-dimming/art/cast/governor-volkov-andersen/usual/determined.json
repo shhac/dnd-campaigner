@@ -1,0 +1,27 @@
+{
+  "who": "governor-volkov-andersen",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Jaw locked, brows level, eyes direct; he draws himself up to his full width, buttons straining, and sets his right fist down firmly on top of the ledger, now held in front of him.",
+  "shows": {
+    "kind": "human man",
+    "age": "58",
+    "build": "stocky",
+    "hair": "grey-streaked brown, short",
+    "skin": "ruddy, weathered",
+    "clothes": "a plain wine-red wool jacket and waistcoat, grey shirt",
+    "carrying": "a grey ledger",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.513,
+    "top": 0.031
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/governor-volkov-andersen.md",
+    "sha256": "b350cf5bcef8994cddd02d315de080b722bd37146d491643b308fcd80a841625"
+  },
+  "approved": true
+}

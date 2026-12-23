@@ -1,0 +1,27 @@
+{
+  "who": "sergeant-vance",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Eyes snap wide, scarred brow leaps, mouth opens without a sound; chin jerks up, both hands break apart to the ready at waist height, palms open, holster untouched.",
+  "shows": {
+    "kind": "human man",
+    "age": "42",
+    "build": "hard-built, medium height",
+    "hair": "dark, cropped, grey at the temples",
+    "skin": "fair, wind-reddened",
+    "clothes": "a pressed plain sand-khaki uniform and padded vest",
+    "carrying": "a holstered sidearm, a torch, a wristwatch",
+    "marks": "a thin scar from the left eyebrow to the hairline"
+  },
+  "head": {
+    "x": 0.508,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/sergeant-vance.md",
+    "sha256": "90caf9e9d64a3cbcc0ad7edfcd8c54c00b6bb012cc46094db617c4d04d5242da"
+  },
+  "approved": true
+}

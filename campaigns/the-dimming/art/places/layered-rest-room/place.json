@@ -1,0 +1,19 @@
+{
+  "name": "A room at the Layered Rest",
+  "called": [
+    "the guest room",
+    "a guest room at the Layered Rest",
+    "upstairs at the Layered Rest",
+    "the rooms at the Layered Rest"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A plain upstairs guest room in an old inn. One curved wall of pale grown wood, one of old stone, a low sloping ceiling. A wide low bed with folded grey-blue blankets stands against the right wall, a small table with a basin and jug at the left, a round window with an open shutter in the back wall looking over rounded rooftops. One cluster of small glowing growths by the closed door. Bare floorboards in front.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

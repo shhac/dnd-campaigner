@@ -1,0 +1,20 @@
+{
+  "name": "The Shimmerwood",
+  "called": [
+    "the Shimmerwood trail",
+    "the Shimmerwood Corridor",
+    "the shimmerwood forest",
+    "the Marker Stones"
+  ],
+  "lights": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "shows": "A narrow pale trail through a dense forest of tall, slender, straight trees, with smooth bark that shifts between silver and deep blue and translucent leaves that break light into faint rainbow flecks. Trunks repeat back in paler and paler layers until distance is hard to judge. One old, blank, waist-high standing stone leans at the left of the path. The path and low mossy ground in front are open and plain.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

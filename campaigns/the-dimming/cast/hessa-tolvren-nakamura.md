@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A sharp-featured woman whose cybernetic implants tell the story of a dedicated scientist. Her left eye has been replaced with an ocular suite - a pale blue lens that glows faintly when processing data - and thin dermal circuitry traces from her temples down to her jawline like silver veins. Her natural eye is dark brown, intense, always watching. Her hair, once black, has gone steel-grey and is kept short and practical. She moves with the precise economy of someone who has spent decades in laboratories, every gesture purposeful.
+A sharp-featured woman whose cybernetic implants tell the story of a dedicated scientist. Her left eye has been replaced with an ocular suite - a pale blue lens that glows faintly when processing data - and thin dermal circuitry traces from her temples down to her jawline like silver veins. Her natural eye is dark brown, intense, always watching. Her hair, once black, has gone steel-grey and is kept short and practical. She wears a long bone-white laboratory coat, spotless and buttoned to the throat. She moves with the precise economy of someone who has spent decades in laboratories, every gesture purposeful.
 
 ## Personality
 

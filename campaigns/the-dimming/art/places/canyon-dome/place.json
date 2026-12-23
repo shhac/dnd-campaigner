@@ -1,0 +1,18 @@
+{
+  "name": "The old dome",
+  "called": [
+    "the dome",
+    "inside the dome",
+    "the Research Dome"
+  ],
+  "lights": [
+    "lit",
+    "dark"
+  ],
+  "shows": "The inside of a large round industrial hall under a ribbed concrete dome. Heavy arched ribs climb the walls to a dark circular cap at the top. Banks of plain grey instrument cabinets with blank dark glass panels stand in a curve along the back wall, with thick bundled cables running neatly up between the ribs, and a railed walkway above them. One wide sliding metal door is at the left. The smooth concrete floor is broad, clean and empty.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Third Anchor",
+  "called": [
+    "the Monument Modules",
+    "Third Anchor square",
+    "the centre of Third Anchor"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "The central square of a tidy human town in a green-grey valley. Three huge old cylindrical landing craft stand upright in a row at the back, their pale metal hulls streaked with age and carefully kept, now fitted with ordinary doors and steps. Around them are plain boxy prefabricated buildings, some with borrowed curved roofs and grown wooden walls that do not quite fit. A slim observation tower is at the far right. Wide clean paving, empty, fills the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "The Layered Rest",
+  "called": [
+    "the common room",
+    "the common room of the Layered Rest",
+    "Layered Rest common room",
+    "Veth's inn",
+    "where the story opens"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "The large common room of an old inn built in layers: smooth ancient stone below, pale living wood grown in slow curves above, dull salvaged metal panels in the ceiling. A long curved counter with clay cups stands at the far left, round low tables with cushions line the sides, and a wide doorway and two rounded windows are in the back wall. Small glowing growths dot the beams. The middle of the plank floor is clear.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

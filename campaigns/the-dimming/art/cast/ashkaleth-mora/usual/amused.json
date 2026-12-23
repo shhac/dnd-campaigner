@@ -1,0 +1,27 @@
+{
+  "who": "ashkaleth-mora",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Barely there, yet unmistakable: eyelids lowered, crow's feet deepened, lips closed in a small curved smile, head inclined to one side; the steepled fingertips part slightly.",
+  "shows": {
+    "kind": "Vel'ashi woman",
+    "age": "elderly",
+    "build": "thin, straight-backed, short",
+    "hair": "white, in a heavy low knot",
+    "skin": "deep blue-grey, wrinkled, faintly patterned",
+    "clothes": "midnight-blue formal robes with silver geometric embroidery",
+    "carrying": "",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.478,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/ashkaleth-mora.md",
+    "sha256": "60288c033425ddc874569a3e5090c8071f9cf3cdc35f1fe0ee2cde0a8125631f"
+  },
+  "approved": true
+}

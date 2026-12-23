@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A pale human woman with oversized silver-grey eyes that catch the light like a moth's wings at dusk - the source of her trade name. Her white hair is worn in intricate braids threaded with Vel'ashi-style bioluminescent beads that pulse softly in dim light. She dresses in layered native garments of deep blues and greys, practical for her light-sensitive eyes, with the distinctive long cuts that allow Vel'ashi camouflage abilities she doesn't possess. Her face bears subtle cosmetic markings in violet pigment - an imitation of Vel'ashi skin patterns that some find endearing and others find presumptuous.
+A pale human woman with oversized silver-grey eyes that catch the light like a moth's wings at dusk - the source of her trade name. Her white hair is worn in intricate braids threaded with Vel'ashi-style bioluminescent beads that pulse softly in dim light. She dresses in layered native garments, a long hooded mantle of storm grey over deep blue, practical for her light-sensitive eyes, with the distinctive long cuts that allow Vel'ashi camouflage abilities she doesn't possess. Her face bears subtle cosmetic markings in violet pigment - an imitation of Vel'ashi skin patterns that some find endearing and others find presumptuous.
 
 ## Personality
 

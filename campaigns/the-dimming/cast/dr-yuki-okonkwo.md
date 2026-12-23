@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A slender woman with warm brown skin and close-cropped black hair that she keeps practically short. Her cybernetic augmentations are minimal compared to Hessa's—a single data port behind her left ear and thin dermal circuitry on her forearms that allows her to interface with lab equipment. Her eyes are dark and observant, often tracking details others miss. She carries herself with the careful posture of someone who has learned to be invisible in meetings while taking notes on everything.
+A slender woman with warm brown skin and close-cropped black hair that she keeps practically short. Her cybernetic augmentations are minimal compared to Hessa's—a single data port behind her left ear and thin dermal circuitry on her forearms that allows her to interface with lab equipment. She wears a loose laboratory smock of pale blue, sleeves pushed up. Her eyes are dark and observant, often tracking details others miss. She carries herself with the careful posture of someone who has learned to be invisible in meetings while taking notes on everything.
 
 ## Personality
 

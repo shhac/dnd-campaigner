@@ -104,7 +104,7 @@
 ### Worn/Carried
 - Light leather armor (Vel'ashi make, shifts color subtly with her)
 - Diplomat's blade (ceremonial dagger with the 'shen family crest)
-- Traveler's clothes (quality but practical, in muted colors)
+- A flared dusty-rose traveler's coat (good quality, practical)
 - Shoulder satchel
 
 ### Pack Contents

@@ -1,0 +1,18 @@
+{
+  "name": "Second Anchor",
+  "called": [
+    "the abandoned settlement",
+    "the old mining settlement",
+    "the streets of Second Anchor"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "The main street of a mining settlement deserted for seventy years, deep in a wide canyon of banded grey and violet rock. Square, flat-roofed worker housing and a rusted ore gantry line the sides, with broken windows, thick ropes of vine threading through the walls, and slim silver-blue saplings pushing up through cracked paving. A big, low, weathered dome sits in the hazy distance at the end of the street. The near paving is broad, dusty and bare.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

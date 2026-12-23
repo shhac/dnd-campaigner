@@ -1,0 +1,27 @@
+{
+  "who": "thaneshi",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Dead still like an animal about to bolt or bite: head low and forward, eyes unblinking, top lip lifted off the teeth on one side; bark patterns darken across his face, fingers spread, bow drawn close.",
+  "shows": {
+    "kind": "Vel'ashi man",
+    "age": "late middle age",
+    "build": "wiry, short",
+    "hair": "ash-grey, tied back with a cord and a feather",
+    "skin": "blue-grey with brown bark patterning",
+    "clothes": "a patchwork russet hide jerkin over leaf-brown layers",
+    "carrying": "a hunting bow, a thin skinning knife, herbs",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.546,
+    "top": 0.058
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/thaneshi/appearance.md",
+    "sha256": "489d82a9aa4a2b793bb6dfaa21c1b9c0fe97173bcd3578663dd5ee9115996f25"
+  },
+  "approved": true
+}

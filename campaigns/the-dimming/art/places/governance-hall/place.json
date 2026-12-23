@@ -1,0 +1,18 @@
+{
+  "name": "The Governor's office",
+  "called": [
+    "the Governance Hall",
+    "the office of the Governor",
+    "Governor Volkov-Andersen's office"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A plain, dignified office in a human prefab building. Pale panelled walls, a broad window across the back looking out at three tall, old cylindrical landing craft over low rooftops. A solid, simple wooden desk stands to the right with a few neat papers, a lamp and one small carved wooden figure. A shelf of plain grey ledgers is on the left wall, and two unadorned chairs sit against it. The grey carpeted floor in the middle is empty.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

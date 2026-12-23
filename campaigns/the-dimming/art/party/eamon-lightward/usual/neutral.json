@@ -1,0 +1,27 @@
+{
+  "who": "eamon-lightward",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "standing square, one hand resting on the cutter at his hip",
+  "shows": {
+    "kind": "human man",
+    "age": "early thirties",
+    "build": "tall, broad-shouldered",
+    "hair": "dark brown, cropped, sun-gold on top",
+    "skin": "light tan, faintly greenish",
+    "clothes": "olive field fatigues under a mustard work harness",
+    "carrying": "a plasma cutter at the hip, tool pouches",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.522,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/eamon-lightward/appearance.md",
+    "sha256": "76527d5800da775926a1c11a35d3bb5ba3b14824b7eb468315ef77b21669e449"
+  },
+  "approved": true
+}

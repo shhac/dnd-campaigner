@@ -1,0 +1,27 @@
+{
+  "who": "morvethri",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Shakes with laughter: head back, eyes squeezed to merry curves, cheeks huge, mouth wide open; cup held safely out to one side, the cloth hand pressed to her round middle.",
+  "shows": {
+    "kind": "Vel'ashi woman",
+    "age": "late middle age",
+    "build": "broad, round, short",
+    "hair": "dark plum streaked with grey, in a high bun",
+    "skin": "warm amber",
+    "clothes": "layered robes in ochre and rust with a linen apron",
+    "carrying": "a clay cup, a drying cloth, household keys",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.37,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/morvethri.md",
+    "sha256": "b3dd988fff2507f9dc1659907655a57957e6462e8967da49626d30a80e2ef1c0"
+  },
+  "approved": true
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Dustmeet",
+  "called": [
+    "Dustmeet square",
+    "the Central Well",
+    "Dustmeet, the Central Well",
+    "the trading post"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "The open central square of a small trading post. A low, round, very old well of smooth pale stone stands off to the left. Around the far edge, a ring of soft-cornered buildings, part old stone, part living grown walls with gently curving rooflines, part salvaged metal, with a few cloth-roofed market stalls between them. Small rounded glowing growths, like lantern-sized fungi, cluster under the eaves. Three roads leave between the houses. Wide, bare, dusty ground fills the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

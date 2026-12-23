@@ -1,0 +1,27 @@
+{
+  "who": "hessa-tolvren-nakamura",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Fingertips touch the rim of the lens eye; the natural eye looks away into nothing, brow furrowed upward, lips parted as though recounting figures; slate drawn in against her ribs.",
+  "shows": {
+    "kind": "human woman, cybernetic",
+    "age": "52",
+    "build": "spare, upright",
+    "hair": "steel-grey, short, swept back",
+    "skin": "light olive",
+    "clothes": "a long bone-white tailored laboratory coat over black",
+    "carrying": "a blank glass data slate",
+    "marks": "a pale blue lens for a left eye, silver circuitry from temples to jaw"
+  },
+  "head": {
+    "x": 0.53,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/hessa-tolvren-nakamura.md",
+    "sha256": "3570cf907cbb6d52566b96d80ce2aef83dca272cce4bd6f08c2b06a589f3cca8"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "korimeth",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Brows pinched upward, eyes flicking down to the journal, lower lip caught in her teeth; shoulders drawn in and high, the journal hugged with both arms, the lens pressed to its cover.",
+  "shows": {
+    "kind": "Vel'ashi woman",
+    "age": "young adult",
+    "build": "slender, short",
+    "hair": "silver-white, in a tight coil",
+    "skin": "blue-grey to violet",
+    "clothes": "fitted dark blue studded leather with silver clasps",
+    "carrying": "a leather journal, a brass hand-lens, a light crossbow",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.516,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/korimeth/appearance.md",
+    "sha256": "b256ec1d0414f3f8b3d812ef278cd96b91be2ebca22f20a08cd39de1326bf01a"
+  },
+  "approved": true
+}

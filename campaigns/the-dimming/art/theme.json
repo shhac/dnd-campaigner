@@ -9,5 +9,11 @@
   "movement": 0.35,
   "dots": 0,
   "heading": "plain",
-  "reading": "serif"
+  "reading": "serif",
+  "people": {
+    "eamon-lightward": "#b9c74a",
+    "korimeth": "#6c9dff",
+    "silani-shen": "#ff9fb8",
+    "thaneshi": "#f28a4b"
+  }
 }

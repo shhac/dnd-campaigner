@@ -1,0 +1,27 @@
+{
+  "who": "magistrate-chen-okonkwo",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Natural eye lowered and softened, brows sloping, mouth pulled in at the corners; chin sinks to her collar, gloves held in both hands in front of her like a hat at a funeral.",
+  "shows": {
+    "kind": "human woman, cybernetic",
+    "age": "mid-fifties",
+    "build": "compact, sturdy",
+    "hair": "grey, close-cropped",
+    "skin": "dark brown",
+    "clothes": "a belted black uniform tunic with a plain brass badge",
+    "carrying": "folded black gloves, a holstered sidearm",
+    "marks": "a chrome left eye, circuitry lines on jaw and temple"
+  },
+  "head": {
+    "x": 0.506,
+    "top": 0.042
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/magistrate-chen-okonkwo.md",
+    "sha256": "a0a401eaf565f8f2ad758f554a3e87dd344ff57bfc5dd79641288c05848b156f"
+  },
+  "approved": true
+}

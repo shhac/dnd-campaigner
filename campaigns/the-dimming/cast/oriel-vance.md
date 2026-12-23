@@ -10,7 +10,7 @@
 
 ## Appearance
 
-Oriel shares Eamon's Photosynthetic heritage - skin with a greenish undertone, amber eyes that catch the light, hair streaked with gold-green highlights. But where Eamon has hardened into a soldier, Oriel kept their softer edges. They're slighter of build, with expressive features that make every emotion visible. Three months of underground work at Second Anchor have left them paler than they should be, the greenish tint fading toward grey, dark circles under their eyes speaking to light-deprivation and long hours. They wear practical lab clothing - coveralls, tool belt, data pad always in hand - and move with the restless energy of someone who's been indoors too long.
+Oriel shares Eamon's Photosynthetic heritage - skin with a greenish undertone, amber eyes that catch the light, hair streaked with gold-green highlights. But where Eamon has hardened into a soldier, Oriel kept their softer edges. They're slighter of build, with expressive features that make every emotion visible. Three months of underground work at Second Anchor have left them paler than they should be, the greenish tint fading toward grey, dark circles under their eyes speaking to light-deprivation and long hours. They wear practical lab clothing - loose coveralls of faded yellow, tool belt, data pad always in hand - and move with the restless energy of someone who's been indoors too long.
 
 ## Personality
 

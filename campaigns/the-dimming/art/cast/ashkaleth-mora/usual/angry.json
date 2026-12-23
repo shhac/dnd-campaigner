@@ -1,0 +1,27 @@
+{
+  "who": "ashkaleth-mora",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Terrible calm: head raised so she looks down her nose, silver eyes wide and unblinking, mouth a flat line; hands drop from the steeple and fold hard, one over the other, knuckles standing out.",
+  "shows": {
+    "kind": "Vel'ashi woman",
+    "age": "elderly",
+    "build": "thin, straight-backed, short",
+    "hair": "white, in a heavy low knot",
+    "skin": "deep blue-grey, wrinkled, faintly patterned",
+    "clothes": "midnight-blue formal robes with silver geometric embroidery",
+    "carrying": "",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.494,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/ashkaleth-mora.md",
+    "sha256": "60288c033425ddc874569a3e5090c8071f9cf3cdc35f1fe0ee2cde0a8125631f"
+  },
+  "approved": true
+}

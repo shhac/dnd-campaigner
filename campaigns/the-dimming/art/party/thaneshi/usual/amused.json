@@ -1,0 +1,27 @@
+{
+  "who": "thaneshi",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Sudden warmth: a wide, gap-toothed grin, eyes folded nearly shut in deep creases, head cocked like a bird's; shoulders loose, free hand turned up as if offering you something to eat.",
+  "shows": {
+    "kind": "Vel'ashi man",
+    "age": "late middle age",
+    "build": "wiry, short",
+    "hair": "ash-grey, tied back with a cord and a feather",
+    "skin": "blue-grey with brown bark patterning",
+    "clothes": "a patchwork russet hide jerkin over leaf-brown layers",
+    "carrying": "a hunting bow, a thin skinning knife, herbs",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.494,
+    "top": 0.054
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/thaneshi/appearance.md",
+    "sha256": "489d82a9aa4a2b793bb6dfaa21c1b9c0fe97173bcd3578663dd5ee9115996f25"
+  },
+  "approved": true
+}

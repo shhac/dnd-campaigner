@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A weathered man whose appearance marks him as neither fully human nor Vel'ashi, but something between. His skin has the deep tan of someone who spends more time under open sky than under roofs, and his clothing blends human utility with Vel'ashi aesthetics - a worn travel coat adapted with native textiles, boots reinforced with a material that seems to shift slightly in different light. His hair is sun-bleached brown, kept in a practical braid, and his beard is trimmed short. His eyes are pale grey, watchful, with the permanent squint of someone who reads terrain more than text. He carries himself with an easy looseness that suggests he's comfortable in spaces most humans find alien.
+A weathered man whose appearance marks him as neither fully human nor Vel'ashi, but something between. His skin has the deep tan of someone who spends more time under open sky than under roofs, and his clothing blends human utility with Vel'ashi aesthetics - a long, sun-faded teal travel coat with panels of striped native cloth set into it, boots reinforced with a material that seems to shift slightly in different light. His hair is sun-bleached brown, kept in a practical braid, and his beard is trimmed short. His eyes are pale grey, watchful, with the permanent squint of someone who reads terrain more than text. He carries himself with an easy looseness that suggests he's comfortable in spaces most humans find alien.
 
 ## Personality
 

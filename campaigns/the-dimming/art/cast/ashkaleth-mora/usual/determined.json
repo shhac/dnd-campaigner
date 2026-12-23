@@ -1,0 +1,27 @@
+{
+  "who": "ashkaleth-mora",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Steady silver stare straight ahead, chin level, lips firmly shut, brows drawn a little down; shoulders squared under the robes, one hand laid flat over the back of the other.",
+  "shows": {
+    "kind": "Vel'ashi woman",
+    "age": "elderly",
+    "build": "thin, straight-backed, short",
+    "hair": "white, in a heavy low knot",
+    "skin": "deep blue-grey, wrinkled, faintly patterned",
+    "clothes": "midnight-blue formal robes with silver geometric embroidery",
+    "carrying": "",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.48,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/ashkaleth-mora.md",
+    "sha256": "60288c033425ddc874569a3e5090c8071f9cf3cdc35f1fe0ee2cde0a8125631f"
+  },
+  "approved": true
+}

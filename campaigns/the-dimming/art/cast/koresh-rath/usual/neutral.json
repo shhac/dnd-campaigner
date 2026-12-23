@@ -1,0 +1,27 @@
+{
+  "who": "koresh-rath",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "upright and calm, staff in hand, watching steadily",
+  "shows": {
+    "kind": "Vel'ashi man",
+    "age": "middle-aged",
+    "build": "lean, short",
+    "hair": "none",
+    "skin": "muted grey-violet",
+    "clothes": "a long umber tabard-coat edged in deep amber",
+    "carrying": "a weighted staff",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.497,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/koresh-rath.md",
+    "sha256": "afc372144e43cf88443bac2daddd20075f1a65d920fb17049db4679211546f94"
+  },
+  "approved": true
+}

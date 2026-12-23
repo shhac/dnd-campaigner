@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A lean Vel'ashi woman with skin that still carries traces of traveling camouflage - mottled grays and browns that never fully faded back to her natural blue-green. Her features are sharp, her eyes described by those who know her as "seeing too much." Deep claw wounds mar her shoulder and side—the unmistakable marks of a glintcat.
+A lean Vel'ashi woman with skin that still carries traces of traveling camouflage - mottled grays and browns that never fully faded back to her natural blue-green. Her features are sharp, her eyes described by those who know her as "seeing too much." She wears a slanted wind-cape of heather purple over grey traveling clothes. Deep claw wounds mar her shoulder and side—the unmistakable marks of a glintcat.
 
 ## Personality
 

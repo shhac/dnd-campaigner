@@ -1,0 +1,27 @@
+{
+  "who": "sergeant-vance",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Draws up to full height, jaw square, eyes clear and forward, mouth firmly closed; right fist closed hard around the left wrist, chest out, like a man who has just decided.",
+  "shows": {
+    "kind": "human man",
+    "age": "42",
+    "build": "hard-built, medium height",
+    "hair": "dark, cropped, grey at the temples",
+    "skin": "fair, wind-reddened",
+    "clothes": "a pressed plain sand-khaki uniform and padded vest",
+    "carrying": "a holstered sidearm, a torch, a wristwatch",
+    "marks": "a thin scar from the left eyebrow to the hairline"
+  },
+  "head": {
+    "x": 0.498,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/sergeant-vance.md",
+    "sha256": "90caf9e9d64a3cbcc0ad7edfcd8c54c00b6bb012cc46094db617c4d04d5242da"
+  },
+  "approved": true
+}
