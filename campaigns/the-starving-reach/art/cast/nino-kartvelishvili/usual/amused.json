@@ -1,0 +1,27 @@
+{
+  "who": "nino-kartvelishvili",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Grinning with her chin out and one brow cocked, eyes dancing, as if she has just won the point; the raised hand flicks outward and her beads swing.",
+  "shows": {
+    "kind": "half-elf woman",
+    "age": "forties, looks younger",
+    "build": "lean, wiry",
+    "hair": "dark brown, tight braids with bone beads",
+    "skin": "olive, wind-chapped",
+    "clothes": "a chestnut leather jerkin, rolled linen sleeves, a moss-green neck wrap",
+    "carrying": "a journal, two short swords, a longbow and quiver",
+    "marks": "rows of tattooed bars and dots on both forearms"
+  },
+  "head": {
+    "x": 0.435,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/nino-kartvelishvili.md",
+    "sha256": "9896926dd66ec3cd0783eaf1871ea871aa30931ffcc81b845b819c598f304e8c"
+  },
+  "approved": true
+}

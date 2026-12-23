@@ -1,0 +1,27 @@
+{
+  "who": "esko-haapala",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "A whole-body start: eyes popping, mouth wide, hair on end, shoulders by his ears; the spanner has jumped out to arm's length in one hand, the other hand up.",
+  "shows": {
+    "kind": "human man",
+    "age": "early thirties",
+    "build": "stocky, strong-handed",
+    "hair": "reddish brown, cropped close, with stubble",
+    "skin": "fair, ruddy",
+    "clothes": "a black tarred engineer's apron-jerkin over a dark green army shirt",
+    "carrying": "a spanner, a tool satchel, hand tools",
+    "marks": "calloused hands, a black thorn-twig patch on the sleeve"
+  },
+  "head": {
+    "x": 0.488,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/esko-haapala.md",
+    "sha256": "cb9caecfce9d20b63a488554680de5c5e806564a07b1649f00486091b2af69e7"
+  },
+  "approved": true
+}

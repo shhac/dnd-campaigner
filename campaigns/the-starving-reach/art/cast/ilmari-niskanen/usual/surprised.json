@@ -1,0 +1,27 @@
+{
+  "who": "ilmari-niskanen",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Both eyebrows up, eyes wide, mouth just open, head drawn back; his raised hand has stopped with the fingers spread.",
+  "shows": {
+    "kind": "human man",
+    "age": "late thirties",
+    "build": "medium height, medium build",
+    "hair": "mid-brown, short, side parting",
+    "skin": "fair, lightly tanned",
+    "clothes": "a khaki army field jacket with many pockets and a dark green collar",
+    "carrying": "a compact pack, a short sword",
+    "marks": "a black thorn-twig patch on the sleeve"
+  },
+  "head": {
+    "x": 0.488,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/ilmari-niskanen.md",
+    "sha256": "9952548d8135eae9c90d2a0212f8ade2641cef63c335a264ae2855acbbc25d84"
+  },
+  "approved": true
+}

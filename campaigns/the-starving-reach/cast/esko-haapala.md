@@ -10,7 +10,7 @@
 
 ## Appearance
 
-Stocky, strong-handed, with the calluses of someone who works with explosives and tools. Ruddy complexion, reddish-brown hair cropped close. His face is open and expressive — a liability for a spy, which is why he handles materials rather than people. Sweat on his brow even in the cold. His hands shake when he's idle, so he keeps them busy.
+Stocky, strong-handed, with the calluses of someone who works with explosives and tools. Ruddy complexion, reddish-brown hair cropped close. His face is open and expressive — a liability for a spy, which is why he handles materials rather than people. Sweat on his brow even in the cold. His hands shake when he's idle, so he keeps them busy. He wears an engineer's black tarred apron over a dark green army shirt.
 
 ## Personality
 

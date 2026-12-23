@@ -1,0 +1,18 @@
+{
+  "name": "Kettukauppa",
+  "called": [
+    "the trading post",
+    "Yrjo's",
+    "the shop"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "The inside of a long, low timber trading post. Along the side walls are deep shelves with folded blankets, coils of rope, pots, lanterns, snowshoes and plain sacks; furs in white, rust and grey hang from the roof beams in the upper corners. A long, scarred, empty counter runs across the back beneath one small window. The plank floor in front is wide and clear, with a sled leaning at one edge.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

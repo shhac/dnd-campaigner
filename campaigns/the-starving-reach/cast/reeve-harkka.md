@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A broad-shouldered woman with iron-grey hair pulled back in a practical braid. Her face is weathered from decades on the frontier — deep lines around the eyes, wind-burned cheeks. She wears a fur-trimmed official coat over practical frontier clothing, the Crown's seal pinned at her collar. Her hands are calloused; she was a trapper before she was an administrator.
+A broad-shouldered woman with iron-grey hair pulled back in a practical braid. Her face is weathered from decades on the frontier — deep lines around the eyes, wind-burned cheeks. She wears a wine-red official coat trimmed with black fur over practical frontier clothing, the Crown's seal pinned at her collar. Her hands are calloused; she was a trapper before she was an administrator.
 
 ## Personality
 

@@ -1,0 +1,20 @@
+{
+  "name": "Below the stones",
+  "called": [
+    "the entrance hall",
+    "the upper level",
+    "the galleries",
+    "the corridors",
+    "inside the ruin"
+  ],
+  "lights": [
+    "lamplight",
+    "dark"
+  ],
+  "shows": "A vaulted hall cut from living dark stone, fifty feet across, perfectly made. The ceiling and upper walls are covered with fine carved spirals, nested curves and angular lines, so dense that they read as texture. Tall, plain, black doorways open round the far side, evenly spaced, each leading to a corridor that bends out of sight. At the left the foot of a broad stair. The floor is wide, smooth and empty.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "matti-korhonen",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "In mid-bark: mouth wide, neck swollen, brows crammed down, face dark red; one thick arm has shot out with a finger pointing straight at you, the other fist on his belt.",
+  "shows": {
+    "kind": "human man",
+    "age": "mid-thirties",
+    "build": "short, very broad, thick-necked",
+    "hair": "black, shaved to the scalp, with stubble",
+    "skin": "fair, ruddy",
+    "clothes": "a short quilted slate-grey army coat over a chain shirt, a dark green neckcloth",
+    "carrying": "a round shield on his back, a longsword",
+    "marks": "broken nose, frostbite-scarred ears, white scar across the chin, a black thorn-twig patch"
+  },
+  "head": {
+    "x": 0.526,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/matti-korhonen.md",
+    "sha256": "5bab8d534784449ded39fd70650faaf5f567985a1a6b33db9dadf7348665f9d6"
+  },
+  "approved": true
+}

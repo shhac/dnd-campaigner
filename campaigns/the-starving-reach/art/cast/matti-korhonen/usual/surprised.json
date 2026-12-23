@@ -1,0 +1,27 @@
+{
+  "who": "matti-korhonen",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Brows shot up into his bare scalp, eyes round, jaw dropped; arms have come unfolded and hang half open, the thick neck pulled back.",
+  "shows": {
+    "kind": "human man",
+    "age": "mid-thirties",
+    "build": "short, very broad, thick-necked",
+    "hair": "black, shaved to the scalp, with stubble",
+    "skin": "fair, ruddy",
+    "clothes": "a short quilted slate-grey army coat over a chain shirt, a dark green neckcloth",
+    "carrying": "a round shield on his back, a longsword",
+    "marks": "broken nose, frostbite-scarred ears, white scar across the chin, a black thorn-twig patch"
+  },
+  "head": {
+    "x": 0.453,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/matti-korhonen.md",
+    "sha256": "5bab8d534784449ded39fd70650faaf5f567985a1a6b33db9dadf7348665f9d6"
+  },
+  "approved": true
+}

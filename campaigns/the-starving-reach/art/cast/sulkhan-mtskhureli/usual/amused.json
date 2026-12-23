@@ -1,0 +1,27 @@
+{
+  "who": "sulkhan-mtskhureli",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "A slow, tender smile lost in the beard, eyes half shut and bright, ears lifting; one great hand turned palm up as if a child had put something in it.",
+  "shows": {
+    "kind": "firbolg man",
+    "age": "ancient",
+    "build": "nearly eight feet tall, stooped, huge-handed",
+    "hair": "white, long, half tied back, with a long thin beard",
+    "skin": "bark brown, deeply lined",
+    "clothes": "layered robes of undyed cream wool and caribou hide, a moss-green shoulder wrap",
+    "carrying": "nothing",
+    "marks": "patches of grey lichen on the skin; a belt cord of braided metal"
+  },
+  "head": {
+    "x": 0.558,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/sulkhan-mtskhureli.md",
+    "sha256": "895ebdcdc2f689046ba478a87ab113d8c70b62c91aef2155a8adb9f2bc56e70c"
+  },
+  "approved": true
+}

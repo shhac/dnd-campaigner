@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A broad-shouldered man gone lean from weeks of poor rations. His military bearing remains — straight back, steady gaze — but the flesh beneath it has been hollowed out. Grey-streaked beard, untrimmed. Deep-set eyes that stay focused even when the rest of him is shaking. His uniform is filthy but still buttoned correctly.
+A broad-shouldered man gone lean from weeks of poor rations. His military bearing remains — straight back, steady gaze — but the flesh beneath it has been hollowed out. Grey-streaked beard, untrimmed. Deep-set eyes that stay focused even when the rest of him is shaking. His uniform, a long dark green greatcoat with a grey shoulder cape, is filthy but still buttoned correctly.
 
 ## Personality
 

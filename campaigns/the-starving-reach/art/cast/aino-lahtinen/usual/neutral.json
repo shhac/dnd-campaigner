@@ -1,0 +1,27 @@
+{
+  "who": "aino-lahtinen",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "half crouched, hugging a map case, looking back",
+  "shows": {
+    "kind": "human woman",
+    "age": "late twenties, looks older",
+    "build": "gaunt, thin, narrow",
+    "hair": "dark, hacked short and uneven",
+    "skin": "light olive, wind-cracked",
+    "clothes": "a turquoise surveyor's coat patched with army green and grey, a grey blanket scarf",
+    "carrying": "a long leather map case, a stub of charcoal",
+    "marks": "fingers stained black with charcoal and ink"
+  },
+  "head": {
+    "x": 0.673,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/aino-lahtinen.md",
+    "sha256": "a68d49ec4561a40dd3c49bb36c2e9784801a500541b26fa587291beb5d07118b"
+  },
+  "approved": true
+}

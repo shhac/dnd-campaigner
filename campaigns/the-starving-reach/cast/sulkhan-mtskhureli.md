@@ -10,7 +10,7 @@
 
 ## Appearance
 
-Ancient even by Firbolg standards. Nearly eight feet tall but slightly stooped, as if bowing under the weight of centuries. His skin is bark-brown, deeply lined, with patches of grey lichen that grows naturally on very old Firbolgs. His eyes are amber, clear, and terrifyingly alert. He wears layered robes of undyed wool and caribou hide, belted with a cord of braided Mtskhuri metal that has not corroded in four centuries. His hands are massive, gentle, and trembling.
+Ancient even by Firbolg standards. Nearly eight feet tall but slightly stooped, as if bowing under the weight of centuries. His skin is bark-brown, deeply lined, with patches of grey lichen that grows naturally on very old Firbolgs. His eyes are amber, clear, and terrifyingly alert. He wears layered robes of undyed cream wool and caribou hide with a moss-green wrap at the shoulders, belted with a cord of braided Mtskhuri metal that has not corroded in four centuries. His hands are massive, gentle, and trembling.
 
 ## Personality
 

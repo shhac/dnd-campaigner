@@ -1,0 +1,21 @@
+{
+  "name": "Kylmaharju",
+  "called": [
+    "the outpost",
+    "the street",
+    "the north gate",
+    "the palisade",
+    "the settlement",
+    "the Shrine of the Road"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A single wide, frozen mud street in a tiny frontier outpost. Low grey stone houses with thick turf roofs crouch along both sides, stretched hides on drying racks beside one of them. The street runs to a plain timber gate in a rough log palisade; at its foot is a small stone cairn heaped with little wooden tokens. Behind the palisade stands a dark line of pine forest. The foreground is bare frosted ground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,0 +1,19 @@
+{
+  "name": "The deep cavern",
+  "called": [
+    "Dzmar-Etseri",
+    "the Root Cradle",
+    "the bottom of the ruin",
+    "the deep level"
+  ],
+  "lights": [
+    "dim",
+    "bright"
+  ],
+  "shows": "An immense underground cavern shaped like a cathedral, its natural rock carved into ribs that rise out of sight. In the centre distance a colossal column of dark, faceted crystal reaches from floor to roof, wrapped in bands of old, bright, untarnished metalwork. Smooth terraces of black stone lead down to it on both sides. The air is hazy. The near floor is a broad, bare, flat expanse of polished stone.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

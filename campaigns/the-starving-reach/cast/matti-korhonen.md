@@ -10,7 +10,7 @@
 
 ## Appearance
 
-Built like a wall — short, broad, thick-necked. His face is a map of frontier service: broken nose, frostbite scars on both ears, a white scar across his chin from a bar fight he won't discuss. His uniform is in better condition than it should be — he maintains it as a matter of discipline, even when everything else is falling apart. His eyes are tired but watchful.
+Built like a wall — short, broad, thick-necked. His face is a map of frontier service: broken nose, frostbite scars on both ears, a white scar across his chin from a bar fight he won't discuss. His uniform, a quilted slate-grey coat over a chain shirt, is in better condition than it should be — he maintains it as a matter of discipline, even when everything else is falling apart. His eyes are tired but watchful.
 
 ## Personality
 

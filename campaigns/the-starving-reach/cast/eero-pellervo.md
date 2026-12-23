@@ -12,7 +12,7 @@
 
 Before: A younger, leaner version of Ruska. Same dark skin, same sharp features, but with an open, ready smile that Ruska lost years ago. Easy to laugh. Easy to trust.
 
-Now: Gaunt, luminous. The same face but wrong — skin too smooth, eyes too bright, with a faint glow visible in complete darkness. Thin lines of light run beneath the skin, following vein patterns. The smile is still there, but it flickers — sometimes Eero's, sometimes something wearing Eero's expression.
+Now: Gaunt, luminous, a scout's white snow smock hanging loose. The same face but wrong — skin too smooth, eyes too bright, with a faint glow visible in complete darkness. Thin lines of light run beneath the skin, following vein patterns. The smile is still there, but it flickers — sometimes Eero's, sometimes something wearing Eero's expression.
 
 ## Personality
 

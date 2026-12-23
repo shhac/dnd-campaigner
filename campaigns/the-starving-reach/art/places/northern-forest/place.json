@@ -1,0 +1,20 @@
+{
+  "name": "The northern forest",
+  "called": [
+    "the boreal forest",
+    "the pine forest",
+    "the woods",
+    "the camp",
+    "the clearing"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A small clearing in endless northern forest. Tall, narrow black pines and a few white birches close in on both sides like a theatre's wings, thinning towards pale distance. A fallen trunk lies across the far left and a ring of dark stones for a fire sits low at the right edge. A faint game trail leads away between the trees. The middle is smooth, thin, untouched snow.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

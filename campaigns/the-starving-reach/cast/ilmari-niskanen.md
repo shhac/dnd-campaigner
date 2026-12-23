@@ -10,7 +10,7 @@
 
 ## Appearance
 
-Unremarkable by design. Medium height, medium build, brown hair kept short. The kind of face you forget five minutes after meeting. His eyes are the tell — pale grey, steady, assessing. He moves without unnecessary sound. His gear is military issue but modified: extra pockets, concealed blade sheaths, equipment that serves double purposes. He looks like a soldier. He isn't one.
+Unremarkable by design. Medium height, medium build, brown hair kept short. The kind of face you forget five minutes after meeting. His eyes are the tell — pale grey, steady, assessing. He moves without unnecessary sound. His gear is military issue, a khaki field jacket with a dark green collar, but modified: extra pockets, concealed blade sheaths, equipment that serves double purposes. He looks like a soldier. He isn't one.
 
 ## Personality
 

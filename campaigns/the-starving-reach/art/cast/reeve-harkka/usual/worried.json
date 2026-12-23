@@ -1,0 +1,27 @@
+{
+  "who": "reeve-harkka",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Eyes gone to one side, forehead furrowed, lips parted on something she has decided not to say; both hands hold the papers in front of her stomach, thumbs rubbing the edge.",
+  "shows": {
+    "kind": "human woman",
+    "age": "early fifties",
+    "build": "broad-shouldered, sturdy",
+    "hair": "iron grey, in one braid",
+    "skin": "fair, weathered, wind-burned",
+    "clothes": "a wine-red official's coat with black fur collar and cuffs",
+    "carrying": "folded papers, a ring of keys",
+    "marks": "a small plain badge at her collar"
+  },
+  "head": {
+    "x": 0.481,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/reeve-harkka.md",
+    "sha256": "131165d0aa9b04d92843ab8a8cf37f263d7d05c09b297f6dbb9e7b05d49b8d99"
+  },
+  "approved": true
+}

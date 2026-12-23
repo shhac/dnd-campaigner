@@ -1,0 +1,19 @@
+{
+  "sky": "#0d4150",
+  "ground": "#8fd3dc",
+  "ink": "#07151b",
+  "paper": "#eef6f4",
+  "hush": "#3a2a5c",
+  "slant": 1,
+  "ragged": 0.5,
+  "movement": 0.3,
+  "dots": 0,
+  "heading": "serif",
+  "reading": "serif",
+  "people": {
+    "toivo-rautavaara": "#4fa8ff",
+    "vieno-kettunen": "#cf8dff",
+    "tamar-dzvelishvili": "#ff7847",
+    "ruska-pellervo": "#ffc42e"
+  }
+}

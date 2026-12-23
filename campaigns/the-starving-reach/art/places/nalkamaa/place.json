@@ -1,0 +1,21 @@
+{
+  "name": "The Nalkamaa",
+  "called": [
+    "the tundra",
+    "the open tundra",
+    "the deep Nalkamaa",
+    "the Starving Land",
+    "the permafrost"
+  ],
+  "lights": [
+    "day",
+    "night",
+    "whiteout"
+  ],
+  "shows": "Open tundra with nothing on it: a vast sheet of wind-carved snow in long, low ridges, running to a perfectly straight, far horizon under a sky that takes up two thirds of the picture. A frozen lake lies like a grey mirror at one side. Far off, small and to the right, a single dark standing stone leans out of the snow. No trees, no tracks, no shelter.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

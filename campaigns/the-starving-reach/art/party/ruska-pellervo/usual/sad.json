@@ -1,0 +1,27 @@
+{
+  "who": "ruska-pellervo",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Turned a little away, eyes down, jaw working to hold it in; the axe hanging heavy on her shoulder, her left hand gripping the back of her own neck, elbow drawn in.",
+  "shows": {
+    "kind": "goliath woman",
+    "age": "mid-twenties",
+    "build": "seven feet tall, massively strong",
+    "hair": "black, in a tight topknot, cropped at the sides",
+    "skin": "very dark brown",
+    "clothes": "a fur-lined ochre-yellow vest, charcoal wool trousers",
+    "carrying": "a greataxe, two handaxes, three javelins across her back",
+    "marks": "a carved bone pendant"
+  },
+  "head": {
+    "x": 0.488,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/ruska-pellervo/appearance.md",
+    "sha256": "a1c1e156655b47e40a77f26fc37805f6382576ec1a3d14169035b3a5d6af216b"
+  },
+  "approved": true
+}

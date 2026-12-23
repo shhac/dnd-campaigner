@@ -1,0 +1,20 @@
+{
+  "name": "Tsikhe-Dzveli",
+  "called": [
+    "the ruin",
+    "the Old Fortress",
+    "the stone circle",
+    "the standing stones",
+    "the expedition's camp"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A great ring of twelve dark standing stones on empty tundra, each more than twice a person's height and covered with shallow, dense, angular chiselling that reads only as texture. In the middle of the ring the frozen ground sinks to the top of a broad stone stair going down into black. At the far left edge stand a few empty army tents and a stack of crates, dusted with snow. The foreground is flat snow.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "tamar-dzvelishvili",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Head turned to look past her own shoulder, ears swivelled out, brows slightly raised, lips apart as if tasting the air; the staff pulled close to her body.",
+  "shows": {
+    "kind": "firbolg woman",
+    "age": "looks in her late thirties",
+    "build": "very tall, statuesque, strong",
+    "hair": "straw-gold waves to the waist, with slim plaits",
+    "skin": "dove grey",
+    "clothes": "long red-orange caribou-hide armour laced with sinew, a pale hide sash",
+    "carrying": "a carved wooden shield, an ironwood quarterstaff",
+    "marks": "long drooping ears"
+  },
+  "head": {
+    "x": 0.47,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/tamar-dzvelishvili/appearance.md",
+    "sha256": "2dca662469b86ec9470a86673904bcf1201cb684f8c429bea02096d03f19cf64"
+  },
+  "approved": true
+}

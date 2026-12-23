@@ -1,0 +1,19 @@
+{
+  "name": "The Reeve's Hall",
+  "called": [
+    "the Reeve's office",
+    "Harkka's hall",
+    "the briefing room",
+    "where the story opens"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "The ground-floor room of a frontier hall, thick grey stone walls and low black beams. At the far left a heavy desk piled with blank folded papers under an unlit window alcove; at the far right a small iron stove and a row of empty coat pegs. Two small deep windows with frost on the panes. A blank rolled map leans in a corner. The wide floor of worn boards in the middle is bare.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

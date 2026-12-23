@@ -1,0 +1,19 @@
+{
+  "name": "The cliff hall",
+  "called": [
+    "K'ldekari",
+    "the Warden's Hall",
+    "the hearth hall",
+    "the fortress in the cliff"
+  ],
+  "lights": [
+    "hearthlight",
+    "embers"
+  ],
+  "shows": "A modest, ancient hall hollowed out inside a cliff, with rounded walls of warm brown stone worn smooth by hands. At the back left is a broad open hearth; along the right wall a long stone table with low benches. Strips of soft glowing moss grow in channels where walls meet ceiling. Bunches of dried herbs hang from pegs, and a few plain wool blankets are folded on a ledge. The swept floor in the middle is empty.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

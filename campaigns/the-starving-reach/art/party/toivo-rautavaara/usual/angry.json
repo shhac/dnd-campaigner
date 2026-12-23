@@ -1,0 +1,27 @@
+{
+  "who": "toivo-rautavaara",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "He has gone very still: chin level, jaw clenched, brows low and straight, a hard stare; his right hand has closed into a fist on the strap and the shield has come up a few inches.",
+  "shows": {
+    "kind": "human man",
+    "age": "mid-thirties",
+    "build": "broad, solid, upright",
+    "hair": "dark blond, cropped close, with a short beard",
+    "skin": "fair, wind-reddened",
+    "clothes": "chain mail under a fur-lined cobalt-blue cloak",
+    "carrying": "an army shield, a plain longsword, two handaxes",
+    "marks": "an iron sun disc at the throat"
+  },
+  "head": {
+    "x": 0.526,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/toivo-rautavaara/appearance.md",
+    "sha256": "5527bf1010315e52409c73100f6cd2267e6474f0f0eaa21d6479b110000b945a"
+  },
+  "approved": true
+}

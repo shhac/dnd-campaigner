@@ -10,7 +10,7 @@
 
 ## Appearance
 
-Lean, weathered, with the angular features of her elven heritage softened by human warmth. Dark hair braided tight against her skull, threaded with small bone beads. Her skin is olive-toned, wind-chapped, and marked with geometric tattoos on her forearms — Mkhartveli tradition, each mark representing a sealed site she's sworn to protect. She moves with the quiet economy of someone who spends most of her life in wild places.
+Lean, weathered, with the angular features of her elven heritage softened by human warmth. Dark hair braided tight against her skull, threaded with small bone beads. Her skin is olive-toned, wind-chapped, and marked with geometric tattoos on her forearms — Mkhartveli tradition, each mark representing a sealed site she's sworn to protect. She wears a chestnut leather jerkin with a moss-green wrap at the neck, and moves with the quiet economy of someone who spends most of her life in wild places.
 
 ## Personality
 

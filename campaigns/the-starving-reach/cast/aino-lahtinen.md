@@ -10,7 +10,7 @@
 
 ## Appearance
 
-Gaunt and weathered beyond her years. Dark hair hacked short with a knife for practicality. Fingers stained with charcoal and ink — she hasn't stopped mapping, even while running. Her clothes are layers of salvaged expedition gear, patched and repatched. She moves like prey: quick, low, always checking behind her. Her eyes are sharp but sunken. She carries a leather map case like a lifeline.
+Gaunt and weathered beyond her years. Dark hair hacked short with a knife for practicality. Fingers stained with charcoal and ink — she hasn't stopped mapping, even while running. Her turquoise surveyor's coat is patched and repatched with salvaged army green and grey, a soldier's blanket wound over it. She moves like prey: quick, low, always checking behind her. Her eyes are sharp but sunken. She carries a leather map case like a lifeline.
 
 ## Personality
 

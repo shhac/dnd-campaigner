@@ -1,0 +1,27 @@
+{
+  "who": "reeve-harkka",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "A sharp breath through clenched teeth, one eye closed, brows knotted; one hand pressed hard to the small of her back, her body tilted to that side, the papers held on to.",
+  "shows": {
+    "kind": "human woman",
+    "age": "early fifties",
+    "build": "broad-shouldered, sturdy",
+    "hair": "iron grey, in one braid",
+    "skin": "fair, weathered, wind-burned",
+    "clothes": "a wine-red official's coat with black fur collar and cuffs",
+    "carrying": "folded papers, a ring of keys",
+    "marks": "a small plain badge at her collar"
+  },
+  "head": {
+    "x": 0.55,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/reeve-harkka.md",
+    "sha256": "131165d0aa9b04d92843ab8a8cf37f263d7d05c09b297f6dbb9e7b05d49b8d99"
+  },
+  "approved": true
+}

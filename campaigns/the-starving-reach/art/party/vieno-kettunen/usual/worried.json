@@ -1,0 +1,27 @@
+{
+  "who": "vieno-kettunen",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Biting the end of her pencil, brows tilted up in the middle, eyes flicking to one side; shoulders drawn in and the notebook held up against her chin like a small wall.",
+  "shows": {
+    "kind": "forest gnome woman",
+    "age": "mid-twenties",
+    "build": "very small, slight",
+    "hair": "curly copper-brown, to the jaw, under a cap",
+    "skin": "light tan, freckled",
+    "clothes": "a long fur-lined heather-purple cloak, a cream wool cap, mittens",
+    "carrying": "a scholar's pack, a notebook and pencil, a dagger; a snowy owl on the pack",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.39,
+    "top": 0.12
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/vieno-kettunen/appearance.md",
+    "sha256": "d9a2571acc752f6fe9872edb7a23ae134638c0c6fe103f11ca04547c3daaf1ec"
+  },
+  "approved": true
+}
