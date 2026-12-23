@@ -1,0 +1,27 @@
+{
+  "who": "lasinne",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "She has seen the injury. Brows steeply raised in the middle, eyes wide and searching downward, lower lip caught in her teeth. Leaning further in, the outstretched hand now hovering palm down as if over a hurt, the other already lifting the satchel's flap.",
+  "shows": {
+    "kind": "human woman",
+    "age": "early twenties",
+    "build": "thin, slight",
+    "hair": "dark brown, very long loose plait, cream headband",
+    "skin": "light",
+    "clothes": "loose cream robe with wide tied-back sleeves, long ochre-yellow stole, linen apron",
+    "carrying": "a herbalist's satchel full of cuttings, a small herb knife",
+    "marks": "tired eyes, a scrape on one cheek, herb-stained fingers"
+  },
+  "head": {
+    "x": 0.671,
+    "top": 0.045
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/lasinne/appearance.md",
+    "sha256": "f92c3f3803463c37bbe6d8f7dde27728bfd29229fd16fc65977d3faab59521bb"
+  },
+  "approved": true
+}

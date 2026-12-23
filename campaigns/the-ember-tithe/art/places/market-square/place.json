@@ -1,0 +1,23 @@
+{
+  "name": "The Market Square",
+  "called": [
+    "the square",
+    "the market",
+    "the well",
+    "the cook fires",
+    "the supply crates",
+    "the Old Shrine",
+    "where the story opens"
+  ],
+  "lights": [
+    "day",
+    "night",
+    "snow"
+  ],
+  "shows": "The waystation's open square. Broad, flat, empty paving fills the lower half. Around it stand scorched, roofless shells of merchants' buildings with black window holes. Salvaged crates and sacks are stacked neatly along the far wall. On the left a stone well with an iron and timber crank; on the right a ringed cook fire with an iron pot, and near it a low, flat, very old worn stone with a clay bowl and dried flowers left on it.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

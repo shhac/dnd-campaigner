@@ -1,0 +1,27 @@
+{
+  "who": "currodze",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Dry as a biscuit. One brow cocked high, eyes sideways, lips clamped on a smirk that has escaped at one corner and deepened the crease in her cheek. The ladle has come down to rest on her shoulder, her weight has gone onto one leg.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late forties",
+    "build": "big, broad-shouldered",
+    "hair": "cropped, dark with bold grey streaks",
+    "skin": "brown, sun-darkened, lined",
+    "clothes": "dark green double-breasted army greatcoat with brass buttons, floury off-white canvas apron",
+    "carrying": "an iron ladle; storeroom keys and tally sticks on her belt",
+    "marks": "a long old scar on her left forearm"
+  },
+  "head": {
+    "x": 0.456,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/currodze.md",
+    "sha256": "836392aeb8c420c26915cf0b72157926e1ca751d857282728a7faa307025676a"
+  },
+  "approved": true
+}

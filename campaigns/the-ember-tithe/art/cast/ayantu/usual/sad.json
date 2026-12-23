@@ -1,0 +1,27 @@
+{
+  "who": "ayantu",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Long remembering. Eyes open, wet and turned down, brows raised in the middle, the deep lines of her face all falling, mouth closed. Head bowed over her two hands, which are folded one in the other at her belt, shoulders rounded under the cape.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late fifties",
+    "build": "compact, sturdy",
+    "hair": "silver-white, tight coils bound with knotted cloth strips",
+    "skin": "deep brown, weathered",
+    "clothes": "tiered cape of woven grass and bark over leaf-green handwoven cloth, plaited cord belt",
+    "carrying": "nothing",
+    "marks": "faint pale branching lines on the back of one hand; carved wooden collar and bracelets"
+  },
+  "head": {
+    "x": 0.553,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/ayantu.md",
+    "sha256": "4eb82cc002cdf7c8ffd72ccc4f9df132453e9f4c3e493735774a623e19f679fd"
+  },
+  "approved": true
+}

@@ -1,0 +1,18 @@
+{
+  "name": "The Grove",
+  "called": [
+    "the Rootbound Grove",
+    "the forest grove"
+  ],
+  "lights": [
+    "day",
+    "night",
+    "lit"
+  ],
+  "shows": "A quiet round clearing deep in very old forest. Immense, broad, moss-dark trees stand in an even ring, their branches meeting overhead. In the middle distance their thick roots run together across the ground and weave into a wide, shallow, empty hollow, with one low, flat, time-worn grey stone beside it. Beyond the ring the wood goes back into darkness. The foreground is level moss and leaf litter, clear and undisturbed.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

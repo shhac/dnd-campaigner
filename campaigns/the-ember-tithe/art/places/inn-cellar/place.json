@@ -1,0 +1,18 @@
+{
+  "name": "The Root Cellar",
+  "called": [
+    "the cellar",
+    "beneath the inn",
+    "under the Tallow Post"
+  ],
+  "lights": [
+    "lantern",
+    "dark"
+  ],
+  "shows": "A long, low cellar of rough old charcoal stone under a barrel-vaulted ceiling. Worn stone steps come down on the left. Empty wooden shelves line the right-hand wall, with a couple of dusty barrels, a split sack and an overturned basket. At the far end part of the ceiling has come down, and a slope of rubble, earth and broken beams closes the room off. The floor is bare packed earth, empty in the middle.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

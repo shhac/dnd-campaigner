@@ -75,7 +75,7 @@
 
 ### Worn/Carried
 - One good dress (Kethenvari silk, deep burgundy, impractical, she won't give it up)
-- Traveling clothes (worn, practical, she resents every thread)
+- An oversized, coarse brown coat over it (warm, practical, she resents every thread)
 - Hidden belt knife (small, sharp, the one concession to frontier reality)
 
 ### Pack Contents

@@ -1,0 +1,27 @@
+{
+  "who": "kesvaren",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Speaking for the record. Chin raised, eyes fixed and clear on the far distance, brows level, mouth firm. Chest open, shoulders back, the raised hand closed into a composed fist held before his chest, the other resting on the lapel of his coat.",
+  "shows": {
+    "kind": "human man",
+    "age": "late twenties",
+    "build": "tall, lean, upright",
+    "hair": "dark brown, long, tied back",
+    "skin": "light",
+    "clothes": "long violet velvet court coat with silver embroidery, silver-grey brocade waistcoat, pale cravat; canvas patches at the elbows",
+    "carrying": "a sheathed ceremonial dagger",
+    "marks": "clean-shaven, a plain silver ring"
+  },
+  "head": {
+    "x": 0.49,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/kesvaren/appearance.md",
+    "sha256": "9aa5296595604fa288b05cfeca6ec7f915a7cd74a89c30a791389e5cde49e987"
+  },
+  "approved": true
+}

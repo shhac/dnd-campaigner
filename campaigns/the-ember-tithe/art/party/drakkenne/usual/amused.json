@@ -1,0 +1,27 @@
+{
+  "who": "drakkenne",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "The very driest amusement. Face otherwise flat, but one side of her mouth is hooked up, one brow raised, eyes slid sideways to meet yours. Weight dropped onto one hip, sword point resting towards the ground, the shield hanging easy at her side.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late twenties",
+    "build": "compact, athletic, strong",
+    "hair": "dark, cropped short and tousled",
+    "skin": "brown, sun-darkened",
+    "clothes": "green quilted army coat under a brown leather cuirass, buckled shoulder pieces and bracers",
+    "carrying": "a battered shortsword and a cracked, mended shield",
+    "marks": "a pale raised scar along her jaw"
+  },
+  "head": {
+    "x": 0.499,
+    "top": 0.028
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/drakkenne/appearance.md",
+    "sha256": "79df3ba678ea0a98431ca42f6d6bee667afdc98aeec04187282bfc0e4b932879"
+  },
+  "approved": true
+}

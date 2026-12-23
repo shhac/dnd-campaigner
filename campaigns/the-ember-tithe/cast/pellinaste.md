@@ -10,7 +10,7 @@
 
 ## Appearance
 
-Lean and weather-worn, with dark auburn hair kept in a practical braid that reaches her mid-back. Her skin is a warm olive, tanned deeper by years on frontier roads. She has quick, dark eyes that catalogue everything in a room before she's finished crossing the threshold. She wears layered traveling clothes — leather over linen over wool — each piece scavenged from different sources and none matching. A thin scar bisects her right eyebrow, giving her a permanently skeptical look. She moves with the loose-limbed ease of someone who's spent more of her life walking than sitting.
+Lean and weather-worn, with dark auburn hair kept in a practical braid that reaches her mid-back. Her skin is a warm olive, tanned deeper by years on frontier roads. She has quick, dark eyes that catalogue everything in a room before she's finished crossing the threshold. She wears something from everywhere she has been, and none of it matches: a striped blanket in rust, cream and mustard over one shoulder, a sheepskin-lined leather waistcoat, two sleeves from two different shirts, and a woven belt hung with pouches, bells, spoons and keys. A thin scar bisects one eyebrow, giving her a permanently skeptical look. She moves with the loose-limbed ease of someone who's spent more of her life walking than sitting.
 
 ## Personality
 

@@ -10,7 +10,7 @@
 
 ## Appearance
 
-Young and visibly haunted. Dark skin with ritual scarification on her forearms — parallel lines in groups of three, the marks of a Communion acolyte. She's tried to obscure them with mud and bandages but they're visible to anyone who looks. Her hair is shorn close, growing back unevenly — Communion acolytes keep their heads bare. She has deep-set eyes that seem older than her face, and she's thin in a way that suggests weeks of poor eating, not natural build. She carries almost nothing — a waterskin, a knife, a bundle of herbs wrapped in cloth.
+Young and visibly haunted. Dark skin with ritual scarification on her forearms — parallel lines in groups of three, the marks of a Communion acolyte. She's tried to obscure them with mud and bandages but they're visible to anyone who looks. Her hair is shorn close, growing back unevenly — Communion acolytes keep their heads bare. She has deep-set eyes that seem older than her face, and she's thin in a way that suggests weeks of poor eating, not natural build. She wears a thin, ash-white robe, scorched and muddy along the hem, with a dark plum blanket clutched round her shoulders. She carries almost nothing — a waterskin, a knife, a bundle of herbs wrapped in cloth.
 
 ## Personality
 

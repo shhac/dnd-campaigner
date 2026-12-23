@@ -2,16 +2,16 @@
   "who": "tsveri",
   "look": "usual",
   "mood": "neutral",
-  "stance": "half turned, watching over one shoulder, hand near the sword",
+  "stance": "half turned, hand at her medallion, other on her sword",
   "shows": {
     "kind": "human woman",
     "age": "early twenties",
-    "build": "thin",
-    "hair": "dark, pinned up",
-    "skin": "light, shadowed eyes",
-    "clothes": "ill-fitting leather armour from several sources, one metal shoulder plate",
-    "carrying": "a sheathed shortsword, a pouch",
-    "marks": "a medallion on a cord"
+    "build": "tall, thin with hunger",
+    "hair": "dark brown, plaited in a crown",
+    "skin": "pale, a few freckles and scratches",
+    "clothes": "black lacquered breastplate, rust-red shoulder guard and tan skirt panels, none matching, over slate-blue quilting",
+    "carrying": "a sheathed shortsword; a plain round medallion on a cord",
+    "marks": "one bandaged hand, deep shadows under her eyes"
   },
   "head": {
     "x": 0.443,
@@ -21,7 +21,7 @@
     "by": "gpt-6.3-astra",
     "on": "2026-12-23",
     "from": "party/tsveri/appearance.md",
-    "sha256": "d597b3f9b7692d50cdc19a5dfab6fd515a72d33ba13384137a514eb00b1d0822"
+    "sha256": "7943095abc5af4ed8b7cda115b999afc7869c7624575527a32b51a85681157e7"
   },
   "approved": true
 }

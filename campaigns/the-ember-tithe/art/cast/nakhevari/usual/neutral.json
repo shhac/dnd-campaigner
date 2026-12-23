@@ -2,20 +2,20 @@
   "who": "nakhevari",
   "look": "usual",
   "mood": "neutral",
-  "stance": "upright, hands folded at the belt",
+  "stance": "at ease, hands folded before him, watching the distance",
   "shows": {
     "kind": "human man",
-    "age": "about forty",
-    "build": "lean and angular",
-    "hair": "short, dark, greying, with a trimmed beard",
+    "age": "early forties",
+    "build": "tall, lean, angular",
+    "hair": "short, dark, grey at the temples; trimmed greying beard",
     "skin": "olive, sun-weathered",
-    "clothes": "a grey field uniform, every strap buckled",
-    "carrying": "a short sword, a crossbow on his back",
-    "marks": "a band of ash across the forehead; scarred knuckles"
+    "clothes": "pale ash-grey military coat with diagonal buckles, charcoal mantle and sash, steel collar plate",
+    "carrying": "a sheathed short sword, a crossbow on his back, black gloves in his belt",
+    "marks": "a band of ash across his forehead; old scars on his knuckles and cheek"
   },
   "head": {
-    "x": 0.511,
-    "top": 0.035
+    "x": 0.513,
+    "top": 0.034
   },
   "made": {
     "by": "gpt-6.3-astra",

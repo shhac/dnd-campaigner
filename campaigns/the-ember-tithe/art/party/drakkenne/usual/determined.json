@@ -1,0 +1,27 @@
+{
+  "who": "drakkenne",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Holding the line. Chin level, eyes narrow and steady straight ahead, mouth a firm flat line, brows even. Shoulders down and set behind the raised shield, sword held upright beside it, everything planted.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late twenties",
+    "build": "compact, athletic, strong",
+    "hair": "dark, cropped short and tousled",
+    "skin": "brown, sun-darkened",
+    "clothes": "green quilted army coat under a brown leather cuirass, buckled shoulder pieces and bracers",
+    "carrying": "a battered shortsword and a cracked, mended shield",
+    "marks": "a pale raised scar along her jaw"
+  },
+  "head": {
+    "x": 0.497,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/drakkenne/appearance.md",
+    "sha256": "79df3ba678ea0a98431ca42f6d6bee667afdc98aeec04187282bfc0e4b932879"
+  },
+  "approved": true
+}

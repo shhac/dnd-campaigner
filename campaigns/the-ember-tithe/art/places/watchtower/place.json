@@ -1,0 +1,18 @@
+{
+  "name": "The Watchtower",
+  "called": [
+    "the lookout",
+    "the top of the tower",
+    "the northeast tower"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "The open upper floor of a squat old stone watchtower. A thick, waist-high stone parapet crosses the picture, stout timber posts holding up a low plank roof. Beyond it the land spreads out far below: dark forest rolling to the horizon, a pale road cutting north through it, and a line of snow-topped mountains. An empty iron fire basket stands at one corner and a bare wooden stool at the other. The flagged floor in front is clear.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

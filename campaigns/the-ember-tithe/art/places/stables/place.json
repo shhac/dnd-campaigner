@@ -1,0 +1,17 @@
+{
+  "name": "The Stables",
+  "called": [
+    "the stable",
+    "the stalls"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "Inside a long, low, solid stone stable that no longer holds any horses. A wide clear aisle of worn cobbles and scattered straw runs away from you between two rows of empty timber stalls. Some stalls have become sleeping places, with straw, folded blankets and a sheet of canvas hung for a curtain. Empty harness pegs line the thick posts, heavy beams cross overhead under a sound roof, and tall double doors stand part open at the far end.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

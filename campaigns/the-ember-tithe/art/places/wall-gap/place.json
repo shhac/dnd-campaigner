@@ -1,0 +1,18 @@
+{
+  "name": "The Gap in the Wall",
+  "called": [
+    "the gap",
+    "the breach",
+    "the south wall"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A breach in the waystation's south wall, seen from inside. Thick stonework, a little taller than a person, ends on both sides in jagged, scorched edges, some five paces apart. Beyond it, open ground of dead grass slopes to a dark treeline and low hills. Fallen blocks are heaped at each broken end, with a few cut logs, a coil of rope and a wooden barrow set to one side. The trodden earth in the middle is empty.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

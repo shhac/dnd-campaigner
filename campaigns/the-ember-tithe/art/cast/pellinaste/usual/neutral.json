@@ -2,26 +2,26 @@
   "who": "pellinaste",
   "look": "usual",
   "mood": "neutral",
-  "stance": "weight on one hip, thumbs in her belt",
+  "stance": "loose and easy, hands in pockets, looking you over",
   "shows": {
     "kind": "human woman",
-    "age": "thirties",
-    "build": "lean",
-    "hair": "dark auburn, one long braid",
-    "skin": "warm olive",
-    "clothes": "mismatched layers of leather, linen and wool",
-    "carrying": "a pouch",
-    "marks": "a thin scar through the right eyebrow"
+    "age": "mid thirties",
+    "build": "lean, long-limbed",
+    "hair": "dark auburn, one long thick plait",
+    "skin": "warm olive, tanned",
+    "clothes": "rust, cream and mustard striped blanket over one shoulder, sheepskin-lined waistcoat, two odd sleeves, plum and grey skirts",
+    "carrying": "pouches, bells, spoons, keys, cords and beads for barter",
+    "marks": "a thin scar through one eyebrow"
   },
   "head": {
-    "x": 0.53,
+    "x": 0.538,
     "top": 0.035
   },
   "made": {
     "by": "gpt-6.3-astra",
     "on": "2026-12-23",
     "from": "cast/pellinaste.md",
-    "sha256": "44890dca7175530b5436daa3acabb589b99b28603ed853cde630d9a523d48b23"
+    "sha256": "bb94a2f081cfc9bb5412f30c1e06890319e265b98e158d88aa406de0d0536fc0"
   },
   "approved": true
 }

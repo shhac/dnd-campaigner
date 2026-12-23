@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A broad-shouldered woman with sun-darkened skin and close-cropped grey-streaked hair. Her hands are calloused from decades of inventory work — counting, lifting, organizing. She has a scar across her left forearm from a supply wagon accident years ago. Her clothes are practical, travel-stained, and meticulously mended. She moves with the unhurried efficiency of someone who has managed chaos for a living.
+A broad-shouldered woman with sun-darkened skin and close-cropped grey-streaked hair. Her hands are calloused from decades of inventory work — counting, lifting, organizing. She has a scar across her left forearm from a supply wagon accident years ago. She wears a heavy army greatcoat in dark green with dull brass buttons, travel-stained and meticulously mended, under a flour-dusted canvas apron, with storeroom keys and tally sticks at her belt. She moves with the unhurried efficiency of someone who has managed chaos for a living.
 
 ## Personality
 

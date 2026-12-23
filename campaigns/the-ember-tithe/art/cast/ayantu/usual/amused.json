@@ -1,0 +1,27 @@
+{
+  "who": "ayantu",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "A private joke between her and the forest. Eyes narrowed to gleaming slits, cheeks lifted, lips closed and curving slowly at both ends, chin tucked. The raised hand has dropped to rest on the wooden beads, the other turned palm up at her hip.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late fifties",
+    "build": "compact, sturdy",
+    "hair": "silver-white, tight coils bound with knotted cloth strips",
+    "skin": "deep brown, weathered",
+    "clothes": "tiered cape of woven grass and bark over leaf-green handwoven cloth, plaited cord belt",
+    "carrying": "nothing",
+    "marks": "faint pale branching lines on the back of one hand; carved wooden collar and bracelets"
+  },
+  "head": {
+    "x": 0.509,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/ayantu.md",
+    "sha256": "4eb82cc002cdf7c8ffd72ccc4f9df132453e9f4c3e493735774a623e19f679fd"
+  },
+  "approved": true
+}

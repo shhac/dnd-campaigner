@@ -1,0 +1,27 @@
+{
+  "who": "ossara",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Furious, and precise about it. Brows sharply down, eyes blazing, nostrils flared, mouth open mid-sentence with bared lower teeth. Chin jutting at you, the palm-up hand turned into a stabbing pointed finger, the other fist crushing the coat collar.",
+  "shows": {
+    "kind": "human woman",
+    "age": "mid-twenties",
+    "build": "slender, upright",
+    "hair": "dark brown, wavy, loosely pinned up under a dusty red scarf",
+    "skin": "light, freckled",
+    "clothes": "deep burgundy silk dress with a high collar, muddied and patched once; an oversized coarse brown coat slipping off",
+    "carrying": "a small brass merchant's scale on her belt",
+    "marks": "gold hoop earrings"
+  },
+  "head": {
+    "x": 0.519,
+    "top": 0.031
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/ossara/appearance.md",
+    "sha256": "635cb5472da26fef4a95895f70e57224c57c788aaf0bf592f406c6907ae390f8"
+  },
+  "approved": true
+}

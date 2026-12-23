@@ -1,0 +1,19 @@
+{
+  "name": "The Trade Road",
+  "called": [
+    "the road",
+    "the north road",
+    "the forest road"
+  ],
+  "lights": [
+    "day",
+    "night",
+    "snow"
+  ],
+  "shows": "An old trade road cutting straight through deep frontier forest. Packed, rutted earth with a few surviving paving stones, wide and empty, runs from the foreground to a small bright gap between the trees far away, where snowy mountains show. Tall black pines and half-bare oaks crowd both sides like walls. A fallen trunk lies on the right verge beside a leaning, blank stone post. Dead leaves are drifted along the edges.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

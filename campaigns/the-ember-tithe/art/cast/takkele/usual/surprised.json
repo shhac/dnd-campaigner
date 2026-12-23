@@ -1,0 +1,27 @@
+{
+  "who": "takkele",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Flinching. Eyes stretched wide, brows high, mouth open without a sound. Whole body recoiled backwards, bundle jerked up under her chin, one hand thrown out in front of her, palm outward.",
+  "shows": {
+    "kind": "human woman",
+    "age": "early twenties",
+    "build": "slight, too thin",
+    "hair": "black, cropped, growing back unevenly",
+    "skin": "dark brown",
+    "clothes": "thin ash-white robe, scorched and muddy at the hem, under a dark plum blanket",
+    "carrying": "a cloth bundle of herbs, a waterskin, a small knife",
+    "marks": "parallel scars in threes on her bandaged forearms"
+  },
+  "head": {
+    "x": 0.421,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/takkele.md",
+    "sha256": "fec900a492417a1e09db02bd1cf582da129ca9873304cc4d2638f97cab966b1d"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "verdakho",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Looking down at an open page he isn't reading. Eyelids heavy, brows slack and raised in the middle, mouth closed and turned down. Head bowed, hair falling forward, shoulders dropped. The pencil hand lies flat and motionless on the paper.",
+  "shows": {
+    "kind": "human man",
+    "age": "mid-twenties",
+    "build": "average, lean",
+    "hair": "dark brown-black, untidy, over the ears",
+    "skin": "light",
+    "clothes": "high-collared teal-blue clerk's coat, grey waistcoat, black sleeve-guards; a brown patch on one shoulder",
+    "carrying": "an open ledger and charcoal pencil; a pouch and a sheathed belt knife",
+    "marks": "stubble, a few faint old scratches on one cheek"
+  },
+  "head": {
+    "x": 0.599,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/verdakho/appearance.md",
+    "sha256": "44853a378091b33f2220f13d72c7970bee1dac5b28fdc51a6c17cf14c7bf127e"
+  },
+  "approved": true
+}

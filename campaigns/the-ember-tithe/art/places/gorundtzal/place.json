@@ -1,0 +1,20 @@
+{
+  "name": "Gorundtzal",
+  "called": [
+    "the waystation",
+    "the gate",
+    "outside the walls",
+    "the settlement"
+  ],
+  "lights": [
+    "day",
+    "night",
+    "snow"
+  ],
+  "shows": "A small ruined waystation seen from the road outside. A thick wall of blackened stone, pale where soot has flaked away, runs across the middle distance, only a little taller than a person, with a heavy timber gate standing ajar on sagging hinges. Broken rooflines and bare rafters show above it, and a squat stone watchtower at one corner. Dark forest closes in on either side, far mountains behind. The foreground is empty packed earth and thin dead grass.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

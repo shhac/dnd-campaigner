@@ -1,0 +1,27 @@
+{
+  "who": "pellinaste",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "A long way from help, and cross about it. Nose wrinkled, one eye shut, teeth bared on an indrawn hiss, brows in a twist. Hunched to one side, one hand gripping her shoulder under the blanket, the other holding on to her woven belt.",
+  "shows": {
+    "kind": "human woman",
+    "age": "mid thirties",
+    "build": "lean, long-limbed",
+    "hair": "dark auburn, one long thick plait",
+    "skin": "warm olive, tanned",
+    "clothes": "rust, cream and mustard striped blanket over one shoulder, sheepskin-lined waistcoat, two odd sleeves, plum and grey skirts",
+    "carrying": "pouches, bells, spoons, keys, cords and beads for barter",
+    "marks": "a thin scar through one eyebrow"
+  },
+  "head": {
+    "x": 0.518,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/pellinaste.md",
+    "sha256": "bb94a2f081cfc9bb5412f30c1e06890319e265b98e158d88aa406de0d0536fc0"
+  },
+  "approved": true
+}

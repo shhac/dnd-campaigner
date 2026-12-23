@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A compact, weathered woman with deep brown skin etched by decades of sun and wind. Her hair is silver-white, kept in tight coils close to her scalp, threaded with thin strips of undyed cloth that look decorative but are knotted in patterns that mean something to the Rootbound. Her hands are the most striking thing about her — broad, strong, soil-darkened at the nail beds and in the creases, with faint branching lines across the backs that could be old scars or could be something else. She wears layers of rough-spun cloth in muted browns and greens, wooden jewelry carved with channel patterns at her wrists and throat. She moves through the forest with an ease that makes visitors feel clumsy by comparison — no wasted motion, no hesitation about where to step.
+A compact, weathered woman with deep brown skin etched by decades of sun and wind. Her hair is silver-white, kept in tight coils close to her scalp, threaded with thin strips of undyed cloth that look decorative but are knotted in patterns that mean something to the Rootbound. Her hands are the most striking thing about her — broad, strong, soil-darkened at the nail beds and in the creases, with faint branching lines across the backs that could be old scars or could be something else. She wears a broad cape of layered woven grass over rough-spun cloth in muted leaf green and bark brown, wooden jewelry carved with channel patterns at her wrists and throat. She moves through the forest with an ease that makes visitors feel clumsy by comparison — no wasted motion, no hesitation about where to step.
 
 ## Personality
 

@@ -78,7 +78,7 @@
 
 ### Worn/Carried
 - Leather vest (hardened, cracked at the shoulders, functional)
-- Layered frontier clothing (wool underlayer, canvas outer, mended many times in different thread)
+- Layered farm clothing (checked wool smock, mustard neck-warmer, pale canvas work coat, mended many times in different thread)
 - Iron-shod boots (heavy, reliable, the one thing she spent real money on)
 - Crossbow (well-maintained, oiled weekly, the stock worn smooth by use)
 - Hunting knife (belt-carried, blade resharpened so many times it's narrower than it started)

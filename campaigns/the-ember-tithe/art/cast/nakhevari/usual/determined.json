@@ -1,0 +1,27 @@
+{
+  "who": "nakhevari",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "He holds this road. Chin up, eyes level and far-seeing, brows even, mouth firm and closed. Heels-together straight, shoulders back, one fist held against his chest over the buckles, the other hand behind his back.",
+  "shows": {
+    "kind": "human man",
+    "age": "early forties",
+    "build": "tall, lean, angular",
+    "hair": "short, dark, grey at the temples; trimmed greying beard",
+    "skin": "olive, sun-weathered",
+    "clothes": "pale ash-grey military coat with diagonal buckles, charcoal mantle and sash, steel collar plate",
+    "carrying": "a sheathed short sword, a crossbow on his back, black gloves in his belt",
+    "marks": "a band of ash across his forehead; old scars on his knuckles and cheek"
+  },
+  "head": {
+    "x": 0.515,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/nakhevari.md",
+    "sha256": "bb05e33e58b4cb0f11367a5e5d13651c6a5c595ef8784207d19242bbf03688d4"
+  },
+  "approved": true
+}

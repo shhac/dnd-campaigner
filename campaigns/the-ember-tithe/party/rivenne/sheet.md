@@ -77,7 +77,7 @@ Rivenne has no formal combat training and no magical ability in the traditional 
 ## Equipment
 
 ### Worn/Carried
-- Practical frontier clothing (layered wool and leather, mended many times, anonymous)
+- An enormous moss-green felted coat full of pockets, a grey jumper and fingerless mittens (mended many times)
 - Utility knife (for everything from cutting cord to skinning rabbits)
 - Sling and pouch of smooth stones
 - A leather cord around her neck with a small carved wooden token -- Rootbound channel-marker. She says it's a keepsake. It's more than that.

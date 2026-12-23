@@ -1,0 +1,27 @@
+{
+  "who": "tsveri",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "The shaking stops. Face gone dead and still: eyes wide open, unblinking, lower lids tight, brows flat and low, mouth shut in a hard line. Chin down, weight dropped forward, the gauntlet closed hard round the hilt with an inch of plain blade drawn, the bandaged fist low at her side.",
+  "shows": {
+    "kind": "human woman",
+    "age": "early twenties",
+    "build": "tall, thin with hunger",
+    "hair": "dark brown, plaited in a crown",
+    "skin": "pale, a few freckles and scratches",
+    "clothes": "black lacquered breastplate, rust-red shoulder guard and tan skirt panels, none matching, over slate-blue quilting",
+    "carrying": "a sheathed shortsword; a plain round medallion on a cord",
+    "marks": "one bandaged hand, deep shadows under her eyes"
+  },
+  "head": {
+    "x": 0.45,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/tsveri/appearance.md",
+    "sha256": "7943095abc5af4ed8b7cda115b999afc7869c7624575527a32b51a85681157e7"
+  },
+  "approved": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "The Tallow Post",
+  "called": [
+    "the inn",
+    "the common room",
+    "the common hall",
+    "the tavern",
+    "the inn's ground floor"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "The ground floor of a modest, damaged roadside inn. Three soot-stained stone walls and heavy black ceiling beams, with gaps where boards are gone and grey sky shows. The fourth side is only a long worn serving counter, open to the ruined square. A wide stone hearth stands on the left wall. A few benches and trestle tables are pushed back against the walls, with rolled blankets stacked beside them. The wide plank floor in front is bare.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

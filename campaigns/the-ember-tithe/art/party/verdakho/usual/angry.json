@@ -1,0 +1,27 @@
+{
+  "who": "verdakho",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Very still and very cold. Brows low and level, eyes hard and fixed on you, lips pressed to a thin line, jaw set, chin down. The ledger has been lowered against his hip and the pencil is gripped in his whole fist like a peg. Shoulders square. No shouting: quiet, exact anger.",
+  "shows": {
+    "kind": "human man",
+    "age": "mid-twenties",
+    "build": "average, lean",
+    "hair": "dark brown-black, untidy, over the ears",
+    "skin": "light",
+    "clothes": "high-collared teal-blue clerk's coat, grey waistcoat, black sleeve-guards; a brown patch on one shoulder",
+    "carrying": "an open ledger and charcoal pencil; a pouch and a sheathed belt knife",
+    "marks": "stubble, a few faint old scratches on one cheek"
+  },
+  "head": {
+    "x": 0.5,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/verdakho/appearance.md",
+    "sha256": "44853a378091b33f2220f13d72c7970bee1dac5b28fdc51a6c17cf14c7bf127e"
+  },
+  "approved": true
+}

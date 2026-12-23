@@ -2,26 +2,26 @@
   "who": "velenne",
   "look": "usual",
   "mood": "neutral",
-  "stance": "standing perfectly still, arms loose",
+  "stance": "standing very still, hands empty, looking far away",
   "shows": {
     "kind": "human woman",
-    "age": "forty or a little older",
-    "build": "tall, thinner than her frame",
-    "hair": "long, dark, loose",
-    "skin": "sun-darkened",
-    "clothes": "a linen shirt, a laced bodice, a patched skirt",
-    "carrying": "a coil of rope",
-    "marks": "dirt-edged, work-roughened hands"
+    "age": "a little over forty",
+    "build": "tall, thin, strong hands",
+    "hair": "dark brown, long, loose and untended",
+    "skin": "sun-darkened, fading, freckled",
+    "clothes": "cornflower-blue homespun dress with white stitched flowers, mud-stained",
+    "carrying": "a small garden knife in her cord belt",
+    "marks": "a very still face, dirt-edged nails"
   },
   "head": {
-    "x": 0.485,
+    "x": 0.484,
     "top": 0.035
   },
   "made": {
     "by": "gpt-6.3-astra",
     "on": "2026-12-23",
     "from": "party/velenne/appearance.md",
-    "sha256": "bc6626b8d993f2838ba859c4cb5504f041ff3b7a37532bd1fe75ba75e136d72f"
+    "sha256": "c72c82b408de25e795b83599e0a4f2ee87fa2bb5bd7fbde3a578b953db2e2394"
   },
   "approved": true
 }

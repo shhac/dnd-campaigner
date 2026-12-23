@@ -2,26 +2,26 @@
   "who": "lasinne",
   "look": "usual",
   "mood": "neutral",
-  "stance": "leaning forward, holding out a hand, worried",
+  "stance": "leaning in, one open hand held out to help",
   "shows": {
     "kind": "human woman",
     "age": "early twenties",
-    "build": "thin",
-    "hair": "long, dark brown, plaited under a patched kerchief",
+    "build": "thin, slight",
+    "hair": "dark brown, very long loose plait, cream headband",
     "skin": "light",
-    "clothes": "mended earth-toned layers",
-    "carrying": "a herbalist's satchel full of cut herbs, a small knife",
-    "marks": "tired eyes"
+    "clothes": "loose cream robe with wide tied-back sleeves, long ochre-yellow stole, linen apron",
+    "carrying": "a herbalist's satchel full of cuttings, a small herb knife",
+    "marks": "tired eyes, a scrape on one cheek, herb-stained fingers"
   },
   "head": {
-    "x": 0.645,
+    "x": 0.663,
     "top": 0.035
   },
   "made": {
     "by": "gpt-6.3-astra",
     "on": "2026-12-23",
     "from": "party/lasinne/appearance.md",
-    "sha256": "4e93398602129ed4bf0df8f6cd5cbd5aec85007df1141c9aa75d1021e4ddee4d"
+    "sha256": "f92c3f3803463c37bbe6d8f7dde27728bfd29229fd16fc65977d3faab59521bb"
   },
   "approved": true
 }

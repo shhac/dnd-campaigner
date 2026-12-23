@@ -2,26 +2,26 @@
   "who": "drakkenne",
   "look": "usual",
   "mood": "neutral",
-  "stance": "standing side on, sword low, watching something to one side",
+  "stance": "braced, sword low, shield up, watching to one side",
   "shows": {
     "kind": "human woman",
     "age": "late twenties",
-    "build": "compact and muscular",
-    "hair": "short, dark, cropped",
-    "skin": "sun-darkened",
-    "clothes": "twice-repaired leather armour, a red scarf, a pack",
-    "carrying": "a battered shortsword, a cracked shield patched with wood and leather",
-    "marks": "a pale scar along the jaw"
+    "build": "compact, athletic, strong",
+    "hair": "dark, cropped short and tousled",
+    "skin": "brown, sun-darkened",
+    "clothes": "green quilted army coat under a brown leather cuirass, buckled shoulder pieces and bracers",
+    "carrying": "a battered shortsword and a cracked, mended shield",
+    "marks": "a pale raised scar along her jaw"
   },
   "head": {
-    "x": 0.465,
+    "x": 0.503,
     "top": 0.035
   },
   "made": {
     "by": "gpt-6.3-astra",
     "on": "2026-12-23",
     "from": "party/drakkenne/appearance.md",
-    "sha256": "93a156deaf37ec8ce0e90c0c736c3a5b766dc35ee789bec3bdbd4b82019025b1"
+    "sha256": "79df3ba678ea0a98431ca42f6d6bee667afdc98aeec04187282bfc0e4b932879"
   },
   "approved": true
 }

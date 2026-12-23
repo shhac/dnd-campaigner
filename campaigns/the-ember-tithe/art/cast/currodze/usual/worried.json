@@ -1,0 +1,27 @@
+{
+  "who": "currodze",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "The count is short. Eyes lowered and moving, brows creased hard, lips pushed out and silently counting. The ladle hangs forgotten against her apron; the other hand is held up in front of her with thumb against fingertips, counting in fives.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late forties",
+    "build": "big, broad-shouldered",
+    "hair": "cropped, dark with bold grey streaks",
+    "skin": "brown, sun-darkened, lined",
+    "clothes": "dark green double-breasted army greatcoat with brass buttons, floury off-white canvas apron",
+    "carrying": "an iron ladle; storeroom keys and tally sticks on her belt",
+    "marks": "a long old scar on her left forearm"
+  },
+  "head": {
+    "x": 0.475,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/currodze.md",
+    "sha256": "836392aeb8c420c26915cf0b72157926e1ca751d857282728a7faa307025676a"
+  },
+  "approved": true
+}

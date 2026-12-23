@@ -1,0 +1,27 @@
+{
+  "who": "currodze",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Something that isn't on the list. Eyebrows shot up, eyes round, mouth open and lopsided. Head pulled back into the collar, ladle jerked up beside her ear, the hand off her hip, palm out.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late forties",
+    "build": "big, broad-shouldered",
+    "hair": "cropped, dark with bold grey streaks",
+    "skin": "brown, sun-darkened, lined",
+    "clothes": "dark green double-breasted army greatcoat with brass buttons, floury off-white canvas apron",
+    "carrying": "an iron ladle; storeroom keys and tally sticks on her belt",
+    "marks": "a long old scar on her left forearm"
+  },
+  "head": {
+    "x": 0.56,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/currodze.md",
+    "sha256": "836392aeb8c420c26915cf0b72157926e1ca751d857282728a7faa307025676a"
+  },
+  "approved": true
+}

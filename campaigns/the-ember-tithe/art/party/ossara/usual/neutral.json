@@ -2,26 +2,26 @@
   "who": "ossara",
   "look": "usual",
   "mood": "neutral",
-  "stance": "standing, one hand turned up as if weighing an offer, half smiling",
+  "stance": "one palm up, weighing something, other hand on her collar",
   "shows": {
     "kind": "human woman",
-    "age": "young",
-    "build": "slim",
-    "hair": "dark brown, tied up in a red scarf",
-    "skin": "light",
-    "clothes": "a worn linen shirt, a red-brown wrap, a wide belt",
-    "carrying": "a satchel and a coin purse",
-    "marks": "one hoop earring"
+    "age": "mid-twenties",
+    "build": "slender, upright",
+    "hair": "dark brown, wavy, loosely pinned up under a dusty red scarf",
+    "skin": "light, freckled",
+    "clothes": "deep burgundy silk dress with a high collar, muddied and patched once; an oversized coarse brown coat slipping off",
+    "carrying": "a small brass merchant's scale on her belt",
+    "marks": "gold hoop earrings"
   },
   "head": {
-    "x": 0.487,
+    "x": 0.519,
     "top": 0.035
   },
   "made": {
     "by": "gpt-6.3-astra",
     "on": "2026-12-23",
     "from": "party/ossara/appearance.md",
-    "sha256": "f330c3bb33b368903da0131d2212507b2331e7114ccb2e440163393314b80a8e"
+    "sha256": "635cb5472da26fef4a95895f70e57224c57c788aaf0bf592f406c6907ae390f8"
   },
   "approved": true
 }

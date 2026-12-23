@@ -1,0 +1,27 @@
+{
+  "who": "drakkenne",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Something is wrong with the ground ahead. Brows pinched, eyes cut hard to the far side, mouth tight and pulled to one side, head half turned to listen. The shield is drawn in to cover her chest, the sword held close to her hip, shoulders tight.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late twenties",
+    "build": "compact, athletic, strong",
+    "hair": "dark, cropped short and tousled",
+    "skin": "brown, sun-darkened",
+    "clothes": "green quilted army coat under a brown leather cuirass, buckled shoulder pieces and bracers",
+    "carrying": "a battered shortsword and a cracked, mended shield",
+    "marks": "a pale raised scar along her jaw"
+  },
+  "head": {
+    "x": 0.537,
+    "top": 0.046
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/drakkenne/appearance.md",
+    "sha256": "79df3ba678ea0a98431ca42f6d6bee667afdc98aeec04187282bfc0e4b932879"
+  },
+  "approved": true
+}

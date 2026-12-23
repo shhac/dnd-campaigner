@@ -1,0 +1,27 @@
+{
+  "who": "kesvaren",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Polite, private enjoyment, partly at himself. Lips closed in a slanting smile, eyes half lidded and bright, one brow lifted. Head inclined as if granting you the point, the raised hand opened into a graceful palm-up 'just so', the other laid lightly on his waistcoat.",
+  "shows": {
+    "kind": "human man",
+    "age": "late twenties",
+    "build": "tall, lean, upright",
+    "hair": "dark brown, long, tied back",
+    "skin": "light",
+    "clothes": "long violet velvet court coat with silver embroidery, silver-grey brocade waistcoat, pale cravat; canvas patches at the elbows",
+    "carrying": "a sheathed ceremonial dagger",
+    "marks": "clean-shaven, a plain silver ring"
+  },
+  "head": {
+    "x": 0.501,
+    "top": 0.041
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/kesvaren/appearance.md",
+    "sha256": "9aa5296595604fa288b05cfeca6ec7f915a7cd74a89c30a791389e5cde49e987"
+  },
+  "approved": true
+}

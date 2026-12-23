@@ -74,7 +74,7 @@
 ## Equipment
 
 ### Worn/Carried
-- Simple clothing (mended, practical, earth-toned)
+- A loose cream robe, a long yellow stole and a linen apron (mended, plant-stained)
 - Herbalist's satchel (worn across the body)
 - Small herb knife
 
