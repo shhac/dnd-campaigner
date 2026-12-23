@@ -18,6 +18,14 @@ const GM = "gm"
 // OpeningPlace is where the party is until the GM moves someone.
 const OpeningPlace = "where the story opens"
 
+// NowAt says that people have gone somewhere.
+func NowAt(place string) string {
+	if place == OpeningPlace {
+		return "back where the story began"
+	}
+	return "now at " + place
+}
+
 // castPrefix marks someone outside the party. No folder's name has a slash in it.
 const castPrefix = "cast/"
 

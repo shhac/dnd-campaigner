@@ -25,7 +25,10 @@ func (v *view) word(e game.Event, line *Line) {
 		line.Text = nil
 	case game.Move:
 		line.From, line.FromName, line.Text = "", v.names(e.Who), nil
-		line.How = "now at " + e.Place
+		line.How = game.NowAt(e.Place)
+		if name := v.placeName(e.Place); name != "" {
+			line.How = game.NowAt(name)
+		}
 		return
 	case game.Session:
 		line.From, line.FromName, line.How, line.Text = "", "", "The session begins", nil

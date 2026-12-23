@@ -227,6 +227,18 @@ func TestEveryCampaignHasALookThatCanBeRead(t *testing.T) {
 	}
 }
 
+func TestGoingBackToTheOpening(t *testing.T) {
+	back := game.Event{Kind: game.Move, Actor: game.GM, Who: []string{"corwin-voss"}, Place: game.OpeningPlace, SeenBy: []string{"corwin-voss"}}
+	s := open(t, "the-rot-beneath", back)
+	if how := through(s, "").catchUp()[0].How; how != "now at The Back Booth" {
+		t.Errorf("going back reads %q", how)
+	}
+	s.look.gallery = art.Gallery{}
+	if how := through(s, "").catchUp()[0].How; how != "back where the story began" {
+		t.Errorf("going back to somewhere without a picture reads %q", how)
+	}
+}
+
 func TestTheOpeningIsCalledByItsOwnName(t *testing.T) {
 	arrival := game.Event{Kind: game.Arrival, Who: []string{"corwin-voss", "tilda-brannock"}, Place: game.OpeningPlace, SeenBy: []string{"corwin-voss", "tilda-brannock"}}
 	speech := game.Event{Kind: game.Speech, Actor: "corwin-voss", Text: "Evening.", SeenBy: arrival.SeenBy}
