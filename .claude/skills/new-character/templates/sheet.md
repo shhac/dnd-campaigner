@@ -155,13 +155,12 @@
 
 ## Inner Conflict
 
-Roll a private d20 to break the tie when a decision is genuinely conflicted.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-| When | Low roll | Middle | High roll |
-|---|---|---|---|
-| Feeling against sense | {1-10}: feeling wins | | {11-20}: sense wins |
-| Going along with a plan | {1-8}: objects | {9-14}: agrees with a condition | {15-20}: on board |
-| Committing to something big | {1-10}: serious reservations | {11-16}: names a price | {17-20}: commits |
-| Their flaw is in play | {1-6}: acts on it | {7-12}: it shows | {13-20}: holds it back |
-
-Move the ranges to suit them. The defaults lean towards friction on purpose: left alone, everyone agrees too easily.
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-10: feeling wins | | 11-20: sense wins | {why these odds} |
+| Two goals pull apart | 1-10: {first goal} | | 11-20: {second goal} | {why} |
+| Going along with a plan | 1-8: objects | 9-14: agrees with a condition | 15-20: on board | {why} |
+| Committing to something big | 1-10: serious reservations | 11-16: names a price | 17-20: commits | {why} |
+| Flaw in play | 1-7: {what they do} | | 8-20: holds it back | {when it surfaces} |

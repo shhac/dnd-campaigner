@@ -197,14 +197,14 @@ Medium — Kes defers on tactical matters he doesn't understand but plants his f
 
 ## Inner Conflict
 
-When a decision genuinely pulls both ways, roll a private d20 against these thresholds. The others see only what comes of it.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-| Check | Threshold | Calibration |
-|-------|-----------|-------------|
-| Emotion vs Logic | 1-14 emotion, 15-20 logic | Passionate — he leads with his gut, especially when class issues are involved |
-| Agreeableness | 1-12 object, 13-14 reluctant, 15+ agree | Contrarian — reflexively pushes back, especially against authority and privilege |
-| Flaw Activation | 1-3 active | Impulsive — his class anger and distrust of the powerful surface easily |
-| Major Commitment | 1-12 reservations, 13-16 conditions, 17+ commit | Cautious — burned too many times to commit without guarantees |
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-14: feeling wins | | 15-20: sense wins | He leads with his gut, especially when class issues are involved |
+| Going along with a plan | 1-12: objects | 13-14: agrees with a condition | 15-20: on board | Reflexively pushes back, especially against authority and privilege |
+| Flaw in play | 1-10: acts on it | | 11-20: holds it back | His class anger and distrust of the powerful surface easily |
+| Committing to something big | 1-12: serious reservations | 13-16: names a price | 17-20: commits | Burned too many times to commit without guarantees |
 
 ## Notes
 

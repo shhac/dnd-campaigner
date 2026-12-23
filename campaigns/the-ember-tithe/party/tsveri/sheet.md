@@ -158,27 +158,14 @@ She walked for eleven days. She ate what she could find, stole what she couldn't
 
 ## Inner Conflict
 
-When she's genuinely torn, roll a private d20 against the threshold. It's a tie-breaker, not for every choice: two to six times a session. Nobody else sees the roll, only what comes of it.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-### Emotion vs Logic (Threshold: 7)
-Roll when: Verdakho is present and she has to choose between what she feels and what makes sense, when trauma surfaces during a decision, when the calm Verdakho provides conflicts with self-preservation.
-- **Below 7**: Logic wins. She pulls back, assesses, makes the smart choice. This is rare -- emotion dominates her.
-- **7 or above**: Emotion wins. She follows the feeling, stays close to Verdakho, acts on instinct rather than analysis.
-
-### Competing Goals (Threshold: 8)
-Roll when: Violence offers a solution but she's trying to be different, when protecting Verdakho conflicts with protecting herself, when the person she was (soldier) conflicts with the person she's trying to become.
-- **Below 8**: The old self wins. The soldier, the killer, the one who knows exactly how to end a problem permanently. This happens more often than not — the old self is strong.
-- **8 or above**: The new self wins. She holds back, finds another way, asks instead of acts. This costs her visibly -- restraint looks like pain on her.
-
-### Flaw Activation (Threshold: 7)
-Roll when: Combat begins and she could avoid it, when someone threatens Verdakho and nonviolence is an option, when her competence at violence is the fastest solution.
-- **Below 7**: The flaw stays dormant. She resists the pull, finds another approach, maintains the person she's trying to be.
-- **7 or above**: The violence surfaces. Efficient, controlled, beautiful in the way a blade is beautiful. She doesn't lose control -- she exercises it perfectly, and that's worse.
-
-### Agreeableness (Threshold: 9)
-Roll when: Someone suggests a plan she has reservations about, when Verdakho asks her to do something, when the group consensus conflicts with her instinct.
-- **Below 9**: She pushes back. Blunt, not diplomatic. "No. Is bad plan." She doesn't elaborate well in Valduri but she holds her ground.
-- **9 or above**: She follows Verdakho's lead. Not deference to the group -- deference to him specifically. Going along with him feels like safety.
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-14: feeling wins | | 15-20: sense wins | She acts on instinct and stays close to Verdakho. Stepping back to assess is rare. |
+| Two goals pull apart | 1-12: the soldier wins, and ends the problem for good | | 13-20: she holds back, asks, finds another way | Who she was is strong. Restraint costs her visibly. |
+| Going along with a plan | 1-8: objects | 9-13: agrees with a condition | 14-20: on board | Blunt when she refuses: "No. Is bad plan." But going along with Verdakho feels like safety. She doesn't defer to anyone else that way. |
+| Flaw in play | 1-14: turns to violence, efficient and controlled | | 15-20: holds it back | Comes up when a fight could be avoided and violence would be quicker. |
 
 ## Speaks Up When
 

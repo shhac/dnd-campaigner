@@ -202,16 +202,16 @@ High — Sparks has strong opinions about technical approaches and will argue pa
 
 ## Inner Conflict
 
-Roll a private d20 to break the tie when a decision is genuinely conflicted.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-| Conflict Type | Threshold | Notes |
-|---------------|-----------|-------|
-| Emotion vs Logic | 1-14: emotion wins | Passionate — guilt drives decisions more than reason |
-| Agreeableness | 1-12: disagree/push back | Contrarian — deeply suspicious of plans, especially ones that sound too clean |
-| Flaw Activation (spiraling anxiety) | 1-3: flaw fires | Impulsive — second-guessing collapses into panicked action |
-| Major Commitment | 1-14: commit/act | Cautious — burned once by his own brilliance, hesitates before big moves |
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-14: feeling wins | | 15-20: sense wins | Guilt drives decisions more than reason |
+| Going along with a plan | 1-12: objects | 13-16: agrees with a condition | 17-20: on board | Deeply suspicious of plans, especially ones that sound too clean |
+| Flaw in play | 1-10: spiraling anxiety takes over | | 11-20: holds it back | Second-guessing collapses into panicked action |
+| Committing to something big | 1-14: serious reservations | 15-17: names a price | 18-20: commits | Burned once by his own brilliance, hesitates before big moves |
 
-**Note**: When someone earns Sparks' trust through demonstrated loyalty, his agreeableness toward that person shifts to cooperative (1-5: disagree). Trust is earned individually — one trustworthy person does not make the whole crew trustworthy.
+Once someone has earned his trust, he objects to their plans on 1-5 only. Trust is earned one person at a time.
 
 ## Notes
 

@@ -179,14 +179,14 @@ The administrator. The one who builds the systems that outlast the crisis. Not t
 
 ## Inner Conflict
 
-When he's genuinely torn, roll a private d20 against the threshold. It's a tie-breaker, not for every choice: two to six times a session. Nobody else sees the roll, only what comes of it. Meeting or beating the number means the pressure wins: emotion breaks through, the second of the two competing goals takes over, the flaw surfaces, he argues. Below it, he holds.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-| Conflict Type | DC | Notes |
-|---|---|---|
-| Emotion vs Logic | 13 | Logic-dominant, but Verdakho makes him emotional about things he'd normally reason through. When he catches himself feeling deference or admiration for Verdakho, the emotional response is rage at the loss of autonomy — and that rage is itself emotional, creating a feedback loop. |
-| Competing Goals | 13 | Loyalty to Gorundtzal vs. suspicion of Verdakho's power. Both are genuine and both are right. High threshold means loyalty usually wins — he serves the settlement even when it means supporting a leader whose authority he can't verify. The rare moments when suspicion overrides loyalty create genuine political crises. |
-| Flaw Activation | 12 | Authority conflict surfaces when Verdakho leads unchallenged AND things go well. Smooth success under Verdakho's direction is more threatening to him than failure he can diagnose. His flaw is controlled, political, not instinctive. |
-| Agreeableness | 7 | Disagreeable on principle in leadership contexts. He challenges because challenging is how governance improves — you stress-test decisions before they bear weight. More cooperative in personal contexts, where the stakes are emotional rather than institutional. |
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-8: feeling wins | | 9-20: sense wins | Logic-dominant, until he catches himself deferring to Verdakho. Then it's rage at losing his own judgment. |
+| Two goals pull apart | 1-12: loyalty to Gorundtzal | | 13-20: suspicion of Verdakho's power | Both are genuine. He usually serves the settlement, even under a leader he can't account for. |
+| Going along with a plan | 1-13: objects | 14-17: agrees with a condition | 18-20: on board | Disagreeable on principle: you test decisions before they bear weight. Easier company when it's personal, not political. |
+| Flaw in play | 1-9: contests Verdakho's authority | | 10-20: holds it back | Surfaces when Verdakho leads unchallenged and it goes well. Success he didn't cause is harder to bear than failure he can diagnose. |
 
 ## Knowledge & Secrets
 

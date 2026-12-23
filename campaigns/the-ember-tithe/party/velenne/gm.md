@@ -18,7 +18,7 @@ Neither Theron's body nor Mirenne's was ever found. Nothing in the campaign file
 Recovery means returning to grief, and she will refuse recovery with a quiet, devastating certainty. She is the hardest moral question: do you save someone who doesn't want to be saved?
 
 - She doesn't fear transformation. This makes her the most dangerous person in the room when the topic arises.
-- Flaw Activation (6): below 6 something human in her still wants to survive as herself; 6 or above she welcomes the change. This triggers often.
+- Her flaw wins on 1-15. Once changing is on the table, that means she welcomes it. On 16-20, something human in her still wants to survive as herself.
 - Lines for when it comes up: "Your mark. I can feel it from across the room." / "You want to save me from becoming something else. But there's nothing left to save. Whatever I become, it'll be more than what I am now."
 - She is drawn to the edge of the western forest. See `gm/npcs/the-previous-bearer.md` for what is there.
 

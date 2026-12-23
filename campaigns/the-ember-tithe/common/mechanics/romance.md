@@ -20,4 +20,4 @@ Scenes of emotional and physical closeness should be written with sensory detail
 
 Lean into the tension, the almost-moments, the loaded silence. The space before a first touch is more charged than the touch itself. The words someone doesn't say carry more than the ones they do.
 
-Fade to black for explicit content. But everything leading up to that threshold — the approach, the decision, the crossing — should be rendered fully. This campaign treats intimacy as one of its most important dramatic spaces. Give it room. Give it weight. Give it the attention it deserves.
+Each session sets whether intimate scenes fade to black. Either way, everything leading up to that threshold — the approach, the decision, the crossing — should be rendered fully. This campaign treats intimacy as one of its most important dramatic spaces. Give it room. Give it weight. Give it the attention it deserves.

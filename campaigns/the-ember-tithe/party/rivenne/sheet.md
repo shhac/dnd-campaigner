@@ -212,14 +212,14 @@ The analyst. The one who understands the system they're all caught in. She provi
 
 ## Inner Conflict
 
-When she's genuinely torn, roll a private d20 against the threshold. It's a tie-breaker, not for every choice: two to six times a session. Nobody else sees the roll, only what comes of it. Meeting or beating the number means the pressure wins: emotion breaks through, the second of the two competing goals takes over, the flaw surfaces, she argues. Below it, she holds.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-| Conflict Type | DC | Notes |
-|---|---|---|
-| Emotion vs Logic | 16 | Extremely logic-dominant. The Mark is the first thing in her life that operates in a space her analysis can't fully reach. When emotion wins, it blindsides her -- she doesn't resist gradually, she holds until the dam breaks. |
-| Competing Goals | 11 | Studying the system vs. being part of the system. The researcher who wants to understand the bond vs. the lonely person who wants to feel it. She oscillates. |
-| Flaw Activation | 12 | Intellectualization as defense. Surfaces whenever emotions are present -- hers or others'. She reaches for analysis the way a soldier reaches for a sword. |
-| Agreeableness | 10 | Neutral. She cooperates on practical matters without friction. She resists on anything that contradicts her data. She lacks the social instincts to disagree diplomatically -- she states her objection and expects the facts to speak for themselves. |
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-5: feeling wins | | 6-20: sense wins | Extremely logic-dominant. She holds until the dam breaks. |
+| Two goals pull apart | 1-10: study it | | 11-20: belong to it | The researcher who wants to understand against the lonely person who wants to feel. |
+| Going along with a plan | 1-10: objects | 11-15: agrees with a condition | 16-20: on board | Cooperates on practical matters, resists anything that contradicts her data, and has no gift for disagreeing gently. |
+| Flaw in play | 1-9: hides in analysis | | 10-20: holds it back | Surfaces whenever emotions are in the room, hers or anyone else's. |
 
 ## Knowledge & Secrets
 

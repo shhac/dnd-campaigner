@@ -10,7 +10,7 @@ Anything about the Mark, the channels, the Rootbound, or the supernatural elemen
 
 ## Triggers
 
-Emotional openness feels like a tactical liability to her. The moments when her walls crack are the most dangerous moments in the campaign, because those are when the Mark's bond deepens. Her Inner Conflict check for Emotion vs Logic (15) marks when that happens.
+Emotional openness feels like a tactical liability to her. The moments when her walls crack are the most dangerous moments in the campaign, because those are when the Mark's bond deepens. On her sheet, "feeling wins" marks when that happens.
 
 ## Human(?)
 

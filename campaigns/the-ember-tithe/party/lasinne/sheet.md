@@ -163,14 +163,14 @@ Low-Medium -- She rarely vetoes tactical decisions and will defer to those with 
 
 ## Inner Conflict
 
-When she's genuinely torn, roll a private d20 against the threshold. It's a tie-breaker, not for every choice: two to six times a session. Nobody else sees the roll, only what comes of it.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-| Axis | Threshold | Notes |
-|------|-----------|-------|
-| Emotion vs Logic | 6 | Emotion-dominant. Feels first, thinks second. Below 6: emotion wins cleanly. |
-| Competing Goals | 9 | Healing everyone vs. self-preservation is a constant tension. High threshold means the conflict surfaces often. |
-| Flaw Activation | 8 | Self-sacrifice surfaces frequently. Rolls below 8 trigger self-destructive helping behavior. |
-| Agreeableness | 14 | Highly agreeable. Her pushback comes through quiet refusal, not argument. Only rolls below 14 produce overt disagreement. |
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-15: feeling wins | | 16-20: sense wins | Feels first, thinks second. |
+| Two goals pull apart | 1-12: spends herself on others | | 13-20: keeps something back for herself | Healing everyone against looking after herself. It comes up constantly. |
+| Going along with a plan | 1-6: quietly refuses | 7-12: agrees with a condition | 13-20: on board | Highly agreeable. Her pushback is quiet refusal, not argument. |
+| Flaw in play | 1-12: helps in a way that hurts her | | 13-20: holds it back | Self-sacrifice comes easily to her. |
 
 ## Acts Privately When
 

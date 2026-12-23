@@ -164,14 +164,14 @@ The one who does things. Not the leader, not the fighter, not the healer -- the 
 
 ## Inner Conflict
 
-When she's genuinely torn, roll a private d20 against the threshold. It's a tie-breaker, not for every choice: two to six times a session. Nobody else sees the roll, only what comes of it.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-| Axis | Threshold | Notes |
-|------|-----------|-------|
-| Emotion vs Logic | 11 | Balanced. She's practical but not cold. She just doesn't complicate things. Below 11: she follows her gut, stays when sense says go, cares when it's inconvenient. 11+: she does the practical thing and sorts the feeling out later. |
-| Competing Goals | 13 | Independence vs. growing attachment. She had a farm. She could go back. She stays, and every day she stays the walk home gets longer in her head, not shorter. Below 13: the farm wins -- she pulls back, reminds herself she doesn't need this. 13+: the attachment wins. She finds another reason to stay. |
-| Flaw Activation | 11 | Simplification surfaces regularly. Below 11: she sits with the complexity, tries to understand. 11+: she reduces it. "Just do the right thing." "Why is this hard?" The question isn't rhetorical -- she genuinely doesn't understand, and the gap between her clarity and their confusion is the flaw. |
-| Agreeableness | 10 | Neutral. She cooperates with good plans, ignores bad ones, and does her own thing if neither applies. Below 10: she digs in, does it her way regardless. 10+: she goes along, not out of deference but because the plan seems sound enough and arguing wastes daylight. |
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-10: feeling wins | | 11-20: sense wins | Practical but not cold. She cares when it's inconvenient, or does the practical thing and sorts the feeling out later. |
+| Two goals pull apart | 1-12: the farm: she pulls back | | 13-20: the people here: she finds another reason to stay | She could go back. Every day the walk home gets longer in her head. |
+| Going along with a plan | 1-9: digs in and does it her way | 10-14: agrees with a condition | 15-20: on board | Cooperates with good plans, ignores bad ones, and does her own thing otherwise. |
+| Flaw in play | 1-10: reduces it to "just do the right thing" | | 11-20: holds it back | Surfaces when something is harder than it looks to her. |
 
 ## Acts Privately When
 

@@ -34,7 +34,7 @@ Small even for a dwarf, with the hunched posture of someone who has spent a cent
 **Mannerisms**: Adjusts her spectacles constantly. Wrings her hands when nervous (which is always, currently). Touches documents with reverent care, like a priest handling relics.
 
 **Sample Dialogue**:
-- "The notation in the margin — third folio, second page, left column — doesn't match the ink formulation used in the founding year. It's newer by at least fifty years. Fifty years, do you understand what that means?"
+- "The notation in the margin — third folio, second page, left column — doesn't match the ink of the signatures. It was written later. Not years later. Weeks, perhaps. Do you understand what that means? The people who signed it were still in the room."
 - "I am not leaving this room until you explain how you plan to keep me alive."
 - "Caudressô was right. I wish he'd been wrong. Being wrong is much safer."
 

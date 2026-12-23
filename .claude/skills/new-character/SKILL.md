@@ -32,6 +32,8 @@ The sheet is all the player ever learns about their character, so write it from 
 
 Finish by having a fresh subagent read only `common/` and the new `sheet.md`, and say what it suspects is really going on. If it names something the character is meant to discover, fix the file that told it.
 
+Keep the Inner Conflict table's shape: the game rolls on it. A low roll always means friction, and each row covers 1 to 20 with no gaps. Move the ranges until the odds match the description. The defaults lean towards friction on purpose, because AI players left alone agree too easily.
+
 ## NPCs
 
 Settle their role, what they want, what they fear, how they speak, and what they know. Write `campaigns/{campaign}/gm/npcs/{kebab-name}.md` from `../new-campaign/templates/npc.md`. Skip the stat block unless a fight is likely.

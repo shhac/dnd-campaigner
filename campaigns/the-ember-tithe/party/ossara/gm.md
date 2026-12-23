@@ -15,7 +15,7 @@ Her sheet leaves her at "people warm to him too fast, and so do I". The rest is 
 
 ## Triggers
 
-- Her Emotion vs Logic check (14) holds against all but extreme provocation, or the Mark.
+- Her sense holds against all but extreme provocation, or the Mark.
 - The gap between what she feels and what she accounts for is widening. The Mark lives in that gap.
 
 ## At the table

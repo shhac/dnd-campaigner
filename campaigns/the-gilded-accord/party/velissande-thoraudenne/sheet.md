@@ -179,14 +179,14 @@ High — Vélissande has opinions about how to handle almost everything. She'll 
 
 ## Inner Conflict
 
-When a decision genuinely pulls both ways, roll a private d20 against these thresholds. The others see only what comes of it.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-| Check | Threshold | Calibration |
-|-------|-----------|-------------|
-| Emotion vs Logic | 1-10 emotion, 11-20 logic | Balanced — she defaults to logic but personal stakes (family, Mint survival) pull hard |
-| Agreeableness | 1-8 object, 9-14 reluctant, 15+ agree | Default — she has opinions about everything but picks her battles |
-| Flaw Activation | 1-2 active | Disciplined — her control issues surface only under real pressure |
-| Major Commitment | 1-10 reservations, 11-16 conditions, 17+ commit | Balanced — weighs every angle but acts when the calculus is clear |
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-10: feeling wins | | 11-20: sense wins | She defaults to logic but personal stakes (family, Mint survival) pull hard |
+| Going along with a plan | 1-8: objects | 9-14: agrees with a condition | 15-20: on board | She has opinions about everything but picks her battles |
+| Flaw in play | 1-7: acts on it | | 8-20: holds it back | Her control issues surface only under real pressure |
+| Committing to something big | 1-10: serious reservations | 11-16: names a price | 17-20: commits | Weighs every angle but acts when the calculus is clear |
 
 ## Notes
 

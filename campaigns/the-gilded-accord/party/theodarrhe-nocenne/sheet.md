@@ -199,14 +199,14 @@ Low — Théodarrhe rarely vetoes openly. They'll voice a concern once, clearly,
 
 ## Inner Conflict
 
-When a decision genuinely pulls both ways, roll a private d20 against these thresholds. The others see only what comes of it.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-| Check | Threshold | Calibration |
-|-------|-----------|-------------|
-| Emotion vs Logic | 1-10 emotion, 11-20 logic | Balanced — analytical by training, but the patron's influence and isolation create genuine emotional pulls |
-| Agreeableness | 1-12 object, 13-14 reluctant, 15+ agree | Contrarian — trusts no one, questions everything, default stance is skepticism |
-| Flaw Activation | 1-2 active | Balanced — their paranoia is deep but controlled; surfaces as withdrawal rather than outburst |
-| Major Commitment | 1-14 reservations, 15-16 conditions, 17+ commit | Cautious — commitment means vulnerability, and vulnerability is the thing they fear most |
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-10: feeling wins | | 11-20: sense wins | Analytical by training, but the patron's influence and isolation create genuine emotional pulls |
+| Going along with a plan | 1-12: objects | 13-14: agrees with a condition | 15-20: on board | Trusts no one, questions everything, default stance is skepticism |
+| Flaw in play | 1-7: acts on it | | 8-20: holds it back | Their paranoia is deep but controlled; surfaces as withdrawal rather than outburst |
+| Committing to something big | 1-14: serious reservations | 15-16: names a price | 17-20: commits | Commitment means vulnerability, and vulnerability is the thing they fear most |
 
 ## Notes
 

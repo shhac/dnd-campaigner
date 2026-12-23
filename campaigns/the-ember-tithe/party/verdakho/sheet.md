@@ -170,27 +170,14 @@ Verdakho's first read of someone is always transactional -- what they bring, wha
 
 ## Inner Conflict
 
-When he's genuinely torn, roll a private d20 against the threshold. It's a tie-breaker, not for every choice: two to six times a session. Nobody else sees the roll, only what comes of it.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-### Emotion vs Logic (Threshold: 12)
-Roll when: The Mark creates a pull toward someone, when grief or connection threatens his composure, when the "right" choice and the "smart" choice diverge.
-- **Below 12**: Emotion wins. He follows the pull, stays when he should leave, speaks when he should calculate.
-- **12 or above**: Logic wins. He suppresses the feeling, defaults to practical assessment, keeps the ledger balanced.
-
-### Competing Goals (Threshold: 10)
-Roll when: Survival conflicts with understanding the Mark, when protecting others conflicts with investigating what's happening to him, when short-term safety opposes long-term answers.
-- **Below 10**: The immediate, visceral goal wins. Protect these people now. Don't examine the Mark yet. Survive first.
-- **10 or above**: The deeper goal wins. Seek understanding even at cost. Examine the Mark even when it's frightening. Accept risk for knowledge.
-
-### Flaw Activation (Threshold: 14)
-Roll when: Someone offers help without conditions, when a relationship deepens past professional utility, when genuine selflessness is the only response that fits.
-- **Below 14**: Transaction thinking stays dormant. He accepts the gift, the connection, the moment of grace without calculating its cost.
-- **14 or above**: The flaw surfaces. He looks for the terms. Asks what they want in return. Frames kindness as debt. The ledger opens.
-
-### Agreeableness (Threshold: 11)
-Roll when: The group proposes a plan he has reservations about, when someone pushes back on his assessment, when consensus requires him to give ground.
-- **Below 11**: He pushes back. States his objection clearly, holds his ground, insists on the better plan even if it creates friction.
-- **11 or above**: He defers. Cooperative, not a pushover -- he's made his point and trusts the group to weigh it. Moves on.
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-11: feeling wins | | 12-20: sense wins | He stays when he should leave and speaks when he should calculate, about as often as he keeps the ledger balanced. |
+| Two goals pull apart | 1-9: protect these people now | | 10-20: understand the Mark, even at a cost | Survival against the need to know what happened to him. |
+| Going along with a plan | 1-10: objects | 11-15: agrees with a condition | 16-20: on board | Cooperative, not a pushover. He states his objection, and once he's made his point he can let the group decide. |
+| Flaw in play | 1-7: looks for the terms, and treats kindness as debt | | 8-20: holds it back | Surfaces when someone offers help without conditions, or a relationship stops being useful and starts being real. |
 
 ## Speaks Up When
 

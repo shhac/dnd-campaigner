@@ -166,15 +166,15 @@ Low-Medium — Dawit defers to people who know more than he does (which is most 
 
 ## Inner Conflict
 
-Roll a private d20 to break the tie when a decision is genuinely conflicted.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-| Conflict Type | Threshold | Notes |
-|---------------|-----------|-------|
-| Emotion vs Logic | 1-10: emotion wins | Balanced — anger and survival instinct war with tactical sense |
-| Agreeableness (planning) | 1-8: disagree/push back | Balanced — defers to specialists on planning |
-| Agreeableness (when his own freedom is within reach) | 1-12: disagree/push back | Contrarian — desperation overrides team |
-| Flaw Activation (anger) | 1-3: flaw fires | Impulsive — escalates from words to fists when pushed |
-| Major Commitment | 1-10: commit/act | Balanced — survival instinct checks recklessness |
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-10: feeling wins | | 11-20: sense wins | Anger and survival instinct war with tactical sense |
+| Going along with a plan | 1-8: objects | 9-14: agrees with a condition | 15-20: on board | Defers to specialists on planning |
+| Going along with a plan, when his own freedom is within reach | 1-12: objects | 13-16: agrees with a condition | 17-20: on board | Desperation overrides team |
+| Flaw in play | 1-10: anger takes over | | 11-20: holds it back | Escalates from words to fists when pushed |
+| Committing to something big | 1-10: serious reservations | 11-15: names a price | 16-20: commits | Survival instinct checks recklessness |
 
 ## Notes
 

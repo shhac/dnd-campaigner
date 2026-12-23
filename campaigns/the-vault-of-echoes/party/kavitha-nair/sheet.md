@@ -175,17 +175,17 @@ Low — Kavitha rarely objects openly. Instead, they'll raise a concern once, cl
 
 ## Inner Conflict
 
-Roll a private d20 to break the tie when a decision is genuinely conflicted.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-| Conflict Type | Threshold | Notes |
-|---------------|-----------|-------|
-| Emotion vs Logic | 1-6: emotion wins | Disciplined — training overrides feeling in most situations |
-| Agreeableness (planning) | 1-8: disagree/push back | Balanced — pragmatic about group decisions |
-| Agreeableness (extraction plan) | 1-12: disagree/push back | Contrarian — the exit strategy is non-negotiable |
-| Flaw Activation (detachment) | 1-2: flaw fires | Disciplined — rarely cracks, but when it cracks, it shatters |
-| Major Commitment | 1-14: commit/act | Cautious — a professional who measures every angle before acting |
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-6: feeling wins | | 7-20: sense wins | Training overrides feeling in most situations |
+| Going along with a plan | 1-8: objects | 9-14: agrees with a condition | 15-20: on board | Pragmatic about group decisions |
+| Going along with an exit plan | 1-12: objects | 13-16: agrees with a condition | 17-20: on board | The exit strategy is non-negotiable |
+| Flaw in play | 1-7: detachment takes over | | 8-20: holds it back | Rarely cracks, but when it cracks, it shatters |
+| Committing to something big | 1-14: serious reservations | 15-17: names a price | 18-20: commits | A professional who measures every angle before acting |
 
-**Note**: Kavitha is controlling about who holds whatever the crew takes and how mission-critical intelligence is handled. Roll agreeableness at the contrarian threshold (1-12) for any decision about who keeps it.
+Kavitha is controlling about who holds whatever the crew takes, and how critical information is handled. On those, they object on 1-12.
 
 ## Notes
 

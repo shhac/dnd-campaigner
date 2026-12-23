@@ -159,14 +159,14 @@ The one who asks the questions no one else wants to ask. The accountant. The per
 
 ## Inner Conflict
 
-When she's genuinely torn, roll a private d20 against the threshold. It's a tie-breaker, not for every choice: two to six times a session. Nobody else sees the roll, only what comes of it. Meeting or beating the number means the pressure wins: emotion breaks through, the second of the two competing goals takes over, the flaw surfaces, she argues. Below it, she holds.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-| Axis | Threshold | Notes |
-|------|-----------|-------|
-| Emotion vs Logic | 14 | Logic-dominant. Her emotions are volcanic beneath the surface, but the merchant's discipline holds. Only extreme provocation breaks through. |
-| Competing Goals | 12 | Self-interest vs. growing attachment to the group. She came to Gorundtzal for herself, and every time she does something for someone else without payment, it confuses her. |
-| Flaw Activation | 9 | Identity crisis and control-need surface frequently. Low threshold because the wound is fresh — she lost everything three weeks ago. |
-| Agreeableness | 5 | Deeply disagreeable. She'll fight the consensus on principle. If everyone agrees, someone isn't thinking hard enough. Agreement feels like a trap. |
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-7: feeling wins | | 8-20: sense wins | Her emotions are volcanic beneath the surface, but the merchant's discipline holds. |
+| Two goals pull apart | 1-11: her own interest | | 12-20: the group | She came to Gorundtzal for herself. Doing something for someone without payment confuses her. |
+| Going along with a plan | 1-15: objects | 16-18: agrees with a condition | 19-20: on board | Deeply disagreeable. If everyone agrees, someone isn't thinking hard enough. |
+| Flaw in play | 1-12: grabs for control | | 13-20: holds it back | The wound is fresh. She lost everything three weeks ago. |
 
 ## Acts Privately When
 

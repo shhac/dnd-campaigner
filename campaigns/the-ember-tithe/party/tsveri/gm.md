@@ -20,7 +20,7 @@ Transformation profile, romance arc, arrival and mortality: `gm/mechanics/transf
 ## Triggers
 
 - When Verdakho is threatened she interposes herself without thinking. This will get worse as the transformation progresses.
-- Agreeableness (9): the bond makes compliance feel like safety. This is the agreeableness the transformation exploits.
+- Going along with a plan: the bond makes compliance feel like safety. This is the agreeableness the transformation exploits.
 
 ## Human(?)
 

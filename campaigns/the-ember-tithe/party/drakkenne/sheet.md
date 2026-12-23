@@ -172,14 +172,14 @@ The one who keeps them alive. Not the leader — she doesn't want that. The one 
 
 ## Inner Conflict
 
-When she's genuinely torn, roll a private d20 against the threshold. It's a tie-breaker, not for every choice: two to six times a session. Nobody else sees the roll, only what comes of it. Meeting or beating the number means the pressure wins: emotion breaks through, the second of the two competing goals takes over, the flaw surfaces, she argues. Below it, she holds.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-| Conflict Type | DC | Notes |
-|---|---|---|
-| Emotion vs Logic | 15 | Heavily logic-dominant. Only cracks under extreme emotional pressure — loss, fear of losing someone, confronting her own vulnerability. When it cracks, it cracks hard. |
-| Competing Goals | 11 | Torn between protecting individuals and protecting the group. The tactical answer and the human answer don't always agree. |
-| Flaw Activation | 10 | Vulnerability-as-weakness surfaces often under stress. She shuts down emotionally, pulls away, defaults to action over feeling. |
-| Agreeableness | 8 | Disagreeable by default. Earns the trust she gives. Will argue, push back, refuse. Compliance is a sign of deep respect, not submission. |
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-6: feeling wins | | 7-20: sense wins | Heavily logic-dominant. Only fear of losing someone cracks her, and when it cracks, it cracks hard. |
+| Two goals pull apart | 1-10: the person in front of her | | 11-20: the group | The tactical answer and the human answer don't always agree. |
+| Going along with a plan | 1-12: objects | 13-16: agrees with a condition | 17-20: on board | Disagreeable by default. She argues, pushes back, refuses. Going along is a sign of deep respect, not submission. |
+| Flaw in play | 1-11: shuts down, pulls away, acts instead of feeling | | 12-20: holds it back | Vulnerability feels like weakness, often, and more under stress. |
 
 ## Knowledge & Secrets
 

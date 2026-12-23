@@ -191,16 +191,16 @@ High — Arul has opinions about everything and the verbal skills to express the
 
 ## Inner Conflict
 
-Roll a private d20 to break the tie when a decision is genuinely conflicted.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-| Conflict Type | Threshold | Notes |
-|---------------|-----------|-------|
-| Emotion vs Logic | 1-10: emotion wins | Balanced — training says logic, but Teff Row has cracked that |
-| Agreeableness | 1-5: disagree/push back | Cooperative — needs the team to succeed, rarely bucks consensus |
-| Flaw Activation (performance mask) | 1-2: flaw fires | Disciplined — the mask slips only under extreme pressure |
-| Major Commitment (handler vs crew) | 1-12: commit/act | Cautious — weighs Senthil's expectations against crew loyalty |
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-10: feeling wins | | 11-20: sense wins | Training says logic, but Teff Row has cracked that |
+| Going along with a plan | 1-5: objects | 6-12: agrees with a condition | 13-20: on board | Needs the team to succeed, rarely bucks consensus |
+| Flaw in play | 1-7: the mask slips | | 8-20: holds it back | The mask slips only under extreme pressure |
+| Committing to something big | 1-12: serious reservations | 13-16: names a price | 17-20: commits | Weighs Senthil's expectations against crew loyalty |
 
-**Note**: The agonizing moments come when protecting a crewmate conflicts with maintaining cover. When those collide, roll — low means he breaks cover to help; high means the Ledgerkeeper training holds.
+When protecting a crewmate would break his cover, roll feeling against sense: low, he breaks cover to help; high, the training holds.
 
 ## Notes
 

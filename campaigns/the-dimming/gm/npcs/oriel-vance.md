@@ -46,7 +46,7 @@ Oriel shares Eamon's Photosynthetic heritage - skin with a greenish undertone, a
 
 ### Public Knowledge
 - They're part of Dr. Tolvren-Nakamura's research team studying the planetary substrate
-- They relocated to Second Anchor five years ago (after the team, not with the original move)
+- They were transferred to Second Anchor three months ago. The team itself moved there five years ago
 - Their work involves analyzing nanomachine network activity patterns
 - They believe the research is important for the safety of all species on Keth'toh
 

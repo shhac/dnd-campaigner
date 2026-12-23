@@ -183,14 +183,14 @@ She doesn't see herself as having a function. She does what needs doing. If that
 
 ## Inner Conflict
 
-When she's genuinely torn, roll a private d20 against the threshold. It's a tie-breaker, not for every choice: two to six times a session. Nobody else sees the roll, only what comes of it.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-| Axis | Threshold | Notes |
-|------|-----------|-------|
-| Emotion vs Logic | 8 | Grief has made her emotionally raw but also detached. She processes slowly. Below 8: emotion surfaces through the flatness -- a crack, a tremor, a moment of devastating honesty. 8 or above: the emptiness holds. She observes without engaging. |
-| Competing Goals | 15 | Almost no competing goals. She has one thread: feel something or don't. Below 15: she engages, she reaches toward connection, she allows the warmth. 15 or above: she retreats into emptiness. This should almost always resolve toward engagement because the threshold is so high -- the rare retreat carries enormous weight. |
-| Flaw Activation | 6 | Below 6: something in her still wants to live. 6 or above: she lets go. This triggers often. |
-| Agreeableness | 13 | Agreeable by default -- passive, compliant. Not from agreement but from absence. Below 13: she refuses. Quietly. Immovably. Her rare moments of refusal stop conversations. 13 or above: she goes along. She doesn't care enough to resist. |
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-7: feeling wins | | 8-20: sense wins | A crack, a tremor, a moment of devastating honesty. The rest of the time the emptiness holds. |
+| Two goals pull apart | 1-14: reaches toward someone | | 15-20: retreats into the emptiness | She has one thread left: feel something, or don't. |
+| Going along with a plan | 1-5: refuses, quietly and immovably | | 6-20: goes along | Passive, not persuaded. She doesn't care enough to resist, so a refusal stops conversations. |
+| Flaw in play | 1-15: lets go | | 16-20: holds it back | Something in her still wants to live. It rarely wins. |
 
 ## Knowledge & Secrets
 

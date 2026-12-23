@@ -177,16 +177,16 @@ Medium-Low — Goitxarri defers to expertise. He knows he's not a detective. But
 
 ## Inner Conflict
 
-When a decision genuinely pulls both ways, roll a private d20 against these thresholds. The others see only what comes of it.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-| Check | Threshold | Calibration |
-|-------|-----------|-------------|
-| Emotion vs Logic | 1-6 emotion, 7-20 logic | Disciplined — duty and procedure override feelings in almost all situations |
-| Agreeableness | 1-5 object, 6-14 reluctant, 15+ agree | Cooperative — follows the group's lead on matters outside his expertise |
-| Flaw Activation | 1-2 active | Disciplined — his rigidity surfaces only when the rules genuinely conflict with the right thing |
-| Major Commitment | 1-10 reservations, 11-16 conditions, 17+ commit | Balanced — commits when the chain of command is clear, hesitates when it isn't |
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-6: feeling wins | | 7-20: sense wins | Duty and procedure override feelings in almost all situations |
+| Going along with a plan | 1-5: objects | 6-14: agrees with a condition | 15-20: on board | Follows the group's lead on matters outside his expertise |
+| Flaw in play | 1-7: acts on it | | 8-20: holds it back | His rigidity surfaces only when the rules genuinely conflict with the right thing |
+| Committing to something big | 1-10: serious reservations | 11-16: names a price | 17-20: commits | Commits when the chain of command is clear, hesitates when it isn't |
 
-**Note**: Shifts to contrarian thresholds (Agreeableness 1-12 object) when military interests, Rampart honor, or chain-of-command integrity are directly threatened.
+When military interests, Rampart honor or the chain of command are directly threatened, he objects on 1-12 instead.
 
 ## Notes
 
