@@ -1,6 +1,6 @@
 # The 2026 H1 system
 
-Everything that ran the game until December 2026: Claude Code Teams agents, their skills and commands, the spectator web app, the audiobook scripts, templates, docs and the original campaign files. The tag `2026-H1-system` is the same system in its original layout, in working order.
+Everything that ran the game until December 2026: Claude Code Teams agents, their skills and commands, the spectator web app, the audiobook scripts, templates, docs and the original campaign files. The tag `2026-H1-system` is the same system in its original layout.
 
 Nothing here is live. It is kept to copy from: a file comes back only when the new system needs it, usually rewritten. `.claude/` became `agents/`, `commands/`, `skills/` and `settings.json`, so Claude Code doesn't load it, and the old `CLAUDE.md` is `root/CLAUDE-instructions.md` for the same reason.
 
