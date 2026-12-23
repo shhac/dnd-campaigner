@@ -31,6 +31,9 @@ func (v *view) word(e game.Event, line *Line) {
 			line.How = game.NowAt(name)
 		}
 		return
+	case game.Dress:
+		line.From, line.FromName, line.How, line.Text = "", v.crowd(e.Who), e.Text, nil
+		return
 	case game.Session:
 		line.From, line.FromName, line.How, line.Text = "", "", "The session begins", nil
 		if e.Closed {

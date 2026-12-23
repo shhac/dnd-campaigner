@@ -261,9 +261,9 @@ func (t *Table) turnsEach(id string) int {
 
 func (t *Table) asks(id string) (ask, reminder string) {
 	if _, ok := game.InCast(id); ok {
-		return fmt.Sprintf(castBriefing, t.called(id)), castReminder
+		return t.clothes(id) + fmt.Sprintf(castBriefing, t.called(id)), castReminder
 	}
-	return playerBriefing, playerReminder
+	return t.clothes(id) + playerBriefing, playerReminder
 }
 
 // addressed is everyone who heard somebody speak to them. The GM's own words

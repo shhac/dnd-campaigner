@@ -46,10 +46,10 @@ func (p *page) thinker(id string) string {
 	return p.view.thinker(id)
 }
 
-func (p *page) met(handle string) (string, bool) {
+func (p *page) met(handle, look string) (string, bool) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	return p.view.met(handle)
+	return p.view.met(handle, look)
 }
 
 // backdrop is the picture of a place its viewer has been in.

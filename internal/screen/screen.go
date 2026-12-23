@@ -132,6 +132,8 @@ func (s *Screen) Event(e game.Event) {
 		s.roll(e)
 	case game.Move:
 		s.block(s.people(e.Who)+s.paint(dim, " · "+game.NowAt(e.Place)), "", "")
+	case game.Dress:
+		s.block(s.people(e.Who)+s.paint(dim, " · "+e.Text), "", "")
 	case game.Prompt:
 		s.private(s.name(game.GM)+s.arrow()+s.people(e.Who), "asks", e.Text)
 	case game.Enter:

@@ -16,6 +16,8 @@ type State struct {
 	// Faces are the extras that people outside the party look like, whether or
 	// not they're in play.
 	Faces map[string]string
+	// Wearing is the outfit of everyone who has ever changed their clothes.
+	Wearing map[string]string
 	// Settings are the places whose look the GM has chosen, and Light is day or
 	// night, which falls on every place at once.
 	Settings map[string]Look
@@ -42,7 +44,7 @@ type Role struct{ Name, Called, Place string }
 
 // Begin is a game in which nothing has happened.
 func Begin() State {
-	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Settings: map[string]Look{}}
+	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{}}
 }
 
 // Replay works out the state after some events.
@@ -77,6 +79,10 @@ func (s *State) Apply(e Event) {
 	case Face:
 		for _, id := range e.Who {
 			s.face(id, e.Look)
+		}
+	case Dress:
+		for _, id := range e.Who {
+			s.Wearing[id] = e.Look
 		}
 	case Exit:
 		for _, id := range e.Who {

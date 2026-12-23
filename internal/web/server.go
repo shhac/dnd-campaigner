@@ -99,7 +99,7 @@ func (s *Server) handler() http.Handler {
 	mux.HandleFunc("GET /fonts/{file}", lettering(assets))
 	mux.HandleFunc("GET /run", s.running)
 	mux.HandleFunc("GET /events", s.events)
-	mux.HandleFunc("GET /art/{page}/{person}/{mood}", s.picture)
+	mux.HandleFunc("GET /art/{page}/{person}/{look}/{mood}", s.picture)
 	mux.HandleFunc("GET /place/{page}/{picture}", s.backdrop)
 	mux.HandleFunc("POST /read", s.reading)
 	mux.HandleFunc("POST /pace", s.pacing)
@@ -174,15 +174,17 @@ func lettering(assets fs.FS) http.HandlerFunc {
 // running tells a page that lost the game whether the same one is back.
 func (s *Server) running(w http.ResponseWriter, _ *http.Request) { fmt.Fprint(w, s.run) }
 
-// picture gives a page a picture of somebody its viewer has met.
+// picture gives a page a picture of somebody its viewer has met, in
+// clothes its viewer has seen.
 func (s *Server) picture(w http.ResponseWriter, r *http.Request) {
 	p := s.pace.page(r.PathValue("page"))
 	if p == nil {
 		http.NotFound(w, r)
 		return
 	}
-	face, ok := p.met(r.PathValue("person"))
-	drawn, found := s.Gallery.Of(face, art.Usual, r.PathValue("mood"))
+	look := r.PathValue("look")
+	face, ok := p.met(r.PathValue("person"), look)
+	drawn, found := s.Gallery.Of(face, look, r.PathValue("mood"))
 	if !ok || !found {
 		http.NotFound(w, r)
 		return

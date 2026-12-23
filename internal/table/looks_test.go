@@ -124,7 +124,7 @@ func TestAStrangerGetsThePictureOfSomeoneLikeThem(t *testing.T) {
 	for text, want := range map[string]string{"Evening.": "<<extra 01>>", "Morning.": "<<extra 02>>"} {
 		for _, l := range all.Lines {
 			if len(l.Text) > 0 && l.Text[0].T == text {
-				if got := fetch(t, page.URL()+"art/"+all.Page+"/"+l.From+"/neutral"); got != want {
+				if got := fetch(t, page.URL()+"art/"+all.Page+"/"+l.From+"/usual/neutral"); got != want {
 					t.Errorf("whoever said %q is shown as %s", text, got)
 				}
 			}
@@ -253,7 +253,7 @@ func TestAStrangerIsDrawnWhilePlayGoesOn(t *testing.T) {
 	_, all := look(t, page.URL()+"events")
 	for _, l := range all.Lines {
 		if len(l.Text) > 0 && l.Text[0].T == "Evening." {
-			if got := fetch(t, page.URL()+"art/"+all.Page+"/"+l.From+"/neutral"); got != "<<extra 77>>" {
+			if got := fetch(t, page.URL()+"art/"+all.Page+"/"+l.From+"/usual/neutral"); got != "<<extra 77>>" {
 				t.Errorf("they are shown as %s", got)
 			}
 		}

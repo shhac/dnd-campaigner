@@ -181,6 +181,8 @@ func (t *Table) tell(to string, e game.Event) string {
 		return e.Text
 	case game.Move:
 		return "[" + e.Text + "]"
+	case game.Dress:
+		return t.changed(to, e)
 	case game.Enter:
 		return entrance(to, e)
 	case game.Exit:
@@ -260,6 +262,9 @@ func (t *Table) gmBriefing(last bool) string {
 		if t.overheard(id, role) {
 			lines = append(lines, fmt.Sprintf("The party has heard the name %s. If they'd know by now that it's %q, use enter again with the name in as.", role.Name, role.Called))
 		}
+	}
+	if odd := t.oddlyDressed(s.Present()); odd != "" {
+		lines = append(lines, odd)
 	}
 	var quiet []string
 	for _, id := range s.Present() {

@@ -54,7 +54,25 @@ func planted(t *testing.T) string {
 			}
 		}
 	}
+	plantOutfit(t, to, "verdakho", "garb-secret", "GVTM") // put on in the tower
+	plantOutfit(t, to, "verdakho", "garb-open", everyoneHere)
 	return to
+}
+
+// plantOutfit draws someone in clothes that say who may know of them.
+func plantOutfit(t *testing.T, dir, who, look, to string) {
+	t.Helper()
+	at := filepath.Join(dir, "art", "party", who, look)
+	if err := os.MkdirAll(at, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	mark := "<<" + look + "=" + to + ">>"
+	tags := fmt.Sprintf(`{"who": %q, "look": %q, "mood": "neutral", "for": "for a test", "shows": {"clothes": %q}, "approved": true}`, who, look, mark)
+	for name, text := range map[string]string{"neutral.json": tags, "neutral.webp": mark} {
+		if err := os.WriteFile(filepath.Join(at, name), []byte(text), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
 }
 
 // mayRead is the rule in campaigns/README.md, written out again on its own so
@@ -189,6 +207,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 		switch turn {
 		case 1:
 			use("show_place", m{"place": "where the story opens", "picture": "planted-square", "light": "day"})
+			use("dress", m{"who": []string{"Verdakho"}, "outfit": "garb-open"})
 			use("narrate", m{"text": say("opening", everyone), "to": all})
 			use("narrate", m{"text": say("noticed", "GO"), "to": []string{"Ossara"}})
 			use("narrate", m{"text": say("unaddressed", "")})
@@ -212,6 +231,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("enter", m{"who": "Mardvex", "as": "the watchman", "place": "<<tower=GVTM>>", "brief": say("brief-m", "GM"),
 				"looks": m{"people": "human", "sex": "man", "age": "old", "build": "bent", "hair": "none", "skin": "grey", "clothes": say("look-m", "GVTM")}})
 			above = "GVM"
+			use("dress", m{"who": []string{"Verdakho"}, "outfit": "garb-secret"})
 			use("cue", m{"who": "the watchman", "prompt": say("cue-m", "GM")})
 			use("cue", m{"who": "Currodze", "prompt": say("cue-c", "GC")})
 			use("roll", m{"dice": "1d6", "for": say("damage", "GV"), "seen_by": []string{"Verdakho"}})
@@ -268,6 +288,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Currodze file:cast/currodze.md", "Currodze O-aloud1=" + everyone, "Drakkenne C-aloud1=" + everyone, "gm C-hidden1=GC",
 		"Verdakho M-aloud1=GVM", "Mardvex brief-m2=GM", "Mardvex look-m2=GVTM", "Mardvex T-aloud1=GVTM", "Lasinne C-whisper1=GLC",
 		"Lasinne nudge-V1=L",
+		"Ossara garb-open=" + everyone, "Verdakho garb-secret=GVTM", "Mardvex garb-secret=GVTM",
 	} {
 		if !seen[want] {
 			t.Errorf("never happened: %s", want)

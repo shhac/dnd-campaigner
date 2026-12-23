@@ -57,7 +57,7 @@ func (t *Table) playerTools(id string) []seat.Tool {
 	for _, c := range character.Sheet.Conflicts {
 		conflicts = append(conflicts, c.When)
 	}
-	return []seat.Tool{
+	return append(t.wardrobe(id),
 		t.sayTool(id),
 		t.actTool(id, "Do something that can't fail. One or two sentences, third person, present tense."),
 		seat.NewTool("try", "Attempt something that might fail. The Game Master settles how it goes, so end your turn afterwards.",
@@ -83,7 +83,7 @@ func (t *Table) playerTools(id string) []seat.Tool {
 				return t.record(game.Event{Kind: game.Journal, Actor: id, Text: a.Text, SeenBy: []string{id}}, "Written.")
 			})),
 		t.passTool(id),
-	}
+	)
 }
 
 func hiddenFlag() seat.Field {

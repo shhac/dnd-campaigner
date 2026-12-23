@@ -47,7 +47,7 @@ Three dots over someone's head mean they're thinking. A character who is somewhe
 
 Dice, speech, whispers, comings and goings and the end of a scene each have a sound. Your browser may keep them off until you've clicked somewhere on the page.
 
-Every campaign here has pictures: faces change with how people feel, and the Game Master chooses the place shown behind them, by day or by night. Some also have extras: pictures of people who are nobody in particular, for whoever the Game Master makes up as you play. One face is never two people in the same game.
+Every campaign here has pictures: faces change with how people feel, and the Game Master chooses the place shown behind them, by day or by night. Characters who have been drawn in other clothes, such as something to sleep in, can change into them, and anyone who wasn't there finds out when they next meet. Some also have extras: pictures of people who are nobody in particular, for whoever the Game Master makes up as you play. One face is never two people in the same game.
 
 With `--draw`, someone no picture suits is drawn while you play. Until that's done, which takes a few minutes, they're a plain shape. It needs the [Codex](https://developers.openai.com/codex/cli) command signed in to ChatGPT, makes eight pictures for each person and draws at most six people a session. Codex is told what a stranger would see and nothing else about the game. The pictures stay on your computer, without names, and are used again when somebody like that turns up in another game:
 
@@ -73,6 +73,7 @@ When your turn comes, a panel opens once you've read what led up to it:
 - **Do** something, openly or unnoticed.
 - **Try** something that might fail, and which skill you're trying it with. The Game Master decides how hard it is, and the dice decide the rest, so this ends your turn.
 - **Torn**: roll for one of your character's own conflicts, when you'd rather they decided for themselves.
+- **Wear**: change clothes, if your character has others.
 
 Otherwise do as many as you like in one turn, then press **I'm done**. The arrow in the corner puts the panel away while you reread something. You have as long as you want, and the game waits. It has the same rules for you as for an AI, and tells you when something isn't allowed.
 

@@ -36,6 +36,7 @@ type pageLine struct {
 	Kind, FromName string
 	Text           []struct{ T string }
 	From, Mood     string
+	Met            []struct{ ID, Name, Look string }
 	Stage          *struct {
 		People  []string
 		Picture string

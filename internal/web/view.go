@@ -86,6 +86,8 @@ type Person struct {
 	Numbers *Numbers `json:"numbers,omitempty"`
 	// Head is where the head is in their picture, if they have one.
 	Head *Head `json:"head,omitempty"`
+	// Look is what they're wearing, as part of the address of their pictures.
+	Look string `json:"look,omitempty"`
 	// Moods are what else they have been drawn as.
 	Moods []string `json:"moods,omitempty"`
 }
@@ -127,6 +129,8 @@ type known struct {
 	id, name, colour string
 	face             string // whose pictures show them
 	party            bool
+	look             string   // what they had on when last seen
+	worn             []string // everything this viewer has seen them in, which older lines still show
 }
 
 func newView(v Viewer, c *campaign.Campaign, l *look) *view {
@@ -168,6 +172,8 @@ func (v *view) shows(e game.Event) bool {
 		return e.Roll != nil
 	case game.Move:
 		return v.secrets() || slices.ContainsFunc(e.SeenBy, v.inParty)
+	case game.Dress:
+		return !slices.ContainsFunc(e.Who, v.unmet)
 	case game.Beat:
 		return v.everyone()
 	case game.Prompt, game.Inner, game.Journal, game.Nudge:
@@ -229,12 +235,25 @@ func (v *view) meetStage() []Person {
 	return met
 }
 
+// wears is what this viewer last saw someone in. Clothes changed out of sight
+// aren't noticed until the two are together again.
+func (v *view) wears(k known) string {
+	together := v.placeOf(k.id) == v.placeOf(v.As) && slices.Contains(v.stage.People, k.id)
+	if !v.everyone() && k.id != v.As && !together {
+		return k.look
+	}
+	if _, drawn := v.look.gallery.Of(k.face, v.state.Wearing[k.id], art.Neutral); !drawn {
+		return art.Usual
+	}
+	return v.state.Wearing[k.id]
+}
+
 // redrawn is everyone this viewer already knows whose picture has changed.
 func (v *view) redrawn() []Person {
 	var changed []Person
 	for _, k := range slices.Clone(v.people) {
-		if face := v.face(k.id); face != k.face {
-			k.face = face
+		if face, look := v.face(k.id), v.wears(k); face != k.face || look != k.look {
+			k.face, k.look = face, look
 			changed = append(changed, v.learn(k)...)
 		}
 	}
@@ -243,16 +262,21 @@ func (v *view) redrawn() []Person {
 
 func (v *view) learn(k known) []Person {
 	i := slices.IndexFunc(v.people, func(p known) bool { return p.id == k.id })
-	if i >= 0 && v.people[i].name == k.name && v.people[i].face == k.face {
+	if i < 0 {
+		k.colour, k.look = v.colour(k), art.Usual
+		v.people = append(v.people, k)
+		i = len(v.people) - 1
+	}
+	before := v.people[i]
+	k.colour, k.look, k.worn = before.colour, cmp.Or(k.look, before.look), before.worn
+	fresh := len(k.worn) == 0
+	if !slices.Contains(k.worn, k.look) {
+		k.worn = append(slices.Clone(k.worn), k.look)
+	}
+	if !fresh && before.name == k.name && before.face == k.face && before.look == k.look {
 		return nil
 	}
-	if i >= 0 {
-		k.colour = v.people[i].colour
-		v.people[i] = k
-	} else {
-		k.colour = v.colour(k)
-		v.people = append(v.people, k)
-	}
+	v.people[i] = k
 	v.spellings = v.spell()
 	return []Person{v.person(k)}
 }
@@ -273,9 +297,9 @@ func (v *view) colour(k known) string {
 
 func (v *view) person(k known) Person {
 	p := Person{ID: v.look.handle(k.id), Name: k.name, Party: k.party, Colour: k.colour}
-	if drawn, ok := v.look.gallery.Of(k.face, art.Usual, art.Neutral); ok {
-		p.Head = &Head{X: drawn.Head.X, Top: drawn.Head.Top}
-		p.Moods = v.look.gallery.MoodsOf(k.face, art.Usual)
+	if drawn, ok := v.look.gallery.Of(k.face, k.look, art.Neutral); ok {
+		p.Look, p.Head = k.look, &Head{X: drawn.Head.X, Top: drawn.Head.Top}
+		p.Moods = v.look.gallery.MoodsOf(k.face, k.look)
 	}
 	c, ok := v.campaign.Character(k.id)
 	if !ok {
@@ -434,9 +458,9 @@ func (v *view) thinker(id string) string {
 
 // met is whose pictures show the person a handle means, if this viewer has met
 // them. Only then may they have one.
-func (v *view) met(handle string) (string, bool) {
+func (v *view) met(handle, look string) (string, bool) {
 	i := slices.IndexFunc(v.people, func(k known) bool { return v.look.handle(k.id) == handle })
-	if i < 0 {
+	if i < 0 || !slices.Contains(v.people[i].worn, look) {
 		return "", false
 	}
 	return v.people[i].face, true

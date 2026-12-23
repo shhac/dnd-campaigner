@@ -10,7 +10,7 @@ const shapes = [
 ]
 const pick = id => [...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % shapes.length
 const initial = name => ([...name.replace(/^(the|a|an) /i, '')][0] || '?').toUpperCase()
-const picture = (p, mood = 'neutral') => `art/${now.game.page}/${p.id}/${mood}`
+const picture = (p, mood = 'neutral') => `art/${now.game.page}/${p.id}/${p.look}/${mood}`
 export const dots = () => el('span', { className: 'dots' }, el('i'), el('i'), el('i'))
 
 // face is a small square of someone's face.

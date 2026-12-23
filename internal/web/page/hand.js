@@ -10,13 +10,14 @@ const ways = {
   act: { name: 'Do', asks: p => `What ${p.name} does, such as: ${p.name} sits down.`, send: 'Do it' },
   try: { name: 'Try', asks: p => `What ${p.name} attempts, but not how it goes. Then your turn is over.`, send: 'Try it' },
   torn: { name: 'Torn', asks: () => '', send: 'Roll for it' },
+  wear: { name: 'Wear', asks: () => '', send: 'Change' },
   journal: { name: 'Journal', asks: p => `What ${p.name} wants to remember of today. Nobody else reads it.`, send: 'Write it' },
   nudge: { name: 'Nudge', asks: p => `What should ${p.name} lean towards? They’ll do it in their own way.`, send: 'Nudge' },
 }
 const moods = ['amused', 'angry', 'worried', 'sad', 'surprised', 'determined', 'hurt']
 
 // What has been written stays until it's sent, whatever happens on the page.
-const fresh = () => ({ way: 'say', to: [], hidden: false, mood: '', skill: '', over: '' })
+const fresh = () => ({ way: 'say', to: [], hidden: false, mood: '', skill: '', over: '', outfit: '' })
 let draft = fresh()
 let nudged = '' // whoever is being nudged, if anybody is
 let folded = false
@@ -70,7 +71,7 @@ function build() {
   box.replaceChildren(
     el('header', {}, el('h2', {}, title), nudged ? button('drop', 'close', 'Close') : button('fold', 'fold', 'Put this away for now')),
     nudged || doing === 'journal' ? '' : tabs(doing),
-    doing === 'torn' ? '' : text,
+    ['torn', 'wear'].includes(doing) ? '' : text,
     el('div', { className: 'how' }, ...details(doing)),
     el('p', { className: 'no', role: 'alert' }),
     el('div', { className: 'go' }, worded('send', doing === 'nudge' ? 'nudge' : 'send', doing === 'say' && draft.to.length ? 'Say it quietly' : send), nudged ? '' : worded('done', 'done', doing === 'journal' ? 'Leave it' : 'I’m done')))
@@ -80,7 +81,7 @@ const button = (does, picture, says) => { const b = label(el('button', {}), pict
 const worded = (does, picture, says) => { const b = el('button', { className: does }, icon(picture), says); b.dataset.does = does; return b }
 
 function tabs(doing) {
-  return el('div', { className: 'ways' }, ...['say', 'act', 'try', 'torn'].map(id => {
+  return el('div', { className: 'ways' }, ...['say', 'act', 'try', 'torn', ...(now.game.self?.outfits ? ['wear'] : [])].map(id => {
     const b = el('button', {}, icon(id), ways[id].name)
     b.dataset.way = id
     b.setAttribute('aria-pressed', id === doing)
@@ -95,6 +96,7 @@ function details(doing) {
   if (doing === 'act') return [unseen(), face()]
   if (doing === 'try') return [choose('skill', 'With', checks.map(c => [c.name, `${c.name} ${signed(c.bonus)}`])), unseen(), face()]
   if (doing === 'torn') return [choose('over', 'Over', conflicts.map(c => [c, c]))]
+  if (doing === 'wear') return [choose('outfit', 'Into', now.game.self.outfits.map(o => [o.look, o.for ? o.for.replace(/^./, c => c.toUpperCase()) : 'Your usual clothes']))]
   return []
 }
 
@@ -135,6 +137,7 @@ function move() {
     act: { text, hidden: draft.hidden || undefined, mood },
     try: { skill: draft.skill, doing: text, hidden: draft.hidden || undefined, mood },
     torn: { over: draft.over },
+    wear: { outfit: draft.outfit },
     journal: { text },
   }[way()]
 }

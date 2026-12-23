@@ -28,6 +28,7 @@ const kinds = {
   nudge: { room: 230, done: true, label: 'a nudge' },
   beat: { boxed: true, plate: true },
   move: { plate: true },
+  dress: { plate: true },
   session: { plate: true },
   exit: { plate: true },
 }

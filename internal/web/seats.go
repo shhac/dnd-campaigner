@@ -47,12 +47,19 @@ func (s *Server) Asking(who string, journal bool) {
 type self struct {
 	Checks    []check  `json:"checks"`
 	Conflicts []string `json:"conflicts"`
+	Outfits   []outfit `json:"outfits,omitempty"` // their usual one first, if they have more than that
 	Pages     []sheet  `json:"pages"`
 }
 
 type check struct {
 	Name  string `json:"name"`
 	Bonus int    `json:"bonus"`
+}
+
+type outfit struct {
+	Look    string `json:"look"`
+	For     string `json:"for"`
+	Clothes string `json:"clothes"`
 }
 
 type sheet struct {
@@ -72,6 +79,11 @@ func (s *Server) selfOf(id string) *self {
 	}
 	for _, conflict := range c.Sheet.Conflicts {
 		mine.Conflicts = append(mine.Conflicts, conflict.When)
+	}
+	if owned := s.Gallery.Wardrobe(id); len(owned) > 1 {
+		for _, o := range owned {
+			mine.Outfits = append(mine.Outfits, outfit(o))
+		}
 	}
 	docs := s.Campaign.ForPlayer(id)
 	slices.Reverse(docs) // who they are matters before what everyone knows

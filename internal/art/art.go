@@ -28,8 +28,11 @@ var Moods = []string{"amused", "angry", "worried", "sad", "surprised", "determin
 // Tags describe a picture. They hold only what the party could see for
 // themselves, because choices the players notice are made from them.
 type Tags struct {
-	Who    string `json:"who"`
-	Look   string `json:"look"`
+	Who  string `json:"who"`
+	Look string `json:"look"`
+	// For is what these clothes are worn for, if they aren't the usual ones. It
+	// goes after "dressed", such as "for bed".
+	For    string `json:"for,omitempty"`
 	Mood   string `json:"mood"`
 	Stance string `json:"stance"`
 	// Shows is what is in the picture: age, build, hair and so on.

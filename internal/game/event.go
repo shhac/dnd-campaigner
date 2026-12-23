@@ -57,6 +57,7 @@ const (
 	Exit      Kind = "exit"    // that player isn't needed any more
 	Setting   Kind = "setting" // the GM chose how a place looks
 	Nudge     Kind = "nudge"   // the owner telling one character's model which way to lean
+	Dress     Kind = "dress"   // someone changed their clothes
 	Face      Kind = "face"    // someone outside the party has been drawn since they came in
 )
 
@@ -76,13 +77,13 @@ type Event struct {
 	SeenBy []string          `json:"seen_by"`
 
 	Roll   *dice.Result `json:"roll,omitempty"`
-	Who    []string     `json:"who,omitempty"`    // for a move, an arrival, an entrance, an exit or a session
+	Who    []string     `json:"who,omitempty"`    // for a move, an arrival, an entrance, an exit, a change of clothes or a session
 	Place  string       `json:"place,omitempty"`  // for a move, an arrival or an entrance
 	Name   string       `json:"name,omitempty"`   // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
 	Settle int          `json:"settle,omitempty"` // for a ruling: the attempt it answers
 	Closed bool         `json:"closed,omitempty"` // for a session: this ended it
 	Mood   string       `json:"mood,omitempty"`   // how the actor looks as they do it, to whoever sees them
-	Look   string       `json:"look,omitempty"`   // for a setting: which picture shows the place. For an entrance or a face: which extra they look like, or Unlike
+	Look   string       `json:"look,omitempty"`   // for a setting: which picture shows the place. For an entrance or a face: which extra they look like, or Unlike. For a change of clothes: the outfit
 	Light  string       `json:"light,omitempty"`  // for a setting: day, night or another light it has been drawn in
 }
 

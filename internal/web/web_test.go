@@ -140,7 +140,7 @@ func TestAPictureIsOnlyForThoseWhoHaveMetThePerson(t *testing.T) {
 		if err := json.Unmarshal([]byte(strings.TrimPrefix(lines.Text(), "data: ")), &h); err != nil {
 			t.Fatal(err)
 		}
-		answer, err := http.Get(fmt.Sprintf("%sart/%s/%s/neutral", s.URL(), h.Page, s.look.handle("cast/currodze")))
+		answer, err := http.Get(fmt.Sprintf("%sart/%s/%s/usual/neutral", s.URL(), h.Page, s.look.handle("cast/currodze")))
 		if err != nil {
 			t.Fatal(err)
 		}
