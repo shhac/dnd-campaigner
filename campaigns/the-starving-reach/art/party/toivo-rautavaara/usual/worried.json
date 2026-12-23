@@ -2,7 +2,7 @@
   "who": "toivo-rautavaara",
   "look": "usual",
   "mood": "worried",
-  "stance": "Brows drawn up and together, eyes turned to the side checking something, lips pressed thin; both hands pull again at a strap that is already tight, shoulders a little raised.",
+  "stance": "Brows drawn up and together, eyes turned to the side checking something, lips pressed thin; his hand has gone back to the rim of his shield, shoulders a little raised.",
   "shows": {
     "kind": "human man",
     "age": "mid-thirties",
@@ -14,8 +14,8 @@
     "marks": "an iron sun disc at the throat"
   },
   "head": {
-    "x": 0.531,
-    "top": 0.036
+    "x": 0.532,
+    "top": 0.035
   },
   "made": {
     "by": "gpt-6.3-astra",

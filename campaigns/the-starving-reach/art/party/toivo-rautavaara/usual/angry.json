@@ -2,7 +2,7 @@
   "who": "toivo-rautavaara",
   "look": "usual",
   "mood": "angry",
-  "stance": "He has gone very still: chin level, jaw clenched, brows low and straight, a hard stare; his right hand has closed into a fist on the strap and the shield has come up a few inches.",
+  "stance": "He has gone very still: chin level, jaw clenched, brows low and straight, a hard stare; his right hand has closed into a fist on its rim and the shield has come up a few inches.",
   "shows": {
     "kind": "human man",
     "age": "mid-thirties",
@@ -15,7 +15,7 @@
   },
   "head": {
     "x": 0.526,
-    "top": 0.039
+    "top": 0.038
   },
   "made": {
     "by": "gpt-6.3-astra",

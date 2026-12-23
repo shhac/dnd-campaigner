@@ -2,7 +2,7 @@
   "who": "toivo-rautavaara",
   "look": "usual",
   "mood": "surprised",
-  "stance": "Head pulled back, eyes wide, brows high, lips parted without a word; his right hand has stopped in mid-air above the strap, fingers open.",
+  "stance": "Head pulled back, eyes wide, brows high, lips parted without a word; his right hand has stopped in mid-air beside the shield, fingers open.",
   "shows": {
     "kind": "human man",
     "age": "mid-thirties",
@@ -15,7 +15,7 @@
   },
   "head": {
     "x": 0.52,
-    "top": 0.035
+    "top": 0.034
   },
   "made": {
     "by": "gpt-6.3-astra",
