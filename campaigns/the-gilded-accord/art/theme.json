@@ -1,0 +1,19 @@
+{
+  "sky": "#123236",
+  "ground": "#d8a634",
+  "ink": "#0d1418",
+  "paper": "#f7f1e2",
+  "hush": "#4a1a33",
+  "slant": 4,
+  "ragged": 0,
+  "movement": 0.45,
+  "dots": 0,
+  "heading": "serif",
+  "reading": "serif",
+  "people": {
+    "velissande-thoraudenne": "#6c9dff",
+    "kes-dolenne": "#ff6076",
+    "goitxarri-zumarratz-errialde": "#ff9f4a",
+    "theodarrhe-nocenne": "#c7a2f2"
+  }
+}

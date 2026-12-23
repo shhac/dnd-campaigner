@@ -1,0 +1,18 @@
+{
+  "name": "the Mendizabal Steps",
+  "called": [
+    "the Steps",
+    "the great stair",
+    "the old stair"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A monumental ancient stone stair cut into a sheer western sea cliff, seen from a wide landing. The broad, even steps climb away on one side to a massive, blocky, unadorned grey fortress on the clifftop, flying one plain copper-coloured banner. Later iron railings, gone green, follow the edge. The risers are covered in very worn shallow carving that reads only as rough texture. Far below on the other side lies an old harbour and open sea.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

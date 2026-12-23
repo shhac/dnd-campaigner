@@ -1,0 +1,20 @@
+{
+  "name": "the Théâtre Ghalliverre",
+  "called": [
+    "the Théâtre",
+    "the Theatre",
+    "the theater",
+    "the Assembly hall",
+    "the Commons Assembly hall"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "An old stone amphitheatre turned into a people's great hall. Steep curved tiers of worn stone benches, empty, rise in a half circle around a broad, bare, circular speaking floor of scuffed timber. Later generations have roofed it with huge plain ship-timber trusses and a round central skylight. Long, plain iron-red cloths hang between the upper pillars. The view is from the edge of the speaking floor towards the tiers.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

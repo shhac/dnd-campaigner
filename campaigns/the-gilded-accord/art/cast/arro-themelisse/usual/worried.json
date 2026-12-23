@@ -1,0 +1,27 @@
+{
+  "who": "arro-themelisse",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Brows peaked high in the middle, eyes darting to the floor, lips pressed and pulled in; shoulders creeping up while both hands wring the cloth into a rope.",
+  "shows": {
+    "kind": "human man",
+    "age": "sixty-three",
+    "build": "small, slight",
+    "hair": "thinning white, combed flat",
+    "skin": "pale, papery",
+    "clothes": "charcoal skirted coat with a double row of brass buttons, white neckcloth",
+    "carrying": "a folded polishing cloth, an iron door key",
+    "marks": "red-rimmed eyes"
+  },
+  "head": {
+    "x": 0.594,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/arro-themelisse.md",
+    "sha256": "0a5d603816edc7ebef300cdb69558789c22a421bae88c7b3966a4d153a440474"
+  },
+  "approved": true
+}

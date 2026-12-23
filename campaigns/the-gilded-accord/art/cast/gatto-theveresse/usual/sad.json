@@ -1,0 +1,27 @@
+{
+  "who": "gatto-theveresse",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Looks down into the hat in his hands, brows loosened, mouth drawn down, cheeks hollow; shoulders sunk so that he suddenly looks old and at a loss.",
+  "shows": {
+    "kind": "human man",
+    "age": "fifty-eight",
+    "build": "lean, sinewy",
+    "hair": "grey, close-cropped",
+    "skin": "tanned, weathered",
+    "clothes": "plain grey-olive merchant's coat and waistcoat",
+    "carrying": "a soft felt hat",
+    "marks": "large hands with scarred knuckles"
+  },
+  "head": {
+    "x": 0.55,
+    "top": 0.045
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/gatto-theveresse.md",
+    "sha256": "7ac0eacc8d203391e2dc5c94b7c7ec9d39e204631dc794962761a6fa0af61fe5"
+  },
+  "approved": true
+}

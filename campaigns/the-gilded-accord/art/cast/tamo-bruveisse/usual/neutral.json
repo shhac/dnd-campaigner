@@ -1,0 +1,27 @@
+{
+  "who": "tamo-bruveisse",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "mid-step, both hands open in invitation",
+  "shows": {
+    "kind": "human man",
+    "age": "forty-four",
+    "build": "compact, muscular",
+    "hair": "black, close-cropped",
+    "skin": "dark brown",
+    "clothes": "boxy short chestnut-brown wool work jacket, iron-red neckcloth, pale canvas trousers",
+    "carrying": "nothing",
+    "marks": "a thin scar on the left cheekbone; a bronze scale-and-chain pin"
+  },
+  "head": {
+    "x": 0.494,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/tamo-bruveisse.md",
+    "sha256": "6552cadb12782df5d4a1cd7f36585e23df684990656892d5268912c5ee7819fb"
+  },
+  "approved": true
+}

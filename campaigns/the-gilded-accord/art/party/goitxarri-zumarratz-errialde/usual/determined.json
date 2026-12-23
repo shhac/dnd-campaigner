@@ -1,0 +1,27 @@
+{
+  "who": "goitxarri-zumarratz-errialde",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Jaw set and head lowered behind squared shoulders, eyes fixed forward, mouth a firm line; shield raised to chest height, hand closed steadily on the hammer.",
+  "shows": {
+    "kind": "hill dwarf man",
+    "age": "in his prime, like a human of thirty-five",
+    "build": "short, very broad, soldierly",
+    "hair": "short dark brown hair, square beard with two braids",
+    "skin": "olive-tan, weathered",
+    "clothes": "steel chain mail under a copper-orange tabard",
+    "carrying": "a steel shield, a warhammer, two handaxes",
+    "marks": "clan markings on the shoulders; an arched gate on the shield"
+  },
+  "head": {
+    "x": 0.525,
+    "top": 0.046
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/goitxarri-zumarratz-errialde/appearance.md",
+    "sha256": "9290cf6f601fa20a43eb8bebda5f85611a4b6fab22b284a2113c13a9e0ba475a"
+  },
+  "approved": true
+}

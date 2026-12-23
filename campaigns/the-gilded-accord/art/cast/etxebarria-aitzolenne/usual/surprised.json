@@ -1,0 +1,27 @@
+{
+  "who": "etxebarria-aitzolenne",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Bushy brows shoot up, eyes wide and white-rimmed, beard dropping as the mouth opens; he pulls half back at the shoulders, gauntlets stopped in mid-air.",
+  "shows": {
+    "kind": "mountain dwarf man",
+    "age": "very old and strong, like a human of seventy",
+    "build": "short, immensely broad",
+    "hair": "iron-grey, long beard in three ringed braids",
+    "skin": "ruddy-brown, deeply lined",
+    "clothes": "stone-grey plate armour edged in copper, straight grey cloak",
+    "carrying": "a pair of steel gauntlets",
+    "marks": "copper rings of rank in the beard"
+  },
+  "head": {
+    "x": 0.522,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/etxebarria-aitzolenne.md",
+    "sha256": "99db29d14c4a1480101f030937ac1d0344d014233a8219055f3681c654d9370b"
+  },
+  "approved": true
+}

@@ -1,0 +1,18 @@
+{
+  "name": "the Accord Chamber",
+  "called": [
+    "the Chamber",
+    "Etxebarria Zahar",
+    "the council chamber"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A circular council hall about forty feet across beneath a great shallow dome lined with copper gone green. In the middle distance stands a low five-sided table cut from one block of pale limestone, with five identical high-backed wooden chairs around it. The curved wall behind is painted with old, faded murals, only soft worn blocks of colour. At one side, a small empty glass case framed in gold. Smooth, bare pale stone floor.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

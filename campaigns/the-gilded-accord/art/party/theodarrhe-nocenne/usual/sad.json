@@ -1,0 +1,27 @@
+{
+  "who": "theodarrhe-nocenne",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Face turned away in near profile, eyes down, mouth small and unguarded; head bowed so the hair falls forward, both hands holding the spectacles loosely at the waist.",
+  "shows": {
+    "kind": "tiefling, androgynous",
+    "age": "mid-twenties",
+    "build": "slight, lithe",
+    "hair": "straight black, jaw length",
+    "skin": "dusky lilac",
+    "clothes": "near-black fitted leather, long charcoal hooded cloak lined in plum",
+    "carrying": "a small hip satchel, dark-tinted spectacles",
+    "marks": "short swept-back dark horns"
+  },
+  "head": {
+    "x": 0.427,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/theodarrhe-nocenne/appearance.md",
+    "sha256": "db518dceb3b4542bea3d03408d041c471b8874dc38771aa6abf024e6230116ef"
+  },
+  "approved": true
+}

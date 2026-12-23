@@ -1,0 +1,27 @@
+{
+  "who": "locren-pallenne",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Voice-lowering anger: head lowered slightly, eyes hard and wide without blinking, brows flat and close, mouth clipped shut; folded hands lock together until the knuckles stand out.",
+  "shows": {
+    "kind": "half-elf woman",
+    "age": "looks mid-forties",
+    "build": "medium height and build",
+    "hair": "brown fading to grey, pinned low",
+    "skin": "beige",
+    "clothes": "plain dusty-mauve wool dress and short shoulder cape",
+    "carrying": "nothing",
+    "marks": "scarred knuckles"
+  },
+  "head": {
+    "x": 0.497,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/locren-pallenne.md",
+    "sha256": "0cd2cd47d9f464da0df151a9abe68e9f58995d431d5da47866ad609a13a12646"
+  },
+  "approved": true
+}

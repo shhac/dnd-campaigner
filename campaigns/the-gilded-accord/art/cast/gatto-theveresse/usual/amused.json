@@ -1,0 +1,27 @@
+{
+  "who": "gatto-theveresse",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "A slow, pleasant smile that deepens the lines of both cheeks, eyes lightly creased, head inclined in a courteous nod; the hat turned a little in his fingers.",
+  "shows": {
+    "kind": "human man",
+    "age": "fifty-eight",
+    "build": "lean, sinewy",
+    "hair": "grey, close-cropped",
+    "skin": "tanned, weathered",
+    "clothes": "plain grey-olive merchant's coat and waistcoat",
+    "carrying": "a soft felt hat",
+    "marks": "large hands with scarred knuckles"
+  },
+  "head": {
+    "x": 0.524,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/gatto-theveresse.md",
+    "sha256": "7ac0eacc8d203391e2dc5c94b7c7ec9d39e204631dc794962761a6fa0af61fe5"
+  },
+  "approved": true
+}

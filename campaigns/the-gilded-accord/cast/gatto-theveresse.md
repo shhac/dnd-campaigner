@@ -10,7 +10,7 @@
 
 ## Appearance
 
-Lean and weathered, with the economy of movement that comes from decades of professional violence. Close-cropped gray hair, deep-set eyes the color of wet slate, and a face that registers nothing unless he wants it to. His hands are his most notable feature — large, steady, with scarred knuckles and nails kept short. He dresses like a mid-tier merchant: unremarkable clothes in muted colors, well-maintained boots, nothing that catches the eye or stays in memory.
+Lean and weathered, with the economy of movement that comes from decades of professional violence. Close-cropped gray hair, deep-set eyes the color of wet slate, and a face that registers nothing unless he wants it to. His hands are his most notable feature — large, steady, with scarred knuckles and nails kept short. He dresses like a mid-tier merchant: an unremarkable gray-green coat and waistcoat, well-maintained boots, nothing that catches the eye or stays in memory.
 
 ## Personality
 

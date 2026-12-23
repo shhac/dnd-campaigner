@@ -1,0 +1,17 @@
+{
+  "name": "the vaults under the Steps",
+  "called": [
+    "the vaults",
+    "the Rampart vaults"
+  ],
+  "lights": [
+    "lamplit",
+    "dark"
+  ],
+  "shows": "An old underground storage vault, half natural cave and half squared masonry. Wide, low, heavy round arches of grey stone recede one behind another into darkness, with rough living rock showing between them. Plain empty iron weapon racks and a few closed old wooden crates stand far to the sides. A simple iron lamp bracket on one pillar. The floor is broad, dry, level stone, bare in the middle.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Brûno's Ledger",
+  "called": [
+    "the Ledger",
+    "Brûno's",
+    "Brûno's tavern"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A snug, low-ceilinged dockside tavern. Thick tarred beams, uneven plaster walls painted warm ochre up to a dark red wooden wainscot. At the back a long, scarred bar with rows of plain clay jugs and pewter mugs on shelves, and a black iron stove with a big cooking pot. Small salt-streaked windows on one side. A few heavy round tables and stools are pushed to the sides, leaving worn floorboards clear in the middle.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -10,7 +10,7 @@
 
 ## Appearance
 
-Unremarkable by design. Medium height, medium build, brown hair fading to gray, features that slide out of memory the moment you look away. She cultivates forgettability the way others cultivate presence. The only distinctive feature: her hands, which are scarred across the knuckles from a career that didn't begin behind a desk. She wears no insignia, carries no badge, and changes her clothing style daily.
+Unremarkable by design. Medium height, medium build, brown hair fading to gray, features that slide out of memory the moment you look away. She cultivates forgettability the way others cultivate presence. The only distinctive feature: her hands, which are scarred across the knuckles from a career that didn't begin behind a desk. She wears no insignia, carries no badge, and changes her clothing style daily; a dull mauve town dress and short cape is as typical as anything.
 
 ## Personality
 

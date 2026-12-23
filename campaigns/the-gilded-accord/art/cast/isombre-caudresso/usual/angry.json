@@ -1,0 +1,27 @@
+{
+  "who": "isombre-caudresso",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Unaccustomed anger: stoop gone, he stands at full height, white brows drawn down hard, mouth stern and open on a word; sheets crumpled at his chest, pen pointed down like a rod.",
+  "shows": {
+    "kind": "human man",
+    "age": "seventy-one",
+    "build": "tall, lean, stooped",
+    "hair": "long white, tied back",
+    "skin": "dark brown",
+    "clothes": "long loose robe of undyed cream linen",
+    "carrying": "a quill pen, loose sheets of notepaper",
+    "marks": "ink-stained fingers; small round spectacles"
+  },
+  "head": {
+    "x": 0.49,
+    "top": 0.029
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/isombre-caudresso.md",
+    "sha256": "a58ba3dad6acf0e57ef2cc2df6fddec9920123e7e879253c3adec266deeb0fce"
+  },
+  "approved": true
+}

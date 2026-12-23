@@ -1,0 +1,19 @@
+{
+  "name": "the Pallisette",
+  "called": [
+    "the Pallisette courtyard",
+    "the courtyard",
+    "the hill",
+    "the government quarter"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "The central courtyard of a government quarter on a high limestone plateau. Plain whitewashed buildings with flat fronts and deep covered walkways of square arches enclose a broad, empty paved court. To one side a dry, unadorned stone fountain and two stone benches. Above the roofs behind rises one large copper dome, weathered green, with a small bronze weathervane. No flags, no colour, no ornament. A thin line of sea shows between two buildings.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

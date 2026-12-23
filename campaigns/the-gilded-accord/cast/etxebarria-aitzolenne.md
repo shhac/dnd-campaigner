@@ -10,7 +10,7 @@
 
 ## Appearance
 
-Built like the walls he defends — broad, immovable, weathered by decades of service. His beard is iron-gray, braided in the traditional Euskaran military pattern, bound with copper rings that denote rank. He wears the Rampart's formal armor even in the Pallisette — not for protection but for principle. The armor is old, maintained with obsessive care, and bears the marks of actual combat from campaigns most humans don't remember.
+Built like the walls he defends — broad, immovable, weathered by decades of service. His beard is iron-gray, braided in the traditional Euskaran military pattern, bound with copper rings that denote rank. He wears the Rampart's formal armor, stone-gray plate edged in copper, even in the Pallisette — not for protection but for principle. The armor is old, maintained with obsessive care, and bears the marks of actual combat from campaigns most humans don't remember.
 
 ## Personality
 

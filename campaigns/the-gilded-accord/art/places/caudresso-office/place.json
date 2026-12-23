@@ -1,0 +1,19 @@
+{
+  "name": "Councillor Caudressô's office",
+  "called": [
+    "Caudressô's office",
+    "the councillor's office",
+    "the Councillor's study",
+    "the study"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A scholar's modest office with whitewashed walls. Tall dark bookcases packed with plain leather-bound books line both sides, their spines unmarked. At the back, under one large square-paned window, stands a broad, tidy wooden desk with closed drawers, a few ink bottles, a quill stand and a low stack of blank paper, with a simple chair behind it. A worn plain blue-grey rug covers the open floor in front.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

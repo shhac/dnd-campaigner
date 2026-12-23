@@ -1,0 +1,21 @@
+{
+  "name": "the Salthook docks",
+  "called": [
+    "Salthook",
+    "the docks",
+    "the quays",
+    "the waterfront",
+    "the harbour",
+    "the harbor"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A crowded working waterfront. Narrow tenements five storeys high in faded red, ochre and sea-blue plaster lean over a broad stone quay, laundry strung between them. Wooden crane arms and a forest of ships' masts cut across the sky on the other side, with warehouses and stacked barrels, crates and rope coils pushed to the edges. The harbour water glints beyond. The wide, worn paving of the quay lies open and empty in front.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

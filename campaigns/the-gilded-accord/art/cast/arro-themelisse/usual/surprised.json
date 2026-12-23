@@ -1,0 +1,27 @@
+{
+  "who": "arro-themelisse",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Starts like a bird: eyes huge, white brows up in his wrinkled forehead, mouth open; shoulders jump and the cloth is clapped against his chest.",
+  "shows": {
+    "kind": "human man",
+    "age": "sixty-three",
+    "build": "small, slight",
+    "hair": "thinning white, combed flat",
+    "skin": "pale, papery",
+    "clothes": "charcoal skirted coat with a double row of brass buttons, white neckcloth",
+    "carrying": "a folded polishing cloth, an iron door key",
+    "marks": "red-rimmed eyes"
+  },
+  "head": {
+    "x": 0.585,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/arro-themelisse.md",
+    "sha256": "0a5d603816edc7ebef300cdb69558789c22a421bae88c7b3966a4d153a440474"
+  },
+  "approved": true
+}

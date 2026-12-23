@@ -10,7 +10,7 @@
 
 ## Appearance
 
-Small even for a dwarf, with the hunched posture of someone who has spent a century bent over documents. Thick spectacles. Fingers permanently stained with archival ink and preservation oils. She wears her hair in a single practical braid and dresses in the Rampart archivist's traditional charcoal and copper. Currently disguised in common dockworker's clothes — badly. She looks exactly like an archivist pretending to be a dockworker.
+Small even for a dwarf, with the hunched posture of someone who has spent a century bent over documents. Thick spectacles. Fingers permanently stained with archival ink and preservation oils. She wears her hair in a single practical braid and dresses in the Rampart archivist's traditional charcoal and copper. Currently disguised in common dockworker's clothes — badly: a stiff new yellow oiled coat, far too big, and a blue knitted cap. She looks exactly like an archivist pretending to be a dockworker.
 
 ## Personality
 

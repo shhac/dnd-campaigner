@@ -1,0 +1,27 @@
+{
+  "who": "rosamunde-ghalliverre",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Refuses to cry out: eyes shut hard, nostrils pinched, lips white and drawn in; head turned away, one hand gripping the other wrist, back slightly bent.",
+  "shows": {
+    "kind": "human woman",
+    "age": "fifty-eight",
+    "build": "tall, slender, straight-backed",
+    "hair": "silver, in a precise coil",
+    "skin": "fair olive",
+    "clothes": "pale silver-blue gown and long open overgown",
+    "carrying": "nothing",
+    "marks": "a single gold family ring"
+  },
+  "head": {
+    "x": 0.521,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/rosamunde-ghalliverre.md",
+    "sha256": "4e0d9fd7e82d94259ba392932d1a397023d73f62b3715a9b588529ad1ab57ce6"
+  },
+  "approved": true
+}

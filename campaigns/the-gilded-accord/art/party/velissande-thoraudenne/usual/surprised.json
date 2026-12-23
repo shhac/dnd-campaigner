@@ -1,0 +1,27 @@
+{
+  "who": "velissande-thoraudenne",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Eyes wide and brows high, lips parted on a breath she did not plan; head drawn back, the hand lifted off the case with fingers spread.",
+  "shows": {
+    "kind": "half-elf woman",
+    "age": "about thirty",
+    "build": "slim, upright",
+    "hair": "black, a deep wave past one cheek, gathered in a low knot",
+    "skin": "deep brown",
+    "clothes": "midnight-blue tailored leather armour with gold-stitched cuffs",
+    "carrying": "a slender rapier, a closed leather case",
+    "marks": "gently pointed ears, small gold drop earrings"
+  },
+  "head": {
+    "x": 0.466,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/velissande-thoraudenne/appearance.md",
+    "sha256": "8c9f1c06244be7e0bc036f40dea5172415c980779cc149284412209a22eb7886"
+  },
+  "approved": true
+}

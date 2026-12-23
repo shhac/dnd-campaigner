@@ -10,7 +10,7 @@
 
 ## Appearance
 
-Compact, kinetic, always in motion. Dark skin, close-cropped hair, a thin scar across his left cheekbone from a dockside fight he never bothers to explain. Dresses in Assembly working clothes — clean but deliberately unadorned, the uniform of someone who wants to look like he hasn't forgotten where he came from. The only concession to his position is a bronze pin in the shape of the Assembly's scale-and-chain emblem.
+Compact, kinetic, always in motion. Dark skin, close-cropped hair, a thin scar across his left cheekbone from a dockside fight he never bothers to explain. Dresses in Assembly working clothes, a short brown wool jacket and an iron-red neckcloth — clean but deliberately unadorned, the uniform of someone who wants to look like he hasn't forgotten where he came from. The only concession to his position is a bronze pin in the shape of the Assembly's scale-and-chain emblem.
 
 ## Personality
 

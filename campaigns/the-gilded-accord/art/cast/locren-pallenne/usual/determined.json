@@ -1,0 +1,27 @@
+{
+  "who": "locren-pallenne",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Chin up, eyes steady and suddenly memorable, brows drawn in, mouth set; shoulders squared, one hand closed over the other fist at her waist, elbows firm.",
+  "shows": {
+    "kind": "half-elf woman",
+    "age": "looks mid-forties",
+    "build": "medium height and build",
+    "hair": "brown fading to grey, pinned low",
+    "skin": "beige",
+    "clothes": "plain dusty-mauve wool dress and short shoulder cape",
+    "carrying": "nothing",
+    "marks": "scarred knuckles"
+  },
+  "head": {
+    "x": 0.498,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/locren-pallenne.md",
+    "sha256": "0cd2cd47d9f464da0df151a9abe68e9f58995d431d5da47866ad609a13a12646"
+  },
+  "approved": true
+}
