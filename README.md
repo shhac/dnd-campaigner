@@ -71,10 +71,10 @@ When your turn comes, a panel opens once you've read what led up to it:
 
 - **Say** something aloud, or quietly to people you pick.
 - **Do** something, openly or unnoticed.
-- **Try** something that might fail, and which skill you're trying it with. The Game Master decides how hard it is, and the dice decide the rest.
+- **Try** something that might fail, and which skill you're trying it with. The Game Master decides how hard it is, and the dice decide the rest, so this ends your turn.
 - **Torn**: roll for one of your character's own conflicts, when you'd rather they decided for themselves.
 
-Do as many as you like in one turn, then press **I'm done**. The arrow in the corner puts the panel away while you reread something. You have as long as you want, and the game waits. It has the same rules for you as for an AI, and tells you when something isn't allowed.
+Otherwise do as many as you like in one turn, then press **I'm done**. The arrow in the corner puts the panel away while you reread something. You have as long as you want, and the game waits. It has the same rules for you as for an AI, and tells you when something isn't allowed.
 
 You see only what your character sees while you play, and their sheet shows you everything they know, including what they'd rather keep to themselves. If you've been watching everyone, you'll know more than they do. At the end of the session you can write their journal, or leave it.
 

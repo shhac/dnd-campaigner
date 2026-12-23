@@ -8,7 +8,7 @@ import { icon, label } from './icons.js'
 const ways = {
   say: { name: 'Say', asks: p => `What ${p.name} says`, send: 'Say it' },
   act: { name: 'Do', asks: p => `What ${p.name} does, such as: ${p.name} sits down.`, send: 'Do it' },
-  try: { name: 'Try', asks: p => `What ${p.name} attempts, but not how it goes`, send: 'Try it' },
+  try: { name: 'Try', asks: p => `What ${p.name} attempts, but not how it goes. Then your turn is over.`, send: 'Try it' },
   torn: { name: 'Torn', asks: () => '', send: 'Roll for it' },
   journal: { name: 'Journal', asks: p => `What ${p.name} wants to remember of today. Nobody else reads it.`, send: 'Write it' },
   nudge: { name: 'Nudge', asks: p => `What should ${p.name} lean towards? They’ll do it in their own way.`, send: 'Nudge' },

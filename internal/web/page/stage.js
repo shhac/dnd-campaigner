@@ -120,15 +120,14 @@ export function say(l) {
 }
 
 // place puts a bubble over whoever it comes from, clear of what is at the top. A
-// journal goes to one side, so that its writer's face can be seen.
+// journal goes to one side where there's room, so that its writer's face can be seen.
 function place(box, l, who) {
-  const half = box.offsetWidth / 2, x = middle(who), journal = l.kind === 'journal'
-  const aside = (half + innerWidth * .11) * (x > innerWidth * .45 ? -1 : 1)
-  const centre = journal && innerWidth > 860 ? x + aside : x
+  const half = box.offsetWidth / 2, x = middle(who), aside = l.kind === 'journal' && innerWidth > 860
+  const centre = aside ? x + (half + innerWidth * .11) * (x > innerWidth * .45 ? -1 : 1) : x
   const left = Math.min(innerWidth - half - 20, Math.max(half + 20, centre))
   const top = left - half < $('#where').offsetWidth ? under($('#where')) : 40
   const overhead = parseFloat(getComputedStyle(who).bottom) + who.offsetHeight * 1.08 * parseFloat(who.style.getPropertyValue('--h'))
-  const bottom = journal ? innerHeight * .27 : Math.min(overhead, innerHeight - box.offsetHeight - top)
+  const bottom = aside ? innerHeight * .27 : Math.min(overhead, innerHeight - box.offsetHeight - top)
   box.style.setProperty('--bx', left + 'px')
   box.style.setProperty('--by', bottom + 'px')
   box.style.setProperty('--t', Math.max(-half + 30, Math.min(half - 80, x - left - 20)) + 'px')
