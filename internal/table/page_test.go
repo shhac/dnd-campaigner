@@ -14,6 +14,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/shhac/dnd-campaigner/internal/art"
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/web"
@@ -103,6 +104,7 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 	public, table := look(t, page.URL()+"events")
 	_, revealed := look(t, page.URL()+"events?private=true")
 	seen := map[string]bool{}
+	pages, pictures := map[string]string{}, map[string]map[string]string{}
 	for _, eyes := range table.Eyes {
 		given, through := look(t, page.URL()+"events?as="+eyes.ID)
 		for _, found := range marker.FindAllStringSubmatch(given, -1) {
@@ -111,6 +113,7 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 				t.Errorf("%s's page has %s", eyes.Name, found[1])
 			}
 		}
+		pages[eyes.Name], pictures[eyes.Name] = through.Page, map[string]string{}
 		for i, l := range through.Lines {
 			if l.N != i+1 {
 				t.Fatalf("%s's line %d is numbered %d, which says something was left out", eyes.Name, i+1, l.N)
@@ -124,6 +127,7 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 				continue
 			}
 			for _, found := range marker.FindAllStringSubmatch(fetch(t, page.URL()+"place/"+through.Page+"/"+l.Stage.Picture), -1) {
+				pictures[eyes.Name][found[1]] = l.Stage.Picture
 				seen[eyes.Name+" "+found[1]] = true
 				if !allowed(eyes.Name, found[1]) {
 					t.Errorf("%s's page has the picture %s", eyes.Name, found[1])
@@ -147,6 +151,15 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 		if !seen[want] {
 			t.Errorf("never shown: %s", want)
 		}
+	}
+	belfry := pictures["Verdakho"]["planted-belfry-night=GVTM"]
+	answer, err := http.Get(page.URL() + "place/" + pages["Ossara"] + "/" + belfry)
+	if err != nil {
+		t.Fatal(err)
+	}
+	answer.Body.Close()
+	if belfry == "" || answer.StatusCode != http.StatusNotFound {
+		t.Errorf("Ossara's page answered %s for the picture of a place she hasn't been", answer.Status)
 	}
 	for _, private := range []string{"journal", "note", "ask-", "brief-", "cue-", "why-", "summary", "file:party/ossara/sheet.md"} {
 		if strings.Contains(public, private) {
@@ -382,5 +395,37 @@ func TestTheGameWaitsToBeRead(t *testing.T) {
 		}
 	case <-time.After(10 * time.Second):
 		t.Fatal("the game never ended, though it was told not to wait")
+	}
+}
+
+func TestAPictureShowsAsSoonAsAnyoneSpeaks(t *testing.T) {
+	dir := planted(t)
+	gallery, err := art.Load(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	log := openLog(t)
+	both := []string{"verdakho", "ossara"}
+	for _, e := range []game.Event{
+		{Kind: game.Session, Who: both, SeenBy: withGM(both)},
+		{Kind: game.Arrival, Who: both, Place: "the inn", SeenBy: withGM(both)},
+		{Kind: game.Narration, Actor: game.GM, Text: "Rain.", SeenBy: withGM(both)},
+		{Kind: game.Setting, Actor: game.GM, Place: "the inn", Look: "planted-square", Light: "night", SeenBy: withGM(both)},
+		{Kind: game.Speech, Actor: "ossara", Text: "Quiet tonight.", SeenBy: withGM(both)},
+	} {
+		if _, err := log.Record(e); err != nil {
+			t.Fatal(err)
+		}
+	}
+	page, err := web.Start(web.Config{Campaign: load(t, dir), Gallery: gallery, Theme: theme(t), Scenes: 1, Events: log.Events, Finished: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer page.Close()
+	_, table := look(t, page.URL()+"events")
+	_, through := look(t, page.URL()+"events?as="+table.Eyes[0].ID)
+	last := through.Lines[len(through.Lines)-1]
+	if last.Stage == nil || last.Stage.Picture == "" {
+		t.Error("the picture waited for the next narration")
 	}
 }

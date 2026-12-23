@@ -19,8 +19,6 @@ type Place struct {
 	// Name and Called are what a Game Master would call it.
 	Name   string   `json:"name"`
 	Called []string `json:"called"`
-	// Inside is the larger place it is part of, if that has been drawn too.
-	Inside string `json:"inside,omitempty"`
 	// Lights are what it has been drawn in, the usual one first.
 	Lights []string `json:"lights"`
 	Shows  string   `json:"shows"`

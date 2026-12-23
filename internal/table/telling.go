@@ -161,9 +161,9 @@ func (t *Table) tell(to string, e game.Event) string {
 	case game.Speech:
 		return fmt.Sprintf("%s%s: “%s”", t.speaker(to, who, e), looking(e), e.Text)
 	case game.Action:
-		return t.deed(e, who) + hidden(to, e)
+		return t.deed(e, who) + looking(e) + hidden(to, e)
 	case game.Attempt:
-		return t.deed(e, who) + hidden(to, e) + " [This might fail. How it goes isn't settled yet.]"
+		return t.deed(e, who) + looking(e) + hidden(to, e) + " [This might fail. How it goes isn't settled yet.]"
 	case game.Roll:
 		return fmt.Sprintf("[Roll] %s, %s", who, e.Text)
 	case game.Ruling:
@@ -189,7 +189,7 @@ func (t *Table) tell(to string, e game.Event) string {
 	return "" // sessions and arrivals are shown by what they change
 }
 
-// looking is what someone's face showed as they spoke.
+// looking is what someone's face showed as they did it.
 func looking(e game.Event) string {
 	if e.Mood == "" {
 		return ""
@@ -267,6 +267,17 @@ func (t *Table) gmBriefing(last bool) string {
 		lines = append(lines, "This is the last scene of the session. Build it to a resting place, or a question worth coming back for.")
 	}
 	return strings.Join(lines, "\n")
+}
+
+// occupied is everywhere that anyone is, the party's places first.
+func occupied(s game.State) []string {
+	all := places(s)
+	for _, id := range slices.Sorted(maps.Keys(s.Cast)) {
+		if place := s.Cast[id].Place; !slices.Contains(all, place) {
+			all = append(all, place)
+		}
+	}
+	return all
 }
 
 func places(s game.State) []string {

@@ -12,7 +12,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--paper);outline
 #place{position:absolute;inset:-3%;z-index:-3;background:radial-gradient(120% 90% at 50% 105%,color-mix(in srgb,var(--sky) 72%,var(--paper)) 0,var(--sky) 46%,color-mix(in srgb,var(--sky) 45%,var(--ink)) 100%)}
 #place img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:arrive 1.2s}
 @keyframes arrive{from{opacity:0}}
-#ground{transition:opacity 1.2s;position:absolute;inset:0;z-index:-2;background:var(--ground);clip-path:polygon(0 calc(71% + var(--slant)*2.8%),100% calc(71% - var(--slant)*3.2%),100% 100%,0 100%)}
+#ground{transition:clip-path 1.2s;position:absolute;inset:0;z-index:-2;background:var(--ground);clip-path:polygon(0 calc(71% + var(--slant)*2.8%),100% calc(71% - var(--slant)*3.2%),100% 100%,0 100%)}
 #stage.drawn #ground{clip-path:polygon(0 calc(88% + var(--slant)*1.4%),100% calc(88% - var(--slant)*1.4%),100% 100%,0 100%)}
 #ground::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--ink) 27%,transparent 30%) 0 0/13px 13px;opacity:calc(var(--dots)*.2)}
 

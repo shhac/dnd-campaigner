@@ -11,11 +11,12 @@ import (
 type whisper struct {
 	Text string   `json:"text"`
 	To   []string `json:"to"`
+	Mood string   `json:"mood"`
 }
 
 func TestAnswer(t *testing.T) {
 	fault := errors.New("disk full at /Users/someone/games")
-	tool := NewTool("say", "", Object(Text("text", "")), func(_ context.Context, w whisper) (string, error) {
+	tool := NewTool("say", "", Object(Text("text", ""), Maybe(OneOf("mood", "", "angry", "sad"))), func(_ context.Context, w whisper) (string, error) {
 		switch w.Text {
 		case "":
 			return "", Refuse("Say something.")
@@ -29,6 +30,9 @@ func TestAnswer(t *testing.T) {
 		failed    bool
 	}{
 		{`{"text":"hi","to":["Bo"]}`, "Said to Bo", false},
+		{`{"text":"hi","mood":"sad"}`, "Said to", false},
+		{`{"text":"hi","mood":null}`, "Said to", false},
+		{`{"text":"hi","mood":"sad, and he is the killer"}`, "mood has to be one of: angry; sad", true},
 		{``, "Say something.", true},
 		{`{"text":"hi","too":["Bo"]}`, "wasn't called correctly", true},
 		{`{"text":"crash"}`, "That didn't work.", true},

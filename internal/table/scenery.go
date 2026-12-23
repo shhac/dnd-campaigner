@@ -31,7 +31,7 @@ func (t *Table) sceneryTools() []seat.Tool {
 			seat.Object(
 				seat.Text("place", "The place, by the name it has in play."),
 				seat.OneOf("picture", "The one that shows it. If none does, leave it as it is.", ids...),
-				seat.Maybe(seat.Text("light", "One of the lights that picture has."))),
+				seat.Maybe(seat.Text("light", "One of the lights that picture has. Leave out to keep the hour as it is."))),
 			gmTool(t, t.setting)),
 	}
 }
@@ -41,19 +41,15 @@ func (t *Table) setting(_ *turn, a settingArgs) (string, error) {
 	if !ok {
 		return "", seat.Refuse("There is no picture called %s.", a.Picture)
 	}
-	if strings.TrimSpace(a.Place) == "" {
-		return "", seat.Refuse("Say which place it shows.")
+	s, place := t.state(), t.samePlace(a.Place)
+	company := s.Company(place)
+	if len(company) == 0 {
+		return "", seat.Refuse("Nobody is there. People are at: %s", strings.Join(occupied(s), "; "))
 	}
-	s := t.state()
 	if a.Light != "" && !slices.Contains(p.Lights, a.Light) {
 		return "", seat.Refuse("%s has been drawn in: %s.", p.ID, strings.Join(p.Lights, ", "))
 	}
-	if a.Light == "" {
-		a.Light = s.Light
-	}
-	_, light, _ := t.Gallery.Shown(a.Place, game.Look{Picture: p.ID, Light: a.Light})
-	place := t.samePlace(a.Place)
-	return t.record(game.Event{Kind: game.Setting, Actor: game.GM, Place: place, Look: p.ID, Light: light, SeenBy: withGM(s.Company(place))}, "Shown.")
+	return t.record(game.Event{Kind: game.Setting, Actor: game.GM, Place: place, Look: p.ID, Light: a.Light, SeenBy: withGM(company)}, "Shown.")
 }
 
 // scenery tells the GM what the players see behind the people somewhere.

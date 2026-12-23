@@ -233,12 +233,7 @@ func (t *Table) move(_ *turn, a moveArgs) (string, error) {
 // doesn't leave two people in one room unable to hear each other.
 func (t *Table) samePlace(name string) string {
 	name = strings.TrimSpace(name)
-	s := t.state()
-	known := places(s)
-	for _, role := range s.Cast {
-		known = append(known, role.Place)
-	}
-	for _, known := range known {
+	for _, known := range occupied(t.state()) {
 		if strings.EqualFold(known, name) {
 			return known
 		}

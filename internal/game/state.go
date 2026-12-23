@@ -91,7 +91,8 @@ func (s *State) set(e Event) {
 	s.Settings[e.Place] = Look{Picture: e.Look, Light: e.Light}
 }
 
-// Scenery is the picture chosen for a place, if one was, and the light there.
+// Scenery is the picture chosen for a place, if one was, and the light there. The
+// hour is the same everywhere, even for those who weren't there when it was set.
 func (s State) Scenery(place string) Look {
 	look := s.Settings[place]
 	if look.Light == "" {

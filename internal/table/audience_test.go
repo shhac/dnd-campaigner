@@ -41,12 +41,13 @@ func planted(t *testing.T) string {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for id, who := range map[string]string{"planted-square": everyoneHere, "planted-belfry": "GVTM"} {
+	lights := map[string]string{"planted-square": `"day", "night"`, "planted-belfry": `"day", "night"`, "planted-attic": `"day"`}
+	for id, who := range map[string]string{"planted-square": everyoneHere, "planted-belfry": "GVTM", "planted-attic": "G"} {
 		dir := filepath.Join(to, "art", "places", id)
 		if err := os.MkdirAll(dir, 0o700); err != nil {
 			t.Fatal(err)
 		}
-		tags := fmt.Sprintf(`{"name": %q, "lights": ["day", "night"], "approved": true}`, id)
+		tags := fmt.Sprintf(`{"name": %q, "lights": [%s], "approved": true}`, id, lights[id])
 		for name, text := range map[string]string{"place.json": tags, "day.webp": "<<" + id + "-day=" + who + ">>", "night.webp": "<<" + id + "-night=" + who + ">>"} {
 			if err := os.WriteFile(filepath.Join(dir, name), []byte(text), 0o600); err != nil {
 				t.Fatal(err)
@@ -277,8 +278,21 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		}
 	}
 	for who, given := range fake.given {
-		if who != game.GM && (strings.Contains(given.String(), "planted-") || strings.Contains(given.String(), "(hurt)")) {
-			t.Errorf("%s was told which picture is shown, or how someone unseen looked", who)
+		if who != game.GM && strings.Contains(given.String(), "planted-") {
+			t.Errorf("%s was told which picture is shown", who)
+		}
+		looked := 0
+		for line := range strings.Lines(given.String()) {
+			if !strings.Contains(line, "(hurt)") {
+				continue
+			}
+			looked++
+			if found := marker.FindStringSubmatch(line); found == nil || !allowed(who, found[1]) {
+				t.Errorf("%s was told how someone unseen looked: %s", who, line)
+			}
+		}
+		if who == game.GM && looked == 0 {
+			t.Error("the GM was never told how anyone looked doing something")
 		}
 	}
 	if strings.Contains(fake.given[game.GM].String(), "you rolled") {

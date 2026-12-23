@@ -281,6 +281,8 @@ func (v *view) notice(e game.Event, shown bool) {
 		}
 	case moved || e.Kind == game.Session || e.Kind == game.Narration:
 		v.lookAround(v.As)
+	case e.Kind == game.Setting:
+		v.stage.Picture = v.backdrop(v.stage.Place) // but not who is there, which they may not have noticed
 	case v.appears(e):
 		v.stage.People = append(slices.Clone(v.stage.People), e.Actor)
 	}

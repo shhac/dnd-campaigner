@@ -22,7 +22,7 @@ export function face(p) {
 
 function figure(p) {
   const s = p.head ? { h: 1 } : shapes[pick(p.id)]
-  const art = p.head ? el('img', { src: picture(p), alt: '' }) : draw('svg', { viewBox: '0 0 200 300', preserveAspectRatio: 'xMidYMax meet' }, draw('path', { class: 'coat', d: s.d }), draw('text', { x: 100, y: 226 }, initial(p.name)))
+  const art = p.head ? el('img', { src: picture(p, moodOf(p)), alt: '' }) : draw('svg', { viewBox: '0 0 200 300', preserveAspectRatio: 'xMidYMax meet' }, draw('path', { class: 'coat', d: s.d }), draw('text', { x: 100, y: 226 }, initial(p.name)))
   const e = el('button', { className: 'who', css: { '--c': p.colour, '--h': s.h } }, el('span', { className: 'body' }, art), dots())
   e.dataset.id = p.id
   e.setAttribute('aria-label', p.name)
@@ -41,18 +41,23 @@ function cast(l) {
   return { standing: here.filter(id => standing.has(id)), rest: here.filter(id => !standing.has(id)) }
 }
 
+// ready is a picture that can be shown at once, or nothing if it can't be had.
+async function ready(src) {
+  const img = el('img', { src, alt: '' })
+  return img.decode().then(() => img, () => null)
+}
+
 // backdrop shows where they are. The last place stays until the next is ready,
 // and one fades into the other, so that nothing flashes.
 export async function backdrop() {
   const box = $('#place'), picture = world().stage.picture || ''
   if (box.dataset.picture === picture) return
   box.dataset.picture = picture
-  const next = el('img', { src: picture ? `place/${now.game.page}/${picture}` : '', alt: '' })
-  if (picture) await next.decode().catch(() => {})
+  const next = picture && (await ready(`place/${now.game.page}/${picture}`))
   if (box.dataset.picture !== picture) return // they have moved on since
-  $('#stage').classList.toggle('drawn', !!picture)
+  $('#stage').classList.toggle('drawn', !!next)
   const before = [...box.children]
-  if (picture) box.append(next)
+  if (next) box.append(next)
   setTimeout(() => before.forEach(e => e.remove()), 1300)
 }
 

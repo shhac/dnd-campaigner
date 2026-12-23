@@ -9,6 +9,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
+	"strings"
 )
 
 // Spec is everything a seat is given.
@@ -80,9 +82,31 @@ func NewTool[T any](name, description string, schema map[string]any, run func(co
 			if err := d.Decode(&arguments); err != nil {
 				return "", Refuse("%s wasn't called correctly: %v", name, err)
 			}
+			if err := offered(schema, raw); err != nil {
+				return "", err
+			}
 		}
 		return run(ctx, arguments)
 	}}
+}
+
+// offered makes sure that every choice made is one of those there were. A model
+// is shown the choices, but nothing holds it to them.
+func offered(schema map[string]any, raw json.RawMessage) error {
+	var given map[string]any
+	if err := json.Unmarshal(raw, &given); err != nil {
+		return err
+	}
+	properties, _ := schema["properties"].(map[string]any)
+	for name, value := range given {
+		property, _ := properties[name].(map[string]any)
+		choices, limited := property["enum"].([]string)
+		chosen, _ := value.(string)
+		if limited && chosen != "" && !slices.Contains(choices, chosen) {
+			return Refuse("%s has to be one of: %s", name, strings.Join(choices, "; "))
+		}
+	}
+	return nil
 }
 
 // Field is one argument of a tool.
