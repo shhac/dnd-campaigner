@@ -1,0 +1,27 @@
+{
+  "who": "verdakho",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "standing, writing in an open ledger, looking at you",
+  "shows": {
+    "kind": "human man",
+    "age": "mid-twenties",
+    "build": "average",
+    "hair": "short, black, untidy",
+    "skin": "light",
+    "clothes": "patched brown wool, a green-grey scarf, rolled linen sleeves",
+    "carrying": "a ledger of tally marks, a pencil, a belt knife, a pouch",
+    "marks": "stubble and a few old scratches"
+  },
+  "head": {
+    "x": 0.568,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/verdakho/appearance.md",
+    "sha256": "5866d158341348002c2239372476f4f2675f2ee4ffa982991726ffb5f573bdeb"
+  },
+  "approved": true
+}

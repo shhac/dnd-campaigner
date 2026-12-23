@@ -36,6 +36,10 @@ A player only ever sees those files and what happens in front of them. So a shee
 | `gm/npcs/` | the same people, as only the GM knows them |
 | `gm/locations/`, `factions/`, `items/`, `beats/` | the world in detail |
 | `gm/mechanics/` | rules of the campaign's own, where it has any |
+| `art/theme.json` | how the campaign looks in the browser: colours, lettering, how slanted and lively. Optional |
+| `art/party/{character}/usual/`, `art/cast/{name}/usual/` | pictures of people, each `.webp` with a `.json` beside it saying what it shows and which description it was drawn from. Optional |
+
+Pictures show only what the party could see for themselves, and are never shared between campaigns.
 
 Paths written inside these files are relative to the campaign folder or to `gm/`.
 

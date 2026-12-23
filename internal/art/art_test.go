@@ -1,0 +1,73 @@
+package art
+
+import (
+	"crypto/sha256"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestEveryPictureInTheRepoIsTaggedAndUpToDate(t *testing.T) {
+
+	folders, _ := filepath.Glob("../../campaigns/*")
+	if len(folders) == 0 {
+		t.Fatal("found no campaigns")
+	}
+	for _, dir := range folders {
+		if info, err := os.Stat(dir); err != nil || !info.IsDir() {
+			continue
+		}
+		g, err := Load(dir)
+		if err != nil {
+			t.Error(err)
+		}
+		for name, p := range g.pictures {
+			if want := strings.TrimPrefix(strings.TrimPrefix(name, "party/"), "cast/"); want != strings.Join([]string{p.Who, p.Look, p.Mood}, "/") {
+				t.Errorf("%s is tagged as %s, %s, %s", name, p.Who, p.Look, p.Mood)
+			}
+			text, err := fs.ReadFile(os.DirFS(dir), p.Made.From)
+			if err != nil {
+				t.Errorf("%s was drawn from a description that isn't there: %v", name, err)
+			}
+			if sum := fmt.Sprintf("%x", sha256.Sum256(text)); sum != p.Made.SHA256 {
+				t.Errorf("%s has changed since %s was drawn from it. Its sum is now %s", p.Made.From, name, sum)
+			}
+			if p.Head.X <= 0 || p.Head.X >= 1 {
+				t.Errorf("%s doesn't say where the head is", name)
+			}
+		}
+	}
+}
+
+func TestAPictureNeedsTagsAndApproval(t *testing.T) {
+	dir := t.TempDir()
+	folder := filepath.Join(dir, "art", "cast", "bo", Usual)
+	if err := os.MkdirAll(folder, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	write := func(name, text string) {
+		if err := os.WriteFile(filepath.Join(folder, name), []byte(text), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("neutral.webp", "x")
+	if _, err := Load(dir); err == nil {
+		t.Error("a picture without tags was taken")
+	}
+	write("neutral.json", `{"approved": false}`)
+	g, err := Load(dir)
+	if _, ok := g.Of("cast/bo", Usual, Neutral); ok || err != nil {
+		t.Errorf("a picture nobody approved was shown, or %v", err)
+	}
+	write("neutral.json", `{"approved": true}`)
+	g, _ = Load(dir)
+	if _, ok := g.Of("cast/bo", Usual, Neutral); !ok {
+		t.Error("an approved picture wasn't found")
+	}
+	if _, ok := g.Of("bo", Usual, Neutral); ok {
+		t.Error("somebody in the party was given the picture of somebody outside it")
+	}
+}

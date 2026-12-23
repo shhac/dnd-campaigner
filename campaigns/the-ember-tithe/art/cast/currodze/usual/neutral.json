@@ -1,0 +1,27 @@
+{
+  "who": "currodze",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "standing with one hand on the hip, a ladle in the other, unimpressed",
+  "shows": {
+    "kind": "human woman",
+    "age": "fifties",
+    "build": "broad-shouldered",
+    "hair": "close-cropped, dark streaked with grey",
+    "skin": "sun-darkened",
+    "clothes": "a stained apron under a mended olive coat",
+    "carrying": "a ladle",
+    "marks": "a long scar on the left forearm"
+  },
+  "head": {
+    "x": 0.47,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/currodze.md",
+    "sha256": "702bc27b50c53febbd631422f4ee537812cfac0d12ff2bb1b16154687156e638"
+  },
+  "approved": true
+}

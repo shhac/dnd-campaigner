@@ -1,0 +1,27 @@
+{
+  "who": "ossara",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "standing, one hand turned up as if weighing an offer, half smiling",
+  "shows": {
+    "kind": "human woman",
+    "age": "young",
+    "build": "slim",
+    "hair": "dark brown, tied up in a red scarf",
+    "skin": "light",
+    "clothes": "a worn linen shirt, a red-brown wrap, a wide belt",
+    "carrying": "a satchel and a coin purse",
+    "marks": "one hoop earring"
+  },
+  "head": {
+    "x": 0.487,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/ossara/appearance.md",
+    "sha256": "f330c3bb33b368903da0131d2212507b2331e7114ccb2e440163393314b80a8e"
+  },
+  "approved": true
+}
