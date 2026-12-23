@@ -1,0 +1,324 @@
+// Package table runs a session of play. It decides whose turn it is, rolls the
+// dice, records what happens and who witnessed it, and ends the session. The
+// models only play.
+package table
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"slices"
+	"sync"
+	"time"
+
+	"github.com/shhac/dnd-campaigner/internal/campaign"
+	"github.com/shhac/dnd-campaigner/internal/dice"
+	"github.com/shhac/dnd-campaigner/internal/game"
+	"github.com/shhac/dnd-campaigner/internal/seat"
+)
+
+const (
+	// openingPlace is where the party is until the GM moves someone.
+	openingPlace = "where the story opens"
+	// maxRounds is how many times play goes round before a scene is closed for
+	// the GM.
+	maxRounds = 6
+	// maxQuiet is how many rounds a character can go without a turn.
+	maxQuiet = 3
+	// maxTurnsEach is how often one character can go in a round, so two of them
+	// can talk without shutting out the rest.
+	maxTurnsEach = 2
+)
+
+// Config is what a session is played with.
+type Config struct {
+	Campaign *campaign.Campaign
+	Log      *game.Log
+	Settings game.Settings
+	Opener   seat.Opener
+	Roll     dice.Roller
+	GM       seat.Model
+	Player   seat.Model
+	// TurnLimit is how long one turn may take.
+	TurnLimit time.Duration
+	// Status is told what the table is doing, for the owner to watch.
+	Status func(string)
+}
+
+// Table is one session under way.
+type Table struct {
+	Config
+
+	chairs map[string]*chair
+	// quiet counts the rounds since each character's last turn, and rounds
+	// those since the scene began. Both start afresh when a game is continued.
+	quiet  map[string]int
+	rounds int
+
+	// mu guards turn: tool calls arrive on another goroutine while the table
+	// waits for the model to finish.
+	mu   sync.Mutex
+	turn *turn
+}
+
+// turn is the one now being taken.
+type turn struct {
+	who     string
+	closing bool // the session is over: only private records are open
+
+	acted       bool
+	said, did   int
+	tried       bool
+	handed      []string // characters the GM handed over to
+	sceneClosed bool
+	failure     error // a fault of the table's own, such as a full disk
+}
+
+// New prepares a table.
+func New(c Config) *Table {
+	if c.Status == nil {
+		c.Status = func(string) {}
+	}
+	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}}
+}
+
+// Play runs the session until it ends or ctx is cancelled. A cancelled session
+// can be picked up where it stopped.
+func (t *Table) Play(ctx context.Context) error {
+	defer t.leave()
+	if err := t.begin(); err != nil {
+		return err
+	}
+	if err := t.sit(ctx); err != nil {
+		return err
+	}
+	for {
+		next, err := t.gmTurn(ctx)
+		if err != nil {
+			return err
+		}
+		if t.finished() {
+			return t.end(ctx)
+		}
+		if err := t.round(ctx, next); err != nil {
+			return err
+		}
+	}
+}
+
+func (t *Table) state() game.State { return game.Replay(t.Log.Events()) }
+
+func (t *Table) finished() bool { return t.state().Beats >= t.Settings.Beats }
+
+// begin opens a session, unless the last one was cut short.
+func (t *Table) begin() error {
+	s := t.state()
+	if s.Open {
+		return nil
+	}
+	present := s.Present()
+	if len(present) == 0 {
+		present = t.Campaign.Starting
+	}
+	if _, err := t.Log.Record(game.Event{Kind: game.Session, Who: present, SeenBy: withGM(present)}); err != nil {
+		return err
+	}
+	if len(s.Places) > 0 {
+		return nil
+	}
+	_, err := t.Log.Record(game.Event{Kind: game.Arrival, Who: present, Place: openingPlace, SeenBy: withGM(present)})
+	return err
+}
+
+// gmTurn gives the GM a turn and returns who goes next.
+func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
+	last := t.rounds >= maxRounds
+	done, err := t.take(ctx, &turn{who: game.GM}, t.gmBriefing(last), gmReminder)
+	if err != nil {
+		return nil, err
+	}
+	if done.sceneClosed {
+		t.rounds = 0
+	}
+	if last && !done.sceneClosed {
+		if err := t.closeScene(ctx); err != nil {
+			return nil, err
+		}
+	}
+	t.rounds++
+	if len(done.handed) > 0 {
+		return done.handed, nil
+	}
+	return t.quietest(), nil
+}
+
+// closeScene ends a scene that has run its length. The last one of a session
+// gets a final word from the GM, so it doesn't stop mid-breath.
+func (t *Table) closeScene(ctx context.Context) error {
+	t.rounds = 0
+	if t.state().Beats+1 >= t.Settings.Beats {
+		if _, err := t.take(ctx, &turn{who: game.GM}, lastWord, ""); err != nil {
+			return err
+		}
+	}
+	if t.finished() {
+		return nil
+	}
+	_, err := t.Log.Record(game.Event{Kind: game.Beat, Actor: game.GM, Text: "The scene ran its length.", SeenBy: []string{game.GM}})
+	return err
+}
+
+func (t *Table) quietest() []string {
+	present := t.state().Present()
+	if len(present) == 0 {
+		return nil
+	}
+	return []string{slices.MaxFunc(present, func(a, b string) int { return t.quiet[a] - t.quiet[b] })}
+}
+
+// round gives each named character a turn, then anyone they spoke to, and
+// anyone who has been left out too long.
+func (t *Table) round(ctx context.Context, queue []string) error {
+	for _, id := range t.state().Present() {
+		if t.quiet[id]++; t.quiet[id] > maxQuiet && !slices.Contains(queue, id) {
+			queue = append(queue, id)
+		}
+	}
+	turns := map[string]int{}
+	for len(queue) > 0 {
+		id := queue[0]
+		queue = queue[1:]
+		turns[id]++
+		t.quiet[id] = 0
+		before := len(t.Log.Events())
+		if _, err := t.take(ctx, &turn{who: id}, playerBriefing, playerReminder); err != nil {
+			return err
+		}
+		for _, spokenTo := range t.addressed(t.Log.Events()[before:]) {
+			if turns[spokenTo] < maxTurnsEach && !slices.Contains(queue, spokenTo) {
+				queue = append(queue, spokenTo)
+			}
+		}
+	}
+	return nil
+}
+
+// addressed is every character who heard someone in the party speak to them.
+func (t *Table) addressed(events []game.Event) []string {
+	var found []string
+	for _, e := range events {
+		if e.Kind != game.Speech || e.Actor == game.GM {
+			continue
+		}
+		for _, id := range e.SeenBy {
+			c, ok := t.Campaign.Character(id)
+			if !ok || id == e.Actor || slices.Contains(found, id) {
+				continue
+			}
+			if len(e.To) > 0 || c.Mentioned(e.Text) {
+				found = append(found, id)
+			}
+		}
+	}
+	return found
+}
+
+// end lets everyone write their private record, then closes the session.
+func (t *Table) end(ctx context.Context) error {
+	present := t.state().Present()
+	for _, id := range append(present, game.GM) {
+		asks, reminder := journalPrompt, "Write it with journal."
+		if id == game.GM {
+			asks, reminder = notePrompt, "Write it with note."
+		}
+		if _, err := t.take(ctx, &turn{who: id, closing: true}, asks, reminder); err != nil {
+			return err
+		}
+	}
+	_, err := t.Log.Record(game.Event{Kind: game.Session, Closed: true, SeenBy: withGM(present)})
+	return err
+}
+
+// take gives someone a turn. One that does nothing gets a single reminder.
+func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*turn, error) {
+	t.Status(t.name(now.who) + " is thinking")
+	if err := t.ask(ctx, now, ask); err != nil {
+		return now, err
+	}
+	if reminder != "" && !t.served(now) {
+		if err := t.ask(ctx, now, reminder); err != nil {
+			return now, err
+		}
+	}
+	return now, nil
+}
+
+// served is whether a turn did what it was for: any act from a player, and a
+// hand-over from the GM unless there is nothing left to hand over.
+func (t *Table) served(n *turn) bool {
+	if n.who == game.GM && !n.closing {
+		return len(n.handed) > 0 || t.finished()
+	}
+	return n.acted
+}
+
+// ask sends one message, and tries once more with a new session if the first
+// one broke. A turn that had already done something isn't repeated, because what
+// it did is on the record.
+func (t *Table) ask(ctx context.Context, now *turn, text string) error {
+	err := t.send(ctx, now, text)
+	if err == nil {
+		return nil
+	}
+	t.stand(now.who)
+	if ctx.Err() != nil {
+		return ctx.Err()
+	}
+	if now.failure != nil {
+		return now.failure
+	}
+	t.Status(fmt.Sprintf("%s's session stopped (%v), so it is starting again", t.name(now.who), err))
+	if now.acted {
+		return nil
+	}
+	if err := t.send(ctx, now, text); err != nil {
+		return fmt.Errorf("%s's session stopped twice. The game is saved, so you can continue it later: %w", t.name(now.who), err)
+	}
+	return nil
+}
+
+func (t *Table) send(ctx context.Context, now *turn, text string) error {
+	c, err := t.chair(ctx, now.who)
+	if err != nil {
+		return err
+	}
+	t.setTurn(now)
+	limited, cancel := context.WithTimeout(ctx, t.TurnLimit)
+	defer cancel()
+	err = c.turn(limited, text)
+	t.setTurn(nil)
+	return errors.Join(now.failure, err)
+}
+
+func (t *Table) setTurn(now *turn) {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	t.turn = now
+}
+
+func (t *Table) name(id string) string {
+	if c, ok := t.Campaign.Character(id); ok {
+		return c.Name
+	}
+	return "The Game Master"
+}
+
+func (t *Table) names(ids []string) []string {
+	all := make([]string, 0, len(ids))
+	for _, id := range ids {
+		all = append(all, t.name(id))
+	}
+	return all
+}
+
+func withGM(ids []string) []string { return append([]string{game.GM}, ids...) }

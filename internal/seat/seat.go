@@ -1,0 +1,134 @@
+// Package seat gives each person at the table a sealed AI session: one that
+// holds the instructions, context and tools it was opened with, and has no other
+// way to learn anything.
+package seat
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+)
+
+// Spec is everything a seat is given.
+type Spec struct {
+	Model        Model
+	Instructions string
+	// Context is what the seat should know so far. It is asked for when a
+	// conversation begins, and again if the engine compacts it.
+	Context func() (string, error)
+	Tools   []Tool
+}
+
+// Seat is one open session.
+type Seat interface {
+	// Turn sends text and waits until the model has finished with it.
+	Turn(ctx context.Context, text string) error
+	Close()
+}
+
+// Opener opens seats.
+type Opener interface {
+	Open(ctx context.Context, spec Spec) (Seat, error)
+}
+
+// Tool is one thing a seat can do.
+type Tool struct {
+	Name, Description string
+	Schema            map[string]any
+	Run               func(context.Context, json.RawMessage) (string, error)
+}
+
+// Refusal is an error whose words are safe for the seat that caused it to read.
+type Refusal string
+
+func (r Refusal) Error() string { return string(r) }
+
+// Refuse makes a Refusal.
+func Refuse(format string, args ...any) error { return Refusal(fmt.Sprintf(format, args...)) }
+
+// Answer is what a seat sees after a call. Any error that isn't a Refusal is
+// replaced, since its text was written for the owner.
+func (t Tool) Answer(ctx context.Context, arguments json.RawMessage) (text string, failed bool) {
+	text, err := t.Run(ctx, arguments)
+	if err == nil {
+		return text, false
+	}
+	if refusal, ok := errors.AsType[Refusal](err); ok {
+		return string(refusal), true
+	}
+	return "That didn't work. Try again, or do something else.", true
+}
+
+// NewTool makes a tool whose arguments decode into T. An argument T doesn't have
+// is refused: ignoring a misplaced "to" would turn a whisper into a broadcast.
+func NewTool[T any](name, description string, schema map[string]any, run func(context.Context, T) (string, error)) Tool {
+	return Tool{Name: name, Description: description, Schema: schema, Run: func(ctx context.Context, raw json.RawMessage) (string, error) {
+		var arguments T
+		if len(bytes.TrimSpace(raw)) > 0 {
+			d := json.NewDecoder(bytes.NewReader(raw))
+			d.DisallowUnknownFields()
+			if err := d.Decode(&arguments); err != nil {
+				return "", Refuse("%s wasn't called correctly: %v", name, err)
+			}
+		}
+		return run(ctx, arguments)
+	}}
+}
+
+// Field is one argument of a tool.
+type Field struct {
+	Name     string
+	Type     map[string]any
+	Optional bool
+}
+
+// Object is the schema of a tool that takes these arguments and no others.
+func Object(fields ...Field) map[string]any {
+	properties, required := map[string]any{}, []string{}
+	for _, f := range fields {
+		properties[f.Name] = f.Type
+		if !f.Optional {
+			required = append(required, f.Name)
+		}
+	}
+	return map[string]any{"type": "object", "properties": properties, "required": required, "additionalProperties": false}
+}
+
+func text(kind, about string) map[string]any {
+	return map[string]any{"type": kind, "description": about}
+}
+
+// Text is a required piece of text.
+func Text(name, about string) Field { return Field{Name: name, Type: text("string", about)} }
+
+// Number is a required whole number.
+func Number(name, about string) Field { return Field{Name: name, Type: text("integer", about)} }
+
+// Flag is a required yes or no.
+func Flag(name, about string) Field { return Field{Name: name, Type: text("boolean", about)} }
+
+// OneOf is a required choice from a list.
+func OneOf(name, about string, choices ...string) Field {
+	t := text("string", about)
+	t["enum"] = choices
+	return Field{Name: name, Type: t}
+}
+
+// List is a required list of text.
+func List(name, about string) Field {
+	t := text("array", about)
+	t["items"] = map[string]any{"type": "string"}
+	return Field{Name: name, Type: t}
+}
+
+// Each is a required list of objects.
+func Each(name, about string, fields ...Field) Field {
+	t := text("array", about)
+	t["items"] = Object(fields...)
+	return Field{Name: name, Type: t}
+}
+
+// Maybe makes a field optional.
+func Maybe(f Field) Field { f.Optional = true; return f }

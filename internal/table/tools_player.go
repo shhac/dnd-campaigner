@@ -1,0 +1,168 @@
+package table
+
+import (
+	"fmt"
+	"slices"
+	"strings"
+
+	"github.com/shhac/dnd-campaigner/internal/campaign"
+	"github.com/shhac/dnd-campaigner/internal/dice"
+	"github.com/shhac/dnd-campaigner/internal/game"
+	"github.com/shhac/dnd-campaigner/internal/seat"
+)
+
+// A turn is a moment at the table, not a chapter.
+const (
+	maxSaid = 3
+	maxDid  = 3
+)
+
+const waiting = seat.Refusal("The Game Master has to settle what you just tried. End your turn here.")
+
+type (
+	sayArgs struct {
+		Text string   `json:"text"`
+		To   []string `json:"to"`
+	}
+	actArgs struct {
+		Text   string `json:"text"`
+		Hidden bool   `json:"hidden"`
+	}
+	tryArgs struct {
+		Skill  string `json:"skill"`
+		Doing  string `json:"doing"`
+		Hidden bool   `json:"hidden"`
+	}
+	tornArgs struct {
+		Over string `json:"over"`
+	}
+	textArgs struct {
+		Text string `json:"text"`
+	}
+	noArgs struct{}
+)
+
+func (t *Table) playerTools(id string) []seat.Tool {
+	character, _ := t.Campaign.Character(id)
+	var conflicts []string
+	for _, c := range character.Sheet.Conflicts {
+		conflicts = append(conflicts, c.When)
+	}
+	hidden := seat.Maybe(seat.Flag("hidden", "true if nobody else should notice. The Game Master always knows."))
+	return []seat.Tool{
+		seat.NewTool("say", "Say something aloud, in your character's voice. Everyone with you hears it.",
+			seat.Object(
+				seat.Text("text", "Only the words spoken, without quotation marks."),
+				seat.Maybe(seat.List("to", "Names, to say it quietly so that only they hear. Leave out to speak normally."))),
+			during(t, id, false, func(now *turn, a sayArgs) (string, error) { return t.say(now, id, a) })),
+		seat.NewTool("act", "Do something that can't fail. One or two sentences, third person, present tense.",
+			seat.Object(seat.Text("text", "What your character does."), hidden),
+			during(t, id, false, func(now *turn, a actArgs) (string, error) { return t.act(now, id, a) })),
+		seat.NewTool("try", "Attempt something that might fail. The Game Master settles how it goes, so end your turn afterwards.",
+			seat.Object(
+				seat.Text("skill", "The skill, ability, saving throw or tool that fits best: "+campaign.Checks()+"."),
+				seat.Text("doing", "What you are attempting and how, never how it turns out."), hidden),
+			during(t, id, false, func(now *turn, a tryArgs) (string, error) { return t.try(now, id, a) })),
+		seat.NewTool("torn", "Roll privately when you honestly can't decide. Nobody else learns that you rolled.",
+			seat.Object(seat.OneOf("over", "Which of your inner conflicts this is.", conflicts...)),
+			during(t, id, true, func(_ *turn, a tornArgs) (string, error) {
+				row, ok := character.Sheet.Conflict(a.Over)
+				if !ok {
+					return "", seat.Refuse("That isn't on your sheet. Choose from: %s", strings.Join(conflicts, "; "))
+				}
+				return t.settleConflict(id, row)
+			})),
+		seat.NewTool("journal", "Write in your private journal. Nobody else ever reads it, the Game Master included.",
+			seat.Object(seat.Text("text", "What you want to remember.")),
+			during(t, id, true, func(_ *turn, a textArgs) (string, error) {
+				if err := needs(a.Text); err != nil {
+					return "", err
+				}
+				return t.record(game.Event{Kind: game.Journal, Actor: id, Text: a.Text, SeenBy: []string{id}}, "Written.")
+			})),
+		seat.NewTool("pass", "Let the moment go by.", seat.Object(),
+			during(t, id, false, func(*turn, noArgs) (string, error) { return "End your turn here.", nil })),
+	}
+}
+
+func needs(text string) error {
+	if strings.TrimSpace(text) == "" {
+		return seat.Refuse("There was nothing in it.")
+	}
+	return nil
+}
+
+func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
+	if err := needs(a.Text); err != nil {
+		return "", err
+	}
+	if now.tried {
+		return "", waiting
+	}
+	if now.said == maxSaid {
+		return "", seat.Refuse("That's plenty for one turn. Let someone answer.")
+	}
+	now.said++
+	return t.record(game.Event{Kind: game.Speech, Actor: id, Text: a.Text, To: a.To, SeenBy: t.hears(id, a.To)}, "Said.")
+}
+
+// hears is who catches something said. Naming someone who isn't there simply
+// reaches nobody: refusing would tell the speaker who is and isn't in earshot.
+func (t *Table) hears(id string, to []string) []string {
+	beside := t.state().Beside(id)
+	if len(to) == 0 {
+		return withGM(beside)
+	}
+	heard := []string{game.GM, id}
+	for _, name := range to {
+		c, ok := t.Campaign.Resolve(name)
+		if ok && slices.Contains(beside, c.ID) && !slices.Contains(heard, c.ID) {
+			heard = append(heard, c.ID)
+		}
+	}
+	return heard
+}
+
+func (t *Table) sees(id string, hidden bool) []string {
+	if hidden {
+		return []string{game.GM, id}
+	}
+	return withGM(t.state().Beside(id))
+}
+
+func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
+	if err := needs(a.Text); err != nil {
+		return "", err
+	}
+	if now.tried {
+		return "", waiting
+	}
+	if now.did == maxDid {
+		return "", seat.Refuse("That's plenty for one turn. Let the moment land.")
+	}
+	now.did++
+	return t.record(game.Event{Kind: game.Action, Actor: id, Text: a.Text, SeenBy: t.sees(id, a.Hidden)}, "Done.")
+}
+
+func (t *Table) try(now *turn, id string, a tryArgs) (string, error) {
+	if err := needs(a.Doing); err != nil {
+		return "", err
+	}
+	if now.tried {
+		return "", waiting
+	}
+	character, _ := t.Campaign.Character(id)
+	if _, err := character.Sheet.Modifier(a.Skill); err != nil {
+		return "", seat.Refuse("%v", err)
+	}
+	now.tried = true
+	return t.record(game.Event{Kind: game.Attempt, Actor: id, Text: fmt.Sprintf("%s (%s)", a.Doing, a.Skill), SeenBy: t.sees(id, a.Hidden)},
+		"The Game Master will settle it. End your turn here.")
+}
+
+// settleConflict rolls on one of a character's own rows. Only they learn of it.
+func (t *Table) settleConflict(id string, row campaign.Conflict) (string, error) {
+	rolled := t.Roll.D20(0, dice.Normal)
+	outcome := fmt.Sprintf("%s: you rolled %d, so %s.", row.When, rolled.Total, row.For(rolled.Total))
+	return t.record(game.Event{Kind: game.Inner, Actor: id, Text: outcome, Roll: &rolled, SeenBy: []string{id}}, outcome)
+}

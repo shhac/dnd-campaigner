@@ -1,0 +1,205 @@
+package table
+
+import (
+	"context"
+	"errors"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/shhac/dnd-campaigner/internal/game"
+)
+
+func closing(told string) bool { return strings.Contains(told, "The session is over") }
+
+func TestASessionEndsEvenIfNobodyDoesAnything(t *testing.T) {
+	fake := newFake(t, func(string, int, string, call) error { return nil })
+	log := openLog(t)
+	if err := ember(t, log, 3, fake).Play(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	s := game.Replay(log.Events())
+	if s.Open || s.Beats != 3 {
+		t.Errorf("open %v after %d beats", s.Open, s.Beats)
+	}
+	if fake.turns[game.GM] > 60 {
+		t.Errorf("the GM was asked %d times", fake.turns[game.GM])
+	}
+	for _, name := range []string{"Verdakho", "Drakkenne", "Lasinne", "Ossara"} {
+		if fake.turns[name] < 4 {
+			t.Errorf("%s was only asked %d times", name, fake.turns[name])
+		}
+	}
+}
+
+func TestTheGMMustSettleWhatPlayersTry(t *testing.T) {
+	var refusals []string
+	fake := newFake(t, func(who string, turn int, told string, use call) error {
+		if closing(told) {
+			return nil
+		}
+		if who == "Lasinne" {
+			use("try", m{"skill": "medicine", "doing": "Binds the wound."})
+			refusals = append(refusals, use("say", m{"text": "It worked!"}))
+			return nil
+		}
+		if who == game.GM {
+			if turn == 2 {
+				refusals = append(refusals, use("hand_over", handTo("Ossara")), use("end_beat", m{"summary": "Done."}))
+				use("check", m{"who": "Lasinne", "skill": "medicine", "dc": 12, "why": "blood"})
+			}
+			use("end_beat", m{"summary": "Done."})
+			use("hand_over", handTo("Lasinne"))
+			refusals = append(refusals, use("narrate", m{"text": "And another thing."}))
+		}
+		return nil
+	})
+	log := openLog(t)
+	if err := ember(t, log, 1, fake).Play(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	want := []string{"has to settle", "still waiting to hear", "still waiting to hear", "handed over"}
+	for _, w := range want {
+		if !slices.ContainsFunc(refusals, func(r string) bool { return strings.Contains(r, w) }) {
+			t.Errorf("nothing was refused with %q: %q", w, refusals)
+		}
+	}
+	if count(log, game.Beat) != 1 || len(game.Replay(log.Events()).Pending) != 0 {
+		t.Errorf("%d beats", count(log, game.Beat))
+	}
+}
+
+func TestADecisionComesWithAPrivateRoll(t *testing.T) {
+	var told string
+	fake := newFake(t, func(who string, turn int, news string, use call) error {
+		if who == game.GM && !closing(news) {
+			use("hand_over", m{"turns": []m{hand("Ossara", true)}})
+		}
+		if who == "Ossara" && turn == 1 {
+			told = news
+			use("pass", m{})
+		}
+		return nil
+	})
+	log := openLog(t)
+	table := ember(t, log, 1, fake)
+	table.Roll = func(int) int { return 2 }
+	if err := table.Play(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(told, "you rolled 2, so objects") {
+		t.Errorf("Ossara was told: %s", told)
+	}
+}
+
+func TestBeingSpokenToEarnsAReply(t *testing.T) {
+	var order []string
+	fake := newFake(t, func(who string, turn int, told string, use call) error {
+		if closing(told) {
+			return nil
+		}
+		if who == game.GM {
+			use("hand_over", handTo("Drakkenne"))
+			return nil
+		}
+		order = append(order, who)
+		other := map[string]string{"Drakkenne": "Lasinne", "Lasinne": "Drakkenne"}[who]
+		use("say", m{"text": "And you, " + other + "?"})
+		return nil
+	})
+	if err := ember(t, openLog(t), 1, fake).Play(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	// Each speaks twice, and then the round is over however much they still have to say.
+	if want := []string{"Drakkenne", "Lasinne", "Drakkenne", "Lasinne", "Drakkenne"}; !slices.Equal(order[:5], want) {
+		t.Errorf("%v", order)
+	}
+}
+
+func TestABrokenSessionStartsAgainFromTheLog(t *testing.T) {
+	broken := map[string]bool{}
+	fake := newFake(t, nil)
+	fake.play = func(who string, _ int, told string, use call) error {
+		if closing(told) {
+			return nil
+		}
+		if who == game.GM {
+			use("hand_over", handTo("Ossara", "Lasinne"))
+			return nil
+		}
+		// Ossara breaks before acting and Lasinne after.
+		if who == "Lasinne" {
+			use("act", m{"text": "Lights a lamp."})
+		}
+		if !broken[who] {
+			broken[who] = true
+			return errors.New("the engine fell over")
+		}
+		use("act", m{"text": "Counts the money."})
+		return nil
+	}
+	log := openLog(t)
+	if err := ember(t, log, 1, fake).Play(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	if fake.opened["Ossara"] != 2 || fake.opened["Lasinne"] != 2 {
+		t.Errorf("opened %v", fake.opened)
+	}
+	var first []string
+	for _, e := range log.Events() {
+		if e.Kind == game.Action && len(first) < 2 {
+			first = append(first, e.Actor+" "+e.Text)
+		}
+	}
+	if want := []string{"ossara Counts the money.", "lasinne Lights a lamp."}; !slices.Equal(first, want) {
+		t.Errorf("%v", first)
+	}
+}
+
+func TestASessionThatKeepsBreakingStopsWithTheGameSaved(t *testing.T) {
+	fake := newFake(t, func(string, int, string, call) error { return errors.New("signed out") })
+	log := openLog(t)
+	err := ember(t, log, 1, fake).Play(t.Context())
+	if err == nil || !strings.Contains(err.Error(), "The game is saved") || !strings.Contains(err.Error(), "signed out") {
+		t.Errorf("%v", err)
+	}
+	if !game.Replay(log.Events()).Open {
+		t.Error("the session should still be open to continue")
+	}
+}
+
+func TestStoppingAndContinuingIsOneSession(t *testing.T) {
+	ctx, stop := context.WithCancel(t.Context())
+	play := func(who string, _ int, told string, use call) error {
+		if who == game.GM && !closing(told) {
+			use("hand_over", handTo("Ossara"))
+			return nil
+		}
+		use("act", m{"text": "Waits."})
+		stop()
+		return ctx.Err()
+	}
+	log := openLog(t)
+	if err := ember(t, log, 1, newFake(t, play)).Play(ctx); !errors.Is(err, context.Canceled) {
+		t.Fatal(err)
+	}
+	quiet := newFake(t, func(string, int, string, call) error { return nil })
+	if err := ember(t, log, 1, quiet).Play(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	s := game.Replay(log.Events())
+	if s.Sessions != 1 || s.Open {
+		t.Errorf("%d sessions, open %v", s.Sessions, s.Open)
+	}
+	if !strings.Contains(quiet.given["Ossara"].String(), "You: Waits.") {
+		t.Error("Ossara forgot what they did before the stop")
+	}
+}
+
+func TestLongHistoryKeepsTheNewestEvents(t *testing.T) {
+	story := []string{"first", strings.Repeat("x", maxHistory-4), "last"}
+	got := recent(story)
+	if strings.Contains(got, "first") || !strings.Contains(got, "last") || !strings.Contains(got, "Earlier events are left out") {
+		t.Errorf("%.80s", got)
+	}
+}

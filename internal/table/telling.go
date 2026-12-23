@@ -1,0 +1,235 @@
+package table
+
+import (
+	"fmt"
+	"slices"
+	"strings"
+
+	"github.com/shhac/dnd-campaigner/internal/campaign"
+	"github.com/shhac/dnd-campaigner/internal/game"
+)
+
+// maxHistory is how much of the story a new or compacted conversation is given
+// word for word. Older events are left out, oldest first.
+const maxHistory = 120_000
+
+const (
+	playerBriefing = "It's your turn. What do you do?"
+	playerReminder = "Nobody heard that: only your tools reach the table. Use say, act or try, or pass."
+	gmReminder     = "The table is waiting. Text outside your tools reaches nobody. Settle anything still open, then hand_over to someone."
+	lastWord       = "This is the last scene of the session and it has run its length. Narrate one closing image, then use end_beat."
+	journalPrompt  = "The session is over. Write one journal entry, as your character would write it tonight, in the past tense: what mattered, what you think of the others now, and what you're keeping to yourself. It is private, and it is what you'll remember next time."
+	notePrompt     = "The session is over. Write one note to yourself for next time: where things stand, threads left open, what the people you play intend, and anything you promised or set up."
+)
+
+// playerContext is what one player's conversation starts from: the files their
+// character may read, who they have met, and what they witnessed.
+func (t *Table) playerContext(id string, upTo int) string {
+	events := t.Log.Events()[:upTo]
+	docs := t.Campaign.ForPlayer(id)
+	for _, other := range met(events, id) {
+		docs = append(docs, t.Campaign.Appearance(other))
+	}
+	return t.context(id, docs, events)
+}
+
+func (t *Table) gmContext(upTo int) string {
+	events := t.Log.Events()[:upTo]
+	docs := t.Campaign.ForGM(game.Replay(events).Present(), t.Settings.Act)
+	index := campaign.Doc{Path: "Files you can open with read", Text: "- " + strings.Join(t.Campaign.GMFiles(t.Settings.Act), "\n- ")}
+	return t.context(game.GM, append(docs, index), events)
+}
+
+func (t *Table) context(id string, docs []campaign.Doc, events []game.Event) string {
+	var parts []string
+	for _, d := range docs {
+		parts = append(parts, t.document(id, d))
+	}
+	var records, story []string
+	for _, e := range game.Witnessed(events, id) {
+		line := t.tell(id, e)
+		switch {
+		case line == "":
+		case e.Kind == game.Journal || e.Kind == game.Note || e.Kind == game.Beat:
+			records = append(records, line)
+		default:
+			story = append(story, line)
+		}
+	}
+	if len(records) > 0 {
+		parts = append(parts, "<your-own-record>\n"+strings.Join(records, "\n\n")+"\n</your-own-record>")
+	}
+	if len(story) > 0 {
+		parts = append(parts, "<the-story-so-far>\n"+recent(story)+"\n</the-story-so-far>")
+	}
+	return strings.Join(parts, "\n\n")
+}
+
+// document labels a file by what it is. The GM needs paths, because files refer
+// to each other by them; a player's are only a description.
+func (t *Table) document(id string, d campaign.Doc) string {
+	label := d.Path
+	if id != game.GM {
+		label = playerLabel(d.Path)
+	}
+	return fmt.Sprintf("<document name=%q>\n%s\n</document>", label, d.Text)
+}
+
+func playerLabel(path string) string {
+	switch {
+	case strings.HasSuffix(path, "/sheet.md"):
+		return "your character sheet"
+	case strings.HasSuffix(path, "/appearance.md"):
+		return "someone you have met"
+	}
+	return "what everyone knows"
+}
+
+func recent(story []string) string {
+	size, from := 0, len(story)
+	for from > 0 && size+len(story[from-1]) <= maxHistory {
+		from--
+		size += len(story[from])
+	}
+	text := strings.Join(story[from:], "\n\n")
+	if from == 0 {
+		return text
+	}
+	return "(Earlier events are left out. Your own record is what you have of them.)\n\n" + text
+}
+
+// met is everyone a character has shared a place with, except themselves.
+func met(events []game.Event, id string) []string {
+	var known []string
+	for i, e := range events {
+		if e.Kind != game.Arrival && e.Kind != game.Move {
+			continue
+		}
+		for _, other := range game.Replay(events[:i+1]).Beside(id) {
+			if other != id && !slices.Contains(known, other) {
+				known = append(known, other)
+			}
+		}
+	}
+	return known
+}
+
+// news is what someone has witnessed since they last heard.
+func (t *Table) news(id string, since int) string {
+	events := t.Log.Events()
+	var parts []string
+	for _, e := range game.Witnessed(events[since:], id) {
+		if line := t.tell(id, e); line != "" {
+			parts = append(parts, line)
+		}
+	}
+	if id == game.GM {
+		return strings.Join(parts, "\n\n")
+	}
+	before := met(events[:since], id)
+	for _, other := range met(events, id) {
+		if !slices.Contains(before, other) {
+			parts = append(parts, t.document(id, t.Campaign.Appearance(other)))
+		}
+	}
+	return strings.Join(parts, "\n\n")
+}
+
+// tell puts one event into words for someone who witnessed it.
+func (t *Table) tell(to string, e game.Event) string {
+	who := t.name(e.Actor)
+	if e.Actor == to {
+		who = "You"
+	}
+	switch e.Kind {
+	case game.Narration:
+		return e.Text
+	case game.Speech:
+		return fmt.Sprintf("%s: “%s”", t.speaker(to, who, e), e.Text)
+	case game.Action:
+		return fmt.Sprintf("%s: %s", who+hidden(to, e), e.Text)
+	case game.Attempt:
+		return fmt.Sprintf("%s, trying something that might fail: %s", who+hidden(to, e), e.Text)
+	case game.Roll:
+		return fmt.Sprintf("[Roll] %s, %s", who, e.Text)
+	case game.Ruling:
+		return "[Your ruling] " + e.Text
+	case game.Prompt:
+		if to == game.GM {
+			return fmt.Sprintf("[You asked %s] %s", strings.Join(t.names(e.Who), ", "), e.Text)
+		}
+		return "[The Game Master asks you] " + e.Text
+	case game.Inner:
+		return "[Private roll, known only to you] " + e.Text
+	case game.Journal, game.Note, game.Beat:
+		return e.Text
+	case game.Move:
+		return "[" + e.Text + "]"
+	}
+	return "" // sessions and arrivals are shown by what they change
+}
+
+func (t *Table) speaker(to, who string, e game.Event) string {
+	if e.Voice != "" {
+		who = e.Voice
+	}
+	if len(e.To) == 0 {
+		return who
+	}
+	if to == game.GM || to == e.Actor {
+		return fmt.Sprintf("%s, quietly, to %s", who, strings.Join(e.To, " and "))
+	}
+	return who + ", quietly, to " + strings.Join(append([]string{"you"}, t.names(t.others(e, to))...), " and ")
+}
+
+// others is every character besides the speaker and the listener who heard.
+func (t *Table) others(e game.Event, listener string) []string {
+	return slices.DeleteFunc(slices.Clone(e.SeenBy), func(id string) bool {
+		return id == game.GM || id == e.Actor || id == listener
+	})
+}
+
+func hidden(to string, e game.Event) string {
+	if len(e.SeenBy) > 2 || (to != game.GM && to != e.Actor) {
+		return ""
+	}
+	return " (nobody else sees this)"
+}
+
+// gmBriefing is what the GM needs to run the next moment.
+func (t *Table) gmBriefing(last bool) string {
+	s := t.state()
+	lines := []string{"[The table]", fmt.Sprintf("Scene %d of %d this session.", s.Beats+1, t.Settings.Beats)}
+	for _, place := range places(s) {
+		lines = append(lines, fmt.Sprintf("At %q: %s.", place, strings.Join(t.names(s.At(place)), ", ")))
+	}
+	var quiet []string
+	for _, id := range s.Present() {
+		if t.quiet[id] > 1 {
+			quiet = append(quiet, t.name(id))
+		}
+	}
+	if len(quiet) > 0 {
+		lines = append(lines, "Quiet for a while: "+strings.Join(quiet, ", ")+".")
+	}
+	for _, a := range s.Pending {
+		lines = append(lines, fmt.Sprintf("Waiting for you to settle: %s, %s", t.name(a.Actor), a.Text))
+	}
+	switch {
+	case last:
+		lines = append(lines, "This scene has run long. Bring it to a close this turn with end_beat.")
+	case s.Beats+1 >= t.Settings.Beats:
+		lines = append(lines, "This is the last scene of the session. Build it to a resting place, or a question worth coming back for.")
+	}
+	return strings.Join(lines, "\n")
+}
+
+func places(s game.State) []string {
+	var all []string
+	for _, id := range s.Present() {
+		if !slices.Contains(all, s.Places[id]) {
+			all = append(all, s.Places[id])
+		}
+	}
+	return all
+}

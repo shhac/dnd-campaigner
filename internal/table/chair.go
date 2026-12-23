@@ -1,0 +1,109 @@
+package table
+
+import (
+	"context"
+	"strings"
+	"sync"
+
+	"github.com/shhac/dnd-campaigner/internal/game"
+	"github.com/shhac/dnd-campaigner/internal/seat"
+)
+
+// chair is a seat with somebody in it, and how much of the game its
+// conversation has been told.
+type chair struct {
+	id    string
+	table *Table
+	seat  seat.Seat
+	told  int // the last event this conversation has had
+}
+
+// sit opens the first seats side by side, since each one takes a few seconds.
+func (t *Table) sit(ctx context.Context) error {
+	t.Status("Opening a sealed session for everyone")
+	ids := withGM(t.state().Present())
+	chairs, errs := make([]*chair, len(ids)), make([]error, len(ids))
+	var wait sync.WaitGroup
+	for i, id := range ids {
+		wait.Go(func() { chairs[i], errs[i] = t.open(ctx, id) })
+	}
+	wait.Wait()
+	var failed error
+	for i, c := range chairs {
+		if errs[i] != nil {
+			failed = errs[i]
+			continue
+		}
+		t.chairs[c.id] = c
+	}
+	return failed
+}
+
+func (t *Table) chair(ctx context.Context, id string) (*chair, error) {
+	if c, ok := t.chairs[id]; ok {
+		return c, nil
+	}
+	c, err := t.open(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	t.chairs[id] = c
+	return c, nil
+}
+
+func (t *Table) open(ctx context.Context, id string) (*chair, error) {
+	c := &chair{id: id, table: t, told: len(t.Log.Events())}
+	s, err := t.Opener.Open(ctx, t.spec(c))
+	if err != nil {
+		return nil, err
+	}
+	c.seat = s
+	return c, nil
+}
+
+// spec is all that one seat is ever given, beyond the events it is told of.
+func (t *Table) spec(c *chair) seat.Spec {
+	data := promptData{Title: t.Campaign.Title, Name: t.name(c.id), FadeToBlack: t.Settings.FadeToBlack}
+	if c.id == game.GM {
+		return seat.Spec{Model: t.GM, Instructions: prompt("gm.md", data), Tools: t.gmTools(),
+			Context: func() (string, error) { return t.gmContext(c.told), nil }}
+	}
+	return seat.Spec{Model: t.Player, Instructions: prompt("player.md", data), Tools: t.playerTools(c.id),
+		Context: func() (string, error) { return t.playerContext(c.id, c.told), nil }}
+}
+
+// Specs is what a GM's seat and a player's would be opened with before anything
+// has happened, for checking that the installed engines keep them sealed.
+func (t *Table) Specs() map[string]seat.Spec {
+	empty := func() (string, error) { return "", nil }
+	gm, player := t.spec(&chair{id: game.GM}), t.spec(&chair{id: t.Campaign.Starting[0]})
+	gm.Context, player.Context = empty, empty
+	return map[string]seat.Spec{"the Game Master": gm, "a player": player}
+}
+
+// turn tells the seat what it has witnessed since it last heard, then asks.
+// What it does in the turn is already in its conversation, so that counts as
+// told too.
+func (c *chair) turn(ctx context.Context, ask string) error {
+	parts := []string{c.table.news(c.id, c.told), ask}
+	message := strings.TrimSpace(strings.Join(parts, "\n\n"))
+	err := c.seat.Turn(ctx, message)
+	c.told = len(c.table.Log.Events())
+	return err
+}
+
+// stand closes one seat. It opens again from the log when it is next needed.
+func (t *Table) stand(id string) {
+	c, ok := t.chairs[id]
+	if !ok {
+		return
+	}
+	delete(t.chairs, id)
+	c.seat.Close()
+}
+
+func (t *Table) leave() {
+	for id := range t.chairs {
+		t.stand(id)
+	}
+}
