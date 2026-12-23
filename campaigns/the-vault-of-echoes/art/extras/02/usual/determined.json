@@ -1,0 +1,25 @@
+{
+  "who": "02",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Back straightened as far as it goes, jaw stuck out, one eye narrowed, basket jammed on her hip, a bony finger raised.",
+  "shows": {
+    "kind": "human woman",
+    "age": "old",
+    "build": "tiny, wiry, bent",
+    "hair": "white, in many fine tight braids, under a shawl",
+    "skin": "deep brown, wrinkled",
+    "clothes": "a long full petrol blue-teal cotton dress, a white cotton shawl over her head",
+    "carrying": "a shallow woven basket of flatbreads",
+    "marks": "a missing tooth"
+  },
+  "head": {
+    "x": 0.511,
+    "top": 0.025
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

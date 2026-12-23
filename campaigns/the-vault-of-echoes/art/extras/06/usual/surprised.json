@@ -1,0 +1,25 @@
+{
+  "who": "06",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Brows flown up his bald head, mouth a small O in the beard, the three cups wobbling in a leaning tower.",
+  "shows": {
+    "kind": "halfling man",
+    "age": "old",
+    "build": "very short, thin",
+    "hair": "bald on top, white tufts, long pointed white beard",
+    "skin": "light copper, age-freckled",
+    "clothes": "a long shirt in wide cream-and-black stripes, an open black waistcoat, a white cloth on one shoulder",
+    "carrying": "a tall copper kettle and three glass cups",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.52,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

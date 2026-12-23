@@ -1,0 +1,25 @@
+{
+  "who": "12",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Snorting with laughter, eyes shut under the mop of hair, chin hooked over the bolts, big front teeth showing.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "lanky, long-necked",
+    "hair": "a heavy mop of curly black, wisp of a moustache",
+    "skin": "medium warm brown",
+    "clothes": "a too-short deep ochre shirt, faded grey trousers, a stained grey waist apron",
+    "carrying": "three rolled bolts of cream cloth",
+    "marks": "sticking-out ears; fingers stained brown-orange"
+  },
+  "head": {
+    "x": 0.524,
+    "top": 0.103
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

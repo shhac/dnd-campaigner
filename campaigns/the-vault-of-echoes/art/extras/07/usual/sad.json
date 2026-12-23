@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Head tilted, tears on her lashes, lower lip trembling, looking down at the flowers and holding the tray in both arms.",
+  "shows": {
+    "kind": "half-elf woman",
+    "age": "young",
+    "build": "slender, rounded",
+    "hair": "very long, loose, wavy dark brown, tied with jasmine",
+    "skin": "light golden brown",
+    "clothes": "a wide hot-magenta skirt and blouse, a cream cotton drape over one shoulder",
+    "carrying": "a cane tray of marigolds and jasmine",
+    "marks": "gently pointed ears; a tiny nose stud"
+  },
+  "head": {
+    "x": 0.572,
+    "top": 0.055
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

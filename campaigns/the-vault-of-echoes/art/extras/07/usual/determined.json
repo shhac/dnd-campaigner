@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Hair tossed back, lips firm, bright steady eyes, the drape tucked tight at her waist, tray braced on her hip, free hand a fist.",
+  "shows": {
+    "kind": "half-elf woman",
+    "age": "young",
+    "build": "slender, rounded",
+    "hair": "very long, loose, wavy dark brown, tied with jasmine",
+    "skin": "light golden brown",
+    "clothes": "a wide hot-magenta skirt and blouse, a cream cotton drape over one shoulder",
+    "carrying": "a cane tray of marigolds and jasmine",
+    "marks": "gently pointed ears; a tiny nose stud"
+  },
+  "head": {
+    "x": 0.52,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

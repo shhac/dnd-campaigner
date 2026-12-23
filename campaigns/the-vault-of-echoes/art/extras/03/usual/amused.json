@@ -1,0 +1,25 @@
+{
+  "who": "03",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "A huge salesman's laugh, teeth gleaming, one eye winking, the fan of scrolls fluttering under his chin.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "average height, trim",
+    "hair": "black, oiled flat, side parting, pencil-thin moustache",
+    "skin": "olive tan",
+    "clothes": "a short bright azure jacket with pointed lapels, white shirt, black sash, narrow white trousers",
+    "carrying": "blank scrolls, a pen, a flat black case",
+    "marks": "a cleft chin"
+  },
+  "head": {
+    "x": 0.66,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

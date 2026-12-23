@@ -1,0 +1,25 @@
+{
+  "who": "01",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "feet wide, steadying a sack on his shoulder",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "huge, thick-necked",
+    "hair": "shaved head, short full black beard",
+    "skin": "very dark",
+    "clothes": "a tangerine-orange tunic with a rope belt, a white lungi tucked up at the knee, a ring of orange cloth on his head",
+    "carrying": "a jute sack on his shoulder",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.44,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

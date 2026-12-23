@@ -1,0 +1,25 @@
+{
+  "who": "10",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "stooping on a rolled umbrella, small book in hand",
+  "shows": {
+    "kind": "human man",
+    "age": "old",
+    "build": "tall, frail, stooped",
+    "hair": "white under a flat round brown cap, square white beard along the jaw",
+    "skin": "light wheat brown",
+    "clothes": "a deep chocolate-brown wool shawl wrapped from neck to knee, a white veshti",
+    "carrying": "a rolled black umbrella and a small book",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.585,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

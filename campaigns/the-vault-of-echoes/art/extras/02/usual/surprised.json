@@ -1,0 +1,25 @@
+{
+  "who": "02",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Both white eyebrows up, mouth a round gappy hole, the flatbread dropping from her open fingers, shawl slipping back.",
+  "shows": {
+    "kind": "human woman",
+    "age": "old",
+    "build": "tiny, wiry, bent",
+    "hair": "white, in many fine tight braids, under a shawl",
+    "skin": "deep brown, wrinkled",
+    "clothes": "a long full petrol blue-teal cotton dress, a white cotton shawl over her head",
+    "carrying": "a shallow woven basket of flatbreads",
+    "marks": "a missing tooth"
+  },
+  "head": {
+    "x": 0.546,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

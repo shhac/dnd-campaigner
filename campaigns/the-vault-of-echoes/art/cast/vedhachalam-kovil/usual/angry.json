@@ -1,0 +1,27 @@
+{
+  "who": "vedhachalam-kovil",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "White eyebrows crashed down over glaring eyes, jowls quivering, mouth open in a bark, the stick gripped in one fist and lifted a hand's breadth off the ground.",
+  "shows": {
+    "kind": "human man",
+    "age": "seventy-one",
+    "build": "big, broad, heavy",
+    "hair": "thin, white, combed flat, thick white moustache",
+    "skin": "rich dark brown",
+    "clothes": "a long pale silver-blue silk shirt and wrapped veshti, a very broad matching shawl with a midnight-blue edge",
+    "carrying": "a black walking stick with a plain silver knob",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.471,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/vedhachalam-kovil.md",
+    "sha256": "097bc456aa2354f8192aebda133742f872949fb48f52dbf978fd58d714d14ac5"
+  },
+  "approved": true
+}

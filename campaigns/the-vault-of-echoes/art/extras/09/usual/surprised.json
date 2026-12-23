@@ -1,0 +1,25 @@
+{
+  "who": "09",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Headwrap tilted, eyes and mouth perfectly round, both arms hugging the pot, ladle sticking up at an angle.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "large, full-figured",
+    "hair": "greying black curls under a tall headwrap",
+    "skin": "rich warm brown",
+    "clothes": "a loose pale-peach cotton dress and tall matching headwrap, a short unbleached apron",
+    "carrying": "a wooden ladle and a small black clay pot",
+    "marks": "dimples"
+  },
+  "head": {
+    "x": 0.4,
+    "top": 0.041
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

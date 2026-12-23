@@ -1,0 +1,25 @@
+{
+  "who": "12",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Bolts sliding in three directions, knees knocking, mouth wide, eyes white all round, hands grabbing.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "lanky, long-necked",
+    "hair": "a heavy mop of curly black, wisp of a moustache",
+    "skin": "medium warm brown",
+    "clothes": "a too-short deep ochre shirt, faded grey trousers, a stained grey waist apron",
+    "carrying": "three rolled bolts of cream cloth",
+    "marks": "sticking-out ears; fingers stained brown-orange"
+  },
+  "head": {
+    "x": 0.494,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

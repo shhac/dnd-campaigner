@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Heavy lids shot open at last, brows arched, lips apart, her free hand raised with spread fingers, the book slipping down her side.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "slim, long-limbed",
+    "hair": "black flat cornrows meeting in a small bun",
+    "skin": "dark cool brown",
+    "clothes": "a long, close-fitting, high-necked black coat-dress with small ivory buttons and a narrow ivory sash",
+    "carrying": "a thin ivory account book",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.477,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

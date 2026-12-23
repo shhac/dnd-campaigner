@@ -1,0 +1,25 @@
+{
+  "who": "09",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Brows puckered, plump lips pushed to one side, dabbing her forehead with the back of her wrist, ladle drooping, eyes on the door.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "large, full-figured",
+    "hair": "greying black curls under a tall headwrap",
+    "skin": "rich warm brown",
+    "clothes": "a loose pale-peach cotton dress and tall matching headwrap, a short unbleached apron",
+    "carrying": "a wooden ladle and a small black clay pot",
+    "marks": "dimples"
+  },
+  "head": {
+    "x": 0.445,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

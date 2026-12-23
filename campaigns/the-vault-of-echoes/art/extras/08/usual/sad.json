@@ -1,0 +1,25 @@
+{
+  "who": "08",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Hat off and held against his stomach, straggling hair over his cheeks, long face longer, eyes on the ground.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "long-limbed, stringy",
+    "hair": "straggling grey-black, to the shoulders, grey stubble",
+    "skin": "weathered reddish brown",
+    "clothes": "a baggy brownish-olive smock, rolled dark trousers, a very wide palm-leaf hat",
+    "carrying": "a short paddle and a coil of rope",
+    "marks": "a missing front tooth"
+  },
+  "head": {
+    "x": 0.542,
+    "top": 0.04
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

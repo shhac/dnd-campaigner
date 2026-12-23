@@ -1,0 +1,25 @@
+{
+  "who": "01",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Nostrils wide, jaw set in the beard, eyes straight ahead, the sack hitched high and tight, free fist planted on his belt.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "huge, thick-necked",
+    "hair": "shaved head, short full black beard",
+    "skin": "very dark",
+    "clothes": "a tangerine-orange tunic with a rope belt, a white lungi tucked up at the knee, a ring of orange cloth on his head",
+    "carrying": "a jute sack on his shoulder",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.459,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

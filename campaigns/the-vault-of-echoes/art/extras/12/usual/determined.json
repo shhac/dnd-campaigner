@@ -1,0 +1,25 @@
+{
+  "who": "12",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Hair pushed back off his forehead for once, brows level, lips tight, Adam's apple high, bolts swung up onto one shoulder.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "lanky, long-necked",
+    "hair": "a heavy mop of curly black, wisp of a moustache",
+    "skin": "medium warm brown",
+    "clothes": "a too-short deep ochre shirt, faded grey trousers, a stained grey waist apron",
+    "carrying": "three rolled bolts of cream cloth",
+    "marks": "sticking-out ears; fingers stained brown-orange"
+  },
+  "head": {
+    "x": 0.539,
+    "top": 0.041
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

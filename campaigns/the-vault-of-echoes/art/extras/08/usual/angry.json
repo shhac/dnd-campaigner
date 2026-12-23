@@ -1,0 +1,25 @@
+{
+  "who": "08",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Hat pushed back, pale eyes wide and hard, jaw jutting, the paddle gripped across his chest in both hands.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "long-limbed, stringy",
+    "hair": "straggling grey-black, to the shoulders, grey stubble",
+    "skin": "weathered reddish brown",
+    "clothes": "a baggy brownish-olive smock, rolled dark trousers, a very wide palm-leaf hat",
+    "carrying": "a short paddle and a coil of rope",
+    "marks": "a missing front tooth"
+  },
+  "head": {
+    "x": 0.479,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

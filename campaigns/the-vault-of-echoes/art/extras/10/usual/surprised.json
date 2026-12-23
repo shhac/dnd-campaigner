@@ -1,0 +1,25 @@
+{
+  "who": "10",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Neck shot up to its full height, drooping eyelids gone, mouth fallen open, shawl slipping off one shoulder.",
+  "shows": {
+    "kind": "human man",
+    "age": "old",
+    "build": "tall, frail, stooped",
+    "hair": "white under a flat round brown cap, square white beard along the jaw",
+    "skin": "light wheat brown",
+    "clothes": "a deep chocolate-brown wool shawl wrapped from neck to knee, a white veshti",
+    "carrying": "a rolled black umbrella and a small book",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.572,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

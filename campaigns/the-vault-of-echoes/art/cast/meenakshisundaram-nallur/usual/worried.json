@@ -1,0 +1,27 @@
+{
+  "who": "meenakshisundaram-nallur",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Gnawing his lower lip, brows knotted upward, eyes flicking to one side, turning the prism over and over in both hands at his chest.",
+  "shows": {
+    "kind": "human man",
+    "age": "fifty-eight",
+    "build": "small, slight, round-shouldered",
+    "hair": "wild iron-grey halo round a bald crown, small grey goatee",
+    "skin": "golden brown",
+    "clothes": "a stiff bell-shaped coat of pale opal-lilac silk in broad pleats, white trousers",
+    "carrying": "a small clear glass prism",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.46,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/meenakshisundaram-nallur.md",
+    "sha256": "639534be4b4c2a692527e7c851be0d6b0edf36981319009e468276ea7da1d28e"
+  },
+  "approved": true
+}
