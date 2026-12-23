@@ -51,7 +51,7 @@ func check(cmd *cobra.Command, id string) (problems []string, summary string) {
 	if err != nil {
 		return []string{err.Error()}, ""
 	}
-	return c.Problems(), fmt.Sprintf("%d characters, %d of them there at the start", len(c.Party), len(c.Starting))
+	return c.Problems(), fmt.Sprintf("characters: %d, there at the start: %d", len(c.Party), len(c.Starting))
 }
 
 func doctorCommand() *cobra.Command {

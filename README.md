@@ -37,7 +37,7 @@ bin/campaigner new character the-last-ferry
 bin/campaigner check
 ```
 
-Each is a conversation with a designer that asks, proposes, then writes the files. A second reader, given only the players' pages, looks for spoilers in a new campaign. Nothing reaches `campaigns/` until the files pass the checks and you say yes.
+Each is a conversation with a designer that asks, proposes, then writes the files. A second reader, given only the pages players see, looks for spoilers. Nothing reaches `campaigns/` until the files pass the checks and you say yes.
 
 [campaigns/](campaigns/README.md) has the campaigns, and explains how they're laid out. Mind the spoilers.
 
