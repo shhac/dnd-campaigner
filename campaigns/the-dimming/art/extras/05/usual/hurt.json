@@ -1,0 +1,25 @@
+{
+  "who": "05",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Hunched and grimacing with one eye shut, chin pulled down into his collar, one hand clapped to the side of his head, baton hanging.",
+  "shows": {
+    "kind": "Vel'ashi man",
+    "age": "young",
+    "build": "stocky, short",
+    "hair": "white-blond, shaved sides, tied in a stub on top",
+    "skin": "mid-blue with faint darker bands",
+    "clothes": "a boxy caramel-tan quilted jacket edged in deep amber",
+    "carrying": "a short wooden baton, a small lamp at his belt",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.514,
+    "top": 0.047
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

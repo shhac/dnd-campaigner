@@ -1,0 +1,25 @@
+{
+  "who": "08",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "A snort and a crooked half-smile, eyes rolled up, head dropped to one side, steel fingers covering her brow.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "small, wiry, strong-armed",
+    "hair": "glossy black bob, one side shaved",
+    "skin": "light golden",
+    "clothes": "a cropped turquoise work jacket with a big collar, black vest, very wide charcoal trousers",
+    "carrying": "a big spanner",
+    "marks": "a jointed steel left hand"
+  },
+  "head": {
+    "x": 0.553,
+    "top": 0.053
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

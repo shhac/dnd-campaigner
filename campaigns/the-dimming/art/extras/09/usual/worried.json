@@ -1,0 +1,25 @@
+{
+  "who": "09",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Rubbing one of the roots with his thumb and frowning at it, lips parted, brow puckered up in the middle, long neck bent.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "very tall, gangling, thin",
+    "hair": "shaggy light brown with gold streaks, scruffy beard",
+    "skin": "tan with a faint olive-green cast",
+    "clothes": "a long sleeveless pale primrose-yellow tunic, wide straw sun hat",
+    "carrying": "a shallow basket of purple roots",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.6,
+    "top": 0.058
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,0 +1,25 @@
+{
+  "who": "09",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Hard to do and he does it badly: ears red, brows knotted, lips pushed out, hat shoved back, basket put on one hip and a bony finger raised.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "very tall, gangling, thin",
+    "hair": "shaggy light brown with gold streaks, scruffy beard",
+    "skin": "tan with a faint olive-green cast",
+    "clothes": "a long sleeveless pale primrose-yellow tunic, wide straw sun hat",
+    "carrying": "a shallow basket of purple roots",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.525,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

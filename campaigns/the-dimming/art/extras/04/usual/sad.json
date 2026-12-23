@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "The whole bright front goes out: lids lowered, dark lips loose, cheeks heavy, both hands sunk in front of her inside the great sleeves, balance hanging still.",
+  "shows": {
+    "kind": "Vel'ashi woman",
+    "age": "middle-aged",
+    "build": "plump, wide-hipped, short",
+    "hair": "coppery violet, in two coils over her ears",
+    "skin": "warm mauve",
+    "clothes": "a wide raspberry-pink robe with huge bell sleeves, wooden beads",
+    "carrying": "a small brass hand-balance",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.519,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

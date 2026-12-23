@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Dimples and a rich chuckle, gold eyes sly, one bell sleeve lifted to half cover her mouth, the pans of the balance jingling.",
+  "shows": {
+    "kind": "Vel'ashi woman",
+    "age": "middle-aged",
+    "build": "plump, wide-hipped, short",
+    "hair": "coppery violet, in two coils over her ears",
+    "skin": "warm mauve",
+    "clothes": "a wide raspberry-pink robe with huge bell sleeves, wooden beads",
+    "carrying": "a small brass hand-balance",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.508,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

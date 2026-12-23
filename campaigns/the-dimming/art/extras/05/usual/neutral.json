@@ -1,0 +1,25 @@
+{
+  "who": "05",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "stiffly upright, short baton held level in both hands",
+  "shows": {
+    "kind": "Vel'ashi man",
+    "age": "young",
+    "build": "stocky, short",
+    "hair": "white-blond, shaved sides, tied in a stub on top",
+    "skin": "mid-blue with faint darker bands",
+    "clothes": "a boxy caramel-tan quilted jacket edged in deep amber",
+    "carrying": "a short wooden baton, a small lamp at his belt",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.513,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

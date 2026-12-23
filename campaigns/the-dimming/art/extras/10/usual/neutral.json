@@ -1,0 +1,25 @@
+{
+  "who": "10",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "feet apart, helmet under one arm, hand at her belt",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "tall, heavy-boned, powerful",
+    "hair": "thick black with a white streak at one temple, in a long plait over one shoulder",
+    "skin": "warm nut-brown",
+    "clothes": "a long flared cornflower-blue padded coat with dark buckles and shoulder guards",
+    "carrying": "a dark helmet, a truncheon at her belt",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.488,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

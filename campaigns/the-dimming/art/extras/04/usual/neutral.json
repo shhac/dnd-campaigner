@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "small brass balance held up, other palm open",
+  "shows": {
+    "kind": "Vel'ashi woman",
+    "age": "middle-aged",
+    "build": "plump, wide-hipped, short",
+    "hair": "coppery violet, in two coils over her ears",
+    "skin": "warm mauve",
+    "clothes": "a wide raspberry-pink robe with huge bell sleeves, wooden beads",
+    "carrying": "a small brass hand-balance",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.507,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

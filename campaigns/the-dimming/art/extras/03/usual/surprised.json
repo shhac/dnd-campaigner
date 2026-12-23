@@ -1,0 +1,25 @@
+{
+  "who": "03",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Rocked back on his heels, sleepy eyes wide open, mouth dropped, halter unlooped and swinging from one hand, the other hand up before his chest.",
+  "shows": {
+    "kind": "Vel'ashi man",
+    "age": "grown",
+    "build": "sinewy, long-limbed, tall for his people",
+    "hair": "silvery blue, cropped to a brush",
+    "skin": "deep blue-grey",
+    "clothes": "a shaggy cream fleece overcoat, sleeveless, over brown",
+    "carrying": "a looped rope halter, a flat hat on his back",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.515,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,0 +1,25 @@
+{
+  "who": "08",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "spanner on her shoulder, steel thumb hooked in a loop",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "small, wiry, strong-armed",
+    "hair": "glossy black bob, one side shaved",
+    "skin": "light golden",
+    "clothes": "a cropped turquoise work jacket with a big collar, black vest, very wide charcoal trousers",
+    "carrying": "a big spanner",
+    "marks": "a jointed steel left hand"
+  },
+  "head": {
+    "x": 0.532,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

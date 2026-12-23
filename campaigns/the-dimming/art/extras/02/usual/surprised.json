@@ -1,0 +1,25 @@
+{
+  "who": "02",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Up on her toes, eyebrows high, mouth open in a gasp, pale blue flashing over her cheeks, the parcel tossed up and just out of her hands.",
+  "shows": {
+    "kind": "Vel'ashi woman",
+    "age": "young",
+    "build": "slender, short, long-legged",
+    "hair": "iridescent blue-black, in two high looped plaits",
+    "skin": "slate blue",
+    "clothes": "a short tangerine-orange triangular poncho over a slate tunic and leggings",
+    "carrying": "a small wrapped parcel, a tall basket on her back",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.483,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

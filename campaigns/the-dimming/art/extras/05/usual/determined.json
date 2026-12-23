@@ -1,0 +1,25 @@
+{
+  "who": "05",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "One deep breath held in his chest, brows level, jaw hard, baton raised slantwise before him, feet braced wide: nobody is getting by.",
+  "shows": {
+    "kind": "Vel'ashi man",
+    "age": "young",
+    "build": "stocky, short",
+    "hair": "white-blond, shaved sides, tied in a stub on top",
+    "skin": "mid-blue with faint darker bands",
+    "clothes": "a boxy caramel-tan quilted jacket edged in deep amber",
+    "carrying": "a short wooden baton, a small lamp at his belt",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.507,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,0 +1,25 @@
+{
+  "who": "03",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Broad fleece shoulders sagging, hat pulled round and held over his stomach with the halter, eyes on the ground, wide mouth pulled down at the ends.",
+  "shows": {
+    "kind": "Vel'ashi man",
+    "age": "grown",
+    "build": "sinewy, long-limbed, tall for his people",
+    "hair": "silvery blue, cropped to a brush",
+    "skin": "deep blue-grey",
+    "clothes": "a shaggy cream fleece overcoat, sleeveless, over brown",
+    "carrying": "a looped rope halter, a flat hat on his back",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.422,
+    "top": 0.045
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

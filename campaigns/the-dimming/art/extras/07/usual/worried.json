@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Tasting from the tip of the spoon and not liking it: brow furrowed, one eye half shut, mouth twisted under the moustache, pot held close.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "stout, big-bellied, thick-armed",
+    "hair": "bald, with a big curled greying moustache",
+    "skin": "very dark, ebony",
+    "clothes": "a roomy tomato-red shirt, cream half-apron and neck kerchief",
+    "carrying": "an iron pot and a wooden spoon",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.492,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

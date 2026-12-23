@@ -1,0 +1,25 @@
+{
+  "who": "11",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Reading lens clapped to one hugely magnified blue eye, eyebrows flying up, beard dropped open, books sliding from under his arm.",
+  "shows": {
+    "kind": "human man",
+    "age": "old",
+    "build": "thin, stooping, long-legged",
+    "hair": "white ring round a bare crown, full square white beard, wild eyebrows",
+    "skin": "fair, pink, age-spotted",
+    "clothes": "a knee-length charcoal knitted coat with a shawl collar, cream waistcoat and neckcloth",
+    "carrying": "a cane and two thick books",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.351,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

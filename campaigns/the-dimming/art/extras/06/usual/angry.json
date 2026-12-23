@@ -1,0 +1,25 @@
+{
+  "who": "06",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Copper eyes snapping, lips sucked in, little chin stuck out, shaking the spindle at you like a wooden spoon, thread trailing.",
+  "shows": {
+    "kind": "Vel'ashi woman",
+    "age": "old",
+    "build": "tiny, round-backed",
+    "hair": "pearl white, in a thin plait wound round her head",
+    "skin": "ashy lilac-grey, deeply wrinkled",
+    "clothes": "an enormous coral-pink knitted shawl over a long slate skirt",
+    "carrying": "a wooden spindle with cream yarn",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.526,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

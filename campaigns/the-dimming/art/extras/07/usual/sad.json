@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Moustache drooping, big face gone soft, looking down into the pot, the spoon sunk in it, wiping one eye with the corner of his kerchief.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "stout, big-bellied, thick-armed",
+    "hair": "bald, with a big curled greying moustache",
+    "skin": "very dark, ebony",
+    "clothes": "a roomy tomato-red shirt, cream half-apron and neck kerchief",
+    "carrying": "an iron pot and a wooden spoon",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.514,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

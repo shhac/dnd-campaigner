@@ -1,0 +1,25 @@
+{
+  "who": "02",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Strap yanked tight, lips pressed, eyes fixed on the road ahead, shoulders forward, parcel locked against her ribs like something already promised.",
+  "shows": {
+    "kind": "Vel'ashi woman",
+    "age": "young",
+    "build": "slender, short, long-legged",
+    "hair": "iridescent blue-black, in two high looped plaits",
+    "skin": "slate blue",
+    "clothes": "a short tangerine-orange triangular poncho over a slate tunic and leggings",
+    "carrying": "a small wrapped parcel, a tall basket on her back",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.566,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

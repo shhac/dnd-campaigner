@@ -1,0 +1,25 @@
+{
+  "who": "11",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Straightens inch by inch until he is tall, beard forward, eyes clear, cane held by the middle like a rolled-up order, books firm on his hip.",
+  "shows": {
+    "kind": "human man",
+    "age": "old",
+    "build": "thin, stooping, long-legged",
+    "hair": "white ring round a bare crown, full square white beard, wild eyebrows",
+    "skin": "fair, pink, age-spotted",
+    "clothes": "a knee-length charcoal knitted coat with a shawl collar, cream waistcoat and neckcloth",
+    "carrying": "a cane and two thick books",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.465,
+    "top": 0.027
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

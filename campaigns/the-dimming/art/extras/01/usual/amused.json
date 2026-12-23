@@ -1,0 +1,25 @@
+{
+  "who": "01",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "A wheezing, soundless laugh: lids squeezed into creases, gums showing, shoulders bobbing, the pestle wagging gently beside his cheek.",
+  "shows": {
+    "kind": "Vel'ashi man",
+    "age": "old",
+    "build": "frail, thin, short",
+    "hair": "thin, translucent white, combed back from a bare forehead",
+    "skin": "pale violet, finely creased",
+    "clothes": "a long straight pale lilac gown with a linen bib",
+    "carrying": "a stone mortar and pestle",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.421,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

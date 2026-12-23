@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Kerchief pulled tight, lips pushed out, thick forearm flexed, spoon tucked in his apron string and the pot gripped in both hands.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "stout, big-bellied, thick-armed",
+    "hair": "bald, with a big curled greying moustache",
+    "skin": "very dark, ebony",
+    "clothes": "a roomy tomato-red shirt, cream half-apron and neck kerchief",
+    "carrying": "an iron pot and a wooden spoon",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.502,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

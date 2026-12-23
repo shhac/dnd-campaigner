@@ -1,0 +1,25 @@
+{
+  "who": "05",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Fighting a laugh and losing: lips clamped, cheeks bulging, eyes watering, shoulders jerking, the baton pressed to his belt.",
+  "shows": {
+    "kind": "Vel'ashi man",
+    "age": "young",
+    "build": "stocky, short",
+    "hair": "white-blond, shaved sides, tied in a stub on top",
+    "skin": "mid-blue with faint darker bands",
+    "clothes": "a boxy caramel-tan quilted jacket edged in deep amber",
+    "carrying": "a short wooden baton, a small lamp at his belt",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.536,
+    "top": 0.049
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

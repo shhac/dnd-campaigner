@@ -1,0 +1,25 @@
+{
+  "who": "12",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Knees bent and whole body drawn back, ears flat, pupils and mouth both wide, one hand spread before her, gloves dropped.",
+  "shows": {
+    "kind": "human woman",
+    "age": "young",
+    "build": "small, neat, supple",
+    "hair": "silver-blonde, in a short thick ponytail",
+    "skin": "chalk pale with a grey cast",
+    "clothes": "a narrow high-necked aubergine-purple caving suit, black harness",
+    "carrying": "thick dark gloves",
+    "marks": "very large pale eyes that shine; dark round goggles on her forehead"
+  },
+  "head": {
+    "x": 0.361,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}
