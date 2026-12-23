@@ -1,0 +1,27 @@
+{
+  "who": "fikru",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Ears drooping sideways, eyes enormous and darting, lower lip caught between his teeth; shoulders up round his neck, both hands winding the wire far too tight against his chest.",
+  "shows": {
+    "kind": "goblin man",
+    "age": "mid-thirties",
+    "build": "very small, skinny",
+    "hair": "black tufts, singed, wispy side-whiskers",
+    "skin": "dull grey-olive",
+    "clothes": "a sunflower-yellow workshop smock under battered scale mail tied with copper wire",
+    "carrying": "a light crossbow, tinker's tools, a small clockwork spider on his shoulder",
+    "marks": "very large ears"
+  },
+  "head": {
+    "x": 0.56,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/fikru/appearance.md",
+    "sha256": "596e282d5cad1620d89a4302636ef995b3bda97834e165a8168624636645b9e4"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "murugan-velan",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "A verdict, not a shout: brows drawn down hard, eyes boring straight at you, mouth clamped, nostrils wide; the staff gripped so tightly that it tilts forward, the other hand a fist at his sash.",
+  "shows": {
+    "kind": "human man",
+    "age": "forty-eight",
+    "build": "broad-shouldered, soldierly",
+    "hair": "iron grey, close-cropped, trimmed beard",
+    "skin": "dark brown",
+    "clothes": "a long, spotless deep-blue uniform coat with silver embroidery and a silver-grey sash",
+    "carrying": "a polished ironwood staff inlaid with pale crystal",
+    "marks": "silver embroidery that glows faintly"
+  },
+  "head": {
+    "x": 0.506,
+    "top": 0.04
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/murugan-velan.md",
+    "sha256": "ac83109bf9788fa5d3c49a942682a9c9d3313bdafc4c145ae4739f6f4c6717d9"
+  },
+  "approved": true
+}

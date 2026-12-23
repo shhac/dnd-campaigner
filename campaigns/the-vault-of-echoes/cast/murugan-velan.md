@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A broad-shouldered man with a military bearing that never relaxes, even off duty. Dark skin, close-cropped grey hair, and a neatly trimmed beard. He wears the Echoguard's deep blue uniform with silver ward-sigils embroidered at the collar and cuffs — rank markers that glow faintly in response to nearby magical activity. His staff of office is always within reach, a polished length of ironwood inlaid with echo-crystal that serves as both weapon and ward-focus.
+A broad-shouldered man with a military bearing that never relaxes, even off duty. Dark skin, close-cropped grey hair, and a neatly trimmed beard. He wears the Echoguard's deep blue uniform, a long coat buttoned to the throat over a silver-grey sash, with silver ward-sigils embroidered at the collar and cuffs — rank markers that glow faintly in response to nearby magical activity. His staff of office is always within reach, a polished length of ironwood inlaid with echo-crystal that serves as both weapon and ward-focus.
 
 ## Personality
 

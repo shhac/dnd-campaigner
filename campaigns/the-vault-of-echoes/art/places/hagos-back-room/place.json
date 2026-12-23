@@ -1,0 +1,19 @@
+{
+  "name": "The back room",
+  "called": [
+    "Hagos's back room",
+    "the back of the shop",
+    "the meeting room",
+    "where the story opens"
+  ],
+  "lights": [
+    "night",
+    "day"
+  ],
+  "shows": "A cramped, low-ceilinged back room behind a shop. Bare plaster walls, dark beams close overhead, a closed plank door on the right, stacked crates and a rolled carpet pushed into the corners. High on the back wall is one tiny barred window. A small, round, scarred wooden table stands far back against the wall with a few unmatched stools and an oil lamp hanging low above it. The floorboards in front are empty.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

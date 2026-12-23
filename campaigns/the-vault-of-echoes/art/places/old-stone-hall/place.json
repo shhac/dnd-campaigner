@@ -1,0 +1,19 @@
+{
+  "name": "The old stone hall",
+  "called": [
+    "Level 7",
+    "the Foundation Level",
+    "the lowest level",
+    "the old tunnels"
+  ],
+  "lights": [
+    "dark",
+    "lit"
+  ],
+  "shows": "A vast, round underground chamber, far older than anything above it. Colossal rough-hewn blocks of dark blue-grey stone, fitted together without mortar and worn smooth at the edges, rise into darkness as leaning walls and a ring of thick, plain, uncarved pillars. A few broad shallow steps lead down from the front to a wide, bare, flat stone floor. Thin seams between the blocks catch a little light. Nothing here was made for people.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

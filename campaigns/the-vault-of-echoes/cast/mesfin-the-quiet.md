@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A heavyset man who moves with surprising grace. Dark brown skin, shaved head, a face that looks like it was designed for smiling and has been deliberately trained not to. His clothes are expensive but not ostentatious — dark fabrics, quality tailoring, no jewelry except a single gold ring on his left hand (the ring contains a ward-focus). His most distinctive feature is his voice: barely above a whisper, forcing everyone to lean in and listen. He never needs to shout. The room adjusts to him.
+A heavyset man who moves with surprising grace. Dark brown skin, shaved head, a face that looks like it was designed for smiling and has been deliberately trained not to. His clothes are expensive but not ostentatious — a very long overcoat of dark bottle-green wool over black silk, quality tailoring, no jewelry except a single gold ring on his left hand (the ring contains a ward-focus). His most distinctive feature is his voice: barely above a whisper, forcing everyone to lean in and listen. He never needs to shout. The room adjusts to him.
 
 ## Personality
 

@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A nondescript man who could disappear in any crowd — medium height, medium build, grey-streaked brown hair, unremarkable features. His clothes are always appropriate for wherever he is: clerk's attire near the Counting Houses, trader's garb in the markets, laborer's roughcloth near Teff Row. His eyes are the only remarkable thing — warm brown, attentive, and far too intelligent for the forgettable face they're set in.
+A nondescript man who could disappear in any crowd — medium height, medium build, grey-streaked brown hair, unremarkable features. His clothes are always appropriate for wherever he is: a clerk's loose, tea-brown jacket and white veshti near the Counting Houses, trader's garb in the markets, laborer's roughcloth near Teff Row. His eyes are the only remarkable thing — warm brown, attentive, and far too intelligent for the forgettable face they're set in.
 
 ## Personality
 

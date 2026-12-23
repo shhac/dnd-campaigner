@@ -1,0 +1,27 @@
+{
+  "who": "mesfin-the-quiet",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Eyes nearly closed, the heavy face hanging tired and old, corners of the mouth pulled down; his folded hands have slid apart and rest low against his coat.",
+  "shows": {
+    "kind": "human man",
+    "age": "fifty-five",
+    "build": "heavyset, graceful",
+    "hair": "shaved head, clean-shaven",
+    "skin": "dark brown",
+    "clothes": "a long dark bottle-green wool overcoat over a black waistcoat and silk shirt",
+    "carrying": "nothing",
+    "marks": "one plain gold ring on the left hand"
+  },
+  "head": {
+    "x": 0.496,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/mesfin-the-quiet.md",
+    "sha256": "f971150c98ab763e6e7e3cd4f61deea4b0988fd4a67e8c351c5ec283e42684d6"
+  },
+  "approved": true
+}

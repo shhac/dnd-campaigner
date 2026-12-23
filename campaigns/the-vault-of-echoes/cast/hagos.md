@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A stout halfling with copper-brown skin, a bald head that he keeps polished, and a gold tooth that catches the light when he grins — which is often. His shop is an organized chaos of mismatched goods: confiscated ward-components, second-hand jewelry, unregistered weapons, and a surprising collection of rare books. He wears a leather apron over merchant's clothes and smells faintly of machine oil and pipe tobacco.
+A stout halfling with copper-brown skin, a bald head that he keeps polished, and a gold tooth that catches the light when he grins — which is often. His shop is an organized chaos of mismatched goods: confiscated ward-components, second-hand jewelry, unregistered weapons, and a surprising collection of rare books. He wears a leather apron over a merchant's long shirt of bright chilli red and smells faintly of machine oil and pipe tobacco.
 
 ## Personality
 

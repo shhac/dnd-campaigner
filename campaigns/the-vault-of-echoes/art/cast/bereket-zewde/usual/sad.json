@@ -1,0 +1,27 @@
+{
+  "who": "bereket-zewde",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Eyes closed, head bent low, the lines of his face gone slack; his right hand lies over the marks on his forearm, covering them, and his shoulders are sunk.",
+  "shows": {
+    "kind": "human man",
+    "age": "forty-two",
+    "build": "wiry, hard-worked",
+    "hair": "short, black, receding, close-cropped beard",
+    "skin": "dark brown",
+    "clothes": "a mason's lime-dusted white cotton, a knotted white shawl, a clay-orange belt",
+    "carrying": "a trowel and a plumb line",
+    "marks": "three overlapping copper-coloured debt-marks on the left forearm, two faded and one glowing faintly"
+  },
+  "head": {
+    "x": 0.461,
+    "top": 0.047
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/bereket-zewde.md",
+    "sha256": "6a6dc2b70808d85212e5049da2323da3a7156cd9a1277ed177674e39e5c5a484"
+  },
+  "approved": true
+}

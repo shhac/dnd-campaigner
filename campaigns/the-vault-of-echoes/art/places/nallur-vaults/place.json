@@ -1,0 +1,21 @@
+{
+  "name": "The Nallur Vaults",
+  "called": [
+    "the vaults",
+    "the contract archives",
+    "the upper vaults",
+    "the Contract Hall",
+    "the archive",
+    "the deep vaults"
+  ],
+  "lights": [
+    "lit",
+    "dim"
+  ],
+  "shows": "A very long, immaculate underground corridor of smooth pale stone with a high rounded ceiling. Both walls are shelves from floor to ceiling, packed with thousands of identical rolled and folded parchments tied with plain ribbon, running away in perfect perspective until they vanish into darkness. Flush glass panels set in the ceiling give the only light. There is no dust, no window and no furniture; the pale floor is broad, polished and empty.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

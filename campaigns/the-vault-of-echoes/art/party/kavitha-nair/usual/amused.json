@@ -1,0 +1,27 @@
+{
+  "who": "kavitha-nair",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Lips closed but curved up at one side, one eyebrow lifted, eyes bright and lowered for a moment; head inclined a little, two fingers raised to the edge of her scarf.",
+  "shows": {
+    "kind": "human woman",
+    "age": "about thirty",
+    "build": "slim, middle height",
+    "hair": "black-brown, one long low plait",
+    "skin": "medium brown",
+    "clothes": "close-fitting dark plum leather armour, a pale lilac scarf",
+    "carrying": "a shortbow and arrows, a shortsword",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.452,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/kavitha-nair/appearance.md",
+    "sha256": "2bd8a63efed17d753ae38b6ae32e551da504905b695f9cf4607a5532f7b061a0"
+  },
+  "approved": true
+}

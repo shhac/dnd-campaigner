@@ -1,0 +1,27 @@
+{
+  "who": "arulchelvan-maran",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "The smile is gone. Inner brows raised, lips parted, eyes cut sideways as if to a door; the free hand rubs the back of his neck and his shoulders have crept up.",
+  "shows": {
+    "kind": "half-elf man",
+    "age": "about thirty",
+    "build": "slim, graceful",
+    "hair": "black, wavy, swept back, short beard",
+    "skin": "warm medium brown",
+    "clothes": "a tailored turquoise leather doublet, loose white sleeves, black trousers",
+    "carrying": "a fine lute, a rapier with a silver-chased hilt",
+    "marks": "gently pointed ears"
+  },
+  "head": {
+    "x": 0.466,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/arulchelvan-maran/appearance.md",
+    "sha256": "3db4f7a32f12a9134c597ef8049d54947467575d9932f72dbf7644e39e02f0e7"
+  },
+  "approved": true
+}

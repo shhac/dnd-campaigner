@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A sharp-featured half-elf woman with light brown skin and dark hair cut short and practical. She wears working clothes that could belong to any middle-tier laborer, but her posture and speech betray her Counting House origins. A faded Nallur House guild pin is hidden inside her collar — she can't quite bring herself to throw it away. Her left forearm shows the ghost of a removed debt-mark: the scar tissue is visible, but the magical ink was burned out by an Unbound alchemist. The removal was painful and imperfect.
+A sharp-featured half-elf woman with light brown skin and dark hair cut short and practical. She wears working clothes that could belong to any middle-tier laborer, a faded rose-pink cotton sari hitched up over grey trousers and a blouse buttoned to the throat, but her posture and speech betray her Counting House origins. A faded Nallur House guild pin is hidden inside her collar — she can't quite bring herself to throw it away. Her left forearm shows the ghost of a removed debt-mark: the scar tissue is visible, but the magical ink was burned out by an Unbound alchemist. The removal was painful and imperfect.
 
 ## Personality
 

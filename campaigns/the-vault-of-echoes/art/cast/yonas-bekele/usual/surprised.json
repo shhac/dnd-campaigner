@@ -1,0 +1,27 @@
+{
+  "who": "yonas-bekele",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Tired eyes wide awake, brows up into the worry lines, jaw dropped; he has come up off the staff to his full height, the thumb out of his belt and the hand open.",
+  "shows": {
+    "kind": "human man",
+    "age": "thirty-eight, looks older",
+    "build": "lean, round-shouldered",
+    "hair": "short, black, uncombed, some grey, stubble",
+    "skin": "deep brown",
+    "clothes": "a short, rumpled deep-blue uniform jacket buttoned wrong, a cream cotton shawl, grey trousers",
+    "carrying": "a plain staff used as a walking stick, a belt pouch",
+    "marks": "deep worry lines, a crooked silver badge"
+  },
+  "head": {
+    "x": 0.51,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/yonas-bekele.md",
+    "sha256": "297a0d509b6be2752208698039d3fc0c9df0710c82afc7b164b06e88ed25d6ad"
+  },
+  "approved": true
+}

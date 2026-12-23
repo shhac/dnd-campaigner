@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A compact woman with dark hair pulled back in a severe bun, wearing the grey-and-gold uniform of a Selvan House clerk. Her hands are stained with contract ink — an occupational mark that never fully washes out. She has sharp, watchful eyes behind wire-framed spectacles, and the particular pallor of someone who spends their days in underground archives. She moves with the controlled precision of someone who is terrified but has decided to act anyway.
+A compact woman with dark hair pulled back in a severe bun, wearing the grey-and-gold uniform of a Selvan House clerk: a crisp dove-grey sari with a gold border, pinned flat over a high-necked blouse. Her hands are stained with contract ink — an occupational mark that never fully washes out. She has sharp, watchful eyes behind wire-framed spectacles, and the particular pallor of someone who spends their days in underground archives. She moves with the controlled precision of someone who is terrified but has decided to act anyway.
 
 ## Personality
 

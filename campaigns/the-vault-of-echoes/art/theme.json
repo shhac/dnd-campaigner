@@ -1,0 +1,19 @@
+{
+  "sky": "#26215a",
+  "ground": "#f0a51e",
+  "ink": "#100d1f",
+  "paper": "#faf3e0",
+  "hush": "#4b1f52",
+  "slant": 4,
+  "ragged": 0,
+  "movement": 0.5,
+  "dots": 0.3,
+  "heading": "typewriter",
+  "reading": "plain",
+  "people": {
+    "arulchelvan-maran": "#2fd3cb",
+    "dawit-tessem": "#ff7d5c",
+    "fikru": "#ffe23d",
+    "kavitha-nair": "#bd93ff"
+  }
+}

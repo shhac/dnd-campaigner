@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A tall, lean man with silver-streaked black hair worn long and tied back. His face is all angles — sharp cheekbones, deep-set dark eyes, a thin mouth that rarely smiles but never frowns. He dresses immaculately in deep burgundy and gold, the Selvan House colors. His hands are his most notable feature: long-fingered, always moving — gesturing, tapping, tracing patterns in the air as if conducting invisible music. His debt-mark ink is tattooed in ornamental patterns across both forearms, visible when his sleeves shift — not debts owed, but debts *held*. A living ledger.
+A tall, lean man with silver-streaked black hair worn long and tied back. His face is all angles — sharp cheekbones, deep-set dark eyes, a thin mouth that rarely smiles but never frowns. He dresses immaculately in deep burgundy and gold, the Selvan House colors: a floor-length silk coat with wide gold-lined sleeves, and a pleated gold shawl over one shoulder. His hands are his most notable feature: long-fingered, always moving — gesturing, tapping, tracing patterns in the air as if conducting invisible music. His debt-mark ink is tattooed in ornamental patterns across both forearms, visible when his sleeves shift — not debts owed, but debts *held*. A living ledger.
 
 ## Personality
 

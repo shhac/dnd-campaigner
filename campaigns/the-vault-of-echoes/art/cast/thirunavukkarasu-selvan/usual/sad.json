@@ -1,0 +1,27 @@
+{
+  "who": "thirunavukkarasu-selvan",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Eyes closed, face long and hollow, brows drawn faintly together, chin lowered; the right hand has sunk to rest open upon the gold shawl over his heart.",
+  "shows": {
+    "kind": "human man",
+    "age": "sixty-two",
+    "build": "tall, lean",
+    "hair": "black streaked with silver, long, tied back",
+    "skin": "brown",
+    "clothes": "a floor-length burgundy silk coat lined with gold, a pleated gold shawl",
+    "carrying": "nothing",
+    "marks": "ornamental copper-coloured tattooing on both forearms"
+  },
+  "head": {
+    "x": 0.521,
+    "top": 0.041
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/thirunavukkarasu-selvan.md",
+    "sha256": "69c7e8d34b6ccb4c22bf0834536ddf98e6c77e2a35fc781f4792cc0387b7e1dd"
+  },
+  "approved": true
+}

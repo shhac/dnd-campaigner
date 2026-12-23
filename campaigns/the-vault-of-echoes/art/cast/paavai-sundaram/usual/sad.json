@@ -1,0 +1,27 @@
+{
+  "who": "paavai-sundaram",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Spectacles taken off and hanging from her fingers, bare eyes lowered and shining, lips pressed together to keep them still; the folio sinking down toward her waist.",
+  "shows": {
+    "kind": "human woman",
+    "age": "thirty-four",
+    "build": "compact, short",
+    "hair": "dark, severe tight bun",
+    "skin": "light brown, sallow",
+    "clothes": "a crisp dove-grey sari uniform with a broad gold border, a high-necked grey blouse",
+    "carrying": "a closed leather folio tied with tape",
+    "marks": "ink-stained fingers, wire-framed spectacles"
+  },
+  "head": {
+    "x": 0.502,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/paavai-sundaram.md",
+    "sha256": "23e4bb4e9e7b1eb8183ad27a77150c28f8c0db83cd248c56d835281dc84857b9"
+  },
+  "approved": true
+}

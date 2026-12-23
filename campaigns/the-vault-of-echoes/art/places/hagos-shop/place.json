@@ -1,0 +1,19 @@
+{
+  "name": "Hagos's shop",
+  "called": [
+    "the pawnshop",
+    "the fence's shop",
+    "the front of the shop",
+    "the shop"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A small, spotless, crammed pawnbroker's shop. Shelves to the ceiling along both sides hold neat rows of mismatched goods: brass instruments and crystal parts, jewellery on velvet, a rack of odd swords, clocks, old leather-bound books with blank spines. A long, polished dark wooden counter crosses the back with a brass weighing scale and a lamp on it. A shuttered front window on the left. The floor in the middle is bare, swept boards.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

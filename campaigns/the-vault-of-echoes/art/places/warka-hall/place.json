@@ -1,0 +1,19 @@
+{
+  "name": "Warka Hall",
+  "called": [
+    "Mesfin's hall",
+    "Mesfin's place",
+    "the tavern",
+    "the hall"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "The great ground floor of a converted warehouse, now a tavern. Thick timber posts hold up a dark gallery that runs round three sides, with a broad wooden stair climbing to it at the back. Long low tables and woven basket-stools stand along both side walls beneath hanging brass lamps. Through the wide open doors at the left a huge old fig tree shades the entrance. A broad aisle of clean, dark floorboards runs empty up the middle.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

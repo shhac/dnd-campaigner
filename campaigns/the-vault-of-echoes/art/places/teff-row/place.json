@@ -1,0 +1,22 @@
+{
+  "name": "Teff Row",
+  "called": [
+    "the Row",
+    "the Grain Market",
+    "the lower tiers",
+    "the Warrens",
+    "the Tinker's Warrens",
+    "the alley",
+    "the tenements"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A narrow street in the poorest part of the city. Tall, old plaster tenements in faded ochre and brick lean toward each other until they almost touch, joined high up by little plank bridges and lines of patched coloured washing that make a canopy. At the far end the street opens on a small market with cloth awnings and fat sacks of grain. Shutters, clay pots, an outside stair along the edges. The lower middle is bare, worn cobbles.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "dawit-tessem",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Very quiet and very still: chin lowered, eyes locked on you from under heavy brows, jaw muscle standing out, lips pressed white; the hand has closed tight around the sword's grip.",
+  "shows": {
+    "kind": "human man",
+    "age": "mid-thirties",
+    "build": "big, heavy-shouldered",
+    "hair": "black, cropped close, stubble",
+    "skin": "very dark brown",
+    "clothes": "a long worn russet leather coat, a cream scarf",
+    "carrying": "a plain longsword, two handaxes, a battered blank shield",
+    "marks": "a once-broken nose"
+  },
+  "head": {
+    "x": 0.457,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/dawit-tessem/appearance.md",
+    "sha256": "7ac79ed5c83f485a19a44c47aa6906e84bf09211c96a139ac754a8565747bdd1"
+  },
+  "approved": true
+}

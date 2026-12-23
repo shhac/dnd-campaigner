@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A wiry, intense man with dark skin, a close-cropped beard, and deep-set eyes that burn with conviction. His left forearm bears three overlapping debt-marks — two paid, one active — that he displays openly as a badge of survival. He dresses in working-class clothes, deliberately undistinguished, and carries no weapons visibly. His hands are calloused from manual labor (he still works as a mason to maintain cover). A broken chain is tattooed at his wrist in debt-mark ink — the Unbound's symbol.
+A wiry, intense man with dark skin, a close-cropped beard, and deep-set eyes that burn with conviction. His left forearm bears three overlapping debt-marks — two paid, one active — that he displays openly as a badge of survival. He dresses as a working mason, deliberately undistinguished: lime-dusted white cotton with the sleeves rolled, a white shawl knotted over one shoulder, a clay-orange canvas belt. He carries no weapons visibly. His hands are calloused from manual labor (he still works as a mason to maintain cover). A broken chain is tattooed at his wrist in debt-mark ink — the Unbound's symbol — and he keeps both wrists wrapped in cloth, as masons do, so it doesn't show.
 
 ## Personality
 

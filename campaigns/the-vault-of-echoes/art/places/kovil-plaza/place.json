@@ -1,0 +1,21 @@
+{
+  "name": "Kovil Plaza",
+  "called": [
+    "the plaza",
+    "the civic centre",
+    "Echoguard headquarters",
+    "the vault entrance",
+    "the ward-spire"
+  ],
+  "lights": [
+    "day",
+    "night",
+    "festival"
+  ],
+  "shows": "An immense, bare civic square of clean pale stone, made to feel small in. Severe government buildings with tall plain columns and flat roofs line the back. In the centre distance one extremely slender stone tower soars out of the picture, its tip glowing amber. At the right, set into a thick wall, is a single massive metal-bound door under a heavy lintel. The wide paving is smooth, empty and marked only by large square joints.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

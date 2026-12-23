@@ -1,0 +1,27 @@
+{
+  "who": "hagos",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "One eye narrowed, the other sharp; lips pursed under the moustache, chin tucked; he holds the bowl out flat on his palm as if weighing it and will not be moved a coin lower.",
+  "shows": {
+    "kind": "halfling man",
+    "age": "forty-four",
+    "build": "very short, stout",
+    "hair": "bald and polished, black moustache",
+    "skin": "copper brown",
+    "clothes": "a bright chilli-red merchant's shirt, a big dark leather apron",
+    "carrying": "a brass bowl and a polishing cloth",
+    "marks": "one gold tooth"
+  },
+  "head": {
+    "x": 0.446,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/hagos.md",
+    "sha256": "02d6fdfcf44ed41c3765ee39db0a72445fa97da73d90f5ad364503cafc1f6303"
+  },
+  "approved": true
+}

@@ -1,0 +1,21 @@
+{
+  "name": "The Marai Quarter",
+  "called": [
+    "the upper tier",
+    "the Promenade",
+    "Selvan House",
+    "the estates",
+    "the Sealed Garden",
+    "the Counting Houses"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A wide, silent boulevard at the very top of the city. Elegant pale-stone mansions with deep pillared verandas and tiled roofs stand behind fine wrought-iron fences and perfectly clipped gardens, the grandest one, at the left, trimmed in burgundy and gold. Tall lamps with faceted glass heads line both sides at exact intervals. The city falls away beyond, with slender amber-tipped towers. The polished paving down the centre is flawless and empty.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

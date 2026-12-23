@@ -1,0 +1,21 @@
+{
+  "name": "Kanakkur",
+  "called": [
+    "the city",
+    "the River Gate",
+    "the City of Binding Contracts",
+    "the streets",
+    "the Merchant's Ring",
+    "the middle tier"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A city climbing a steep hill in broad tiers, seen from a wide stone quay by the river. Crowded plaster houses with shutters and tiled roofs lie at the bottom, orderly shopfronts and workshops in the middle, pale mansions and gardens on top. Seven very slender stone towers rise through the tiers, each tipped with a steady amber light. In the foreground, a plain empty quay of large flat paving stones, with one mooring post at the far edge.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

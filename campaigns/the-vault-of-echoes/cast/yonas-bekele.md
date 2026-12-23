@@ -10,7 +10,7 @@
 
 ## Appearance
 
-A lean man with deep brown skin and worry lines that belong on someone twenty years older. Wears the Echoguard blue, but his uniform is perpetually rumpled — buttons done wrong, collar slightly open, badge a fraction off-center. His eyes are sharp despite the tired face. He carries his ward-staff like a walking stick rather than a weapon, which makes the Echoguard leadership uncomfortable.
+A lean man with deep brown skin and worry lines that belong on someone twenty years older. Wears the Echoguard blue, a short patrol jacket with a big cream shawl bundled over one shoulder, but his uniform is perpetually rumpled — buttons done wrong, collar slightly open, badge a fraction off-center. His eyes are sharp despite the tired face. He carries his ward-staff like a walking stick rather than a weapon, which makes the Echoguard leadership uncomfortable.
 
 ## Personality
 
