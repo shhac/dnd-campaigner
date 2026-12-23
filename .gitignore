@@ -1,51 +1,35 @@
-# Claude Code - ignore local settings, keep shared config
+# Claude Code: local settings stay local, the project's skills are shared
 .claude/*
-!.claude/agents/
 !.claude/skills/
-!.claude/commands/
-!.claude/settings.json
 
-# OS files
+# Played games: private, and this repo is public
+playthroughs/
+
+# Local working files
+CLAUDE.local.md
+.ai-cache/
+.playwright-mcp/
+
+# Audiobook tooling and its output
+.piper-venv/
+.piper-voices/
+.chatterbox-venv
+.chatterbox-voices
+*.m4a
+*.mp3
+*.wav
+
+# Left over from the archived system
+.spectator/
+
+# OS and editors
 .DS_Store
 Thumbs.db
-
-# Editor files
 *.swp
 *.swo
 *~
 .idea/
 .vscode/
-
-# Local overrides
-CLAUDE.local.md
-
-# Project specific
-.ai-cache/
-playthroughs/*/*/
-
-# Spectator event log (runtime capture, written by SendMessage hook)
-.spectator/
-
-# Python
 __pycache__/
 *.pyc
-
-# Piper TTS
-.piper-venv/
-.piper-voices/
-
-# Chatterbox TTS
-.chatterbox-venv
-.chatterbox-voices
-
-# Playwright MCP
-.playwright-mcp/
-
-# Node
 node_modules/
-
-# Intermediate Files
-campaigns/*/novel/**/*.m4a
-campaigns/*/novel/**/*.mp3
-campaigns/*/novel/**/*.wav
-
