@@ -17,7 +17,8 @@ export const dots = () => el('span', { className: 'dots' }, el('i'), el('i'), el
 export function face(p) {
   if (!p.head) return el('span', { className: 'face' }, initial(p.name))
   const zoom = 3.1, x = ((.5 - p.head.x * zoom) / (1 - zoom)) * 100
-  return el('span', { className: 'face drawn' }, el('i', { css: { 'background-image': `url("${picture(p)}")`, 'background-position': `${x}% ${p.head.top * 30}%` } }))
+  const y = Math.max(0, p.head.top - .03) * 150
+  return el('span', { className: 'face drawn' }, el('i', { css: { 'background-image': `url("${picture(p)}")`, 'background-position': `${x}% ${y}%` } }))
 }
 
 function figure(p) {
@@ -34,7 +35,7 @@ const middle = e => (parseFloat(e.style.getPropertyValue('--x')) / 100) * innerW
 
 // cast is who there is room for, those concerned first, and who is only named.
 function cast(l) {
-  const { order, people } = world(), most = Math.max(2, Math.min(6, Math.floor(innerWidth / 260)))
+  const { order, people } = world(), most = Math.max(2, Math.min(6, Math.floor(innerWidth / 250)))
   const weight = id => (id === l.from ? 0 : l.aimed?.includes(id) ? 1 : people.get(id)?.party ? 2 : 3)
   const here = order.filter(id => people.has(id))
   const standing = new Set([...here].sort((a, b) => weight(a) - weight(b)).slice(0, most))

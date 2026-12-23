@@ -30,7 +30,7 @@ function present(p, l) {
 }
 
 function card(p, state, facts) {
-  const e = el('button', { className: 'card ' + state, css: { '--c': p.colour } }, state === 'away' ? '' : face(p),
+  const e = el('button', { className: 'card ' + state, css: { '--c': p.colour, '--letters': [...p.name].length } }, state === 'away' ? '' : face(p),
     el('span', { className: 'is' }, el('b', {}, p.name), facts ? el('small', {}, facts) : ''), dots())
   e.dataset.id = p.id
   return e

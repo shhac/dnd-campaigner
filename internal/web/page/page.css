@@ -96,8 +96,8 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--paper);outline
 .card .face{align-self:stretch;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 34%,var(--ink));color:var(--c);font:800 34px/1 var(--head)}
 .card .face.drawn{background:var(--c);overflow:hidden}.card .face i{width:100%;height:100%;background-size:310%;background-repeat:no-repeat}
 .card.live .face:not(.drawn){background:var(--ink)}
-.card .is{transform:skewX(var(--unskew));padding:0 8px 0 14px;overflow:hidden}
-.card b{font:800 21px/1.1 var(--head);display:block;overflow:hidden;text-overflow:ellipsis}.card small{font:600 15px/1.3 var(--head);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .is{container-type:inline-size;transform:skewX(var(--unskew));padding:0 8px 0 14px;overflow:hidden}
+.card b{font:800 clamp(14px,calc(150cqi/var(--letters)),21px)/1.15 var(--head);display:block;overflow:hidden;text-overflow:ellipsis}.card small{font:600 15px/1.3 var(--head);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .dots{bottom:calc(100% - 6px);padding:8px 11px;gap:5px}.card .dots i{width:7px;height:7px}
 /* Somebody elsewhere: at the end of the row, and nothing to look at. */
 .card.away{flex:0 0 112px;height:54px;grid-template-columns:1fr;border-bottom:0;color:color-mix(in srgb,var(--paper) 66%,var(--ink))}
@@ -122,11 +122,12 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--paper);outline
 #sheet ul{list-style:none;padding:0;margin:0;font:600 17px/1.7 var(--head)}#sheet li{display:flex;justify-content:space-between;border-bottom:1px solid color-mix(in srgb,var(--paper) 18%,var(--ink));text-transform:capitalize}
 
 @media(max-height:780px){:root{--tall:min(48vh,70vw)}#where{top:10px}#where b{font-size:25px}#say .body{font-size:22px}}
-@media(max-width:1180px){.card small{display:none}#speed{font-size:0}}
+@media(max-width:1279px){.card small{display:none}#speed{font-size:0}}
+@media(min-width:861px) and (max-width:1279px){#party{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.many#party{grid-template-columns:repeat(4,minmax(0,1fr))}.card{height:46px;max-width:none;grid-template-columns:42px 1fr}.card .face{font-size:22px}.card:hover,.card.live{translate:0 -3px}}
 @media(max-width:860px){:root{--foot:180px;--tall:min(40vh,66vw)}
  #foot{flex-direction:column;align-items:stretch;justify-content:end;gap:8px;padding:0 12px 10px}#party{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:none;gap:6px}
  .many#party{grid-template-columns:repeat(3,minmax(0,1fr))}.card{height:46px;grid-template-columns:42px 1fr;max-width:none}.card .face{font-size:22px}
  #keys{min-height:48px;justify-content:center;gap:5px}#keys button{padding:0 9px;font-size:14px}#keys #play{min-width:62px}#speed{padding:4px 5px 0}#speed select{max-width:74px;font-size:14px}
  #where{max-width:88vw}#where #crowd{display:none}#where b{font-size:23px}#eyes{left:12px;right:12px;top:92px;max-width:none;flex-wrap:nowrap;justify-content:start;overflow-x:auto}#eyes button{flex:none}
- .who.deaf{opacity:0}#say .body{font-size:20px;padding:26px 24px 20px}#say.told .body,#say.journal .body{font-size:19px}}
+ .who.deaf{opacity:0}#say .body{font-size:20px;padding:26px 24px 20px}#say .tag{font-size:18px}#say:not(.plate) .body{min-width:min(280px,78vw)}#say.told .body,#say.journal .body{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
