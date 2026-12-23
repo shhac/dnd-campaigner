@@ -1,0 +1,27 @@
+{
+  "who": "tsveri",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "half turned, watching over one shoulder, hand near the sword",
+  "shows": {
+    "kind": "human woman",
+    "age": "early twenties",
+    "build": "thin",
+    "hair": "dark, pinned up",
+    "skin": "light, shadowed eyes",
+    "clothes": "ill-fitting leather armour from several sources, one metal shoulder plate",
+    "carrying": "a sheathed shortsword, a pouch",
+    "marks": "a medallion on a cord"
+  },
+  "head": {
+    "x": 0.443,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/tsveri/appearance.md",
+    "sha256": "d597b3f9b7692d50cdc19a5dfab6fd515a72d33ba13384137a514eb00b1d0822"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "pellinaste",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "weight on one hip, thumbs in her belt",
+  "shows": {
+    "kind": "human woman",
+    "age": "thirties",
+    "build": "lean",
+    "hair": "dark auburn, one long braid",
+    "skin": "warm olive",
+    "clothes": "mismatched layers of leather, linen and wool",
+    "carrying": "a pouch",
+    "marks": "a thin scar through the right eyebrow"
+  },
+  "head": {
+    "x": 0.53,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/pellinaste.md",
+    "sha256": "44890dca7175530b5436daa3acabb589b99b28603ed853cde630d9a523d48b23"
+  },
+  "approved": true
+}

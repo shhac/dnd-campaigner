@@ -1,0 +1,27 @@
+{
+  "who": "rivenne",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "hunched over a journal, glancing up, startled",
+  "shows": {
+    "kind": "human woman",
+    "age": "about twenty",
+    "build": "slight",
+    "hair": "red-brown, in a rough plaited bun",
+    "skin": "light, freckled",
+    "clothes": "many times mended layers of wool and leather",
+    "carrying": "a journal and pencil, a sling, a small knife",
+    "marks": "a carved wooden token on a cord"
+  },
+  "head": {
+    "x": 0.557,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/rivenne/appearance.md",
+    "sha256": "e0df643e0bbd3430e7844caafaedc5522b680a19cac5a7eb8b9f826c3fa7ecf3"
+  },
+  "approved": true
+}

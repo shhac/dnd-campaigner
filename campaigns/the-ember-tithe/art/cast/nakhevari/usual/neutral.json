@@ -1,0 +1,27 @@
+{
+  "who": "nakhevari",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "upright, hands folded at the belt",
+  "shows": {
+    "kind": "human man",
+    "age": "about forty",
+    "build": "lean and angular",
+    "hair": "short, dark, greying, with a trimmed beard",
+    "skin": "olive, sun-weathered",
+    "clothes": "a grey field uniform, every strap buckled",
+    "carrying": "a short sword, a crossbow on his back",
+    "marks": "a band of ash across the forehead; scarred knuckles"
+  },
+  "head": {
+    "x": 0.511,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/nakhevari.md",
+    "sha256": "bb05e33e58b4cb0f11367a5e5d13651c6a5c595ef8784207d19242bbf03688d4"
+  },
+  "approved": true
+}

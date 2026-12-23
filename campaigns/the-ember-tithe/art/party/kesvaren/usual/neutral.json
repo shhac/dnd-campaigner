@@ -1,0 +1,27 @@
+{
+  "who": "kesvaren",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "standing very straight, one hand raised to make a courteous point",
+  "shows": {
+    "kind": "human man",
+    "age": "late twenties",
+    "build": "tall and lean",
+    "hair": "long, dark, tied back",
+    "skin": "light",
+    "clothes": "a formal embroidered coat and cravat, road-stained and patched at the elbows",
+    "carrying": "a ceremonial dagger",
+    "marks": "a silver ring; clean-shaven"
+  },
+  "head": {
+    "x": 0.516,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/kesvaren/appearance.md",
+    "sha256": "73b711d63a23218e3597cc442826a9b4febbec01571743f54e21a9bf4b449897"
+  },
+  "approved": true
+}

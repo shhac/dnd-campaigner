@@ -1,0 +1,27 @@
+{
+  "who": "marthenne",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "standing square, crossbow in the crook of one arm",
+  "shows": {
+    "kind": "human woman",
+    "age": "early thirties",
+    "build": "sturdy",
+    "hair": "brown, tied up roughly",
+    "skin": "light, weathered",
+    "clothes": "layers of wool and canvas mended in many threads, a cracked leather vest",
+    "carrying": "a crossbow, a hunting knife, a sack of grain",
+    "marks": "a few small scars"
+  },
+  "head": {
+    "x": 0.569,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/marthenne/appearance.md",
+    "sha256": "284aa3f40c9cd11e70a0a5bb4fed5cb9cfe5e14b25a23b2afc20fb442792842c"
+  },
+  "approved": true
+}

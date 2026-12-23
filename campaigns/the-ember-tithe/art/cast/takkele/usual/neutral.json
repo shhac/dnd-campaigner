@@ -1,0 +1,27 @@
+{
+  "who": "takkele",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "holding a bundle close, looking away",
+  "shows": {
+    "kind": "human woman",
+    "age": "early twenties",
+    "build": "thin",
+    "hair": "dark, shorn, growing back unevenly",
+    "skin": "dark",
+    "clothes": "a worn dress and a torn shawl, muddy bandages on the forearms",
+    "carrying": "a waterskin, a small knife, herbs wrapped in cloth",
+    "marks": "parallel scars in threes on the forearms"
+  },
+  "head": {
+    "x": 0.54,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/takkele.md",
+    "sha256": "44393b96b5cbe81f85a7a40abeeca22d155cc4153a8426d710b4d225b86b18db"
+  },
+  "approved": true
+}

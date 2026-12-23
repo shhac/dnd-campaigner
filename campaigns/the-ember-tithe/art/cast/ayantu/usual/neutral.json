@@ -1,0 +1,27 @@
+{
+  "who": "ayantu",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "one palm raised, the other hand pointing down",
+  "shows": {
+    "kind": "human woman",
+    "age": "sixties",
+    "build": "compact",
+    "hair": "silver-white, tight coils threaded with strips of cloth",
+    "skin": "deep brown, weathered",
+    "clothes": "layers of rough-spun brown and green cloth",
+    "carrying": "nothing",
+    "marks": "carved wooden jewellery; faint branching lines on the backs of her hands"
+  },
+  "head": {
+    "x": 0.528,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/ayantu.md",
+    "sha256": "4d766a9229c5d1a3b55aed47688e418247ad08e76fb8c4d36727b47972c52166"
+  },
+  "approved": true
+}
