@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"slices"
@@ -80,7 +81,7 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 	}
 	defer page.Close()
 	public, table := look(t, page.URL()+"events")
-	_, revealed := look(t, page.URL()+"events?private")
+	_, revealed := look(t, page.URL()+"events?private=true")
 	seen := map[string]bool{}
 	for _, eyes := range table.Eyes {
 		given, through := look(t, page.URL()+"events?as="+eyes.ID)
@@ -119,6 +120,94 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 	}
 	if !slices.ContainsFunc(revealed.Lines, func(l pageLine) bool { return l.Kind == "journal" }) {
 		t.Error("asking for the private parts didn't show them")
+	}
+}
+
+// During play lines arrive one at a time, by another way than the first ones.
+func TestThePageShowsNoMoreDuringPlay(t *testing.T) {
+	design, log, _ := plantedGame(t)
+	all := log.Events()
+	var happened atomic.Int32
+	page, err := web.Start(web.Config{Campaign: design, Theme: theme(t), Scenes: 2, Events: func() []game.Event { return all[:happened.Load()] }})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer page.Close()
+	type watcher struct {
+		name  string
+		lines int
+		given strings.Builder
+		from  *bufio.Reader
+	}
+	happened.Store(2)
+	_, table := look(t, page.URL()+"events")
+	var watchers []*watcher
+	for _, eyes := range table.Eyes {
+		answer, err := http.Get(page.URL() + "events?as=" + eyes.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer answer.Body.Close()
+		watchers = append(watchers, &watcher{name: eyes.Name, from: bufio.NewReader(answer.Body)})
+	}
+	for int(happened.Load()) < len(all) {
+		page.Recorded(all[happened.Add(1)-1])
+	}
+	for i, w := range watchers {
+		_, whole := look(t, page.URL()+"events?as="+table.Eyes[i].ID)
+		for w.lines < len(whole.Lines) {
+			line, err := w.from.ReadString('\n')
+			if err != nil {
+				t.Fatal(err)
+			}
+			data, ok := strings.CutPrefix(line, "data: ")
+			if !ok {
+				continue
+			}
+			var first openPage
+			var more []pageLine
+			if json.Unmarshal([]byte(data), &more) == nil {
+				w.lines += len(more)
+			} else if json.Unmarshal([]byte(data), &first) == nil {
+				w.lines += len(first.Lines)
+			}
+			w.given.WriteString(strings.NewReplacer(`\u003c`, "<", `\u003e`, ">").Replace(data))
+		}
+		found := marker.FindAllStringSubmatch(w.given.String(), -1)
+		if len(found) == 0 {
+			t.Errorf("%s was shown nothing", w.name)
+		}
+		for _, f := range found {
+			if !allowed(w.name, f[1]) {
+				t.Errorf("%s's page was sent %s", w.name, f[1])
+			}
+		}
+	}
+}
+
+func TestStoppingWhileTheGameWaits(t *testing.T) {
+	log := openLog(t)
+	design := load(t, "../../campaigns/the-ember-tithe")
+	page, err := web.Start(web.Config{Campaign: design, Theme: theme(t), Scenes: 1, Events: log.Events})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer page.Close()
+	ctx, stop := context.WithCancel(t.Context())
+	over := make(chan error, 1)
+	go func() {
+		over <- New(Config{Campaign: design, Log: log, Roll: dice.Fair, TurnLimit: time.Minute, Settings: game.Settings{Beats: 1, Act: 1}, Hold: page.Hold,
+			Opener: newFake(t, func(string, int, string, call) error { return nil })}).Play(ctx)
+	}()
+	time.Sleep(50 * time.Millisecond)
+	stop()
+	select {
+	case err := <-over:
+		if !errors.Is(err, context.Canceled) {
+			t.Errorf("the game ended with %v", err)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("the game can't be stopped while it waits for a reader")
 	}
 }
 

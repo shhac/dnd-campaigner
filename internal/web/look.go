@@ -24,6 +24,15 @@ import (
 // Theme is how a campaign looks. Each has its own, in art/theme.json, and what
 // it leaves out stays as it is in plain.
 type Theme struct {
+	Style
+	// People are colours for party members, by folder name.
+	People map[string]string `json:"people,omitempty"`
+	// Others are colours for everyone else, in the order they turn up.
+	Others []string `json:"others,omitempty"`
+}
+
+// Style is the part of a theme that the page is sent.
+type Style struct {
 	Sky    string `json:"sky"`    // behind everyone
 	Ground string `json:"ground"` // the colour under their feet, and of anything that needs attention
 	Ink    string `json:"ink"`
@@ -39,16 +48,13 @@ type Theme struct {
 	// Heading and Reading are typefaces: poster, serif, plain or typewriter.
 	Heading string `json:"heading"`
 	Reading string `json:"reading"`
-	// People are colours for party members, by folder name.
-	People map[string]string `json:"people,omitempty"`
-	// Others are colours for everyone else, in the order they turn up.
-	Others []string `json:"others,omitempty"`
 }
 
 func plain() Theme {
-	return Theme{
+	return Theme{Style: Style{
 		Sky: "#1d2329", Ground: "#4a5a66", Ink: "#111417", Paper: "#f1ece1", Hush: "#17353b",
 		Slant: 1.5, Ragged: .3, Movement: .6, Heading: "plain", Reading: "serif",
+	},
 		Others: []string{"#f5bd3a", "#e8a07a", "#c9d18b", "#d3b2e6", "#9fd0c0", "#e6c9a8"},
 	}
 }
@@ -114,30 +120,46 @@ type look struct {
 }
 
 func newLook(c *campaign.Campaign, t Theme, g art.Gallery) *look {
-	l := &look{theme: t, gallery: g, party: map[string]string{}, words: map[string]bool{}, key: make([]byte, 32)}
+	l := &look{theme: t, gallery: g, party: partyColours(c, t), words: ordinaryWords(c), key: make([]byte, 32)}
 	rand.Read(l.key) // it never fails, by its own account
+	return l
+}
+
+func ordinaryWords(c *campaign.Campaign) map[string]bool {
+	words := map[string]bool{}
 	for _, d := range c.Common() {
 		for _, w := range strings.FieldsFunc(d.Text, func(r rune) bool { return !inWord(r) }) {
 			if strings.ToLower(w) == w {
-				l.words[w] = true
+				words[w] = true
 			}
 		}
 	}
+	return words
+}
+
+// partyColours gives everyone in the party the theme's colour for them, or one
+// of the palette's that nobody has, for as long as there are any.
+func partyColours(c *campaign.Campaign, t Theme) map[string]string {
 	order := slices.Clone(c.Starting)
 	for _, m := range c.Party {
 		if !slices.Contains(order, m.ID) {
 			order = append(order, m.ID)
 		}
 	}
-	free := slices.DeleteFunc(slices.Clone(palette), func(p string) bool { return slices.Contains(slices.Collect(maps.Values(t.People)), p) })
+	taken := slices.Collect(maps.Values(t.People))
+	free := slices.DeleteFunc(slices.Clone(palette), func(p string) bool { return slices.Contains(taken, p) })
+	if len(free) == 0 {
+		free = slices.Clone(palette)
+	}
+	colours := map[string]string{}
 	for _, id := range order {
-		l.party[id] = t.People[id]
-		if l.party[id] == "" {
-			l.party[id] = free[0]
+		colours[id] = t.People[id]
+		if colours[id] == "" {
+			colours[id] = free[0]
 			free = append(free[1:], free[0])
 		}
 	}
-	return l
+	return colours
 }
 
 // handle is how the page refers to someone.

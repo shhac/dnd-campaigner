@@ -4,14 +4,17 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"path/filepath"
 
 	"github.com/spf13/cobra"
 
+	"github.com/shhac/dnd-campaigner/internal/art"
 	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 	"github.com/shhac/dnd-campaigner/internal/table"
+	"github.com/shhac/dnd-campaigner/internal/web"
 )
 
 func checkCommand() *cobra.Command {
@@ -51,7 +54,15 @@ func check(cmd *cobra.Command, id string) (problems []string, summary string) {
 	if err != nil {
 		return []string{err.Error()}, ""
 	}
-	return c.Problems(), fmt.Sprintf("characters: %d, there at the start: %d", len(c.Party), len(c.Starting))
+	problems = c.Problems()
+	dir := filepath.Join(campaignsFolder(cmd), id)
+	if _, err := web.ReadTheme(dir); err != nil {
+		problems = append(problems, err.Error())
+	}
+	if _, err := art.Load(dir); err != nil {
+		problems = append(problems, err.Error())
+	}
+	return problems, fmt.Sprintf("characters: %d, there at the start: %d", len(c.Party), len(c.Starting))
 }
 
 func doctorCommand() *cobra.Command {

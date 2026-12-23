@@ -21,14 +21,14 @@ func (v *view) word(e game.Event, line *Line) {
 		line.Text = v.spans(strings.Trim(e.Text, "“”\""))
 		line.Quiet = len(e.To) > 0
 	case game.Roll:
-		line.Roll = &Roll{What: strings.TrimSuffix(e.Text, ", "+e.Roll.String()), Dice: e.Roll.Dice, Kept: e.Roll.Kept, Modifier: e.Roll.Modifier, Total: e.Roll.Total, Sides: sides(e.Roll.Expr)}
+		line.Roll = &Roll{What: e.RolledFor(), Dice: e.Roll.Dice, Kept: e.Roll.Kept, Modifier: e.Roll.Modifier, Total: e.Roll.Total, Sides: e.Roll.Sides()}
 		line.Text = nil
 	case game.Move:
 		line.From, line.FromName, line.Text = "", v.names(e.Who), nil
 		line.How = "now at " + e.Place
 		return
 	case game.Session:
-		line.How, line.Text = "The session begins", nil
+		line.From, line.FromName, line.How, line.Text = "", "", "The session begins", nil
 		if e.Closed {
 			line.How = "The session ends"
 		}
@@ -70,13 +70,7 @@ func (v *view) from(e game.Event) (id, name string) {
 
 // toTable says who perceived something, for someone watching the whole table.
 func (v *view) toTable(e game.Event, line *Line) {
-	var others []string
-	for _, id := range e.SeenBy {
-		_, outside := game.InCast(id)
-		if id != game.GM && id != e.Actor && !(outside && !v.knows(id)) {
-			others = append(others, id)
-		}
-	}
+	others := slices.DeleteFunc(e.Others(), v.unmet)
 	line.Deaf = v.handles(v.stageWithout(append(others, e.Actor)))
 	if line.Quiet {
 		line.Aimed = v.handles(others)
@@ -112,15 +106,10 @@ func (v *view) toCharacter(e game.Event, line *Line) {
 		}
 		line.Aimed, line.Deaf = v.handles(aimed), v.handles(v.stageWithout(append(aimed, v.As)))
 	case line.Quiet:
-		heard := []string{v.As}
-		for _, id := range e.SeenBy {
-			if id != game.GM && id != e.Actor && id != v.As {
-				heard = append(heard, id)
-			}
-		}
+		heard := append([]string{v.As}, slices.DeleteFunc(e.Others(), func(id string) bool { return id == v.As })...)
 		line.How = "to " + v.names(heard)
 		line.Aimed, line.Deaf = v.handles(heard), v.handles(v.stageWithout(append(heard, e.Actor)))
-	case mine && len(e.SeenBy) <= 2 && (e.Kind == game.Action || e.Kind == game.Attempt):
+	case mine && len(e.Others()) == 0 && (e.Kind == game.Action || e.Kind == game.Attempt):
 		line.How = "nobody else"
 		line.Deaf = v.handles(v.stageWithout([]string{v.As}))
 	}
@@ -141,6 +130,9 @@ func (v *view) name(id string) string {
 	if c, ok := v.campaign.Character(id); ok {
 		return c.Name
 	}
+	if role, ok := v.state.Cast[id]; ok && v.Private {
+		return role.Called
+	}
 	return "someone"
 }
 
@@ -150,15 +142,6 @@ func (v *view) names(ids []string) string {
 		all = append(all, v.name(id))
 	}
 	return strings.Join(all, ", ")
-}
-
-var afterD = regexp.MustCompile(`d(\d+)`)
-
-func sides(expr string) string {
-	if m := afterD.FindStringSubmatch(expr); m != nil {
-		return m[1]
-	}
-	return ""
 }
 
 // Span is a stretch of text. One with a person in it is their name, and a

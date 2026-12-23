@@ -13,9 +13,6 @@ import (
 	"mime"
 	"net"
 	"net/http"
-	"slices"
-	"strconv"
-	"sync"
 	"time"
 
 	"github.com/shhac/dnd-campaigner/internal/art"
@@ -48,8 +45,6 @@ type Server struct {
 	token string
 	host  string
 	http  *http.Server
-	next  sync.Mutex // guards pages' numbers
-	pages map[string]*page
 }
 
 // Start serves the page on this computer only, until Close.
@@ -62,8 +57,8 @@ func Start(c Config) (*Server, error) {
 	if c.Finished {
 		already = 0
 	}
-	s := &Server{Config: c, look: newLook(c.Campaign, c.Theme, c.Gallery), pace: newPace(already), token: rand.Text(), host: listener.Addr().String(), pages: map[string]*page{}}
-	s.pace.over = c.Finished
+	s := &Server{Config: c, look: newLook(c.Campaign, c.Theme, c.Gallery), pace: newPace(already), token: rand.Text(), host: listener.Addr().String()}
+	s.pace.Over = c.Finished
 	s.http = &http.Server{Handler: s.handler(), ReadHeaderTimeout: 10 * time.Second}
 	go s.http.Serve(listener) // it ends when the server is closed
 	return s, nil
@@ -80,13 +75,13 @@ func (s *Server) Close() { _ = s.http.Close() }
 func (s *Server) Recorded(game.Event) { s.pace.change(func() {}) }
 
 // Thinking says whose turn is being taken.
-func (s *Server) Thinking(who string) { s.pace.change(func() { s.pace.thinking = who }) }
+func (s *Server) Thinking(who string) { s.pace.change(func() { s.pace.Thinking = who }) }
 
 // Hold waits until whoever is reading is ready for another turn.
 func (s *Server) Hold(ctx context.Context) error { return s.pace.hold(ctx, len(s.Events())) }
 
 // Over says that no more is coming. The page stays, so it can be read to the end.
-func (s *Server) Over() { s.pace.change(func() { s.pace.over, s.pace.thinking = true, "" }) }
+func (s *Server) Over() { s.pace.change(func() { s.pace.Over, s.pace.Thinking = true, "" }) }
 
 func (s *Server) handler() http.Handler {
 	assets, _ := fs.Sub(files, "page") // the folder is built in
@@ -127,231 +122,9 @@ func (s *Server) guard(next http.Handler) http.Handler {
 	})
 }
 
-// page is one open copy of the page.
-type page struct {
-	id string
-
-	mu    sync.Mutex
-	view  *view
-	taken int // how many events the view has had
-	all   func() []game.Event
-}
-
-// catchUp takes in whatever has happened and returns every line so far.
-func (p *page) catchUp() []Line {
-	p.mu.Lock()
-	defer p.mu.Unlock()
-	events := p.all()
-	for _, e := range events[p.taken:] {
-		p.view.take(e)
-	}
-	p.taken = len(events)
-	return p.view.lines
-}
-
-// lastShown is the last event this page shows, among the first so many.
-func (p *page) lastShown(among int) int {
-	last := 0
-	for _, l := range p.catchUp() {
-		if l.seq > among {
-			break
-		}
-		last = l.seq
-	}
-	return last
-}
-
-// upTo is how many lines come from the first so many events.
-func upTo(lines []Line, seq int) int {
-	i := slices.IndexFunc(lines, func(l Line) bool { return l.seq > seq })
-	if i < 0 {
-		return len(lines)
-	}
-	return i
-}
-
-// thinker is who this viewer can tell is thinking. Anyone out of their sight is
-// the Game Master's business, so it reads as that.
-func (p *page) thinker(id string) string {
-	p.mu.Lock()
-	defer p.mu.Unlock()
-	if id == "" || id == game.GM {
-		return id
-	}
-	_, member := p.view.campaign.Character(id)
-	if slices.Contains(p.view.stage.People, id) || (member && p.view.everyone()) {
-		return p.view.look.handle(id)
-	}
-	return game.GM
-}
-
-type (
-	hello struct {
-		Page    string   `json:"page"`
-		Title   string   `json:"title"`
-		Scenes  int      `json:"scenes"`
-		Theme   Theme    `json:"theme"`
-		As      string   `json:"as"`
-		Private bool     `json:"private"`
-		Eyes    []Person `json:"eyes"` // whose eyes can be looked through
-		At      int      `json:"at"`   // how many lines come before the one to show
-		Lines   []Line   `json:"lines"`
-		Live    live     `json:"live"`
-	}
-	// live is what is going on just now.
-	live struct {
-		Thinking string `json:"thinking"`
-		Paused   bool   `json:"paused"`
-		Free     bool   `json:"free"`
-		Held     bool   `json:"held"` // the table is waiting for the reader
-		Over     bool   `json:"over"`
-	}
-)
-
-func (s *Server) viewer(r *http.Request) (Viewer, bool) {
-	as, private := r.URL.Query().Get("as"), r.URL.Query().Has("private")
-	if as == "" {
-		return Viewer{Private: private}, true
-	}
-	for _, id := range s.present() {
-		if s.look.handle(id) == as {
-			return Viewer{As: id, Private: true}, true
-		}
-	}
-	return Viewer{}, false
-}
-
-func (s *Server) present() []string {
-	present := game.Replay(s.Events()).Present()
-	if len(present) == 0 {
-		return s.Campaign.Starting
-	}
-	return present
-}
-
-// eyes are the party's names and colours, for the person watching to choose
-// from. It is them who knows these, not whoever they're looking through.
-func (s *Server) eyes() []Person {
-	var all []Person
-	for _, id := range s.present() {
-		c, _ := s.Campaign.Character(id)
-		all = append(all, Person{ID: s.look.handle(id), Name: c.Name, Party: true, Colour: s.look.party[id]})
-	}
-	return all
-}
-
-// from is the last event not to show again. Someone changing whose eyes they
-// look through stays at the same moment, which the page they had open knows.
-func (s *Server) from(r *http.Request, read int) int {
-	n, err := strconv.Atoi(r.URL.Query().Get("line"))
-	s.next.Lock()
-	before := s.pages[r.URL.Query().Get("was")]
-	s.next.Unlock()
-	if err != nil || before == nil {
-		return read
-	}
-	lines := before.catchUp()
-	if n < 1 || n > len(lines) {
-		return read
-	}
-	return lines[n-1].seq - 1
-}
-
-// events streams one viewer's lines as they come.
-func (s *Server) events(w http.ResponseWriter, r *http.Request) {
-	viewer, ok := s.viewer(r)
-	if !ok {
-		http.Error(w, "Nobody here goes by that.", http.StatusNotFound)
-		return
-	}
-	p := &page{id: rand.Text(), view: newView(viewer, s.Campaign, s.look), all: s.Events}
-	s.next.Lock()
-	s.pages[p.id] = p
-	s.next.Unlock()
-	defer func() {
-		s.next.Lock()
-		delete(s.pages, p.id)
-		s.next.Unlock()
-		s.pace.leave(p)
-	}()
-	s.pace.join(p)
-	w.Header().Set("Content-Type", "text/event-stream")
-	out := stream{w, http.NewResponseController(w)}
-
-	now, read, moved := s.live()
-	lines := p.catchUp()
-	sent := len(lines)
-	now.Thinking = p.thinker(now.Thinking)
-	theme := s.Theme
-	theme.People = nil // by folder name, which the page has no use for
-	if out.send("hello", hello{Page: p.id, Title: s.Campaign.Title, Scenes: s.Scenes, Theme: theme, As: r.URL.Query().Get("as"), Private: viewer.Private,
-		Eyes: s.eyes(), At: upTo(lines, s.from(r, read)), Lines: lines, Live: now}) != nil {
-		return
-	}
-	still := time.NewTicker(20 * time.Second)
-	defer still.Stop()
-	for {
-		select {
-		case <-r.Context().Done():
-			return
-		case <-still.C:
-			if out.beat() != nil {
-				return
-			}
-			continue
-		case <-moved:
-		}
-		var then live
-		then, _, moved = s.live()
-		if lines := p.catchUp(); len(lines) > sent {
-			if out.send("lines", lines[sent:]) != nil {
-				return
-			}
-			sent = len(lines)
-		}
-		if then.Thinking = p.thinker(then.Thinking); then != now {
-			if out.send("live", then) != nil {
-				return
-			}
-			now = then
-		}
-	}
-}
-
-func (s *Server) live() (now live, read int, moved chan struct{}) {
-	s.pace.mu.Lock()
-	defer s.pace.mu.Unlock()
-	return live{Thinking: s.pace.thinking, Paused: s.pace.paused, Free: s.pace.free, Held: s.pace.held, Over: s.pace.over}, s.pace.read, s.pace.moved
-}
-
-type stream struct {
-	w     http.ResponseWriter
-	flush *http.ResponseController
-}
-
-func (s stream) send(name string, v any) error {
-	data, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	if _, err := fmt.Fprintf(s.w, "event: %s\ndata: %s\n\n", name, data); err != nil {
-		return err
-	}
-	return s.flush.Flush()
-}
-
-func (s stream) beat() error {
-	if _, err := s.w.Write([]byte(":\n\n")); err != nil {
-		return err
-	}
-	return s.flush.Flush()
-}
-
 // picture gives a page a picture of somebody its viewer has met.
 func (s *Server) picture(w http.ResponseWriter, r *http.Request) {
-	s.next.Lock()
-	p := s.pages[r.PathValue("page")]
-	s.next.Unlock()
+	p := s.pace.page(r.PathValue("page"))
 	if p == nil {
 		http.NotFound(w, r)
 		return
@@ -366,40 +139,31 @@ func (s *Server) picture(w http.ResponseWriter, r *http.Request) {
 	http.ServeFile(w, r, drawn.File)
 }
 
-// met is who a handle means, if this viewer has met them.
-func (p *page) met(handle string) (string, bool) {
-	p.mu.Lock()
-	defer p.mu.Unlock()
-	for _, k := range p.view.people {
-		if p.view.look.handle(k.id) == handle {
-			return k.id, true
-		}
-	}
-	return "", false
+// request is anything the page can ask for.
+type request struct {
+	Page   string `json:"page"`
+	N      int    `json:"n"`
+	Paused *bool  `json:"paused"`
+	Free   *bool  `json:"free"`
 }
 
-// asked reads a request from a page that is open, and puts that page in charge.
-func (s *Server) asked(w http.ResponseWriter, r *http.Request, into any, id func() string) *page {
-	if err := json.NewDecoder(r.Body).Decode(into); err != nil {
+// asked reads a request, and finds the open page it comes from.
+func (s *Server) asked(w http.ResponseWriter, r *http.Request) (request, *page) {
+	var a request
+	if err := json.NewDecoder(r.Body).Decode(&a); err != nil {
 		http.Error(w, "That didn't make sense.", http.StatusBadRequest)
-		return nil
+		return a, nil
 	}
-	s.next.Lock()
-	defer s.next.Unlock()
-	p := s.pages[id()]
+	p := s.pace.page(a.Page)
 	if p == nil {
 		http.Error(w, "That page isn't open any more.", http.StatusGone)
 	}
-	return p
+	return a, p
 }
 
 // reading is told that the reader is done with a line.
 func (s *Server) reading(w http.ResponseWriter, r *http.Request) {
-	var a struct {
-		Page string `json:"page"`
-		N    int    `json:"n"`
-	}
-	p := s.asked(w, r, &a, func() string { return a.Page })
+	a, p := s.asked(w, r)
 	if p == nil {
 		return
 	}
@@ -417,22 +181,17 @@ func (s *Server) reading(w http.ResponseWriter, r *http.Request) {
 
 // pacing pauses the game, or lets it run without waiting to be read.
 func (s *Server) pacing(w http.ResponseWriter, r *http.Request) {
-	var a struct {
-		Page   string `json:"page"`
-		Paused *bool  `json:"paused"`
-		Free   *bool  `json:"free"`
-	}
-	p := s.asked(w, r, &a, func() string { return a.Page })
+	a, p := s.asked(w, r)
 	if p == nil {
 		return
 	}
 	s.pace.change(func() {
 		s.pace.lead(p)
 		if a.Paused != nil {
-			s.pace.paused = *a.Paused
+			s.pace.Paused = *a.Paused
 		}
 		if a.Free != nil {
-			s.pace.free = *a.Free
+			s.pace.Free = *a.Free
 		}
 	})
 	w.WriteHeader(http.StatusNoContent)

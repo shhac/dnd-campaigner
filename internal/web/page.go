@@ -1,0 +1,62 @@
+package web
+
+import (
+	"slices"
+	"sync"
+
+	"github.com/shhac/dnd-campaigner/internal/game"
+)
+
+// page is one open copy of the page. The table and the browser both reach it, so
+// its view is only touched with the lock held.
+type page struct {
+	id  string
+	all func() []game.Event
+
+	mu    sync.Mutex
+	view  *view
+	taken int // how many events the view has had
+}
+
+// catchUp takes in whatever has happened and returns every line so far.
+func (p *page) catchUp() []Line {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	events := p.all()
+	for _, e := range events[p.taken:] {
+		p.view.take(e)
+	}
+	p.taken = len(events)
+	return p.view.lines
+}
+
+// lastShown is the last event this page shows, among the first so many.
+func (p *page) lastShown(among int) int {
+	lines := p.catchUp()
+	n := upTo(lines, among)
+	if n == 0 {
+		return 0
+	}
+	return lines[n-1].seq
+}
+
+func (p *page) thinker(id string) string {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return p.view.thinker(id)
+}
+
+func (p *page) met(handle string) (string, bool) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return p.view.met(handle)
+}
+
+// upTo is how many lines come from the first so many events.
+func upTo(lines []Line, seq int) int {
+	i := slices.IndexFunc(lines, func(l Line) bool { return l.seq > seq })
+	if i < 0 {
+		return len(lines)
+	}
+	return i
+}

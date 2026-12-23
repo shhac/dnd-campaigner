@@ -83,7 +83,7 @@ Give these to `play` or `continue`. All but `--web` and `--reveal` are saved wit
 | `--act 2` | lets the Game Master read the campaign's secrets up to that act. Starts at 1, and only you can raise it |
 | `--gm`, `--players`, `--npcs` | which model plays the Game Master, the party, and everyone else. `claude:opus`, `claude:opus` and `claude:sonnet` unless you say |
 | `--model Lasinne=claude:sonnet` | a different model for one person, in the party or with a page in `cast/`. Repeat it for more |
-| `--reveal` | also prints journals, private rolls and the Game Master's notes. **Spoilers** |
+| `--reveal` | also shows journals, private rolls and the Game Master's notes. In the browser, it starts with **Secrets** on. **Spoilers** |
 
 Games are saved outside this folder, in `~/.local/state/app.paulie.dnd-campaigner/games/`.
 

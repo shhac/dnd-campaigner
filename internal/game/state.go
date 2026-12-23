@@ -81,13 +81,20 @@ func (s State) Present() []string { return slices.Sorted(maps.Keys(s.Places)) }
 // Beside is everyone in the same place as someone, in the party or not,
 // themselves included.
 func (s State) Beside(id string) []string {
+	place, ok := s.Where(id)
+	if !ok {
+		return nil
+	}
+	return s.Company(place)
+}
+
+// Where is the place someone is in, and whether they are anywhere.
+func (s State) Where(id string) (string, bool) {
 	if place, ok := s.Places[id]; ok {
-		return s.Company(place)
+		return place, true
 	}
-	if role, ok := s.Cast[id]; ok {
-		return s.Company(role.Place)
-	}
-	return nil
+	role, ok := s.Cast[id]
+	return role.Place, ok
 }
 
 // Company is everyone in a place, the party first.

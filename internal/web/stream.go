@@ -1,0 +1,171 @@
+package web
+
+import (
+	"context"
+	"crypto/rand"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"strconv"
+	"time"
+
+	"github.com/shhac/dnd-campaigner/internal/game"
+)
+
+// hello is the first thing an open page is sent.
+type hello struct {
+	Page    string   `json:"page"`
+	Title   string   `json:"title"`
+	Scenes  int      `json:"scenes"`
+	Style   Style    `json:"style"`
+	As      string   `json:"as"`
+	Private bool     `json:"private"`
+	Eyes    []Person `json:"eyes"` // whose eyes can be looked through
+	At      int      `json:"at"`   // how many lines come before the one to show
+	Lines   []Line   `json:"lines"`
+	Live    live     `json:"live"`
+}
+
+// viewer is who a request looks as. Someone watching the whole table starts with
+// or without the private parts as the owner asked, and can change it.
+func (s *Server) viewer(r *http.Request) (Viewer, bool) {
+	as := r.URL.Query().Get("as")
+	if as == "" {
+		private, err := strconv.ParseBool(r.URL.Query().Get("private"))
+		return Viewer{Private: private || (err != nil && s.Private)}, true
+	}
+	for _, id := range s.present() {
+		if s.look.handle(id) == as {
+			return Viewer{As: id}, true
+		}
+	}
+	return Viewer{}, false
+}
+
+func (s *Server) present() []string {
+	present := game.Replay(s.Events()).Present()
+	if len(present) == 0 {
+		return s.Campaign.Starting
+	}
+	return present
+}
+
+// eyes are the party's names and colours, for the person watching to choose
+// from. It is them who knows these, not whoever they're looking through.
+func (s *Server) eyes() []Person {
+	var all []Person
+	for _, id := range s.present() {
+		c, _ := s.Campaign.Character(id)
+		all = append(all, Person{ID: s.look.handle(id), Name: c.Name, Party: true, Colour: s.look.party[id]})
+	}
+	return all
+}
+
+// moment is the last event that someone changing whose eyes they look through is
+// done with. They stay at the same moment, which the page they had open knows.
+func (s *Server) moment(r *http.Request, before *page) int {
+	n, err := strconv.Atoi(r.URL.Query().Get("line"))
+	if err != nil || before == nil {
+		return 0
+	}
+	lines := before.catchUp()
+	if n < 1 || n > len(lines) {
+		return 0
+	}
+	return lines[n-1].seq - 1
+}
+
+// events streams one viewer's lines as they come.
+func (s *Server) events(w http.ResponseWriter, r *http.Request) {
+	viewer, ok := s.viewer(r)
+	if !ok {
+		http.Error(w, "Nobody here goes by that.", http.StatusNotFound)
+		return
+	}
+	p := &page{id: rand.Text(), view: newView(viewer, s.Campaign, s.look), all: s.Events}
+	before := s.pace.page(r.URL.Query().Get("was"))
+	moment := s.moment(r, before)
+	s.pace.join(p, before, moment)
+	defer s.pace.leave(p)
+
+	w.Header().Set("Content-Type", "text/event-stream")
+	out := stream{w, http.NewResponseController(w)}
+	// What to wait on is always fetched before the lines are, so that anything
+	// happening in between is noticed.
+	now, read, moved := s.pace.now()
+	if moment == 0 {
+		moment = read
+	}
+	lines := p.catchUp()
+	now.Thinking = p.thinker(now.Thinking)
+	if out.send("hello", s.greeting(p, moment, lines, now)) != nil {
+		return
+	}
+	s.follow(r.Context(), out, p, len(lines), now, moved)
+}
+
+func (s *Server) greeting(p *page, moment int, lines []Line, now live) hello {
+	h := hello{Page: p.id, Title: s.Campaign.Title, Scenes: s.Scenes, Style: s.Theme.Style, Private: p.view.secrets(),
+		Eyes: s.eyes(), At: upTo(lines, moment), Lines: lines, Live: now}
+	if !p.view.everyone() {
+		h.As = s.look.handle(p.view.As)
+	}
+	return h
+}
+
+// follow sends whatever is new until the page closes.
+func (s *Server) follow(ctx context.Context, out stream, p *page, sent int, now live, moved chan struct{}) {
+	still := time.NewTicker(20 * time.Second)
+	defer still.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-still.C:
+			if out.beat() != nil {
+				return
+			}
+			continue
+		case <-moved:
+		}
+		var then live
+		then, _, moved = s.pace.now()
+		if lines := p.catchUp(); len(lines) > sent {
+			if out.send("lines", lines[sent:]) != nil {
+				return
+			}
+			sent = len(lines)
+		}
+		then.Thinking = p.thinker(then.Thinking)
+		if then == now {
+			continue
+		}
+		if out.send("live", then) != nil {
+			return
+		}
+		now = then
+	}
+}
+
+type stream struct {
+	w     http.ResponseWriter
+	flush *http.ResponseController
+}
+
+func (s stream) send(name string, v any) error {
+	data, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	if _, err := fmt.Fprintf(s.w, "event: %s\ndata: %s\n\n", name, data); err != nil {
+		return err
+	}
+	return s.flush.Flush()
+}
+
+func (s stream) beat() error {
+	if _, err := s.w.Write([]byte(":\n\n")); err != nil {
+		return err
+	}
+	return s.flush.Flush()
+}

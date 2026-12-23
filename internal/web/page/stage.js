@@ -1,0 +1,132 @@
+// The people, and what they say and do.
+import { $, el, draw } from './dom.js'
+import { now, world, colour, kind, isPlate, parts, range, words, route, thinker } from './reading.js'
+
+// Whoever has no picture is a plain shape with their initial.
+const shapes = [
+  { h: 1, d: 'M100 12c25 0 40 19 40 45 0 20-8 35-18 44 4 12 14 17 30 23 24 9 34 26 36 60l4 116H8l4-116c2-34 12-51 36-60 16-6 26-11 30-23-10-9-18-24-18-44 0-26 15-45 40-45Z' },
+  { h: .93, d: 'M100 8c34 0 50 24 48 58-1 22 4 34 12 46 22 8 32 28 34 58l6 130H0l6-130c2-30 12-50 34-58 8-12 13-24 12-46-2-34 14-58 48-58Z' },
+  { h: 1.04, d: 'M100 14c21 0 35 17 35 42 0 21-8 37-18 45 2 11 12 14 32 19 30 7 42 28 44 62l5 118H2l5-118c2-34 14-55 44-62 20-5 30-8 32-19-10-8-18-24-18-45 0-25 14-42 35-42Z' },
+]
+const pick = id => [...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % shapes.length
+const initial = name => ([...name.replace(/^(the|a|an) /i, '')][0] || '?').toUpperCase()
+const picture = (p, mood = 'neutral') => `art/${now.game.page}/${p.id}/${mood}`
+export const dots = () => el('span', { className: 'dots' }, el('i'), el('i'), el('i'))
+
+// face is a small square of someone's face.
+export function face(p) {
+  if (!p.head) return el('span', { className: 'face' }, initial(p.name))
+  const zoom = 3.1, x = ((.5 - p.head.x * zoom) / (1 - zoom)) * 100
+  return el('span', { className: 'face drawn' }, el('i', { css: { 'background-image': `url("${picture(p)}")`, 'background-position': `${x}% ${p.head.top * 30}%` } }))
+}
+
+function figure(p) {
+  const s = p.head ? { h: 1 } : shapes[pick(p.id)]
+  const art = p.head ? el('img', { src: picture(p), alt: '' }) : draw('svg', { viewBox: '0 0 200 300', preserveAspectRatio: 'xMidYMax meet' }, draw('path', { class: 'coat', d: s.d }), draw('text', { x: 100, y: 226 }, initial(p.name)))
+  const e = el('button', { className: 'who', css: { '--c': p.colour, '--h': s.h } }, el('span', { className: 'body' }, art), dots())
+  e.dataset.id = p.id
+  e.setAttribute('aria-label', p.name)
+  return e
+}
+
+const figureOf = id => (id ? $('#people').querySelector(`[data-id="${id}"]`) : null)
+const middle = e => (parseFloat(e.style.getPropertyValue('--x')) / 100) * innerWidth
+
+// cast is who there is room for, those concerned first, and who is only named.
+function cast(l) {
+  const { order, people } = world(), most = Math.max(2, Math.min(6, Math.floor(innerWidth / 260)))
+  const weight = id => (id === l.from ? 0 : l.aimed?.includes(id) ? 1 : people.get(id)?.party ? 2 : 3)
+  const here = order.filter(id => people.has(id))
+  const standing = new Set([...here].sort((a, b) => weight(a) - weight(b)).slice(0, most))
+  return { standing: here.filter(id => standing.has(id)), rest: here.filter(id => !standing.has(id)) }
+}
+
+export function drawPeople(l) {
+  const { people } = world(), { standing, rest } = cast(l), box = $('#people')
+  for (const e of [...box.children]) if (!standing.includes(e.dataset.id) || e.getAttribute('aria-label') !== people.get(e.dataset.id).name) e.remove()
+  const edge = innerWidth < 600 ? 38 : [50, 50, 32, 22, 15][standing.length] ?? 11
+  standing.forEach((id, i) => {
+    let e = figureOf(id)
+    if (!e) box.append((e = figure(people.get(id))))
+    const x = standing.length === 1 ? 50 : edge + ((100 - 2 * edge) * i) / (standing.length - 1)
+    e.style.setProperty('--x', x + '%')
+    e.className = 'who'
+    void e.offsetWidth // so the same movement can play again
+    if (id === l.from && !l.roll && now.part === 0) e.classList.add(l.quiet ? 'quiet' : l.kind)
+    if (id === l.from) e.classList.add('on')
+    else if (l.aimed?.includes(id)) e.classList.add('to')
+    else if (l.deaf?.includes(id)) e.classList.add('deaf')
+    if (l.aimed?.length) e.style.setProperty('--d', standing.indexOf(l.aimed[0]) < i ? -1 : 1)
+  })
+  $('#crowd').textContent = rest.length ? 'Also here: ' + rest.map(id => people.get(id).name).join(', ') : ''
+}
+
+export function drawThinking() {
+  const who = thinker()
+  for (const e of $('#people').children) e.classList.toggle('thinking', e.dataset.id === who)
+  for (const e of $('#party').children) e.classList.toggle('thinking', e.dataset.id === who && !figureOf(who))
+}
+
+const caption = l => (l.kind === 'beat' ? 'The scene ends' : [l.fromName, l.how].filter(Boolean).join(' '))
+
+function bubble(l) {
+  if (isPlate(l)) return el('div', { className: 'body' }, caption(l))
+  const last = parts(l).length - 1, { quoted } = kind(l)
+  return el('div', { className: 'body' }, quoted && now.part === 0 ? '“' : '', ...words(l, ...range(l)), quoted && now.part === last ? '”' : '')
+}
+
+const under = e => e.offsetTop + e.offsetHeight + 34
+
+export function say(l) {
+  const box = $('#say'), count = parts(l).length, who = figureOf(l.from)
+  if (l.roll) return box.replaceChildren()
+  const plate = isPlate(l), told = !plate && (kind(l).boxed || !who), how = route(l)
+  box.className = [l.kind, l.quiet ? 'quiet' : '', plate ? 'plate' : told ? 'told' : ''].join(' ')
+  box.style.setProperty('--c', colour(l.from))
+  box.style.setProperty('--below', Math.max(under($('#where')), under($('#eyes'))) + 'px')
+  box.replaceChildren(el('div', { className: now.part ? '' : told || l.quiet ? 'seep' : 'pop' },
+    el('div', { className: 'tag' }, el('b', {}, l.fromName || ''), how ? el('span', {}, how) : ''), bubble(l), el('div', { className: 'tail' }),
+    count > 1 ? el('div', { className: 'more' }, `${now.part + 1} of ${count}`) : ''))
+  if (!plate && !told) place(box, l, who)
+}
+
+// place puts a bubble over whoever it comes from, clear of what is at the top. A
+// journal goes to one side, so that its writer's face can be seen.
+function place(box, l, who) {
+  const half = box.offsetWidth / 2, x = middle(who), journal = l.kind === 'journal'
+  const aside = (half + innerWidth * .11) * (x > innerWidth * .45 ? -1 : 1)
+  const centre = journal && innerWidth > 860 ? x + aside : x
+  const left = Math.min(innerWidth - half - 20, Math.max(half + 20, centre))
+  const top = left - half < $('#where').offsetWidth ? Math.max(under($('#where')), under($('#eyes'))) : under($('#eyes'))
+  const overhead = parseFloat(getComputedStyle(who).bottom) + who.offsetHeight * 1.08 * parseFloat(who.style.getPropertyValue('--h'))
+  const bottom = journal ? innerHeight * .27 : Math.min(overhead, innerHeight - box.offsetHeight - top)
+  box.style.setProperty('--bx', left + 'px')
+  box.style.setProperty('--by', bottom + 'px')
+  box.style.setProperty('--t', Math.max(-half + 30, Math.min(half - 80, x - left - 20)) + 'px')
+}
+
+// thread joins a whisper to whoever it was for.
+export function thread(l) {
+  const from = figureOf(l.from), to = l.quiet && from ? (l.aimed || []).map(figureOf).filter(e => e && e !== from) : []
+  $('#thread').replaceChildren(...to.map(e => {
+    const y = innerHeight - parseFloat(getComputedStyle(from).bottom) - from.offsetHeight * .6, a = middle(from), b = middle(e)
+    return draw('path', { d: `M${a} ${y}Q${(a + b) / 2} ${y - 70} ${b} ${y}` })
+  }))
+}
+
+export function dice(l) {
+  const box = $('#dice'), r = l.roll
+  box.classList.toggle('on', !!r)
+  if (!r) return box.replaceChildren()
+  box.style.setProperty('--c', world().people.get(l.from)?.colour || now.game.style.ground)
+  const spare = [...(r.kept || r.dice)]
+  const thrown = r.dice.map(n => {
+    const i = spare.indexOf(n), kept = i >= 0
+    if (kept) spare.splice(i, 1)
+    return el('span', { className: `die d${r.sides}${kept ? '' : ' lost'}` }, String(n))
+  })
+  const plus = r.modifier ? el('span', {}, r.modifier > 0 ? '+' + r.modifier : '−' + -r.modifier) : ''
+  box.replaceChildren(el('div', { className: 'bar' }), el('div', { className: 'out' },
+    el('div', { className: 'sum' }, el('span', {}, `${l.fromName}: ${r.what}`), el('div', {}, ...thrown, plus), route(l) ? el('small', {}, route(l)) : ''),
+    el('div', { className: 'total' }, String(r.total))))
+}

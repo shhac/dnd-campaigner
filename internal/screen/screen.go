@@ -159,12 +159,7 @@ func (s *Screen) arrow() string { return s.paint(dim, " → ") }
 // Game Master, who always does.
 func (s *Screen) audience(e game.Event) string {
 	perceived := func(id string) bool { return id == e.Actor || slices.Contains(e.SeenBy, id) }
-	var others []string
-	for _, id := range e.SeenBy {
-		if id != game.GM && id != e.Actor {
-			others = append(others, id)
-		}
-	}
+	others := e.Others()
 	party := game.Replay(s.events).Present()
 	if len(others) > 1 && !slices.ContainsFunc(party, func(id string) bool { return !perceived(id) }) {
 		return s.paint(dim, "everyone")
@@ -210,7 +205,7 @@ func (s *Screen) roll(e game.Event) {
 	if e.Roll == nil {
 		return
 	}
-	what := strings.TrimSuffix(e.Text, ", "+e.Roll.String())
+	what := e.RolledFor()
 	text := fmt.Sprintf("⚄ %s: %s rolled %v, total ", what, e.Roll.Expr, e.Roll.Dice)
 	s.block(s.route(e, ""), "", s.paint(dim, text)+s.paint(bold, fmt.Sprint(e.Roll.Total)))
 }

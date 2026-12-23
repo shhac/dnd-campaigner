@@ -9,18 +9,23 @@ import (
 // pace keeps the game from running ahead of whoever is reading it. One turn is
 // prepared while they read another, and the next waits.
 type pace struct {
-	mu     sync.Mutex
-	moved  chan struct{} // closed and replaced whenever something here changes
-	pages  []*page       // open pages, the one in charge last
-	paused bool
-	free   bool // the game doesn't wait for a reader
+	mu    sync.Mutex
+	moved chan struct{} // closed and replaced whenever something here changes
+	pages []*page       // open pages, the one in charge last
+	live
 
 	read     int // the last event the reader is done with
 	last     int // how much had happened when the latest turn began
 	previous int // and the one before
-	held     bool
-	thinking string
-	over     bool
+}
+
+// live is what is going on just now, as pages are told it.
+type live struct {
+	Thinking string `json:"thinking"`
+	Paused   bool   `json:"paused"`
+	Free     bool   `json:"free"` // the game doesn't wait for a reader
+	Held     bool   `json:"held"` // the table is waiting for the reader
+	Over     bool   `json:"over"`
 }
 
 func newPace(already int) *pace {
@@ -36,11 +41,19 @@ func (p *pace) change(do func()) {
 	p.moved = make(chan struct{})
 }
 
+// now is what is going on, how far the reader has got, and what to wait on for
+// either to change.
+func (p *pace) now() (live, int, chan struct{}) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return p.live, p.read, p.moved
+}
+
 // hold waits until the reader is ready for another turn. happened is how many
 // events there are so far.
 func (p *pace) hold(ctx context.Context, happened int) error {
-	p.change(func() { p.previous, p.last, p.held = p.last, happened, true })
-	defer p.change(func() { p.held = false })
+	p.change(func() { p.previous, p.last, p.Held = p.last, happened, true })
+	defer p.change(func() { p.Held = false })
 	for {
 		p.mu.Lock()
 		ready, moved := p.ready(), p.moved
@@ -60,19 +73,20 @@ func (p *pace) hold(ctx context.Context, happened int) error {
 // played. Only what their page shows counts, or a turn played where they can't
 // see would keep the game waiting for ever.
 func (p *pace) ready() bool {
-	if p.paused {
+	if p.Paused || len(p.pages) == 0 {
 		return false
 	}
-	if p.free {
-		return true
-	}
-	if len(p.pages) == 0 {
-		return false
-	}
-	return p.read >= p.pages[len(p.pages)-1].lastShown(p.previous)
+	return p.Free || p.read >= p.pages[len(p.pages)-1].lastShown(p.previous)
 }
 
-func (p *pace) join(who *page) { p.change(func() { p.pages = append(p.pages, who) }) }
+// join adds a page that has been opened. It isn't in charge until somebody uses
+// it, unless it takes over from the page that was.
+func (p *pace) join(who, after *page, read int) {
+	p.change(func() {
+		p.pages = slices.Insert(p.pages, slices.Index(p.pages, after)+1, who)
+		p.read = max(p.read, read)
+	})
+}
 
 func (p *pace) leave(who *page) {
 	p.change(func() { p.pages = slices.DeleteFunc(p.pages, func(o *page) bool { return o == who }) })
@@ -85,4 +99,15 @@ func (p *pace) lead(who *page) {
 		return
 	}
 	p.pages = append(slices.Delete(p.pages, i, i+1), who)
+}
+
+// page is an open page by its number, or nil.
+func (p *pace) page(id string) *page {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	i := slices.IndexFunc(p.pages, func(o *page) bool { return o.id == id })
+	if i < 0 {
+		return nil
+	}
+	return p.pages[i]
 }

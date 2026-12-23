@@ -22,6 +22,12 @@ type Viewer struct {
 	Private bool
 }
 
+// everyone is whether the page is looking at the table, not through a character.
+func (v Viewer) everyone() bool { return v.As == "" }
+
+// secrets is whether private things that reach this viewer are shown.
+func (v Viewer) secrets() bool { return v.Private || !v.everyone() }
+
 // Line is one thing to show. N counts only what this viewer is shown, since a gap
 // would say that something happened elsewhere.
 type Line struct {
@@ -54,7 +60,7 @@ type Roll struct {
 	Kept     []int  `json:"kept"`
 	Modifier int    `json:"modifier"`
 	Total    int    `json:"total"`
-	Sides    string `json:"sides"`
+	Sides    int    `json:"sides"`
 }
 
 // Stage is a place and the people in it.
@@ -104,6 +110,7 @@ type view struct {
 	stage     Stage  // by the log's names
 	told      *Stage // the stage as the page last had it
 	people    []known
+	seen      map[string]bool // people outside the party who have shown themselves where they are
 	spellings []spelling
 }
 
@@ -114,15 +121,13 @@ type known struct {
 }
 
 func newView(v Viewer, c *campaign.Campaign, l *look) *view {
-	return &view{Viewer: v, campaign: c, look: l, state: game.Begin()}
+	return &view{Viewer: v, campaign: c, look: l, state: game.Begin(), seen: map[string]bool{}}
 }
-
-// everyone is whether the page is looking at the table, not through a character.
-func (v *view) everyone() bool { return v.As == "" }
 
 // take adds the line an event makes for this viewer, if it makes one.
 func (v *view) take(e game.Event) {
 	v.state.Apply(e)
+	v.loseSight(e)
 	if !v.everyone() && !e.Witnessed(v.As) {
 		return
 	}
@@ -131,9 +136,7 @@ func (v *view) take(e game.Event) {
 	if shown {
 		line.Met = v.meet(e)
 	}
-	if v.changesStage(e, shown) {
-		v.setStage(e)
-	}
+	v.notice(e, shown)
 	if !shown {
 		return
 	}
@@ -150,12 +153,16 @@ func (v *view) take(e game.Event) {
 // shows says whether an event this viewer knows of makes a line.
 func (v *view) shows(e game.Event) bool {
 	switch e.Kind {
-	case game.Narration, game.Speech, game.Action, game.Attempt, game.Roll, game.Move, game.Session:
-		return e.Kind != game.Roll || e.Roll != nil
+	case game.Narration, game.Speech, game.Action, game.Attempt, game.Session:
+		return true
+	case game.Roll:
+		return e.Roll != nil
+	case game.Move:
+		return v.secrets() || slices.ContainsFunc(e.SeenBy, v.inParty)
 	case game.Beat:
 		return v.everyone()
 	case game.Prompt, game.Inner, game.Journal:
-		return !v.everyone() || v.Private
+		return v.secrets()
 	case game.Ruling, game.Note, game.Enter, game.Exit:
 		return v.everyone() && v.Private
 	}
@@ -228,7 +235,7 @@ func (v *view) person(k known) Person {
 	}
 	p.Looks = body(v.campaign.Appearance(k.id).Text)
 	if v.everyone() || v.As == k.id {
-		p.Numbers = numbers(c, !v.everyone() || v.Private)
+		p.Numbers = numbers(c, v.secrets())
 	}
 	return p
 }
@@ -251,15 +258,47 @@ func body(text string) string {
 	return strings.TrimSpace(text)
 }
 
-// changesStage is when this viewer finds out who is around. The log doesn't tell
-// those left behind that someone has gone, so a character notices when the GM next
+// notice is when this viewer finds out who is around. The log doesn't tell those
+// left behind that someone has gone, so a character notices when the GM next
 // describes something, or when they go somewhere themselves.
-func (v *view) changesStage(e game.Event, shown bool) bool {
-	if v.everyone() {
-		return shown
+func (v *view) notice(e game.Event, shown bool) {
+	if shown {
+		v.sight(e)
 	}
 	moved := (e.Kind == game.Move || e.Kind == game.Arrival) && slices.Contains(e.Who, v.As)
-	return moved || e.Kind == game.Session || e.Kind == game.Narration || v.appears(e)
+	switch {
+	case v.everyone():
+		if shown {
+			v.lookAround(v.focus(e))
+		}
+	case moved || e.Kind == game.Session || e.Kind == game.Narration:
+		v.lookAround(v.As)
+	case v.appears(e):
+		v.stage.People = append(slices.Clone(v.stage.People), e.Actor)
+	}
+}
+
+// sight is who an event shows to be there, among people outside the party.
+func (v *view) sight(e game.Event) {
+	v.seen[e.Actor] = true
+	if e.Kind != game.Move {
+		return
+	}
+	for _, id := range e.Who {
+		v.seen[id] = v.knows(id)
+	}
+}
+
+// loseSight forgets that someone was seen once they have gone anywhere, noticed
+// or not. If they come back without showing themselves, nobody has told this
+// viewer, whose page mustn't either.
+func (v *view) loseSight(e game.Event) {
+	if e.Kind != game.Move && e.Kind != game.Enter && e.Kind != game.Exit {
+		return
+	}
+	for _, id := range e.Who {
+		delete(v.seen, id)
+	}
 }
 
 // appears is whether someone who wasn't on stage has just been seen to act.
@@ -267,26 +306,17 @@ func (v *view) appears(e game.Event) bool {
 	return e.Actor != "" && e.Actor != game.GM && !slices.Contains(v.stage.People, e.Actor) && v.placeOf(e.Actor) == v.placeOf(v.As)
 }
 
-func (v *view) setStage(e game.Event) {
-	if !v.everyone() && v.appears(e) && e.Kind != game.Narration {
-		v.stage.People = append(slices.Clone(v.stage.People), e.Actor)
-		return
-	}
+// lookAround sets the stage to wherever somebody is.
+func (v *view) lookAround(who string) {
 	place := v.stage.Place
-	if at := v.placeOf(v.focus(e)); at != "" {
+	if at := v.placeOf(who); at != "" {
 		place = at
 	}
-	v.stage = Stage{Place: place, People: slices.DeleteFunc(v.state.Company(place), func(id string) bool {
-		_, outside := game.InCast(id)
-		return outside && !v.knows(id)
-	})}
+	v.stage = Stage{Place: place, People: slices.DeleteFunc(v.state.Company(place), v.unseen)}
 }
 
-// focus is whoever's place an event happens in.
+// focus is whoever's place an event happens in, for someone watching the table.
 func (v *view) focus(e game.Event) string {
-	if !v.everyone() {
-		return v.As
-	}
 	if e.Actor != "" && e.Actor != game.GM {
 		return e.Actor
 	}
@@ -299,14 +329,44 @@ func (v *view) focus(e game.Event) string {
 }
 
 func (v *view) placeOf(id string) string {
-	if place, ok := v.state.Places[id]; ok {
-		return place
-	}
-	return v.state.Cast[id].Place
+	place, _ := v.state.Where(id)
+	return place
 }
 
 func (v *view) knows(id string) bool {
 	return slices.ContainsFunc(v.people, func(k known) bool { return k.id == id })
+}
+
+func (v *view) inParty(id string) bool {
+	_, ok := v.campaign.Character(id)
+	return ok
+}
+
+// unmet is somebody outside the party who has never shown themselves, and unseen
+// is one who hasn't since they got where they are.
+func (v *view) unmet(id string) bool  { return !v.inParty(id) && !v.knows(id) }
+func (v *view) unseen(id string) bool { return !v.inParty(id) && !v.seen[id] }
+
+// thinker is who this viewer can tell is thinking. Anyone out of their sight is
+// the Game Master's business, so it reads as that.
+func (v *view) thinker(id string) string {
+	if id == "" || id == game.GM {
+		return id
+	}
+	if slices.Contains(v.stage.People, id) || (v.inParty(id) && v.everyone()) {
+		return v.look.handle(id)
+	}
+	return game.GM
+}
+
+// met is who a handle means, if this viewer has met them. Only then may they
+// have a picture of them.
+func (v *view) met(handle string) (string, bool) {
+	i := slices.IndexFunc(v.people, func(k known) bool { return v.look.handle(k.id) == handle })
+	if i < 0 {
+		return "", false
+	}
+	return v.people[i].id, true
 }
 
 func (v *view) handles(ids []string) []string {

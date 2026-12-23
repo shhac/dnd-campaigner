@@ -170,7 +170,7 @@ func (t *Table) check(_ *turn, a checkArgs) (string, error) {
 	if rolled.Total < a.DC {
 		outcome = "fails"
 	}
-	if _, err := t.Log.Record(game.Event{Kind: game.Roll, Actor: c.ID, Text: a.Skill + ", " + rolled.String(), Roll: &rolled, SeenBy: withGM(with(c.ID, others))}); err != nil {
+	if _, err := t.Log.Record(game.Event{Kind: game.Roll, Actor: c.ID, Text: game.RollText(a.Skill, rolled), Roll: &rolled, SeenBy: withGM(with(c.ID, others))}); err != nil {
 		return "", err
 	}
 	ruling := fmt.Sprintf("%s's %s check %s: %d against DC %d. At stake: %s", c.Name, a.Skill, outcome, rolled.Total, a.DC, a.Why)
@@ -213,7 +213,7 @@ func (t *Table) rollFor(_ *turn, a rollArgs) (string, error) {
 	if err != nil {
 		return "", seat.Refuse("%v", err)
 	}
-	return t.record(game.Event{Kind: game.Roll, Actor: game.GM, Text: a.For + ", " + rolled.String(), Roll: &rolled, SeenBy: withGM(seenBy)}, rolled.String())
+	return t.record(game.Event{Kind: game.Roll, Actor: game.GM, Text: game.RollText(a.For, rolled), Roll: &rolled, SeenBy: withGM(seenBy)}, rolled.String())
 }
 
 func (t *Table) move(_ *turn, a moveArgs) (string, error) {

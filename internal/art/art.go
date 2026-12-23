@@ -97,6 +97,6 @@ func (g Gallery) Of(id, look, mood string) (Picture, bool) {
 	if !strings.HasPrefix(id, "cast/") {
 		id = "party/" + id
 	}
-	p, ok := g.pictures[path.Join(id, look, mood)]
+	p, ok := g.pictures[id+"/"+look+"/"+mood]
 	return p, ok
 }

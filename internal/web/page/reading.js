@@ -1,0 +1,131 @@
+// Where the reader is, and what the viewer knows by then.
+import { el } from './dom.js'
+
+export const now = {
+  game: null, // what the server said when the page opened
+  live: {}, // what is going on at the table
+  lines: [],
+  at: 0, // the line being read. One past the last means everything has been
+  part: 0, // a long line is told a few sentences at a time
+  speed: localStorage.speed || 'normal',
+  lost: false,
+}
+
+// How each kind of line is told. Room is how many letters go in one part.
+const kinds = {
+  narration: { room: 300, boxed: true },
+  prompt: { room: 300, boxed: true },
+  enter: { room: 300, boxed: true },
+  ruling: { room: 300, boxed: true, label: 'ruling' },
+  note: { room: 300, boxed: true, label: 'a private note' },
+  action: { room: 230, done: true },
+  attempt: { room: 230, done: true },
+  inner: { room: 230, done: true, label: 'a private roll' },
+  speech: { room: 175, quoted: true },
+  journal: { done: true, label: 'journal' },
+  beat: { boxed: true, plate: true },
+  move: { plate: true },
+  session: { plate: true },
+  exit: { plate: true },
+}
+export const kind = l => kinds[l.kind] || {}
+// A plate is a caption with nobody's words on it.
+export const isPlate = l => !!kind(l).plate && !l.text?.length
+
+export const shown = () => Math.min(now.at, now.lines.length - 1)
+export const current = () => now.lines[shown()]
+export const finished = () => now.at >= now.lines.length
+
+// ---- what the viewer knows by the line being read ----
+
+let known
+export function forget() {
+  known = { upTo: 0, people: new Map(), stage: { place: '', people: [] }, order: [], scene: 1 }
+}
+forget()
+
+export function world() {
+  const last = shown()
+  if (known.upTo > last + 1) forget()
+  for (; known.upTo <= last; known.upTo++) {
+    const l = now.lines[known.upTo]
+    for (const p of l.met || []) known.people.set(p.id, p)
+    if (l.stage) {
+      const here = l.stage.people
+      known.stage = l.stage
+      known.order = [...known.order.filter(id => here.includes(id)), ...here.filter(id => !known.order.includes(id))]
+    }
+    if (l.quiet && l.aimed?.length) known.order = beside(known.order, l.from, l.aimed[0])
+    if (l.kind === 'session') known.scene = 1
+    if (l.scene) known.scene = l.scene + 1
+  }
+  return known
+}
+
+// Nobody has a place of their own. People stand as they turned up, and somebody
+// with a quiet word to say goes over to say it.
+function beside(order, who, other) {
+  const from = order.indexOf(who), to = order.indexOf(other)
+  if (from < 0 || to < 0 || Math.abs(from - to) === 1) return order
+  const rest = order.filter(id => id !== who)
+  rest.splice(rest.indexOf(other) + (from > to ? 1 : 0), 0, who)
+  return rest
+}
+
+export const colour = id => world().people.get(id)?.colour || now.game.eyes.find(p => p.id === id)?.colour || now.game.style.paper
+
+// ---- words ----
+
+const plain = l => (l.text || []).map(s => s.t).join('')
+const sentences = new Intl.Segmenter('en', { granularity: 'sentence' })
+
+// cut is where to break a sentence that is too long: after a comma if there is
+// one late enough, or else after a word, or else anywhere.
+function cut(text, from, size) {
+  const comma = Math.max(text.lastIndexOf(', ', from + size), text.lastIndexOf('; ', from + size)) + 2
+  if (comma > from + size / 2) return comma
+  const space = text.lastIndexOf(' ', from + size) + 1
+  return space > from ? space : from + size
+}
+
+function breaks(text, size) {
+  const ends = []
+  let from = 0, to = 0
+  for (const { segment, index } of sentences.segment(text)) {
+    if (to > from && index + segment.trimEnd().length - from > size) { ends.push(to); from = to }
+    to = index + segment.length
+    while (to - from > size * 1.7) { from = cut(text, from, size); ends.push(from) }
+  }
+  return [...ends, text.length]
+}
+
+export const parts = l => breaks(plain(l), kind(l).room || Infinity)
+// range is which letters of a line are being shown.
+export function range(l) {
+  const ends = parts(l)
+  return [ends[now.part - 1] || 0, ends[now.part]]
+}
+export const lastPart = l => parts(l).length - 1
+export const wordsShown = l => plain(l).slice(...range(l)).split(/\s+/).length
+
+export function words(l, from = 0, to = Infinity) {
+  const out = []
+  let i = 0
+  for (const s of l.text || []) {
+    const t = s.t.slice(Math.max(0, from - i), Math.max(0, to - i))
+    i += s.t.length
+    if (!t) continue
+    const inner = s.p ? el('span', { className: 'nm', css: { '--n': colour(s.p) } }, t) : t
+    out.push(s.w ? el('em', { className: 'written' }, inner) : inner)
+  }
+  return out
+}
+
+export const route = l => kind(l).label || (l.how || '').replace(/^to /, '→ ') + (l.quiet ? ', quietly' : '')
+
+// Whoever is thinking is working on what comes next, so it's shown only to
+// somebody who has caught up.
+export function thinker() {
+  const l = current()
+  return l && shown() === now.lines.length - 1 && now.part === lastPart(l) ? now.live.thinking : ''
+}

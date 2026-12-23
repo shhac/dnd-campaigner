@@ -121,7 +121,7 @@ func TestOnlyThePageItselfIsAnswered(t *testing.T) {
 func TestAPictureIsOnlyForThoseWhoHaveMetThePerson(t *testing.T) {
 	all := []string{"verdakho", "ossara"}
 	s := open(t, "the-ember-tithe",
-		game.Event{Kind: game.Session, Who: all, SeenBy: append([]string{game.GM}, all...)},
+		game.Event{Kind: game.Session, Who: all, SeenBy: withGM(all...)},
 		game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{"cast/currodze"}, Name: "Currodze", Voice: "a cook", Place: "the yard", SeenBy: []string{game.GM, "cast/currodze"}},
 		game.Event{Kind: game.Speech, Actor: "cast/currodze", Voice: "a cook", Text: "Eat.", SeenBy: []string{game.GM, "ossara", "cast/currodze"}},
 	)
@@ -153,10 +153,9 @@ func TestAPictureIsOnlyForThoseWhoHaveMetThePerson(t *testing.T) {
 // Someone out of sight is the Game Master's business until they show themselves.
 func TestThinkingDoesNotGiveAnyoneAway(t *testing.T) {
 	all := []string{"verdakho", "ossara"}
-	withGM := append([]string{game.GM}, all...)
 	s := open(t, "the-ember-tithe",
-		game.Event{Kind: game.Session, Who: all, SeenBy: withGM},
-		game.Event{Kind: game.Arrival, Who: all, Place: "the inn", SeenBy: withGM},
+		game.Event{Kind: game.Session, Who: all, SeenBy: withGM(all...)},
+		game.Event{Kind: game.Arrival, Who: all, Place: "the inn", SeenBy: withGM(all...)},
 		game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{"cast/currodze"}, Name: "Currodze", Voice: "a shadow", Place: "the inn", SeenBy: []string{game.GM, "cast/currodze"}},
 		game.Event{Kind: game.Move, Actor: game.GM, Who: all[:1], Place: "the yard", SeenBy: []string{game.GM, "verdakho"}},
 		game.Event{Kind: game.Narration, Actor: game.GM, Text: "Rain.", SeenBy: []string{game.GM, "ossara"}},
@@ -180,9 +179,9 @@ func TestThinkingDoesNotGiveAnyoneAway(t *testing.T) {
 // A class can be the secret itself, so nobody else's page has it.
 func TestNumbersAreForTheirOwner(t *testing.T) {
 	all := []string{"verdakho", "ossara"}
-	s := open(t, "the-ember-tithe", game.Event{Kind: game.Session, Who: all, SeenBy: append([]string{game.GM}, all...)},
-		game.Event{Kind: game.Arrival, Who: all, Place: "the inn", SeenBy: append([]string{game.GM}, all...)},
-		game.Event{Kind: game.Narration, Actor: game.GM, Text: "Rain.", SeenBy: append([]string{game.GM}, all...)})
+	s := open(t, "the-ember-tithe", game.Event{Kind: game.Session, Who: all, SeenBy: withGM(all...)},
+		game.Event{Kind: game.Arrival, Who: all, Place: "the inn", SeenBy: withGM(all...)},
+		game.Event{Kind: game.Narration, Actor: game.GM, Text: "Rain.", SeenBy: withGM(all...)})
 	numbers := func(as string) map[string]*Numbers {
 		found := map[string]*Numbers{}
 		for _, l := range through(s, as).catchUp() {

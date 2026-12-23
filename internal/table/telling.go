@@ -214,18 +214,16 @@ func (t *Table) speaker(to, who string, e game.Event) string {
 	if to == game.GM || to == e.Actor {
 		return fmt.Sprintf("%s, quietly, to %s", who, strings.Join(e.To, " and "))
 	}
-	return who + ", quietly, to " + strings.Join(append([]string{"you"}, t.names(t.others(e, to))...), " and ")
+	return who + ", quietly, to " + strings.Join(append([]string{"you"}, t.names(others(e, to))...), " and ")
 }
 
 // others is every character besides the speaker and the listener who heard.
-func (t *Table) others(e game.Event, listener string) []string {
-	return slices.DeleteFunc(slices.Clone(e.SeenBy), func(id string) bool {
-		return id == game.GM || id == e.Actor || id == listener
-	})
+func others(e game.Event, listener string) []string {
+	return slices.DeleteFunc(e.Others(), func(id string) bool { return id == listener })
 }
 
 func hidden(to string, e game.Event) string {
-	if len(e.SeenBy) > 2 || (to != game.GM && to != e.Actor) {
+	if len(e.Others()) > 0 || (to != game.GM && to != e.Actor) {
 		return ""
 	}
 	return " [Nobody else sees this.]"

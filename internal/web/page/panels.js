@@ -1,0 +1,91 @@
+// Everything around the stage: the party's cards, the state of play, and the
+// two panels that slide in.
+import { $, el } from './dom.js'
+import { now, world, colour, kind, shown, finished, words, route, thinker } from './reading.js'
+import { dots, face } from './stage.js'
+
+const signed = n => (n < 0 ? '−' + -n : '+' + n)
+const short = s => s?.replace(/ \(.*/, '')
+const shut = () => el('button', { className: 'x' }, 'Close')
+
+export function where() {
+  const { stage: { place }, scene } = world(), { title, scenes, as } = now.game
+  $('#spot').textContent = place ? place[0].toUpperCase() + place.slice(1) : title
+  $('#when').textContent = (place ? title : '') + (as || !place ? '' : `, scene ${Math.min(scene, scenes)} of ${scenes}`)
+}
+
+// Somebody elsewhere goes last, and nothing is said about how they are doing,
+// because the viewer can't tell.
+export function party(l) {
+  const { people, order } = world(), box = $('#party')
+  const here = order.map(id => people.get(id)).filter(p => p?.party)
+  const away = now.game.eyes.map(p => people.get(p.id)).filter(p => p && !order.includes(p.id))
+  box.classList.toggle('many', here.length + away.length > 5)
+  box.replaceChildren(...here.map(p => present(p, l)), ...away.map(p => card(p, 'away', '???')))
+}
+
+function present(p, l) {
+  const n = p.numbers, state = p.id === l.from ? 'live' : l.deaf?.includes(p.id) ? 'unseen' : ''
+  return card(p, state, n ? [`HP ${n.hitPoints}`, `AC ${short(n.armour)}`, short(n.class)].filter(Boolean).join('  ') : '')
+}
+
+function card(p, state, facts) {
+  const e = el('button', { className: 'card ' + state, css: { '--c': p.colour } }, state === 'away' ? '' : face(p),
+    el('span', { className: 'is' }, el('b', {}, p.name), facts ? el('small', {}, facts) : ''), dots())
+  e.dataset.id = p.id
+  return e
+}
+
+function message() {
+  const { live, lines, lost, speed } = now, who = thinker()
+  if (lost) return 'The game isn’t answering. It may have been stopped in the terminal.'
+  if (live.paused) return live.over ? 'Paused.' : 'Paused. The table waits for you.'
+  if (live.over && shown() === lines.length - 1) return 'That’s all of it, for now.'
+  if (who) return `${who === 'gm' ? 'The Game Master' : world().people.get(who)?.name || 'Someone'} is thinking`
+  if (live.held && speed === 'wait' && !finished()) return 'Press ▶ when you’re ready.'
+  return ''
+}
+
+export function status() {
+  $('#status').textContent = message()
+  $('#status').classList.toggle('stop', !!now.live.paused || now.lost)
+  $('#play').textContent = now.live.paused ? 'Play' : 'Pause'
+}
+
+export function story() {
+  const box = $('#log')
+  if (!box.classList.contains('open')) return
+  const eyes = now.game.eyes.find(p => p.id === now.game.as)
+  box.replaceChildren(shut(), el('h2', {}, 'Story so far'), eyes ? `Only what ${eyes.name} knows` : '', ...now.lines.slice(0, shown() + 1).map(entry))
+  box.scrollTop = box.scrollHeight
+}
+
+function entry(l, i) {
+  const beat = l.kind === 'beat', { quoted, done } = kind(l)
+  const text = l.roll ? [`${l.roll.what}: ${l.roll.dice.join(', ')}, total ${l.roll.total}`] : words(l)
+  const e = el('button', { className: 'entry' + (i === shown() ? ' now' : ''), css: { '--c': colour(l.from) } },
+    el('h3', {}, el('b', {}, beat ? '' : l.fromName || ''), ' ' + (beat ? 'The scene ends' : route(l))),
+    el('span', { className: done ? 'did' : '' }, quoted ? '“' : '', ...text, quoted ? '”' : ''))
+  e.dataset.line = i
+  return e
+}
+
+export function sheet(id) {
+  const p = world().people.get(id), box = $('#sheet')
+  if (!p) return
+  box.style.setProperty('--c', p.colour)
+  box.replaceChildren(shut(), el('h2', {}, p.name), ...numbers(p.numbers), p.looks ? el('h3', {}, 'What people see') : '', p.looks ? el('p', {}, p.looks) : '')
+  box.classList.add('open')
+}
+
+function numbers(n) {
+  if (!n) return []
+  const fact = (v, name) => (v ? el('span', {}, el('b', {}, v), name) : '')
+  const skills = Object.entries(n.skills || {}).sort((a, b) => b[1] - a[1])
+  return [
+    el('div', { className: 'big' }, fact(n.class, 'class'), fact(n.level, 'level'), fact(n.hitPoints, 'hit points'), fact(n.armour, 'armour class')),
+    el('dl', {}, ...['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'].map(a => el('div', {}, el('dt', {}, a), el('dd', {}, signed(n.abilities[a] ?? 0))))),
+    skills.length ? el('h3', {}, 'Good at') : '',
+    el('ul', {}, ...skills.map(([k, v]) => el('li', {}, el('span', {}, k), el('b', {}, signed(v))))),
+  ]
+}

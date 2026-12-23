@@ -70,6 +70,23 @@ type Event struct {
 // Witnessed reports whether someone knows of the event.
 func (e Event) Witnessed(by string) bool { return slices.Contains(e.SeenBy, by) }
 
+// Others is everyone who knows of the event besides the GM, who always does, and
+// whoever did it.
+func (e Event) Others() []string {
+	return slices.DeleteFunc(slices.Clone(e.SeenBy), func(id string) bool { return id == GM || id == e.Actor })
+}
+
+// RollText is how a roll is written down, and RolledFor takes it apart again.
+func RollText(what string, r dice.Result) string { return what + ", " + r.String() }
+
+// RolledFor is what a roll was for, without its result.
+func (e Event) RolledFor() string {
+	if e.Roll == nil {
+		return e.Text
+	}
+	return strings.TrimSuffix(e.Text, RollText("", *e.Roll))
+}
+
 // Witnessed is every event one person knows of, in order.
 func Witnessed(events []Event, by string) []Event {
 	var known []Event

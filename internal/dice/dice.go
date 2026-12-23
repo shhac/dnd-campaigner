@@ -50,6 +50,15 @@ type Result struct {
 // String shows the working, such as "2d20kh1+3: [4 17] → 20".
 func (r Result) String() string { return fmt.Sprintf("%s: %v → %d", r.Expr, r.Dice, r.Total) }
 
+// Sides is how many sides each die had, or 0 if that can't be told.
+func (r Result) Sides() int {
+	e, err := parse(r.Expr)
+	if err != nil {
+		return 0
+	}
+	return e.sides
+}
+
 // D20 rolls a check with a modifier.
 func (r Roller) D20(modifier int, mode Mode) Result {
 	e := expression{count: 1, sides: 20, modifier: modifier}

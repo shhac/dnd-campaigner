@@ -1,0 +1,264 @@
+package web
+
+import (
+	"bufio"
+	"context"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"slices"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/shhac/dnd-campaigner/internal/game"
+)
+
+func withGM(ids ...string) []string { return append([]string{game.GM}, ids...) }
+
+// visit opens the page as a browser does, and returns its first message and a
+// way to close it.
+func visit(t *testing.T, s *Server, query string) (hello, func()) {
+	t.Helper()
+	ctx, done := context.WithCancel(t.Context())
+	t.Cleanup(done)
+	r, _ := http.NewRequestWithContext(ctx, http.MethodGet, s.URL()+"events?"+query, nil)
+	answer, err := http.DefaultClient.Do(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	lines := bufio.NewScanner(answer.Body)
+	lines.Buffer(nil, 1<<20)
+	for lines.Scan() {
+		if data, ok := strings.CutPrefix(lines.Text(), "data: "); ok {
+			var h hello
+			if err := json.Unmarshal([]byte(data), &h); err != nil {
+				t.Fatal(err)
+			}
+			return h, func() { done(); answer.Body.Close() }
+		}
+	}
+	t.Fatalf("%s said nothing", query)
+	return hello{}, nil
+}
+
+func post(t *testing.T, s *Server, what, body string) {
+	t.Helper()
+	r, _ := http.NewRequest(http.MethodPost, s.URL()+what, strings.NewReader(body))
+	r.Header.Set("Content-Type", "application/json")
+	r.Header.Set("Origin", "http://"+s.host)
+	answer, err := http.DefaultClient.Do(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	answer.Body.Close()
+	if answer.StatusCode != http.StatusNoContent {
+		t.Fatalf("%s %s: %s", what, body, answer.Status)
+	}
+}
+
+// split is a game in which Verdakho and Ossara are apart, and it's Ossara's turn.
+func split(t *testing.T) *Server {
+	t.Helper()
+	all := []string{"verdakho", "ossara"}
+	s := open(t, "the-ember-tithe",
+		game.Event{Kind: game.Session, Who: all, SeenBy: withGM(all...)},
+		game.Event{Kind: game.Arrival, Who: all, Place: "the inn", SeenBy: withGM(all...)},
+		game.Event{Kind: game.Narration, Actor: game.GM, Text: "Rain.", SeenBy: withGM("ossara")},
+		game.Event{Kind: game.Narration, Actor: game.GM, Text: "Mud.", SeenBy: withGM("verdakho")},
+		game.Event{Kind: game.Narration, Actor: game.GM, Text: "Wind.", SeenBy: withGM("ossara")},
+		game.Event{Kind: game.Prompt, Actor: game.GM, Who: all[1:], Text: "Well?", SeenBy: withGM("ossara")},
+		game.Event{Kind: game.Journal, Actor: "ossara", Text: "Cold.", SeenBy: []string{"ossara"}},
+	)
+	s.pace.change(func() { s.pace.read, s.pace.previous, s.pace.last = 0, 6, 7 })
+	return s
+}
+
+func released(s *Server) bool {
+	s.pace.mu.Lock()
+	defer s.pace.mu.Unlock()
+	return s.pace.ready()
+}
+
+func TestChangingWhoseEyesDoesNotStopTheGame(t *testing.T) {
+	s := split(t)
+	first, closed := visit(t, s, "as="+s.look.handle("ossara"))
+	post(t, s, "read", fmt.Sprintf(`{"page":%q,"n":2}`, first.Page)) // Rain.
+	if released(s) {
+		t.Fatal("the game went on with Ossara's last lines unread")
+	}
+	// On "Wind.", she looks through Verdakho instead, who has nothing to come.
+	second, _ := visit(t, s, fmt.Sprintf("as=%s&was=%s&line=3", s.look.handle("verdakho"), first.Page))
+	closed()
+	if second.At != len(second.Lines) {
+		t.Fatalf("Verdakho's page starts at %d of %d", second.At, len(second.Lines))
+	}
+	if !released(s) {
+		t.Error("the page has nothing left to read, and the game still waits for it")
+	}
+}
+
+func TestShowingSecretsStaysAtTheSameMoment(t *testing.T) {
+	s := split(t)
+	open, _ := visit(t, s, "private=false")
+	wind := slices.IndexFunc(open.Lines, func(l Line) bool { return len(l.Text) > 0 && l.Text[0].Text == "Wind." })
+	secrets, _ := visit(t, s, fmt.Sprintf("private=true&was=%s&line=%d", open.Page, open.Lines[wind].N))
+	if len(secrets.Lines) <= len(open.Lines) {
+		t.Fatal("no secrets were shown")
+	}
+	if at := secrets.Lines[secrets.At]; at.Text[0].Text != "Wind." {
+		t.Errorf("the page went to %+v", at)
+	}
+}
+
+func TestAPageStartsWithSecretsOnlyIfAsked(t *testing.T) {
+	s := split(t)
+	for private, want := range map[bool]bool{false: false, true: true} {
+		s.Private = private
+		if h, _ := visit(t, s, ""); h.Private != want {
+			t.Errorf("asked for %v, the page starts with secrets %v", private, h.Private)
+		}
+	}
+	s.Private = true
+	if h, _ := visit(t, s, "private=false"); h.Private {
+		t.Error("secrets couldn't be put away")
+	}
+}
+
+func TestOnlyAPageInUseIsWaitedFor(t *testing.T) {
+	s := split(t)
+	first, _ := visit(t, s, "as="+s.look.handle("verdakho"))
+	post(t, s, "read", fmt.Sprintf(`{"page":%q,"n":2}`, first.Page))
+	if !released(s) {
+		t.Fatal("Verdakho has read everything, and the game waits")
+	}
+	other, closeOther := visit(t, s, "as="+s.look.handle("ossara"))
+	if !released(s) {
+		t.Error("a page nobody has touched is holding up the game")
+	}
+	post(t, s, "pace", fmt.Sprintf(`{"page":%q,"paused":false}`, other.Page))
+	if released(s) {
+		t.Error("the page now in use hasn't been waited for")
+	}
+	closeOther()
+	for range 200 {
+		if released(s) {
+			return
+		}
+		time.Sleep(5 * time.Millisecond)
+	}
+	t.Error("a closed page is still holding up the game")
+}
+
+func TestNothingIsPlayedToAnEmptyRoom(t *testing.T) {
+	s := split(t)
+	h, closed := visit(t, s, "")
+	post(t, s, "pace", fmt.Sprintf(`{"page":%q,"free":true}`, h.Page))
+	if !released(s) {
+		t.Fatal("told not to wait, the game waits")
+	}
+	closed()
+	for range 200 {
+		if !released(s) {
+			return
+		}
+		time.Sleep(5 * time.Millisecond)
+	}
+	t.Error("the game goes on with the page closed")
+}
+
+// A character's player isn't told when someone slips back in, whoever they are.
+func TestSomeoneAlreadyMetCanStillHide(t *testing.T) {
+	all := []string{"verdakho", "ossara"}
+	const cook = "cast/currodze"
+	quietly := withGM(cook)
+	events := []game.Event{
+		{Kind: game.Session, Who: all, SeenBy: withGM(all...)},
+		{Kind: game.Arrival, Who: all, Place: "the inn", SeenBy: withGM(all...)},
+		{Kind: game.Enter, Actor: game.GM, Who: []string{cook}, Name: "Currodze", Voice: "a cook", Place: "the inn", SeenBy: quietly},
+		{Kind: game.Speech, Actor: cook, Voice: "a cook", Text: "Eat.", SeenBy: withGM("verdakho", "ossara", cook)},
+		{Kind: game.Narration, Actor: game.GM, Text: "Stew.", SeenBy: withGM("verdakho", "ossara", cook)},
+		{Kind: game.Move, Actor: game.GM, Who: []string{cook}, Place: "the yard", SeenBy: quietly},
+		{Kind: game.Narration, Actor: game.GM, Text: "She goes out.", SeenBy: withGM(all...)},
+		{Kind: game.Move, Actor: game.GM, Who: []string{cook}, Place: "the inn", SeenBy: quietly},
+		{Kind: game.Narration, Actor: game.GM, Text: "The fire crackles.", SeenBy: withGM("verdakho", "ossara", cook)},
+		{Kind: game.Speech, Actor: cook, Voice: "a cook", Text: "Boo.", SeenBy: withGM("verdakho", "ossara", cook)},
+		{Kind: game.Narration, Actor: game.GM, Text: "Laughter.", SeenBy: withGM("verdakho", "ossara", cook)},
+	}
+	s := open(t, "the-ember-tithe", events...)
+	for _, as := range []string{"ossara", ""} {
+		p, around := through(s, as), map[string]bool{}
+		here := false
+		for _, l := range p.catchUp() {
+			if l.Stage != nil {
+				here = slices.Contains(l.Stage.People, s.look.handle(cook))
+			}
+			if len(l.Text) > 0 {
+				around[l.Text[0].Text] = here
+			}
+			if l.Kind == game.Move {
+				t.Errorf("with %q looking, a move nobody noticed was shown", as)
+			}
+		}
+		want := map[string]bool{"Eat.": true, "Stew.": true, "She goes out.": false, "The fire crackles.": false, "Boo.": true, "Laughter.": true}
+		if fmt.Sprint(around) != fmt.Sprint(want) {
+			t.Errorf("with %q looking, the cook is seen\n%v\nwant\n%v", as, around, want)
+		}
+	}
+	// Someone who goes along with the party is seen to.
+	along := append(slices.Clone(events[:5]),
+		game.Event{Kind: game.Move, Actor: game.GM, Who: []string{"ossara", cook}, Place: "the yard", SeenBy: withGM("ossara", cook)},
+		game.Event{Kind: game.Narration, Actor: game.GM, Text: "Cold.", SeenBy: withGM("ossara", cook)})
+	s = open(t, "the-ember-tithe", along...)
+	p := through(s, "ossara")
+	p.catchUp()
+	if !slices.Contains(p.view.stage.People, cook) {
+		t.Error("the cook came along, and vanished")
+	}
+}
+
+// Only somebody who has asked for the secrets is told who the GM is speaking to.
+func TestAStrangerIsNamedOnlyAmongSecrets(t *testing.T) {
+	const cook = "cast/currodze"
+	s := open(t, "the-ember-tithe",
+		game.Event{Kind: game.Session, Who: []string{"ossara"}, SeenBy: withGM("ossara")},
+		game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{cook}, Name: "Currodze", Voice: "a cook", Place: "the inn", SeenBy: withGM(cook)},
+		game.Event{Kind: game.Prompt, Actor: game.GM, Who: []string{cook}, Text: "Well?", SeenBy: withGM(cook)})
+	secrets := &page{view: newView(Viewer{Private: true}, s.Campaign, s.look), all: s.Events}
+	lines := secrets.catchUp()
+	if how := lines[len(lines)-1].How; how != "asks a cook" {
+		t.Errorf("among secrets, the GM %s", how)
+	}
+	for _, as := range []string{"", "ossara"} {
+		if all, _ := json.Marshal(through(s, as).catchUp()); strings.Contains(string(all), "cook") {
+			t.Errorf("with %q looking, the cook is given away: %s", as, all)
+		}
+	}
+}
+
+func TestAPictureCannotBeAskedForByAnotherName(t *testing.T) {
+	s := split(t)
+	h, _ := visit(t, s, "as="+s.look.handle("ossara"))
+	answer, err := http.Get(fmt.Sprintf("%sart/%s/%s/..%%2F..%%2F..%%2Fcast%%2Fcurrodze%%2Fusual%%2Fneutral", s.URL(), h.Page, s.look.handle("ossara")))
+	if err != nil {
+		t.Fatal(err)
+	}
+	answer.Body.Close()
+	if answer.StatusCode != http.StatusNotFound {
+		t.Errorf("a stranger's picture was given out: %s", answer.Status)
+	}
+}
+
+func TestAPartyOfAnySizeHasColours(t *testing.T) {
+	s := open(t, "the-dimming")
+	theme := s.Theme
+	theme.People = map[string]string{}
+	for i, c := range palette {
+		theme.People[fmt.Sprint("someone-", i)] = c
+	}
+	for id, c := range newLook(s.Campaign, theme, s.Gallery).party {
+		if c == "" {
+			t.Errorf("%s has no colour", id)
+		}
+	}
+}
