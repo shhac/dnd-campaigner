@@ -62,19 +62,21 @@ const (
 // GM included, and is fixed when the event is recorded. There is no implicit
 // audience: someone who isn't listed never learns of it.
 type Event struct {
-	Seq    int       `json:"seq"`
-	At     time.Time `json:"at"`
-	Kind   Kind      `json:"kind"`
-	Actor  string    `json:"actor,omitempty"` // a character, or GM
-	Voice  string    `json:"voice,omitempty"` // what the party calls the actor, or the one entering, if they are outside it
-	Text   string    `json:"text"`
-	To     []string  `json:"to,omitempty"` // for a whisper: who it was meant for
-	SeenBy []string  `json:"seen_by"`
+	Seq   int       `json:"seq"`
+	At    time.Time `json:"at"`
+	Kind  Kind      `json:"kind"`
+	Actor string    `json:"actor,omitempty"` // a character, or GM
+	Voice string    `json:"voice,omitempty"` // what the party calls the actor, or the one entering, if they are outside it
+	// Told is who had been given a name for the actor by then, and what it was.
+	Told   map[string]string `json:"told,omitempty"`
+	Text   string            `json:"text"`
+	To     []string          `json:"to,omitempty"` // for a whisper: who it was meant for
+	SeenBy []string          `json:"seen_by"`
 
 	Roll   *dice.Result `json:"roll,omitempty"`
 	Who    []string     `json:"who,omitempty"`    // for a move, an arrival, an entrance, an exit or a session
 	Place  string       `json:"place,omitempty"`  // for a move, an arrival or an entrance
-	Name   string       `json:"name,omitempty"`   // for an entrance: who they really are
+	Name   string       `json:"name,omitempty"`   // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
 	Settle int          `json:"settle,omitempty"` // for a ruling: the attempt it answers
 	Closed bool         `json:"closed,omitempty"` // for a session: this ended it
 	Mood   string       `json:"mood,omitempty"`   // how the actor looks as they do it, to whoever sees them

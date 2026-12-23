@@ -27,6 +27,8 @@ type Options struct {
 	Reveal bool
 	Colour bool
 	Width  int
+	// As is whose knowledge is being shown, or nobody for the whole party's.
+	As string
 	// Live is a terminal somebody is watching, where a passing status can be
 	// wiped away again.
 	Live bool
@@ -96,8 +98,18 @@ func (s *Screen) Meet(e game.Event) {
 		}
 	}
 	if e.Voice != "" && e.Actor != game.GM {
-		s.called[e.Actor] = e.Voice
+		s.called[e.Actor] = s.known(e)
 	}
+}
+
+// known is what whoever is watching knows someone outside the party as.
+func (s *Screen) known(e game.Event) string {
+	for _, c := range s.campaign.Party {
+		if name := e.Told[c.ID]; name != "" && (s.As == "" || s.As == c.ID) {
+			return name
+		}
+	}
+	return e.Voice
 }
 
 // Event prints an event, if the options allow it.
@@ -144,7 +156,7 @@ func quietly(e game.Event) string {
 func (s *Screen) route(e game.Event, how string) string {
 	from := s.name(e.Actor)
 	if e.Voice != "" {
-		from = s.paint(bold+outsider, e.Voice)
+		from = s.paint(bold+outsider, s.known(e))
 	}
 	header := from + s.arrow() + s.audience(e)
 	if how != "" {

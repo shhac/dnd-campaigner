@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"slices"
 	"strings"
 	"time"
@@ -222,7 +223,8 @@ func (t *Table) exit(_ *turn, a exitArgs) (string, error) {
 func (t *Table) inCast(name string) (string, bool) {
 	var found []string
 	for id, role := range t.state().Cast {
-		if campaign.Goes(name, role.Name, role.Called) {
+		_, told := game.Names(t.Log.Events(), id)
+		if campaign.Goes(name, append(slices.Collect(maps.Values(told)), role.Name, role.Called)...) {
 			found = append(found, id)
 		}
 	}
@@ -232,32 +234,88 @@ func (t *Table) inCast(name string) (string, bool) {
 	return found[0], true
 }
 
-// called is what the party calls someone outside it, or last did.
+// called is what the party calls someone outside it, or last did, before being
+// told anything better.
 func (t *Table) called(id string) string {
-	for _, e := range slices.Backward(t.Log.Events()) {
-		if e.Kind == game.Enter && slices.Contains(e.Who, id) {
-			return e.Voice
-		}
+	if called, _ := game.Names(t.Log.Events(), id); called != "" {
+		return called
 	}
 	return "someone"
 }
 
-// voice is what an event says of who acted, for someone the listeners may only
-// know by sight.
-func (t *Table) voice(id string) string {
-	if _, ok := game.InCast(id); ok {
-		return t.called(id)
+// voiced is something said or done by anyone, with what those who only know them
+// by sight would call them.
+func (t *Table) voiced(e game.Event) game.Event {
+	if _, ok := game.InCast(e.Actor); ok {
+		e.Voice, e.Told = game.Names(t.Log.Events(), e.Actor)
 	}
-	return ""
+	return e
 }
 
-// unknown refuses words that would tell the party a name they haven't learnt.
-func (t *Table) unknown(id, text string) error {
+// given is the name that someone outside the party tells people with these words,
+// if any. Saying their own name means deciding: one who says "Tane? Never heard
+// of him" isn't telling anyone who they are.
+func (t *Table) given(id, text, knownAs string) (string, error) {
+	role, ok := t.state().Cast[id]
+	if !ok {
+		return "", nil
+	}
+	knownAs = strings.TrimSpace(knownAs)
+	switch {
+	case strings.EqualFold(knownAs, role.Called):
+		return "", nil
+	case knownAs == "" && campaign.Named(text, role.Name) && !campaign.Named(role.Called, role.Name):
+		return "", seat.Refuse("That has your own name in it. If it tells them who you are, say it again with known_as as the name they'd now use. If they still wouldn't know, put %q there.", role.Called)
+	case knownAs == "":
+		return "", nil
+	case slices.ContainsFunc(strings.Fields(knownAs), func(part string) bool { return !campaign.Named(text, part) }):
+		return "", seat.Refuse("known_as is only for a name that is in these words, no fuller than you say it.")
+	case t.Campaign.Answers(knownAs):
+		return "", seat.Refuse("Someone here already goes by %s.", knownAs)
+	}
+	return knownAs, nil
+}
+
+// unknown refuses words that would tell a witness a name they haven't learnt.
+func (t *Table) unknown(id, text string, witnesses []string) error {
 	role, ok := t.state().Cast[id]
 	if !ok || !campaign.Named(text, role.Name) || campaign.Named(role.Called, role.Name) {
 		return nil
 	}
-	return seat.Refuse("They don't know your name yet. Call yourself %q here, or tell them your name aloud with say.", role.Called)
+	_, told := game.Names(t.Log.Events(), id)
+	stranger := func(who string) bool { return who != game.GM && who != id && !campaign.Named(told[who], role.Name) }
+	if !slices.ContainsFunc(witnesses, stranger) {
+		return nil
+	}
+	return seat.Refuse("Not everyone here knows your name. Call yourself %q, or tell them your name aloud with say.", role.Called)
+}
+
+// knownAs is what each person knows someone outside the party as. It is for the
+// GM: whoever it is can't be told who heard them.
+func (t *Table) knownAs(id string) string {
+	called, told := game.Names(t.Log.Events(), id)
+	all := []string{fmt.Sprintf("%q", called)}
+	for _, who := range slices.Sorted(maps.Keys(told)) {
+		if who != game.GM && who != id {
+			all = append(all, fmt.Sprintf("%q to %s", told[who], t.name(who)))
+		}
+	}
+	return strings.Join(all, ", and as ")
+}
+
+// overheard is the real name of someone outside the party, if the party has heard
+// it but nobody has been told whose it is.
+func (t *Table) overheard(id string, role game.Role) bool {
+	events := t.Log.Events()
+	if _, told := game.Names(events, id); len(told) > 0 || campaign.Named(role.Called, role.Name) {
+		return false
+	}
+	return slices.ContainsFunc(events, func(e game.Event) bool {
+		return (e.Kind == game.Speech || e.Kind == game.Narration) && campaign.Named(e.Text, role.Name) && slices.ContainsFunc(e.SeenBy, func(who string) bool {
+			_, member := t.Campaign.Character(who)
+			return member
+		})
+	})
 }
 
 func (t *Table) castContext(id string, upTo int) string {

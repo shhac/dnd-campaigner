@@ -17,7 +17,7 @@ const maxHistory = 120_000
 const (
 	playerBriefing = "It's your turn. What do you do?"
 	playerReminder = "Nobody heard that: only your tools reach the table. Use say, act or try, or pass."
-	castBriefing   = "It's your moment. The people around you know you as %q. What do you do?"
+	castBriefing   = "It's your moment. The people around you know you as %q, unless you've told them a name. What do you do?"
 	castReminder   = "Nobody heard that: only your tools reach anyone. Use say or act, or pass."
 	gmReminder     = "The table is waiting. Text outside your tools reaches nobody. Settle anything still open, then hand_over to someone."
 	lastWord       = "This is the last scene of the session and it has run its length. Narrate one closing image, then use end_beat."
@@ -150,7 +150,7 @@ func (t *Table) news(id string, since int) string {
 func (t *Table) tell(to string, e game.Event) string {
 	who := t.name(e.Actor)
 	if e.Voice != "" {
-		who = e.Voice
+		who = e.Called(to)
 	}
 	if e.Actor == to && to != game.GM {
 		who = "You"
@@ -159,7 +159,7 @@ func (t *Table) tell(to string, e game.Event) string {
 	case game.Narration:
 		return e.Text
 	case game.Speech:
-		return fmt.Sprintf("%s%s: “%s”", t.speaker(to, who, e), looking(e), e.Text)
+		return fmt.Sprintf("%s%s: “%s”", t.speaker(to, who, e), looking(e), e.Text) + introduced(to, e)
 	case game.Action:
 		return t.deed(e, who) + looking(e) + hidden(to, e)
 	case game.Attempt:
@@ -189,6 +189,14 @@ func (t *Table) tell(to string, e game.Event) string {
 	return "" // sessions and arrivals are shown by what they change
 }
 
+// introduced says that someone now has a name for the speaker.
+func introduced(to string, e game.Event) string {
+	if e.Name == "" || to == e.Actor || e.Called(to) == e.Name {
+		return ""
+	}
+	return fmt.Sprintf(" [To those who heard, they are %s from now on.]", e.Name)
+}
+
 // looking is what someone's face showed as they did it.
 func looking(e game.Event) string {
 	if e.Mood == "" {
@@ -209,7 +217,7 @@ func (t *Table) deed(e game.Event, who string) string {
 	if c, ok := t.Campaign.Character(e.Actor); ok && c.Mentioned(e.Text) {
 		return e.Text
 	}
-	if e.Voice != "" && campaign.Named(e.Text, e.Voice) {
+	if e.Voice != "" && campaign.Named(e.Text, who) {
 		return e.Text
 	}
 	return who + ": " + e.Text
@@ -222,7 +230,7 @@ func (t *Table) speaker(to, who string, e game.Event) string {
 	if to == game.GM || to == e.Actor {
 		return fmt.Sprintf("%s, quietly, to %s", who, strings.Join(e.To, " and "))
 	}
-	return who + ", quietly, to " + strings.Join(append([]string{"you"}, t.names(others(e, to))...), " and ")
+	return who + ", quietly, to " + strings.Join(append([]string{"you"}, t.namesTo(to, others(e, to))...), " and ")
 }
 
 // others is every character besides the speaker and the listener who heard.
@@ -246,7 +254,10 @@ func (t *Table) gmBriefing(last bool) string {
 	}
 	for _, id := range slices.Sorted(maps.Keys(s.Cast)) {
 		role := s.Cast[id]
-		lines = append(lines, fmt.Sprintf("In play: %s, known as %q, at %q.", role.Name, role.Called, role.Place))
+		lines = append(lines, fmt.Sprintf("In play: %s, known as %s, at %q.", role.Name, t.knownAs(id), role.Place))
+		if t.overheard(id, role) {
+			lines = append(lines, fmt.Sprintf("The party has heard the name %s. If they'd know by now that it's %q, use enter again with the name in as.", role.Name, role.Called))
+		}
 	}
 	var quiet []string
 	for _, id := range s.Present() {

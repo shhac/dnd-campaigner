@@ -26,9 +26,10 @@ const waiting = seat.Refusal("The Game Master has to settle what you just tried.
 
 type (
 	sayArgs struct {
-		Text string   `json:"text"`
-		To   []string `json:"to"`
-		Mood string   `json:"mood"`
+		Text    string   `json:"text"`
+		To      []string `json:"to"`
+		Mood    string   `json:"mood"`
+		KnownAs string   `json:"known_as"`
 	}
 	actArgs struct {
 		Text   string `json:"text"`
@@ -94,10 +95,15 @@ func moodField() seat.Field {
 }
 
 func (t *Table) sayTool(id string) seat.Tool {
+	fields := []seat.Field{
+		seat.Text("text", "Only the words spoken, without quotation marks."),
+		seat.Maybe(seat.List("to", "Names, to say it quietly so that only they hear. Leave out to speak normally.")), moodField(),
+	}
+	if _, ok := game.InCast(id); ok {
+		fields = append(fields, seat.Maybe(seat.Text("known_as", "Only when these words tell people what to call you: the name you give them, true or not.")))
+	}
 	return seat.NewTool("say", "Say something aloud, in your character's voice. Everyone with you hears it.",
-		seat.Object(
-			seat.Text("text", "Only the words spoken, without quotation marks."),
-			seat.Maybe(seat.List("to", "Names, to say it quietly so that only they hear. Leave out to speak normally.")), moodField()),
+		seat.Object(fields...),
 		during(t, id, playing, func(now *turn, a sayArgs) (string, error) { return t.say(now, id, a) }))
 }
 
@@ -138,8 +144,12 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 	if now.said == maxSaid {
 		return "", seat.Refuse("That's plenty for one turn. Let someone answer.")
 	}
+	name, err := t.given(id, a.Text, a.KnownAs)
+	if err != nil {
+		return "", err
+	}
 	now.said++
-	return t.record(game.Event{Kind: game.Speech, Actor: id, Voice: t.voice(id), Text: a.Text, To: a.To, Mood: a.Mood, SeenBy: t.hears(id, a.To)}, "Said.")
+	return t.record(t.voiced(game.Event{Kind: game.Speech, Actor: id, Name: name, Text: a.Text, To: a.To, Mood: a.Mood, SeenBy: t.hears(id, a.To)}), "Said.")
 }
 
 func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
@@ -149,14 +159,15 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 	if spoken.MatchString(a.Text) {
 		return "", seat.Refuse("Use say for the words, and act for what goes with them.")
 	}
-	if err := t.unknown(id, a.Text); err != nil {
+	witnesses := t.sees(id, a.Hidden)
+	if err := t.unknown(id, a.Text, witnesses); err != nil {
 		return "", err
 	}
 	if now.did == maxDid {
 		return "", seat.Refuse("That's plenty for one turn. Let the moment land.")
 	}
 	now.did++
-	return t.record(game.Event{Kind: game.Action, Actor: id, Voice: t.voice(id), Text: a.Text, Mood: a.Mood, SeenBy: t.sees(id, a.Hidden)}, "Done.")
+	return t.record(t.voiced(game.Event{Kind: game.Action, Actor: id, Text: a.Text, Mood: a.Mood, SeenBy: witnesses}), "Done.")
 }
 
 func (t *Table) try(now *turn, id string, a tryArgs) (string, error) {

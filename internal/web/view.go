@@ -183,12 +183,30 @@ func (v *view) meet(e game.Event) []Person {
 	if e.Actor == "" || e.Actor == game.GM {
 		return nil
 	}
-	name := e.Voice
+	name := v.called(e)
 	c, party := v.campaign.Character(e.Actor)
 	if party {
 		name = c.Name
 	}
 	return v.learn(known{id: e.Actor, name: name, party: party})
+}
+
+// called is what this viewer knows someone outside the party as, by the end of
+// what they're doing. The whole table knows whatever anyone in the party does.
+func (v *view) called(e game.Event) string {
+	viewers := []string{v.As}
+	if v.everyone() {
+		viewers = v.state.Present()
+	}
+	for _, who := range viewers {
+		if e.Name != "" && e.Witnessed(who) {
+			return e.Name
+		}
+		if name := e.Told[who]; name != "" {
+			return name
+		}
+	}
+	return e.Voice
 }
 
 func (v *view) meetStage() []Person {

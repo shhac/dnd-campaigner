@@ -50,7 +50,11 @@ func showCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			play := screen.New(cmd.OutOrStdout(), design, screen.For(os.Stdout, reveal || as != ""))
+			options := screen.For(os.Stdout, reveal || as != "")
+			if c, ok := design.Resolve(as); ok {
+				options.As = c.ID
+			}
+			play := screen.New(cmd.OutOrStdout(), design, options)
 			for _, e := range events {
 				if !witness(e) {
 					play.Meet(e)

@@ -396,6 +396,17 @@ func (t *Table) name(id string) string {
 	return "The Game Master"
 }
 
+// namesTo is what one person would call some others.
+func (t *Table) namesTo(who string, ids []string) []string {
+	all := t.names(ids)
+	for i, id := range ids {
+		if _, told := game.Names(t.Log.Events(), id); told[who] != "" {
+			all[i] = told[who]
+		}
+	}
+	return all
+}
+
 // fullName is who someone knows themselves to be.
 func (t *Table) fullName(id string) string {
 	if role, ok := t.state().Cast[id]; ok {
