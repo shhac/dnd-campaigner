@@ -65,7 +65,7 @@ export function world() {
   if (known.upTo > last + 1) forget()
   for (; known.upTo <= last; known.upTo++) {
     const l = now.lines[known.upTo]
-    for (const p of l.met || []) known.people.set(p.id, p)
+    for (const p of l.met || []) known.people.set(p.id, drawn(p, known.upTo))
     if (l.stage) {
       if (l.stage.place !== known.stage.place) known.moods.clear()
       const here = l.stage.people
@@ -78,6 +78,14 @@ export function world() {
     if (l.kind === 'beat') known.moods.clear()
   }
   return known
+}
+
+// drawn is somebody with their picture, even if they weren't drawn until later:
+// a reader is often behind, and it's ready by the time they get there.
+function drawn(p, from) {
+  if (p.head) return p
+  const later = now.lines.slice(from + 1).flatMap(l => l.met || []).find(q => q.id === p.id && q.head)
+  return later ? { ...p, head: later.head, look: later.look, moods: later.moods } : p
 }
 
 // A mood lasts until somebody says or does something in another.

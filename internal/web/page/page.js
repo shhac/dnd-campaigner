@@ -188,8 +188,9 @@ function open(as, secrets) {
     render()
   })
   opened.addEventListener('lines', e => {
-    const waiting = finished()
-    now.lines.push(...JSON.parse(e.data))
+    const waiting = finished(), more = JSON.parse(e.data)
+    now.lines.push(...more)
+    if (more.some(l => l.met?.some(p => p.head))) forget() // they may have been on the page undrawn
     now.notice = ''
     if (!waiting) { drawThinking(); return status() }
     now.part = 0

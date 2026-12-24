@@ -60,9 +60,13 @@ export async function backdrop() {
   setTimeout(() => before.forEach(e => e.remove()), 1300)
 }
 
+// outdated is whether somebody is called something else now, or has only just
+// been drawn.
+const outdated = (e, p) => e.getAttribute('aria-label') !== p.name || !e.querySelector('img') !== !p.head
+
 export function drawPeople(l) {
   const { people } = world(), { standing, rest } = cast(l), box = $('#people')
-  for (const e of [...box.children]) if (!standing.includes(e.dataset.id) || e.getAttribute('aria-label') !== people.get(e.dataset.id).name) e.remove()
+  for (const e of [...box.children]) if (!standing.includes(e.dataset.id) || outdated(e, people.get(e.dataset.id))) e.remove()
   const edge = innerWidth < 600 ? 28 : [50, 50, 32, 22, 15][standing.length] ?? 11
   standing.forEach((id, i) => {
     let e = figureOf(id)
