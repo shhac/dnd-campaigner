@@ -1,0 +1,24 @@
+{
+  "who": "digory-blewett",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "eyes lowered, mouth soft and turned down, shoulders sunk, hands slack",
+  "shows": {
+    "age": "old",
+    "build": "long, thin and stooped",
+    "clothes": "a patched brown carter's coat tied round with string, and a grey scarf",
+    "hair": "white and wispy under a flat cap",
+    "kind": "human man",
+    "marks": "",
+    "skin": "pale, deeply lined and weathered red across the nose"
+  },
+  "head": {
+    "x": 0.534,
+    "top": 0.043
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}

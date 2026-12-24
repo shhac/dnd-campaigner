@@ -1,0 +1,24 @@
+{
+  "who": "1798084879",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "eyes wide, brows high, mouth open, drawn back with a hand up",
+  "shows": {
+    "age": "middle-aged",
+    "build": "stout and short-legged",
+    "clothes": "a brown overcoat over a striped nightshirt, and a white nightcap",
+    "hair": "grey tufts sticking out from under a nightcap",
+    "kind": "human man",
+    "marks": "",
+    "skin": "ruddy, lined and wind-chapped"
+  },
+  "head": {
+    "x": 0.401,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}
