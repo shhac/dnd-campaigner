@@ -129,6 +129,39 @@ Eight months in, Kavitha has learned more than expected. The contract system isn
 
 Then Paavai Sundaram's recruitment reached the underworld, and Kavitha saw an opportunity: a Selvan House clerk recruiting thieves, and a possible way closer to the heart of the system. Getting recruited was easy — Kavitha simply became the kind of person a heist crew needs. A ghost. Someone who can get in and out without being seen.
 
+## Secrets
+
+### What they are
+- **What**: They're a Changeling. There's no Kavitha Nair and there never was. The face, the name and the woman are all put on
+- **Learnt**: They were born to it, in an enclave far from Kanakkur
+- **Why**: A Changeling lives by not being noticed. Once it's known, no face is safe, and nobody believes anything they've been told
+- **Would tell**: Nothing short of staying alive
+- **Hold**: 19
+
+### The handlers
+- **What**: They spy for a foreign city-state. The scholar is a cover, and the mission is to learn how contract magic works so that it can be copied or countered
+- **Learnt**: They were sent, eight months ago
+- **Why**: The crew would think that they'd been used to get closer to the magic, and they'd be right
+- **Above all**: Arul. He's very likely in the same trade, and there's no telling who for
+- **Knows**: The handlers
+- **Would tell**: The handlers being about to do mass harm with what they've been given
+- **Hold**: 18
+
+### Whether to deliver
+- **What**: They've begun to wonder if giving the handlers what they want is right. They've also begun to mind what happens to people here
+- **Learnt**: Eight months of looking at debt-marks
+- **Why**: Being attached to nothing is how they've survived. Said aloud, it'd be something that could be used
+- **Would tell**: Someone they've come to care for being hurt by it
+- **Hold**: 16
+
+### What Arul is
+- **What**: They think that Arul is somebody's intelligence operative. The charm has structure
+- **Learnt**: Ten minutes of watching him work a room
+- **Why**: Saying it means explaining how they'd recognise one, and it warns him that he's been seen
+- **Above all**: Arul. He'd look straight back at them
+- **Would tell**: Proof that he's selling the crew
+- **Hold**: 13
+
 ## Voice
 
 **Speech Pattern**: Measured, precise, economical. Kavitha speaks Common with the faintest accent — just enough to support the "foreign scholar" cover. Uses full sentences and proper grammar, which marks them as educated. Rarely uses contractions. The voice itself is carefully neutral — pleasant but unmemorable, which is the point.

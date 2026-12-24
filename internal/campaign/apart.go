@@ -16,6 +16,10 @@ var (
 	deathSaves    = regexp.MustCompile(`(?m)^\*\*Death Saves\*\*.*\n`)
 )
 
+// holding is how hard a secret is for an AI to tell. A person decides for
+// themselves.
+var holding = regexp.MustCompile(`(?m)^- \*\*Hold\*\*: \d+\n?`)
+
 // Apart is a character sheet in two halves: who somebody is, and what they can
 // do. What play changes is left out, because a sheet has only how they began.
 func Apart(sheet string) (who, can string) {
@@ -36,7 +40,7 @@ func Apart(sheet string) (who, can string) {
 		case slices.Contains(prowess, heading):
 			does.WriteString("\n## " + part + "\n")
 		default:
-			is.WriteString("\n## " + part + "\n")
+			is.WriteString("\n## " + holding.ReplaceAllString(part, "") + "\n")
 		}
 	}
 	can = deathSaves.ReplaceAllString(fullPoints.ReplaceAllString(does.String(), "${1}${2} at most"), "")

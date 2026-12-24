@@ -23,7 +23,7 @@ The folder decides, and nothing else does. A file outside `common/`, `party/` an
 | `campaign.json`: `cover` | anyone choosing how to play, before they're anybody |
 | `gm/story-arcs/act-N.md` | the GM, up to the act the game is set to with `--act` |
 
-A player only ever sees those files and what happens in front of them. So a sheet is written from inside the character's head. It holds their secrets and their mistaken beliefs, never the truth behind them, and never a list of what they don't know. The same goes for a page in `cast/`, because each of those people has a sealed session too.
+A player only ever sees those files and what happens in front of them. So a sheet is written from inside the character's head. It holds their secrets and their mistaken beliefs, never the truth behind them, and never a list of what they don't know. The game reads its Secrets section, so `campaigner check` says if that's out of shape. The same goes for a page in `cast/`, because each of those people has a sealed session too.
 
 ## What's in a campaign
 

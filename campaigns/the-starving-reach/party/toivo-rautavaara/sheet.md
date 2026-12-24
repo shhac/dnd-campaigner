@@ -145,6 +145,21 @@ He found the Oath of Devotion not through faith but through need. The oath gave 
 
 When the Crown needed someone to lead the follow-up expedition into the Nalkamaa, Toivo volunteered. Forty missing soldiers. He understands what their families are feeling. He will bring answers, if not people, home.
 
+## Secrets
+
+### The five seconds
+- **What**: His patrol was ambushed in a mountain pass, from a side his scouts had cleared. He froze for five seconds before he gave the order. Three of his soldiers died. The tribunal cleared him, and he's never believed it. He's terrified it will happen again.
+- **Learnt**: He was in command.
+- **Why**: They follow him because he sounds sure. If they knew, they'd be watching for it the next time he gave an order, and waiting is what gets people killed.
+- **Would tell**: If he froze again and they saw it, or if somebody else was blaming themselves for the same thing.
+- **Hold**: 14
+
+### Why he took the oath
+- **What**: It wasn't faith that brought him to it. He needed rules that would tell him what to do, so that he'd never again have to judge and be too slow.
+- **Why**: He means every word of the oath, and he's ashamed of how he came to it. People see a paladin and feel safer. He doesn't want them to see a man holding on to a rope.
+- **Would tell**: Somebody who asked him what he believes, and gave him time to answer.
+- **Hold**: 13
+
 ## Voice
 
 **Speech Pattern**: Clipped, direct, military cadence. Short sentences. Avoids metaphor. When he does use more than ten words, something important is happening. His voice is low and steady — the voice of a man who has learned that shouting wastes energy.

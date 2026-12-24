@@ -153,6 +153,31 @@ He went to the guild. The guild went to Nallur House. Nallur House went to Selva
 
 He's spent the last two years doing odd jobs — picking locks for Teff Row operators, maintaining minor ward systems, and drinking more than a goblin his size should. When Paavai's offer came through, all it said was wards and Selvan House. He came hoping for a chance to break what he built. To unmake his masterpiece and, maybe, unmake his shame.
 
+## Secrets
+
+### Whose wards they are
+- **What**: He built the last ward layer of the Nallur Vaults, the part that remembers everything. Three years' work, and the best he's ever done
+- **Learnt**: Nallur House hired him. He found out afterwards what the vaults were for, spoke up, and was thrown out of the guild
+- **Why**: It helps the Houses hide forced signatures and debt-marks. Admitting how much he knows means admitting what he did
+- **Knows**: The Wardsmith Guild, Nallur House and Selvan House
+- **Would tell**: Somebody about to get his wards badly wrong
+- **Hold**: 12
+
+### The way back in
+- **What**: He made himself a tool that was a backdoor into the vaults' wards, for safety, and never told the people paying him
+- **Learnt**: He built it. The guild destroyed it when they expelled him
+- **Why**: It sounds like he was planning to rob the place all along. And it's no use to anyone now, which is worse
+- **Knows**: The Wardsmith Guild
+- **Would tell**: Being asked straight out whether there's another way in
+- **Hold**: 11
+
+### The drinking
+- **What**: He's been drinking for two years, more than a goblin his size should. He was at the bottom of it when he built Whistle, so there'd be someone to talk to
+- **Learnt**: He'd know
+- **Why**: They need steady hands for this, and they're meant to be his
+- **Knows**: Whistle, who can't tell anyone
+- **Hold**: 10
+
 ## Voice
 
 **Speech Pattern**: Fast, technical, anxious. Sparks talks like his mouth is trying to keep up with his brain and losing. Heavy use of ward-craft jargon that he forgets others don't understand. When excited about a technical problem, he becomes almost manic. When scared, the chatter speeds up until it's almost incomprehensible. Whistle (the homunculus) gets talked to as an equal conversation partner.

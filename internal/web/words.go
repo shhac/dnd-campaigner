@@ -39,7 +39,7 @@ func (v *view) word(e game.Event, line *Line) {
 		}
 	case game.Narration, game.Speech, game.Action, game.Attempt, game.Roll:
 		v.deed(e, line)
-	case game.Prompt, game.Enter, game.Exit, game.Inner, game.Journal, game.Note, game.Ruling, game.Nudge:
+	case game.Prompt, game.Enter, game.Exit, game.Inner, game.Journal, game.Note, game.Ruling, game.Nudge, game.Kept:
 		line.Text, line.Mood = v.spans(e.Text), e.Mood
 		line.How = v.behind(e)
 	}

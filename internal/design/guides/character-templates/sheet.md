@@ -131,8 +131,16 @@
 **Suspects**:
 - {Beliefs and hunches, stated as they hold them, right or wrong}
 
-**Hides**:
-- {What they'd keep from the others, and why}
+## Secrets
+
+### {A few words they'd think of it by}
+- **What**: {The thing itself}
+- **Learnt**: {How they came by it: they did it, saw it, were told by someone}
+- **Why**: {Why they keep it, and what they think would happen if it got out}
+- **Above all**: {Name}, because {why it'd be worst if this person knew}
+- **Knows**: {Anyone who knows already, or nobody}
+- **Would tell**: {What it'd take}
+- **Hold**: 15
 
 ## Voice
 

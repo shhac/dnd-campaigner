@@ -168,11 +168,13 @@ func (t *Table) sitting(ids []string) []string {
 }
 
 // stir records what a character has been nudged with, for them alone.
-func (t *Table) stir(id string) error {
+func (t *Table) stir(now *turn) error {
+	id := now.who
 	t.mu.Lock()
 	nudges := t.played.nudges[id]
 	delete(t.played.nudges, id)
 	t.mu.Unlock()
+	now.nudged = len(nudges) > 0
 	for _, text := range nudges {
 		if _, err := t.Log.Record(game.Event{Kind: game.Nudge, Actor: id, Text: text, SeenBy: []string{id}}); err != nil {
 			return err

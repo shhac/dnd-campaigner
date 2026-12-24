@@ -206,6 +206,23 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - Gorundtzal is a temporary solution at best. Without real supply lines, they have weeks, not months.
 - The other survivors are holding together by friction and proximity, not loyalty. That will change — for better or worse.
 
+## Secrets
+
+### The scar
+- **What**: The scar on her jaw isn't from combat. She held her sword wrong in her first year and it bounced off a practice post into her face
+- **Learnt**: She did it to herself
+- **Why**: It was her own fault, and it's stupid. People here need to think that she knows which end to hold
+- **Would tell**: Some green recruit about to give up over a mistake just as stupid
+- **Hold**: 16
+
+### The five
+- **What**: Eleven followed her north and five died on the way. Thirst, a fall, an infection, a patrol, and one who sat down and wouldn't get up. She counts every one as hers
+- **Learnt**: She was there for all of them
+- **Why**: She's the one who said to go north. If she starts on it she won't stop, and nobody needs that from whoever's on watch
+- **Knows**: The six who got here with her know that they died, and not that she blames herself
+- **Would tell**: Someone else blaming themselves for people they led
+- **Hold**: 14
+
 ## Notes
 
 **The Scar**: A training accident from her first year — her own blade rebounded off a practice post because she held it wrong. Runs along her jaw, pale and slightly raised. She'll never admit it was her fault. If anyone asks, it was "combat." If pressed, she changes the subject. This is the smallest and most human of her secrets, and the one she guards most fiercely.

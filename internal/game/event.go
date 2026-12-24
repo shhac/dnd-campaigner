@@ -78,6 +78,8 @@ const (
 	Exit      Kind = "exit"      // that player isn't needed any more
 	Setting   Kind = "setting"   // the GM chose how a place looks
 	Described Kind = "described" // what a place is like, or what only those in Who know about it
+	Kept      Kind = "kept"      // somebody has a secret that isn't on their sheet
+	Learnt    Kind = "learnt"    // people found out somebody's secret without being told
 	Nudge     Kind = "nudge"     // the owner telling one character's model which way to lean
 	Dress     Kind = "dress"     // someone changed their clothes
 	Face      Kind = "face"      // someone outside the party has been drawn since they came in
@@ -126,6 +128,9 @@ type Event struct {
 	Condition *Condition   `json:"condition,omitempty"`
 	Clock     int          `json:"clock,omitempty"` // what the time is after this, if this takes any
 	Names     []Name       `json:"names,omitempty"`
+	Secret    *Secret      `json:"secret,omitempty"`
+	Reveals   []string     `json:"reveals,omitempty"` // which of the owner's secrets this gives away or, for a private roll, couldn't. Only they and the GM may know it does
+	Owner     string       `json:"owner,omitempty"`   // whose secret was found out, if not the actor's
 	Deadline  *Deadline    `json:"deadline,omitempty"`
 	Exchange  *Exchange    `json:"exchange,omitempty"`
 	Counts    []Count      `json:"counts,omitempty"` // for a tally

@@ -147,6 +147,33 @@ He's been the Assembly's unofficial problem-solver for two years. Not a politici
 
 Caudressô's murder is both crisis and opportunity. Kes didn't like the man — too polished, too connected, too comfortable with the Mint's money. But a murdered Council member means the Accord is bleeding, and if the Accord dies, Salthook burns first.
 
+## Secrets
+
+### What he'd burn
+- **What**: If finding the truth means betraying Salthook, he'll burn the investigation first. If what they find points at the Assembly, he'll want time with it before the others see it.
+- **Why**: He's always on at them about honesty. If they knew, they'd stop telling him things, and then there'd be nobody in the room speaking for the docks.
+- **Would tell**: If somebody else in the room put people before their own faction, and paid for it.
+- **Hold**: 12
+
+### Scared of the Veil
+- **What**: The Veil scares him. Every workers' movement that ever got crushed, the Veil was watching it first, and now he's working beside it.
+- **Why**: He doesn't back down, and everyone in Salthook knows it. Tell the Veil you're frightened and you've told them where to push.
+- **Above all**: Théodarrhe, because they're the Veil, and they'd only write it down.
+- **Would tell**: Somebody with their own reasons to be afraid of it.
+- **Hold**: 12
+
+### The rough talk
+- **What**: He puts some of the dockside on. He can speak as finely as anyone on the hill, and he roughens it on purpose.
+- **Why**: He's always said that fine talk is how they rob you. If people knew he had it too, he'd sound like one of them.
+- **Would tell**: Somebody who'd already heard him forget to do it.
+- **Hold**: 10
+
+### The chance in it
+- **What**: He didn't like Caudressô, and part of him sees the murder as an opportunity. With the Accord bleeding, the hill might finally have to listen to the docks.
+- **Why**: A man's dead. Say that aloud and he's either glad of it or he had a hand in it, and the hill would love to have him for either.
+- **Would tell**: If he was angry enough, or somebody asked him what he wants out of all this.
+- **Hold**: 11
+
 ## Voice
 
 **Speech Pattern**: Dockside cadence — fast, rhythmic, drops articles and connectives when heated. Swears casually but never gratuitously. Rises to genuine eloquence when arguing for a cause, as if a different person takes over. Quotable without trying. Mistrusts long words when short ones work.

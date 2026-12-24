@@ -37,7 +37,7 @@ func TestNothingIsLostWhenASheetIsTakenApart(t *testing.T) {
 
 // left is what is left out or changed on purpose.
 func left(line string) bool {
-	for _, start := range []string{"## Basic Information", "**Campaign**", "**Death Saves**", "| **Hit Points**"} {
+	for _, start := range []string{"## Basic Information", "**Campaign**", "**Death Saves**", "| **Hit Points**", "- **Hold**"} {
 		if strings.HasPrefix(line, start) {
 			return true
 		}

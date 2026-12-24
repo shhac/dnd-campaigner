@@ -62,9 +62,13 @@ func (t *Table) castGMTools() []seat.Tool {
 }
 
 func (t *Table) castTools(id string) []seat.Tool {
+	var more []seat.Field
+	if len(t.secrets(id)) > 0 {
+		more = append(more, revealsField())
+	}
 	return []seat.Tool{
 		t.sayTool(id),
-		t.actTool(id, "Do something. One or two sentences, third person, present tense. If it might fail, describe only the attempt, and the Game Master says how it goes."),
+		t.actTool(id, "Do something. One or two sentences, third person, present tense. If it might fail, describe only the attempt, and the Game Master says how it goes.", more...),
 		t.passTool(id),
 	}
 }

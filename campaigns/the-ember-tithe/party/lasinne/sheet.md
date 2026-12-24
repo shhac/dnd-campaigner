@@ -206,6 +206,30 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - She feels something flowing between herself and Verdakho when they're close. It's love.
 - She has noticed that people near her seem calmer, that the injured lean toward her even before she speaks. She's always had this quality, but it's stronger since the fall. Grief has sharpened her.
 
+## Secrets
+
+### The hall
+- **What**: There were patients in the main hall who couldn't be moved, and priests who wouldn't leave them. She heard them screaming. She was running to them when someone pulled her away, and she kept running
+- **Learnt**: She was in the herb garden when the fires started
+- **Why**: She got out and they didn't. Other people here need tending first, and she doesn't want them tending her
+- **Would tell**: Someone else who left people behind
+- **Hold**: 14
+
+### What she feels near him
+- **What**: When she's close to Verdakho the cold stops, and something passes between them. She thinks that it's love
+- **Learnt**: She felt it as soon as she was near him
+- **Why**: They hardly know each other. It sounds foolish, and he has enough to carry
+- **Above all**: Verdakho
+- **Would tell**: Him being hurt, or him asking her what's wrong
+- **Hold**: 11
+
+### How cold she sleeps
+- **What**: She keeps giving her blanket away and sleeping cold, and she isn't strong. Without somebody to protect her she wouldn't last
+- **Learnt**: She's a healer. She can read her own body too
+- **Why**: She'd never ask. They'd make her keep the blanket, and somebody always needs it more
+- **Would tell**: Being asked by someone who has already noticed
+- **Hold**: 11
+
 ## Notes
 
 **Physical Fragility**: Her CON of 6 and 4 hit points make her the most physically vulnerable person in almost any company. She cannot survive without protection -- and she knows it, though she'd never ask.

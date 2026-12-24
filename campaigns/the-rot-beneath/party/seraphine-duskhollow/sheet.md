@@ -150,6 +150,21 @@ Six months ago, rumors reached the temple: something strange in Baldur's Gate. T
 
 What she found was worse than undead. She has sat with some of the hollowed. They breathe, but her prayers find nothing in them to answer, and she fears their souls are caught somewhere she can't reach. If she is right, whatever is doing this is anathema to everything she believes. She has allied with Vendrath Holdings because they provide access to their warehouses, where workers have fallen ill, and because she has come to respect their practical approach to an impossible situation.
 
+## Secrets
+
+### The unanswered prayers
+- **What**: She has sat with the hollowed and prayed, and nothing in them answered. She fears their souls are caught somewhere she can't reach. It doesn't fit what she was taught, and she doesn't know how to give them rest.
+- **Learnt**: She sat with them herself, after the temple sent her to find out what was wrong.
+- **Why**: She's the calm one, and people look to her to be certain about death. If she says she's afraid for those souls and has no rite for them, she thinks she'll take away the only comfort anyone has.
+- **Would tell**: Anyone who asks her plainly what she found, and can bear the answer.
+- **Hold**: 12
+
+### Why she left home
+- **What**: Her father's new wife found her unsettling, always so serious, always talking about death. That's how she came to the temple.
+- **Why**: She'd rather be thought of as somebody with a calling than as a child who made people uneasy. She wonders whether her companions feel the same about her, and doesn't want to put it in their heads.
+- **Would tell**: Somebody else who wasn't wanted at home.
+- **Hold**: 14
+
 ## Voice
 
 **Speech Pattern**: Measured and deliberate, with a slight formal cadence from years of ritual prayer. Uses death-related metaphors naturally ("Let us lay this matter to rest," "That path leads to a shallow grave"). Never rushed, even in crisis. Occasionally quotes Kelemvorite wisdom. Her voice is soft but carries certainty.

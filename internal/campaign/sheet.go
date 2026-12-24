@@ -21,6 +21,7 @@ type Sheet struct {
 	Skills    map[string]int // listed bonuses, by lower-case skill
 	Attacks   []Attack
 	Conflicts []Conflict
+	Secrets   []game.Secret
 	// Left and HitPoints are how many hit points they start with, and at most.
 	Left, HitPoints int
 	// Counts is what they use up, what builds up in them, and their hit dice.
@@ -241,6 +242,9 @@ func ParseSheet(text string) (Sheet, error) {
 	}
 	if strings.Contains(text, "\n### Spell Slots") {
 		s.problems = append(s.problems, "has a table of Spell Slots, which nothing counts. List them in "+runsOut+", such as \"1st-level spell slots\"")
+	}
+	if s.Secrets, err = parseSecrets(text); err != nil {
+		return s, err
 	}
 	s.Conflicts, err = parseConflicts(section(text, "Inner Conflict"))
 	return s, err

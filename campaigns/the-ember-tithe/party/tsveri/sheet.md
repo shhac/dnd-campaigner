@@ -223,7 +223,30 @@ The weapon. She knows what she is. She's the one you point at the thing that nee
 - Verdakho does something to people. She can feel it. Whatever it is, it's the first thing that's felt good since she deserted. She's not going to examine a gift that stops the nightmares.
 - The Communion's mission might have a real reason behind it -- the Grey Wasting is killing her homeland. She hates that the people who burned villages might not be entirely wrong about the threat, even if they're monstrous in their response.
 
-**Secret**: She didn't just kill her officer. She killed two other soldiers who tried to stop her. She doesn't mention this. If asked, she'll say she "had to fight her way out." The truth is she was thorough and efficient and part of her enjoyed it. Three dead in under a minute. The training the Communion gave her, turned back on them with a precision that should have horrified her more than it did. This secret isn't about guilt -- she feels guilty about all of it. It's about the enjoyment. The fraction of a second where her body was doing exactly what it was built to do, and it felt right. That's the thing she can't say.
+## Secrets
+
+### The other two
+- **What**: It wasn't only the officer. She killed two of her own side who tried to stop her. Three dead in under a minute, and for a moment it felt right. Part of her enjoyed it
+- **Learnt**: Her body did it, and she was there
+- **Why**: She's guilty about all of it, and she can say that. She can't say that she liked it. If asked, she says that she had to fight her way out
+- **Above all**: Verdakho. He looks at her like she's a person and not a weapon
+- **Would tell**: Someone calling her brave for it
+- **Hold**: 15
+
+### The prayers
+- **What**: She still says the Communion's prayers before she sleeps, in Tskhenavri
+- **Learnt**: She was taught them, and they won't leave
+- **Why**: They're the prayers of the people who burned the villages. She hates herself for it, and she can't stop
+- **Above all**: Drakkenne. She's already measuring whether Tsveri will turn
+- **Would tell**: Being caught at it by someone who stays in the room
+- **Hold**: 12
+
+### What if they're right
+- **What**: She thinks that the Communion might have a real reason for coming. The Grey Wasting is killing her homeland
+- **Learnt**: She comes from there
+- **Why**: It would sound like an excuse for them, to people whose homes they burned. She hates thinking it
+- **Would tell**: Someone needing to know why they burn the channels
+- **Hold**: 12
 
 ## Notes
 

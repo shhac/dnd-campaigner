@@ -164,10 +164,29 @@ And now Tryphena goes out in the snow with no coat on. She's engaged to be marri
 - That a good many of the women the Office takes are as ordinary as bread
 - That a man with this in him will always end as the glassblower did
 
-**Hides**:
-- What she is, and that she's both of them. Only Tryphena's been told
-- From Tryphena, that it has woken in her as well. She believes Tryphena takes it for a fever. Gwenifer's known for five weeks, and hasn't been able to say it
-- That three years ago, one bad night, she wrote it all down in a letter and left it, unsigned, where a stranger would find it
+## Secrets
+
+### Both of them
+- **What**: She's old Mrs Rosewarne and the young one too. The wig and the shaded lamp are how it's done
+- **Learnt**: She's been both of them for twelve years
+- **Why**: She'd lose the house, the shares and her neck, and there'd be a month of speeches and a hundred years of something worse
+- **Knows**: Tryphena
+- **Would tell**: Being found out already, by someone she needs
+- **Hold**: 18
+
+### What Tryphena has
+- **What**: It has woken in Tryphena too. Tryphena takes it for a fever
+- **Learnt**: She's known the signs for five weeks, because she had them once
+- **Why**: Once it's said, Tryphena's life as it was is over, and Gwenifer hasn't been able to do that to her
+- **Above all**: Tryphena
+- **Would tell**: Tryphena being in danger from not knowing
+- **Hold**: 15
+
+### The unsigned letter
+- **What**: Three years ago, one bad night, she wrote it all down in a letter and left it, unsigned, where a stranger would find it
+- **Learnt**: She did it
+- **Why**: It was the stupidest thing she's ever done, and somebody may still have it
+- **Hold**: 16
 
 ## Voice
 

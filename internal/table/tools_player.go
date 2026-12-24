@@ -3,6 +3,7 @@ package table
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/shhac/dnd-campaigner/internal/art"
@@ -33,12 +34,14 @@ type (
 		KnownAs string   `json:"known_as"`
 		Toward  string   `json:"talking_to"`
 		Sung    bool     `json:"sung"`
+		Reveals []string `json:"reveals"`
 	}
 	actArgs struct {
-		Text   string    `json:"text"`
-		Hidden bool      `json:"hidden"`
-		Mood   string    `json:"mood"`
-		Using  []useArgs `json:"using"`
+		Text    string    `json:"text"`
+		Hidden  bool      `json:"hidden"`
+		Mood    string    `json:"mood"`
+		Using   []useArgs `json:"using"`
+		Reveals []string  `json:"reveals"`
 	}
 	tryArgs struct {
 		Skill  string    `json:"skill"`
@@ -63,9 +66,10 @@ func (t *Table) playerTools(id string) []seat.Tool {
 		conflicts = append(conflicts, c.When)
 	}
 	uses := usingField(character.Sheet.Uses())
+	more := append(slices.Clone(uses), revealsField())
 	return append(t.wardrobe(id),
 		t.sayTool(id),
-		t.actTool(id, "Do something that can't fail. One or two sentences, third person, present tense.", uses...),
+		t.actTool(id, "Do something that can't fail. One or two sentences, third person, present tense.", more...),
 		t.giveTool(id),
 		seat.NewTool("try", "Attempt something that might fail. The Game Master settles how it goes, so end your turn afterwards.",
 			seat.Object(append([]seat.Field{
@@ -81,6 +85,7 @@ func (t *Table) playerTools(id string) []seat.Tool {
 				}
 				return t.settleConflict(id, row)
 			})),
+		t.keepTool(id),
 		seat.NewTool("journal", "Write in your private journal. Nobody else ever reads it, the Game Master included.",
 			seat.Object(seat.Text("text", "What you want to remember.")),
 			during(t, id, recording, func(_ *turn, a textArgs) (string, error) {
@@ -107,6 +112,9 @@ func (t *Table) sayTool(id string) seat.Tool {
 		seat.Maybe(seat.List("to", "Names, to say it quietly so that only they hear. Leave out to speak normally.")), moodField(),
 		seat.Maybe(seat.Text("talking_to", "Only when these words are for yourself, or for an animal or thing that can't answer: which it is, in a few plain words, such as \"herself\" or \"the old mule\". Use say again for words to anyone or anything else.")),
 		seat.Maybe(seat.Flag("sung", "true if you sing these words.")),
+	}
+	if !game.Outside(id) || len(t.secrets(id)) > 0 {
+		fields = append(fields, revealsField())
 	}
 	if game.Outside(id) {
 		fields = append(fields, seat.Maybe(seat.Text("known_as", "Only when these words tell people what to call you: the name you give them, true or not.")))
@@ -158,8 +166,12 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	gone, err := t.letSlip(now, id, a.Reveals, heard)
+	if err != nil {
+		return "", err
+	}
 	now.said++
-	return t.record(t.voiced(game.Event{Kind: game.Speech, Actor: id, Name: name, Text: a.Text, To: a.To, Toward: strings.TrimSpace(a.Toward), Sung: a.Sung, Mood: a.Mood, SeenBy: heard}), "Said.")
+	return t.record(t.voiced(game.Event{Kind: game.Speech, Reveals: gone, Actor: id, Name: name, Text: a.Text, To: a.To, Toward: strings.TrimSpace(a.Toward), Sung: a.Sung, Mood: a.Mood, SeenBy: heard}), "Said.")
 }
 
 func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
@@ -180,7 +192,11 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	e := t.voiced(game.Event{Kind: game.Action, Actor: id, Text: a.Text, Mood: a.Mood, SeenBy: witnesses})
+	gone, err := t.letSlip(now, id, a.Reveals, witnesses)
+	if err != nil {
+		return "", err
+	}
+	e := t.voiced(game.Event{Kind: game.Action, Reveals: gone, Actor: id, Text: a.Text, Mood: a.Mood, SeenBy: witnesses})
 	answer, err := t.does(e, a.Hidden, spent, "Done.")
 	if err == nil {
 		now.did++

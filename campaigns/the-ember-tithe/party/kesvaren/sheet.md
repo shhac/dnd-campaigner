@@ -216,7 +216,36 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - These people should be quarrelling more than they are: refugees from different regions, different classes, different loyalties. He'd like to know what is holding them together.
 - His own judgment is compromised. He arrived intending to assess and possibly challenge Verdakho's authority. Instead, he finds himself admiring the man, wanting his approval, deferring to his decisions. This is not how Kesvaren operates. Something is influencing him, and the fact that it feels like genuine respect makes it worse.
 
-**Secret**: His house wasn't just "minor nobility." His mother, Lady Dessane Kesvaren, was conducting secret negotiations with a Communion diplomatic envoy before the invasion — attempting to broker a deal that would have surrendered channel access in exchange for House Kesvaren's protection. The deal was never completed. The invasion came too fast, or the Communion decided they didn't need to negotiate. If this comes out, it could destroy Kesvaren's credibility entirely — the son of a woman who tried to sell out Valduri, positioning himself as the settlement's conscience. He burned the relevant correspondence on the road. He believes no copies survive.
+## Secrets
+
+### His mother's bargain
+- **What**: Before the invasion his mother, Lady Dessane Kesvaren, was in secret talks with a Communion envoy. She'd have surrendered channel access in return for protection for their house. It was never finished: the invasion came too fast, or they decided that they needn't bargain. He wears the family ring turned inward to hide the seal
+- **Learnt**: He had the letters. He burned them on the road, and believes that no copies survive
+- **Why**: He'd be the son of a woman who tried to sell out Valduri, setting himself up as the settlement's conscience. Nobody would let him serve it again. It's the one thing he'd lie about
+- **Above all**: Verdakho. He could never question the man's authority again
+- **Would tell**: Nothing he can think of, unless it came out anyway
+- **Hold**: 18
+
+### The nodding
+- **What**: He finds himself agreeing with Verdakho, admiring him and wanting his approval, and he never chose to. He no longer trusts his own judgement of the man
+- **Learnt**: He catches himself halfway through a nod
+- **Why**: He's the one who asks the hard questions here. They'd stop listening if they knew that he can't trust the answers
+- **Above all**: Verdakho. It'd be handing him the last of it
+- **Would tell**: Someone else admitting that they feel it too
+- **Hold**: 15
+
+### What's in the journal
+- **What**: He keeps notes on everyone who matters here: their loyalties, their weak points, what would move them. What he writes about Verdakho is evidence
+- **Learnt**: He writes it himself
+- **Why**: It's habit and not malice, but nobody would read it that way. He's trying to build trust
+- **Above all**: Verdakho. He'd see that a case is being made against him
+- **Would tell**: Needing to show somebody the evidence
+- **Hold**: 14
+
+### The bedroll
+- **What**: The bedroll he sleeps in came out of a dead man's pack
+- **Why**: He came here to show people how decent folk run things, and that's how he sleeps
+- **Hold**: 12
 
 ## Notes
 

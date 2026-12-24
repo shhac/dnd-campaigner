@@ -139,9 +139,22 @@ She moved into the back room at the yard that winter to keep an eye on Jory. She
 - That Jory is ill, or in debt, and hasn't told her
 - That Kunle isn't sleeping, and that it isn't only the ward
 
-**Hides**:
-- That she's turned down promotion twice, because it would mean moving away from the Row
-- That some nights she's so angry at Davy for going back down that she can't pray
+## Secrets
+
+### The promotions
+- **What**: She's turned down promotion twice, because it'd mean moving away from the Row
+- **Learnt**: She was asked, and she said no
+- **Why**: Jory and Kunle would think that they were holding her back, and one of them would do something noble about it
+- **Above all**: Jory
+- **Hold**: 11
+
+### Being angry at Davy
+- **What**: Some nights she's so angry at Davy for going back down that she can't pray
+- **Learnt**: It comes when the house is quiet
+- **Why**: He died a hero, and she was going to marry him. It isn't a thing you say, least of all to his brother
+- **Above all**: Jory
+- **Would tell**: Someone else owning up to being angry with the dead
+- **Hold**: 14
 
 ## Voice
 

@@ -123,6 +123,32 @@ The killing changed everything. A Selvan House enforcer was beating a debtor nam
 
 Mesfin the Quiet acquired the evidence within a day. Now Dawit works for Mesfin — not as an employee but as property. The debt-mark on his left forearm isn't for money. It's for silence. When Paavai Sundaram's offer reached him through Mesfin's network, Dawit figured Mesfin was using him as a chess piece. He doesn't know what for. But a chess piece that reaches the other side of the board gets to become something else.
 
+## Secrets
+
+### The enforcer
+- **What**: He killed a Selvan House enforcer who was beating a debtor called Worku to death in an alley. He didn't mean to
+- **Learnt**: He did it. One punch too many
+- **Why**: It's a killing, and a House man at that. Anyone who knows it can sell it, the way Mesfin does
+- **Above all**: Arul. Talks too smooth, and people who talk like that are selling something
+- **Knows**: Mesfin the Quiet, and whoever was watching that night
+- **Would tell**: Seeing someone else about to be beaten to death, or Mesfin using it against the crew
+- **Hold**: 16
+
+### Mesfin's mark
+- **What**: The mark on his arm isn't for money. It's Mesfin's, it burns when he thinks of running, and it tells Mesfin when he's getting ideas. This job reached him through Mesfin too, and he reckons he's being used
+- **Learnt**: Mesfin put it on him for his silence
+- **Why**: They'd drop him from the job, and the job's his way out
+- **Knows**: Mesfin the Quiet
+- **Would tell**: It burning at a time that puts the crew in danger
+- **Hold**: 14
+
+### How it sits with him
+- **What**: The killing haunts him. More than he's ever let on
+- **Learnt**: It hasn't gone away
+- **Why**: He's the muscle. Nobody wants muscle that flinches, and talking won't bring the man back
+- **Would tell**: Someone else who's killed and can't put it down
+- **Hold**: 17
+
 ## Voice
 
 **Speech Pattern**: Terse, street-level speech. Drops articles and pronouns. Never uses three words where one will do. His voice is low and flat — not threatening by intention, but the effect is the same. When angry, he gets quieter, not louder.

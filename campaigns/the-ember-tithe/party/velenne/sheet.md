@@ -216,7 +216,29 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 **Suspects**:
 - Nothing. She doesn't investigate or theorize. She just feels.
 
-**Secret**: She found her son's body on the third day. She buried him alone. She never found her daughter. She does not speak of this. She carries the stone.
+## Secrets
+
+### The stone
+- **What**: It was in her son's hand. She found Tavrel on the third day, in a ditch by the road, trampled. He was four. She buried him alone, and she carries the stone
+- **Learnt**: She searched for three days
+- **Why**: If she says it, it's something that people know about her. They'd be kind, and she can't bear that
+- **Would tell**: Someone else who has buried a child
+- **Hold**: 17
+
+### Mirenne's hand
+- **What**: She was holding her daughter's hand at the bridge, and it was pulled out of hers. She never found her. Mirenne was six
+- **Learnt**: She was there. She fought, and she couldn't hold on
+- **Why**: Someone would say that she might be alive. She had hope once, and having it taken was worse than never having it
+- **Would tell**: A lost child, about that age
+- **Hold**: 18
+
+### Wanting it to go on
+- **What**: When Verdakho's near, she feels things again. She's afraid of how much she wants that to go on
+- **Learnt**: It came back when she was near him, like standing by a hearth
+- **Why**: She was finished with wanting. If anyone knew, they'd try to save her
+- **Above all**: Verdakho. He'd keep being kind
+- **Would tell**: Him being in real pain
+- **Hold**: 14
 
 ## Notes
 

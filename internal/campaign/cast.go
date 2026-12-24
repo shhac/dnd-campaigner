@@ -4,6 +4,8 @@ import (
 	"path"
 	"slices"
 	"strings"
+
+	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
 // Person is someone outside the party with a page of their own in cast/. It
@@ -15,6 +17,8 @@ type Person struct {
 	page      Doc
 	then      Doc // who they were in the prologue, if they're in it
 	answersTo []string
+	secrets   []game.Secret
+	problem   string // what its secrets couldn't make sense of
 }
 
 func (c *Campaign) people() []Person {
@@ -26,7 +30,13 @@ func (c *Campaign) people() []Person {
 		id := strings.TrimSuffix(path.Base(d.Path), ".md")
 		name := heading(d.Text, id)
 		then, _ := c.doc(path.Join("cast", id, prologuePage))
-		all = append(all, Person{ID: id, Name: name, page: d, then: then, answersTo: names(id, name)})
+		p := Person{ID: id, Name: name, page: d, then: then, answersTo: names(id, name)}
+		secrets, err := parseSecrets(d.Text)
+		if err != nil {
+			p.problem = err.Error()
+		}
+		p.secrets = secrets
+		all = append(all, p)
 	}
 	return all
 }

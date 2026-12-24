@@ -143,6 +143,38 @@ His current assignment: infiltrate Kanakkur's underworld and identify threats to
 
 The problem is what Arul has seen in eight months of living among debtors. The system he was trained to protect looks different from the bottom. The debt-marks. The desperation. The children going hungry over a parent's contract. He's still reporting to Senthil — but his reports have been getting shorter, vaguer, and less useful. He tells himself it's operational security. He suspects it's something else.
 
+## Secrets
+
+### Who he reports to
+- **What**: He works for the Ledgerkeepers, who spy for the Counting Houses. He was sent into Teff Row to find out who's planning a big theft, and that's how he found Paavai
+- **Learnt**: They took him on at fourteen, and he's been under cover in Teff Row for eight months
+- **Why**: Everyone in that back room has reason to hate the Houses. He'd be a dead man, or at best alone again
+- **Above all**: Dawit. It'd go violent fast
+- **Knows**: Senthil Arunachalam, his handler
+- **Would tell**: His cover being about to get one of the crew killed
+- **Hold**: 18
+
+### The thin reports
+- **What**: He's been telling Senthil less and less. He's missed two dead drops, and he hasn't said a word about Paavai's meeting
+- **Learnt**: He writes them. He tells himself it's operational security
+- **Why**: He'd have to say who the reports are for. And he'd have to admit that he's stopped believing in the only family he's had
+- **Would tell**: Somebody he trusts asking which side he's on, once they know there are sides
+- **Hold**: 16
+
+### The boy from the orphanage
+- **What**: The charming entertainer is a part he plays. He's a half-elf nobody claimed, out of a Kanakkur orphanage, and some days he can't tell where the part ends
+- **Learnt**: He's lived it
+- **Why**: If the charm's an act, people start asking what else is. And he isn't sure there's anyone underneath to show them
+- **Would tell**: Somebody liking the quieter voice better
+- **Hold**: 14
+
+### Sparks's guilt
+- **What**: He's seen that Sparks is carrying guilt about something, and his first thought was that it'd make good leverage
+- **Learnt**: He watched Sparks talk. He's trained to
+- **Why**: He hates himself a little for it, and nobody trusts a man who weighs them up like that
+- **Above all**: Sparks
+- **Hold**: 12
+
 ## Voice
 
 **Speech Pattern**: Warm, articulate, adaptable. Arul matches whoever he's talking to — formal with elites, casual with street contacts, gentle with the frightened. His natural voice (the one he uses when he thinks no one's listening) is quieter and more uncertain than any of his performances. Occasional Elvish phrases slip in when stressed.

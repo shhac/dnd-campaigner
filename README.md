@@ -178,6 +178,8 @@ A Go program runs the table. It holds the story so far, rolls the dice, keeps co
 
 The Game Master sees every sheet and page, but never a journal or a private roll.
 
+Characters guard what they know from each other, too. Each secret on a sheet says how they learnt it, why they keep it, who above all mustn't know and what might bring it out. When an AI's words would give one away to somebody who doesn't know it, a private roll decides whether they can get it out. It's harder in front of whoever mustn't know most, and easier each scene they've tried. The table remembers who has been told. If you play the character, or nudge them into telling, it's up to you and there's no roll.
+
 - `go test ./...` plays a game with a secret planted in every private place, and fails if one reaches the wrong session, or the page of someone looking through the wrong eyes.
 - `bin/campaigner doctor` checks that real sessions on your machine get only the game's tools. Claude Code also tells each session your account's email address, which can't be turned off.
 

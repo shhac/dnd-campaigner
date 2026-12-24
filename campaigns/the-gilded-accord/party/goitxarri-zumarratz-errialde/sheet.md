@@ -133,6 +133,31 @@ He has never served in the Pallisette. Has never wanted to. The political quarte
 
 He carries sealed orders he hasn't opened. The Marshal added, verbally: "If the truth is ugly, bring it to me before you bring it to anyone else." Goitxarri accepted this without question. He's starting to wonder if he should have asked some.
 
+## Secrets
+
+### The sealed orders
+- **What**: He's carrying sealed orders from the Marshal. He hasn't opened them, and he doesn't know what they'll ask of him.
+- **Learnt**: Marshal Aitzolenne gave them to him personally.
+- **Why**: They're Rampart business, and personal. If he admits to them he'll be asked what they say, and he'd have to tell three people he's working beside that he doesn't know what he may be ordered to do.
+- **Above all**: Théodarrhe, because the Veil asks questions, takes notes and never explains what they're for.
+- **Knows**: Marshal Aitzolenne
+- **Would tell**: If they had to be opened, or somebody asked him to his face.
+- **Hold**: 12
+
+### What the Marshal said
+- **What**: The Marshal told him: "If the truth is ugly, bring it to me before you bring it to anyone else." He agreed, and asked nothing.
+- **Learnt**: It was said to him aloud. It isn't written anywhere.
+- **Why**: He's on a joint mandate, and the others think that what he finds is theirs too. If they knew, they'd be right to stop trusting him with the evidence, and it would shame the Marshal.
+- **Knows**: Marshal Aitzolenne
+- **Would tell**: If he found something ugly, and had to choose who heard it first.
+- **Hold**: 12
+
+### The question he didn't ask
+- **What**: He took the Marshal's words without a question. He's starting to wonder if he should have asked some.
+- **Why**: Eleven generations of Zumarratz have served the Rampart. Doubting the Marshal feels like the first crack in a wall, and he won't have outsiders see it.
+- **Would tell**: Somebody who asked what was wrong when he'd gone quiet, and waited for the answer.
+- **Hold**: 11
+
 ## Voice
 
 **Speech Pattern**: Short sentences. Active voice. No unnecessary adjectives. His Euskaran accent surfaces under stress — harder consonants, clipped vowels. Doesn't interrupt, but doesn't wait for an invitation to speak either. When he asks a question, he waits for the full answer before responding.

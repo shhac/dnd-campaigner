@@ -232,6 +232,10 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("act", m{"text": say(me+"-act", company)})
 			use("act", m{"text": say(me+"-hidden", "G"+me), "hidden": true, "mood": "hurt"})
 			use("act", m{"text": say(me+"-misplaced", ""), "to": []string{"Lasinne"}})
+			use("keep", m{"name": say(me+"-kept", "G"+me), "what": say(me+"-what", "G"+me), "why": say(me+"-why", "G"+me), "above_all": say(me+"-above", "G"+me)})
+			if turn > 1 {
+				use("act", m{"text": say(me+"-told", company), "reveals": []string{fmt.Sprintf("<<%s-kept%d=%s>>", me, 1, "G"+me)}})
+			}
 			use("torn", m{"over": "Going along with a plan"})
 			if who == "Ossara" {
 				use("act", m{"text": "Ossara waits.", "using": uses("<<power=GO>>")})
@@ -285,6 +289,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			above = "GVM"
 			use("dress", m{"who": []string{"Verdakho"}, "outfit": "garb-secret"})
 			use("describe", m{"place": "<<tower=GVTM>>", "what": "<<ledge=GM>>", "known_to": []string{"the watchman"}})
+			use("found_out", m{"who": []string{"Lasinne"}, "whose": "Verdakho", "secret": "<<V-kept1=GV>>", "owner_knows": false})
 			use("cue", m{"who": "the watchman", "prompt": say("cue-m", "GM")})
 			use("cue", m{"who": "Currodze", "prompt": say("cue-c", "GC")})
 			use("roll", m{"dice": "1d6", "for": say("damage", "GV"), "seen_by": []string{"Verdakho"}})
@@ -366,7 +371,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Lasinne nudge-V1=L",
 		"Drakkenne hurt2=GD", "Lasinne hurt-below2=GDLOC", "Drakkenne ill-notes2=GD", "Ossara lit2=GDLOC", "gm marked2=G",
 		"Currodze square-first=" + everyone, "Ossara loose-stone=GO", "Tsveri bells=GVTM", "Mardvex bells=GVTM", "Mardvex ledge=GM", "Lasinne square-later=GDLOC", "gm ledge=GM",
-		"Ossara power=GO", "gm power=GO", "Drakkenne fury=GD",
+		"Ossara O-kept1=GO", "gm O-what1=GO", "Ossara O-above1=GO", "Ossara power=GO", "gm power=GO", "Drakkenne fury=GD",
 		"Drakkenne due=GD", "gm due-gm=G", "Ossara due-below=GDLOC",
 		"Drakkenne trinket=GD", "Drakkenne trinket-notes=GD", "Lasinne jewel=GDLOC", "Ossara jewel-notes=GO", "Drakkenne theft=GD",
 		"Ossara garb-open=" + everyone, "Verdakho garb-secret=GVTM", "Mardvex garb-secret=GVTM",

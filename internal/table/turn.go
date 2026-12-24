@@ -18,6 +18,7 @@ type turn struct {
 	acted     bool
 	said, did int
 	tried     bool
+	nudged    bool     // the owner has just told them which way to lean
 	handed    []string // characters the GM handed over to
 	warned    bool     // told that it's too soon to cut away
 	failure   error    // a fault of the table's own, such as a full disk
@@ -50,7 +51,7 @@ func (t *Table) next(ctx context.Context, now *turn, ask, reminder string) (*tur
 
 // take gives someone a turn. One that does nothing gets a single reminder.
 func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*turn, error) {
-	if err := t.stir(now.who); err != nil {
+	if err := t.stir(now); err != nil {
 		return now, err
 	}
 	t.begins(now.who)

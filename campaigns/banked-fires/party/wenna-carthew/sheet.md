@@ -173,12 +173,35 @@ A fortnight ago the main under Nancarrow's Yard started running cold at night, j
 - That Nessa's dead, and that "peaceful" is what they write in every letter
 - That half the slips are signed by somebody who's behind with the rent
 
-**Hides**:
-- Her rounds, from Bersaba
-- What she is, from everyone outside the Mending
-- How old she is, even from the few who know the rest. As far as she can tell, Bersaba believes in thirty-three. Wenna remembers Bersaba at four, and that she bit
-- That Keren's her daughter. On the stairs she calls her Gran. This morning was a good one: Keren knew who she was, ate an egg, and only asked once whether Nessa was up yet
-- That she's tired. She isn't ill, and she isn't sad. It's more the way you're tired at a party when everyone you came with has gone home
+## Secrets
+
+### What she is
+- **What**: She's a witch, and she has been for more than seventy years
+- **Learnt**: It woke one bad winter when she was twenty-seven, and Gran told her what it was
+- **Why**: It's the cells, and everyone she's ever hidden would follow her there
+- **Knows**: the Mending
+- **Would tell**: Someone frightened of what's just woken in them
+- **Hold**: 14
+
+### Her rounds
+- **What**: She goes round the worst streets on her own, stopping fevers
+- **Why**: It would tell them what she is, and Bersaba would be right to shout
+- **Above all**: Bersaba
+- **Knows**: the Mending
+- **Hold**: 13
+
+### How old she is
+- **What**: She isn't thirty-three. She remembers Kerrow before the pipes
+- **Why**: People can forgive you for being a witch sooner than for watching them grow old
+- **Above all**: Bersaba, whom she remembers at four
+- **Hold**: 17
+
+### Keren
+- **What**: Keren's her daughter. On the stairs she calls her Gran
+- **Learnt**: She was there when Keren was born
+- **Why**: It gives away all the rest, and it's the one thing that she can't make a joke of
+- **Would tell**: Losing her
+- **Hold**: 18
 
 ## Voice
 

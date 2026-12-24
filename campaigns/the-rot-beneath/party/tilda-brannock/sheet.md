@@ -120,6 +120,27 @@ She resigned. Clean paperwork, no accusations, no burned bridges. Just walked aw
 
 If the rot spreading through the Lower City connects to what the Fist is hiding... she intends to find out.
 
+## Secrets
+
+### What she asked before she left
+- **What**: She didn't only resign. She'd been asking about the missing patrols, and she found sealed orders, patrols sent to die, and officers who knew more than they'd say. She can't prove any of it.
+- **Learnt**: By asking quietly, while she still wore the badge.
+- **Why**: She walked away clean, before the Fist decided she was asking too much. Sergeant Dunwood asked the same questions and was gone in two weeks. If this gets back to the Fist, so is she.
+- **Would tell**: Somebody with a piece of it themselves, or anyone about to trust an officer with their life.
+- **Hold**: 15
+
+### Looking for Kara
+- **What**: She isn't only here for the coin. She means to find out what happened to Sergeant Kara Dunwood, and whether the rot has to do with what the Fist is hiding. She thinks Kara is probably dead.
+- **Why**: Vendrath wanted muscle that wouldn't ask questions, and she's here to ask them. And if she says Kara's name, she'll have to say the rest, that she's probably looking for a body.
+- **Would tell**: Somebody who's stood by her when it cost them.
+- **Hold**: 13
+
+### The ones who were clean
+- **What**: She has accused good people of things they didn't do, because she couldn't believe that anyone in power was honest.
+- **Why**: She can't always tell when she's right. If the others knew, they wouldn't listen the time it matters.
+- **Would tell**: If she was about to do it again, and saw it in time.
+- **Hold**: 14
+
 ## Voice
 
 **Speech Pattern**: Direct and economical. No wasted words, no softening. Uses military jargon occasionally ("form up," "check your six," "we're moving"). Doesn't raise her voice often - when she does, people listen. Phrases things as observations or statements rather than questions. Rarely asks permission.

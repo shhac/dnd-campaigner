@@ -135,6 +135,15 @@ Thaneshi knows the forest. He knows that when the old trees start dying, somethi
 
 Besides, the compass pointed somewhere. And he hasn't been somewhere new in a while.
 
+## Secrets
+
+### What leaving cost
+- **What**: The years alone nearly broke him. When he hears about families and old friends, he wonders what he might have had if he'd been made differently
+- **Learnt**: Decades with nobody to answer him but stones
+- **Why**: He tells people that he loved the sky more, and it's mostly true. If he said the rest, it'd sound like he chose wrong, and he can't go back and choose again
+- **Would tell**: Someone else thinking of walking away from their people
+- **Hold**: 12
+
 ## Voice
 
 **Speech Pattern**: Sparse, observational, full of nature metaphors that often need translation. Long pauses mid-sentence while he collects his thoughts - he's out of practice with conversation. When he does speak at length, it comes out in bursts of unexpected warmth and insight. His vocabulary is slightly archaic; he learned language decades ago and hasn't updated it.

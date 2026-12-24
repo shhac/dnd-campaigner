@@ -25,6 +25,7 @@ const kinds = {
   inner: { room: 230, done: true, label: 'a private roll' },
   speech: { room: 175, quoted: true },
   journal: { done: true, label: 'journal' },
+  kept: { room: 230, done: true, label: 'a secret' },
   nudge: { room: 230, done: true, label: 'a nudge' },
   beat: { boxed: true, plate: true },
   move: { plate: true },

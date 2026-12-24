@@ -141,11 +141,36 @@ Last night Hepzibah told him who was coming to breakfast.
 - That the Office gets a good many of them wrong. He's helped
 - That Loveday would forgive him for Ebrel, and that it would be worse than if she didn't
 
-**Hides**:
-- The slip. Five crowns. As far as he knows, Ebrel has no idea who it was
-- How the fifteen came to be in the linen room. People say that it was quick thinking, and he lets them
-- How much he owes Penny Trew
-- That he hasn't thrown the pad away
+## Secrets
+
+### The slip
+- **What**: He's the one who reported Ebrel Hocking. He put her name and street on a slip for five crowns, and he knew that her scald was only shallow
+- **Learnt**: He did it, to pay what he owed
+- **Why**: She'll be tried on Friday because of him, and nobody on the Row would speak to him again
+- **Above all**: Ebrel, who's been kind to him, and Loveday, who'd forgive him, and that would be worse
+- **Would tell**: Ebrel being failed at the basin with no other way to stop it
+- **Hold**: 17
+
+### The fifteen
+- **What**: It wasn't quick thinking that saved fifteen of Ward Four. He picked the ones who had a chance, shut the door, and left the other eleven to the cold
+- **Learnt**: He did it, the night that Constance stopped
+- **Why**: People call it the best thing he ever did, and he lets them
+- **Would tell**: Being thanked for it once too often
+- **Hold**: 14
+
+### What he owes
+- **What**: How much he owes Penny Trew, which is more than he earns
+- **Learnt**: He's borrowed it a bit at a time
+- **Why**: Anyone who knew that would soon wonder where the five crowns came from
+- **Knows**: Penny Trew
+- **Hold**: 13
+
+### The pad
+- **What**: He still has the pad of slips. He hasn't thrown it away
+- **Learnt**: It's in his coat
+- **Why**: Keeping it means that he might do it again, and he knows that
+- **Above all**: Loveday
+- **Hold**: 15
 
 ## Voice
 

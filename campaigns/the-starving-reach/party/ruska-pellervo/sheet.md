@@ -139,6 +139,34 @@ When Eero was assigned to Seppanen's expedition as a scout, Ruska begged her sib
 
 The Crown's follow-up expedition is her second chance. She doesn't care about the ruins, the hum, or the Crown's interests. She's going north to bring Eero home.
 
+## Secrets
+
+### Who she's going north for
+- **What**: Eero Pellervo, a scout with Seppanen's expedition, is her younger sibling and the last family she has. She's here for Eero. She doesn't care about the ruins, the hum or the Crown.
+- **Why**: Once they know, every time she says to go faster they'll think it's Eero talking, not sense. They'd be right, and they'd stop listening.
+- **Above all**: Toivo, because he leads, and he's the one who could slow them down or leave her behind.
+- **Would tell**: Anyone who asks her straight out, or any news of the scouts.
+- **Hold**: 13
+
+### The singing
+- **What**: Two years ago she led trappers deep into the Nalkamaa. The dreams started on the fourth night. On the sixth, two of them walked off into the tundra. On the seventh she heard singing that came from everywhere. One more died on the way south, whispering to himself.
+- **Learnt**: She was leading them.
+- **Why**: She told people it was bad country and left it at that. She's never told anyone all of it. If she explains how she knows the signs, she has to go back there, and count the ones she didn't bring home.
+- **Would tell**: If somebody with her started dreaming, or got up in the night and walked.
+- **Hold**: 17
+
+### What she'd trade
+- **What**: If it came to Eero or the mission, she'd let the mission go, and her own life with it. She'd put the rest of them in danger too. She knows it makes no sense, and she doesn't care.
+- **Why**: They're trusting her to get them through this country. Nobody would sleep while she kept watch if they knew what she'd give up, and they'd never let her go on ahead.
+- **Would tell**: If she saw it was about to cost one of them their life.
+- **Hold**: 15
+
+### The face she looks for
+- **What**: Every time she rages and the ancestors come, she looks for Eero among them.
+- **Why**: Seeing Eero there would mean she'd failed, and nothing could be worse. Saying it aloud feels like calling it up.
+- **Would tell**: Somebody who has their own dead, and doesn't tell her it'll be all right.
+- **Hold**: 16
+
 ## Voice
 
 **Speech Pattern**: Direct, unvarnished, economical. Doesn't waste words on politeness. Not rude — just efficient. Her voice is deep for a woman's, with the flat vowels of the northern frontier. She swears casually and descriptively. When emotional, she gets quieter, not louder.

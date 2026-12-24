@@ -171,9 +171,37 @@ Since that night his old smallpox scars have faded. On the Tuesday after, he bur
 - That the grippe on the Row is his doing
 - That the Office is all over Cuff Street and the Row because of him, and Ebrel's been caught in the net
 
-**Hides**:
-- All of it, and from Loveday above everyone. She's sure that a witch cost her one Tallack, and so is he
-- That he signed for Lot 61, and took the page. His is the only name on it
+## Secrets
+
+### What he is
+- **What**: The power's in him. He can call heat, and it came to him the night he found the crystal
+- **Learnt**: It happened to him, by himself, in the dark
+- **Why**: It's the ice cells if anyone tells the Office. And he thinks that something wicked got in because there was already something wrong with him
+- **Above all**: Loveday. She's sure that a witch cost her Davy, and so is he
+- **Would tell**: Someone else being taken for what he's done, or being caught with it in his hands
+- **Hold**: 18
+
+### Lot 61
+- **What**: He signed for the crate called Lot 61, and he took the page. His is the only name on it
+- **Learnt**: He did it
+- **Why**: It ties him to what happened, in his own handwriting
+- **Above all**: Hepzibah. It's her yard they'd shut
+- **Would tell**: Somebody else getting the blame for the crate
+- **Hold**: 15
+
+### His arm
+- **What**: He burnt his left arm, and it healed overnight. That's why his sleeves stay down
+- **Learnt**: He looked under the bandage
+- **Why**: Nobody ordinary heals like that, and a fast scald is what they took Ebrel for
+- **Above all**: Kunle, who's a dresser and would know what it meant
+- **Hold**: 15
+
+### The grippe on the Row
+- **What**: He thinks that the sickness on the Row is his doing
+- **Learnt**: It got worse after that night, and everyone knows what's said about witches
+- **Why**: People have died of it. He couldn't look at anyone who knew
+- **Would tell**: Someone he loves falling ill
+- **Hold**: 16
 
 ## Voice
 

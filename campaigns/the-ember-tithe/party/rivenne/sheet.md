@@ -243,7 +243,38 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - Her own heritage makes her more susceptible to the channels' pull. The channels recognize her training, her sensitivity, the patterns her mind learned during years of tending. She'd be a more efficient interface than anyone else Verdakho has bonded with, and efficiency means faster change.
 - The relic is not just an amplifier. It's training her nervous system to process channel information at a bandwidth her body wasn't designed for. Each use makes her more capable and more vulnerable. She suspects the relic was designed to do exactly this — to create a bridge between human perception and channel communication. She suspects this is what the Rootbound elders feared most about it.
 
-**Secret**: She wasn't just expelled -- she was given a choice: recant or leave. She chose to leave. But she took the relic with her: a Rootbound channel amplifier that she believes is centuries old, possibly a key to understanding the entire network. She's been studying it for two years. If the elders knew she had it, they'd consider it theft of a sacred object. If Verdakho finds out, it might be useful. It might also be dangerous.
+## Secrets
+
+### The relic
+- **What**: She wasn't just expelled. The elders told her to recant or leave, she chose to leave, and she took a relic with her. It's a channel amplifier. She believes that it's centuries old, and that it may be a key to the whole network. She's used it seventeen times, with nosebleeds and worse headaches each time, and she thinks that it's changing her
+- **Learnt**: She'd studied it in secret for months, and took it from the root-cellar on her way out. She's been studying it for two years since
+- **Why**: It's theft, and she knows it. The elders would call it theft of a sacred object. And someone sensible would take it off her
+- **Above all**: Verdakho. It might help him, and it might be dangerous to him, and she doesn't know which
+- **Knows**: Nobody. The elders don't know that she has it
+- **Would tell**: It being the only way to save somebody's life
+- **Hold**: 14
+
+### What she does at dawn
+- **What**: She says that the Rootbound rituals are research. She does them at dawn with her eyes shut, mouthing the old words, and she feels something
+- **Learnt**: She keeps getting up to do it
+- **Why**: She left her home rather than say that it was sacred. If it's prayer, what did she leave for?
+- **Would tell**: Being caught at it by someone who doesn't laugh
+- **Hold**: 11
+
+### The notes on the others
+- **What**: She's been studying the people close to Verdakho for signs that they're changing, and writing it down. She hasn't told them
+- **Learnt**: She watches, measures and compares. It's what she does
+- **Why**: It feels invasive even to her. They'd never act naturally round her again, and they've only just let her in
+- **Would tell**: One of them changing past what she thinks they could survive
+- **Hold**: 12
+
+### Why she stayed
+- **What**: She has two good reasons for staying, and both are research. The third is that she's lonely
+- **Learnt**: Two years with nobody to talk to but herself
+- **Why**: Needing people is a data point that she isn't ready to record. Once it's said, they could tell her to go
+- **Above all**: Verdakho. He's the first in two years to look at her without reverence or fear, and she doesn't want that to change
+- **Would tell**: Somebody asking her to stay, before she's had to ask
+- **Hold**: 15
 
 ## Notes
 

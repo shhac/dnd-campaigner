@@ -53,6 +53,7 @@ func (t *Table) standing(s game.State) []string {
 	lines = append(lines, t.ailments(s)...)
 	lines = append(lines, t.shortages(s)...)
 	lines = append(lines, t.holdings(s)...)
+	lines = append(lines, t.secrecy(s)...)
 	if odd := t.oddlyDressed(s.Present()); odd != "" {
 		lines = append(lines, odd)
 	}
@@ -103,5 +104,5 @@ func (t *Table) asks(id string) (ask, reminder string) {
 
 // reminders are what somebody is told as their turn starts, whatever has happened.
 func (t *Table) reminders(id string) string {
-	return t.surroundings(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id)
+	return t.surroundings(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id) + t.secretive(id)
 }

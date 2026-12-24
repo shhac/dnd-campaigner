@@ -164,10 +164,34 @@ Some of the eleven, and what they said on the way up:
 - That she's damned, and that keeping a tally is only looking for a way out of it
 - That Prover Vosper would be sorry, and would do it properly
 
-**Hides**:
-- What she is
-- The names, and the ribbon. It ought to go to the sister. She's had it in her pocket at every one of those spring tests, and taken it home again
-- The penny romances
+## Secrets
+
+### What she is
+- **What**: She has it, and she passes the basin every time
+- **Learnt**: It woke three years ago, when a boiler gave way in front of her and the steam stopped. Nobody else was in the room
+- **Why**: She'd be put in the cells she's walked other women to. And she's afraid that she's damned
+- **Above all**: Prover Vosper. He'd be sorry, and he'd do it properly
+- **Would tell**: Being asked straight out by someone who's told her the same
+- **Hold**: 15
+
+### The ribbon
+- **What**: She keeps the names of the women she's taken up. The seventh is Nessa Carthew, and Sidwell still has her ribbon
+- **Learnt**: She was there each time
+- **Why**: The ribbon ought to have gone to the sister. She's had it in her pocket at every spring test, and taken it home again
+- **Above all**: Wenna, whose sister it was
+- **Hold**: 14
+
+### The basin's wrong
+- **What**: The basin's wrong both ways. Women with nothing in them fail it, and she passes
+- **Learnt**: She can feel who has it. Two of the last four she took up were as cold as anybody
+- **Why**: To say so, she'd have to say how she knew
+- **Would tell**: Watching one more ordinary woman fail
+- **Hold**: 13
+
+### The penny romances
+- **What**: She reads penny romances, a great many of them
+- **Why**: Nobody would ever be frightened of her again
+- **Hold**: 10
 
 ## Voice
 

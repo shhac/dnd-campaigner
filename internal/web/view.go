@@ -112,7 +112,7 @@ func (v *view) shows(e game.Event) bool {
 		return v.Everyone()
 	case game.Prologue:
 		return e.Closed
-	case game.Prompt, game.Inner, game.Journal, game.Nudge:
+	case game.Prompt, game.Inner, game.Journal, game.Nudge, game.Kept:
 		return v.Secrets()
 	case game.Ruling, game.Note, game.Enter, game.Exit:
 		return v.Everyone() && v.Private
