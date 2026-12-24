@@ -150,10 +150,11 @@ export function parts(l) {
   const size = !boxed ? 115 : phone.matches ? 195 : 220
   return breaks(plain(l), size, size * 1.25)
 }
-// range is which letters of a line are being shown.
+// range is which letters of a line are being shown, without the gap between
+// paragraphs when one part ends where the next begins.
 export function range(l) {
-  const ends = parts(l)
-  return [ends[now.part - 1] || 0, ends[now.part]]
+  const ends = parts(l), from = ends[now.part - 1] || 0, to = ends[now.part], text = plain(l).slice(from, to)
+  return [to - text.trimStart().length, from + text.trimEnd().length]
 }
 export const lastPart = l => parts(l).length - 1
 export const answered = l => (now.part === 0 && l.answers) || null
