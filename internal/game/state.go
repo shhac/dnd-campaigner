@@ -54,6 +54,9 @@ type State struct {
 	Clock     int
 	Slept     map[string]int
 	Deadlines []Deadline
+	Promises  []Promise
+	// Wondering is what each was still wondering when they last wrote it down.
+	Wondering map[string][]Question
 	// Pending are attempts the GM hasn't settled, oldest first.
 	Pending []Event
 }
@@ -99,7 +102,7 @@ func Begin() State {
 	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{}, Sights: map[string]Sight{}, About: map[string]About{}, Aims: map[string]Aim{},
 		Secrets: map[string][]Secret{}, Told: map[string]map[string][]string{}, Keepings: map[string]Keeping{},
 		Bodies: map[string]Body{}, Counts: map[string]map[string]Count{},
-		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Slept: map[string]int{}}
+		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Wondering: map[string][]Question{}, Slept: map[string]int{}}
 }
 
 // Replay works out the state after some events.
@@ -176,6 +179,12 @@ func (s *State) Apply(e Event) {
 		s.introduce(e)
 	case Aimed:
 		s.aim(e)
+	case Promised:
+		s.promise(e)
+	case Journal:
+		if len(e.Wondering) > 0 {
+			s.Wondering[e.Actor] = e.Wondering
+		}
 	case Beat:
 		s.Beats++
 		s.loosen()

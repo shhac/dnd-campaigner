@@ -79,6 +79,7 @@ const (
 	Setting    Kind = "setting"    // the GM chose how a place looks
 	Described  Kind = "described"  // what a place is like, or what only those in Who know about it
 	Introduced Kind = "introduced" // who somebody is, and why they're here
+	Promised   Kind = "promised"   // somebody gave their word, or this is what came of it
 	Aimed      Kind = "aim"        // what some of the party are trying to do
 	Plain      Kind = "plain"      // something the story can't be followed without has been said
 	Kept       Kind = "kept"       // somebody has a secret that isn't on their sheet
@@ -120,20 +121,23 @@ type Event struct {
 	SeenBy []string          `json:"seen_by"`
 
 	Roll      *dice.Result `json:"roll,omitempty"`
-	Need      int          `json:"need,omitempty"`    // what a roll had to reach, if whoever sees it may know
-	Untold    bool         `json:"untold,omitempty"`  // it had to reach something, but knowing what would give something away
-	Skill     string       `json:"skill,omitempty"`   // for an attempt: what it is tried with
-	Who       []string     `json:"who,omitempty"`     // for a move, an arrival, an entrance, an exit, a change of clothes, a rest, a session or a prologue
-	Here      string       `json:"here,omitempty"`    // for an introduction: why they're here
-	Place     string       `json:"place,omitempty"`   // for a move, an arrival, an entrance or a prologue
-	Ways      []string     `json:"ways,omitempty"`    // for a place's description: where somebody there could walk to
-	Earshot   []string     `json:"earshot,omitempty"` // and where a shout from there is heard
-	Sort      string       `json:"sort,omitempty"`    // and what sort of place it is, naming nobody
-	Name      string       `json:"name,omitempty"`    // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
-	Settle    int          `json:"settle,omitempty"`  // for a ruling: the attempt it answers
-	Closed    bool         `json:"closed,omitempty"`  // for a session, a prologue or a condition: this ended it
-	Points    *Points      `json:"points,omitempty"`  // for a change of hit points
-	Saves     *Saves       `json:"saves,omitempty"`   // for someone dying
+	Need      int          `json:"need,omitempty"`      // what a roll had to reach, if whoever sees it may know
+	Untold    bool         `json:"untold,omitempty"`    // it had to reach something, but knowing what would give something away
+	Skill     string       `json:"skill,omitempty"`     // for an attempt: what it is tried with
+	Who       []string     `json:"who,omitempty"`       // for a move, an arrival, an entrance, an exit, a change of clothes, a rest, a session or a prologue
+	Here      string       `json:"here,omitempty"`      // for an introduction: why they're here
+	Place     string       `json:"place,omitempty"`     // for a move, an arrival, an entrance or a prologue
+	Ways      []string     `json:"ways,omitempty"`      // for a place's description: where somebody there could walk to
+	Earshot   []string     `json:"earshot,omitempty"`   // and where a shout from there is heard
+	Sort      string       `json:"sort,omitempty"`      // and what sort of place it is, naming nobody
+	Name      string       `json:"name,omitempty"`      // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
+	Settle    int          `json:"settle,omitempty"`    // for a ruling: the attempt it answers. For a promise: where it was said. For what came of one: the promise
+	Outcome   string       `json:"outcome,omitempty"`   // for what came of a promise
+	Seems     string       `json:"seems,omitempty"`     // for an introduction: how they seem towards whoever is told
+	Wondering []Question   `json:"wondering,omitempty"` // for a journal
+	Closed    bool         `json:"closed,omitempty"`    // for a session, a prologue or a condition: this ended it
+	Points    *Points      `json:"points,omitempty"`    // for a change of hit points
+	Saves     *Saves       `json:"saves,omitempty"`     // for someone dying
 	Condition *Condition   `json:"condition,omitempty"`
 	Clock     int          `json:"clock,omitempty"` // what the time is after this, if this takes any
 	Names     []Name       `json:"names,omitempty"`

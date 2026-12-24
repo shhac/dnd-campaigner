@@ -70,7 +70,7 @@ func (v *view) take(e game.Event) {
 	if !v.Everyone() && !e.Witnessed(v.As) {
 		return
 	}
-	if e.Kind == game.Due || e.Kind == game.Introduced {
+	if e.Kind == game.Due || e.Kind == game.Introduced || e.Kind == game.Promised {
 		v.learnt.Apply(e)
 	}
 	if e.Kind == game.Sorted && v.learnNames(e.Names...) {

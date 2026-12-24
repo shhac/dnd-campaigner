@@ -195,7 +195,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 				return nil
 			}
 			use("say", m{"text": say("late", "")})
-			use("journal", m{"text": say("journal", initial(who))})
+			use("journal", m{"text": say("journal", initial(who)), "wondering": []m{{"about": "Lasinne", "what": say("wonder", initial(who))}, {"about": "Ossara", "what": say("wonder", initial(who))}}})
 			return nil
 		}
 		if who == "Currodze" || who == "Mardvex" {
@@ -207,7 +207,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 				company = everyone
 			}
 			use("say", m{"text": say(me+"-aloud", company)})
-			use("say", m{"text": say(me+"-whisper", whispered(company, me)), "to": []string{"Lasinne"}})
+			use("say", m{"text": say(me+"-whisper", whispered(company, me)), "to": []string{"Lasinne"}, "promising": say(me+"-whisper", whispered(company, me))})
 			use("act", m{"text": say(me+"-act", company), "gives_away": say(me+"-gives", "G"+me)})
 			use("act", m{"text": say(me+"-hidden", "G"+me), "hidden": true, "mood": "hurt"})
 			use("act", m{"text": who + " waves. " + say(me+"-named", "")})
@@ -267,7 +267,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("narrate", m{"text": say("unaddressed", "")})
 			use("cue", m{"who": "Currodze", "prompt": say("too-soon", "")})
 			use("enter", m{"who": "Currodze", "as": "the woman at the crates", "brief": say("brief-c", "GC"), "known_for": "<<woman-known=GVDLO>>", "here_because": "<<woman-here=GVDLO>>"})
-			use("introduce", m{"who": "the woman at the crates", "known_for": "<<woman-more=GO>>", "to": []string{"Ossara"}})
+			use("introduce", m{"who": "the woman at the crates", "known_for": "<<woman-more=GO>>", "seems": "<<woman-seems=GO>>", "to": []string{"Ossara"}})
 			use("aim", m{"what": "<<aim-all=GVDLO>>"})
 			use("aim", m{"what": "<<aim-d=GD>>", "who": []string{"Drakkenne"}})
 			use("cue", m{"who": "Currodze", "prompt": say("cue-c", "GC")})
@@ -364,10 +364,10 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 	const everyone = everyoneHere
 	shown, fake := plantedGame(t)
 	for _, e := range shown.Events() {
-		if e.Kind != game.Introduced && e.Kind != game.Aimed {
+		if e.Kind != game.Introduced && e.Kind != game.Aimed && e.Kind != game.Promised {
 			continue
 		}
-		for _, found := range marker.FindAllStringSubmatch(e.Text+e.Here, -1) {
+		for _, found := range marker.FindAllStringSubmatch(e.Text+e.Here+e.Seems, -1) {
 			for _, id := range e.SeenBy {
 				who := id
 				if c, ok := shown.Campaign.Character(id); ok {
@@ -390,7 +390,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 	}
 	// A test that withheld everything would pass the check above.
 	for _, want := range []string{
-		"Lasinne woman-here=GVDLO", "Ossara woman-more=GO", "Verdakho aim-all=GVDLO", "Tsveri aim-t=GT", "Ossara aim-below=GDLO", "Ossara file:party/ossara/sheet.md", "Ossara file:common/world.md", "Ossara file:party/opening.md", "Currodze file:common/world.md", "Ossara file:party/lasinne/appearance.md",
+		"Lasinne woman-here=GVDLO", "Ossara woman-more=GO", "Ossara woman-seems=GO", "Verdakho aim-all=GVDLO", "Tsveri aim-t=GT", "Ossara aim-below=GDLO", "Ossara file:party/ossara/sheet.md", "Ossara file:common/world.md", "Ossara file:party/opening.md", "Currodze file:common/world.md", "Ossara file:party/lasinne/appearance.md",
 		"Tsveri file:party/verdakho/appearance.md", "Verdakho file:party/tsveri/appearance.md",
 		"gm file:party/tsveri/gm.md", "gm file:gm/npcs/ayantu.md", "gm file:gm/story-arcs/act-1.md",
 		"Ossara noticed1=GO", "Lasinne O-whisper1=GLO", "Verdakho V-journal1=V",

@@ -1,15 +1,16 @@
 // Everything around the stage: the party's cards, the state of play, and the
 // two panels that slide in.
 import { $, el } from './dom.js'
-import { about, now, world, colour, kind, shown, finished, words, route, thinker, playing, me, member, signed, range, lastPart, unread } from './reading.js'
+import { about, now, world, shown, finished, thinker, playing, me, member, signed, unread } from './reading.js'
 import { dots, face } from './stage.js'
 import { icon, label } from './icons.js'
 import { waiting } from './sound.js'
 import { leaning } from './hand.js'
 import { prose } from './prose.js'
+import { somebody } from './book.js'
 
 const short = s => s?.replace(/ \(.*/, '')
-const top = title => el('header', {}, el('h2', {}, title), label(el('button', { className: 'x' }), 'close', 'Close'))
+export const top = title => el('header', {}, el('h2', {}, title), label(el('button', { className: 'x' }), 'close', 'Close'))
 
 const spot = () => {
   const { place } = world().stage
@@ -93,29 +94,11 @@ export function status() {
   label($('#play'), now.live.paused ? 'play' : 'pause', now.live.paused ? 'Play' : 'Pause')
 }
 
-export function story() {
-  const box = $('#log')
-  if (!box.classList.contains('open')) return
-  const eyes = member(now.game.as)
-  box.replaceChildren(top('Story so far'), eyes ? `Only what ${eyes.name} knows` : '', ...now.lines.slice(0, shown() + 1).map(entry))
-  box.scrollTop = box.scrollHeight
-}
-
-function entry(l, i) {
-  const beat = l.kind === 'beat', { quoted, done } = kind(l)
-  const cutShort = i === shown() && now.part < lastPart(l) // the rest hasn't been told yet
-  const end = cutShort ? ' …' : !quoted ? '' : l.sung ? ' ♪' : '”'
-  const text = l.roll ? [`${l.roll.what}: ${l.roll.dice.join(', ')}, total ${l.roll.total}${l.roll.need ? `, needing ${l.roll.need}` : ''}`] : words(l, 0, cutShort ? range(l)[1] : undefined)
-  return el('button', { className: 'entry' + (i === shown() ? ' now' : ''), 'data-line': i, css: { '--c': colour(l.from) } },
-    el('h3', {}, el('b', {}, beat ? '' : l.fromName || ''), ` ${beat ? 'The scene ends' : route(l) || ''}${l.skill ? ' · ' : ''}`, l.skill ? el('span', { className: 'skill' }, l.skill) : ''),
-    el('span', { className: done ? 'did' : '' }, quoted ? (l.sung ? '♪ ' : '“') : '', ...text, end))
-}
-
 // choices is what can be done with one of the party, beside whatever was touched.
 export function choices(id, touched) {
   const box = $('#choices'), p = member(id), again = box.classList.contains('open') && box.dataset.of === id
   box.classList.toggle('open', !!p && !again)
-  if (!p) return sheet(id)
+  if (!p) return world().people.get(id)?.party ? sheet(id) : somebody(id)
   if (again) return
   const choice = (name, says, data) => el('button', data, icon(name), says)
   box.dataset.of = id
@@ -142,7 +125,8 @@ export function sheet(id) {
   const page = ({ title, text }, i) => el('details', { open: !i }, el('summary', {}, title), ...prose(text))
   // Whoever plays them needs to know who they are before what they're good at.
   const pages = own ? own.pages.map(page) : []
-  box.replaceChildren(top(p.name), ...who, ...conditions(p), ...pages.slice(0, 1), ...numbers(p.numbers), ...looks, ...pages.slice(1))
+  const bag = p.numbers && belongings(p.numbers).length ? [el('button', { className: 'to', 'data-to': 'belongings' }, 'Belongings')] : []
+  box.replaceChildren(top(p.name), ...bag, ...who, ...conditions(p), ...pages.slice(0, 1), ...numbers(p.numbers), ...looks, ...pages.slice(1))
   box.classList.add('open')
   box.scrollTop = 0
 }
@@ -162,7 +146,7 @@ export function ahead() {
   box.scrollTop = 0
 }
 
-function conditions(p) {
+export function conditions(p) {
   const one = ({ name, notes, lasts }) => el('li', {}, el('b', {}, name), [lasts, notes].filter(Boolean).join('. '))
   const how = ails(p)
   return how.length ? [el('h3', {}, 'How they are'), el('ul', { className: 'how' }, ...how.map(one))] : []
@@ -172,7 +156,7 @@ function conditions(p) {
 function belongings({ money, things = [], gone = [] }) {
   if (!money && !things.length && !gone.length) return []
   const one = ({ name, notes }) => el('li', {}, el('b', {}, name), notes || '')
-  return [el('h3', {}, 'Belongings'), el('ul', { className: 'how' }, ...[money && { name: money }, ...things, ...gone.map(name => ({ name, notes: 'Gone' }))].filter(Boolean).map(one))]
+  return [el('h3', { id: 'belongings' }, 'Belongings'), el('ul', { className: 'how' }, ...[money && { name: money }, ...things, ...gone.map(name => ({ name, notes: 'Gone' }))].filter(Boolean).map(one))]
 }
 
 function numbers(n) {

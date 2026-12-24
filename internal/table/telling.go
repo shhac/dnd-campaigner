@@ -31,6 +31,8 @@ func (t *Table) tell(to string, e game.Event) string {
 		return fmt.Sprintf("[Roll] %s, %s", who, e.Text)
 	case game.Introduced, game.Aimed:
 		return t.tellFooting(to, e)
+	case game.Promised:
+		return t.tellPromise(to, e)
 	case game.Described:
 		return t.placed(to, e)
 	case game.Ruling:

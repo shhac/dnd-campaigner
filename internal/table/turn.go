@@ -30,6 +30,7 @@ type turn struct {
 	stopped   []string // and what it was, which goes through a second time
 	skipping  bool     // and that a person should be asked before a long time goes by
 	reminded  bool     // that something should have been said by now
+	reading   bool     // that somebody may seem different by now
 	hasty     bool     // they've been told that somebody hasn't had the chance to answer
 	failure   error    // a fault of the table's own, such as a full disk
 

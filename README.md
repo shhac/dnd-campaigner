@@ -47,6 +47,7 @@ The game waits for you: while you read one turn, the next is being prepared, and
 | see journals, private rolls and choices, and the Game Master's notes | the cog, then **Everybody's secrets**. **Spoilers** |
 | read a character's sheet | press them, then **Character sheet** |
 | reread or jump back | the open book |
+| look somebody up | the open book, then **People**, or press them on the stage: who they are, how they seem, what you've promised each other and what you still wonder about them |
 
 Three dots over someone's head mean they're thinking. When somebody tries something that might fail, a badge under their words names the skill, and whoever throws the dice is shown throwing them, with what they need and how close they came. When knowing that would give something away, as with a Perception check that misses, it says "???", and how it went comes out in the story. A character who is somewhere else has only a small card on the right, with "???" for how they're doing.
 
@@ -88,6 +89,8 @@ When your turn comes, a panel opens once you've read what led up to it:
 Some things run out: spell slots, powers that need a rest, a healer's kit. When you **Do** or **Try** something, **Use up…** says what it takes and how many you have left, and you can't use what's gone. Your sheet lists it all under **What's left**. When the party stops to rest, the table gives back whatever that much rest restores, and spends hit dice to mend anyone who's hurt. The numbers are for you, the Game Master and anyone watching with secrets shown.
 
 The table also keeps everybody's money, and remembers who has anything worth remembering. **Give** hands something over, pays for it or leaves it behind, and you can do that unnoticed. The Game Master says when you find, buy or lose something. Whoever is robbed without noticing goes on thinking they have it, until they reach for it. Your sheet shows what you have under **Belongings**.
+
+It remembers promises as well, in the words they were made in, and reminds everyone who heard until they're kept, broken or let go. **People**, in the open book, has them beside whoever they're with, and pressing one shows where it was said. What you see there is only what your character knows. Your own belongings are on your character sheet, with a button at the top that takes you to them.
 
 The table keeps the time of day too. The hour is beside the name of the place, and touching it shows what you're trying to do, what the place is like and what you know to be coming, and by when. Scenes, journeys and rests move the clock on, the Game Master is told when something falls due, and nobody can sleep a night through twice in one day. Before a long time goes by, the Game Master is made to ask you what you do, unless you've only just had a turn.
 

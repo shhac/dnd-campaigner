@@ -2,6 +2,7 @@ package table
 
 import (
 	"context"
+	"fmt"
 	"slices"
 	"strings"
 	"sync"
@@ -159,6 +160,11 @@ func (t *Table) outstandingFor(who string) []string {
 	for _, id := range about {
 		if what := s.Aims[id].What; what != "" && !slices.Contains(lines, what) {
 			lines = append(lines, what)
+		}
+	}
+	for _, p := range s.Promises {
+		if p.How == "" && slices.ContainsFunc(about, p.Between) && slices.ContainsFunc(about, func(id string) bool { return slices.Contains(p.Heard, id) }) {
+			lines = append(lines, fmt.Sprintf("%s promised %s: “%s”", t.namesTo(who, []string{p.From})[0], strings.Join(t.namesTo(who, p.To), " and "), p.Words))
 		}
 	}
 	for _, d := range s.Deadlines {

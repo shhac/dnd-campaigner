@@ -114,9 +114,13 @@ type Person struct {
 	// Line says who they are, for somebody choosing whom to play.
 	Line string `json:"line,omitempty"`
 	// Known is who they are to this viewer, and Here why they've come.
-	Known   string   `json:"known,omitempty"`
-	Here    string   `json:"here,omitempty"`
-	Numbers *Numbers `json:"numbers,omitempty"`
+	Known string `json:"known,omitempty"`
+	Here  string `json:"here,omitempty"`
+	// Seems is how they seem towards this viewer's people.
+	Seems     string    `json:"seems,omitempty"`
+	Promises  []Promise `json:"promises,omitempty"`
+	Wondering []Wonder  `json:"wondering,omitempty"`
+	Numbers   *Numbers  `json:"numbers,omitempty"`
 	// Conditions are what this viewer knows they have.
 	Conditions []Condition `json:"conditions,omitempty"`
 	// Down is whether they have been seen to fall, and Dead to die.
@@ -128,6 +132,23 @@ type Person struct {
 	Look string `json:"look,omitempty"`
 	// Moods are what else they have been drawn as.
 	Moods []string `json:"moods,omitempty"`
+}
+
+// Promise is one between somebody and others, made in line N. How says what came
+// of it, once something has.
+type Promise struct {
+	N     int      `json:"n"`
+	From  string   `json:"from"`
+	To    []string `json:"to"`
+	Words string   `json:"words"`
+	How   string   `json:"how,omitempty"`
+}
+
+// Wonder is a question somebody hasn't had answered. By is whose, for a viewer
+// who can read everybody's journals.
+type Wonder struct {
+	By   string `json:"by,omitempty"`
+	What string `json:"what"`
 }
 
 // Numbers are what a character's own player has on their sheet.

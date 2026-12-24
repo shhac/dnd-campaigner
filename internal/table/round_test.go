@@ -243,6 +243,7 @@ func TestSomebodySpokenToGetsTheChanceToAnswer(t *testing.T) {
 			answers = append(answers, use("pass_time", m{"minutes": 5}), use("pass_time", m{"minutes": 5}))
 			use("hand_over", handTo("Drakkenne"))
 		case who == game.GM:
+			use("introduce", m{"who": "the hatter", "seems": "Curt. They keep asking after caps."})
 			answers = append(answers, use("end_beat", m{"summary": "Done.", "took": 1}))
 		case who == "Ossara":
 			use("pass", m{}) // which is an answer of a kind

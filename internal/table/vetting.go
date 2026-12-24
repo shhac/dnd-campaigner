@@ -112,7 +112,7 @@ func (t *Table) whoKnows(to []string) (lines []string, missed bool) {
 		missed = missed || slices.ContainsFunc(to, func(id string) bool { return id != game.GM && !e.Witnessed(id) })
 		text := e.Text
 		if e.Kind == game.Introduced {
-			text = t.fullName(e.Who[0]) + " is " + introduction(e.Text, e.Here)
+			text = t.fullName(e.Who[0]) + " is " + introduction(e)
 		} else if e.Actor != game.GM {
 			text = t.fullName(e.Actor) + ": " + text
 		}
@@ -156,7 +156,7 @@ func (t *Table) presented(a introduceArgs) []passage {
 	if err != nil {
 		return nil
 	}
-	return []passage{{introduction(a.Known, a.Here), t.introducedTo(who[0], a.To)}}
+	return []passage{{introduction(game.Event{Text: a.Known, Here: a.Here, Seems: a.Seems}), t.introducedTo(who[0], a.To)}}
 }
 
 func (t *Table) aimed(a aimArgs) []passage {

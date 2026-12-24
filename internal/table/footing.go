@@ -17,6 +17,7 @@ import (
 const (
 	maxKnown = 80
 	maxHere  = 140
+	maxSeems = 140
 	maxAim   = 240
 )
 
@@ -24,6 +25,7 @@ type (
 	introArgs struct {
 		Known string `json:"known_for"`
 		Here  string `json:"here_because"`
+		Seems string `json:"seems"`
 	}
 	introduceArgs struct {
 		Who string `json:"who"`
@@ -46,9 +48,10 @@ func introFields() []seat.Field {
 func (t *Table) footingTools() []seat.Tool {
 	who := seat.Text("who", "Who, by name.")
 	to := seat.Maybe(seat.List("to", "Leave out for everyone with them. Otherwise only those who know this."))
+	seems := seat.Maybe(seat.Text("seems", "How they seem towards these people now, in a short sentence that says what shows it, such as: Wary of you. They counted the coins twice. Only what anybody there could have seen or heard, never what they really feel, and nothing to suggest they're hiding something unless they've been seen to."))
 	return []seat.Tool{
-		seat.NewTool("introduce", "Tell the party who somebody is and why they're here, in case they've forgotten or never knew. It's shown beside them. If only some of them know this person, introduce them twice, each time with to, those who know them last. Do it again when the party learns something that changes it.",
-			seat.Object(append(append([]seat.Field{who}, introFields()...), to)...), vetted(t, t.presented, gmTool(t, t.introduce))),
+		seat.NewTool("introduce", "Tell the party who somebody is and why they're here, in case they've forgotten or never knew. It's shown beside them. If only some of them know this person, introduce them twice, each time with to, those who know them last. Do it again when the party learns something that changes it, or when they come to seem friendlier or colder.",
+			seat.Object(append(append([]seat.Field{who}, introFields()...), seems, to)...), vetted(t, t.presented, gmTool(t, t.introduce))),
 		seat.NewTool("aim", "Set down what the party is trying to do in this scene, so that nobody loses the thread. Every scene needs one before anybody has a turn. It's the situation they're in, not how to deal with it, which is up to them.",
 			seat.Object(
 				seat.Text("what", "In one plain sentence, what they're trying to do, by when if there's a time to it, and what's lost if they don't. Say it for somebody who has forgotten, using only what these people know."),
@@ -86,11 +89,11 @@ func (t *Table) introducible(id, called string, a introArgs) error {
 	if len([]rune(a.Known)) > maxKnown || len([]rune(a.Here)) > maxHere {
 		return seat.Refuse("Keep known_for and here_because to a few words each. They're shown beside the name.")
 	}
-	name := t.name(id)
-	if role, ok := t.state().Cast[id]; ok {
-		name = role.Name
+	if len([]rune(a.Seems)) > maxSeems {
+		return seat.Refuse("Keep seems to a short sentence or two.")
 	}
-	if game.Outside(id) && !campaign.Named(called, name) && campaign.Named(a.Known+" "+a.Here, name) {
+	name := t.fullName(id)
+	if game.Outside(id) && !campaign.Named(called, name) && campaign.Named(a.Known+" "+a.Here+" "+a.Seems, name) {
 		return seat.Refuse("The party knows them only as %q, so don't use the name %s.", called, name)
 	}
 	return nil
@@ -107,15 +110,15 @@ func (t *Table) introducedTo(id string, names []string) []string {
 }
 
 func (t *Table) introduced(id string, a introArgs, to []string) error {
-	known, here := strings.TrimSpace(a.Known), strings.TrimSpace(a.Here)
-	if known == "" && here == "" {
+	known, here, seems := strings.TrimSpace(a.Known), strings.TrimSpace(a.Here), strings.TrimSpace(a.Seems)
+	if known == "" && here == "" && seems == "" {
 		return nil
 	}
 	to = slices.DeleteFunc(perceiving(t.state(), to, "", ""), func(other string) bool { return other == id })
 	if len(to) == 0 {
 		return nil
 	}
-	now := game.Event{Kind: game.Introduced, Actor: game.GM, Who: []string{id}, Text: known, Here: here, SeenBy: withGM(to)}
+	now := game.Event{Kind: game.Introduced, Actor: game.GM, Who: []string{id}, Text: known, Here: here, Seems: seems, SeenBy: withGM(to)}
 	if t.alreadySaid(now) {
 		return nil
 	}
@@ -128,7 +131,7 @@ func (t *Table) introduced(id string, a introArgs, to []string) error {
 func (t *Table) alreadySaid(now game.Event) bool {
 	for _, e := range slices.Backward(t.Log.Events()) {
 		if e.Kind == game.Introduced && slices.Equal(e.Who, now.Who) {
-			return e.Text == now.Text && e.Here == now.Here && !slices.ContainsFunc(now.SeenBy, func(id string) bool { return !e.Witnessed(id) })
+			return e.Text == now.Text && e.Here == now.Here && e.Seems == now.Seems && !slices.ContainsFunc(now.SeenBy, func(id string) bool { return !e.Witnessed(id) })
 		}
 	}
 	return false
@@ -247,9 +250,17 @@ func (t *Table) tellFooting(to string, e game.Event) string {
 		}
 		return fmt.Sprintf("[What %s would be trying to do] %s", strings.Join(t.names(e.Who), ", "), e.Text)
 	}
-	return fmt.Sprintf("[Who %s is] %s", t.called(e.Who[0]), introduction(e.Text, e.Here))
+	return fmt.Sprintf("[Who %s is] %s", t.called(e.Who[0]), introduction(e))
 }
 
-func introduction(known, here string) string {
-	return strings.Join(slices.DeleteFunc([]string{known, here}, func(s string) bool { return s == "" }), ". Here because: ")
+// introduction is all that somebody was told of another in one go.
+func introduction(e game.Event) string {
+	parts := []string{e.Text}
+	if e.Here != "" {
+		parts = append(parts, "Here because: "+e.Here)
+	}
+	if e.Seems != "" {
+		parts = append(parts, "How they seem to you: "+e.Seems)
+	}
+	return strings.Join(slices.DeleteFunc(parts, func(s string) bool { return s == "" }), ". ")
 }

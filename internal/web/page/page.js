@@ -4,7 +4,8 @@ import { $ } from './dom.js'
 import { now, world, forget, current, shown, finished, caughtUp, lastPart, isPlate, wordsShown, playing, member } from './reading.js'
 import { backdrop, drawPeople, drawThinking, say, thread, alarm } from './stage.js'
 import { dice } from './dice.js'
-import { ahead, where, party, status, story, sheet, choices } from './panels.js'
+import { ahead, where, party, status, sheet, choices } from './panels.js'
+import { book, openBook, reread, unfold } from './book.js'
 import { label } from './icons.js'
 import { controls, menu, toggle } from './options.js'
 import { sound, play, mute, turn, wake } from './sound.js'
@@ -30,7 +31,7 @@ let told = 0 // the last line the server has been told is read
 
 function render() {
   const l = current()
-  if (l) { where(); backdrop(); drawPeople(l); say(l); alarm(l); thread(l); dice(l); party(l); story(); accompany() }
+  if (l) { where(); backdrop(); drawPeople(l); say(l); alarm(l); thread(l); dice(l); party(l); book(); accompany() }
   carryOn()
 }
 
@@ -301,6 +302,10 @@ const carrying = {
   eyes: id => { sessionStorage.playing = id; open(id, false) },
   nudge, relent, sit, rise,
   line: at => jump(+at),
+  page: openBook,
+  person: unfold,
+  reread: n => reread(+n),
+  to: id => $('#' + id).scrollIntoView({ behavior: 'smooth' }),
   speed: pace,
 }
 const named = {
@@ -315,7 +320,7 @@ const named = {
   mute: () => silence(sound.on),
   music: () => { hush(music.on); controls() },
   play: () => pause(!now.live.paused),
-  story: () => { $('#log').classList.toggle('open'); story(); carryOn() },
+  story: () => { $('#log').classList.contains('open') ? $('#log').classList.remove('open') : openBook(); carryOn() },
 }
 
 function pressed(b) {

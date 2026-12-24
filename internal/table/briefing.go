@@ -54,6 +54,7 @@ func (t *Table) standing(s game.State) []string {
 	}
 	lines = append(lines, t.yetToCome()...)
 	lines = append(lines, t.aims(s)...)
+	lines = append(lines, t.promises(s)...)
 	lines = append(lines, t.hour(s)...)
 	lines = append(lines, t.ailments(s)...)
 	lines = append(lines, t.shortages(s)...)
@@ -113,5 +114,5 @@ func (t *Table) asks(id string) (ask, reminder string) {
 
 // reminders are what somebody is told as their turn starts, whatever has happened.
 func (t *Table) reminders(id string) string {
-	return t.surroundings(id) + t.bearings(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id) + t.secretive(id) + t.habits(id)
+	return t.surroundings(id) + t.bearings(id) + t.owes(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id) + t.secretive(id) + t.habits(id)
 }
