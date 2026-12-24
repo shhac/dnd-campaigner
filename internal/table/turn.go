@@ -54,6 +54,7 @@ func (t *Table) next(ctx context.Context, now *turn, ask, reminder string) (*tur
 	if err := t.hang(); err != nil {
 		return now, err
 	}
+	t.furnish()
 	t.Thinking(now.who)
 	defer t.Thinking("")
 	return t.take(ctx, now, ask, reminder)

@@ -58,10 +58,10 @@ Dice, speech, whispers, comings and goings and the end of a scene each have a so
 
 Every campaign here has pictures: faces change with how people feel, and the Game Master chooses the place shown behind them, by day or by night. Characters who have been drawn in other clothes, such as something to sleep in, can change into them, and anyone who wasn't there finds out when they next meet. Some also have extras: pictures of people who are nobody in particular, for whoever the Game Master makes up as you play. One face is never two people in the same game.
 
-With `--draw`, someone no picture suits is drawn while you play. Until that's done, which takes a few minutes, they're a plain shape. It needs the [Codex](https://developers.openai.com/codex/cli) command signed in to ChatGPT, makes eight pictures for each person and draws at most six people a session. Codex is told what a stranger would see and nothing else about the game. The pictures stay on your computer, without names, and are used again when somebody like that turns up in another game:
+With `--draw`, someone no picture suits is drawn while you play. Until that's done, which takes a few minutes, they're a plain shape. Somewhere no picture shows is drawn too, usually within a minute, and again by night if you're there after dark. It needs the [Codex](https://developers.openai.com/codex/cli) command signed in to ChatGPT, makes eight pictures for each person, and draws at most six people and eight places a session. Codex is told what a stranger would see and nothing else about the game. The pictures stay on your computer, without names, and are used again when somebody or somewhere like that turns up in another game:
 
 ```
-bin/campaigner extras the-rot-beneath                   # who has been drawn, and where to look at them
+bin/campaigner extras the-rot-beneath                   # who and where has been drawn, and where to look at them
 bin/campaigner extras keep the-rot-beneath 1766530000   # move one into the campaign's folder, to commit
 ```
 
@@ -155,7 +155,7 @@ Give these to `play` or `continue`. All but `--web` and `--reveal` are saved wit
 | Flag | Does |
 |---|---|
 | `--web` | shows the game in your browser instead of the terminal |
-| `--draw` | has people the Game Master makes up drawn, when no picture suits them. Only in the browser |
+| `--draw` | has people and places the Game Master makes up drawn, when no picture suits them. Only in the browser |
 | `--beats 4` | how many scenes to play this session |
 | `--fade-to-black=false` | stops cutting away from intimate scenes. On by default |
 | `--act 2` | lets the Game Master read the campaign's secrets up to that act. Starts at 1, and only you can raise it |

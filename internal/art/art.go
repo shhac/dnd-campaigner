@@ -65,26 +65,29 @@ type Picture struct {
 // Gallery is a campaign's approved pictures. Copies of one share its pictures, so
 // what is added to it during play is seen by everyone who has it.
 type Gallery struct {
-	mu       *sync.RWMutex // guards pictures
+	mu       *sync.RWMutex // guards pictures and stocked
 	pictures map[string]Picture
+	stocked  map[string]Place
 	places   []Place
 }
 
 // Load reads the tags of every picture in a campaign's folder.
 func Load(dir string) (Gallery, error) {
-	g := Gallery{mu: &sync.RWMutex{}, pictures: map[string]Picture{}}
+	g := Gallery{mu: &sync.RWMutex{}, pictures: map[string]Picture{}, stocked: map[string]Place{}}
 	for _, folder := range []string{"party", "cast", "extras"} {
 		if err := g.add(filepath.Join(dir, "art"), folder); err != nil {
 			return g, err
 		}
 	}
 	var err error
-	g.places, err = loadPlaces(dir)
-	return g, err
+	g.places, err = loadPlaces(filepath.Join(dir, "art"))
+	return g, errors.Join(err, distinct(g.places))
 }
 
-// Stock adds the extras kept on this computer.
-func (g Gallery) Stock(dir string) error { return g.add(dir, "extras") }
+// Stock adds the extras and places kept on this computer.
+func (g Gallery) Stock(dir string) error {
+	return errors.Join(g.add(dir, "extras"), g.stockPlaces(dir))
+}
 
 func (g Gallery) add(dir, folder string) error {
 	root := os.DirFS(dir)

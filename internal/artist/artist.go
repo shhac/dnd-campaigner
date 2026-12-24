@@ -33,6 +33,7 @@ type Job struct {
 // Artist draws for one campaign.
 type Artist struct {
 	Style string // how the campaign's people are drawn
+	Land  string // and its places
 	Stock string // the campaign's folder on this computer
 	// Paint makes one picture. Without it, Codex does.
 	Paint func(context.Context, Job) error
@@ -77,6 +78,11 @@ func (a Artist) Draw(ctx context.Context, looks art.Looks) (string, error) {
 }
 
 func (a Artist) paint(ctx context.Context, job Job) (string, error) {
+	return a.drawn(ctx, job, usable)
+}
+
+// drawn makes a picture, and another if the first isn't as it should be.
+func (a Artist) drawn(ctx context.Context, job Job, usable func(file string) error) (string, error) {
 	paint := a.Paint
 	if paint == nil {
 		paint = codex

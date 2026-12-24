@@ -22,16 +22,22 @@ type describeArgs struct {
 	Known []string `json:"known_to"`
 	Ways  []string `json:"ways"`
 	Near  []string `json:"earshot"`
+	Sort  string   `json:"sort"`
 }
 
 func (t *Table) describeTool() seat.Tool {
+	var sort []seat.Field
+	if t.DrawPlace != nil {
+		sort = []seat.Field{seat.Maybe(seat.Text("sort", "What sort of place it is, in a few words, such as: a cramped cobbler's shop. Needed the first time for a place that no picture shows, because it's drawn from this and what. Name nobody, and nothing that happened there."))}
+	}
 	return seat.NewTool("describe", "Set down what a place is like, once somebody is there. Everyone in it is told on each of their turns, and so is anyone who comes later, so they all picture the same thing. Do it again when something about it changes. It isn't narration: the party still hears how it strikes them from narrate.",
-		seat.Object(
+		seat.Object(append([]seat.Field{
 			seat.Text("place", "The place, by the name it has in play."),
 			seat.Text("what", "What anybody there can plainly see, in two or three sentences: whether it's indoors, how big, the ways in and out, and what's in it that could be used or matters. Nothing hidden. It takes the place of what you said before."),
 			seat.Maybe(seat.List("ways", "Every place that anybody here could simply walk to in a minute or two, by name, such as: the yard; the loft. People get about by these on their own, so think of everywhere they'd go. Leave out what's barred, locked, guarded or hidden, and say it again without a way that gets closed.")),
 			seat.Maybe(seat.List("earshot", "Every other place where a shout from here would be heard, such as through a gate or a thin wall.")),
-			seat.Maybe(seat.List("known_to", "Leave out for what anybody can see. For something only some people know about the place, such as a loose board, name them, and put only that in what."))),
+			seat.Maybe(seat.List("known_to", "Leave out for what anybody can see. For something only some people know about the place, such as a loose board, name them, and put only that in what.")),
+		}, sort...)...),
 		gmTool(t, t.describe))
 }
 
@@ -49,6 +55,10 @@ func (t *Table) describe(_ *turn, a describeArgs) (string, error) {
 	}
 	e := game.Event{Kind: game.Described, Actor: game.GM, Place: place, Text: strings.TrimSpace(a.What)}
 	if len(a.Known) == 0 {
+		e.Sort = strings.TrimSpace(a.Sort)
+		if err := t.sorted(s, place, e.Sort); err != nil {
+			return "", err
+		}
 		e.Ways, e.Earshot = t.nearby(place, a.Ways), t.nearby(place, a.Near)
 		e.SeenBy = withGM(perceiving(s, company, "", game.Blinded))
 		return t.record(e, "Everyone there knows what it's like.")

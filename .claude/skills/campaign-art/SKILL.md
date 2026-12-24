@@ -4,7 +4,7 @@ description: Draw or redraw a campaign's people, outfits and places, and check t
 argument-hint: "[campaign] [who or where]"
 ---
 
-`campaigns/README.md` says where pictures go and what each file holds. Match a finished campaign's `.json` files, and copy the style from this campaign's `art/style.txt`. Never use another campaign's pictures.
+`campaigns/README.md` says where pictures go and what each file holds. Match a finished campaign's `.json` files, and copy the style from this campaign's `art/style.txt`, or `art/places.txt` for a place. Never use another campaign's pictures.
 
 ## People
 

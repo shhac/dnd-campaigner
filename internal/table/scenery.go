@@ -63,6 +63,12 @@ func (t *Table) scenery(s game.State, place string) string {
 	}
 	p, light, ok := t.Gallery.Shown(place, s.Scenery(place))
 	if !ok {
+		if t.backdrops.asked[place] {
+			return " A picture of it is being drawn."
+		}
+		if t.DrawPlace != nil && s.Sights[place].Sort == "" {
+			return " No picture is shown. Use show_place if one fits. If none does, describe it again with sort, and it'll be drawn."
+		}
 		return " No picture is shown. Use show_place if one fits."
 	}
 	return fmt.Sprintf(" The picture is %s, %s.", p.ID, light)

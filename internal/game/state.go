@@ -1,6 +1,7 @@
 package game
 
 import (
+	"cmp"
 	"maps"
 	"slices"
 )
@@ -79,6 +80,7 @@ const (
 // about it, by who they are.
 type Sight struct {
 	Open  string
+	Sort  string
 	Known map[string]string
 	// Ways are the places somebody could walk to from here, and Earshot those
 	// where a shout is heard. Both hold in either direction.
@@ -233,7 +235,7 @@ func (s *State) set(e Event) {
 func (s *State) describe(e Event) {
 	sight := s.Sights[e.Place]
 	if len(e.Who) == 0 {
-		sight.Open, sight.Ways, sight.Earshot = e.Text, e.Ways, e.Earshot
+		sight.Open, sight.Sort, sight.Ways, sight.Earshot = e.Text, cmp.Or(e.Sort, sight.Sort), e.Ways, e.Earshot
 	}
 	known := maps.Clone(sight.Known)
 	for _, id := range e.Who {

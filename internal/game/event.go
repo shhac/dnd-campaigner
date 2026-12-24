@@ -128,6 +128,7 @@ type Event struct {
 	Place     string       `json:"place,omitempty"`   // for a move, an arrival, an entrance or a prologue
 	Ways      []string     `json:"ways,omitempty"`    // for a place's description: where somebody there could walk to
 	Earshot   []string     `json:"earshot,omitempty"` // and where a shout from there is heard
+	Sort      string       `json:"sort,omitempty"`    // and what sort of place it is, naming nobody
 	Name      string       `json:"name,omitempty"`    // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
 	Settle    int          `json:"settle,omitempty"`  // for a ruling: the attempt it answers
 	Closed    bool         `json:"closed,omitempty"`  // for a session, a prologue or a condition: this ended it

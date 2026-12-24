@@ -35,14 +35,18 @@ func drawing(cmd *cobra.Command, design *campaign.Campaign) (artist.Artist, erro
 	if err != nil {
 		return artist.Artist{}, fmt.Errorf("--draw needs the campaign's art/style.txt, which says how its people are drawn: %w", err)
 	}
-	return artist.Artist{Style: string(style), Stock: stockFolder(design.ID)}, artist.Ready()
+	land, err := os.ReadFile(filepath.Join(folderOf(cmd, design.ID), "art", "places.txt"))
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		return artist.Artist{}, err
+	}
+	return artist.Artist{Style: string(style), Land: string(land), Stock: stockFolder(design.ID)}, artist.Ready()
 }
 
 func extrasCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "extras CAMPAIGN",
-		Short: "List the people drawn during play, or keep some in the campaign",
-		Long:  "List the people that --draw has had drawn for a campaign. They're kept on this computer, by what they look like and never by who they were, and used again when somebody like them turns up in another game.",
+		Short: "List the people and places drawn during play, or keep some in the campaign",
+		Long:  "List the people and places that --draw has had drawn for a campaign. They're kept on this computer, by what they look like and never by who or where they were, and used again when somebody or somewhere like them turns up in another game.",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			design, err := loadCampaign(cmd, args[0])
@@ -53,7 +57,7 @@ func extrasCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			kept := len(g.Extras())
+			kept, places := len(g.Extras()), len(g.Places())
 			if err := g.Stock(stockFolder(design.ID)); err != nil {
 				return err
 			}
@@ -64,7 +68,10 @@ func extrasCommand() *cobra.Command {
 					fmt.Fprintf(out, "%s  %s\n  %s\n", strings.TrimPrefix(id, "extras/"), p.Description(), p.File)
 				}
 			}
-			fmt.Fprintf(out, "%d on this computer, and %d in the campaign itself.\n", len(g.Extras())-kept, kept)
+			for _, p := range g.Places()[places:] {
+				fmt.Fprintf(out, "%s  %s, by %s\n  %s\n", p.ID, p.Name, strings.Join(p.Lights, " and "), p.File(p.Lights[0]))
+			}
+			fmt.Fprintf(out, "On this computer: %d people and %d places. In the campaign itself: %d and %d.\n", len(g.Extras())-kept, len(g.Places())-places, kept, places)
 			return nil
 		},
 	}
@@ -75,45 +82,56 @@ func extrasCommand() *cobra.Command {
 func keepCommand() *cobra.Command {
 	return &cobra.Command{
 		Use:   "keep CAMPAIGN NUMBER...",
-		Short: "Move people drawn during play into the campaign's own folder",
-		Long:  "Move people drawn during play into the campaign's own folder, so that they can be committed and everyone who has the campaign has them. Look at them first.",
+		Short: "Move people and places drawn during play into the campaign's own folder",
+		Long:  "Move people and places drawn during play into the campaign's own folder, so that they can be committed and everyone who has the campaign has them. Look at them first.",
 		Args:  cobra.MinimumNArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			design, err := loadCampaign(cmd, args[0])
 			if err != nil {
 				return err
 			}
-			to := filepath.Join(folderOf(cmd, design.ID), "art", "extras")
-			if err := os.MkdirAll(to, 0o755); err != nil {
-				return err
-			}
 			var failed error
 			for _, number := range args[1:] {
-				if err := keep(stockFolder(design.ID), number, to); err != nil {
+				to, err := keep(stockFolder(design.ID), number, folderOf(cmd, design.ID))
+				if err != nil {
 					failed = errors.Join(failed, fmt.Errorf("%s: %w", number, err))
 					continue
 				}
-				fmt.Fprintf(cmd.OutOrStdout(), "%s is now in %s\n", number, filepath.Join(to, number))
+				fmt.Fprintf(cmd.OutOrStdout(), "%s is now in %s\n", number, to)
 			}
 			return failed
 		},
 	}
 }
 
-// keep copies somebody before taking them away, because the two folders can be
-// on different disks.
-func keep(stock, number, to string) error {
+// keep copies somebody or somewhere before taking them away, because the two
+// folders can be on different disks. If the campaign can't be opened with them in
+// it, such as when it has a place of the same name, they stay where they were.
+func keep(stock, number, folder string) (string, error) {
 	if number != filepath.Base(number) || strings.HasPrefix(number, ".") {
-		return errors.New("that isn't a number from the list")
+		return "", errors.New("that isn't one from the list")
 	}
-	from := filepath.Join(stock, "extras", number)
-	if _, err := os.Stat(from); err != nil {
-		return errors.New("nobody by that number has been drawn on this computer")
+	for _, sort := range []string{"extras", "places"} {
+		from, to := filepath.Join(stock, sort, number), filepath.Join(folder, "art", sort, number)
+		if _, err := os.Stat(from); err != nil {
+			continue
+		}
+		if _, err := os.Stat(to); err == nil {
+			return "", errors.New("the campaign already has one called that")
+		}
+		if err := os.MkdirAll(filepath.Dir(to), 0o755); err != nil {
+			return "", err
+		}
+		err := os.CopyFS(to, os.DirFS(from))
+		if err == nil {
+			_, err = art.Load(folder)
+		}
+		if err != nil {
+			return "", errors.Join(err, os.RemoveAll(to))
+		}
+		return to, os.RemoveAll(from)
 	}
-	if err := os.CopyFS(filepath.Join(to, number), os.DirFS(from)); err != nil {
-		return err
-	}
-	return os.RemoveAll(from)
+	return "", errors.New("nothing called that has been drawn on this computer")
 }
 
 func inside(folder, file string) bool {

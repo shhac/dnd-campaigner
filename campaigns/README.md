@@ -45,6 +45,7 @@ A player only ever sees those files and what happens in front of them. So a shee
 | `art/party/{character}/{outfit}/` | the same, in other clothes: `home`, `evening`, `night`, or whatever suits them. Give people what they'd own, so someone who fled with nothing has only something to sleep in. `for` says what the outfit is for, and goes after "dressed", such as `for bed`. In play, a character with outfits can change, and so can the Game Master change them. Optional |
 | `art/extras/{number}/usual/` | the same pictures of people who are nobody in particular, for anyone the Game Master makes up. They have numbers and no names. Play uses one when somebody of that description turns up, and never twice in a game. `kind` is their people and sex, such as `human woman`, and `age` is `child`, `young`, `grown`, `middle-aged` or `old`. Optional |
 | `art/style.txt` | how the campaign's people are drawn, for drawing more of them during play. Optional |
+| `art/places.txt` | how the campaign's places are drawn, for drawing more of them during play. Optional |
 | `art/places/{place}/` | pictures of a place, one for each light it's seen in, such as `day.webp` and `night.webp`. `place.json` says what a Game Master would call it, and which light is usual. Optional |
 | `reference.webp`, beside a person's `usual/` and in each place's folder | the drawing every other picture of them was made from, untouched. New moods, lights and looks start from it, and it's never shown in play |
 

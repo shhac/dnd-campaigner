@@ -11,6 +11,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/shhac/dnd-campaigner/internal/art"
+	"github.com/shhac/dnd-campaigner/internal/artist"
 	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
@@ -39,7 +40,7 @@ func (c *choices) flags(cmd *cobra.Command) {
 	f.BoolVar(&c.settings.FadeToBlack, "fade-to-black", d.FadeToBlack, "cut away from intimate scenes at the threshold")
 	f.IntVar(&c.settings.Beats, "beats", d.Beats, "how many scenes the session runs")
 	f.IntVar(&c.settings.Act, "act", d.Act, "the furthest act the Game Master may read")
-	f.BoolVar(&c.settings.Draw, "draw", d.Draw, "in the browser, have Codex draw people the Game Master makes up, when no picture suits them")
+	f.BoolVar(&c.settings.Draw, "draw", d.Draw, "in the browser, have Codex draw people and places the Game Master makes up, when no picture suits them")
 	f.StringVar(&c.settings.GM, "gm", d.GM, "who plays the Game Master, as engine:model")
 	f.StringVar(&c.settings.Players, "players", d.Players, "who plays the party, as engine:model")
 	f.StringVar(&c.settings.NPCs, "npcs", d.NPCs, "who plays everyone else in the world, as engine:model")
@@ -227,11 +228,9 @@ func status(play *screen.Screen) func(string) {
 	return func(s string) { fmt.Fprintf(os.Stderr, "· %s\n", s) }
 }
 
-type draws func(context.Context, art.Looks) (string, error)
-
 // drawing is found before a game is saved, so that one that can't start isn't
-// left among the saved games. It's nil if nobody is to be drawn.
-func (c *choices) drawing(cmd *cobra.Command, design *campaign.Campaign, settings game.Settings) (draws, error) {
+// left among the saved games. It's nil if nothing is to be drawn.
+func (c *choices) drawing(cmd *cobra.Command, design *campaign.Campaign, settings game.Settings) (*artist.Artist, error) {
 	if !settings.Draw || !c.view.inBrowser() {
 		return nil, nil
 	}
@@ -239,10 +238,10 @@ func (c *choices) drawing(cmd *cobra.Command, design *campaign.Campaign, setting
 	if err != nil {
 		return nil, err
 	}
-	return hand.Draw, nil
+	return &hand, nil
 }
 
-func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.Game, draw draws) error {
+func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.Game, hand *artist.Artist) error {
 	who, err := playedBy(g.Settings)
 	if err != nil {
 		return err
@@ -275,7 +274,7 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 		config.Recap = recap.Writer{Opener: config.Opener, Model: *who.reader}.Write
 	}
 	if c.view.inBrowser() {
-		return stopped(c.inBrowser(cmd, config, draw, who.names), g)
+		return stopped(c.inBrowser(cmd, config, hand, who.names), g)
 	}
 	if text := design.Cover.Text; text != "" && len(log.Events()) == 0 {
 		play.Cover(text)
@@ -285,7 +284,7 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 
 // inBrowser plays on the page, and leaves it open once the session is over. The
 // game runs ahead of whoever is reading, so none of it is printed here.
-func (c *choices) inBrowser(cmd *cobra.Command, config table.Config, draw draws, sorter *seat.Model) error {
+func (c *choices) inBrowser(cmd *cobra.Command, config table.Config, hand *artist.Artist, sorter *seat.Model) error {
 	ctx, log := cmd.Context(), config.Log
 	page, closePage, err := openPage(cmd, web.Config{Campaign: config.Campaign, Events: log.Events, Private: c.reveal}, c.view)
 	if err != nil {
@@ -297,11 +296,8 @@ func (c *choices) inBrowser(cmd *cobra.Command, config table.Config, draw draws,
 		defer sortNames(ctx, config, *sorter)()
 	}
 	config.Gallery = page.Gallery // nobody sees a picture in the terminal
-	if draw != nil {
-		config.Draw = func(ctx context.Context, looks art.Looks) (string, error) {
-			extra, err := draw(ctx, looks)
-			return extra, errors.Join(err, page.Gallery.Stock(stockFolder(config.Campaign.ID)))
-		}
+	if hand != nil {
+		draws(&config, *hand)
 	}
 	if err := onPage(ctx, page, config); err != nil {
 		return err
@@ -309,6 +305,26 @@ func (c *choices) inBrowser(cmd *cobra.Command, config table.Config, draw draws,
 	fmt.Println("\nThe session is over. The page stays open until you press Ctrl-C.")
 	<-ctx.Done()
 	return nil
+}
+
+// draws has whoever and wherever nobody has drawn yet drawn during play.
+func draws(config *table.Config, hand artist.Artist) {
+	gallery := config.Gallery
+	config.Draw = func(ctx context.Context, looks art.Looks) (string, error) {
+		extra, err := hand.Draw(ctx, looks)
+		return extra, errors.Join(err, gallery.Stock(hand.Stock))
+	}
+	if hand.Land == "" {
+		return
+	}
+	config.DrawPlace = func(ctx context.Context, scene art.Scene) (string, error) {
+		p, again := gallery.Place(scene.Of)
+		if again {
+			return p.ID, errors.Join(hand.Relight(ctx, p, scene.Light), gallery.Stock(hand.Stock))
+		}
+		id, err := hand.Place(ctx, scene)
+		return id, errors.Join(err, gallery.Stock(hand.Stock))
+	}
 }
 
 // sortNames has a model find out what the names in a game are, and returns what

@@ -47,6 +47,8 @@ type Config struct {
 	// Draw makes a picture of someone nobody has drawn and says which extra it
 	// is, for an owner who wants that.
 	Draw func(context.Context, art.Looks) (string, error)
+	// DrawPlace does the same for a place, and says which picture it is.
+	DrawPlace func(context.Context, art.Scene) (string, error)
 	// Overhear reads what the GM is about to tell some people, given what has
 	// happened lately, and finds what they couldn't know. Without it, nobody does.
 	Overhear func(ctx context.Context, lately []string, to, passage string) (overhear.Slip, bool)
@@ -96,6 +98,7 @@ type Table struct {
 	silent map[string]int
 
 	portraits portraits
+	backdrops backdrops
 
 	// mu guards turn, played and unseen: tool calls arrive on another goroutine while the
 	// table waits for the model to finish, and people come and go as they like.
@@ -119,7 +122,7 @@ func New(c Config) *Table {
 	if c.Asking == nil {
 		c.Asking = func(string, bool) {}
 	}
-	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, silent: map[string]int{}, questions: map[string]handOverTurn{}, spokenTo: map[string]string{}, unseen: map[string]stealth{}, portraits: newPortraits(), played: newPlayed()}
+	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, silent: map[string]int{}, questions: map[string]handOverTurn{}, spokenTo: map[string]string{}, unseen: map[string]stealth{}, portraits: newPortraits(), backdrops: newBackdrops(), played: newPlayed()}
 }
 
 // Play runs the session until it ends or ctx is cancelled. A cancelled session
