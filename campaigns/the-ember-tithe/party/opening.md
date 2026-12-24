@@ -26,4 +26,3 @@ About thirty survivors have gathered inside the walls, disorganized and frighten
 - How close the nearest patrol is, and when it will be back
 - Whether anyone, anywhere, is organizing against the Communion
 
-`mechanics/domain-building.md` describes the settlement in more detail.
