@@ -3,29 +3,32 @@
 #hand.open{display:grid}
 #hand header{display:flex;align-items:center;justify-content:space-between}
 #hand h2{font:800 20px/1.1 var(--head);margin:0}
+#hand .am{margin-left:auto;padding-right:10px;font:600 16px/1.15 var(--head);text-align:right}
 #hand header button{width:44px;display:grid;place-items:center;padding:0;margin:-4px -6px -4px 0}
 #hand .ways{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
 #hand .ways button{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 4px;font-size:16px;background:color-mix(in srgb,var(--paper) 12%,var(--ink))}
 #hand .ways .icon{width:20px;height:20px}
 @media(max-width:480px) {
+  #hand .chip,#hand label{padding:0 10px}
   #hand .ways:has(:nth-child(5)) button{flex-direction:column;gap:2px;font-size:14px;padding:5px 0}
 }
 #hand [aria-pressed=true]{background:var(--c)!important;color:var(--ink)}
-#hand textarea{width:100%;resize:none;font:19px/1.35 var(--read);color:var(--ink);background:var(--paper);border:0;border-radius:0;padding:9px 12px;display:block}
+#hand textarea{width:100%;resize:none;font:19px/1.35 var(--read);color:var(--ink);background:var(--paper);border:0;border-radius:0;padding:9px 12px;display:block;field-sizing:content;min-height:69px;max-height:min(30vh,200px)}
 #hand textarea::placeholder{color:color-mix(in srgb,var(--ink) 66%,var(--paper));opacity:1}
 #hand textarea:focus-visible,#hand select:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-#hand .how{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#hand .how{display:flex;flex-wrap:wrap;gap:6px}
 #hand .how:empty,#hand .no:empty{display:none}
-#hand .chip,#hand label{flex:none;display:flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;font:600 16px/1 var(--head);background:color-mix(in srgb,var(--paper) 12%,var(--ink));white-space:nowrap}
+#hand .chip,#hand label{flex:none;display:flex;align-items:center;gap:7px;min-height:40px;max-width:100%;padding:0 12px;font:600 16px/1 var(--head);background:color-mix(in srgb,var(--paper) 12%,var(--ink));white-space:nowrap}
+#hand .or{align-self:center;font:600 15px/1 var(--head);opacity:.8}
 #hand .chip .icon{width:20px;height:20px}
-#hand select{font:600 16px/1.2 var(--head);color:inherit;background:var(--ink);border:0;border-radius:0;min-height:32px;padding:0 6px;max-width:200px}
+#hand select{font:600 16px/1.2 var(--head);color:inherit;background:var(--ink);border:0;border-radius:0;min-height:32px;padding:0 6px;min-width:0;flex:0 1 auto;max-width:330px;text-overflow:ellipsis}
 #hand option{text-transform:none}
 #hand .no{margin:0;font:600 16px/1.3 var(--head);border-left:4px solid var(--c);padding-left:10px}
 #hand .go{display:flex;gap:8px}
 #hand .go button{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;background:color-mix(in srgb,var(--paper) 12%,var(--ink))}
 #hand .go .send{background:var(--paper);color:var(--ink);flex:1.4}
 #hand.typing .ways,#hand.typing .how{display:none}
-#hand.typing textarea{height:62px}
+#hand.typing textarea{min-height:62px;max-height:118px}
 #turn{position:absolute;left:50%;translate:-50% 0;bottom:calc(var(--foot) + 10px);z-index:10;display:flex;align-items:center;gap:10px;padding:0 20px;min-height:50px;background:var(--c);color:var(--ink)}
 #turn[hidden],#keys [hidden]{display:none}
 #keys #raise{background:var(--ink);color:var(--paper)}

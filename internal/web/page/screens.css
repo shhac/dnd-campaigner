@@ -55,6 +55,11 @@
   .card .dots{left:21px;bottom:2px;padding:4px 5px;gap:3px}
   .card .dots i{width:6px;height:6px}
   .card .dots::after{display:none}
+  #stage:has(#hand.open) #where{display:none}
+  /* room above their heads for what they say */
+  #stage:has(#hand.open){--tall:clamp(120px,calc(100vh - var(--floor,var(--foot)) - 160px),min(33vh,66vw))}
+  #sheet table{font-size:14.5px;line-height:1.25}
+  #sheet td{padding:5px 6px}
 }
 /* a phone on its side */
 @media(max-height:500px) {
@@ -77,7 +82,7 @@
   #say.action .body,#say.attempt .body,#say.inner .body{font-size:18px;line-height:1.28}
   #say.told .body,#say.journal .body{font-size:17px;line-height:1.3}
   #say.plate .body{font-size:24px}
-  #say .tag{font-size:15px;top:-13px}
+  #say .tag{font-size:15px;bottom:calc(100% - 13px)}
   #say .tag b,#say .tag span{padding:5px 10px 6px}
   #say .under{font-size:14px}
   #say .under>*{padding:4px 9px 5px}

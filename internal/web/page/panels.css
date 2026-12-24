@@ -24,7 +24,7 @@
 #sheet .points{list-style:disc;padding-left:20px;font:inherit;margin:0 0 12px}
 #sheet .points li{display:list-item;border:0;text-transform:none;margin-bottom:6px}
 #sheet table{border-collapse:collapse;width:100%;font:500 16px/1.35 var(--head);margin:0 0 12px}
-#sheet td{border:1px solid color-mix(in srgb,var(--paper) 25%,var(--ink));padding:6px 8px;vertical-align:top;overflow-wrap:anywhere}
+#sheet td{border:1px solid color-mix(in srgb,var(--paper) 25%,var(--ink));padding:6px 8px;vertical-align:top;overflow-wrap:break-word}
 #sheet h3{font:800 21px/1 var(--head);margin:22px 0 6px}
 #sheet p{white-space:pre-line;margin:0}
 #sheet .how li{display:block;text-transform:none;line-height:1.35;padding:6px 0}

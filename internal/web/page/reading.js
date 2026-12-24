@@ -116,14 +116,21 @@ function cut(text, from, size) {
 const height = text => text.length + 30 * (text.match(/\n+/g) || []).length
 
 function breaks(text, size, most) {
-  const ends = []
+  const ends = [], stops = []
   let from = 0, to = 0
   for (const { segment, index } of sentences.segment(text)) {
     if (to > from && height(text.slice(from, index) + segment.trimEnd()) > size) { ends.push(to); from = to }
     to = index + segment.length
+    stops.push(to)
     while (to - from > most) { from = cut(text, from, size); ends.push(from) }
   }
-  return [...ends, text.length]
+  // A few words left over go with what comes before them, or share it out.
+  if (!ends.length || text.length - ends.at(-1) >= size / 3) return [...ends, text.length]
+  const last = ends.pop(), start = ends.at(-1) || 0
+  if (height(text.slice(start)) <= size * 1.2) return [...ends, text.length]
+  const longer = at => Math.max(height(text.slice(start, at)), height(text.slice(at)))
+  const even = stops.filter(at => at > start && at < text.length).reduce((a, b) => (longer(b) < longer(a) ? b : a), last)
+  return [...ends, even, text.length]
 }
 
 // A small screen has less space above people's heads, and a bubble that is too

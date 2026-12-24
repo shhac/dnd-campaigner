@@ -18,6 +18,7 @@
 .card small{font:600 15px/1.3 var(--head);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .dots{bottom:calc(100% - 6px);padding:8px 11px;gap:5px}
 .card .dots i{width:7px;height:7px}
+.card.unwell small{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.1}
 /* Somebody elsewhere: at the end of the row, and nothing to look at. */
 .card.away{flex:0 0 112px;height:54px;grid-template-columns:1fr;border-bottom:0;color:color-mix(in srgb,var(--paper) 66%,var(--ink))}
 .card.away b{font-size:17px}

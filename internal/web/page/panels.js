@@ -1,7 +1,7 @@
 // Everything around the stage: the party's cards, the state of play, and the
 // two panels that slide in.
 import { $, el } from './dom.js'
-import { now, world, colour, kind, shown, finished, words, route, thinker, playing, member, signed } from './reading.js'
+import { now, world, colour, kind, shown, finished, words, route, thinker, playing, member, signed, range, lastPart } from './reading.js'
 import { dots, face } from './stage.js'
 import { icon, label } from './icons.js'
 import { waiting } from './sound.js'
@@ -42,14 +42,18 @@ export function party(l) {
 
 function present(p, l) {
   const n = p.numbers, state = p.id === l.from ? 'live' : l.deaf?.includes(p.id) ? 'unseen' : ''
-  const ill = [p.dead ? 'dead' : p.down ? 'out cold' : '', ...(p.conditions || []).map(c => c.name)].filter(Boolean)
-  const low = n && n.hitPoints.left < n.hitPoints.of
-  const facts = ill.length || low ? [low && !p.down ? `HP ${points(n)}` : '', ...ill] : n ? [`HP ${points(n)}`, `AC ${short(n.armour)}`, short(n.class)] : []
-  const e = card(p, `${state}${ill.length || low ? ' unwell' : ''}${p.down || p.dead ? ' fallen' : ''}`, facts.filter(Boolean).join('  '))
+  const low = n && n.hitPoints.left < n.hitPoints.of, unwell = low || ails(p).length > 0
+  const facts = unwell ? condition(p) : n ? [`HP ${points(n)}`, `AC ${short(n.armour)}`, short(n.class)].filter(Boolean).join('  ') : ''
+  const e = card(p, `${state}${unwell ? ' unwell' : ''}${p.down || p.dead ? ' fallen' : ''}`, facts)
   if (n) e.style.setProperty('--hp', `${(100 * n.hitPoints.left) / n.hitPoints.of}%`)
   return e
 }
 const points = n => `${n.hitPoints.left}/${n.hitPoints.of}`
+
+const ails = p => [p.dead ? 'dead' : p.down ? 'out cold' : '', ...(p.conditions || []).map(c => c.name)].filter(Boolean)
+// condition is how somebody is in a few words, with their hit points if this
+// viewer may have them.
+export const condition = p => [p.numbers && !p.down && !p.dead ? `HP ${points(p.numbers)}` : '', ...ails(p)].filter(Boolean).join(' · ')
 
 function card(p, state, facts) {
   return el('button', { className: 'card ' + state, 'data-id': p.id, css: { '--c': p.colour, '--letters': [...p.name].length } }, state === 'away' ? '' : face(p),
@@ -67,8 +71,9 @@ function message() {
   if (playing() && me()?.dead) return 'You have died. You can still watch, or play somebody else.'
   if (playing() && me()?.down) return 'You’re out cold. The table rolls to see whether you hold on.'
   if (!lines.length) return 'The table is being set'
-  if (live.yours && !now.acting) return 'Your turn is next, once you’ve read this.'
+  if (live.yours && !now.acting) return `Your turn is next, ${lines.length - 1 > shown() ? `after ${lines.length - 1 - shown()} more to read` : 'once you’ve read this'}.`
   if (now.notice) return now.notice
+  if (who === 'gm' && lines.at(-1).kind === 'attempt') return 'The Game Master is deciding how that goes'
   if (who) return `${who === 'gm' ? 'The Game Master' : world().people.get(who)?.name || 'Someone'} is thinking`
   if (live.held && speed === 'wait' && !finished()) return 'Go on when you’re ready.'
   if (waiting()) return `${matchMedia('(pointer:coarse)').matches ? 'Tap' : 'Click'} anywhere to hear the sound.`
@@ -91,10 +96,11 @@ export function story() {
 
 function entry(l, i) {
   const beat = l.kind === 'beat', { quoted, done } = kind(l)
-  const text = l.roll ? [`${l.roll.what}: ${l.roll.dice.join(', ')}, total ${l.roll.total}`] : words(l)
+  const upTo = i === shown() && now.part < lastPart(l) ? range(l)[1] : Infinity // the rest hasn't been told yet
+  const text = l.roll ? [`${l.roll.what}: ${l.roll.dice.join(', ')}, total ${l.roll.total}`] : words(l, 0, upTo)
   return el('button', { className: 'entry' + (i === shown() ? ' now' : ''), 'data-line': i, css: { '--c': colour(l.from) } },
     el('h3', {}, el('b', {}, beat ? '' : l.fromName || ''), ' ' + [beat ? 'The scene ends' : route(l), l.skill].filter(Boolean).join(', ')),
-    el('span', { className: done ? 'did' : '' }, quoted ? (l.sung ? '♪ ' : '“') : '', ...text, quoted ? (l.sung ? ' ♪' : '”') : ''))
+    el('span', { className: done ? 'did' : '' }, quoted ? (l.sung ? '♪ ' : '“') : '', ...text, upTo < Infinity ? ' …' : quoted ? (l.sung ? ' ♪' : '”') : ''))
 }
 
 // choices is what can be done with one of the party, beside whatever was touched.
@@ -119,11 +125,14 @@ export function choices(id, touched) {
 }
 
 export function sheet(id) {
-  const p = world().people.get(id), box = $('#sheet'), own = id === now.game.as && now.game.self
+  const p = world().people.get(id) || member(id), box = $('#sheet'), own = id === now.game.as && now.game.self
   if (!p) return
   box.style.setProperty('--c', p.colour)
-  box.replaceChildren(top(p.name), ...numbers(p.numbers), ...conditions(p), p.looks ? el('h3', {}, 'What people see') : '', p.looks ? el('p', {}, p.looks) : '',
-    ...(own ? own.pages.map(({ title, text }, i) => el('details', { open: !i }, el('summary', {}, title), ...prose(text))) : []))
+  const looks = p.looks ? [el('h3', {}, 'What people see'), el('p', {}, p.looks)] : []
+  const page = ({ title, text }, i) => el('details', { open: !i }, el('summary', {}, title), ...prose(text))
+  // Whoever plays them needs to know who they are before what they're good at.
+  const [who, ...rest] = own ? own.pages.map(page) : []
+  box.replaceChildren(top(p.name), ...conditions(p), ...(own ? [who, ...numbers(p.numbers), ...looks, ...rest] : [...numbers(p.numbers), ...looks]))
   box.classList.add('open')
   box.scrollTop = 0
 }

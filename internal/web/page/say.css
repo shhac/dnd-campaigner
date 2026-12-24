@@ -3,9 +3,9 @@
 #say .body{padding:30px 38px 26px;color:var(--ink);background:var(--paper);font:600 25px/1.26 var(--head);text-wrap:pretty;white-space:pre-line;overflow-wrap:break-word; clip-path:polygon(calc(var(--ragged)*1.5%) calc(var(--ragged)*9%),calc(100% - var(--ragged)*2%) 0,100% calc(100% - var(--ragged)*10%),calc(var(--ragged)*3%) 100%)}
 #say .body small{display:block;font:600 .72em/1.2 var(--head);margin-top:3px}
 #say .tail{position:absolute;top:calc(100% - 9px);left:calc(50% + var(--t));width:40px;height:40px;background:var(--paper);clip-path:polygon(0 0,100% 0,30% 100%)}
-#say .tag{position:absolute;left:4%;top:-17px;max-width:92%;display:flex;font:800 20px/1 var(--head);transform:rotate(calc(var(--lean)*-.6));white-space:nowrap;z-index:1}
+#say .tag{position:absolute;left:4%;bottom:calc(100% - 20px);max-width:92%;display:flex;align-items:flex-end;font:800 20px/1 var(--head);transform:rotate(calc(var(--lean)*-.6));white-space:nowrap;z-index:1}
 #say .tag b{flex:none;background:var(--c);color:var(--ink);padding:8px 14px 9px}
-#say .tag span{background:var(--ink);color:var(--paper);padding:8px 14px 9px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+#say .tag span{background:var(--ink);color:var(--paper);padding:8px 14px 9px;font-weight:600;white-space:normal}
 #say.quiet .body{background:var(--hush);color:var(--paper);font-size:22px;font-style:italic}
 #say.quiet .tail{background:var(--hush);width:26px}
 #say .reminder{margin:0 0 9px;padding:1px 0 1px 10px;border-left:5px solid var(--w);font-size:.74em;line-height:1.25;opacity:.78}

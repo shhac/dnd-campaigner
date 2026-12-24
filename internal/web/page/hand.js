@@ -2,6 +2,7 @@
 // table decides whether a move is allowed, and says why when it isn't.
 import { $, el } from './dom.js'
 import { settle } from './stage.js'
+import { condition } from './panels.js'
 import { post } from './post.js'
 import { now, world, caughtUp, playing, member, signed } from './reading.js'
 import { icon, label } from './icons.js'
@@ -10,13 +11,13 @@ import { icon, label } from './icons.js'
 // chosen, and what the table is sent. Those with a tab can be picked during a turn.
 const ways = {
   say: {
-    name: 'Say', tab: () => true, asks: p => `What ${p.name} says`,
+    name: 'Say', sent: 'Said. Add something more, or you’re done.', tab: () => true, asks: p => `What ${p.name} says`,
     send: () => (draft.to.length ? 'Say it quietly' : 'Say it'),
-    details: () => [...quietly(), toggle('sing', 'music', 'Sing it', draft.sung), face()],
+    details: () => [...quietly(), el('button', { className: 'chip', 'data-does': 'sing', 'aria-pressed': draft.sung, 'aria-label': 'Sing it', title: 'Sing it' }, icon('music')), face()],
     args: text => ({ text, to: draft.to.length ? draft.to.map(id => world().people.get(id).name) : undefined, sung: draft.sung || undefined, mood: draft.mood || undefined }),
   },
   act: {
-    name: 'Do', tab: () => true, asks: p => `What ${p.name} does, such as: ${p.name} sits down.`, send: () => 'Do it',
+    name: 'Do', sent: 'Done. Add something more, or you’re done.', tab: () => true, asks: p => `What ${p.name} does, such as: ${p.name} sits down.`, send: () => 'Do it',
     details: () => [unseen(), face()],
     args: text => ({ text, hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
   },
@@ -31,7 +32,7 @@ const ways = {
     args: () => ({ over: draft.over }),
   },
   wear: {
-    name: 'Wear', tab: () => !!now.game.self?.outfits, send: () => 'Change',
+    name: 'Wear', sent: 'Changed.', tab: () => !!now.game.self?.outfits, send: () => 'Change',
     details: ({ outfits }) => [choose('outfit', 'Into', outfits.filter(o => o.look !== wearing()).map(o => [o.look, o.for ? o.for.replace(/^./, c => c.toUpperCase()) : 'Your usual clothes']))],
     args: () => ({ outfit: draft.outfit }),
   },
@@ -60,7 +61,9 @@ const way = () => (nudged ? 'nudge' : now.live.yours === 'journal' ? 'journal' :
 export function hand() {
   // It opens once they've read what they are answering, and then stays, so that
   // what comes of one move doesn't take away the next.
-  now.acting = playing() && !!now.live.yours && (now.acting || caughtUp())
+  const before = now.acting
+  now.acting = playing() && !!now.live.yours && (before || caughtUp())
+  if (now.acting && !before) now.notice = '' // such as that their turn is coming
   const open = !!nudged || now.acting
   if (!nudged && !now.live.yours) folded = false
   box.classList.toggle('open', open && !folded)
@@ -69,7 +72,7 @@ export function hand() {
   if (!open) return void (drawn = '')
   box.style.setProperty('--c', whose().colour)
   $('#turn').style.setProperty('--c', whose().colour)
-  const wanted = [nudged, now.live.yours, way(), folded, wearing(), ...world().stage.people].join(' ')
+  const wanted = [nudged, now.live.yours, way(), folded, wearing(), how(), ...world().stage.people].join(' ')
   if (wanted === drawn) return
   const first = !drawn
   drawn = wanted
@@ -92,7 +95,7 @@ function build() {
   const p = whose(), chosen = way(), { title, asks, send, icon: picture = 'send', done = 'I’m done', tab, details } = ways[chosen]
   const words = box.querySelector('textarea')?.value || ''
   box.replaceChildren(
-    el('header', {}, el('h2', {}, title ? title(p) : `Your turn, ${p.name}`), nudged ? button('drop', 'close', 'Close') : button('fold', 'fold', 'Put this away for now')),
+    el('header', {}, el('h2', {}, title ? title(p) : `Your turn, ${p.name}`), tab ? el('span', { className: 'am' }, how()) : '', nudged ? button('drop', 'close', 'Close') : button('fold', 'fold', 'Put this away for now')),
     tab ? tabs(chosen) : '',
     asks ? el('textarea', { rows: 2, placeholder: asks(p), maxLength: 2000, value: words, enterKeyHint: 'send', 'aria-label': asks(p) }) : '',
     el('div', { className: 'how' }, ...(details?.(now.game.self || { checks: [], conflicts: [] }) || [])),
@@ -109,6 +112,7 @@ function tabs(chosen) {
   return el('div', { className: 'ways' }, ...offered.map(([id, { name }]) => el('button', { 'data-way': id, 'aria-pressed': id === chosen }, icon(id), name)))
 }
 
+const how = () => { const me = world().people.get(now.game.as); return me ? condition(me) : '' }
 const wearing = () => world().people.get(now.game.as)?.look
 
 // quietly is whoever is near enough to say something to alone.
@@ -116,15 +120,15 @@ function quietly() {
   const near = world().stage.people.filter(id => id !== now.game.as).map(id => world().people.get(id)).filter(Boolean)
   draft.to = draft.to.filter(id => near.some(p => p.id === id))
   if (!near.length) return []
-  const chip = (id, name, on) => el('button', { className: 'chip', 'data-to': id, 'aria-pressed': on }, name)
-  return [chip('', 'Aloud', !draft.to.length), ...near.map(p => chip(p.id, `Quietly to ${p.name}`, draft.to.includes(p.id)))]
+  const chip = (id, says, on, name) => el('button', { className: 'chip', 'data-to': id, 'aria-pressed': on, 'aria-label': says }, name)
+  return [chip('', 'Aloud', !draft.to.length, 'Aloud'), el('span', { className: 'or' }, 'or quietly to'), ...near.map(p => chip(p.id, `Quietly to ${p.name}`, draft.to.includes(p.id), p.name))]
 }
 
 const unseen = () => toggle('hide', 'unseen', 'Unnoticed', draft.hidden)
-const face = () => choose('mood', 'Looking', [['', 'the same as before'], ...moods.map(m => [m, m])])
+const face = () => choose('mood', '', [['', 'Looking the same'], ...moods.map(m => [m, `Looking ${m}`])], 'How they look')
 
-function choose(what, says, options) {
-  const s = el('select', { name: what }, ...options.map(([value, name]) => el('option', { value, selected: value === draft[what] }, name)))
+function choose(what, says, options, about = says) {
+  const s = el('select', { name: what, 'aria-label': about }, ...options.map(([value, name]) => el('option', { value, selected: value === draft[what] }, name)))
   draft[what] = s.value
   return el('label', {}, says, s)
 }
@@ -138,7 +142,7 @@ async function send() {
   Object.assign(draft, { mood: '', hidden: false, sung: false, to: [] })
   if (who) return drop(`${member(who).name} will lean that way when their turn comes.`)
   build()
-  if (doing === 'torn') refused(answer.says)
+  tell(doing === 'torn' ? answer.says : ways[doing].sent || '')
   box.querySelector('textarea')?.focus()
 }
 
@@ -150,7 +154,8 @@ async function done() {
   draft = fresh()
 }
 
-function refused(says) { box.querySelector('.no').textContent = says || 'That didn’t reach the table. Try again.' }
+const tell = says => { box.querySelector('.no').textContent = says }
+const refused = says => tell(says || 'That didn’t reach the table. Try again.')
 
 export function drop(says = '') {
   if (!nudged) return

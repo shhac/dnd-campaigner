@@ -78,7 +78,7 @@ When your turn comes, a panel opens once you've read what led up to it:
 
 - **Say** something aloud, or quietly to people you pick, or sing it.
 - **Do** something, openly or unnoticed. Nobody, you or an AI, can keep doing things unnoticed: after two turns of it, you're told how many of your turns must pass first. A new scene, a new place, somebody joining you or a fight lifts that sooner.
-- **Try** something that might fail, and which skill you're trying it with. The Game Master decides how hard it is, and the dice decide the rest, so this ends your turn.
+- **Try** something that might fail, and which skill, or which of your attacks, you're trying it with. The Game Master decides how hard it is, and the dice decide the rest, so this ends your turn, and it's settled before anybody else goes.
 - **Torn**: roll for one of your character's own conflicts, when you'd rather they decided for themselves.
 - **Wear**: change clothes, if your character has others.
 
@@ -86,7 +86,7 @@ If your character has a condition, you can try to make use of it, and the Game M
 
 Otherwise do as many as you like in one turn, then press **I'm done**. The arrow in the corner puts the panel away while you reread something. You have as long as you want, and the game waits. It has the same rules for you as for an AI, and tells you when something isn't allowed.
 
-You see only what your character sees while you play, and their sheet shows you everything they know, including what they'd rather keep to themselves. If you've been watching everyone, you'll know more than they do. At the end of the session you can write their journal, or leave it.
+You see only what your character sees while you play, and their sheet shows you everything they know, including what they'd rather keep to themselves. It opens by itself the first time you play somebody, with who they are at the top, and the story waits while you read it. If you've been watching everyone, you'll know more than they do. At the end of the session you can write their journal, or leave it.
 
 You can play more than one character, each in a browser tab of their own, and somebody else can play from another device.
 

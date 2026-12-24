@@ -123,10 +123,14 @@ function bubble(l) {
 // settle puts the same bubble right again when the people under it have moved.
 export function settle() {
   const l = current(), who = l && figureOf(l.from)
+  $('#say').style.setProperty('--below', below() + 'px')
   if (who && !l.roll && !isPlate(l) && !kind(l).boxed) place($('#say'), l, who)
 }
 
 const tail = 32
+// below is where words that aren't over anybody's head go. The cog is in the way
+// at the top of a small screen when the name of the place isn't there.
+const below = () => Math.max(56, under($('#where')))
 const under = e => e.offsetTop + e.offsetHeight + Math.min(34, innerHeight * .06)
 
 export function say(l) {
@@ -135,7 +139,7 @@ export function say(l) {
   const plate = isPlate(l), told = !plate && (kind(l).boxed || !who), how = route(l)
   box.className = [l.kind, l.quiet ? 'quiet' : '', l.sung ? 'sung' : '', plate ? 'plate' : told ? 'told' : ''].join(' ')
   box.style.setProperty('--c', colour(l.from))
-  box.style.setProperty('--below', under($('#where')) + 'px')
+  box.style.setProperty('--below', below() + 'px')
   box.replaceChildren(el('div', { className: now.part ? '' : told || l.quiet ? 'seep' : 'pop' },
     el('div', { className: 'tag' }, el('b', {}, l.fromName || ''), how ? el('span', {}, how) : ''), bubble(l), l.sung ? rising() : '', el('div', { className: 'tail' }),
     el('div', { className: 'under' }, l.skill ? el('b', {}, icon('try'), el('span', {}, l.skill)) : '', count > 1 ? el('span', {}, `${now.part + 1} of ${count}`) : '')))

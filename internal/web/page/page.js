@@ -1,7 +1,7 @@
 // The page draws what the server sends for one viewer and reports how far they
 // have read. It decides nothing about who may know what.
 import { $ } from './dom.js'
-import { now, world, forget, current, shown, finished, lastPart, isPlate, wordsShown, playing } from './reading.js'
+import { now, world, forget, current, shown, finished, lastPart, isPlate, wordsShown, playing, member } from './reading.js'
 import { backdrop, drawPeople, drawThinking, say, thread, alarm } from './stage.js'
 import { dice } from './dice.js'
 import { where, party, status, story, sheet, choices } from './panels.js'
@@ -41,7 +41,7 @@ function carryOn() {
   start()
   status()
   light(!now.live.paused && !now.lost && !document.hidden && !(now.live.over && finished()))
-  if (now.live.paused || now.speed === 'wait' || now.lost || finished() || document.hidden) return
+  if (now.live.paused || now.speed === 'wait' || now.lost || finished() || document.hidden || $('.side.open')) return // a panel covers the words
   timer = setTimeout(byItself, dwell(current()))
 }
 
@@ -72,7 +72,19 @@ async function sit(id) {
   const answer = await post('seat', { who: id, do: 'sit' })
   if (!answer.ok) return tell(answer.says)
   localStorage.playing = sessionStorage.playing = id
+  briefing = id
   open(id, false)
+}
+
+// brief shows somebody who their character is, the first time they play them.
+let briefing = ''
+function brief(id) {
+  if (briefing !== id) return
+  briefing = ''
+  const met = `met ${now.game.title}: ${member(id)?.name}`
+  if (localStorage[met]) return
+  localStorage[met] = 'yes'
+  sheet(id)
 }
 
 async function rise(id) {
@@ -96,7 +108,7 @@ async function begin(id) {
 
 async function raise() {
   const answer = await post('seat', { who: now.game.as, do: 'ask' })
-  tell(answer.ok ? 'You’re next, as soon as this turn is over.' : answer.says)
+  tell(answer.ok ? 'You’re next, after whatever has been said already.' : answer.says)
 }
 
 function onward() {
@@ -171,6 +183,7 @@ function open(as, secrets) {
     $('#people').replaceChildren()
     dress()
     runFree()
+    brief(as)
     render()
   })
   opened.addEventListener('lines', e => {
@@ -226,6 +239,7 @@ function close() {
   ask(false)
   document.querySelectorAll('.side.open,#choices.open').forEach(x => x.classList.remove('open'))
   toggle(false)
+  if (now.game) carryOn()
 }
 
 // accompany keeps the music to the line being read.
@@ -254,7 +268,7 @@ function back() {
 // a player and another for somebody watching.
 const carrying = {
   play: begin,
-  sheet,
+  sheet: id => { sheet(id); carryOn() },
   eyes: id => { sessionStorage.playing = id; open(id, false) },
   nudge, sit, rise,
   line: at => jump(+at),
@@ -270,7 +284,7 @@ const named = {
   mute: () => silence(sound.on),
   music: () => { hush(music.on); controls() },
   play: () => pause(!now.live.paused),
-  story: () => { $('#log').classList.toggle('open'); story() },
+  story: () => { $('#log').classList.toggle('open'); story(); carryOn() },
 }
 
 function pressed(b) {
