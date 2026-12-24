@@ -88,3 +88,62 @@ func TestTheGMIsNeverKeptOutOfAConversation(t *testing.T) {
 		}
 	}
 }
+
+func TestWhoGoesNext(t *testing.T) {
+	o := lineup{queue: []string{"a", "b", "c"}, turns: map[string]int{}}
+	take := func(want, told string) {
+		t.Helper()
+		if id, extra := o.next(); id != want || extra != told {
+			t.Fatalf("%s went, told %q. Want %s, told %q", id, extra, want, told)
+		}
+	}
+	take("a", "")
+	if !o.follow([]string{"c"}) {
+		t.Error("c couldn't answer")
+	}
+	take("c", "")
+	o.letIn("d")
+	take("d", cutIn)
+	o.follow([]string{"c"})
+	take("c", "")
+	if o.follow([]string{"c"}) {
+		t.Error("c answered with no turns left")
+	}
+	o.letIn("b")
+	take("b", "") // it was their turn anyway
+	if len(o.queue) != 0 || o.cuts != 2 {
+		t.Errorf("%+v", o)
+	}
+}
+
+func TestSomebodyAskedForWhoCannotActDoesNotHoldUpTheGM(t *testing.T) {
+	var order []string
+	var table *Table
+	fake := newFake(t, func(who string, turn int, told string, use call) error {
+		if closing(told) {
+			return nil
+		}
+		order = append(order, who)
+		if who != game.GM {
+			return table.Ask("ossara")
+		}
+		if turn == 1 {
+			use("condition", m{"who": "Ossara", "condition": "asleep", "until": "dawn"})
+		}
+		if turn == 2 {
+			use("end_beat", m{"summary": "Done."})
+		}
+		use("hand_over", handTo("Drakkenne"))
+		return nil
+	})
+	table = ember(t, openLog(t), 1, fake)
+	if err := table.Ask("ossara"); err != nil {
+		t.Fatal(err)
+	}
+	if err := table.Play(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	if slices.Contains(order, "Ossara") {
+		t.Errorf("Ossara played while asleep: %v", order)
+	}
+}

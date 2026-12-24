@@ -36,20 +36,15 @@ func spokenTo(line Line) []string {
 // waiting is the last thing one person said to the other that they've had no turn
 // to answer, unless it was said only just now.
 func (v *view) waiting(by, from, to string) *Answered {
-	others, before := false, false // someone else has spoken since, and this turn is behind us
-	for _, l := range slices.Backward(v.lines) {
-		switch {
-		case l.From == from && (before || (l.Answers != nil && l.Answers.From == to)):
-			return nil
-		case l.From == from:
-			continue
-		case l.Kind == game.Narration:
-			before = true
-		}
+	since, mine := v.sinceTurn(from)
+	if slices.ContainsFunc(mine, func(l Line) bool { return l.Answers != nil && l.Answers.From == to }) {
+		return nil
+	}
+	others := false // someone else has spoken since
+	for _, l := range slices.Backward(since) {
 		if l.Kind != game.Speech {
 			continue
 		}
-		before = true
 		if l.From != to {
 			others = true
 			continue
@@ -63,6 +58,27 @@ func (v *view) waiting(by, from, to string) *Answered {
 		return nil
 	}
 	return nil
+}
+
+// sinceTurn is what has been shown since somebody's last turn, and what they have
+// done already in this one. A turn begins after the narration or somebody else's
+// words.
+func (v *view) sinceTurn(from string) (since, mine []Line) {
+	at := len(v.lines)
+	for ; at > 0; at-- {
+		l := v.lines[at-1]
+		if l.From != from && (l.Kind == game.Narration || l.Kind == game.Speech) {
+			break
+		}
+		if l.From == from {
+			mine = append(mine, l)
+		}
+	}
+	start := at
+	for start > 0 && v.lines[start-1].From != from {
+		start--
+	}
+	return v.lines[start:at], mine
 }
 
 // brief is how many letters are few enough to quote whole.

@@ -10,7 +10,11 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
-func closing(told string) bool { return strings.Contains(told, "The session is over") }
+// closing is whether somebody is being asked, or reminded, to write their private
+// record.
+func closing(told string) bool {
+	return strings.Contains(told, "The session is over") || strings.HasPrefix(told, "Write it with")
+}
 
 func TestASessionEndsEvenIfNobodyDoesAnything(t *testing.T) {
 	fake := newFake(t, func(string, int, string, call) error { return nil })

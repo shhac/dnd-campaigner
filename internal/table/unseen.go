@@ -25,24 +25,33 @@ type stealth struct {
 	since int   // how much had happened by the last time
 }
 
+// wait is how many more turns must pass before they can do something unseen,
+// counting from one of theirs.
+func (s stealth) wait(turn int) int {
+	lately := slices.DeleteFunc(slices.Clone(s.used), func(used int) bool { return used <= turn-unseenWindow })
+	if len(lately) < maxUnseen || slices.Contains(lately, turn) {
+		return 0
+	}
+	return lately[len(lately)-maxUnseen] + unseenWindow - turn
+}
+
 // begins counts another turn of somebody's.
 func (t *Table) begins(id string) {
 	t.mu.Lock()
 	defer t.mu.Unlock()
-	u := t.unseen[id]
+	u := t.lately(id)
 	u.turns++
 	t.unseen[id] = u
 }
 
-// wait is how many more turns must pass before somebody can do something unseen,
-// counting from one of theirs.
-func (t *Table) wait(id string, turn int) int {
+// lately is what somebody has done unseen since things last changed for them. The
+// caller holds mu, as for everything below.
+func (t *Table) lately(id string) stealth {
 	u := t.unseen[id]
-	lately := slices.DeleteFunc(slices.Clone(u.used), func(used int) bool { return used <= turn-unseenWindow })
-	if len(lately) < maxUnseen || slices.Contains(lately, turn) || t.freshStart(id, u.since) {
-		return 0
+	if t.freshStart(id, u.since) {
+		u.used = nil
 	}
-	return lately[len(lately)-maxUnseen] + unseenWindow - turn
+	return u
 }
 
 // freshStart is whether things are different enough for somebody to try again: a new
@@ -71,7 +80,8 @@ func (t *Table) hides(id string) error {
 	if !t.watched(id) {
 		return nil
 	}
-	if wait := t.wait(id, t.unseen[id].turns); wait > 0 {
+	u := t.lately(id)
+	if wait := u.wait(u.turns); wait > 0 {
 		return seat.Refuse("You've done so much unseen lately that somebody would notice. You can again in %s, or sooner if something changes. Do it openly, or do something else.", ownTurns(wait))
 	}
 	return nil
@@ -82,26 +92,26 @@ func (t *Table) hid(id string) string {
 	if !t.watched(id) {
 		return ""
 	}
-	u := t.unseen[id]
-	if t.freshStart(id, u.since) {
-		u.used = nil
-	}
+	u := t.lately(id)
 	if !slices.Contains(u.used, u.turns) {
 		u.used = append(u.used, u.turns)
 	}
 	u.since = len(t.Log.Events())
 	t.unseen[id] = u
-	if t.wait(id, u.turns+1) == 0 {
+	wait := u.wait(u.turns + 1)
+	if wait == 0 {
 		return ""
 	}
-	return fmt.Sprintf(" You can't do anything else unseen for %s, unless something changes.", ownTurns(t.wait(id, u.turns+1)))
+	return fmt.Sprintf(" You can't do anything else unseen for %s, unless something changes.", ownTurns(wait))
 }
 
-// exposed reminds somebody, as their turn comes, that they can't hide anything yet.
+// exposed reminds somebody, as their turn comes, that they can't hide anything
+// yet. It takes mu itself.
 func (t *Table) exposed(id string) string {
 	t.mu.Lock()
 	defer t.mu.Unlock()
-	wait := t.wait(id, t.unseen[id].turns+1)
+	u := t.lately(id)
+	wait := u.wait(u.turns + 1)
 	if wait == 0 || !t.watched(id) {
 		return ""
 	}

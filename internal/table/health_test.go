@@ -29,7 +29,7 @@ func (o ordeal) play(t *testing.T) trial {
 	t.Helper()
 	got := trial{log: openLog(t), told: map[string][]string{}}
 	fake := newFake(t, func(who string, turn int, told string, use call) error {
-		if closing(told) || strings.HasPrefix(told, "Write it with") {
+		if closing(told) {
 			return nil
 		}
 		got.order, got.told[who] = append(got.order, who), append(got.told[who], told)

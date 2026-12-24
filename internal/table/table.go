@@ -153,7 +153,7 @@ func (t *Table) Play(ctx context.Context) error {
 			return t.end(ctx)
 		}
 		if t.state().Beats == scene {
-			next = append(next, slices.DeleteFunc(t.owed, func(id string) bool { return slices.Contains(next, id) || !t.about(id) })...)
+			next = t.owing(next)
 		}
 		if t.owed, err = t.round(ctx, next); err != nil {
 			return err
@@ -165,6 +165,11 @@ func (t *Table) Play(ctx context.Context) error {
 			return t.end(ctx)
 		}
 	}
+}
+
+// owing adds whoever was still to come when the last round stopped early.
+func (t *Table) owing(next []string) []string {
+	return append(next, slices.DeleteFunc(t.owed, func(id string) bool { return slices.Contains(next, id) || !t.about(id) })...)
 }
 
 // about is whether someone is still in play.

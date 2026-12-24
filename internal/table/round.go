@@ -37,55 +37,84 @@ func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 	if err := t.ailing(); err != nil {
 		return nil, err
 	}
+	o := lineup{queue: t.overlooked(queue), turns: map[string]int{}}
+	t.unanswered = nil
+	for {
+		eager := t.able(t.keen(o.turns))
+		o.queue = ahead(eager, t.able(o.queue))
+		if len(o.queue) == 0 {
+			return nil, nil
+		}
+		if len(t.unanswered) > 0 && len(eager) == 0 && o.queue[0] != o.cutting {
+			return o.queue, nil
+		}
+		id, extra := o.next()
+		did, err := t.goes(ctx, id, extra)
+		if err != nil {
+			return nil, err
+		}
+		addressed := t.addressed(did)
+		answered := o.follow(addressed)
+		if slices.ContainsFunc(did, t.unnoticed) {
+			return o.queue, nil
+		}
+		if !answered {
+			t.unanswered = ahead(slices.DeleteFunc(addressed, game.Outside), t.unanswered)
+		}
+		if len(addressed) > 0 && o.cuts < maxCuts {
+			o.letIn(t.leftOut(id, o))
+		}
+	}
+}
+
+// lineup is who goes when in one round.
+type lineup struct {
+	queue     []string
+	turns     map[string]int // how many each has had
+	cuts      int
+	cutting   string // who goes next because they'd been silent
+	uninvited bool   // and wasn't going to have a turn otherwise
+}
+
+// next takes whoever is at the front, with anything they should be told first.
+func (o *lineup) next() (id, extra string) {
+	id, o.queue = o.queue[0], o.queue[1:]
+	o.turns[id]++
+	if id != o.cutting {
+		return id, ""
+	}
+	o.cutting = ""
+	if !o.uninvited {
+		return id, ""
+	}
+	return id, cutIn
+}
+
+// follow has whoever was spoken to go next, and says whether any of them can.
+func (o *lineup) follow(addressed []string) bool {
+	answering := slices.DeleteFunc(slices.Clone(addressed), func(id string) bool { return o.turns[id] >= turnsEach(id) })
+	o.queue = ahead(answering, o.queue)
+	return len(answering) > 0
+}
+
+// letIn has somebody who has been silent go next.
+func (o *lineup) letIn(who string) {
+	if who == "" {
+		return
+	}
+	o.cuts++
+	o.cutting, o.uninvited = who, !slices.Contains(o.queue, who)
+	o.queue = ahead([]string{who}, o.queue)
+}
+
+// overlooked adds anyone who hasn't had a turn for too long.
+func (t *Table) overlooked(queue []string) []string {
 	for _, id := range t.able(t.state().Present()) {
 		if t.quiet[id]++; t.quiet[id] > maxQuiet && !slices.Contains(queue, id) {
 			queue = append(queue, id)
 		}
 	}
-	t.unanswered = nil
-	turns := map[string]int{}
-	cutting, uninvited, cuts := "", false, 0
-	for {
-		eager := t.able(t.keen(turns))
-		queue = ahead(eager, t.able(queue))
-		if len(queue) == 0 {
-			return nil, nil
-		}
-		id := queue[0]
-		if len(t.unanswered) > 0 && len(eager) == 0 && id != cutting {
-			return queue, nil
-		}
-		queue = queue[1:]
-		extra := ""
-		if id == cutting && uninvited {
-			extra = cutIn
-		}
-		did, err := t.goes(ctx, id, extra)
-		if err != nil {
-			return nil, err
-		}
-		turns[id]++
-		addressed := t.addressed(did)
-		answering := slices.DeleteFunc(slices.Clone(addressed), func(id string) bool { return turns[id] >= t.turnsEach(id) })
-		queue = ahead(answering, queue)
-		if slices.ContainsFunc(did, t.unnoticed) {
-			return queue, nil
-		}
-		if len(answering) == 0 {
-			t.unanswered = ahead(slices.DeleteFunc(addressed, game.Outside), t.unanswered)
-		}
-		if cutting == id {
-			cutting = ""
-		}
-		if len(addressed) == 0 || cuts == maxCuts {
-			continue
-		}
-		if who := t.leftOut(id, queue, turns); who != "" {
-			cuts++
-			cutting, uninvited = who, !slices.Contains(queue, who)
-			queue = ahead([]string{who}, queue)
-		}
-	}
+	return queue
 }
 
 // goes gives one person their turn in a round, and returns what came of it.
@@ -108,10 +137,10 @@ func (t *Table) goes(ctx context.Context, id, extra string) ([]game.Event, error
 // if anybody has been for long enough. A person isn't asked unless it was their
 // turn anyway, because everyone would wait for them, and they can cut in as they
 // like.
-func (t *Table) leftOut(talking string, queue []string, turns map[string]int) string {
+func (t *Table) leftOut(talking string, o lineup) string {
 	longest := ""
 	for _, id := range t.able(t.state().Beside(talking)) {
-		if id == talking || game.Outside(id) || t.silent[id] < maxSilent || turns[id] >= maxTurnsEach || (t.seated(id) && !slices.Contains(queue, id)) {
+		if id == talking || game.Outside(id) || t.silent[id] < maxSilent || o.turns[id] >= maxTurnsEach || (t.seated(id) && !slices.Contains(o.queue, id)) {
 			continue
 		}
 		if longest == "" || t.silent[id] > t.silent[longest] {
@@ -133,7 +162,7 @@ func (t *Table) unnoticed(e game.Event) bool {
 
 // turnsEach is how often someone can go in a round. The scene is the party's, so
 // anyone else gets one answer unless the GM cues them.
-func (t *Table) turnsEach(id string) int {
+func turnsEach(id string) int {
 	if game.Outside(id) {
 		return 1
 	}
