@@ -1,0 +1,27 @@
+{
+  "who": "digby-nankervis",
+  "look": "before",
+  "mood": "determined",
+  "stance": "Arms folded high on his belly, chin down, eyes narrowed and fixed on you: he isn't going anywhere until he's told.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "short, barrel-shaped",
+    "hair": "ginger-grey, whiskers flat on one side",
+    "skin": "pink, veined",
+    "clothes": "a red-striped flannel nightshirt, a long tasselled nightcap and a thick muffler",
+    "carrying": "nothing",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.483,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "cast/digby-nankervis/prologue.md",
+    "sha256": "0847b6ccff6b20045ceb2fd6ce69b7c60a4e8ecb62a72a61195cf9957fe4829c"
+  },
+  "approved": true
+}

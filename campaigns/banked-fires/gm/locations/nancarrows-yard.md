@@ -19,7 +19,7 @@ A cobbled yard with a forge, a long workshop and a crooked house round three sid
 - **Hepzibah Nancarrow**, always
 - **Digory Blewett**, 70, carter, deaf. His horse is called Bishop
 - **Old Mr Teague** and **Jem Uren**, 26, the journeymen. Both are in bed with the grippe on day 1. Jem's up by day 6. Mr Teague gets worse, and dies on day 3 if nobody nurses him. Jem talks when he's drunk, and has a sister, Thomasine, on Net Street
-- Next door is **Digby Nankervis**, who runs the rival yard, coughs when he's lying, and had the Infirmary's steriliser every year until this one. If a slip's ever signed on the yard, it's his. Five crowns would be welcome too
+- Next door is **Digby Nankervis**, who runs the rival yard, coughs when he's lying, and had the Infirmary's steriliser every year until this one. His own page is `cast/digby-nankervis.md`. If a slip's ever signed on the yard, it's his. Five crowns would be welcome too
 - **Spanner**, a dog. She lies on whoever's warmest, and lately that's Jory
 
 ## What could happen here

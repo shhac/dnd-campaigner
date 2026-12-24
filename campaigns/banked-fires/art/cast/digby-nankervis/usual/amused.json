@@ -1,0 +1,27 @@
+{
+  "who": "digby-nankervis",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "A tight, gloating smirk that lifts the whiskers, eyes nearly shut, chins tucked in, belly shaking, the notebook patted against it.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "short, barrel-shaped",
+    "hair": "ginger-grey, with thick side-whiskers and a moustache",
+    "skin": "pink, veined",
+    "clothes": "a loud brick-pink and cream checked suit and a brown bowler",
+    "carrying": "a small black notebook, a pencil behind his ear",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.519,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "cast/digby-nankervis.md",
+    "sha256": "ed4a5be098912bfec45e7eaebef722c201a0cc9781250379d6eb24b5729255f6"
+  },
+  "approved": true
+}

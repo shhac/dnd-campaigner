@@ -37,7 +37,7 @@ He wakes on the floor, wherever that last breath got him. Tell him what he can s
 
 If he called out, or got as far as a door, somebody nearly came: say what he can tell of it, such as a lamp that's been lit across the yard and put out again.
 
-**Then bring in Digby Nankervis** with `enter`, as "Digby Nankervis", and `cue` him once. His brief: *You're Digby Nankervis, fifty-eight. You run the yard next door, and you've been Hepzibah Nancarrow's rival for thirty years. It's a quarter to six on a black, freezing Friday night turned Saturday morning, and you're on an upturned bucket in your nightcap, talking over the wall at the workshop window. Their little engine's been running since midnight and you haven't slept. You can't see in, because the window's frosted over. You want to know who's paying for the coal, and what sort it is, because yours doesn't burn like that. You're nosy and aggrieved, not suspicious, and you cough when you tell a lie. One or two sentences.*
+**Then bring in Digby Nankervis** with `enter`, as "Digby Nankervis", and `cue` him once. He has the yard next door. He's up on a bucket in his nightshirt, talking over the wall at a window that's frosted over, because their engine's kept him awake all night. He knows who he is, so he needs no brief.
 
 **Hand over to Jory** with this: the engine's running on nothing, the crate's standing open in the middle of the floor, there's a man at the window who wants an answer, and it'll be light in an hour. What does he do, and what does he say?
 

@@ -1,0 +1,27 @@
+{
+  "who": "bekko",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Fists at her sides, chin stuck out, brows down, lips pushed forward: a child who has been told she's too young.",
+  "shows": {
+    "kind": "human girl",
+    "age": "child",
+    "build": "small, wiry",
+    "hair": "shoulder-length dark brown curls, a marigold ribbon",
+    "skin": "light golden-brown",
+    "clothes": "a boxy marigold-yellow messenger's tunic, belted, over charcoal breeches",
+    "carrying": "a flat leather message satchel",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.451,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "gm/prologue.md",
+    "sha256": "d3b40b3e994e0a846254f0c06d7c5c92112847b63982bb08f65171c4d0567b6e"
+  },
+  "approved": true
+}
