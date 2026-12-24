@@ -10,6 +10,7 @@
   "dots": 0,
   "heading": "serif",
   "reading": "serif",
+  "music": {"key": "G", "scale": "harmonic", "pace": 58, "beats": 3, "pad": "strings", "lead": "harp", "air": "sea"},
   "people": {
     "velissande-thoraudenne": "#6c9dff",
     "kes-dolenne": "#ff6076",

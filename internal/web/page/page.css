@@ -85,7 +85,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-
 #status:empty{display:none}#status.stop{background:var(--ground);color:var(--ink);background:var(--paper)}
 
 /* dice */
-#dice{position:absolute;inset:0;z-index:7;display:none;pointer-events:none}#dice.on{display:block}
+#dice{position:absolute;inset:0;z-index:7;display:none;pointer-events:none}#dice.on{display:block}#dice .out{pointer-events:auto}#say,#dice .out{cursor:pointer;touch-action:manipulation}
 #dice .bar{position:absolute;left:-4%;right:-4%;top:25%;height:42%;background:var(--c);transform:rotate(calc(var(--lean)*-1.8));animation:slash .35s cubic-bezier(.1,.9,.2,1);border-block:10px solid var(--ink)}
 @keyframes slash{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0)}}
 #dice .out{position:absolute;inset:25% 5% 33%;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:4vw;transform:rotate(calc(var(--lean)*-1.8))}
@@ -119,7 +119,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-
 #options h3{font:800 19px/1 var(--head);margin:14px 0 6px}#options h3:first-child{margin-top:0}#options p{margin:14px 0 0;font:500 15px/1.35 var(--head);opacity:.8}
 #options button{display:flex;align-items:center;gap:12px;width:100%;padding:0 12px;text-align:left;font-weight:600}#options button:hover{background:color-mix(in srgb,var(--paper) 10%,var(--ink))}
 #options [data-speed][aria-pressed=true],#secret[aria-pressed=true]{background:var(--paper);color:var(--ink)}
-#options .row{display:flex;align-items:center;gap:12px}#options #mute{width:auto;flex:none;min-width:138px}#volume{flex:1;min-width:0;accent-color:var(--ground)}#volume:disabled{opacity:.35}
+#options .row{display:flex;align-items:center;gap:12px}#options .row button{width:auto;flex:none;min-width:138px}#options .row :disabled{opacity:.35}#options .row input{flex:1;min-width:0;accent-color:var(--ground)}
 
 #choices{position:absolute;z-index:11;display:grid;min-width:min(270px,calc(100vw - 16px));background:var(--ink);border-top:6px solid var(--c);padding:12px 8px 8px;visibility:hidden}#choices.open{visibility:visible}
 #choices h3{font:800 19px/1 var(--head);margin:0 10px 6px}#choices button{display:flex;align-items:center;gap:12px;padding:0 10px;min-height:48px;text-align:left;font-weight:600}#choices button:hover{background:color-mix(in srgb,var(--paper) 10%,var(--ink))}

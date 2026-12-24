@@ -148,6 +148,9 @@ function follow() {
 // A browser may keep a page silent until somebody touches it.
 export const waiting = () => sound.on && desk?.c.state === 'suspended'
 
+// output is where music joins in, once there is somewhere to hear it.
+export const output = () => (sound.on && desk?.c.state === 'running' ? desk : null)
+
 export function wake() {
   if (!sound.on) return
   if (!desk) { desk = setUp(new AudioContext()); desk.volume.gain.value = heard() }

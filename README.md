@@ -35,9 +35,10 @@ The game waits for you: while you read one turn, the next is being prepared, and
 | To | Do |
 |---|---|
 | pause, or go on | space, or ⏸ and ▶ in the middle |
-| go back or forward | the arrow keys, or the arrows either side |
+| go back or forward | the arrow keys, or the arrows either side. Pressing the words goes forward too |
 | change how long each line stays | the dial, for slow, normal or fast. The cog has two more: wait until you go on yourself, or let the game run on without you |
 | turn the sound off, or change its volume | M, or the cog |
+| turn off only the music, or change its volume | the cog |
 | see only what one character knows | press them, then **See through their eyes**. Their name at the top, with an ×, takes you back |
 | see journals, private rolls and the Game Master's notes | the cog, then **Everybody's secrets**. **Spoilers** |
 | read a character's sheet | press them, then **Character sheet** |
@@ -45,7 +46,7 @@ The game waits for you: while you read one turn, the next is being prepared, and
 
 Three dots over someone's head mean they're thinking. A character who is somewhere else has only a small card on the right, with "???" for how they're doing.
 
-Dice, speech, whispers, comings and goings and the end of a scene each have a sound. Your browser may keep them off until you've clicked somewhere on the page.
+Dice, speech, whispers, comings and goings and the end of a scene each have a sound. Quiet music plays under it all, made up as it goes: each campaign has its own key, pace and instruments, and it grows tense, sad or cheerful with the last few things people said and did. Your browser may keep them off until you've clicked somewhere on the page.
 
 Every campaign here has pictures: faces change with how people feel, and the Game Master chooses the place shown behind them, by day or by night. Characters who have been drawn in other clothes, such as something to sleep in, can change into them, and anyone who wasn't there finds out when they next meet. Some also have extras: pictures of people who are nobody in particular, for whoever the Game Master makes up as you play. One face is never two people in the same game.
 

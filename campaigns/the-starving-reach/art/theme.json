@@ -10,6 +10,7 @@
   "dots": 0,
   "heading": "serif",
   "reading": "serif",
+  "music": {"key": "A", "scale": "minor", "pace": 52, "beats": 4, "pad": "choir", "lead": "kantele", "air": "wind"},
   "people": {
     "toivo-rautavaara": "#4fa8ff",
     "vieno-kettunen": "#cf8dff",

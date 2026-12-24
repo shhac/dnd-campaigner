@@ -10,6 +10,7 @@
   "dots": 0.6,
   "heading": "typewriter",
   "reading": "serif",
+  "music": {"key": "C", "scale": "minor", "pace": 50, "beats": 4, "pad": "choir", "lead": "bell", "air": "drips"},
   "people": {
     "corwin-voss": "#2ec9bd",
     "gideon-harrowmoor": "#cc86ee",

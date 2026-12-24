@@ -10,6 +10,7 @@
   "dots": 0,
   "heading": "plain",
   "reading": "serif",
+  "music": {"key": "F", "scale": "lydian", "pace": 48, "beats": 4, "pad": "glass", "lead": "bell", "air": "still"},
   "people": {
     "eamon-lightward": "#b9c74a",
     "korimeth": "#6c9dff",

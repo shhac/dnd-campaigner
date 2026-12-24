@@ -72,6 +72,8 @@ type Stage struct {
 	People []string `json:"people"`
 	// Picture is a handle for what the place looks like, if it has been drawn.
 	Picture string `json:"picture,omitempty"`
+	// Night is whether that picture is a dark one.
+	Night bool `json:"night,omitempty"`
 }
 
 // Person is somebody this viewer has met. ID is a handle that means nothing
@@ -156,7 +158,7 @@ func (v *view) take(e game.Event) {
 	line.Met = append(append(line.Met, v.meetStage()...), v.redrawn()...)
 	if v.told == nil || v.told.Place != v.stage.Place || v.told.Picture != v.stage.Picture || !slices.Equal(v.told.People, v.stage.People) {
 		now := v.stage
-		v.told, line.Stage = &now, &Stage{Place: v.placeName(now.Place), Picture: now.Picture, People: v.handles(now.People)}
+		v.told, line.Stage = &now, &Stage{Place: v.placeName(now.Place), Picture: now.Picture, Night: now.Night, People: v.handles(now.People)}
 	}
 	v.word(e, &line)
 	line.N = len(v.lines) + 1
@@ -346,7 +348,7 @@ func (v *view) notice(e game.Event, shown bool) {
 	case moved || e.Kind == game.Session || e.Kind == game.Narration:
 		v.lookAround(v.As)
 	case e.Kind == game.Setting:
-		v.stage.Picture = v.backdrop(v.stage.Place) // but not who is there, which they may not have noticed
+		v.stage.Picture, v.stage.Night = v.backdrop(v.stage.Place) // but not who is there, which they may not have noticed
 	case v.appears(e):
 		v.stage.People = append(slices.Clone(v.stage.People), e.Actor)
 	}
@@ -386,20 +388,22 @@ func (v *view) lookAround(who string) {
 	if at := v.placeOf(who); at != "" {
 		place = at
 	}
-	v.stage = Stage{Place: place, Picture: v.backdrop(place), People: slices.DeleteFunc(v.state.Company(place), v.unseen)}
+	picture, night := v.backdrop(place)
+	v.stage = Stage{Place: place, Picture: picture, Night: night, People: slices.DeleteFunc(v.state.Company(place), v.unseen)}
 }
 
 // backdrop is a handle for a place's picture, which this viewer may have from
-// now on. It says nothing itself, because a picture's name could.
-func (v *view) backdrop(place string) string {
+// now on, and whether it's a dark one. The handle says nothing itself, because a
+// picture's name could.
+func (v *view) backdrop(place string) (handle string, night bool) {
 	drawn, light, ok := v.look.gallery.Shown(place, v.state.Scenery(place))
 	if !ok {
-		return ""
+		return "", false
 	}
 	file := drawn.File(light)
-	handle := v.look.handle(file)
+	handle = v.look.handle(file)
 	v.backdrops[handle] = file
-	return handle
+	return handle, light == game.Night || light == "dark"
 }
 
 // placeName is what to call a place on the page. The party starts somewhere that

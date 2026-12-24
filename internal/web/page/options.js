@@ -3,6 +3,7 @@ import { $, el } from './dom.js'
 import { icon, label } from './icons.js'
 import { now } from './reading.js'
 import { sound } from './sound.js'
+import { music } from './music.js'
 
 const speeds = {
   slow: 'Slow',
@@ -26,6 +27,11 @@ export function controls() {
   m.setAttribute('aria-pressed', sound.on)
   $('#volume').value = sound.volume
   $('#volume').disabled = !sound.on
+  $('#music').replaceChildren(icon(music.on ? 'music' : 'nomusic'), music.on ? 'Music on' : 'Music off')
+  $('#music').setAttribute('aria-pressed', music.on)
+  $('#music').disabled = !sound.on
+  $('#musicvolume').value = music.volume
+  $('#musicvolume').disabled = !sound.on || !music.on
   $('#showing').hidden = !now.game || !!now.game.as
   $('#secret').setAttribute('aria-pressed', !!now.game?.private)
 }
@@ -36,10 +42,14 @@ export function menu() {
     b.dataset.speed = id
     return b
   }
-  const volume = el('input', { id: 'volume', type: 'range', min: 0, max: 100, step: 5 })
-  volume.setAttribute('aria-label', 'Volume')
+  const slider = (id, says) => {
+    const s = el('input', { id, type: 'range', min: 0, max: 100, step: 5 })
+    s.setAttribute('aria-label', says)
+    return s
+  }
   $('#options').replaceChildren(
-    el('h3', {}, 'Sound'), el('div', { className: 'row' }, el('button', { id: 'mute' }), volume),
+    el('h3', {}, 'Sound'), el('div', { className: 'row' }, el('button', { id: 'mute' }), slider('volume', 'Volume')),
+    el('div', { className: 'row' }, el('button', { id: 'music' }), slider('musicvolume', 'Music volume')),
     el('h3', {}, 'Reading speed'), ...Object.entries(speeds).map(speed),
     el('div', { id: 'showing' }, el('h3', {}, 'What to show'), el('button', { id: 'secret' }, icon('secrets'), 'Everybody’s secrets')),
     el('p', {}, 'Space pauses, the arrow keys go back and forward, and M turns the sound off and on.'))

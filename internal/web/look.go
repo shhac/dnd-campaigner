@@ -21,7 +21,7 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
-// Theme is how a campaign looks. Each has its own, in art/theme.json, and what
+// Theme is how a campaign looks and sounds. Each has its own, in art/theme.json, and what
 // it leaves out stays as it is in plain.
 type Theme struct {
 	Style
@@ -48,12 +48,26 @@ type Style struct {
 	// Heading and Reading are typefaces: poster, serif, plain or typewriter.
 	Heading string `json:"heading"`
 	Reading string `json:"reading"`
+	Music   Music  `json:"music"`
+}
+
+// Music is what the page plays quietly under the story. The page makes it up as
+// it goes, from these, in band.js.
+type Music struct {
+	Key   string  `json:"key"`
+	Scale string  `json:"scale"`
+	Pace  float64 `json:"pace"`  // beats a minute
+	Beats int     `json:"beats"` // in a bar
+	Pad   string  `json:"pad"`   // holds the chords
+	Lead  string  `json:"lead"`  // plays the tune
+	Air   string  `json:"air"`   // the sound of the place itself
 }
 
 func plain() Theme {
 	return Theme{Style: Style{
 		Sky: "#1d2329", Ground: "#4a5a66", Ink: "#111417", Paper: "#f1ece1", Hush: "#17353b",
 		Slant: 1.5, Ragged: .3, Movement: .6, Heading: "plain", Reading: "serif",
+		Music: Music{Key: "D", Scale: "dorian", Pace: 54, Beats: 4, Pad: "strings", Lead: "harp", Air: "still"},
 	},
 		Others: []string{"#f5bd3a", "#e8a07a", "#c9d18b", "#d3b2e6", "#9fd0c0", "#e6c9a8"},
 	}
@@ -65,6 +79,11 @@ var palette = []string{"#35c9cf", "#ff7fbd", "#6f9bff", "#8fd04a", "#ff9d57", "#
 var (
 	colour = regexp.MustCompile(`^#[0-9a-f]{6}$`)
 	faces  = []string{"poster", "serif", "plain", "typewriter"}
+	keys   = []string{"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"}
+	scales = []string{"major", "lydian", "dorian", "minor", "harmonic", "phrygian"}
+	pads   = []string{"reed", "strings", "glass", "choir"}
+	leads  = []string{"musicbox", "bell", "harp", "kantele", "plucked", "flute"}
+	airs   = []string{"still", "wind", "sea", "steam", "embers", "drips", "clockwork"}
 )
 
 // ReadTheme loads a campaign's look from its folder.
@@ -105,6 +124,24 @@ func (t Theme) check() error {
 	}
 	if t.Slant < 0 || t.Slant > 12 {
 		return errors.New("art/theme.json: slant runs from 0 to 12 degrees")
+	}
+	return t.Music.check()
+}
+
+func (m Music) check() error {
+	for _, c := range []struct {
+		what, is string
+		from     []string
+	}{{"key", m.Key, keys}, {"scale", m.Scale, scales}, {"pad", m.Pad, pads}, {"lead", m.Lead, leads}, {"air", m.Air, airs}} {
+		if !slices.Contains(c.from, c.is) {
+			return fmt.Errorf("art/theme.json: music has no %s called %q. Use one of: %s", c.what, c.is, strings.Join(c.from, ", "))
+		}
+	}
+	if m.Pace < 30 || m.Pace > 140 {
+		return errors.New("art/theme.json: the music's pace runs from 30 to 140 beats a minute")
+	}
+	if m.Beats < 2 || m.Beats > 7 {
+		return errors.New("art/theme.json: the music has from 2 to 7 beats in a bar")
 	}
 	return nil
 }

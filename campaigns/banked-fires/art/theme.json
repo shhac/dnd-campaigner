@@ -10,6 +10,7 @@
   "dots": 0.4,
   "heading": "poster",
   "reading": "plain",
+  "music": {"key": "D", "scale": "dorian", "pace": 63, "beats": 3, "pad": "reed", "lead": "musicbox", "air": "steam"},
   "people": {
     "jory-tallack": "#ffb03b",
     "loveday-angove": "#ff7661",

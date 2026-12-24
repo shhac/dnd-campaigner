@@ -2,6 +2,7 @@
 import { draw } from './dom.js'
 
 const dial = needle => ['M4.2 19.5a9 9 0 1 1 15.6 0', 'M12 14a1 1 0 1 0 0 2a1 1 0 1 0 0-2Z', needle]
+const notes = ['M9 17.500V5.500l10-2v12', 'M9 17.500a2.7 2.3 0 1 1-5.400 0a2.7 2.3 0 1 1 5.400 0Z', 'M19 15.500a2.7 2.3 0 1 1-5.400 0a2.7 2.3 0 1 1 5.400 0Z']
 const speaker = ['M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z']
 
 function teeth(count) {
@@ -24,6 +25,8 @@ const icons = {
   secrets: ['M6 10.500h12v9.500H6Z', 'M8.5 10.500V8a3.5 3.5 0 0 1 7 0v2.5', 'M12 14v2.5'],
   loud: [...speaker, 'M15.5 9a4.2 4.2 0 0 1 0 6', 'M18 6.500a8 8 0 0 1 0 11'],
   silent: [...speaker, 'M16 9.500l5 5', 'M21 9.500l-5 5'],
+  music: notes,
+  nomusic: [...notes, 'M3 3l18 18'],
   slow: dial('M11 14.4 7.8 12.6'),
   normal: dial('M12 13.800V10.2'),
   fast: dial('M13 14.400l3.2-1.8'),

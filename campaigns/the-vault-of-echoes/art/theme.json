@@ -10,6 +10,7 @@
   "dots": 0.3,
   "heading": "typewriter",
   "reading": "plain",
+  "music": {"key": "E", "scale": "dorian", "pace": 84, "beats": 4, "pad": "glass", "lead": "plucked", "air": "clockwork"},
   "people": {
     "arulchelvan-maran": "#2fd3cb",
     "dawit-tessem": "#ff7d5c",

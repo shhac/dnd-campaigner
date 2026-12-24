@@ -1,12 +1,13 @@
 // The page draws what the server sends for one viewer and reports how far they
 // have read. It decides nothing about who may know what.
 import { $ } from './dom.js'
-import { now, forget, current, shown, finished, lastPart, isPlate, wordsShown, playing } from './reading.js'
+import { now, world, forget, current, shown, finished, lastPart, isPlate, wordsShown, playing } from './reading.js'
 import { backdrop, drawPeople, drawThinking, say, thread, dice } from './stage.js'
 import { where, party, status, story, sheet, choices } from './panels.js'
 import { label } from './icons.js'
 import { controls, menu, toggle, faster } from './options.js'
 import { sound, play, mute, turn, wake } from './sound.js'
+import { music, score, feeling, hush, turnMusic } from './music.js'
 import { hand, nudge, drop, take } from './hand.js'
 
 const typefaces = {
@@ -18,11 +19,13 @@ const typefaces = {
 const perMinute = { slow: 150, normal: 215, fast: 320, free: 215 }
 
 let source, timer
+const tooSoon = 400 // milliseconds in which a press was meant for the words before
+let turned = -tooSoon // when the page last moved on without being pressed
 let told = 0 // the last line the server has been told is read
 
 function render() {
   const l = current()
-  if (l) { where(); backdrop(); drawPeople(l); say(l); thread(l); dice(l); party(l); story() }
+  if (l) { where(); backdrop(); drawPeople(l); say(l); thread(l); dice(l); party(l); story(); accompany() }
   carryOn()
 }
 
@@ -35,7 +38,7 @@ function carryOn() {
   status()
   light(!now.live.paused && !now.lost && !document.hidden && !(now.live.over && finished()))
   if (now.live.paused || now.speed === 'wait' || now.lost || finished() || document.hidden) return
-  timer = setTimeout(onward, dwell(current()))
+  timer = setTimeout(byItself, dwell(current()))
 }
 
 function dwell(l) {
@@ -96,6 +99,17 @@ function onward() {
   play(current())
 }
 
+function byItself() {
+  turned = performance.now()
+  onward()
+}
+
+// pressOn goes on because somebody asked, unless the page has only just done it
+// for them and they'd skip words they haven't seen.
+function pressOn() {
+  if (performance.now() - turned >= tooSoon) onward()
+}
+
 function backward() {
   const i = shown()
   if (now.part > 0) { now.at = i; now.part-- }
@@ -153,6 +167,7 @@ function open(as, secrets) {
     now.notice = ''
     if (!waiting) { drawThinking(); return status() }
     now.part = 0
+    turned = performance.now()
     render()
     play(current())
   })
@@ -197,6 +212,9 @@ function close() {
   toggle(false)
 }
 
+// accompany keeps the music to the line being read.
+const accompany = () => score(now.game.style.music, feeling(now.lines.slice(0, shown() + 1), world().stage.night))
+
 function silence(off) {
   mute(off)
   controls()
@@ -222,9 +240,10 @@ function pressed(b) {
   if (b.id === 'raise') return raise()
   if (b.dataset.line) return jump(+b.dataset.line)
   if (b.id === 'secret') return open('', !now.game.private)
-  if (b.id === 'next') return onward()
+  if (b.id === 'next') return pressOn()
   if (b.id === 'cog') return toggle()
   if (b.id === 'mute') return silence(sound.on)
+  if (b.id === 'music') { hush(music.on); return controls() }
   if (b.id === 'speed') return pace(faster(now.speed))
   if (b.dataset.speed) return pace(b.dataset.speed)
   if (b.id === 'play') return pause(!now.live.paused)
@@ -234,22 +253,27 @@ function pressed(b) {
   if (!now.live.paused && now.speed !== 'wait') pause(true)
 }
 
+// A press on the words goes on to the next ones, unless it was to put away a
+// menu or to pick some of them out.
+const pressedOn = e => e.target.closest('#say,#dice .out') && !$('#options.open,#choices.open') && getSelection().isCollapsed
+
 document.addEventListener('click', e => {
-  const b = e.target.closest('button')
+  const b = e.target.closest('button'), on = pressedOn(e)
   if (!e.target.closest('#options,#cog')) toggle(false)
   if (!e.target.closest('#choices,.card,.who,#eyes')) $('#choices').classList.remove('open')
   if (e.detail) e.target.closest('button,input')?.blur() // or space would press it again
+  if (on && now.game) return pressOn()
   if (!b || !now.game || b.closest('#hand,#turn')) return // hand.js has those
   if (b.closest('#choices')) $('#choices').classList.remove('open')
   pressed(b)
 })
-$('#options').addEventListener('input', e => turn(+e.target.value))
-$('#options').addEventListener('change', () => play({ kind: 'speech' })) // so the new volume can be judged
+$('#options').addEventListener('input', e => (e.target.id === 'volume' ? turn : turnMusic)(+e.target.value))
+$('#options').addEventListener('change', e => e.target.id === 'volume' && play({ kind: 'speech' })) // so the new volume can be judged
 for (const touch of ['pointerdown', 'keydown']) addEventListener(touch, () => wake()?.then(status), { capture: true })
 addEventListener('keydown', e => {
   if (e.key === 'Escape') return close()
   if (!now.game || e.target.matches('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return
-  if (e.key === 'ArrowRight') onward()
+  if (e.key === 'ArrowRight') pressOn()
   else if (e.key === 'ArrowLeft') pressed($('#back'))
   else if (e.key === 'm' || e.key === 'M') silence(sound.on)
   else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); pressed($('#play')) }
