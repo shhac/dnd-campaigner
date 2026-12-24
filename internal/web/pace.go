@@ -4,6 +4,8 @@ import (
 	"context"
 	"slices"
 	"sync"
+
+	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
 // pace keeps the game from running ahead of whoever is reading it. One turn is
@@ -27,7 +29,12 @@ type live struct {
 	Free     bool   `json:"free"` // the game doesn't wait for a reader
 	Held     bool   `json:"held"` // the table is waiting for the reader
 	Over     bool   `json:"over"`
-	Open     bool   `json:"open"` // people can sit down
+	Open     bool   `json:"open"`     // people can sit down
+	Choosing bool   `json:"choosing"` // the game waits to be told how somebody wants to play
+	// Eyes are who in the party this page could look through or play.
+	Eyes []Person `json:"eyes"`
+	// Past changes when the prologue ends, and with it what a player's own pages say.
+	Past game.Past `json:"past"`
 	// Played are the characters that people are playing, and Yours is what the
 	// one this page looks through has to do now: a turn, or their journal.
 	Played []string `json:"played,omitempty"`
@@ -60,9 +67,21 @@ func (p *pace) now() (live, taking, int, chan struct{}) {
 func (p *pace) hold(ctx context.Context, happened int) error {
 	p.change(func() { p.previous, p.last, p.Held = p.last, happened, true })
 	defer p.change(func() { p.Held = false })
+	return p.until(ctx, p.ready)
+}
+
+// choose waits until somebody has said how they want to play.
+func (p *pace) choose(ctx context.Context) error {
+	p.change(func() { p.Choosing = true })
+	defer p.change(func() { p.Choosing = false })
+	return p.until(ctx, func() bool { return !p.Choosing })
+}
+
+// until waits for something about the pace, which it asks with the lock held.
+func (p *pace) until(ctx context.Context, is func() bool) error {
 	for {
 		p.mu.Lock()
-		ready, moved := p.ready(), p.moved
+		ready, moved := is(), p.moved
 		p.mu.Unlock()
 		if ready {
 			return ctx.Err()

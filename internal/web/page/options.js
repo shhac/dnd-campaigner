@@ -27,6 +27,7 @@ export function controls() {
   $('#musicvolume').value = music.volume
   $('#musicvolume').disabled = !sound.on || !music.on
   $('#campaign').textContent = now.game?.title || ''
+  $('#how').hidden = !now.live.open
   $('#showing').hidden = !now.game || !!now.game.as
   $('#secret').setAttribute('aria-pressed', !!now.game?.private)
 }
@@ -43,6 +44,7 @@ export function menu() {
     return s
   }
   $('#options').replaceChildren(el('h2', { id: 'campaign' }),
+    el('button', { id: 'how' }, icon('raise'), 'How you’re playing'),
     el('h3', {}, 'Sound'), el('div', { className: 'row' }, el('button', { id: 'mute' }), slider('volume', 'Volume')),
     el('div', { className: 'row' }, el('button', { id: 'music' }), slider('musicvolume', 'Music volume')),
     el('h3', {}, 'Reading speed'), ...Object.entries(speeds).map(speed),

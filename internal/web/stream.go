@@ -10,22 +10,23 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/shhac/dnd-campaigner/internal/art"
 	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
 // hello is the first thing an open page is sent.
 type hello struct {
-	Run     string   `json:"run"`
-	Page    string   `json:"page"`
-	Title   string   `json:"title"`
-	Style   Style    `json:"style"`
-	As      string   `json:"as"`
-	Private bool     `json:"private"`
-	Eyes    []Person `json:"eyes"` // whose eyes can be looked through
-	At      int      `json:"at"`   // how many lines come before the one to show
-	Lines   []Line   `json:"lines"`
-	Live    live     `json:"live"`
-	Self    *self    `json:"self,omitempty"` // for whoever is being looked through
+	Run     string `json:"run"`
+	Page    string `json:"page"`
+	Title   string `json:"title"`
+	Style   Style  `json:"style"`
+	As      string `json:"as"`
+	Private bool   `json:"private"`
+	Cover   string `json:"cover"`
+	At      int    `json:"at"` // how many lines come before the one to show
+	Lines   []Line `json:"lines"`
+	Live    live   `json:"live"`
+	Self    *self  `json:"self,omitempty"` // for whoever is being looked through
 }
 
 // viewer is who a request looks as. Someone watching the whole table starts with
@@ -48,13 +49,17 @@ func (s *Server) present() []string {
 	return present
 }
 
-// eyes are the party's names and colours, for the person watching to choose
-// from. It is them who knows these, not whoever they're looking through.
-func (s *Server) eyes() []Person {
+// eyes are who in the party the person watching can choose to be, as they'd be
+// introduced to a stranger.
+func (s *Server) eyes(p *page) []Person {
 	var all []Person
-	for _, id := range s.present() {
+	for _, id := range p.around() {
 		c, _ := s.Campaign.Character(id)
-		all = append(all, Person{ID: s.look.handle(id), Name: c.Name, Party: true, Colour: s.look.party[id]})
+		one := Person{ID: s.look.handle(id), Name: c.Name, Party: true, Colour: s.look.party[id], Line: s.Campaign.Cover.Lines[id]}
+		if drawn, ok := s.Gallery.Of(id, art.Usual, art.Neutral); ok {
+			one.Look, one.Head = art.Usual, &Head{X: drawn.Head.X, Top: drawn.Head.Top}
+		}
+		all = append(all, one)
 	}
 	return all
 }
@@ -104,7 +109,7 @@ func (s *Server) events(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) greeting(p *page, moment int, lines []Line, now live) hello {
 	h := hello{Run: s.run, Page: p.id, Title: s.Campaign.Title, Style: s.Theme.Style, Private: p.view.secrets(),
-		Eyes: s.eyes(), At: upTo(lines, moment), Lines: lines, Live: now}
+		Cover: s.Campaign.Cover.Text, At: upTo(lines, moment), Lines: append([]Line{}, lines...), Live: now} // never null, even before anything has happened
 	if !p.view.everyone() {
 		h.As, h.Self = s.look.handle(p.view.As), s.selfOf(p.view.As)
 	}

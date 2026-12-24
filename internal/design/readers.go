@@ -9,6 +9,7 @@ import (
 	"sync"
 
 	"github.com/shhac/dnd-campaigner/internal/campaign"
+	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 )
 
@@ -35,7 +36,7 @@ func (d *designer) readings(design *campaign.Campaign) ([]reading, error) {
 	var all []reading
 	for _, c := range design.Party {
 		if drafted("party/" + c.ID + "/sheet.md") {
-			all = append(all, reading{c.Name, joined(append(design.ForPlayer(c.ID), looks...))})
+			all = append(all, reading{c.Name, joined(append(played(design, c.ID), looks...))})
 		}
 	}
 	if len(all) == 0 && d.Kind == Campaign {
@@ -47,6 +48,18 @@ func (d *designer) readings(design *campaign.Campaign) ([]reading, error) {
 		}
 	}
 	return all, nil
+}
+
+// played is what a character's player has at any time in a game, whether or not
+// its prologue is played.
+func played(design *campaign.Campaign, id string) []campaign.Doc {
+	docs := design.ForPlayer(id, game.Untold)
+	for _, d := range design.ForPlayer(id, game.Telling) {
+		if !slices.Contains(docs, d) {
+			docs = append(docs, d)
+		}
+	}
+	return docs
 }
 
 func joined(docs []campaign.Doc) string {

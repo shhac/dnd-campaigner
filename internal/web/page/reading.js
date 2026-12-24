@@ -30,6 +30,7 @@ const kinds = {
   move: { plate: true },
   dress: { plate: true },
   session: { plate: true },
+  prologue: { plate: true },
   exit: { plate: true },
 }
 export const kind = l => kinds[l.kind] || {}
@@ -87,7 +88,7 @@ function beside(order, who, other) {
   return rest
 }
 
-export const colour = id => world().people.get(id)?.colour || now.game.eyes.find(p => p.id === id)?.colour || now.game.style.paper
+export const colour = id => world().people.get(id)?.colour || now.live.eyes.find(p => p.id === id)?.colour || now.game.style.paper
 
 // ---- words ----
 

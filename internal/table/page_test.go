@@ -45,8 +45,10 @@ type pageLine struct {
 }
 
 type openPage struct {
-	Page  string
-	Eyes  []struct{ ID, Name string }
+	Page string
+	Live struct {
+		Eyes []struct{ ID, Name string }
+	}
 	Lines []pageLine
 }
 
@@ -120,7 +122,7 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 	_, revealed := look(t, page.URL()+"events?private=true")
 	seen := map[string]bool{}
 	pages, pictures := map[string]string{}, map[string]map[string]string{}
-	for _, eyes := range table.Eyes {
+	for _, eyes := range table.Live.Eyes {
 		given, through := look(t, page.URL()+"events?as="+eyes.ID)
 		for _, found := range marker.FindAllStringSubmatch(given, -1) {
 			seen[eyes.Name+" "+found[1]] = true
@@ -207,7 +209,7 @@ func TestThePageShowsNoMoreDuringPlay(t *testing.T) {
 	happened.Store(2)
 	_, table := look(t, page.URL()+"events")
 	var watchers []*watcher
-	for _, eyes := range table.Eyes {
+	for _, eyes := range table.Live.Eyes {
 		answer, err := http.Get(page.URL() + "events?as=" + eyes.ID)
 		if err != nil {
 			t.Fatal(err)
@@ -219,7 +221,7 @@ func TestThePageShowsNoMoreDuringPlay(t *testing.T) {
 		page.Recorded(all[happened.Add(1)-1])
 	}
 	for i, w := range watchers {
-		_, whole := look(t, page.URL()+"events?as="+table.Eyes[i].ID)
+		_, whole := look(t, page.URL()+"events?as="+table.Live.Eyes[i].ID)
 		for w.lines < len(whole.Lines) {
 			line, err := w.from.ReadString('\n')
 			if err != nil {
@@ -304,7 +306,7 @@ func TestThePageDoesNotGiveAwayWhoIsAround(t *testing.T) {
 	defer page.Close()
 	_, table := look(t, page.URL()+"events")
 	ids := map[string]string{}
-	for _, eyes := range table.Eyes {
+	for _, eyes := range table.Live.Eyes {
 		ids[eyes.Name] = eyes.ID
 	}
 	_, ossara := look(t, page.URL()+"events?as="+ids["Ossara"])
@@ -439,7 +441,7 @@ func TestAPictureShowsAsSoonAsAnyoneSpeaks(t *testing.T) {
 	}
 	defer page.Close()
 	_, table := look(t, page.URL()+"events")
-	_, through := look(t, page.URL()+"events?as="+table.Eyes[0].ID)
+	_, through := look(t, page.URL()+"events?as="+table.Live.Eyes[0].ID)
 	last := through.Lines[len(through.Lines)-1]
 	if last.Stage == nil || last.Stage.Picture == "" {
 		t.Error("the picture waited for the next narration")

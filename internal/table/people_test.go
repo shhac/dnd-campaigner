@@ -238,12 +238,12 @@ func TestThePagePlaysOnlyWhoeverItLooksThrough(t *testing.T) {
 	}
 	_, watching := look(t, page.URL()+"events")
 	ids := map[string]string{}
-	for _, eyes := range watching.Eyes {
+	for _, eyes := range watching.Live.Eyes {
 		ids[eyes.Name] = eyes.ID
 	}
 	sent, ossara := look(t, page.URL()+"events?as="+ids["Ossara"])
 	other, lasinne := look(t, page.URL()+"events?as="+ids["Lasinne"])
-	if !strings.Contains(sent, `"self"`) || strings.Contains(other, table.Campaign.ForPlayer("ossara")[2].Text[:200]) {
+	if !strings.Contains(sent, `"self"`) || strings.Contains(other, table.Campaign.ForPlayer("ossara", game.Untold)[2].Text[:200]) {
 		t.Error("a player's page has the wrong sheet")
 	}
 	move := func(from openPage, text string) int {

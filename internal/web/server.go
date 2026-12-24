@@ -86,6 +86,10 @@ func (s *Server) Thinking(who string) { s.pace.change(func() { s.pace.Thinking =
 // Hold waits until whoever is reading is ready for another turn.
 func (s *Server) Hold(ctx context.Context) error { return s.pace.hold(ctx, len(s.Events())) }
 
+// Choose waits until somebody has said how they want to play a new game, and has
+// the seat they asked for.
+func (s *Server) Choose(ctx context.Context) error { return s.pace.choose(ctx) }
+
 // Over says that no more is coming. The page stays, so it can be read to the end.
 func (s *Server) Over() {
 	s.pace.change(func() { s.pace.Over, s.pace.Thinking, s.pace.taking = true, "", taking{} })
@@ -102,6 +106,7 @@ func (s *Server) handler() http.Handler {
 	mux.HandleFunc("GET /place/{page}/{picture}", s.backdrop)
 	mux.HandleFunc("POST /read", s.reading)
 	mux.HandleFunc("POST /pace", s.pacing)
+	mux.HandleFunc("POST /begin", s.beginning)
 	mux.HandleFunc("POST /seat", s.seating)
 	mux.HandleFunc("POST /move", s.moving)
 	return s.guard(mux)

@@ -40,6 +40,19 @@ func (p *page) lastShown(among int) int {
 	return lines[n-1].seq
 }
 
+func (p *page) around() []string {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return p.view.around()
+}
+
+// past is how much of the prologue this page has been told of.
+func (p *page) past() game.Past {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return p.view.state.Past
+}
+
 func (p *page) thinker(id string) string {
 	p.mu.Lock()
 	defer p.mu.Unlock()

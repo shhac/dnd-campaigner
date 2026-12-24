@@ -85,7 +85,7 @@ func (s *Server) selfOf(id string) *self {
 			mine.Outfits = append(mine.Outfits, outfit(o))
 		}
 	}
-	docs := s.Campaign.ForPlayer(id)
+	docs := s.Campaign.ForPlayer(id, game.Replay(s.Events()).Past)
 	slices.Reverse(docs) // who they are matters before what everyone knows
 	for _, d := range docs {
 		mine.Pages = append(mine.Pages, sheet{titled(d), body(d.Text)})
@@ -97,6 +97,46 @@ func (s *Server) selfOf(id string) *self {
 func titled(d campaign.Doc) string {
 	heading, _, _ := strings.Cut(strings.TrimPrefix(d.Text, "# "), "\n")
 	return strings.TrimSpace(heading)
+}
+
+type beginRequest struct {
+	Page string `json:"page"`
+	Who  string `json:"who"` // nobody, to watch
+}
+
+// beginning is somebody saying how they want to play a new game.
+func (s *Server) beginning(w http.ResponseWriter, r *http.Request) {
+	var a beginRequest
+	if !s.asks(w, r, &a) {
+		return
+	}
+	seats, p, ok := s.playable(w, a.Page)
+	if !ok {
+		return
+	}
+	if now, _, _, _ := s.pace.now(); !now.Choosing {
+		http.Error(w, "The game has begun. You can still play somebody from here.", http.StatusConflict)
+		return
+	}
+	id, ok := s.whose(a.Who)
+	if a.Who != "" && !ok {
+		http.Error(w, "Nobody here goes by that.", http.StatusNotFound)
+		return
+	}
+	if ok {
+		if err := seats.Sit(id); err != nil {
+			refuse(w, err)
+			return
+		}
+	}
+	s.pace.change(func() {
+		s.pace.lead(p)
+		if ok {
+			s.pace.sat = with(s.pace.sat, id)
+		}
+		s.pace.Choosing = false
+	})
+	w.WriteHeader(http.StatusNoContent)
 }
 
 type seatRequest struct {
@@ -242,6 +282,7 @@ func refuse(w http.ResponseWriter, err error) {
 func (s *Server) seen(p *page, now live, t taking) live {
 	now.Thinking = p.thinker(now.Thinking)
 	now.Open = t.seats != nil && !now.Over
+	now.Eyes, now.Past = s.eyes(p), p.past()
 	now.Played = nil
 	for _, id := range t.sat {
 		now.Played = append(now.Played, s.look.handle(id))

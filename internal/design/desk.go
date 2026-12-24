@@ -4,6 +4,7 @@
 package design
 
 import (
+	"encoding/json"
 	"fmt"
 	"io/fs"
 	"os"
@@ -58,6 +59,15 @@ func newDesk(kind Kind, campaigns, id, draft string) (*desk, error) {
 // write saves one file of the draft. A Refusal says what is wrong with the
 // request, and any other error is a fault.
 func (d *desk) write(name, text string) error {
+	if strings.TrimSpace(text) == "" {
+		return seat.Refuse("there is nothing to write")
+	}
+	if name == settingsFile && d.kind == Campaign {
+		if !json.Valid([]byte(text)) {
+			return seat.Refuse("that isn't valid JSON")
+		}
+		return d.save(name, text)
+	}
 	if !filepath.IsLocal(name) || path.Clean(name) != name || path.Ext(name) != ".md" {
 		return seat.Refuse("%q should be a path inside the campaign that ends in .md, such as common/world.md", name)
 	}
@@ -65,15 +75,16 @@ func (d *desk) write(name, text string) error {
 	if !nested || !slices.Contains([]string{"common", "gm", "party", "cast"}, top) {
 		return seat.Refuse("%q should be inside common/, party/, cast/ or gm/, because the folder decides who reads it", name)
 	}
-	if strings.TrimSpace(text) == "" {
-		return seat.Refuse("there is nothing to write")
-	}
 	if d.kind == Character && !additions.MatchString(name) {
 		return seat.Refuse("a new character can only add their own folder in party/, or for someone outside the party, one page each in cast/ and gm/npcs/")
 	}
 	if _, err := os.Stat(filepath.Join(d.campaigns, d.id, filepath.FromSlash(name))); err == nil {
 		return seat.Refuse("%s already exists, and existing files aren't changed here", name)
 	}
+	return d.save(name, text)
+}
+
+func (d *desk) save(name, text string) error {
 	file := filepath.Join(d.draft, filepath.FromSlash(name))
 	if err := os.MkdirAll(filepath.Dir(file), 0o700); err != nil {
 		return err
@@ -82,12 +93,18 @@ func (d *desk) write(name, text string) error {
 }
 
 // files lists the draft.
-func (d *desk) files() ([]string, error) { return markdown(os.DirFS(d.draft)) }
+func (d *desk) files() ([]string, error) { return written(os.DirFS(d.draft)) }
 
-func markdown(root fs.FS) ([]string, error) {
+// settingsFile is the one file of a campaign that isn't prose.
+const settingsFile = "campaign.json"
+
+// legible is whether a designer reads and writes a file, unlike a picture.
+func legible(name string) bool { return path.Ext(name) == ".md" || name == settingsFile }
+
+func written(root fs.FS) ([]string, error) {
 	var found []string
 	err := fs.WalkDir(root, ".", func(p string, e fs.DirEntry, err error) error {
-		if err == nil && e.Type().IsRegular() && path.Ext(p) == ".md" {
+		if err == nil && e.Type().IsRegular() && legible(p) {
 			found = append(found, p)
 		}
 		return err

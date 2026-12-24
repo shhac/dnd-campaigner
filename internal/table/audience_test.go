@@ -18,10 +18,10 @@ import (
 
 var marker = regexp.MustCompile(`<<([^<>]+)>>`)
 
-// planted copies a real campaign with a marker naming each file inside it.
-func planted(t *testing.T) string {
+// plantedFiles copies a real campaign with a marker naming each file inside it.
+func plantedFiles(t *testing.T, id string) string {
 	t.Helper()
-	from, to := "../../campaigns/the-ember-tithe", filepath.Join(t.TempDir(), "the-ember-tithe")
+	from, to := "../../campaigns/"+id, filepath.Join(t.TempDir(), id)
 	if err := os.CopyFS(to, os.DirFS(from)); err != nil {
 		t.Fatal(err)
 	}
@@ -41,6 +41,14 @@ func planted(t *testing.T) string {
 	if err != nil {
 		t.Fatal(err)
 	}
+	return to
+}
+
+// planted is the campaign most of these tests play, with places and clothes that
+// only some may know of.
+func planted(t *testing.T) string {
+	t.Helper()
+	to := plantedFiles(t, "the-ember-tithe")
 	lights := map[string]string{"planted-square": `"day", "night"`, "planted-belfry": `"day", "night"`, "planted-attic": `"day"`}
 	for id, who := range map[string]string{"planted-square": everyoneHere, "planted-belfry": "GVTM", "planted-attic": "G"} {
 		dir := filepath.Join(to, "art", "places", id)

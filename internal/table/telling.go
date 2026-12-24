@@ -20,6 +20,7 @@ const (
 	castBriefing   = "It's your moment. The people around you know you as %q, unless you've told them a name. What do you do?"
 	castReminder   = "Nobody heard that: only your tools reach anyone. Use say or act, or pass."
 	gmReminder     = "The table is waiting. Text outside your tools reaches nobody. Settle anything still open, then hand_over to someone."
+	endingReminder = "The table is waiting. Text outside your tools reaches nobody. Play this part with narrate."
 	lastWord       = "This is the last scene of the session and it has run its length. Narrate one closing image, then use end_beat."
 	journalPrompt  = "The session is over. Write one journal entry, as your character would write it tonight, in the past tense: what mattered, what you think of the others now, and what you're keeping to yourself. It is private, and it is what you'll remember next time."
 	notePrompt     = "The session is over. Write one note to yourself for next time: where things stand, threads left open, what the people you play intend, and anything you promised or set up."
@@ -28,7 +29,7 @@ const (
 // playerContext is what one player's conversation starts from: the files their
 // character may read, who they have met, and what they witnessed.
 func (t *Table) playerContext(id string, upTo int) string {
-	return t.contextWith(id, t.Campaign.ForPlayer(id), upTo)
+	return t.contextWith(id, t.Campaign.ForPlayer(id, t.state().Past), upTo)
 }
 
 func (t *Table) contextWith(id string, docs []campaign.Doc, upTo int) string {
@@ -41,7 +42,7 @@ func (t *Table) contextWith(id string, docs []campaign.Doc, upTo int) string {
 
 func (t *Table) gmContext(upTo int) string {
 	events := t.Log.Events()[:upTo]
-	docs := t.Campaign.ForGM(game.Replay(events).Present(), t.Settings.Act)
+	docs := t.Campaign.ForGM(game.Replay(events).Present(), t.Settings.Act, t.state().Past)
 	index := campaign.Doc{Path: "Files you can open with read", Text: "- " + strings.Join(t.Campaign.GMFiles(t.Settings.Act), "\n- ")}
 	return t.context(game.GM, append(docs, index), events)
 }
@@ -85,6 +86,10 @@ func playerLabel(path string) string {
 	switch {
 	case strings.HasSuffix(path, "/sheet.md"):
 		return "your character sheet"
+	case strings.HasSuffix(path, "/prologue.md"):
+		return "who you are tonight"
+	case strings.HasSuffix(path, "/before.md"):
+		return "what happened to you before your story opens"
 	case path == "party/opening.md":
 		return "how your story opens"
 	case strings.HasPrefix(path, "cast/"):
@@ -185,6 +190,10 @@ func (t *Table) tell(to string, e game.Event) string {
 		return t.changed(to, e)
 	case game.Enter:
 		return entrance(to, e)
+	case game.Prologue:
+		if e.Closed {
+			return "[" + e.Text + "]"
+		}
 	case game.Exit:
 		if to == game.GM {
 			return "[" + who + " is out of play]"
@@ -252,7 +261,22 @@ func hidden(to string, e game.Event) string {
 // gmBriefing is what the GM needs to run the next moment.
 func (t *Table) gmBriefing(last bool) string {
 	s := t.state()
-	lines := []string{"[The table]", fmt.Sprintf("Scene %d of %d this session.", s.Beats+1, t.Settings.Beats)}
+	lines := append([]string{"[The table]", fmt.Sprintf("Scene %d of %d this session.", s.Beats+1, t.Settings.Beats)}, t.standing(s)...)
+	switch {
+	case last:
+		lines = append(lines, "This scene has run long. Bring it to a close this turn with end_beat.")
+	case s.Beats+1 >= t.Settings.Beats:
+		lines = append(lines, "This is the last scene of the session. Build it to a resting place, or a question worth coming back for.")
+	}
+	return strings.Join(lines, "\n")
+}
+
+// standing is who is where, and what is waiting on the GM.
+func (t *Table) standing(s game.State) []string {
+	var lines []string
+	if sat := t.sitting(s.Present()); len(sat) > 0 {
+		lines = append(lines, "Played by a person, who is waiting while others talk: "+strings.Join(t.names(sat), ", ")+".")
+	}
 	for _, place := range places(s) {
 		lines = append(lines, fmt.Sprintf("At %q: %s.%s", place, strings.Join(t.names(s.At(place)), ", "), t.scenery(s, place)))
 	}
@@ -278,13 +302,7 @@ func (t *Table) gmBriefing(last bool) string {
 	for _, a := range s.Pending {
 		lines = append(lines, fmt.Sprintf("Waiting for you to settle: %s, %s", t.name(a.Actor), a.Trying()))
 	}
-	switch {
-	case last:
-		lines = append(lines, "This scene has run long. Bring it to a close this turn with end_beat.")
-	case s.Beats+1 >= t.Settings.Beats:
-		lines = append(lines, "This is the last scene of the session. Build it to a resting place, or a question worth coming back for.")
-	}
-	return strings.Join(lines, "\n")
+	return lines
 }
 
 // occupied is everywhere that anyone is, the party's places first.

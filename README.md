@@ -30,6 +30,8 @@ bin/campaigner continue the-ember-tithe-2026-12-23-2
 
 With `--web`, the program prints an address to open on this computer. Without it, the game is printed in the terminal instead.
 
+A new game starts by asking how you want to play: watch everyone, or be one of the characters there at the start. You can change it whenever you like. Some campaigns open with a short scene that only one character was there for. You're shown it if you're watching or playing them, and it's left out if you're somebody else, who wouldn't know.
+
 The game waits for you: while you read one turn, the next is being prepared, and nothing goes further until you get there. Closing the page holds the game too.
 
 | To | Do |
@@ -59,7 +61,7 @@ bin/campaigner extras keep the-rot-beneath 1766530000   # move one into the camp
 
 ### Playing a character
 
-Everything here is in the menu that opens when you press a character, while a game is being played with `--web`. Nothing needs deciding before you start.
+Choose somebody when the game starts, or change your mind later: the cog, then **How you're playing**, or the menu that opens when you press a character. It needs a game being played with `--web`.
 
 | To | Do |
 |---|---|

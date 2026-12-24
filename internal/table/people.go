@@ -176,6 +176,11 @@ func (t *Table) seated(id string) bool {
 	return t.played.seated[id]
 }
 
+// sitting is which of these characters people are playing.
+func (t *Table) sitting(ids []string) []string {
+	return slices.DeleteFunc(slices.Clone(ids), func(id string) bool { return !t.seated(id) })
+}
+
 // stir records what a character has been nudged with, for them alone.
 func (t *Table) stir(id string) error {
 	t.mu.Lock()

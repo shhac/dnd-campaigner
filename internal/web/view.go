@@ -81,11 +81,13 @@ type Stage struct {
 // outside this run, because the log's own name for someone can be a name nobody
 // has learnt.
 type Person struct {
-	ID      string   `json:"id"`
-	Name    string   `json:"name"`
-	Party   bool     `json:"party,omitempty"`
-	Colour  string   `json:"colour"`
-	Looks   string   `json:"looks,omitempty"`
+	ID     string `json:"id"`
+	Name   string `json:"name"`
+	Party  bool   `json:"party,omitempty"`
+	Colour string `json:"colour"`
+	Looks  string `json:"looks,omitempty"`
+	// Line says who they are, for somebody choosing whom to play.
+	Line    string   `json:"line,omitempty"`
 	Numbers *Numbers `json:"numbers,omitempty"`
 	// Head is where the head is in their picture, if they have one.
 	Head *Head `json:"head,omitempty"`
@@ -179,6 +181,8 @@ func (v *view) shows(e game.Event) bool {
 		return !slices.ContainsFunc(e.Who, v.unmet)
 	case game.Beat:
 		return v.everyone()
+	case game.Prologue:
+		return e.Closed
 	case game.Prompt, game.Inner, game.Journal, game.Nudge:
 		return v.secrets()
 	case game.Ruling, game.Note, game.Enter, game.Exit:
@@ -340,7 +344,7 @@ func (v *view) notice(e game.Event, shown bool) {
 	if shown {
 		v.sight(e)
 	}
-	moved := (e.Kind == game.Move || e.Kind == game.Arrival) && slices.Contains(e.Who, v.As)
+	moved := (e.Kind == game.Move || e.Kind == game.Arrival || e.Kind == game.Prologue) && slices.Contains(e.Who, v.As)
 	switch {
 	case v.everyone():
 		if shown {
@@ -461,9 +465,26 @@ func (v *view) thinker(id string) string {
 	return game.GM
 }
 
+// around is who in the party this viewer could choose to be. Somebody looking
+// through a character's eyes is offered only people that character has met, so
+// that nobody's arrival is given away.
+func (v *view) around() []string {
+	present := v.state.Present()
+	if len(present) == 0 { // a new game, about to begin
+		present = v.campaign.Starting
+	}
+	if v.everyone() {
+		return present
+	}
+	return slices.DeleteFunc(slices.Clone(present), func(id string) bool { return id != v.As && !v.knows(id) })
+}
+
 // met is whose pictures show the person a handle means, if this viewer has met
-// them. Only then may they have one.
+// them. Only then may they have one, unless they are choosing whom to play.
 func (v *view) met(handle, look string) (string, bool) {
+	if i := slices.IndexFunc(v.around(), func(id string) bool { return v.look.handle(id) == handle }); i >= 0 && look == art.Usual && v.everyone() {
+		return v.around()[i], true
+	}
 	i := slices.IndexFunc(v.people, func(k known) bool { return v.look.handle(k.id) == handle })
 	if i < 0 || !slices.Contains(v.people[i].worn, look) {
 		return "", false

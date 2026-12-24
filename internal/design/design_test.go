@@ -101,6 +101,10 @@ func TestACampaignIsSavedOnlyOnceCheckedReadAndAgreed(t *testing.T) {
 		for _, name := range campaignFiles {
 			use("write", m{"file": name, "text": "# The Inn\n\nText of " + name})
 		}
+		if broken := use("write", m{"file": "campaign.json", "text": "{cover"}); !strings.Contains(broken, "valid JSON") {
+			t.Errorf("broken settings got %q", broken)
+		}
+		use("write", m{"file": "campaign.json", "text": `{"cover": {"text": "It never stops raining."}}`})
 		first = use("done", m{"summary": "An inn."})
 		second = use("done", m{"summary": "An inn."})
 		return "Goodbye."
@@ -230,7 +234,7 @@ func TestADesignStaysInItsPlace(t *testing.T) {
 	}
 	for _, name := range []string{
 		"../escape.md", "/etc/x.md", "party/bo/../lasinne/sheet.md", "party/lasinne/sheet.md", "gm/npcs/ayantu.md",
-		"common/world.md", "gm/overview.md", "party/bo/notes.md", "gm/npcs/bo.txt", "",
+		"common/world.md", "gm/overview.md", "party/bo/notes.md", "gm/npcs/bo.txt", "campaign.json", "",
 	} {
 		if err := d.write(name, "x"); err == nil {
 			t.Errorf("wrote %q", name)

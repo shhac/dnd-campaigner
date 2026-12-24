@@ -88,6 +88,9 @@ func (s *Screen) wipe() {
 	s.status = false
 }
 
+// Cover prints what anyone has to know about the world before the story begins.
+func (s *Screen) Cover(text string) { s.block("", dim, text) }
+
 // Meet takes note of an event without printing it: who is around, and what they
 // are called.
 func (s *Screen) Meet(e game.Event) {
@@ -120,6 +123,10 @@ func (s *Screen) Event(e game.Event) {
 		s.session(e)
 	case game.Beat:
 		s.beat(e)
+	case game.Prologue:
+		if e.Closed {
+			s.rule(e.Text)
+		}
 	case game.Narration:
 		s.block(s.route(e, ""), "", e.Text)
 	case game.Speech:

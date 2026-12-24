@@ -33,7 +33,7 @@ func TestClothesChangedOutOfSightShowWhenTheyMeetAgain(t *testing.T) {
 		}
 		t.Cleanup(func() { page.Close() })
 		_, table := look(t, page.URL()+"events")
-		for _, eyes := range table.Eyes {
+		for _, eyes := range table.Live.Eyes {
 			switch eyes.Name {
 			case "Ossara":
 				_, ossaras = look(t, page.URL()+"events?as="+eyes.ID)

@@ -25,7 +25,7 @@ let drawn = '' // what is on show, so that it's built only when that changes
 let post = async () => ({ ok: false, says: '' })
 
 const box = $('#hand')
-const person = id => now.game.eyes.find(p => p.id === id)
+const person = id => now.live.eyes.find(p => p.id === id)
 const whose = () => person(nudged || now.game.as)
 const way = () => (nudged ? 'nudge' : now.live.yours === 'journal' ? 'journal' : draft.way)
 

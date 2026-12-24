@@ -243,6 +243,9 @@ func (t *Table) samePlace(name string) string {
 
 func (t *Table) arrive(_ *turn, a arriveArgs) (string, error) {
 	s := t.state()
+	if s.Past == game.Telling {
+		return "", seat.Refuse("Nobody else in the party is in the prologue.")
+	}
 	c, ok := t.Campaign.Resolve(a.Who)
 	if !ok || slices.Contains(s.Present(), c.ID) || strings.TrimSpace(a.Place) == "" {
 		return "", seat.Refuse("Name a party member who isn't in the game yet, and a place.")
@@ -253,7 +256,7 @@ func (t *Table) arrive(_ *turn, a arriveArgs) (string, error) {
 		return "", err
 	}
 	var sheets []string
-	for _, d := range t.Campaign.CharacterForGM(c.ID) {
+	for _, d := range t.Campaign.CharacterForGM(c.ID, t.state().Past) {
 		sheets = append(sheets, t.document(game.GM, d))
 	}
 	return c.Name + " is in the game. Narrate their arrival.\n\n" + strings.Join(sheets, "\n\n"), nil
@@ -262,6 +265,9 @@ func (t *Table) arrive(_ *turn, a arriveArgs) (string, error) {
 func (t *Table) endBeat(_ *turn, a struct {
 	Summary string `json:"summary"`
 }) (string, error) {
+	if t.state().Past == game.Telling {
+		return "", movesByItself
+	}
 	if t.rounds == 0 {
 		return "", seat.Refuse("Nobody has played in this scene yet. Hand over first.")
 	}
@@ -287,6 +293,9 @@ func (t *Table) nothingPending() error {
 }
 
 func (t *Table) handOver(now *turn, a handOverArgs) (string, error) {
+	if now.ending {
+		return "", seat.Refuse("This is how it ends, so nobody answers. End your turn here.")
+	}
 	if err := t.nothingPending(); err != nil {
 		return "", err
 	}

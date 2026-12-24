@@ -33,6 +33,7 @@ Paths are inside the campaign's folder. Templates are in `campaign-templates/`.
 |---|---|
 | `common/world.md` | `world.md` |
 | `party/opening.md` | `party-opening.md` |
+| `campaign.json`: `cover` | see *The start screen* below |
 | `gm/overview.md`, `gm/opening.md`, `gm/style.md` | `overview.md`, `gm-opening.md`, `style.md` |
 | `gm/story-arcs/UNLOCK.md`, `act-1.md` to `act-3.md` | `unlock.md`, `act.md` |
 | `cast/`: the two or three people met first, each as they know themselves | `cast.md` |
@@ -47,6 +48,19 @@ Paths are inside the campaign's folder. Templates are in `campaign-templates/`.
 Leave out sections that have nothing to say. Give the opening a reason for the characters to disagree, not only a reason to cooperate.
 
 Whoever plays or watches has read none of this, and decides in the first five minutes whether to stay. So the first beat in `act-1-beats.md` needs, before any errand, sum or history: two people who plainly matter to each other, something one of them wants badly, and something the audience knows that somebody at the table doesn't. Have it said aloud what a person stands to lose.
+
+### The start screen
+
+Before anybody is anyone, they choose whether to watch or whom to play. `cover` in `campaign.json` is what they read:
+
+```json
+{"cover": {"text": "...", "lines": {"character-folder": "..."}}}
+```
+
+- `text`: two to four plain sentences on what they must know to follow the first scene. Whoever watches is never shown `common/world.md`, so if everything turns on something the whole city takes for granted, such as what mustn't be said aloud, it goes here. No history, and no more than two names.
+- `lines`: leave this out until there are characters. Then, one short sentence for each one there at the start, saying who they are to the others. It's read by people choosing somebody else, so leave out anything the others don't know.
+
+If the story turns on something that has already happened to one character, a watcher needs to see it rather than be told. Suggest a prologue to them, to add once that character is written: `campaigns/README.md` says how one is made.
 
 Put a secret in the latest act that needs it. The GM isn't given an act until the game reaches it, so a twist written into `overview.md` or act 1 is a twist the GM can let slip.
 

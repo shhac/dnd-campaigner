@@ -127,7 +127,7 @@ func (d *designer) tools() []seat.Tool {
 		seat.NewTool("read", "Read one file.",
 			seat.Object(seat.Text("file", "A path from list, such as guides/campaign.md.")), guard(d, d.read)),
 		seat.NewTool("write", "Save a file of the draft, replacing it if it is already there.",
-			seat.Object(seat.Text("file", "Its path inside the campaign, such as common/world.md."), seat.Text("text", "The whole file, in Markdown.")),
+			seat.Object(seat.Text("file", "Its path inside the campaign, such as common/world.md."), seat.Text("text", "The whole file, in Markdown unless it is campaign.json.")),
 			guard(d, func(_ context.Context, a writeArgs) (string, error) {
 				if err := d.desk.write(a.File, a.Text); err != nil {
 					return "", err
@@ -192,7 +192,7 @@ func (d *designer) list(_ context.Context, a folderArgs) (string, error) {
 	if err != nil {
 		return "", seat.Refuse("There is no folder called %s.", a.Folder)
 	}
-	files, err := markdown(folder)
+	files, err := written(folder)
 	if err != nil {
 		return "", seat.Refuse("There is no folder called %s.", a.Folder)
 	}
@@ -208,7 +208,7 @@ func (d *designer) read(_ context.Context, a fileArgs) (string, error) {
 		return "", err
 	}
 	text, err := fs.ReadFile(root, name)
-	if err != nil || path.Ext(name) != ".md" {
+	if err != nil || !legible(name) {
 		return "", seat.Refuse("There is no file called %s.", a.File)
 	}
 	return string(text), nil

@@ -130,7 +130,7 @@ func TestANameIsKnownOnlyToThoseToldIt(t *testing.T) {
 	}
 	_, everyone := look(t, page.URL()+"events")
 	want := map[string]string{"Verdakho": name, "Ossara": "the innkeeper"}
-	for _, eyes := range everyone.Eyes {
+	for _, eyes := range everyone.Live.Eyes {
 		if w := want[eyes.Name]; w != "" && called(eyes.ID) != w {
 			t.Errorf("on %s's page the innkeeper is %q, not %q", eyes.Name, called(eyes.ID), w)
 		}
@@ -138,7 +138,7 @@ func TestANameIsKnownOnlyToThoseToldIt(t *testing.T) {
 	if called("") != name {
 		t.Errorf("the whole table's page has %q, though one of them knows better", called(""))
 	}
-	for _, eyes := range everyone.Eyes {
+	for _, eyes := range everyone.Live.Eyes {
 		if given, _ := look(t, page.URL()+"events?as="+eyes.ID); eyes.Name == "Ossara" && strings.Contains(given, name) {
 			t.Error("Ossara's page has the name in it")
 		}

@@ -86,6 +86,7 @@ type Table struct {
 type turn struct {
 	who     string
 	closing bool // the session is over: only private records are open
+	ending  bool // the last words of a prologue, which nobody answers
 
 	acted     bool
 	said, did int
@@ -130,6 +131,12 @@ func (t *Table) Play(ctx context.Context) error {
 	if err := t.begin(); err != nil {
 		return err
 	}
+	if err := t.prologue(ctx); err != nil {
+		return err
+	}
+	if err := t.arrival(); err != nil {
+		return err
+	}
 	if err := t.sit(); err != nil {
 		return err
 	}
@@ -164,12 +171,16 @@ func (t *Table) begin() error {
 	if len(present) == 0 {
 		return fmt.Errorf("%s has nobody to play. Add someone with: campaigner new character %s", t.Campaign.Title, t.Campaign.ID)
 	}
-	if _, err := t.Log.Record(game.Event{Kind: game.Session, Who: present, SeenBy: withGM(present)}); err != nil {
-		return err
-	}
-	if len(s.Places) > 0 {
+	_, err := t.Log.Record(game.Event{Kind: game.Session, Who: present, SeenBy: withGM(present)})
+	return err
+}
+
+// arrival puts the party where the story opens, unless it has already begun.
+func (t *Table) arrival() error {
+	if t.state().Begun {
 		return nil
 	}
+	present := t.Campaign.Starting
 	_, err := t.Log.Record(game.Event{Kind: game.Arrival, Who: present, Place: game.OpeningPlace, SeenBy: withGM(present)})
 	return err
 }
@@ -348,7 +359,7 @@ func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*tur
 // fulfilled is whether a turn did what it was for: any act from a player, and a
 // hand-over from the GM unless there is nothing left to hand over.
 func (t *Table) fulfilled(n *turn) bool {
-	if n.who == game.GM && !n.closing {
+	if n.who == game.GM && !n.closing && !n.ending {
 		return len(n.handed) > 0 || t.finished()
 	}
 	return n.acted

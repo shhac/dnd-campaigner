@@ -14,9 +14,12 @@ The folder decides, and nothing else does. A file outside `common/`, `party/` an
 | `party/opening.md` | the players of whoever is there at the start, and the GM. Someone who joins later learns it from the others |
 | `party/{character}/appearance.md` | every player and the GM |
 | `party/{character}/sheet.md` | that character's player and the GM |
+| `party/{character}/prologue.md` | that character's player, in place of their sheet and `party/opening.md`, while a prologue is played. And the GM |
+| `party/{character}/before.md` | that character's player and the GM, in a game that left the prologue out |
 | `party/{character}/gm.md` | the GM |
 | `cast/{name}.md` | whoever plays that person, and the GM |
-| `gm/**` | the GM |
+| `gm/**` | the GM. `gm/prologue.md` only while it's played, a part at a time |
+| `campaign.json`: `cover` | anyone choosing how to play, before they're anybody |
 | `gm/story-arcs/act-N.md` | the GM, up to the act the game is set to with `--act` |
 
 A player only ever sees those files and what happens in front of them. So a sheet is written from inside the character's head. It holds their secrets and their mistaken beliefs, never the truth behind them, and never a list of what they don't know. The same goes for a page in `cast/`, because each of those people has a sealed session too.
@@ -25,7 +28,7 @@ A player only ever sees those files and what happens in front of them. So a shee
 
 | Path | Holds |
 |---|---|
-| `campaign.json` | who is in the party at the start, if not everyone |
+| `campaign.json` | who is in the party at the start, if not everyone. `cover` is the start screen: `text`, a few sentences on what anyone must know to follow the first scene, and `lines`, one for each character there at the start, as the others would introduce them. `prologue` is below |
 | `common/world.md` | what anyone living there knows |
 | `party/opening.md` | the starting party's situation as play begins |
 | `gm/overview.md` | pitch, factions, threat, shape |
@@ -43,6 +46,14 @@ A player only ever sees those files and what happens in front of them. So a shee
 | `art/style.txt` | how the campaign's people are drawn, for drawing more of them during play. Optional |
 | `art/places/{place}/` | pictures of a place, one for each light it's seen in, such as `day.webp` and `night.webp`. `place.json` says what a Game Master would call it, and which light is usual. Optional |
 | `reference.webp`, beside a person's `usual/` and in each place's folder | the drawing every other picture of them was made from, untouched. New moods, lights and looks start from it, and it's never shown in play |
+
+### A prologue
+
+Some campaigns turn on something that has already happened to one character. If a watcher would have to be told about it, play it. In `campaign.json`, `prologue` has `who` it happened to, the `place`, its `light`, and what the story says `then`, such as "Two weeks later". Nobody else at the table ever hears that there was one. It's played for whoever watches everyone or plays that character, and left out for anyone playing somebody else.
+
+- `gm/prologue.md` says how to run it, then has a `##` heading for each part. The program gives the GM a part a turn, and the character answers before the next. So what has to happen does, whatever they do, and the last part is only the GM's. Three or four short parts are enough. Say what's settled, leave the rest to them, and have `gm/opening.md` bring back what they did.
+- `party/{character}/prologue.md` is who they were then. They don't have their sheet yet, because it knows how this ends.
+- `party/{character}/before.md` is how it went when it wasn't played. Their sheet must be true either way, so anything they could have done differently goes here.
 
 Pictures show only what the party could see for themselves, and are never shared between campaigns.
 

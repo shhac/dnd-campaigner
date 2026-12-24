@@ -10,6 +10,7 @@ import { controls, menu, toggle } from './options.js'
 import { sound, play, mute, turn, wake } from './sound.js'
 import { music, score, feeling, hush, turnMusic } from './music.js'
 import { hand, nudge, drop, take } from './hand.js'
+import { start, ask, refused } from './start.js'
 
 const typefaces = {
   poster: '"Barlow Condensed","Arial Narrow",sans-serif',
@@ -36,6 +37,7 @@ function carryOn() {
   clearTimeout(timer)
   drawThinking()
   hand()
+  start()
   status()
   light(!now.live.paused && !now.lost && !document.hidden && !(now.live.over && finished()))
   if (now.live.paused || now.speed === 'wait' || now.lost || finished() || document.hidden) return
@@ -81,6 +83,19 @@ async function rise(id) {
   const answer = await post('seat', { who: id, do: 'rise' })
   if (!answer.ok) return tell(answer.says)
   localStorage.playing = sessionStorage.playing = ''
+}
+
+// begin is how they want to play: as somebody, or as nobody, to watch. It can
+// change at any time once the game is on.
+async function begin(id) {
+  if (now.live.choosing) {
+    const answer = await post('begin', { who: id })
+    if (!answer.ok) return refused(answer.says)
+  } else if (playing() && id !== now.game.as) await rise(now.game.as)
+  ask(false)
+  if (id) return sit(id)
+  localStorage.playing = sessionStorage.playing = ''
+  if (now.game.as) open('')
 }
 
 async function raise() {
@@ -173,12 +188,15 @@ function open(as, secrets) {
     play(current())
   })
   opened.addEventListener('live', e => {
-    const { paused } = now.live
+    const { paused, past, open: seats } = now.live
     now.live = JSON.parse(e.data)
+    if (now.game.as && past !== now.live.past) return open(now.game.as, now.game.private) // their own pages say more now
+    if (seats !== now.live.open) controls()
     if (paused !== now.live.paused) return carryOn()
     where()
     drawThinking()
     hand()
+    start()
     status()
   })
   opened.onerror = () => {
@@ -209,6 +227,7 @@ function dress() {
 
 function close() {
   drop()
+  ask(false)
   document.querySelectorAll('.side.open,#choices.open').forEach(x => x.classList.remove('open'))
   toggle(false)
 }
@@ -231,6 +250,8 @@ function jump(line) {
 
 function pressed(b) {
   if (b.classList.contains('x')) return close()
+  if ('play' in b.dataset) return begin(b.dataset.play)
+  if (b.id === 'how') { toggle(false); return ask(true) }
   if (b.classList.contains('who') || b.classList.contains('card')) return choices(b.dataset.id, b)
   if (b.dataset.sheet) return sheet(b.dataset.sheet)
   if ('eyes' in b.dataset) { sessionStorage.playing = b.dataset.eyes; return open(b.dataset.eyes, false) }
@@ -272,7 +293,7 @@ $('#options').addEventListener('change', e => e.target.id === 'volume' && play({
 for (const touch of ['pointerdown', 'keydown']) addEventListener(touch, () => wake()?.then(status), { capture: true })
 addEventListener('keydown', e => {
   if (e.key === 'Escape') return close()
-  if (!now.game || e.target.matches('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return
+  if (!now.game || now.live.choosing || e.target.matches('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return
   if (e.key === 'ArrowRight') pressOn()
   else if (e.key === 'ArrowLeft') pressed($('#back'))
   else if (e.key === 'm' || e.key === 'M') silence(sound.on)

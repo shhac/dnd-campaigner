@@ -14,6 +14,8 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
 // Doc is one file of a campaign, with its path relative to the campaign folder.
@@ -36,12 +38,25 @@ type Campaign struct {
 	Party     []Character
 	Starting  []string
 	Cast      []Person
+	Prologue  *Prologue // nil if the campaign has none
+	Cover     Cover
 
 	docs []Doc
 }
 
+// Cover is what somebody choosing how to play is shown, before they are anybody.
+// It gives nothing away.
+type Cover struct {
+	// Text is what anyone has to know about the world to follow the first scene.
+	Text string `json:"text"`
+	// Lines say who each character is to the others, by their folder's name.
+	Lines map[string]string `json:"lines"`
+}
+
 type settings struct {
-	StartingParty []string `json:"starting_party"`
+	StartingParty []string  `json:"starting_party"`
+	Prologue      *Prologue `json:"prologue"`
+	Cover         Cover     `json:"cover"`
 }
 
 // Load reads the whole campaign once, so nothing written to the folder during a
@@ -60,9 +75,17 @@ func Load(dir string) (*Campaign, error) {
 	if c.Party, err = c.party(); err != nil {
 		return nil, err
 	}
-	if c.Starting, err = c.starting(dir); err != nil {
+	chosen, err := readSettings(dir)
+	if err != nil {
 		return nil, err
 	}
+	if c.Starting, err = c.starting(chosen); err != nil {
+		return nil, err
+	}
+	if c.Prologue, err = c.prologue(chosen.Prologue); err != nil {
+		return nil, err
+	}
+	c.Cover = chosen.Cover
 	c.Cast = c.people()
 	return c, nil
 }
@@ -109,21 +132,25 @@ func (c *Campaign) party() ([]Character, error) {
 	return party, nil
 }
 
-func (c *Campaign) starting(dir string) ([]string, error) {
+func readSettings(dir string) (settings, error) {
+	var s settings
+	raw, err := os.ReadFile(filepath.Join(dir, "campaign.json"))
+	if errors.Is(err, fs.ErrNotExist) {
+		return s, nil
+	}
+	if err != nil {
+		return s, err
+	}
+	if err := json.Unmarshal(raw, &s); err != nil {
+		return s, fmt.Errorf("campaign.json: %w", err)
+	}
+	return s, nil
+}
+
+func (c *Campaign) starting(s settings) ([]string, error) {
 	everyone := make([]string, 0, len(c.Party))
 	for _, m := range c.Party {
 		everyone = append(everyone, m.ID)
-	}
-	raw, err := os.ReadFile(filepath.Join(dir, "campaign.json"))
-	if errors.Is(err, fs.ErrNotExist) {
-		return everyone, nil
-	}
-	if err != nil {
-		return nil, err
-	}
-	var s settings
-	if err := json.Unmarshal(raw, &s); err != nil {
-		return nil, fmt.Errorf("campaign.json: %w", err)
 	}
 	for _, id := range s.StartingParty {
 		if !slices.Contains(everyone, id) {
@@ -192,16 +219,21 @@ func (m Character) Mentioned(text string) bool {
 // ForPlayer is everything in the campaign one character's player may read: the
 // common files, their own sheet, and how the story opens if they are there when
 // it does. What others look like comes separately, because it depends on who has
-// been met.
-func (c *Campaign) ForPlayer(id string) []Doc {
+// been met. During the prologue their sheet and the opening would tell them what
+// is about to happen, so they have who they were then.
+func (c *Campaign) ForPlayer(id string, past game.Past) []Doc {
 	m, ok := c.Character(id)
 	if !ok {
 		return nil
 	}
-	if !slices.Contains(c.Starting, id) {
-		return append(c.Common(), m.sheet)
+	if c.inPrologue(id, past) {
+		return append(c.Common(), c.Prologue.mine)
 	}
-	return append(c.ForParty(), m.sheet)
+	docs := c.Common()
+	if slices.Contains(c.Starting, id) {
+		docs = c.ForParty()
+	}
+	return append(append(docs, c.earlier(id, past)...), m.sheet)
 }
 
 // ForParty is what everyone there at the start may read: what anyone knows, and their
@@ -224,26 +256,32 @@ func (c *Campaign) Appearance(id string) Doc {
 }
 
 // ForGM is what the Game Master always has to hand for this party.
-func (c *Campaign) ForGM(present []string, act int) []Doc {
+func (c *Campaign) ForGM(present []string, act int, past game.Past) []Doc {
 	docs := c.ForParty()
 	for _, p := range []string{"gm/overview.md", "gm/opening.md", "gm/style.md", "gm/story-arcs/UNLOCK.md", fmt.Sprintf("gm/story-arcs/act-%d.md", act)} {
 		if d, ok := c.doc(p); ok {
 			docs = append(docs, d)
 		}
 	}
+	if past == game.Telling && c.Prologue != nil {
+		docs = append(docs, c.Prologue.about)
+	}
 	for _, id := range present {
-		docs = append(docs, c.CharacterForGM(id)...)
+		docs = append(docs, c.CharacterForGM(id, past)...)
 	}
 	return docs
 }
 
 // CharacterForGM is what the Game Master is given about one character.
-func (c *Campaign) CharacterForGM(id string) []Doc {
+func (c *Campaign) CharacterForGM(id string, past game.Past) []Doc {
 	m, ok := c.Character(id)
 	if !ok {
 		return nil
 	}
-	docs := []Doc{m.sheet, m.appearance}
+	docs := append([]Doc{m.sheet, m.appearance}, c.earlier(id, past)...)
+	if c.inPrologue(id, past) {
+		docs = append(docs, c.Prologue.mine)
+	}
 	if m.notes.Text != "" {
 		docs = append(docs, m.notes)
 	}
@@ -260,6 +298,9 @@ func (c *Campaign) GMFiles(act int) []string {
 			if n, _ := strconv.Atoi(m[1]); n > act {
 				continue
 			}
+		}
+		if c.ofPrologue(d.Path) {
+			continue
 		}
 		files = append(files, d.Path)
 	}

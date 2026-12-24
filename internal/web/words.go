@@ -40,6 +40,9 @@ func (v *view) word(e game.Event, line *Line) {
 			line.How = "The session ends"
 		}
 		return
+	case game.Prologue:
+		line.From, line.FromName, line.How, line.Text = "", "", e.Text, nil
+		return
 	case game.Beat:
 		if !v.Private {
 			line.Text = nil

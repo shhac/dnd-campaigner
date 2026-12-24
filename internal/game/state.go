@@ -11,6 +11,9 @@ type State struct {
 	Sessions int
 	Open     bool // a session is under way
 	Beats    int  // beats closed this session
+	Begun    bool // the story has reached its opening
+	Past     Past
+	Parts    int // how much of the prologue is done
 	// Cast is everyone outside the party who has a player of their own just now.
 	Cast map[string]Role
 	// Faces are the extras that people outside the party look like, whether or
@@ -25,6 +28,15 @@ type State struct {
 	// Pending are attempts the GM hasn't settled, oldest first.
 	Pending []Event
 }
+
+// Past is whether a game has had its campaign's prologue.
+type Past int
+
+const (
+	Untold  Past = iota // it hasn't, and won't once it has begun
+	Telling             // it is being played
+	Told
+)
 
 // Look is the picture chosen for a place, and its light if that is its own: a
 // cellar's darkness has nothing to do with the hour.
@@ -67,7 +79,12 @@ func (s *State) Apply(e Event) {
 		}
 		s.Sessions++
 		s.Beats = 0
+	case Prologue:
+		s.prologue(e)
+	case Part:
+		s.Parts++
 	case Arrival, Move:
+		s.Begun = s.Begun || e.Kind == Arrival
 		for _, id := range e.Who {
 			s.put(id, e.Place)
 		}
@@ -96,6 +113,20 @@ func (s *State) Apply(e Event) {
 		s.Pending = append(s.Pending, e)
 	case Ruling:
 		s.Pending = slices.DeleteFunc(s.Pending, func(a Event) bool { return a.Seq == e.Settle })
+	}
+}
+
+// prologue begins with one character somewhere, and leaves nobody about when it
+// ends, because the story goes on another day.
+func (s *State) prologue(e Event) {
+	if e.Closed {
+		s.Past, s.Light, s.Pending = Told, "", nil
+		clear(s.Cast)
+		return
+	}
+	s.Past, s.Light = Telling, e.Light
+	for _, id := range e.Who {
+		s.put(id, e.Place)
 	}
 }
 

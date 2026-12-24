@@ -251,6 +251,9 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 	}
 	ctx := cmd.Context()
 	if !c.view.inBrowser() {
+		if text := design.Cover.Text; text != "" && len(log.Events()) == 0 {
+			play.Cover(text)
+		}
 		return stopped(table.New(config).Play(ctx), g)
 	}
 	page, closePage, err := openPage(cmd, web.Config{Campaign: design, Events: log.Events, Private: c.reveal}, c.view)
@@ -270,7 +273,13 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 	}
 	at := table.New(config)
 	page.Seat(at)
-	err = at.Play(ctx)
+	if len(log.Events()) == 0 {
+		config.Status("Waiting to be told, in the browser, how you want to play")
+		err = page.Choose(ctx)
+	}
+	if err == nil {
+		err = at.Play(ctx)
+	}
 	page.Over()
 	if err == nil {
 		fmt.Println("\nThe session is over. The page stays open until you press Ctrl-C.")

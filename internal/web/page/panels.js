@@ -14,7 +14,7 @@ const top = title => el('header', {}, el('h2', {}, title), label(el('button', { 
 export function where() {
   const { place } = world().stage, { title, as } = now.game
   $('#spot').textContent = place ? place[0].toUpperCase() + place.slice(1) : title
-  const eyes = now.game.eyes.find(p => p.id === as), back = $('#eyes')
+  const eyes = now.live.eyes.find(p => p.id === as), back = $('#eyes')
   back.hidden = !eyes
   if (!eyes) return
   back.style.setProperty('--c', eyes.colour)
@@ -36,7 +36,7 @@ export function where() {
 export function party(l) {
   const { people, order } = world(), box = $('#party')
   const here = order.map(id => people.get(id)).filter(p => p?.party)
-  const away = now.game.eyes.map(p => people.get(p.id)).filter(p => p && !order.includes(p.id))
+  const away = now.live.eyes.map(p => people.get(p.id)).filter(p => p && !order.includes(p.id))
   box.classList.toggle('many', here.length + away.length > 5)
   box.replaceChildren(...here.map(p => present(p, l)), ...away.map(p => card(p, 'away', '???')))
 }
@@ -58,6 +58,8 @@ function message() {
   if (lost) return 'The game isn’t answering. It may have been stopped in the terminal.'
   if (live.paused) return live.over ? '' : 'Paused. The table waits for you.'
   if (live.over && shown() === lines.length - 1) return 'That’s all of it, for now.'
+  if (live.choosing) return ''
+  if (!lines.length) return 'The table is being set'
   if (live.yours && !now.acting) return 'Your turn is next, once you’ve read this.'
   if (now.notice) return now.notice
   if (who) return `${who === 'gm' ? 'The Game Master' : world().people.get(who)?.name || 'Someone'} is thinking`
@@ -75,7 +77,7 @@ export function status() {
 export function story() {
   const box = $('#log')
   if (!box.classList.contains('open')) return
-  const eyes = now.game.eyes.find(p => p.id === now.game.as)
+  const eyes = now.live.eyes.find(p => p.id === now.game.as)
   box.replaceChildren(top('Story so far'), eyes ? `Only what ${eyes.name} knows` : '', ...now.lines.slice(0, shown() + 1).map(entry))
   box.scrollTop = box.scrollHeight
 }
@@ -92,7 +94,7 @@ function entry(l, i) {
 
 // choices is what can be done with one of the party, beside whatever was touched.
 export function choices(id, touched) {
-  const box = $('#choices'), p = now.game.eyes.find(p => p.id === id), again = box.classList.contains('open') && box.dataset.of === id
+  const box = $('#choices'), p = now.live.eyes.find(p => p.id === id), again = box.classList.contains('open') && box.dataset.of === id
   box.classList.toggle('open', !!p && !again)
   if (!p) return sheet(id)
   if (again) return
