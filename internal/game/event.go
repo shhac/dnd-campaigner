@@ -99,6 +99,7 @@ const (
 	Hand       Kind = "hand"       // a thing or some money changed hands
 	Rest       Kind = "rest"       // people had a rest
 	Recap      Kind = "recap"      // one of the party, or whoever is watching, was reminded of the last session
+	Changed    Kind = "changed"    // what some choices in this session changed, for one of the party or whoever is watching
 	Tick       Kind = "tick"       // one of the actor's turns has gone, for conditions that are counted
 )
 
@@ -121,17 +122,18 @@ type Event struct {
 	SeenBy []string          `json:"seen_by"`
 
 	Roll      *dice.Result `json:"roll,omitempty"`
-	Need      int          `json:"need,omitempty"`      // what a roll had to reach, if whoever sees it may know
-	Untold    bool         `json:"untold,omitempty"`    // it had to reach something, but knowing what would give something away
-	Skill     string       `json:"skill,omitempty"`     // for an attempt: what it is tried with
-	Who       []string     `json:"who,omitempty"`       // for a move, an arrival, an entrance, an exit, a change of clothes, a rest, a session or a prologue
-	Here      string       `json:"here,omitempty"`      // for an introduction: why they're here
-	Place     string       `json:"place,omitempty"`     // for a move, an arrival, an entrance or a prologue
-	Ways      []string     `json:"ways,omitempty"`      // for a place's description: where somebody there could walk to
-	Earshot   []string     `json:"earshot,omitempty"`   // and where a shout from there is heard
-	Sort      string       `json:"sort,omitempty"`      // and what sort of place it is, naming nobody
-	Name      string       `json:"name,omitempty"`      // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
-	Settle    int          `json:"settle,omitempty"`    // for a ruling: the attempt it answers. For a promise: where it was said. For what came of one: the promise
+	Need      int          `json:"need,omitempty"`    // what a roll had to reach, if whoever sees it may know
+	Untold    bool         `json:"untold,omitempty"`  // it had to reach something, but knowing what would give something away
+	Skill     string       `json:"skill,omitempty"`   // for an attempt: what it is tried with
+	Who       []string     `json:"who,omitempty"`     // for a move, an arrival, an entrance, an exit, a change of clothes, a rest, a session or a prologue
+	Here      string       `json:"here,omitempty"`    // for an introduction: why they're here
+	Place     string       `json:"place,omitempty"`   // for a move, an arrival, an entrance or a prologue
+	Ways      []string     `json:"ways,omitempty"`    // for a place's description: where somebody there could walk to
+	Earshot   []string     `json:"earshot,omitempty"` // and where a shout from there is heard
+	Sort      string       `json:"sort,omitempty"`    // and what sort of place it is, naming nobody
+	Name      string       `json:"name,omitempty"`    // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
+	Settle    int          `json:"settle,omitempty"`  // for a ruling: the attempt it answers. For a promise: where it was said. For what came of one: the promise
+	Changes   []Change     `json:"changes,omitempty"`
 	Outcome   string       `json:"outcome,omitempty"`   // for what came of a promise
 	Seems     string       `json:"seems,omitempty"`     // for an introduction: how they seem towards whoever is told
 	Wondering []Question   `json:"wondering,omitempty"` // for a journal
@@ -151,6 +153,14 @@ type Event struct {
 	Mood      string       `json:"mood,omitempty"`   // how the actor looks as they do it, to whoever sees them
 	Look      string       `json:"look,omitempty"`   // for a setting: which picture shows the place. For an entrance or a face: which extra they look like, or Unlike. For a change of clothes: the outfit
 	Light     string       `json:"light,omitempty"`  // for a setting or a prologue: day, night or another light it has been drawn in
+}
+
+// Change is a choice and what came of it, in words, and which events they were.
+type Change struct {
+	Choice int    `json:"choice"`
+	Did    string `json:"did"`
+	Later  int    `json:"later"`
+	After  string `json:"after"`
 }
 
 // Witnessed reports whether someone knows of the event.

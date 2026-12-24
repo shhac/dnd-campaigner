@@ -1,5 +1,6 @@
-// Package recap has a model remind somebody of what happened last time, from
-// only what they saw of it.
+// Package recap has a model remind somebody of what happened, from only what they
+// saw of it: the last session as a new one opens, and what their choices changed
+// as one ends.
 package recap
 
 import (
@@ -13,7 +14,9 @@ import (
 )
 
 const (
-	patience = 2 * time.Minute
+	// Nobody can start until they've been reminded. Looking back is done while
+	// others write their journals, and there's more to read.
+	remindIn, lookBackIn = 2 * time.Minute, 4 * time.Minute
 	// Most is how many pages there can be, and MaxText how many letters are on one.
 	Most    = 5
 	least   = 2
@@ -60,8 +63,6 @@ var tooFew = errors.New("nothing was written")
 
 // Write puts a story into a few pages.
 func (w Writer) Write(ctx context.Context, s Story) ([]Page, error) {
-	ctx, done := context.WithTimeout(ctx, patience)
-	defer done()
 	var pages []Page
 	tool := seat.NewTool("pages", "Hand in all the pages, in order.",
 		seat.Object(seat.Each("pages", "Three to five of them.",
@@ -75,18 +76,28 @@ func (w Writer) Write(ctx context.Context, s Story) ([]Page, error) {
 			pages = a.Pages
 			return "Thank you. That's all.", nil
 		})
+	ctx, done := context.WithTimeout(ctx, remindIn)
+	defer done()
+	err := w.hand(ctx, task, tool, s.String(), func() bool { return pages != nil })
+	return pages, err
+}
+
+// hand asks a model for something that it hands in with a tool, and is content
+// once it has.
+func (w Writer) hand(ctx context.Context, task string, tool seat.Tool, told string, handed func() bool) error {
 	open, err := w.Opener.Open(ctx, seat.Spec{Model: w.Model, Instructions: task, Context: func() (string, error) { return "", nil }, Tools: []seat.Tool{tool}})
 	if err != nil {
-		return nil, err
+		return err
 	}
 	defer open.Close()
-	if _, err := open.Turn(ctx, s.String()); err != nil && pages == nil {
-		return nil, err
+	_, err = open.Turn(ctx, told)
+	switch {
+	case handed():
+		return nil
+	case err != nil:
+		return err
 	}
-	if pages == nil {
-		return nil, tooFew
-	}
-	return pages, nil
+	return tooFew
 }
 
 // takes refuses pages that couldn't be shown.

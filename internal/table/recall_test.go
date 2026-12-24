@@ -24,9 +24,9 @@ func parrot(_ context.Context, s recap.Story) ([]recap.Page, error) {
 func quietDay(who string, turn int, told string, use call) error {
 	switch {
 	case strings.Contains(told, "The session is over") && who == game.GM:
-		use("note", m{"text": "n"})
+		use("note", m{"text": "All is well."})
 	case strings.Contains(told, "The session is over"):
-		use("journal", m{"text": "j"})
+		use("journal", m{"text": "A day."})
 	case who == game.GM && turn%2 == 1:
 		use("narrate", m{"text": "It rains.", "to": []string{"everyone"}})
 		use("hand_over", handTo("Ossara"))

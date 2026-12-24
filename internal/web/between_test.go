@@ -2,6 +2,7 @@ package web
 
 import (
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/shhac/dnd-campaigner/internal/game"
@@ -9,6 +10,40 @@ import (
 
 // What's between people is kept beside each, for whoever knows of it, by the
 // names they know and up to the line they've read.
+func TestWhatChoicesChangedIsForWhoeverMadeThem(t *testing.T) {
+	both := []string{"verdakho", "ossara"}
+	s := open(t, "the-ember-tithe",
+		game.Event{Kind: game.Session, Who: both, SeenBy: withGM(both...)},
+		game.Event{Kind: game.Arrival, Who: both, Place: "the road", SeenBy: withGM(both...)},
+		game.Event{Kind: game.Speech, Actor: "ossara", Text: "Run!", SeenBy: withGM(both...)},
+		game.Event{Kind: game.Narration, Actor: game.GM, Text: "They ran.", SeenBy: withGM(both...)},
+		game.Event{Kind: game.Changed, Changes: []game.Change{{Choice: 3, Did: "You shouted.", Later: 4, After: "They ran."}}, SeenBy: []string{"ossara"}},
+		game.Event{Kind: game.Changed, Changes: []game.Change{{Choice: 1, Did: "Ossara shouted.", Later: 4, After: "They ran."}}, SeenBy: withGM()},
+		game.Event{Kind: game.Session, Closed: true, SeenBy: withGM(both...)},
+	)
+	for as, want := range map[string]string{"ossara": "You shouted.", "verdakho": "", "": "Ossara shouted."} {
+		v := newView(Viewer{As: as}, s.Campaign, s.look)
+		for _, e := range s.Events() {
+			v.take(e)
+		}
+		got, title := "", ""
+		for _, l := range v.lines {
+			for _, c := range l.Changes {
+				got, title = got+marked(c.Did), l.FromName
+				if c.N == 0 || c.Later == 0 || v.lines[c.Later-1].raw != "They ran." {
+					t.Errorf("%q can't go back to where it happened: %+v", as, c)
+				}
+			}
+		}
+		if strings.NewReplacer("[", "", "]", "").Replace(got) != want {
+			t.Errorf("%q is shown %q", as, got)
+		}
+		if as == "" && title != "What they changed" || as == "ossara" && title != "What you changed" {
+			t.Errorf("%q has it under %q", as, title)
+		}
+	}
+}
+
 func TestAPromiseIsKeptBesideThoseItIsBetween(t *testing.T) {
 	pair, all, road := []string{"verdakho", "ossara"}, []string{"verdakho", "ossara", "lasinne"}, "the road"
 	s := open(t, "the-ember-tithe",

@@ -54,6 +54,9 @@ type Config struct {
 	Overhear func(ctx context.Context, lately []string, to, passage string) (overhear.Slip, bool)
 	// Recap reminds somebody of the last session. Without it, nobody is reminded.
 	Recap func(context.Context, recap.Story) ([]recap.Page, error)
+	// Weigh finds what somebody's choices changed, as a session ends. Without it,
+	// nobody is told.
+	Weigh func(context.Context, recap.Session) ([]recap.Change, error)
 	// TurnLimit is how long one turn may take.
 	TurnLimit time.Duration
 	// Status is told what the table is doing, for the owner to watch.
@@ -280,18 +283,35 @@ func (t *Table) written() []string {
 	return nil
 }
 
-// end lets everyone write their private record, then closes the session.
+// end lets everyone write their private record, then closes the session. People
+// write theirs last, once they can see what their choices changed.
 func (t *Table) end(ctx context.Context) error {
 	present := t.state().Present()
-	for _, id := range append(except(present, t.written()), game.GM) {
-		asks, reminder := journalPrompt, "Write it with journal."
-		if id == game.GM {
-			asks, reminder = notePrompt, "Write it with note."
+	pages, still := t.weigh(ctx), except(present, t.written())
+	people := t.sitting(still)
+	for _, id := range append(except(still, people), game.GM) {
+		if err := t.closes(ctx, id); err != nil {
+			return err
 		}
-		if _, err := t.next(ctx, &turn{who: id, closing: true}, asks, reminder); err != nil {
+	}
+	if err := t.lookBack(<-pages); err != nil {
+		return err
+	}
+	for _, id := range people {
+		if err := t.closes(ctx, id); err != nil {
 			return err
 		}
 	}
 	_, err := t.write(game.Event{Kind: game.Session, Closed: true, SeenBy: withGM(present)})
+	return err
+}
+
+// closes has somebody write their private record.
+func (t *Table) closes(ctx context.Context, id string) error {
+	asks, reminder := journalPrompt, "Write it with journal."
+	if id == game.GM {
+		asks, reminder = notePrompt, "Write it with note."
+	}
+	_, err := t.next(ctx, &turn{who: id, closing: true}, asks, reminder)
 	return err
 }

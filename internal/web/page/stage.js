@@ -1,7 +1,7 @@
 // The people, and what they say and do.
 import { $, el, draw } from './dom.js'
 import { icon } from './icons.js'
-import { now, world, current, colour, moodOf, kind, isPlate, parts, range, words, route, thinker, answered, introduced } from './reading.js'
+import { now, world, current, colour, moodOf, kind, isPlate, pairs, parts, range, words, route, thinker, answered, introduced } from './reading.js'
 
 // Whoever has no picture is a plain shape with their initial.
 const shapes = [
@@ -119,11 +119,19 @@ const rising = () => el('div', { className: 'notes' }, ...['note', 'music', 'not
 
 function bubble(l) {
   if (isPlate(l)) return el('div', { className: 'body' }, caption(l), because(l))
+  if (l.changes) return el('div', { className: 'body' }, ...changed(pairs(l)))
   const last = parts(l).length - 1, { quoted } = kind(l)
   if (l.sung) return song(l)
   const to = answered(l), who = introduced(l)
   const first = who ? el('div', { className: 'reminder whole', css: { '--w': colour(l.from) } }, el('span', {}, who)) : to ? reminder(to) : ''
   return el('div', { className: 'body' }, first, quoted && now.part === 0 ? '“' : '', ...words(l, ...range(l)), quoted && now.part === last ? '”' : '')
+}
+
+// changed is each choice and what came of it. Its words go on to the next line
+// like any others, so only the arrows lead back to where it happened.
+export function changed(all) {
+  const half = (text, n, className) => el('p', { className }, el('span', {}, ...words({ text })), n ? el('button', { 'data-reread': n, 'aria-label': 'Read it again', title: 'Read it again' }, '›') : '')
+  return all.map(c => el('section', { className: 'pair' }, half(c.did, c.n, 'choice'), half(c.after, c.later, 'came')))
 }
 
 // settle puts the same bubble right again when the people under it have moved.

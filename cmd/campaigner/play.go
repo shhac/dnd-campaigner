@@ -271,7 +271,8 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 	}
 	if who.reader != nil {
 		config.Overhear = overhear.Reader{Opener: config.Opener, Model: *who.reader}.Read
-		config.Recap = recap.Writer{Opener: config.Opener, Model: *who.reader}.Write
+		writer := recap.Writer{Opener: config.Opener, Model: *who.reader}
+		config.Recap, config.Weigh = writer.Write, writer.Changes
 	}
 	if c.view.inBrowser() {
 		return stopped(c.inBrowser(cmd, config, hand, who.names), g)

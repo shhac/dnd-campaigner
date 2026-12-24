@@ -34,6 +34,8 @@ type Line struct {
 	Falls bool   `json:"falls,omitempty"`
 	// Skill is what an attempt is tried with.
 	Skill string `json:"skill,omitempty"`
+	// Changes are what came of some choices.
+	Changes []Change `json:"changes,omitempty"`
 	// Stage is who can be seen and where, when that has changed.
 	Stage *Stage `json:"stage,omitempty"`
 	// Met are people to draw from now on, or who are now called something else.
@@ -42,6 +44,15 @@ type Line struct {
 	seq    int      // where it came from in the log, which the page is never told
 	seenBy []string // nor this
 	raw    string   // nor the words as they were written
+}
+
+// Change is a choice made in line N, and what came of it in line Later. Either is
+// 0 if this viewer had no line of it.
+type Change struct {
+	N     int    `json:"n,omitempty"`
+	Did   []Span `json:"did"`
+	Later int    `json:"later,omitempty"`
+	After []Span `json:"after"`
 }
 
 // Answered is the part of what somebody said that a line replies to.

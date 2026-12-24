@@ -354,7 +354,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 	}
 	for range 2 { // the second session starts from the log alone
 		table = New(Config{Campaign: design, Gallery: gallery, Log: log, Opener: fake, Roll: dice.Fair, TurnLimit: time.Minute,
-			Settings: game.Settings{Beats: 2, Act: 1}, Recap: parrot})
+			Settings: game.Settings{Beats: 2, Act: 1}, Recap: parrot, Weigh: echo})
 		play(t, table)
 	}
 	return web.Config{Campaign: design, Gallery: gallery, Theme: theme(t), Events: log.Events}, fake

@@ -16,17 +16,26 @@ func (v *view) promises(id string) []Promise {
 		if !p.Between(id) || v.Everyone() && !v.Private && !slices.ContainsFunc(p.Heard, v.campaign.InParty) {
 			continue
 		}
-		n := slices.IndexFunc(v.lines, func(l Line) bool { return l.seq == p.Said })
-		if n < 0 {
+		n := v.lineOf(p.Said)
+		if n == 0 {
 			continue
 		}
 		from, to := v.nameOf(p.From), make([]string, 0, len(p.To))
 		for _, other := range p.To {
 			to = append(to, v.nameOf(other))
 		}
-		all = append(all, Promise{N: v.lines[n].N, From: from, To: to, Words: p.Words, How: p.How})
+		all = append(all, Promise{N: n, From: from, To: to, Words: p.Words, How: p.How})
 	}
 	return all
+}
+
+// lineOf is the line this viewer has of an event, or 0.
+func (v *view) lineOf(seq int) int {
+	i := slices.IndexFunc(v.lines, func(l Line) bool { return l.seq == seq })
+	if i < 0 {
+		return 0
+	}
+	return v.lines[i].N
 }
 
 // nameOf is what this viewer calls somebody.

@@ -1,7 +1,7 @@
 // The open book: the story so far, and everybody met in it.
 import { $, el } from './dom.js'
 import { now, world, colour, kind, shown, words, route, me, member, range, lastPart } from './reading.js'
-import { face } from './stage.js'
+import { changed, face } from './stage.js'
 import { conditions, top } from './panels.js'
 
 let page = 'story', who = '' // whose entry is open
@@ -49,6 +49,7 @@ export function reread(n) {
 }
 
 function entry(l, i) {
+  if (l.changes) return el('section', { className: 'entry closing', 'data-line': i }, el('h3', {}, el('b', {}, l.fromName)), ...changed(i === shown() && now.part < lastPart(l) ? l.changes.slice(0, now.part + 1) : l.changes))
   const beat = l.kind === 'beat', { quoted, done } = kind(l)
   const cutShort = i === shown() && now.part < lastPart(l) // the rest hasn't been told yet
   const end = cutShort ? ' …' : !quoted ? '' : l.sung ? ' ♪' : '”'

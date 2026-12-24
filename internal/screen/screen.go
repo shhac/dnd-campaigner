@@ -128,6 +128,12 @@ func (s *Screen) Event(e game.Event) {
 		if !s.Everyone() || !slices.ContainsFunc(e.SeenBy, s.campaign.InParty) {
 			s.block(s.paint(bold, "Previously"), "", e.Text)
 		}
+	case game.Changed:
+		if !s.Everyone() || !slices.ContainsFunc(e.SeenBy, s.campaign.InParty) {
+			for _, c := range e.Changes {
+				s.block(s.paint(bold, "What came of it"), "", c.Did+" "+c.After)
+			}
+		}
 	case game.Narration:
 		s.block(s.route(e, ""), "", e.Text)
 	case game.Speech:
