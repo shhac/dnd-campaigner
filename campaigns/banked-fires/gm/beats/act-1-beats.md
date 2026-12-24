@@ -14,16 +14,21 @@ Then boots on the stair. It's Hepzibah, with a lamp and one eye open. She looks 
 
 ## Beat 1: Breakfast
 
-**What it's for**: the warmth they'll be risking. Who these three are to each other. The first real disagreement.
+**What it's for**: making whoever's watching love these people, and then giving them one thing to dread. Who these three are to each other. The first real disagreement.
 
-Porridge, strong tea, frost inside the windows, and Hepzibah shouting for a spanner by the wrong name. The steriliser stands in the middle of the yard like a guest nobody's introduced. Three things need doing: the split seam, the seized safety valve, and a test under pressure.
+Porridge, strong tea, frost inside the windows. The Infirmary's steriliser stands out in the yard like a guest nobody's introduced, and it can stay out there until beat 2: no jobs handed out, no tools hunted for, no sums. If money comes up, one line does it: it goes by six or there's no yard. Until everybody's been called by their own name at least once, the only wrong name Hepzibah uses is Clem, for Jory.
 
-Ebrel Hocking arrives in a very good hat. She wants somebody to come on Friday and say that her hands are always cold and that she's never done anybody any harm.
+Take these in order, and don't be long about any of them. Ebrel should be through the door within a dozen lines.
+
+1. **The mug.** Every other cup's in the bucket, so Hepzibah has filled a tin one with *D.T.* scratched on the bottom, and put it in front of Jory. It's Davy's. Loveday brought it with her when she moved in, and nobody drinks out of it. Say only that: the letters, the steam, that the talk's stopped. Hand over to Loveday and Jory together. Loveday can see that he looks dreadful, and there's one word that's always made him laugh. Tell her player so, privately. If neither of them says who Davy was, have Kunle asked: he never met him. Somebody watching should come away knowing that he was Jory's brother, that Loveday was going to marry him, that he was funny, and that they've got each other through it.
+2. **The empty place.** To Kunle alone, before the knock: *Somebody's laid a fifth bowl, and it's opposite yours. The pad of slips is in the bag by your foot. The last stub in it has her name on, in your writing.* Then hand over to him. Don't wait to see whether he owns up. It isn't a scene about whether he's found out. It's that we know, and he has to pass her the milk.
+3. **Ebrel Hocking**, in a very good hat. `enter` her with this to do: she's pleased to see every one of them, she wants to know why Jory isn't wearing the cap she gave him, and she's brought Kunle a present for looking after her hand so well. There's hardly a mark. She'd like it said how good he was. Let him answer that before she asks for anything.
+4. **What she's come for.** `cue` her to tell them about Friday, and see that it's said plainly, out loud, what becomes of a woman who fails: she goes up the hill to the Quiet House for good, and nobody may visit. It happened to the woman through Ebrel's wall. Then she asks them, one at a time and by name, whether they'll come and stand beside her.
 
 - Loveday's likely line is that an honest test will clear her. Ebrel has seen three honest tests.
-- Kunle knows whose name's on the slip. Hand over to him early in this scene.
-- A witness who speaks for a woman who's found unnatural is fined twenty crowns, and watched. Hepzibah says that she'll pay it if it comes to that, and that it had better not.
-- Ebrel shakes hands all round when she goes. Jory's is wrapped in rag, like any forge hand's, and just now it's a little too warm. She looks at it. (Insight DC 12 to see that she noticed something. She takes it for a fever.)
+- Whoever speaks for her is fined and watched if it goes badly. Hepzibah says that she'll pay it if it comes to that, and that it had better not. That's the end of the money.
+- If they agree too easily, she asks the harder thing: what they'll do if the hand comes out pink.
+- She shakes hands all round when she goes. Jory's is wrapped in rag, like any forge hand's, and just now it's a little too warm. She looks at it. (Insight DC 12 to see that she noticed something. She takes it for a fever.)
 
 **Leave it when** each of them has said yes, no, or something worse than either.
 

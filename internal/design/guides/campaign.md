@@ -46,6 +46,8 @@ Paths are inside the campaign's folder. Templates are in `campaign-templates/`.
 
 Leave out sections that have nothing to say. Give the opening a reason for the characters to disagree, not only a reason to cooperate.
 
+Whoever plays or watches has read none of this, and decides in the first five minutes whether to stay. So the first beat in `act-1-beats.md` needs, before any errand, sum or history: two people who plainly matter to each other, something one of them wants badly, and something the audience knows that somebody at the table doesn't. Have it said aloud what a person stands to lose.
+
 Put a secret in the latest act that needs it. The GM isn't given an act until the game reaches it, so a twist written into `overview.md` or act 1 is a twist the GM can let slip.
 
 ## 4. Check for spoilers

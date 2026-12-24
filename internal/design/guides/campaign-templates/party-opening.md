@@ -7,9 +7,13 @@ What the whole party knows and has seen at the moment the first scene opens.
 
 {What is happening, and how each of them came to be here}
 
+## Who we are to each other
+
+{For each pair: what one wants from the other, or owes them, and what hasn't been said}
+
 ## The job
 
-{What they've been asked to do or have to do, who asked, and what they were told}
+{What they've been asked to do or have to do, who asked, and which person is hurt if it isn't done}
 
 ## People we've met
 

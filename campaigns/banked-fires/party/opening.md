@@ -7,13 +7,15 @@ Hepzibah Nancarrow owns the yard, and rents the ground it stands on. Jory Tallac
 
 Half the Row is in bed with the grippe. The yard's two journeymen are among them, so everyone at the table is being asked to lend a hand.
 
+## Who's coming to breakfast
+
+**Ebrel Hocking**, who sells hats on Cuff Street, has been called to the Proving Office on Friday to be tested. Somebody reported her. She's thirty-one, quick and funny, and well liked on the Row. She's in and out of the yard, and all three of them know her. If the test goes against her she'll be taken up to the Quiet House for life, and none of them will see her again.
+
+She's sent word that she's coming this morning to ask the people at this table to speak for her. A witness can say what somebody's like, see that the test's done properly, and ask for another day if the result's doubtful. If she's found unnatural all the same, each witness is fined, and the Office remembers their name.
+
 ## The job
 
-The Infirmary's steriliser, a copper boiler the height of a man, has to be mended, tested and on a cart by six this evening. Loveday's fire-watch ticket lets her sign for a boiler that size, so it needn't wait for a Prover. Without it the surgeons can't operate. The Infirmary will pay forty crowns. Hepzibah owes thirty-five in rent on Friday, and has said so twice.
-
-## The other thing
-
-**Ebrel Hocking**, who sells hats on Cuff Street, has been called to the Proving Office on Friday to be tested. Somebody reported her. She's thirty-one, and well liked on the Row. She's in and out of the yard, and all three of them know her. She's sent word that she's coming this morning to ask the people at this table to speak for her. A witness can say what somebody's like, see that the test's done properly, and ask for another day if the result's doubtful. If she's found unnatural all the same, each witness is fined twenty crowns.
+The Infirmary's steriliser, a copper boiler the height of a man, has to be mended, tested and on a cart by six this evening. Without it the surgeons can't operate. Loveday's fire-watch ticket lets her sign for a boiler that size, so it needn't wait for a Prover. Hepzibah needs what they'll pay for it to make Friday's rent, or she'll lose the yard. It's a job for after breakfast.
 
 ## The notice on the gate
 
@@ -22,7 +24,7 @@ The Proving Office nailed up a notice on Saturday. It says that a crate of mixed
 ## People we know
 
 - **Hepzibah Nancarrow**: sixty-one, owner of the yard, deaf in one ear when it suits her
-- **Ebrel Hocking**: quick and funny, and has her own shop
+- **Ebrel Hocking**: has her own shop, with her name over it
 - **Prover Corentin Vosper**: the officer for this part of the Steps. In his forties, polite, thorough, and never known to take a bribe
 
 ## Still to settle

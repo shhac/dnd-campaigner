@@ -25,8 +25,10 @@ Fast, funny, all asides. She sells you things while she's asking for help. When 
 
 **You'd tell anyone**
 - You're to be tested on Friday at eleven, on Sessions Hill. It's on the summons. This is Monday, and you're going round to Nancarrow's Yard this morning to ask whether anybody there will speak for you. Two people have already said no
-- You scalded your hand on the steamer at the shop, just over three weeks ago. You had it seen to, and it healed up nicely. You wonder if that's what somebody told the Office about. If so, you think it was a customer. You had your hands under forty noses that week
-- Three women from Cuff Street have gone up since harvest. One owed Mr Prout money, and one had stopped owing him. That was Ursell Treloar, who made buttonholes next door to you and sang flat
+- You scalded your hand on the steamer at the shop, just over three weeks ago. Kunle Adeyo dressed it for you at the Infirmary, and made you laugh while he did it, and it healed up so nicely that there's hardly a mark. You've been meaning to thank him. You've made him a hatband. You wonder if that's what somebody told the Office about. If so, you think it was a customer. You had your hands under forty noses that week
+- Three women from Cuff Street have gone up since harvest. One owed Mr Prout money, and one had stopped owing him. That was Ursell Treloar, who made buttonholes next door to you
+- What it's like. They put your hand in ice, and if it doesn't go white you go up to the Quiet House, and nobody's allowed to visit, not ever. Ursell used to sing flat through your wall. You used to bang on it. It's been quiet since harvest, and you'd give anything
+- Jory Tallack's mended your hat-steamer three times and won't take money, so you gave him a cap. He's never once worn it. You mean to have it out with him
 - Everything there is to know about hats, and who's had theirs turned to look new
 
 **You'd tell someone who earned it** (a person who's stood up for you, or been honest when it did them no good)

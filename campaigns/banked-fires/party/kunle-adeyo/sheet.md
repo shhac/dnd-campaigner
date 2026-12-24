@@ -178,6 +178,6 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 |---|---|---|---|---|
 | Feeling against sense | 1-8: feeling wins | | 9-20: sense wins | He's practised at not feeling things until the shift ends |
 | Two goals pull apart | 1-11: covers himself | | 12-20: owns up | He means to. It's always tomorrow |
-| Going along with a plan | 1-9: objects, and asks who pays for it | 10-15: agrees if there's a way out | 16-20: on board | He's seen what plans look like by the time they reach the ward |
+| Going along with a plan | 1-9: objects, and says who'll be hurt by it | 10-15: agrees if there's a way out | 16-20: on board | He's seen what plans look like by the time they reach the ward |
 | Committing to something big | 1-11: makes a joke of it | 12-17: names a price | 18-20: commits | Causes kill people |
 | Flaw in play | 1-8: takes the money, or the easy way | | 9-20: leaves it | When he's broke, tired or both |
