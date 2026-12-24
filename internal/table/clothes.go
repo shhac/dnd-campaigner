@@ -118,7 +118,7 @@ func (t *Table) change(by string, ids []string, look string) error {
 			}
 			rest = append(rest, id)
 		}
-		if _, err := t.Log.Record(game.Event{Kind: game.Dress, Actor: by, Who: together, Look: look, Text: dressed(o), SeenBy: withGM(company)}); err != nil {
+		if _, err := t.Log.Record(game.Event{Kind: game.Dress, Actor: by, Who: together, Look: look, Text: dressed(o), SeenBy: withGM(perceiving(s, company, by, game.Blinded))}); err != nil {
 			return err
 		}
 		ids = rest

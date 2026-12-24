@@ -49,7 +49,7 @@ func (t *Table) setting(_ *turn, a settingArgs) (string, error) {
 	if a.Light != "" && !slices.Contains(p.Lights, a.Light) {
 		return "", seat.Refuse("%s has been drawn in: %s.", p.ID, strings.Join(p.Lights, ", "))
 	}
-	return t.record(game.Event{Kind: game.Setting, Actor: game.GM, Place: place, Look: p.ID, Light: a.Light, SeenBy: withGM(company)}, "Shown.")
+	return t.record(game.Event{Kind: game.Setting, Actor: game.GM, Place: place, Look: p.ID, Light: a.Light, SeenBy: withGM(perceiving(s, company, "", game.Blinded))}, "Shown.")
 }
 
 // scenery tells the GM what the players see behind the people somewhere.

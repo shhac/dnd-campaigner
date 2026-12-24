@@ -50,6 +50,11 @@ type Line struct {
 	// Answers is what this replies to, if others have spoken since.
 	Answers *Answered `json:"answers,omitempty"`
 	Roll    *Roll     `json:"roll,omitempty"`
+	// Why is what did somebody harm or good, Good which of those it was, and Falls
+	// whether it was too much for them.
+	Why   string `json:"why,omitempty"`
+	Good  bool   `json:"good,omitempty"`
+	Falls bool   `json:"falls,omitempty"`
 	// Skill is what an attempt is tried with.
 	Skill string `json:"skill,omitempty"`
 	// Stage is who can be seen and where, when that has changed.
@@ -101,6 +106,11 @@ type Person struct {
 	// Line says who they are, for somebody choosing whom to play.
 	Line    string   `json:"line,omitempty"`
 	Numbers *Numbers `json:"numbers,omitempty"`
+	// Conditions are what this viewer knows they have.
+	Conditions []Condition `json:"conditions,omitempty"`
+	// Down is whether they have been seen to fall, and Dead to die.
+	Down bool `json:"down,omitempty"`
+	Dead bool `json:"dead,omitempty"`
 	// Head is where the head is in their picture, if they have one.
 	Head *Head `json:"head,omitempty"`
 	// Look is what they're wearing, as part of the address of their pictures.
@@ -120,9 +130,16 @@ type Numbers struct {
 	Class     string         `json:"class,omitempty"`
 	Level     string         `json:"level"`
 	Armour    string         `json:"armour"`
-	HitPoints string         `json:"hitPoints"`
+	HitPoints game.Points    `json:"hitPoints"`
 	Abilities map[string]int `json:"abilities"`
 	Skills    map[string]int `json:"skills"`
+}
+
+// Condition is something that has hold of somebody.
+type Condition struct {
+	Name  string `json:"name"`
+	Notes string `json:"notes,omitempty"`
+	Lasts string `json:"lasts,omitempty"`
 }
 
 // view turns a game's events into one viewer's lines, taking each event once.
@@ -139,6 +156,7 @@ type view struct {
 	seen      map[string]bool // people outside the party who have shown themselves where they are
 	spellings []spelling
 	backdrops map[string]string // files, by their handles
+	how       map[string]wellbeing
 }
 
 // known is somebody this viewer has met, by what they last heard them called.
@@ -151,7 +169,7 @@ type known struct {
 }
 
 func newView(v Viewer, c *campaign.Campaign, l *look) *view {
-	return &view{Viewer: v, campaign: c, look: l, state: game.Begin(), seen: map[string]bool{}, backdrops: map[string]string{}}
+	return &view{Viewer: v, campaign: c, look: l, state: game.Begin(), seen: map[string]bool{}, backdrops: map[string]string{}, how: map[string]wellbeing{}}
 }
 
 // take adds the line an event makes for this viewer, if it makes one.
@@ -170,7 +188,7 @@ func (v *view) take(e game.Event) {
 	if !shown {
 		return
 	}
-	line.Met = append(append(line.Met, v.meetStage()...), v.redrawn()...)
+	line.Met = append(append(append(line.Met, v.meetStage()...), v.redrawn()...), v.unwell(e)...)
 	if v.told == nil || v.told.Place != v.stage.Place || v.told.Picture != v.stage.Picture || !slices.Equal(v.told.People, v.stage.People) {
 		now := v.stage
 		v.told, line.Stage = &now, &Stage{Place: v.placeName(now.Place), Picture: now.Picture, Night: now.Night, People: v.handles(now.People)}
@@ -184,8 +202,10 @@ func (v *view) take(e game.Event) {
 // shows says whether an event this viewer knows of makes a line.
 func (v *view) shows(e game.Event) bool {
 	switch e.Kind {
-	case game.Narration, game.Speech, game.Action, game.Attempt, game.Session:
+	case game.Narration, game.Speech, game.Action, game.Attempt, game.Session, game.Hurt, game.Dying:
 		return true
+	case game.Afflict:
+		return !v.unmet(e.Actor) && (v.Private || slices.ContainsFunc(e.SeenBy, v.inParty))
 	case game.Roll:
 		return e.Roll != nil
 	case game.Move:
@@ -336,21 +356,26 @@ func (v *view) person(k known) Person {
 		p.Look, p.Head = k.look, &Head{X: drawn.Head.X, Top: drawn.Head.Top}
 		p.Moods = v.look.gallery.MoodsOf(k.face, k.look)
 	}
+	p.Down, p.Dead, p.Conditions = v.how[k.id].down, v.how[k.id].dead, v.how[k.id].conditions
 	c, ok := v.campaign.Character(k.id)
 	if !ok {
 		return p
 	}
 	p.Looks = body(v.campaign.Appearance(k.id).Text)
 	if v.everyone() || v.As == k.id {
-		p.Numbers = numbers(c, v.secrets())
+		p.Numbers = numbers(c, v.state, v.secrets())
 	}
 	return p
 }
 
 // numbers leaves out the class unless its owner is looking, since it can be the
 // secret itself: a deserter's says so.
-func numbers(c campaign.Character, private bool) *Numbers {
-	n := &Numbers{Level: c.Fact("Level"), Armour: c.Fact("Armor Class"), HitPoints: c.Fact("Hit Points"), Abilities: c.Sheet.Abilities}
+func numbers(c campaign.Character, s game.State, private bool) *Numbers {
+	points, changed := s.Points[c.ID]
+	if !changed {
+		points = game.Points{Left: c.Sheet.Left, Of: c.Sheet.HitPoints}
+	}
+	n := &Numbers{Level: c.Fact("Level"), Armour: c.Fact("Armor Class"), HitPoints: points, Abilities: c.Sheet.Abilities}
 	if private {
 		n.Class, n.Skills = c.Fact("Class"), c.Sheet.Skills
 	}
@@ -503,6 +528,9 @@ func (v *view) around() []string {
 	}
 	if v.everyone() {
 		return present
+	}
+	if !slices.Contains(present, v.As) { // they have died, and whoever was watching may still turn away
+		present = append(slices.Clone(present), v.As)
 	}
 	return slices.DeleteFunc(slices.Clone(present), func(id string) bool { return id != v.As && !v.knows(id) })
 }

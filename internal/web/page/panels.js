@@ -43,8 +43,14 @@ export function party(l) {
 
 function present(p, l) {
   const n = p.numbers, state = p.id === l.from ? 'live' : l.deaf?.includes(p.id) ? 'unseen' : ''
-  return card(p, state, n ? [`HP ${n.hitPoints}`, `AC ${short(n.armour)}`, short(n.class)].filter(Boolean).join('  ') : '')
+  const ill = [p.dead ? 'dead' : p.down ? 'out cold' : '', ...(p.conditions || []).map(c => c.name)].filter(Boolean)
+  const low = n && n.hitPoints.left < n.hitPoints.of
+  const facts = ill.length || low ? [low && !p.down ? `HP ${points(n)}` : '', ...ill] : n ? [`HP ${points(n)}`, `AC ${short(n.armour)}`, short(n.class)] : []
+  const e = card(p, `${state}${ill.length || low ? ' unwell' : ''}${p.down || p.dead ? ' fallen' : ''}`, facts.filter(Boolean).join('  '))
+  if (n) e.style.setProperty('--hp', `${(100 * n.hitPoints.left) / n.hitPoints.of}%`)
+  return e
 }
+const points = n => `${n.hitPoints.left}/${n.hitPoints.of}`
 
 function card(p, state, facts) {
   const e = el('button', { className: 'card ' + state, css: { '--c': p.colour, '--letters': [...p.name].length } }, state === 'away' ? '' : face(p),
@@ -53,12 +59,16 @@ function card(p, state, facts) {
   return e
 }
 
+const me = () => world().people.get(now.game.as)
+
 function message() {
   const { live, lines, lost, speed } = now, who = thinker()
   if (lost) return 'The game isn’t answering. It may have been stopped in the terminal.'
   if (live.paused) return live.over ? '' : 'Paused. The table waits for you.'
   if (live.over && shown() === lines.length - 1) return 'That’s all of it, for now.'
   if (live.choosing) return ''
+  if (playing() && me()?.dead) return 'You have died. You can still watch, or play somebody else.'
+  if (playing() && me()?.down) return 'You’re out cold. The table rolls to see whether you hold on.'
   if (!lines.length) return 'The table is being set'
   if (live.yours && !now.acting) return 'Your turn is next, once you’ve read this.'
   if (now.notice) return now.notice
@@ -121,10 +131,16 @@ export function sheet(id) {
   const p = world().people.get(id), box = $('#sheet'), own = id === now.game.as && now.game.self
   if (!p) return
   box.style.setProperty('--c', p.colour)
-  box.replaceChildren(top(p.name), ...numbers(p.numbers), p.looks ? el('h3', {}, 'What people see') : '', p.looks ? el('p', {}, p.looks) : '',
+  box.replaceChildren(top(p.name), ...numbers(p.numbers), ...conditions(p), p.looks ? el('h3', {}, 'What people see') : '', p.looks ? el('p', {}, p.looks) : '',
     ...(own ? own.pages.map(({ title, text }, i) => el('details', { open: !i }, el('summary', {}, title), ...prose(text))) : []))
   box.classList.add('open')
   box.scrollTop = 0
+}
+
+function conditions({ conditions: all, down, dead }) {
+  const one = ({ name, notes, lasts }) => el('li', {}, el('b', {}, name), [lasts, notes].filter(Boolean).join('. '))
+  const how = [...(dead ? [{ name: 'dead' }] : down ? [{ name: 'out cold' }] : []), ...(all || [])]
+  return how.length ? [el('h3', {}, 'How they are'), el('ul', { className: 'how' }, ...how.map(one))] : []
 }
 
 function numbers(n) {
@@ -132,7 +148,7 @@ function numbers(n) {
   const fact = (v, name) => (v ? el('span', {}, el('b', {}, v), name) : '')
   const skills = Object.entries(n.skills || {}).sort((a, b) => b[1] - a[1])
   return [
-    el('div', { className: 'big' }, fact(n.class, 'class'), fact(n.level, 'level'), fact(n.hitPoints, 'hit points'), fact(n.armour, 'armour class')),
+    el('div', { className: 'big' }, fact(n.class, 'class'), fact(n.level, 'level'), fact(points(n), 'hit points'), fact(n.armour, 'armour class')),
     el('dl', {}, ...['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'].map(a => el('div', {}, el('dt', {}, a), el('dd', {}, signed(n.abilities[a] ?? 0))))),
     skills.length ? el('h3', {}, 'Good at') : '',
     el('ul', {}, ...skills.map(([k, v]) => el('li', {}, el('span', {}, k), el('b', {}, signed(v))))),

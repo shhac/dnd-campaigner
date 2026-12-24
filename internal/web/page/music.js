@@ -29,8 +29,8 @@ export function feeling(lines, dark = false) {
   let weight = 0, share = 1
   for (const l of lines.slice(-30).reverse()) {
     if (l.kind === 'beat' || l.kind === 'session' || weight > 4) break
-    if (!['speech', 'action', 'attempt'].includes(l.kind)) continue
-    const adds = feels[l.mood] || [0, 0, 0]
+    if (!['speech', 'action', 'attempt', 'hurt', 'dying'].includes(l.kind)) continue
+    const adds = l.kind === 'hurt' || l.kind === 'dying' ? feels[l.good ? 'amused' : 'hurt'] : feels[l.mood] || [0, 0, 0]
     for (const i of sum.keys()) sum[i] += adds[i] * share
     weight += share
     share *= .82

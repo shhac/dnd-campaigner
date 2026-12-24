@@ -22,6 +22,7 @@ const (
 	gmReminder     = "The table is waiting. Text outside your tools reaches nobody. Settle anything still open, then hand_over to someone."
 	endingReminder = "The table is waiting. Text outside your tools reaches nobody. Play this part with narrate."
 	lastWord       = "This is the last scene of the session and it has run its length. Narrate one closing image, then use end_beat."
+	nobodyLeft     = "The last of the party has died, so this is where the story ends. Narrate one closing image, to everyone, and stop there."
 	journalPrompt  = "The session is over. Write one journal entry, as your character would write it tonight, in the past tense: what mattered, what you think of the others now, and what you're keeping to yourself. It is private, and it is what you'll remember next time."
 	notePrompt     = "The session is over. Write one note to yourself for next time: where things stand, threads left open, what the people you play intend, and anything you promised or set up."
 )
@@ -188,6 +189,12 @@ func (t *Table) tell(to string, e game.Event) string {
 		return "[" + e.Text + "]"
 	case game.Dress:
 		return t.changed(to, e)
+	case game.Hurt:
+		return t.tellHurt(to, who, e)
+	case game.Dying:
+		return tellDying(who, *e.Saves)
+	case game.Afflict:
+		return t.tellCondition(to, who, e)
 	case game.Enter:
 		return entrance(to, e)
 	case game.Prologue:
@@ -293,6 +300,7 @@ func (t *Table) standing(s game.State) []string {
 			lines = append(lines, fmt.Sprintf("The party has heard the name %s. If they'd know by now that it's %q, use enter again with the name in as.", role.Name, role.Called))
 		}
 	}
+	lines = append(lines, t.ailments(s)...)
 	if odd := t.oddlyDressed(s.Present()); odd != "" {
 		lines = append(lines, odd)
 	}
@@ -303,7 +311,7 @@ func (t *Table) standing(s game.State) []string {
 		lines = append(lines, "Still to have a turn, after whoever you hand over to: "+strings.Join(t.names(t.owed), ", ")+".")
 	}
 	var quiet []string
-	for _, id := range s.Present() {
+	for _, id := range t.able(s.Present()) {
 		if t.quiet[id] > 1 {
 			quiet = append(quiet, t.name(id))
 		}

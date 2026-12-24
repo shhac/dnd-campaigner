@@ -25,6 +25,12 @@ type State struct {
 	// night, which falls on every place at once.
 	Settings map[string]Look
 	Light    string
+	// Points are the hit points of everyone who has ever lost any, Saves how those
+	// who are down are faring, and Dead whoever has died.
+	Points     map[string]Points
+	Saves      map[string]Saves
+	Conditions map[string][]Held
+	Dead       []string
 	// Pending are attempts the GM hasn't settled, oldest first.
 	Pending []Event
 }
@@ -56,7 +62,8 @@ type Role struct{ Name, Called, Place string }
 
 // Begin is a game in which nothing has happened.
 func Begin() State {
-	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{}}
+	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{},
+		Points: map[string]Points{}, Saves: map[string]Saves{}, Conditions: map[string][]Held{}}
 }
 
 // Replay works out the state after some events.
@@ -87,7 +94,18 @@ func (s *State) Apply(e Event) {
 		s.Begun = s.Begun || e.Kind == Arrival
 		for _, id := range e.Who {
 			s.put(id, e.Place)
+			if e.Kind == Arrival {
+				s.revive(id)
+			}
 		}
+	case Hurt:
+		s.hurt(e)
+	case Dying:
+		s.fare(e.Actor, *e.Saves)
+	case Afflict:
+		s.condition(e)
+	case Tick:
+		s.tick(e.Actor)
 	case Enter:
 		for _, id := range e.Who {
 			s.Cast[id] = Role{Name: e.Name, Called: e.Voice, Place: e.Place}
@@ -122,6 +140,7 @@ func (s *State) prologue(e Event) {
 	if e.Closed {
 		s.Past, s.Light, s.Pending = Told, "", nil
 		clear(s.Cast)
+		s.mend()
 		return
 	}
 	s.Past, s.Light = Telling, e.Light

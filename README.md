@@ -50,6 +50,8 @@ Three dots over someone's head mean they're thinking. When somebody tries someth
 
 When somebody answers a line that others have talked over, their speech bubble quotes it.
 
+The bar under each character is how many hit points they have left. The numbers are for whoever plays them and anyone watching the whole table; everybody else sees that they're hurt. Someone with none left is out cold: they see and hear nothing, and the table rolls their death saves until they're helped, recover or die. People can also have conditions, such as poisoned, or anything the Game Master makes up. Press a character and open their sheet to see what each one means and how long it lasts.
+
 Dice, speech, whispers, comings and goings and the end of a scene each have a sound. Quiet music plays under it all, made up as it goes: each campaign has its own key, pace and instruments, and it grows tense, sad or cheerful with the last few things people said and did. Your browser may keep them off until you've clicked somewhere on the page.
 
 Every campaign here has pictures: faces change with how people feel, and the Game Master chooses the place shown behind them, by day or by night. Characters who have been drawn in other clothes, such as something to sleep in, can change into them, and anyone who wasn't there finds out when they next meet. Some also have extras: pictures of people who are nobody in particular, for whoever the Game Master makes up as you play. One face is never two people in the same game.
@@ -79,6 +81,8 @@ When your turn comes, a panel opens once you've read what led up to it:
 - **Try** something that might fail, and which skill you're trying it with. The Game Master decides how hard it is, and the dice decide the rest, so this ends your turn.
 - **Torn**: roll for one of your character's own conflicts, when you'd rather they decided for themselves.
 - **Wear**: change clothes, if your character has others.
+
+If your character has a condition, you can try to make use of it, and the Game Master says whether that's allowed.
 
 Otherwise do as many as you like in one turn, then press **I'm done**. The arrow in the corner puts the panel away while you reread something. You have as long as you want, and the game waits. It has the same rules for you as for an AI, and tells you when something isn't allowed.
 
@@ -159,7 +163,7 @@ Each `new` is a conversation with a designer that asks, proposes, then writes th
 
 ## How secrets stay secret
 
-A Go program runs the table. It holds the story so far, rolls the dice, decides whose turn it is (whoever is spoken to answers next, until two people have gone back and forth long enough for somebody else or the Game Master to come in), and gives each character a sealed AI session of their own. People outside the party get one too, whenever the Game Master brings them in, so an innkeeper can only give away what the innkeeper knows. A character's session is given the character's own sheet, what everyone knows, and what the character has witnessed. It has no other way to look anything up, so secrets, motives and journals stay private because nothing else can reach them, not because a prompt asked nicely.
+A Go program runs the table. It holds the story so far, rolls the dice, keeps count of hit points and conditions, decides whose turn it is (whoever is spoken to answers next, until two people have gone back and forth long enough for somebody else or the Game Master to come in), and gives each character a sealed AI session of their own. People outside the party get one too, whenever the Game Master brings them in, so an innkeeper can only give away what the innkeeper knows. A character's session is given the character's own sheet, what everyone knows, and what the character has witnessed. It has no other way to look anything up, so secrets, motives and journals stay private because nothing else can reach them, not because a prompt asked nicely.
 
 The Game Master sees every sheet and page, but never a journal or a private roll.
 

@@ -65,7 +65,7 @@ type (
 func (t *Table) gmTools() []seat.Tool {
 	to := seat.List("to", "Who perceives this: names, or \"everyone\". If it's said quietly, or only some are close enough or sharp enough to catch it, name them.")
 	seenBy := seat.Maybe(seat.List("seen_by", "Other party members who would see the roll. The one rolling always does."))
-	return append(slices.Concat(t.castGMTools(), t.sceneryTools(), t.dressingTools()),
+	return append(slices.Concat(t.castGMTools(), t.sceneryTools(), t.dressingTools(), t.healthTools()),
 		seat.NewTool("narrate", "Describe what the party perceives. People speak for themselves, so don't write their words here: cue them.",
 			seat.Object(seat.Text("text", "Prose for the players. No DCs, no numbers, nothing they couldn't perceive."), to),
 			gmTool(t, func(_ *turn, a narrateArgs) (string, error) {
@@ -85,7 +85,7 @@ func (t *Table) gmTools() []seat.Tool {
 		seat.NewTool("no_roll", "Settle what a party member last tried without dice, because it plainly works or plainly can't.",
 			seat.Object(seat.Text("who", "The party member waiting on you."), seat.Text("why", "How it goes and why. Only you see this, so narrate it too.")),
 			gmTool(t, t.noRoll)),
-		seat.NewTool("roll", "Roll other dice, such as damage or an enemy's attack.",
+		seat.NewTool("roll", "Roll other dice, such as an enemy's attack. For harm to a party member use hurt, which rolls its own.",
 			seat.Object(seat.Text("dice", "Such as 2d6+3."), seat.Text("for", "What it is for."), seenBy),
 			gmTool(t, t.rollFor)),
 		seat.NewTool("move", "Put people in a different place from the others, or bring them back. They hear and see only what happens where they are. Only those who move are told, so narrate what anyone left behind sees.",
@@ -165,6 +165,10 @@ func (t *Table) check(_ *turn, a checkArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	why := t.hampered(c.ID, a.Skill)
+	if why != "" {
+		a.Mode = worse(a.Mode)
+	}
 	rolled := t.Roll.D20(modifier, a.Mode)
 	outcome := "succeeds"
 	if rolled.Total < a.DC {
@@ -174,7 +178,18 @@ func (t *Table) check(_ *turn, a checkArgs) (string, error) {
 		return "", err
 	}
 	ruling := fmt.Sprintf("%s's %s check %s: %d against DC %d. At stake: %s", c.Name, a.Skill, outcome, rolled.Total, a.DC, a.Why)
+	if why != "" {
+		ruling += " They had disadvantage for being " + why + "."
+	}
 	return t.rule(c.ID, ruling)
+}
+
+// worse is a roll made at a disadvantage, which an advantage cancels.
+func worse(m dice.Mode) dice.Mode {
+	if m == dice.Advantage {
+		return dice.Normal
+	}
+	return dice.Disadvantage
 }
 
 func (t *Table) noRoll(_ *turn, a noRollArgs) (string, error) {
@@ -251,7 +266,7 @@ func (t *Table) arrive(_ *turn, a arriveArgs) (string, error) {
 		return "", seat.Refuse("Name a party member who isn't in the game yet, and a place.")
 	}
 	a.Place = t.samePlace(a.Place)
-	seenBy := withGM(with(c.ID, s.At(a.Place)))
+	seenBy := withGM(with(c.ID, perceiving(s, s.At(a.Place), c.ID, game.Blinded)))
 	if _, err := t.Log.Record(game.Event{Kind: game.Arrival, Actor: game.GM, Who: []string{c.ID}, Place: a.Place, SeenBy: seenBy}); err != nil {
 		return "", err
 	}
@@ -307,6 +322,9 @@ func (t *Table) handOver(now *turn, a handOverArgs) (string, error) {
 		}
 		if slices.Contains(ids, c.ID) {
 			return "", seat.Refuse("%s is there twice.", c.Name)
+		}
+		if t.state().Helpless(c.ID) {
+			return "", seat.Refuse("%s can't do anything just now, so hand over to someone who can.", c.Name)
 		}
 		if next.Decision == nil {
 			return "", seat.Refuse("Say whether this is a decision for %s.", c.Name)

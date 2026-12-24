@@ -34,7 +34,10 @@ const cutIn = "It's a while since you did anything. If there's something you'd s
 //   - someone who has had all their turns is spoken to again, so that a
 //     conversation goes on only if the GM lets it.
 func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
-	for _, id := range t.state().Present() {
+	if err := t.ailing(); err != nil {
+		return nil, err
+	}
+	for _, id := range t.able(t.state().Present()) {
 		if t.quiet[id]++; t.quiet[id] > maxQuiet && !slices.Contains(queue, id) {
 			queue = append(queue, id)
 		}
@@ -44,7 +47,7 @@ func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 	cutting, uninvited, cuts := "", false, 0
 	for {
 		eager := t.keen(turns)
-		queue = ahead(eager, queue)
+		queue = t.able(ahead(eager, queue))
 		if len(queue) == 0 {
 			return nil, nil
 		}
@@ -107,7 +110,7 @@ func (t *Table) goes(ctx context.Context, id, extra string) ([]game.Event, error
 // like.
 func (t *Table) leftOut(talking string, queue []string, turns map[string]int) string {
 	longest := ""
-	for _, id := range t.state().Beside(talking) {
+	for _, id := range t.able(t.state().Beside(talking)) {
 		if id == talking || t.outside(id) || t.silent[id] < maxSilent || turns[id] >= maxTurnsEach || (t.seated(id) && !slices.Contains(queue, id)) {
 			continue
 		}

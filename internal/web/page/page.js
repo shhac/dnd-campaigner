@@ -2,7 +2,7 @@
 // have read. It decides nothing about who may know what.
 import { $ } from './dom.js'
 import { now, world, forget, current, shown, finished, lastPart, isPlate, wordsShown, playing } from './reading.js'
-import { backdrop, drawPeople, drawThinking, say, thread } from './stage.js'
+import { backdrop, drawPeople, drawThinking, say, thread, alarm } from './stage.js'
 import { dice } from './dice.js'
 import { where, party, status, story, sheet, choices } from './panels.js'
 import { label } from './icons.js'
@@ -27,7 +27,7 @@ let told = 0 // the last line the server has been told is read
 
 function render() {
   const l = current()
-  if (l) { where(); backdrop(); drawPeople(l); say(l); thread(l); dice(l); party(l); story(); accompany() }
+  if (l) { where(); backdrop(); drawPeople(l); say(l); alarm(l); thread(l); dice(l); party(l); story(); accompany() }
   carryOn()
 }
 
@@ -46,7 +46,7 @@ function carryOn() {
 
 function dwell(l) {
   if (l.roll) return 3800
-  if (isPlate(l)) return 2200
+  if (isPlate(l)) return l.why || l.falls ? 3200 : 2200
   if (playing() && l.from === now.game.as) return 1200 // they wrote it themselves
   return 1100 + (wordsShown(l) / perMinute[now.speed]) * 60000
 }

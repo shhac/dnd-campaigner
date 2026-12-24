@@ -95,6 +95,13 @@ const sounds = {
     tone(c, out, at, { from: 170, to: 48, last: .28, rise: .002, level: .6 })
     breath(c, out, at, { from: 900, to: 240, pass: 'lowpass', last: .12, rise: .002, level: .4 })
   },
+  heal: (c, out, at) => chord(c, out, at, [392, 494, 587], .09, { shape: 'triangle', last: .7, rise: .02, level: .15 }),
+  fall(c, out, at) {
+    tone(c, out, at, { from: 210, to: 38, last: .7, rise: .002, level: .7 })
+    tone(c, out, at + .5, { from: 92, to: 60, shape: 'triangle', last: 1.4, rise: .05, level: .35 })
+  },
+  dying: (c, out, at) => [0, .28].forEach(later => tone(c, out, at + later, { from: 72, to: 46, last: .22, rise: .004, level: .6 })),
+  condition: (c, out, at) => chord(c, out, at, [233, 277, 330], .07, { shape: 'triangle', last: .6, rise: .03, level: .12 }),
   enter: (c, out, at) => chord(c, out, at, [294, 440], .11, { shape: 'triangle', last: .4, level: .17 }),
   exit: (c, out, at) => chord(c, out, at, [440, 294], .11, { shape: 'triangle', last: .4, level: .15 }),
   move(c, out, at) {
@@ -117,6 +124,7 @@ export const names = Object.keys(sounds)
 // quiet is what lets the rest be heard.
 export function soundOf(l) {
   if (l.roll) return 'dice'
+  if (l.kind === 'hurt') return l.falls ? 'fall' : l.good ? 'heal' : 'hurt'
   const spoken = l.kind === 'speech', done = l.kind === 'action' || l.kind === 'attempt'
   if ((spoken || done) && l.mood === 'hurt') return 'hurt'
   if ((spoken || done) && l.quiet) return 'whisper'

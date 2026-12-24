@@ -52,16 +52,20 @@ const (
 	Note      Kind = "note"    // the GM's private record
 	Move      Kind = "move"
 	Arrival   Kind = "arrival"
-	Beat      Kind = "beat"     // the GM closed a scene
-	Session   Kind = "session"  // a session opened or closed
-	Enter     Kind = "enter"    // the GM gave someone outside the party a player, or told them more
-	Exit      Kind = "exit"     // that player isn't needed any more
-	Setting   Kind = "setting"  // the GM chose how a place looks
-	Nudge     Kind = "nudge"    // the owner telling one character's model which way to lean
-	Dress     Kind = "dress"    // someone changed their clothes
-	Face      Kind = "face"     // someone outside the party has been drawn since they came in
-	Prologue  Kind = "prologue" // a scene from before the opening began or ended
-	Part      Kind = "part"     // a part of it is done
+	Beat      Kind = "beat"      // the GM closed a scene
+	Session   Kind = "session"   // a session opened or closed
+	Enter     Kind = "enter"     // the GM gave someone outside the party a player, or told them more
+	Exit      Kind = "exit"      // that player isn't needed any more
+	Setting   Kind = "setting"   // the GM chose how a place looks
+	Nudge     Kind = "nudge"     // the owner telling one character's model which way to lean
+	Dress     Kind = "dress"     // someone changed their clothes
+	Face      Kind = "face"      // someone outside the party has been drawn since they came in
+	Prologue  Kind = "prologue"  // a scene from before the opening began or ended
+	Part      Kind = "part"      // a part of it is done
+	Hurt      Kind = "hurt"      // the actor lost or regained hit points
+	Dying     Kind = "dying"     // how the actor is faring with none left
+	Afflict   Kind = "condition" // the actor has a condition, or no longer does
+	Tick      Kind = "tick"      // one of the actor's turns has gone, for conditions that are counted
 )
 
 // Event is one thing that happened. SeenBy lists everyone who knows of it, the
@@ -81,16 +85,19 @@ type Event struct {
 	Sung   bool              `json:"sung,omitempty"`   // for speech
 	SeenBy []string          `json:"seen_by"`
 
-	Roll   *dice.Result `json:"roll,omitempty"`
-	Skill  string       `json:"skill,omitempty"`  // for an attempt: what it is tried with
-	Who    []string     `json:"who,omitempty"`    // for a move, an arrival, an entrance, an exit, a change of clothes, a session or a prologue
-	Place  string       `json:"place,omitempty"`  // for a move, an arrival, an entrance or a prologue
-	Name   string       `json:"name,omitempty"`   // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
-	Settle int          `json:"settle,omitempty"` // for a ruling: the attempt it answers
-	Closed bool         `json:"closed,omitempty"` // for a session or a prologue: this ended it
-	Mood   string       `json:"mood,omitempty"`   // how the actor looks as they do it, to whoever sees them
-	Look   string       `json:"look,omitempty"`   // for a setting: which picture shows the place. For an entrance or a face: which extra they look like, or Unlike. For a change of clothes: the outfit
-	Light  string       `json:"light,omitempty"`  // for a setting or a prologue: day, night or another light it has been drawn in
+	Roll      *dice.Result `json:"roll,omitempty"`
+	Skill     string       `json:"skill,omitempty"`  // for an attempt: what it is tried with
+	Who       []string     `json:"who,omitempty"`    // for a move, an arrival, an entrance, an exit, a change of clothes, a session or a prologue
+	Place     string       `json:"place,omitempty"`  // for a move, an arrival, an entrance or a prologue
+	Name      string       `json:"name,omitempty"`   // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
+	Settle    int          `json:"settle,omitempty"` // for a ruling: the attempt it answers
+	Closed    bool         `json:"closed,omitempty"` // for a session, a prologue or a condition: this ended it
+	Points    *Points      `json:"points,omitempty"` // for a change of hit points
+	Saves     *Saves       `json:"saves,omitempty"`  // for someone dying
+	Condition *Condition   `json:"condition,omitempty"`
+	Mood      string       `json:"mood,omitempty"`  // how the actor looks as they do it, to whoever sees them
+	Look      string       `json:"look,omitempty"`  // for a setting: which picture shows the place. For an entrance or a face: which extra they look like, or Unlike. For a change of clothes: the outfit
+	Light     string       `json:"light,omitempty"` // for a setting or a prologue: day, night or another light it has been drawn in
 }
 
 // Witnessed reports whether someone knows of the event.

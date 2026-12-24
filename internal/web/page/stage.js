@@ -76,7 +76,8 @@ export function drawPeople(l) {
     e.style.setProperty('--x', x + '%')
     e.className = 'who'
     void e.offsetWidth // so the same movement can play again
-    if (id === l.from && !l.roll && now.part === 0) e.classList.add(l.quiet ? 'quiet' : l.kind)
+    if (id === l.from && !l.roll && now.part === 0) e.classList.add(l.quiet ? 'quiet' : l.good ? 'healed' : l.kind)
+    if (p.down || p.dead) e.classList.add('fallen')
     if (id === l.from) e.classList.add('on')
     else if (l.aimed?.includes(id)) e.classList.add('to')
     else if (l.deaf?.includes(id)) e.classList.add('deaf')
@@ -92,6 +93,17 @@ export function drawThinking() {
 }
 
 const caption = l => (l.kind === 'beat' ? 'The scene ends' : [l.fromName, l.how].filter(Boolean).join(' '))
+const because = l => (l.why ? el('small', {}, l.why) : '')
+
+// alarm darkens the edges of everything for a moment, and is kept for somebody
+// falling or dying.
+export function alarm(l) {
+  const stage = $('#stage')
+  stage.classList.remove('alarm')
+  if (!l.falls && !(l.kind === 'dying' && world().people.get(l.from)?.dead)) return
+  void stage.offsetWidth
+  stage.classList.add('alarm')
+}
 
 // song has notes at both ends in place of quotation marks.
 function song(l) {
@@ -104,7 +116,7 @@ const reminder = ({ from, fromName, text }) => el('div', { className: 'reminder'
 const rising = () => el('div', { className: 'notes' }, ...['note', 'music', 'note'].map(n => icon(n)))
 
 function bubble(l) {
-  if (isPlate(l)) return el('div', { className: 'body' }, caption(l))
+  if (isPlate(l)) return el('div', { className: 'body' }, caption(l), because(l))
   const last = parts(l).length - 1, { quoted } = kind(l)
   if (l.sung) return song(l)
   const to = answered(l)

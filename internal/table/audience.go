@@ -63,16 +63,20 @@ func (t *Table) audience(to []string) ([]string, error) {
 		return withGM(ids), err
 	}
 	s := t.state()
+	if len(s.Present()) == 0 {
+		return withGM(nil), nil // everybody is dead, and only those watching hear how it ends
+	}
 	if !s.Together() {
 		return nil, seat.Refuse("The party is split up, so name who perceives this.")
 	}
-	return withGM(s.Beside(s.Present()[0])), nil
+	return withGM(perceiving(s, s.Beside(s.Present()[0]), "", "")), nil
 }
 
 // hears is who catches something said. Naming someone who isn't there simply
 // reaches nobody: refusing would tell the speaker who is and isn't in earshot.
 func (t *Table) hears(id string, to []string) []string {
-	beside := t.state().Beside(id)
+	s := t.state()
+	beside := perceiving(s, s.Beside(id), id, game.Deafened)
 	if len(to) == 0 {
 		return withGM(beside)
 	}
@@ -90,7 +94,16 @@ func (t *Table) sees(id string, hidden bool) []string {
 	if hidden {
 		return []string{game.GM, id}
 	}
-	return withGM(t.state().Beside(id))
+	s := t.state()
+	return withGM(perceiving(s, s.Beside(id), id, game.Blinded))
+}
+
+// perceiving leaves out anyone who can't take in what is around them: whoever is
+// out cold, and those without the sense it needs. Whoever does it always knows.
+func perceiving(s game.State, ids []string, doer, without string) []string {
+	return slices.DeleteFunc(slices.Clone(ids), func(id string) bool {
+		return id != doer && (s.Senseless(id) || s.Has(id, without))
+	})
 }
 
 // find is the one person a name means, in the party or in play outside it.

@@ -32,6 +32,9 @@ const kinds = {
   session: { plate: true },
   prologue: { plate: true },
   exit: { plate: true },
+  hurt: { plate: true },
+  dying: { plate: true },
+  condition: { plate: true },
 }
 export const kind = l => kinds[l.kind] || {}
 // A plate is a caption with nobody's words on it.
@@ -67,6 +70,7 @@ export function world() {
     }
     if (l.quiet && l.aimed?.length) known.order = beside(known.order, l.from, l.aimed[0])
     if (['speech', 'action', 'attempt'].includes(l.kind)) known.moods.set(l.from, l.mood)
+    if (l.kind === 'hurt') known.moods.set(l.from, l.good ? 'neutral' : 'hurt')
     if (l.kind === 'beat') known.moods.clear()
   }
   return known

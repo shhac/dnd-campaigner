@@ -274,6 +274,11 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("cue", m{"who": "the watchman", "prompt": say("cue-m", "GM")})
 			use("cue", m{"who": "Currodze", "prompt": say("cue-c", "GC")})
 			use("roll", m{"dice": "1d6", "for": say("damage", "GV"), "seen_by": []string{"Verdakho"}})
+			use("hurt", m{"who": "Drakkenne", "dice": "1", "from": say("hurt", "GD"), "to": []string{"Drakkenne"}})
+			use("hurt", m{"who": "Lasinne", "dice": "1", "from": say("hurt-below", below), "to": []string{"Drakkenne", "Ossara", "Currodze"}})
+			use("condition", m{"who": "Drakkenne", "condition": say("ill", "GD"), "notes": say("ill-notes", "GD")})
+			use("condition", m{"who": "Drakkenne", "condition": say("marked", "G"), "notes": say("marked-notes", "G"), "unaware": true})
+			use("condition", m{"who": "Drakkenne", "condition": say("lit", below), "notes": say("lit-notes", "GD"), "to": []string{"Lasinne", "Ossara", "Currodze"}})
 			use("end_beat", m{"summary": say("summary", "G")})
 			use("hand_over", handTo("Verdakho", "Drakkenne", "Lasinne", "Ossara"))
 		case 3:
@@ -327,6 +332,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Currodze file:cast/currodze.md", "Currodze O-aloud1=" + everyone, "Drakkenne C-aloud1=" + everyone, "gm C-hidden1=GC",
 		"Verdakho M-aloud1=GVM", "Mardvex brief-m2=GM", "Mardvex look-m2=GVTM", "Mardvex T-aloud1=GVTM", "Lasinne C-whisper1=GLC",
 		"Lasinne nudge-V1=L",
+		"Drakkenne hurt2=GD", "Lasinne hurt-below2=GDLOC", "Drakkenne ill-notes2=GD", "Ossara lit2=GDLOC", "gm marked2=G",
 		"Ossara garb-open=" + everyone, "Verdakho garb-secret=GVTM", "Mardvex garb-secret=GVTM",
 	} {
 		if !seen[want] {

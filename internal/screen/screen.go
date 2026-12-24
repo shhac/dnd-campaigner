@@ -141,6 +141,12 @@ func (s *Screen) Event(e game.Event) {
 		s.block(s.people(e.Who)+s.paint(dim, " · "+game.NowAt(e.Place)), "", "")
 	case game.Dress:
 		s.block(s.people(e.Who)+s.paint(dim, " · "+e.Text), "", "")
+	case game.Hurt:
+		s.block(s.people([]string{e.Actor})+s.paint(dim, " · "+s.points(e)), "", "")
+	case game.Dying:
+		s.block(s.people([]string{e.Actor})+s.paint(dim, " · "+faring(*e.Saves)), "", "")
+	case game.Afflict:
+		s.condition(e)
 	case game.Prompt:
 		s.private(s.name(game.GM)+s.arrow()+s.people(e.Who), "asks", e.Text)
 	case game.Enter:

@@ -18,6 +18,8 @@ type Sheet struct {
 	Saves     map[string]int
 	Skills    map[string]int // listed bonuses, by lower-case skill
 	Conflicts []Conflict
+	// Left and HitPoints are how many hit points they start with, and at most.
+	Left, HitPoints int
 
 	unscored []string // skills listed without a bonus
 }
@@ -145,11 +147,12 @@ func (c Conflict) For(roll int) string {
 }
 
 var (
-	abilityOrder = []string{"STR", "DEX", "CON", "INT", "WIS", "CHA"}
-	signed       = regexp.MustCompile(`[+-]\d+`)
-	savePattern  = regexp.MustCompile(`\b(STR|DEX|CON|INT|WIS|CHA) ([+-]\d+)`)
-	skillPattern = regexp.MustCompile(`^- ([^(+-][^(+]*?)\s*(?:\([A-Z]{3}\))?\s*([+-]\d+)`)
-	cellPattern  = regexp.MustCompile(`^(\d+)(?:-(\d+))?:\s*(.+)$`)
+	abilityOrder  = []string{"STR", "DEX", "CON", "INT", "WIS", "CHA"}
+	signed        = regexp.MustCompile(`[+-]\d+`)
+	savePattern   = regexp.MustCompile(`\b(STR|DEX|CON|INT|WIS|CHA) ([+-]\d+)`)
+	skillPattern  = regexp.MustCompile(`^- ([^(+-][^(+]*?)\s*(?:\([A-Z]{3}\))?\s*([+-]\d+)`)
+	pointsPattern = regexp.MustCompile(`\*\*Hit Points\*\* \| (\d+)/(\d+)`)
+	cellPattern   = regexp.MustCompile(`^(\d+)(?:-(\d+))?:\s*(.+)$`)
 )
 
 // ParseSheet reads the numbers out of a character sheet.
@@ -172,6 +175,13 @@ func ParseSheet(text string) (Sheet, error) {
 	}
 	if len(s.Saves) != len(abilityOrder) {
 		return s, errors.New("the Combat Stats don't list all six saving throws")
+	}
+	if m := pointsPattern.FindStringSubmatch(section(text, "Combat Stats")); m != nil {
+		s.Left, _ = strconv.Atoi(m[1])
+		s.HitPoints, _ = strconv.Atoi(m[2])
+	}
+	if s.HitPoints < 1 || s.Left > s.HitPoints {
+		return s, errors.New("the Combat Stats need Hit Points, written like 11/11")
 	}
 	s.Skills, s.unscored = parseSkills(section(text, "Skills"))
 	conflicts, err := parseConflicts(section(text, "Inner Conflict"))

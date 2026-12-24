@@ -158,6 +158,12 @@ func (t *Table) Play(ctx context.Context) error {
 		if t.owed, err = t.round(ctx, next); err != nil {
 			return err
 		}
+		if len(t.state().Present()) == 0 {
+			if _, err := t.next(ctx, &turn{who: game.GM, ending: true}, nobodyLeft, ""); err != nil {
+				return err
+			}
+			return t.end(ctx)
+		}
 	}
 }
 
@@ -179,6 +185,9 @@ func (t *Table) begin() error {
 		return nil
 	}
 	present := s.Present()
+	if len(present) == 0 && len(s.Dead) > 0 {
+		return errors.New("everybody in this game has died. Start another with: campaigner play")
+	}
 	if len(present) == 0 {
 		present = t.Campaign.Starting
 	}
@@ -235,7 +244,7 @@ func (t *Table) closeScene(ctx context.Context) error {
 }
 
 func (t *Table) quietest() []string {
-	present := t.state().Present()
+	present := t.able(t.state().Present())
 	if len(present) == 0 {
 		return nil
 	}
@@ -244,9 +253,9 @@ func (t *Table) quietest() []string {
 
 func (t *Table) asks(id string) (ask, reminder string) {
 	if _, ok := game.InCast(id); ok {
-		return t.clothes(id) + t.exposed(id) + fmt.Sprintf(castBriefing, t.called(id)), castReminder
+		return t.clothes(id) + t.health(id) + t.exposed(id) + fmt.Sprintf(castBriefing, t.called(id)), castReminder
 	}
-	return t.clothes(id) + t.exposed(id) + playerBriefing, playerReminder
+	return t.clothes(id) + t.health(id) + t.exposed(id) + playerBriefing, playerReminder
 }
 
 // end lets everyone write their private record, then closes the session.
@@ -298,14 +307,17 @@ func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*tur
 			return now, err
 		}
 	}
-	return now, nil
+	if now.who == game.GM || now.closing {
+		return now, nil
+	}
+	return now, t.wearsOff(now.who)
 }
 
 // fulfilled is whether a turn did what it was for: any act from a player, and a
 // hand-over from the GM unless there is nothing left to hand over.
 func (t *Table) fulfilled(n *turn) bool {
 	if n.who == game.GM && !n.closing && !n.ending {
-		return len(n.handed) > 0 || t.finished()
+		return len(n.handed) > 0 || t.finished() || len(t.able(t.state().Present())) == 0
 	}
 	return n.acted
 }
