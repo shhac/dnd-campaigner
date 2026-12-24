@@ -34,14 +34,14 @@ type (
 		KnownAs string   `json:"known_as"`
 		Toward  string   `json:"talking_to"`
 		Sung    bool     `json:"sung"`
-		Reveals []string `json:"reveals"`
+		telling
 	}
 	actArgs struct {
-		Text    string    `json:"text"`
-		Hidden  bool      `json:"hidden"`
-		Mood    string    `json:"mood"`
-		Using   []useArgs `json:"using"`
-		Reveals []string  `json:"reveals"`
+		Text   string    `json:"text"`
+		Hidden bool      `json:"hidden"`
+		Mood   string    `json:"mood"`
+		Using  []useArgs `json:"using"`
+		telling
 	}
 	tryArgs struct {
 		Skill  string    `json:"skill"`
@@ -66,7 +66,7 @@ func (t *Table) playerTools(id string) []seat.Tool {
 		conflicts = append(conflicts, c.When)
 	}
 	uses := usingField(character.Sheet.Uses())
-	more := append(slices.Clone(uses), revealsField())
+	more := append(slices.Clone(uses), tellingFields(id)...)
 	return append(t.wardrobe(id),
 		t.sayTool(id),
 		t.actTool(id, "Do something that can't fail. One or two sentences, third person, present tense.", more...),
@@ -76,13 +76,14 @@ func (t *Table) playerTools(id string) []seat.Tool {
 				seat.Text("skill", "The skill, ability, saving throw, tool or attack that fits best: "+campaign.Checks()+"."),
 				seat.Text("doing", "What you are attempting and how, never how it turns out."), hiddenFlag(), moodField()}, uses...)...),
 			during(t, id, playing, func(now *turn, a tryArgs) (string, error) { return t.try(now, id, a) })),
-		seat.NewTool("torn", "Roll privately when you honestly can't decide. Nobody else learns that you rolled.",
+		seat.NewTool("torn", "Roll privately when you honestly can't decide what to do. Nobody else learns that you rolled. Not for whether to tell a secret: only you can decide that.",
 			seat.Object(seat.OneOf("over", "Which of your inner conflicts this is.", conflicts...)),
-			during(t, id, wondering, func(_ *turn, a tornArgs) (string, error) {
+			during(t, id, wondering, func(now *turn, a tornArgs) (string, error) {
 				row, ok := character.Sheet.Conflict(a.Over)
 				if !ok {
 					return "", seat.Refuse("That isn't on your sheet. Choose from: %s", strings.Join(conflicts, "; "))
 				}
+				now.torn = true
 				return t.settleConflict(id, row)
 			})),
 		t.keepTool(id),
@@ -113,9 +114,7 @@ func (t *Table) sayTool(id string) seat.Tool {
 		seat.Maybe(seat.Text("talking_to", "Only when these words are for yourself, or for an animal or thing that can't answer: which it is, in a few plain words, such as \"herself\" or \"the old mule\". Use say again for words to anyone or anything else.")),
 		seat.Maybe(seat.Flag("sung", "true if you sing these words.")),
 	}
-	if !game.Outside(id) || len(t.secrets(id)) > 0 {
-		fields = append(fields, revealsField())
-	}
+	fields = append(fields, tellingFields(id)...)
 	if game.Outside(id) {
 		fields = append(fields, seat.Maybe(seat.Text("known_as", "Only when these words tell people what to call you: the name you give them, true or not.")))
 	}
@@ -166,7 +165,7 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	gone, err := t.letSlip(now, id, a.Reveals, heard)
+	gone, err := t.letSlip(now, id, a.telling, heard)
 	if err != nil {
 		return "", err
 	}
@@ -192,7 +191,7 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	gone, err := t.letSlip(now, id, a.Reveals, witnesses)
+	gone, err := t.letSlip(now, id, a.telling, witnesses)
 	if err != nil {
 		return "", err
 	}

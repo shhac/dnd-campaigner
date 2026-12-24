@@ -7,35 +7,34 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
-// confession is a game in which Ossara keeps trying to tell a secret, with every
-// die landing on the same number. It gives back what her tools answered.
-func confession(t *testing.T, die int, prepare func(*Table)) (*Table, []string) {
+// confession is a game in which Ossara keeps saying what she shouldn't, each time
+// in one of these ways. It gives back what her tools answered.
+func confession(t *testing.T, prepare func(*Table), ways ...m) (*Table, []string) {
 	t.Helper()
 	var answers []string
 	fake := newFake(t, func(who string, turn int, heard string, use call) error {
 		switch {
 		case closing(heard):
 			return nil
-		case who == game.GM && turn%2 == 1:
+		case who == game.GM && turn == 1:
 			use("hand_over", handTo("Ossara"))
 			return nil
 		case who == game.GM:
 			use("end_beat", m{"summary": "Done.", "took": 1})
 			return nil
-		case who != "Ossara":
+		case who != "Ossara" || turn > 1:
 			use("pass", m{})
 			return nil
 		}
-		if turn == 1 {
-			use("keep", m{"name": "The map", "what": "She burnt it.", "why": "They'd never forgive her.", "above_all": "Lasinne, whose it was"})
+		use("keep", m{"name": "The map", "what": "She burnt it.", "why": "They'd never forgive her.", "above_all": "Lasinne, whose it was"})
+		use("torn", m{"over": "Going along with a plan"})
+		for _, way := range ways {
+			answers = append(answers, use("say", way))
 		}
-		answers = append(answers, use("say", m{"text": "I burnt it.", "reveals": []string{"the map"}}))
-		answers = append(answers, use("say", m{"text": "I did burn it.", "reveals": []string{"the map"}}))
 		use("pass", m{})
 		return nil
 	})
-	table := ember(t, openLog(t), 3, fake)
-	table.Roll = func(int) int { return die }
+	table := ember(t, openLog(t), 1, fake)
 	if prepare != nil {
 		prepare(table)
 	}
@@ -43,15 +42,19 @@ func confession(t *testing.T, die int, prepare func(*Table)) (*Table, []string) 
 	return table, answers
 }
 
-func TestASecretIsHardToTellAndGetsEasier(t *testing.T) {
-	table, answers := confession(t, 15, nil)
-	want := []string{"can't get it out", "already couldn't", "can't get it out", "already couldn't", "Said.", "Said."} // 18, then 16, then 14
-	if len(answers) != len(want) {
-		t.Fatalf("there were %d answers: %q", len(answers), answers)
-	}
+func TestTellingASecretIsAChoiceMadeKnowingTheStakes(t *testing.T) {
+	bare := m{"text": "I burnt it.", "reveals": []string{"the map"}}
+	meant := m{"text": "I burnt it.", "reveals": []string{"the map"}, "moved_by": movedBy[1], "because": "Lasinne took the blame"}
+	table, answers := confession(t, nil, m{"text": "What map?", "reveals": []string{}}, meant, bare, meant, bare)
+	want := []string{"Said.", "Why you keep it: They'd never forgive her.\nAbove all from: Lasinne, whose it was.\nThe roll you made doesn't decide this.", "Say in moved_by", "Said.", "Said."}
 	for i := range want {
-		if !strings.Contains(answers[i], want[i]) {
-			t.Errorf("answer %d was %q, not %q", i, answers[i], want[i])
+		if i >= len(answers) || !strings.Contains(answers[i], want[i]) {
+			t.Fatalf("answer %d should say %q: %q", i, want[i], answers)
+		}
+	}
+	for _, name := range []string{"Lasinne", "Verdakho", "Drakkenne"} {
+		if !strings.Contains(answers[1], name) {
+			t.Errorf("she wasn't told that %s would hear: %q", name, answers[1])
 		}
 	}
 	spoken := 0
@@ -59,12 +62,12 @@ func TestASecretIsHardToTellAndGetsEasier(t *testing.T) {
 		if e.Kind == game.Speech {
 			spoken++
 		}
-		if e.Kind == game.Inner && (len(e.SeenBy) != 1 || e.SeenBy[0] != "ossara") {
-			t.Errorf("%v learnt of her private roll", e.SeenBy)
+		if e.Kind == game.Inner && e.Roll == nil && (len(e.SeenBy) != 1 || e.SeenBy[0] != "ossara" || !strings.Contains(e.Text, "took the blame")) {
+			t.Errorf("why she told should be hers alone: %+v", e)
 		}
 	}
-	if rolls := count(table.Log, game.Inner); spoken != 2 || rolls != 3 {
-		t.Errorf("%d things were said and there were %d rolls, not 2 and 3: once they know, it isn't hard to say again", spoken, rolls)
+	if spoken != 3 || count(table.Log, game.Inner) != 2 {
+		t.Errorf("%d things were said and %d reasons noted, not 3 and 1: once they know, there's nothing to weigh", spoken, count(table.Log, game.Inner)-1)
 	}
 	if told := table.secretive("ossara"); !strings.Contains(told, "these have learnt it") || !strings.Contains(told, "Lasinne") {
 		t.Errorf("Ossara was reminded %q", told)
@@ -74,24 +77,65 @@ func TestASecretIsHardToTellAndGetsEasier(t *testing.T) {
 	}
 }
 
-func TestOnlyWhoeverIsNamedMakesItHarder(t *testing.T) {
-	_, answers := confession(t, 18, nil)
-	if len(answers) == 0 || answers[0] != "Said." {
-		t.Errorf("18 should be just enough: %q", answers)
-	}
-}
-
 func TestThePersonWatchingCanHaveSomebodyTell(t *testing.T) {
-	table, answers := confession(t, 1, func(table *Table) {
+	_, answers := confession(t, func(table *Table) {
 		if err := table.arrival(); err != nil {
 			t.Fatal(err)
 		}
 		if err := table.Nudge("ossara", "Tell them about the map."); err != nil {
 			t.Fatal(err)
 		}
-	})
-	if len(answers) == 0 || answers[0] != "Said." || count(table.Log, game.Inner) != 0 {
+	}, m{"text": "I burnt it.", "reveals": []string{"the map"}})
+	if len(answers) == 0 || answers[0] != "Said." {
 		t.Errorf("she was nudged into telling, but heard %q", answers)
+	}
+}
+
+func TestSomebodyOutsideThePartyRollsToTell(t *testing.T) {
+	for _, c := range []struct {
+		die     int
+		tightly string
+		won     bool
+		want    string
+	}{
+		{11, earned, false, "think better of it"}, {12, earned, false, "Said."},
+		{17, never, false, "think better of it"}, {18, never, false, "Said."},
+		{1, never, true, "Said."},
+	} {
+		var answers []string
+		fake := newFake(t, func(who string, turn int, heard string, use call) error {
+			switch {
+			case closing(heard):
+				return nil
+			case who == "Currodze":
+				for range 2 {
+					answers = append(answers, use("say", m{"text": "It was the clerk.", "gives_away": "who did it", "how_tightly": c.tightly}))
+				}
+				use("pass", m{})
+				return nil
+			case who != game.GM:
+				use("pass", m{})
+				return nil
+			case turn == 1:
+				use("enter", m{"who": "Currodze", "as": "the woman at the crates"})
+				if got := use("cue", m{"who": "Currodze", "prompt": "They've asked who did it.", "won_over": c.won}); strings.Contains(got, "Telling") {
+					t.Errorf("the Game Master was told of a private roll: %q", got)
+				}
+				use("hand_over", handTo("Ossara"))
+				return nil
+			}
+			use("end_beat", m{"summary": "Done.", "took": 1})
+			return nil
+		})
+		table := ember(t, openLog(t), 1, fake)
+		table.Roll = func(int) int { return c.die }
+		play(t, table)
+		if len(answers) != 2 || !strings.Contains(answers[0], c.want) {
+			t.Errorf("%+v: heard %q", c, answers)
+		}
+		if rolls := count(table.Log, game.Inner); (rolls == 0) != c.won || rolls > 1 {
+			t.Errorf("%+v: rolled %d times, and a second try in one scene shouldn't", c, rolls)
+		}
 	}
 }
 

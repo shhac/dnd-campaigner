@@ -149,28 +149,24 @@ Last night Hepzibah told him who was coming to breakfast.
 - **Why**: She'll be tried on Friday because of him, and nobody on the Row would speak to him again
 - **Above all**: Ebrel, who's been kind to him, and Loveday, who'd forgive him, and that would be worse
 - **Would tell**: Ebrel being failed at the basin with no other way to stop it
-- **Hold**: 17
 
 ### The fifteen
 - **What**: It wasn't quick thinking that saved fifteen of Ward Four. He picked the ones who had a chance, shut the door, and left the other eleven to the cold
 - **Learnt**: He did it, the night that Constance stopped
 - **Why**: People call it the best thing he ever did, and he lets them
 - **Would tell**: Being thanked for it once too often
-- **Hold**: 14
 
 ### What he owes
 - **What**: How much he owes Penny Trew, which is more than he earns
 - **Learnt**: He's borrowed it a bit at a time
 - **Why**: Anyone who knew that would soon wonder where the five crowns came from
 - **Knows**: Penny Trew
-- **Hold**: 13
 
 ### The pad
 - **What**: He still has the pad of slips. He hasn't thrown it away
 - **Learnt**: It's in his coat
 - **Why**: Keeping it means that he might do it again, and he knows that
 - **Above all**: Loveday
-- **Hold**: 15
 
 ## Voice
 
@@ -208,7 +204,7 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 | When | Low roll | Middle | High roll | Why |
 |---|---|---|---|---|
 | Feeling against sense | 1-8: feeling wins | | 9-20: sense wins | He's practised at not feeling things until the shift ends |
-| Two goals pull apart | 1-11: covers himself | | 12-20: owns up | He means to. It's always tomorrow |
+| Two goals pull apart | 1-11: looks after himself | | 12-20: goes out of his way for them, and makes a joke of it | He means to put things right. It's always tomorrow |
 | Going along with a plan | 1-9: objects, and says who'll be hurt by it | 10-15: agrees if there's a way out | 16-20: on board | He's seen what plans look like by the time they reach the ward |
 | Committing to something big | 1-11: makes a joke of it | 12-17: names a price | 18-20: commits | Causes kill people |
 | Flaw in play | 1-8: takes the money, or the easy way | | 9-20: leaves it | When he's broke, tired or both |

@@ -136,7 +136,6 @@ She was assigned to the joint investigation not because the Mint trusts her judg
 - **Above all**: Théodarrhe, because they're the most dangerous person in the room, and this is leverage.
 - **Knows**: Her mother
 - **Would tell**: If it came out some other way first, or the case couldn't be solved without it.
-- **Hold**: 17
 
 ### Managing the truth
 - **What**: The Mint expects her to find the truth and then to manage it. If something in the ledgers touches the Mint, the Mint sees it first.
@@ -145,19 +144,16 @@ She was assigned to the joint investigation not because the Mint trusts her judg
 - **Above all**: Kes, because he'd stop looking for a murderer and go after the Mint.
 - **Knows**: The Mint
 - **Would tell**: If managing it would mean telling an outright lie, or letting an innocent person take the blame.
-- **Hold**: 16
 
 ### What happens if she fails
 - **What**: The Mint keeps her family because it needs fixers. If she fails here, it may have no more use for them, or for her. It's what she's most afraid of.
 - **Why**: Nobody bargains well once the other side knows they're desperate. Every trust is a contract, and she won't show anyone how badly she needs this one.
 - **Would tell**: Somebody who'd told her what they stood to lose, and asked for nothing in return.
-- **Hold**: 16
 
 ### Belonging nowhere
 - **What**: Her elven blood makes her an outsider to everyone in the city. The Mint calls it useful. She minds it more than she lets anyone see.
 - **Why**: She's made it into a weapon, and it only works while it doesn't seem to hurt. She'd never complain of it to the people who opened every door for her.
 - **Would tell**: Somebody who is also only tolerated here, late, and not as part of a bargain.
-- **Hold**: 15
 
 ## Voice
 

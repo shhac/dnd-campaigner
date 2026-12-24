@@ -127,19 +127,16 @@ If the rot spreading through the Lower City connects to what the Fist is hiding.
 - **Learnt**: By asking quietly, while she still wore the badge.
 - **Why**: She walked away clean, before the Fist decided she was asking too much. Sergeant Dunwood asked the same questions and was gone in two weeks. If this gets back to the Fist, so is she.
 - **Would tell**: Somebody with a piece of it themselves, or anyone about to trust an officer with their life.
-- **Hold**: 15
 
 ### Looking for Kara
 - **What**: She isn't only here for the coin. She means to find out what happened to Sergeant Kara Dunwood, and whether the rot has to do with what the Fist is hiding. She thinks Kara is probably dead.
 - **Why**: Vendrath wanted muscle that wouldn't ask questions, and she's here to ask them. And if she says Kara's name, she'll have to say the rest, that she's probably looking for a body.
 - **Would tell**: Somebody who's stood by her when it cost them.
-- **Hold**: 13
 
 ### The ones who were clean
 - **What**: She has accused good people of things they didn't do, because she couldn't believe that anyone in power was honest.
 - **Why**: She can't always tell when she's right. If the others knew, they wouldn't listen the time it matters.
 - **Would tell**: If she was about to do it again, and saw it in time.
-- **Hold**: 14
 
 ## Voice
 

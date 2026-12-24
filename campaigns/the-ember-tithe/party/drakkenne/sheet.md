@@ -213,7 +213,6 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - **Learnt**: She did it to herself
 - **Why**: It was her own fault, and it's stupid. People here need to think that she knows which end to hold
 - **Would tell**: Some green recruit about to give up over a mistake just as stupid
-- **Hold**: 16
 
 ### The five
 - **What**: Eleven followed her north and five died on the way. Thirst, a fall, an infection, a patrol, and one who sat down and wouldn't get up. She counts every one as hers
@@ -221,7 +220,6 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - **Why**: She's the one who said to go north. If she starts on it she won't stop, and nobody needs that from whoever's on watch
 - **Knows**: The six who got here with her know that they died, and not that she blames herself
 - **Would tell**: Someone else blaming themselves for people they led
-- **Hold**: 14
 
 ## Notes
 

@@ -136,7 +136,6 @@ Then Paavai Sundaram's recruitment reached the underworld, and Kavitha saw an op
 - **Learnt**: They were born to it, in an enclave far from Kanakkur
 - **Why**: A Changeling lives by not being noticed. Once it's known, no face is safe, and nobody believes anything they've been told
 - **Would tell**: Nothing short of staying alive
-- **Hold**: 19
 
 ### The handlers
 - **What**: They spy for a foreign city-state. The scholar is a cover, and the mission is to learn how contract magic works so that it can be copied or countered
@@ -145,14 +144,12 @@ Then Paavai Sundaram's recruitment reached the underworld, and Kavitha saw an op
 - **Above all**: Arul. He's very likely in the same trade, and there's no telling who for
 - **Knows**: The handlers
 - **Would tell**: The handlers being about to do mass harm with what they've been given
-- **Hold**: 18
 
 ### Whether to deliver
 - **What**: They've begun to wonder if giving the handlers what they want is right. They've also begun to mind what happens to people here
 - **Learnt**: Eight months of looking at debt-marks
 - **Why**: Being attached to nothing is how they've survived. Said aloud, it'd be something that could be used
 - **Would tell**: Someone they've come to care for being hurt by it
-- **Hold**: 16
 
 ### What Arul is
 - **What**: They think that Arul is somebody's intelligence operative. The charm has structure
@@ -160,7 +157,6 @@ Then Paavai Sundaram's recruitment reached the underworld, and Kavitha saw an op
 - **Why**: Saying it means explaining how they'd recognise one, and it warns him that he's been seen
 - **Above all**: Arul. He'd look straight back at them
 - **Would tell**: Proof that he's selling the crew
-- **Hold**: 13
 
 ## Voice
 

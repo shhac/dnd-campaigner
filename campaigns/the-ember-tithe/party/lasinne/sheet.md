@@ -213,7 +213,6 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - **Learnt**: She was in the herb garden when the fires started
 - **Why**: She got out and they didn't. Other people here need tending first, and she doesn't want them tending her
 - **Would tell**: Someone else who left people behind
-- **Hold**: 14
 
 ### What she feels near him
 - **What**: When she's close to Verdakho the cold stops, and something passes between them. She thinks that it's love
@@ -221,14 +220,12 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - **Why**: They hardly know each other. It sounds foolish, and he has enough to carry
 - **Above all**: Verdakho
 - **Would tell**: Him being hurt, or him asking her what's wrong
-- **Hold**: 11
 
 ### How cold she sleeps
 - **What**: She keeps giving her blanket away and sleeping cold, and she isn't strong. Without somebody to protect her she wouldn't last
 - **Learnt**: She's a healer. She can read her own body too
 - **Why**: She'd never ask. They'd make her keep the blanket, and somebody always needs it more
 - **Would tell**: Being asked by someone who has already noticed
-- **Hold**: 11
 
 ## Notes
 

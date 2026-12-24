@@ -161,12 +161,14 @@ func (s *Screen) Event(e game.Event) {
 		s.private(s.name(game.GM), "brings in "+e.Name+", known as “"+e.Voice+"”", e.Text)
 	case game.Exit:
 		s.private(s.name(game.GM), "lets "+s.called[e.Who[0]]+" go", "")
-	case game.Ruling, game.Note, game.Journal, game.Inner, game.Nudge, game.Kept:
+	case game.Inner:
+		s.private(s.name(e.Actor), game.Privately(e), e.Text)
+	case game.Ruling, game.Note, game.Journal, game.Nudge, game.Kept:
 		s.private(s.name(e.Actor), labels[e.Kind], e.Text)
 	}
 }
 
-var labels = map[game.Kind]string{game.Ruling: "ruling", game.Note: "note", game.Journal: "journal", game.Inner: "private roll", game.Nudge: "nudge", game.Kept: "secret"}
+var labels = map[game.Kind]string{game.Ruling: "ruling", game.Note: "note", game.Journal: "journal", game.Nudge: "nudge", game.Kept: "secret"}
 
 // manner is how something was said.
 func manner(e game.Event) string {

@@ -32,6 +32,7 @@ type (
 	cueArgs struct {
 		Who    string `json:"who"`
 		Prompt string `json:"prompt"`
+		Won    bool   `json:"won_over"`
 	}
 	exitArgs struct {
 		Who string `json:"who"`
@@ -53,7 +54,8 @@ func (t *Table) castGMTools() []seat.Tool {
 		seat.NewTool("cue", "Give someone you've brought in a moment to speak or act, and hear what they do. They've seen and heard what happened around them.",
 			seat.Object(
 				seat.Text("who", "Who."),
-				seat.Text("prompt", "What is in front of them, in a sentence. Only they see this. Say what they notice or feel, not what to say.")),
+				seat.Text("prompt", "What is in front of them, in a sentence. Only they see this. Say what they notice or feel, not what to say."),
+				seat.Maybe(seat.Flag("won_over", "true if the party has earned or forced the truth out of them, as with a check that went well. Otherwise they may think better of telling a secret."))),
 			t.cue),
 		seat.NewTool("exit", "Let someone you brought in go, once they've left the story for now.",
 			seat.Object(seat.Text("who", "Who.")),
@@ -62,13 +64,9 @@ func (t *Table) castGMTools() []seat.Tool {
 }
 
 func (t *Table) castTools(id string) []seat.Tool {
-	var more []seat.Field
-	if len(t.secrets(id)) > 0 {
-		more = append(more, revealsField())
-	}
 	return []seat.Tool{
 		t.sayTool(id),
-		t.actTool(id, "Do something. One or two sentences, third person, present tense. If it might fail, describe only the attempt, and the Game Master says how it goes.", more...),
+		t.actTool(id, "Do something. One or two sentences, third person, present tense. If it might fail, describe only the attempt, and the Game Master says how it goes.", tellingFields(id)...),
 		t.passTool(id),
 	}
 }
@@ -222,13 +220,15 @@ func (t *Table) cue(ctx context.Context, a cueArgs) (string, error) {
 	asks, reminder := t.asks(id)
 	t.Thinking(id)
 	defer t.Thinking(game.GM)
-	if _, err := t.take(gm.ctx, &turn{who: id}, asks, reminder); err != nil {
+	if _, err := t.take(gm.ctx, &turn{who: id, freely: a.Won}, asks, reminder); err != nil {
 		t.fail(gm, err)
 		return "", err
 	}
 	var done []string
 	for _, e := range t.Log.Events()[before:] {
-		done = append(done, t.tell(game.GM, e))
+		if e.Witnessed(game.GM) {
+			done = append(done, t.tell(game.GM, e))
+		}
 	}
 	if len(done) == 0 {
 		return t.name(id) + " lets the moment go by.", nil

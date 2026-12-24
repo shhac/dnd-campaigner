@@ -14,11 +14,10 @@ type Secret struct {
 	Above  string `json:"above,omitempty"`  // who mustn't know it most of all, and why
 	Knows  string `json:"knows,omitempty"`  // who knew it before play
 	Would  string `json:"would,omitempty"`  // what might bring it out of them
-	Hold   int    `json:"hold,omitempty"`   // what a d20 has to reach before they can tell it
 	Over   bool   `json:"over,omitempty"`   // it doesn't matter who knows any more
 }
 
-// Keeping is how hard somebody has lately tried to tell a secret.
+// Keeping is how often somebody outside the party has nearly told a secret.
 type Keeping struct {
 	Failed int  // how many times they couldn't
 	Shut   bool // they already couldn't in this scene
@@ -38,9 +37,6 @@ func With(all []Secret, s Secret) []Secret {
 			*f.now = *f.was
 		}
 	}
-	if now.Hold == 0 {
-		now.Hold = was.Hold
-	}
 	changed := slices.Clone(all)
 	changed[i] = now
 	return changed
@@ -56,9 +52,6 @@ func secretKey(name string) string {
 // Out is who has learnt one of somebody's secrets in play.
 func (s State) Out(owner, name string) []string { return s.Told[owner][secretKey(name)] }
 
-// Kept is how telling a secret has gone.
-func (s State) Kept(owner, name string) Keeping { return s.Keepings[owner][secretKey(name)] }
-
 func (s *State) learn(owner string, names, who []string) {
 	if s.Told[owner] == nil {
 		s.Told[owner] = map[string][]string{}
@@ -73,21 +66,17 @@ func (s *State) learn(owner string, names, who []string) {
 	}
 }
 
-func (s *State) heldBack(owner string, names []string) {
-	if s.Keepings[owner] == nil {
-		s.Keepings[owner] = map[string]Keeping{}
-	}
-	for _, name := range names {
-		was := s.Keepings[owner][secretKey(name)]
-		s.Keepings[owner][secretKey(name)] = Keeping{Failed: was.Failed + 1, Shut: true}
+// loosen lets everybody try again to say what they couldn't.
+func (s *State) loosen() {
+	for id, was := range s.Keepings {
+		s.Keepings[id] = Keeping{Failed: was.Failed}
 	}
 }
 
-// loosen lets everybody try again to say what they couldn't.
-func (s *State) loosen() {
-	for _, theirs := range s.Keepings {
-		for k, was := range theirs {
-			theirs[k] = Keeping{Failed: was.Failed}
-		}
+// Privately is what a private moment was: a roll, or something they decided.
+func Privately(e Event) string {
+	if e.Roll == nil {
+		return "a private choice"
 	}
+	return "a private roll"
 }

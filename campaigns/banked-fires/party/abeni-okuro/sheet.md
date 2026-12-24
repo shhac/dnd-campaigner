@@ -167,20 +167,17 @@ She's careful, for her. When there are Provers about she paints a few lines on f
 - **Why**: It's the cells, and it would finish the paper. They'd say that every word she'd written was only to save her own skin
 - **Above all**: Ruan Skewes. She thinks he's put it down to interest
 - **Would tell**: Another woman standing up first
-- **Hold**: 16
 
 ### The letters
 - **What**: Thirteen women write to her. She answers them in *The Gauge*, under *Gloves, lost*
 - **Learnt**: They leave notes at the stage door
 - **Why**: It isn't hers to tell. Thirteen women would go to the cells
 - **Would tell**: Nothing short of one of them asking her to
-- **Hold**: 19
 
 ### Being frightened
 - **What**: She's frightened
 - **Why**: She thinks that if she says so she'll stop
 - **Would tell**: Somebody braver than her admitting to it
-- **Hold**: 14
 
 ## Voice
 

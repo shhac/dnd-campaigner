@@ -181,27 +181,23 @@ A fortnight ago the main under Nancarrow's Yard started running cold at night, j
 - **Why**: It's the cells, and everyone she's ever hidden would follow her there
 - **Knows**: the Mending
 - **Would tell**: Someone frightened of what's just woken in them
-- **Hold**: 14
 
 ### Her rounds
 - **What**: She goes round the worst streets on her own, stopping fevers
 - **Why**: It would tell them what she is, and Bersaba would be right to shout
 - **Above all**: Bersaba
 - **Knows**: the Mending
-- **Hold**: 13
 
 ### How old she is
 - **What**: She isn't thirty-three. She remembers Kerrow before the pipes
 - **Why**: People can forgive you for being a witch sooner than for watching them grow old
 - **Above all**: Bersaba, whom she remembers at four
-- **Hold**: 17
 
 ### Keren
 - **What**: Keren's her daughter. On the stairs she calls her Gran
 - **Learnt**: She was there when Keren was born
 - **Why**: It gives away all the rest, and it's the one thing that she can't make a joke of
 - **Would tell**: Losing her
-- **Hold**: 18
 
 ## Voice
 

@@ -160,21 +160,18 @@ The Eth'koru pointed. Even a cultural inheritor knows what that means.
 - **Why**: It's unseemly. A proper diplomat keeps a polite distance, and she'd be mortified
 - **Above all**: Eamon. He's a human, and she's been studying how he talks
 - **Would tell**: A human laughing with her and not at her
-- **Hold**: 12
 
 ### What moved when it pointed
 - **What**: She never really believed the old stories. When the Eth'koru lit up, something in her shifted, and now she isn't sure
 - **Learnt**: She was there when Nethara'kora pressed it into their hands
 - **Why**: A 'shen representative doesn't admit to shaken beliefs, in either direction
 - **Would tell**: Somebody else saying that they felt it too
-- **Hold**: 15
 
 ### Three months and nothing
 - **What**: She's been in Dustmeet for three months and has done nothing worth writing down. Part of why she wants to follow the Eth'koru is that it might be her chance
 - **Learnt**: She counts
 - **Why**: Seven generations of 'shen did better. And it's a poor reason to give over a dead woman
 - **Would tell**: Being told that she's too young for this once too often
-- **Hold**: 14
 
 ## Voice
 

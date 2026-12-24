@@ -172,7 +172,6 @@ And now Tryphena goes out in the snow with no coat on. She's engaged to be marri
 - **Why**: She'd lose the house, the shares and her neck, and there'd be a month of speeches and a hundred years of something worse
 - **Knows**: Tryphena
 - **Would tell**: Being found out already, by someone she needs
-- **Hold**: 18
 
 ### What Tryphena has
 - **What**: It has woken in Tryphena too. Tryphena takes it for a fever
@@ -180,13 +179,11 @@ And now Tryphena goes out in the snow with no coat on. She's engaged to be marri
 - **Why**: Once it's said, Tryphena's life as it was is over, and Gwenifer hasn't been able to do that to her
 - **Above all**: Tryphena
 - **Would tell**: Tryphena being in danger from not knowing
-- **Hold**: 15
 
 ### The unsigned letter
 - **What**: Three years ago, one bad night, she wrote it all down in a letter and left it, unsigned, where a stranger would find it
 - **Learnt**: She did it
 - **Why**: It was the stupidest thing she's ever done, and somebody may still have it
-- **Hold**: 16
 
 ## Voice
 

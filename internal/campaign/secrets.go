@@ -3,33 +3,21 @@ package campaign
 import (
 	"fmt"
 	"slices"
-	"strconv"
 	"strings"
 
 	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
-const (
-	secretsHeading = "Secrets"
-	// DefaultHold is what a d20 has to reach before somebody can tell a secret.
-	DefaultHold = 15
-)
+const secretsHeading = "Secrets"
 
-// Secrets is what somebody keeps to themselves as play begins. In the prologue
-// it's too early for whatever their page says.
+// Secrets is what one of the party keeps to themselves as play begins. In the
+// prologue it's too early for whatever their sheet says.
 func (c *Campaign) Secrets(id string, past game.Past) []game.Secret {
-	if m, ok := c.Character(id); ok {
-		if c.inPrologue(id, past) {
-			return nil
-		}
-		return m.Sheet.Secrets
-	}
-	inner, _ := game.InCast(id)
-	i := slices.IndexFunc(c.Cast, func(p Person) bool { return p.ID == inner })
-	if i < 0 || past == game.Telling {
+	m, ok := c.Character(id)
+	if !ok || c.inPrologue(id, past) {
 		return nil
 	}
-	return c.Cast[i].secrets
+	return m.Sheet.Secrets
 }
 
 // parseSecrets reads the Secrets section, which has a heading for each.
@@ -53,7 +41,7 @@ func parseSecrets(text string) ([]game.Secret, error) {
 }
 
 func parseSecret(name, body string) (game.Secret, error) {
-	s := game.Secret{Name: name, Hold: DefaultHold}
+	s := game.Secret{Name: name}
 	fields := map[string]*string{"What": &s.What, "Learnt": &s.Learnt, "Why": &s.Why, "Above all": &s.Above, "Knows": &s.Knows, "Would tell": &s.Would}
 	for line := range strings.Lines(body) {
 		line = strings.TrimSpace(line)
@@ -64,14 +52,8 @@ func parseSecret(name, body string) (game.Secret, error) {
 		switch {
 		case !ok:
 			return s, fmt.Errorf("has a line that isn't like \"- **Why**: …\": %s", line)
-		case field == "Hold":
-			hold, err := strconv.Atoi(value)
-			if err != nil || hold < 1 || hold > 20 {
-				return s, fmt.Errorf("needs a Hold from 1 to 20, not %q", value)
-			}
-			s.Hold = hold
 		case fields[field] == nil:
-			return s, fmt.Errorf("has %s, which isn't one of What, Learnt, Why, Above all, Knows, Would tell and Hold", field)
+			return s, fmt.Errorf("has %s, which isn't one of What, Learnt, Why, Above all, Knows and Would tell", field)
 		default:
 			*fields[field] = value
 		}

@@ -42,7 +42,7 @@ The game waits for you: while you read one turn, the next is being prepared, and
 | turn the sound off, or change its volume | M, or the cog |
 | turn off only the music, or change its volume | the cog |
 | see only what one character knows | press them, then **See through their eyes**. Their name at the top, with an ×, takes you back |
-| see journals, private rolls and the Game Master's notes | the cog, then **Everybody's secrets**. **Spoilers** |
+| see journals, private rolls and choices, and the Game Master's notes | the cog, then **Everybody's secrets**. **Spoilers** |
 | read a character's sheet | press them, then **Character sheet** |
 | reread or jump back | the open book |
 
@@ -155,7 +155,7 @@ Give these to `play` or `continue`. All but `--web` and `--reveal` are saved wit
 | `--gm`, `--players`, `--npcs` | which model plays the Game Master, the party, and everyone else. `claude:opus`, `claude:opus` and `claude:sonnet` unless you say |
 | `--names` | in the browser, which model tells people from places when somebody says a name that the campaign doesn't explain. `claude:haiku` unless you say; `none` turns it off. It is given only the words the name was said in, and play never waits for it |
 | `--model Lasinne=claude:sonnet` | a different model for one person, in the party or with a page in `cast/`. Repeat it for more |
-| `--reveal` | also shows journals, private rolls and the Game Master's notes. In the browser, it starts with everybody's secrets on. **Spoilers** |
+| `--reveal` | also shows journals, private rolls and choices, and the Game Master's notes. In the browser, it starts with everybody's secrets on. **Spoilers** |
 
 Games are saved outside this folder, in `~/.local/state/app.paulie.dnd-campaigner/games/`.
 
@@ -176,9 +176,9 @@ Each `new` is a conversation with a designer that asks, proposes, then writes th
 
 A Go program runs the table. It holds the story so far, rolls the dice, keeps count of hit points, conditions, money, belongings, the time and whatever runs out, decides whose turn it is (whoever is spoken to answers next, until two people have gone back and forth long enough for somebody else or the Game Master to come in; otherwise it rolls for who goes first, and when the party is apart it stays with one place for a few turns before it cuts to another), and gives each character a sealed AI session of their own. People outside the party get one too, whenever the Game Master brings them in, so an innkeeper can only give away what the innkeeper knows. Only one of them plays at a time, and each has heard whatever came before, so nobody talks over anybody. A character's session is given the character's own sheet, what everyone knows, and what the character has witnessed. It has no other way to look anything up, so secrets, motives and journals stay private because nothing else can reach them, not because a prompt asked nicely.
 
-The Game Master sees every sheet and page, but never a journal or a private roll.
+The Game Master sees every sheet and page, but never a journal, or a private roll or choice.
 
-Characters guard what they know from each other, too. Each secret on a sheet says how they learnt it, why they keep it, who above all mustn't know and what might bring it out. When an AI's words would give one away to somebody who doesn't know it, a private roll decides whether they can get it out. It's harder in front of whoever mustn't know most, and easier each scene they've tried. The table remembers who has been told. If you play the character, or nudge them into telling, it's up to you and there's no roll.
+Characters guard what they know from each other, too. Each secret on a sheet says how they learnt it, why they keep it, who above all mustn't know and what might bring it out. Asked about one, they'll usually deny it, dodge or lie. Telling is their own choice, but before anybody hears it the table stops them, shows them what they stand to lose and who'd hear, and asks what's moving them. For people outside the party a private roll decides instead, unless the party has won them over. The table remembers who has been told. If you play the character, or nudge them into telling, nothing stops you.
 
 - `go test ./...` plays a game with a secret planted in every private place, and fails if one reaches the wrong session, or the page of someone looking through the wrong eyes.
 - `bin/campaigner doctor` checks that real sessions on your machine get only the game's tools. Claude Code also tells each session your account's email address, which can't be turned off.

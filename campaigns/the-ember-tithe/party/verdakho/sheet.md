@@ -243,21 +243,18 @@ The quartermaster. The one who counts the stores, plans the routes, and makes su
 - **Why**: He doesn't know what it is, so he can't tell what it'd cost to share. People would be frightened of him, or want something from it. He says that it's an old injury
 - **Knows**: Nobody
 - **Would tell**: Keeping quiet costing somebody their life
-- **Hold**: 16
 
 ### The pull
 - **What**: He's drawn to certain people. It isn't grief or loneliness, because it has a direction. The Mark warms when they drop their guard, and it feels good
 - **Learnt**: He feels it when someone meets his eyes and means what they say
 - **Why**: They'd wonder whether anything he does for them is his own idea. He doesn't trust it himself
 - **Would tell**: One of them telling him that they feel it as well
-- **Hold**: 15
 
 ### The canal junction
 - **What**: He was under the merchant house when the city burned. The water drew back and returned warm, tasting of copper, and something happened to him there that he can't properly remember. He didn't just survive it
 - **Learnt**: He was there, checking a wet shipment by lantern light
 - **Why**: If he says it out loud, it's real. And he can't answer the first question that anyone would ask
 - **Would tell**: Someone else who was near the canals that night
-- **Hold**: 14
 
 ## Notes
 

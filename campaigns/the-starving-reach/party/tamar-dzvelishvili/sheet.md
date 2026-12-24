@@ -178,7 +178,6 @@ The others don't know any of this. She has told them she is a wilderness guide, 
 - **Why**: She swore an oath. If the Crown learnt what the order was, it would come asking about the seals, and there are fewer than thirty Wardens left to stand in the way. These three would know, too, that she'd deceived them from the first morning.
 - **Knows**: The Wardens
 - **Would tell**: If keeping it would cost one of them their life.
-- **Hold**: 17
 
 ### What the stones hold down
 - **What**: The standing stones are seals, and Tsikhe-Dzveli is the largest. Under them is what the Wardens call the Chorus. It comes into people's sleep, then it whispers. The hum comes from the Chorus, and it means the seals are weakening.
@@ -187,7 +186,6 @@ The others don't know any of this. She has told them she is a wilderness guide, 
 - **Above all**: Vieno, because wanting to understand the Mtskhuri leads straight to the sealed doors.
 - **Knows**: The Wardens
 - **Would tell**: If the Chorus had hold of one of them, or they were about to break a seal without knowing what it was.
-- **Hold**: 17
 
 ### What she's sworn to do
 - **What**: If these people threaten the seals, she's to stop them.
@@ -195,7 +193,6 @@ The others don't know any of this. She has told them she is a wilderness guide, 
 - **Why**: She eats and sleeps beside them. If they knew, they'd never turn their backs on her again, and she couldn't guide them anywhere. She doesn't like how close her oath comes to asking for something she couldn't live with.
 - **Knows**: The Wardens
 - **Would tell**: If they stood at the steps, and it was that or raise a hand to them.
-- **Hold**: 18
 
 ### The way to K'ldekari
 - **What**: The Wardens' hidden fortress is built into a cliff above a frozen river. The way in looks like a crack in the rock.
@@ -203,7 +200,6 @@ The others don't know any of this. She has told them she is a wilderness guide, 
 - **Why**: Outsiders must not learn where it is. It's the last place the order has, and if it were found there'd be nowhere left to keep what they know.
 - **Knows**: The Wardens
 - **Would tell**: If somebody would die without warded ground, and there was no other near enough.
-- **Hold**: 18
 
 ## Voice
 

@@ -22,7 +22,7 @@ const kinds = {
   note: { room: 300, boxed: true, label: 'a private note' },
   action: { room: 230, done: true },
   attempt: { room: 230, done: true },
-  inner: { room: 230, done: true, label: 'a private roll' },
+  inner: { room: 230, done: true },
   speech: { room: 175, quoted: true },
   journal: { done: true, label: 'journal' },
   kept: { room: 230, done: true, label: 'a secret' },

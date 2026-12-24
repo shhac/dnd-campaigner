@@ -182,14 +182,12 @@ He will follow it until he finds the truth.
 - **Why**: People who hear "stress" stop listening to the rest. He needs them to trust his judgement
 - **Knows**: Magistrate Chen-Okonkwo, and the people who put him on leave
 - **Would tell**: Someone from Third Anchor getting their version in first
-- **Hold**: 15
 
 ### What he's following it for
 - **What**: He's following the compass for Oriel. The research team moved to Second Anchor, Oriel was with it, and he'd be going there whatever the orb pointed at
 - **Learnt**: He asked until they told him it was classified
 - **Why**: He doesn't know yet what he's dealing with. And they'd wonder what he'd do if it came to Oriel or them
 - **Would tell**: Keeping quiet about it putting the group at risk
-- **Hold**: 12
 
 ### What Oriel is to him
 - **What**: Oriel's the one person he's ever let himself relax around. Without that he's only the job, and he's frightened of what three months' silence means
@@ -197,7 +195,6 @@ He will follow it until he finds the truth.
 - **Why**: He doesn't talk about feelings. If he starts, he'll have to say what he thinks has happened
 - **Above all**: Silani'shen. She's friendly the way Oriel is, and she'd keep asking
 - **Would tell**: A long watch with somebody who doesn't push
-- **Hold**: 16
 
 ## Voice
 

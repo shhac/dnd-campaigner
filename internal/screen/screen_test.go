@@ -30,6 +30,7 @@ func scene() []game.Event {
 		{Kind: game.Roll, Actor: "verdakho", Text: "stealth, " + roll.String(), Roll: &roll, SeenBy: []string{gm, "verdakho"}},
 		{Kind: game.Move, Actor: gm, Who: []string{"verdakho"}, Place: "the yard", SeenBy: []string{gm, "verdakho"}},
 		{Kind: game.Journal, Actor: "lasinne", Text: "I liked her.", SeenBy: []string{"lasinne"}},
+		{Kind: game.Inner, Actor: "lasinne", Text: "Telling Ossara “The ford”.", SeenBy: []string{"lasinne"}},
 		{Kind: game.Beat, Actor: gm, Text: "They stayed.", SeenBy: []string{gm}},
 	}
 }

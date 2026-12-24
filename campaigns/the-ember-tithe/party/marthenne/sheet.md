@@ -224,21 +224,18 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - **Learnt**: It's hers. She walked away from it herself
 - **Why**: Everyone else at Gorundtzal is here because they've nowhere to go. She's here because she chose to be, and she doesn't know how to say that to them
 - **Would tell**: Being asked straight out. Or winter coming, and people needing a roof
-- **Hold**: 12
 
 ### The nails
 - **What**: She didn't come for nails. She'd been alone for three years, and she wanted to see people
 - **Learnt**: Nothing drove her off her land. She loaded the grain and walked
 - **Why**: She's fine by herself, and has been for three years. She still tells herself that it was the nails
 - **Would tell**: Someone asking twice
-- **Hold**: 10
 
 ### The margins
 - **What**: She's been writing about the people here in the margins of her almanac, in among the weather
 - **Learnt**: She writes them
 - **Why**: They're things she doesn't know how to say out loud. And some of the other notes in there are Dallakhe's
 - **Would tell**: Someone picking it up to look for a planting date
-- **Hold**: 11
 
 ## Notes
 

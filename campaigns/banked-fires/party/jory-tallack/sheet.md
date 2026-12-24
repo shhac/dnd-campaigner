@@ -179,7 +179,6 @@ Since that night his old smallpox scars have faded. On the Tuesday after, he bur
 - **Why**: It's the ice cells if anyone tells the Office. And he thinks that something wicked got in because there was already something wrong with him
 - **Above all**: Loveday. She's sure that a witch cost her Davy, and so is he
 - **Would tell**: Someone else being taken for what he's done, or being caught with it in his hands
-- **Hold**: 18
 
 ### Lot 61
 - **What**: He signed for the crate called Lot 61, and he took the page. His is the only name on it
@@ -187,21 +186,18 @@ Since that night his old smallpox scars have faded. On the Tuesday after, he bur
 - **Why**: It ties him to what happened, in his own handwriting
 - **Above all**: Hepzibah. It's her yard they'd shut
 - **Would tell**: Somebody else getting the blame for the crate
-- **Hold**: 15
 
 ### His arm
 - **What**: He burnt his left arm, and it healed overnight. That's why his sleeves stay down
 - **Learnt**: He looked under the bandage
 - **Why**: Nobody ordinary heals like that, and a fast scald is what they took Ebrel for
 - **Above all**: Kunle, who's a dresser and would know what it meant
-- **Hold**: 15
 
 ### The grippe on the Row
 - **What**: He thinks that the sickness on the Row is his doing
 - **Learnt**: It got worse after that night, and everyone knows what's said about witches
 - **Why**: People have died of it. He couldn't look at anyone who knew
 - **Would tell**: Someone he loves falling ill
-- **Hold**: 16
 
 ## Voice
 
@@ -239,7 +235,7 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 | When | Low roll | Middle | High roll | Why |
 |---|---|---|---|---|
 | Feeling against sense | 1-12: feeling wins | | 13-20: sense wins | He's careful with engines. It doesn't carry over |
-| Two goals pull apart | 1-11: protects the person in front of him | | 12-20: protects his secret | He's always meant to do both |
+| Two goals pull apart | 1-11: steps in to help, whatever it risks | | 12-20: hangs back, and hates himself for it | He's always meant to keep out of the way |
 | Going along with a plan | 1-8: objects, or finds the weak bolt in it | 9-14: agrees if one thing is changed | 15-20: on board | He can't not see what will break |
 | Committing to something big | 1-10: puts it off | 11-16: names a price | 17-20: commits | He thinks he's damned, and doesn't want company there |
-| Flaw in play | 1-9: says it's nothing | | 10-20: tells somebody some of it | It's getting harder to hide |
+| Flaw in play | 1-9: goes off and carries it alone | | 10-20: lets somebody help, without saying what's wrong | It's getting harder to do alone |

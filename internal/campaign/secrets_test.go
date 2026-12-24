@@ -14,7 +14,6 @@ const kept = `
 - **What**: She burnt it
 - **Why**: They'd never forgive her
 - **Above all**: Lasinne, whose it was
-- **Hold**: 17
 
 ### The debt
 - **What**: Forty crowns
@@ -28,15 +27,15 @@ func TestSecretsAreRead(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := game.Secret{Name: "The map", What: "She burnt it", Why: "They'd never forgive her", Above: "Lasinne, whose it was", Hold: 17}
-	if len(all) != 2 || all[0] != want || all[1].Hold != DefaultHold {
+	want := game.Secret{Name: "The map", What: "She burnt it", Why: "They'd never forgive her", Above: "Lasinne, whose it was"}
+	if len(all) != 2 || all[0] != want {
 		t.Errorf("read %+v", all)
 	}
-	if who, _ := Apart(kept); strings.Contains(who, "Hold") || !strings.Contains(who, "Lasinne, whose it was\n\n### The debt") {
+	if who, _ := Apart(kept); !strings.Contains(who, "Lasinne, whose it was") {
 		t.Errorf("a person playing her is shown %q", who)
 	}
-	for _, wrong := range []string{"- **Hold**: 21\n", "- **Whom**: her\n", "a stray line\n", "- **Why**: \n### The map\n- **What**: x\n- **Why**: y\n"} {
-		if _, err := parseSecrets(strings.Replace(kept, "- **Hold**: 17\n", wrong, 1)); err == nil {
+	for _, wrong := range []string{"- **Whom**: her\n", "a stray line\n", "- **Why**: \n### The map\n- **What**: x\n- **Why**: y\n"} {
+		if _, err := parseSecrets(strings.Replace(kept, "- **Above all**: Lasinne, whose it was\n", wrong, 1)); err == nil {
 			t.Errorf("%q was let through", wrong)
 		}
 	}

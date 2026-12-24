@@ -142,7 +142,6 @@ He carries sealed orders he hasn't opened. The Marshal added, verbally: "If the 
 - **Above all**: Théodarrhe, because the Veil asks questions, takes notes and never explains what they're for.
 - **Knows**: Marshal Aitzolenne
 - **Would tell**: If they had to be opened, or somebody asked him to his face.
-- **Hold**: 12
 
 ### What the Marshal said
 - **What**: The Marshal told him: "If the truth is ugly, bring it to me before you bring it to anyone else." He agreed, and asked nothing.
@@ -150,13 +149,11 @@ He carries sealed orders he hasn't opened. The Marshal added, verbally: "If the 
 - **Why**: He's on a joint mandate, and the others think that what he finds is theirs too. If they knew, they'd be right to stop trusting him with the evidence, and it would shame the Marshal.
 - **Knows**: Marshal Aitzolenne
 - **Would tell**: If he found something ugly, and had to choose who heard it first.
-- **Hold**: 12
 
 ### The question he didn't ask
 - **What**: He took the Marshal's words without a question. He's starting to wonder if he should have asked some.
 - **Why**: Eleven generations of Zumarratz have served the Rampart. Doubting the Marshal feels like the first crack in a wall, and he won't have outsiders see it.
 - **Would tell**: Somebody who asked what was wrong when he'd gone quiet, and waited for the answer.
-- **Hold**: 11
 
 ## Voice
 

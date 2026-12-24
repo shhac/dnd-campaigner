@@ -208,21 +208,18 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - **What**: She has 28 silver marks in a pouch that nobody's seen
 - **Why**: It's the difference between negotiating from something and negotiating from nothing. Once people know, it's everybody's
 - **Would tell**: Someone dying for want of what it'd buy
-- **Hold**: 17
 
 ### Her father's pages
 - **What**: She tore her father's accounts out of the ledger. She couldn't bear to read them, and she couldn't throw them away. She won't talk about him, or about the night the city fell
 - **Learnt**: She was there that night
 - **Why**: She isn't mourning, she's furious, and that's what keeps her on her feet. If she talks about him she'll find out which it is
 - **Would tell**: Someone who knew the shop, or knew him
-- **Hold**: 18
 
 ### No one without a ledger
 - **What**: She's terrified that without the shop, the money and the numbers she isn't anybody
 - **Learnt**: Three weeks of reaching for ledgers that aren't there
 - **Why**: Nobody bargains with someone who thinks that she's worth nothing
 - **Would tell**: Being given something real to run, and nearly losing it
-- **Hold**: 16
 
 ### What she can't price
 - **What**: She can't stop noticing Verdakho. She's warmed to him faster than she does to anyone, and it frightens her that she can't say why
@@ -230,7 +227,6 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - **Why**: You don't let the other side see how much you want the deal
 - **Above all**: Verdakho. He hasn't shown his hand, so he needn't see hers
 - **Would tell**: Him showing his first
-- **Hold**: 14
 
 ## Notes
 

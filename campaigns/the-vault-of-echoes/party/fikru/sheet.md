@@ -161,7 +161,6 @@ He's spent the last two years doing odd jobs — picking locks for Teff Row oper
 - **Why**: It helps the Houses hide forced signatures and debt-marks. Admitting how much he knows means admitting what he did
 - **Knows**: The Wardsmith Guild, Nallur House and Selvan House
 - **Would tell**: Somebody about to get his wards badly wrong
-- **Hold**: 12
 
 ### The way back in
 - **What**: He made himself a tool that was a backdoor into the vaults' wards, for safety, and never told the people paying him
@@ -169,14 +168,12 @@ He's spent the last two years doing odd jobs — picking locks for Teff Row oper
 - **Why**: It sounds like he was planning to rob the place all along. And it's no use to anyone now, which is worse
 - **Knows**: The Wardsmith Guild
 - **Would tell**: Being asked straight out whether there's another way in
-- **Hold**: 11
 
 ### The drinking
 - **What**: He's been drinking for two years, more than a goblin his size should. He was at the bottom of it when he built Whistle, so there'd be someone to talk to
 - **Learnt**: He'd know
 - **Why**: They need steady hands for this, and they're meant to be his
 - **Knows**: Whistle, who can't tell anyone
-- **Hold**: 10
 
 ## Voice
 

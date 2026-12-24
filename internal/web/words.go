@@ -60,6 +60,8 @@ func (v *view) behind(e game.Event) string {
 		return "brings in " + e.Name + ", known as “" + e.Voice + "”"
 	case game.Exit:
 		return "lets " + e.Voice + " go"
+	case game.Inner:
+		return game.Privately(e)
 	}
 	return ""
 }

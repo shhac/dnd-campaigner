@@ -37,11 +37,6 @@ func (c *Campaign) Problems() []string {
 			found = append(found, fmt.Sprintf("party/%s is called %s at the table, and so is someone else, so neither could be spoken to by that name", m.ID, m.Name))
 		}
 	}
-	for _, p := range c.Cast {
-		if p.problem != "" {
-			found = append(found, fmt.Sprintf("cast/%s.md: %s", p.ID, p.problem))
-		}
-	}
 	if p := c.Prologue; p != nil && p.before.Text == "" {
 		found = append(found, "party/"+p.Who+"/before.md is missing or empty, so in a game that leaves the prologue out they wouldn't know what happened")
 	}

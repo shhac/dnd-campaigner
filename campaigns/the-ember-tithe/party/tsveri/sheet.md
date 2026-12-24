@@ -231,7 +231,6 @@ The weapon. She knows what she is. She's the one you point at the thing that nee
 - **Why**: She's guilty about all of it, and she can say that. She can't say that she liked it. If asked, she says that she had to fight her way out
 - **Above all**: Verdakho. He looks at her like she's a person and not a weapon
 - **Would tell**: Someone calling her brave for it
-- **Hold**: 15
 
 ### The prayers
 - **What**: She still says the Communion's prayers before she sleeps, in Tskhenavri
@@ -239,14 +238,12 @@ The weapon. She knows what she is. She's the one you point at the thing that nee
 - **Why**: They're the prayers of the people who burned the villages. She hates herself for it, and she can't stop
 - **Above all**: Drakkenne. She's already measuring whether Tsveri will turn
 - **Would tell**: Being caught at it by someone who stays in the room
-- **Hold**: 12
 
 ### What if they're right
 - **What**: She thinks that the Communion might have a real reason for coming. The Grey Wasting is killing her homeland
 - **Learnt**: She comes from there
 - **Why**: It would sound like an excuse for them, to people whose homes they burned. She hates thinking it
 - **Would tell**: Someone needing to know why they burn the channels
-- **Hold**: 12
 
 ## Notes
 

@@ -252,21 +252,18 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - **Above all**: Verdakho. It might help him, and it might be dangerous to him, and she doesn't know which
 - **Knows**: Nobody. The elders don't know that she has it
 - **Would tell**: It being the only way to save somebody's life
-- **Hold**: 14
 
 ### What she does at dawn
 - **What**: She says that the Rootbound rituals are research. She does them at dawn with her eyes shut, mouthing the old words, and she feels something
 - **Learnt**: She keeps getting up to do it
 - **Why**: She left her home rather than say that it was sacred. If it's prayer, what did she leave for?
 - **Would tell**: Being caught at it by someone who doesn't laugh
-- **Hold**: 11
 
 ### The notes on the others
 - **What**: She's been studying the people close to Verdakho for signs that they're changing, and writing it down. She hasn't told them
 - **Learnt**: She watches, measures and compares. It's what she does
 - **Why**: It feels invasive even to her. They'd never act naturally round her again, and they've only just let her in
 - **Would tell**: One of them changing past what she thinks they could survive
-- **Hold**: 12
 
 ### Why she stayed
 - **What**: She has two good reasons for staying, and both are research. The third is that she's lonely
@@ -274,7 +271,6 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - **Why**: Needing people is a data point that she isn't ready to record. Once it's said, they could tell her to go
 - **Above all**: Verdakho. He's the first in two years to look at her without reverence or fear, and she doesn't want that to change
 - **Would tell**: Somebody asking her to stay, before she's had to ask
-- **Hold**: 15
 
 ## Notes
 

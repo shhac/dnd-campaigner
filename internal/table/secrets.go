@@ -11,19 +11,45 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/seat"
 )
 
-// This file makes secrets hard to tell, and remembers who has been told. Left
-// alone, a model confesses to the first kind word.
+// This file makes people think before they tell a secret, and remembers who has
+// been told. Left alone, a model confesses to the first kind word.
 
 const (
-	// aboveAll is how much harder it is in front of whoever mustn't know most of
-	// all, and easing how much easier each time they couldn't.
-	aboveAll = 3
-	easing   = 2
+	// wouldTell and neverTells are what a d20 has to reach before somebody
+	// outside the party gives a secret away, and easing how much easier it gets
+	// each scene that they've nearly done it.
+	wouldTell  = 12
+	neverTells = 18
+	easing     = 2
+
+	earned = "you'd tell someone who'd earned it"
+	never  = "you never tell"
 
 	maxSecret = 400
 )
 
+// movedBy are the reasons there can be to give a secret away. That somebody
+// asked isn't one of them.
+var movedBy = []string{
+	"it serves something that matters more to you",
+	"you trust whoever would hear, and it's worth the risk of their knowing",
+	"they know already, and denying it would make things worse",
+	"you aren't yourself: drunk, feverish or worn past caring",
+	"you've been tricked into it",
+	"you're being forced to",
+}
+
 type (
+	// telling is the part of saying or doing something that's about what it
+	// gives away.
+	telling struct {
+		Reveals []string `json:"reveals"`
+		MovedBy string   `json:"moved_by"`
+		Because string   `json:"because"`
+
+		GivesAway string `json:"gives_away"`
+		Tightly   string `json:"how_tightly"`
+	}
 	keepArgs struct {
 		Name   string `json:"name"`
 		What   string `json:"what"`
@@ -42,8 +68,19 @@ type (
 	}
 )
 
-func revealsField() seat.Field {
-	return seat.List("reveals", "The names of any of your secrets that this gives away to somebody who doesn't know them, whether you say it outright or they could work it out from this. An empty list if none. You may find that you can't get it out.")
+// tellingFields are how somebody owns up to giving a secret away.
+func tellingFields(id string) []seat.Field {
+	if game.Outside(id) {
+		return []seat.Field{
+			seat.Maybe(seat.Text("gives_away", "Only when this tells somebody something you've been keeping, outright or so that they could work it out: what, in a few words. You may think better of it.")),
+			seat.Maybe(seat.OneOf("how_tightly", "With gives_away: how closely you keep it.", earned, never)),
+		}
+	}
+	return []seat.Field{
+		seat.List("reveals", "The names of any of your secrets that this gives away to somebody who doesn't know them, whether you say it outright or they could work it out from this. An empty list if none, as when you deny it or lie."),
+		seat.Maybe(seat.OneOf("moved_by", "Only with reveals: what's making you tell.", movedBy...)),
+		seat.Maybe(seat.Text("because", "Only with reveals: what that is, in a sentence, and why now.")),
+	}
 }
 
 func (t *Table) keepTool(id string) seat.Tool {
@@ -150,73 +187,102 @@ func called(all []game.Secret) []string {
 	return names
 }
 
-// letSlip is whether somebody can bring themselves to give secrets away to
-// whoever would hear. A person decides that for themselves, and so has a
-// character whose owner has just told them which way to lean.
-func (t *Table) letSlip(now *turn, id string, names, heard []string) ([]string, error) {
-	if len(names) == 0 {
+// letSlip is what secrets something gives away, once whoever says it has made up
+// their mind to. A person has already done that, and so has a character whose
+// owner has just told them which way to lean.
+func (t *Table) letSlip(now *turn, id string, a telling, heard []string) ([]string, error) {
+	if game.Outside(id) {
+		return t.nearlyTells(now, id, a, heard)
+	}
+	if len(a.Reveals) == 0 {
 		return nil, nil
 	}
-	named, err := t.secretsNamed(id, names)
-	if err != nil || now.person || now.nudged {
+	named, err := t.secretsNamed(id, a.Reveals)
+	if err != nil || now.person || now.freely {
 		return named, err
 	}
-	s, told := t.state(), t.confided(id)
+	told := t.confided(id)
 	for _, k := range t.secrets(id) {
-		if !slices.Contains(named, k.Name) {
+		news := t.strangersTo(id, k.Name, k.Knows, heard, told)
+		if !slices.Contains(named, k.Name) || len(news) == 0 {
 			continue
 		}
-		news := slices.DeleteFunc(t.noticed(id, heard), func(who string) bool { return t.privy(id, who, k, told) })
-		if len(news) == 0 {
-			continue
-		}
-		kept := s.Kept(id, k.Name)
-		if kept.Shut {
-			return nil, seat.Refuse("You already couldn't bring yourself to say “%s” in this scene, so nobody heard that. Say or do something that doesn't give it away.", k.Name)
-		}
-		if err := t.struggle(id, k, t.holding(id, k, news, kept)); err != nil {
+		if err := t.weighs(now, id, k, news, a); err != nil {
 			return nil, err
 		}
 	}
 	return named, nil
 }
 
-// holding is what a roll has to reach before a secret comes out.
-func (t *Table) holding(owner string, k game.Secret, news []string, kept game.Keeping) int {
-	need := k.Hold
-	if need == 0 {
-		need = campaign.DefaultHold
+// weighs makes one of the party think before a secret is out, and say what is
+// moving them. What they then do is up to them.
+func (t *Table) weighs(now *turn, id string, k game.Secret, news []string, a telling) error {
+	who := strings.Join(t.namesTo(id, news), ", ")
+	if considered := k.Name + "\n" + who; !slices.Contains(now.weighed, considered) {
+		now.weighed = append(now.weighed, considered)
+		stakes := []string{fmt.Sprintf("Nobody has heard that yet, because it gives away “%s”: %s", k.Name, ended(k.What)), "Why you keep it: " + ended(k.Why)}
+		if k.Above != "" {
+			stakes = append(stakes, "Above all from: "+ended(k.Above))
+		}
+		if k.Would != "" {
+			stakes = append(stakes, "What might make you tell: "+ended(k.Would))
+		}
+		if now.torn {
+			stakes = append(stakes, "The roll you made doesn't decide this. You do.")
+		}
+		return seat.Refuse("%s\nWho'd hear, and doesn't know: %s. You can't take it back.\n\nBeing asked isn't a reason by itself. How well do you know them, how much do you trust them, and what happens if it goes wrong? With a stranger, or somebody you're at odds with, you'd deny it, lie or change the subject. With a friend it depends on the secret. Do any of those instead, or tell only half. If you do mean to tell them, do this again and say why in moved_by and because.", strings.Join(stakes, "\n"), who)
 	}
-	if slices.ContainsFunc(news, func(who string) bool { return campaign.Named(k.Above, t.namesTo(owner, []string{who})[0]) }) {
-		need += aboveAll
+	if a.MovedBy == "" || strings.TrimSpace(a.Because) == "" {
+		return seat.Refuse("Say in moved_by and because what's making you tell “%s”, or keep it to yourself.", k.Name)
 	}
-	return min(max(need-easing*kept.Failed, 2), 20)
+	_, err := t.Log.Record(game.Event{Kind: game.Inner, Actor: id, Text: fmt.Sprintf("Telling %s “%s”: %s. %s", who, k.Name, a.MovedBy, ended(a.Because)), SeenBy: []string{id}})
+	return err
 }
 
-// struggle rolls for whether a secret comes out. Only its owner learns of it.
-func (t *Table) struggle(id string, k game.Secret, need int) error {
-	rolled := t.Roll.D20(0, dice.Normal)
-	out := rolled.Total >= need
-	how := "it comes out"
-	if !out {
-		how = "you can't get it out"
+// nearlyTells rolls for whether somebody outside the party gives away what
+// they've been keeping. Only they learn of the roll.
+func (t *Table) nearlyTells(now *turn, id string, a telling, heard []string) ([]string, error) {
+	secret := strings.TrimSpace(a.GivesAway)
+	if secret == "" {
+		return nil, nil
 	}
-	e := game.Event{Kind: game.Inner, Actor: id, Text: fmt.Sprintf("Telling “%s”, %d: %s.", k.Name, rolled.Total, how), Roll: &rolled, SeenBy: []string{id}}
-	if !out {
-		e.Reveals = []string{k.Name}
+	if len([]rune(secret)) > maxSecret {
+		return nil, seat.Refuse("Say what it gives away in a few words.")
+	}
+	named := []string{secret}
+	if now.freely || len(t.strangersTo(id, secret, "", heard, t.confided(id))) == 0 {
+		return named, nil
+	}
+	kept := t.state().Keepings[id]
+	if kept.Shut {
+		return nil, seat.Refuse("You've already thought better of telling them, so nobody heard that. Say or do something that gives nothing away.")
+	}
+	need := wouldTell
+	if a.Tightly == never {
+		need = neverTells
+	}
+	need = max(need-easing*kept.Failed, 2)
+	rolled := t.Roll.D20(0, dice.Normal)
+	e := game.Event{Kind: game.Inner, Actor: id, Text: fmt.Sprintf("Telling “%s”, %d: it comes out.", secret, rolled.Total), Roll: &rolled, SeenBy: []string{id}}
+	if rolled.Total < need {
+		e.Text = fmt.Sprintf("Telling “%s”, %d: you keep it to yourself.", secret, rolled.Total)
+		e.Reveals = named
 	}
 	if _, err := t.Log.Record(e); err != nil {
-		return err
+		return nil, err
 	}
-	if out {
-		return nil
+	if rolled.Total < need {
+		return nil, seat.Refuse("You think better of it, so nobody heard any of that. Deny it, lie, tell them something smaller, or change the subject.")
 	}
-	return seat.Refuse("You can't get it out, so nobody heard any of that. Do what you'd do instead: tell them half of it, admit something smaller, change the subject, or let the silence sit. Don't give “%s” away in this scene. It may come easier in another.", k.Name)
+	return named, nil
 }
 
-// privy is whether somebody knows a secret, as far as its owner is aware.
-func (t *Table) privy(owner, who string, k game.Secret, told game.State) bool {
-	return slices.Contains(told.Out(owner, k.Name), who) || campaign.Named(k.Knows, t.namesTo(owner, []string{who})[0])
+// strangersTo is who would hear a secret for the first time, as far as its owner
+// can tell.
+func (t *Table) strangersTo(owner, secret, knew string, heard []string, told game.State) []string {
+	return slices.DeleteFunc(t.noticed(owner, heard), func(who string) bool {
+		return slices.Contains(told.Out(owner, secret), who) || campaign.Named(knew, t.namesTo(owner, []string{who})[0])
+	})
 }
 
 // secretive is what somebody is keeping, as their turn starts.
@@ -226,7 +292,7 @@ func (t *Table) secretive(id string) string {
 		return ""
 	}
 	s, told := t.state(), t.confided(id)
-	lines := []string{"What you're keeping to yourself. If anything you say or do gives one away, name it in reveals:"}
+	lines := []string{"What you're keeping to yourself. Nobody has to be told any of it. If a stranger gets near one, you put them off, lie, or say something smaller. With a friend, it depends on the secret and what's at stake. If anything you say or do would give one away, name it in reveals:"}
 	for _, k := range all {
 		line := "- “" + k.Name + "”."
 		if slices.ContainsFunc(s.Secrets[id], func(mine game.Secret) bool { return game.SameSecret(mine.Name, k.Name) }) {
@@ -239,9 +305,6 @@ func (t *Table) secretive(id string) string {
 			line += " As far as you know, these have learnt it: " + strings.Join(t.namesTo(id, out), ", ") + "."
 		} else {
 			line += " Nobody is noted as having learnt it from you."
-		}
-		if s.Kept(id, k.Name).Shut {
-			line += " You couldn't get it out in this scene."
 		}
 		lines = append(lines, line)
 	}
@@ -275,8 +338,8 @@ func (t *Table) secrecy(s game.State) []string {
 	return lines
 }
 
-// noticed leaves out anyone somebody doesn't know to be there, so that how hard
-// a secret is to tell can't give them away.
+// noticed leaves out anyone somebody doesn't know to be there, so that being
+// stopped before telling a secret can't give them away.
 func (t *Table) noticed(id string, there []string) []string {
 	events := game.Witnessed(t.Log.Events(), id)
 	return slices.DeleteFunc(slices.Clone(there), func(who string) bool {

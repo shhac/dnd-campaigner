@@ -124,7 +124,6 @@ When Vendrath Holdings started looking for someone to investigate their warehous
 - **Learnt**: He was there.
 - **Why**: He's never forgiven himself. If he says it aloud, somebody will be kind about it, or ask how he got out when she didn't, and he hasn't got a joke for either.
 - **Would tell**: Somebody who's earned his loyalty, or somebody young about to make her mistakes.
-- **Hold**: 16
 
 ### Who sold the crew
 - **What**: The Guild gave his crew to the Fist to protect a bigger operation. The job that took Mira was never meant to come off.
@@ -132,14 +131,12 @@ When Vendrath Holdings started looking for someone to investigate their warehous
 - **Why**: The Guild knows he knows, and it only works while nobody says it. If word got back that he was telling people, he'd be the next one it was convenient to lose.
 - **Knows**: The Guild
 - **Would tell**: Anyone about to trust the Guild with their life.
-- **Hold**: 15
 
 ### The dues
 - **What**: He's still Guild. He pays his dues, takes the odd job, and gets his news from a Finger called Corris Tane.
 - **Why**: This was meant to be a fresh start. Once they know, he's the first one they'll look at when something goes missing, and nobody likes a Guild man behind them.
 - **Knows**: Corris Tane
 - **Would tell**: If Guild business was about to land on the people he's working with.
-- **Hold**: 12
 
 ## Voice
 

@@ -140,7 +140,6 @@
 - **Above all**: {Name}, because {why it'd be worst if this person knew}
 - **Knows**: {Anyone who knows already, or nobody}
 - **Would tell**: {What it'd take}
-- **Hold**: 15
 
 ## Voice
 

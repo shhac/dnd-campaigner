@@ -18,7 +18,9 @@ type turn struct {
 	acted     bool
 	said, did int
 	tried     bool
-	nudged    bool     // the owner has just told them which way to lean
+	freely    bool     // they can tell a secret without being stopped, because the owner or the GM has seen to that
+	torn      bool     // they've rolled on a conflict of their own
+	weighed   []string // secrets they've been made to think about telling, and whom
 	handed    []string // characters the GM handed over to
 	warned    bool     // told that it's too soon to cut away
 	failure   error    // a fault of the table's own, such as a full disk

@@ -208,7 +208,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			}
 			use("say", m{"text": say(me+"-aloud", company)})
 			use("say", m{"text": say(me+"-whisper", whispered(company, me)), "to": []string{"Lasinne"}})
-			use("act", m{"text": say(me+"-act", company)})
+			use("act", m{"text": say(me+"-act", company), "gives_away": say(me+"-gives", "G"+me)})
 			use("act", m{"text": say(me+"-hidden", "G"+me), "hidden": true, "mood": "hurt"})
 			use("act", m{"text": who + " waves. " + say(me+"-named", "")})
 			return nil
@@ -234,7 +234,8 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("act", m{"text": say(me+"-misplaced", ""), "to": []string{"Lasinne"}})
 			use("keep", m{"name": say(me+"-kept", "G"+me), "what": say(me+"-what", "G"+me), "why": say(me+"-why", "G"+me), "above_all": say(me+"-above", "G"+me)})
 			if turn > 1 {
-				use("act", m{"text": say(me+"-told", company), "reveals": []string{fmt.Sprintf("<<%s-kept%d=%s>>", me, 1, "G"+me)}})
+				use("act", m{"text": say(me+"-told", company), "reveals": []string{fmt.Sprintf("<<%s-kept%d=%s>>", me, 1, "G"+me)}, "moved_by": movedBy[0], "because": say(me+"-because", me)})
+				use("act", m{"text": say(me+"-told", company), "reveals": []string{fmt.Sprintf("<<%s-kept%d=%s>>", me, 1, "G"+me)}, "moved_by": movedBy[0], "because": say(me+"-because", me)})
 			}
 			use("torn", m{"over": "Going along with a plan"})
 			if who == "Ossara" {

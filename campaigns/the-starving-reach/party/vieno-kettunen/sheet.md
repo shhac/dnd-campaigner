@@ -159,14 +159,12 @@ When the Crown commissioned a follow-up expedition to the Nalkamaa, the Collegiu
 - **Why**: Forty people are lost, and she's excited. She knows how that sounds beside people who came to find them.
 - **Above all**: Ruska, because she lost people up there, and it would hurt her to know that somebody is looking forward to it.
 - **Would tell**: Anyone who asks why she keeps smiling at her notes.
-- **Hold**: 12
 
 ### The trade she's made
 - **What**: She knows she'll walk towards the strange sound instead of away from it. She's thought it over, and she considers it an acceptable trade for understanding what's there.
 - **Why**: They think she forgets to be careful, and they allow for that. If they knew she'd decided, they'd keep her out of the ruin.
 - **Above all**: Toivo, because he's looking after everyone's safety, and he'd have her wait outside.
 - **Would tell**: If somebody was about to be hurt coming after her.
-- **Hold**: 11
 
 ## Voice
 

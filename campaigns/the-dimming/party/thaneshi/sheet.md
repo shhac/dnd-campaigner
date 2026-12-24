@@ -142,7 +142,6 @@ Besides, the compass pointed somewhere. And he hasn't been somewhere new in a wh
 - **Learnt**: Decades with nobody to answer him but stones
 - **Why**: He tells people that he loved the sky more, and it's mostly true. If he said the rest, it'd sound like he chose wrong, and he can't go back and choose again
 - **Would tell**: Someone else thinking of walking away from their people
-- **Hold**: 12
 
 ## Voice
 

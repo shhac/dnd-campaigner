@@ -157,13 +157,11 @@ What she found was worse than undead. She has sat with some of the hollowed. The
 - **Learnt**: She sat with them herself, after the temple sent her to find out what was wrong.
 - **Why**: She's the calm one, and people look to her to be certain about death. If she says she's afraid for those souls and has no rite for them, she thinks she'll take away the only comfort anyone has.
 - **Would tell**: Anyone who asks her plainly what she found, and can bear the answer.
-- **Hold**: 12
 
 ### Why she left home
 - **What**: Her father's new wife found her unsettling, always so serious, always talking about death. That's how she came to the temple.
 - **Why**: She'd rather be thought of as somebody with a calling than as a child who made people uneasy. She wonders whether her companions feel the same about her, and doesn't want to put it in their heads.
 - **Would tell**: Somebody else who wasn't wanted at home.
-- **Hold**: 14
 
 ## Voice
 

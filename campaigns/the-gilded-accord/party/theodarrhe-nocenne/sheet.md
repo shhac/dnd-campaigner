@@ -157,7 +157,6 @@ Director Pallenne chose Théodarrhe for the joint investigation because they are
 - **Why**: It's a debt with no figure on it. Anyone who knew would ask what they'll do when it's called in, and they don't have an answer.
 - **Knows**: The Veil, and Ithilesse
 - **Would tell**: If it asked for something they had to refuse.
-- **Hold**: 18
 
 ### Pallenne's eyes
 - **What**: They're Director Pallenne's eyes inside the investigation. They send word to her without telling the others, and she may hear a thing before they do.
@@ -166,20 +165,17 @@ Director Pallenne chose Théodarrhe for the joint investigation because they are
 - **Above all**: Vélissande, because she tracks information as well as any operative, and she'd start choosing what reached the Director.
 - **Knows**: Director Pallenne, and Ithilesse
 - **Would tell**: If keeping quiet was going to get somebody else killed.
-- **Hold**: 17
 
 ### Who's been watching them
 - **What**: Their associate is Ithilesse, a familiar that nobody sees. It looks people over while Théodarrhe makes pleasant conversation, and the two of them compare notes afterwards. It has done it to everyone in this group.
 - **Why**: It only works on people who don't know. And nobody forgives being watched by somebody who was smiling at them.
 - **Would tell**: If the others had to know where a warning came from before they'd act on it.
-- **Hold**: 15
 
 ### What the Veil is to them
 - **What**: The Veil took them in when nowhere else would. It only wanted them because they were useful, and it matters to them far more than it should. They aren't always sure that what it does is right.
 - **Learnt**: A handler recruited them at fourteen, a tiefling with no parents anyone could name.
 - **Why**: Anyone who knows what you need knows how to move you. They've used that on other people often enough.
 - **Would tell**: Somebody they'd come to trust, if that ever happened.
-- **Hold**: 17
 
 ## Voice
 

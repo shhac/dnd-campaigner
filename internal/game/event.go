@@ -67,7 +67,7 @@ const (
 	Roll      Kind = "roll"
 	Ruling    Kind = "ruling"  // why a roll was made, its DC and how it went
 	Prompt    Kind = "prompt"  // the GM asking one character what they do
-	Inner     Kind = "inner"   // a private roll on a character's own conflict
+	Inner     Kind = "inner"   // a private roll, or a choice to tell a secret and why
 	Journal   Kind = "journal" // a character's private record
 	Note      Kind = "note"    // the GM's private record
 	Move      Kind = "move"
@@ -129,7 +129,7 @@ type Event struct {
 	Clock     int          `json:"clock,omitempty"` // what the time is after this, if this takes any
 	Names     []Name       `json:"names,omitempty"`
 	Secret    *Secret      `json:"secret,omitempty"`
-	Reveals   []string     `json:"reveals,omitempty"` // which of the owner's secrets this gives away or, for a private roll, couldn't. Only they and the GM may know it does
+	Reveals   []string     `json:"reveals,omitempty"` // which of the owner's secrets this gives away or, for a private roll, that they couldn't tell. Only they and the GM may know it does
 	Owner     string       `json:"owner,omitempty"`   // whose secret was found out, if not the actor's
 	Deadline  *Deadline    `json:"deadline,omitempty"`
 	Exchange  *Exchange    `json:"exchange,omitempty"`

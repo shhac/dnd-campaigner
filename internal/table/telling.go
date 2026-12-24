@@ -39,6 +39,9 @@ func (t *Table) tell(to string, e game.Event) string {
 		}
 		return "[The Game Master asks you] " + e.Text
 	case game.Inner:
+		if e.Roll == nil {
+			return "[Known only to you] " + e.Text
+		}
 		return "[Private roll, known only to you] " + e.Text
 	case game.Kept:
 		return "[" + strings.TrimSpace(who+": a secret to keep") + "] " + e.Text + " " + ended(e.Secret.Why)

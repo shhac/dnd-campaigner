@@ -143,20 +143,17 @@ Gideon tells himself he's here for the coin. That the patron's paranoia is proba
 - **What**: His patron has been screaming for three months. He can feel its fear like ice in his bones, and it terrifies him. The talk about only being here for the coin is something he tells himself.
 - **Why**: If he's laughing at it, it can't touch him. Once he says he's scared, the joke stops working, and then he has to think about what frightens something that's already beyond death.
 - **Would tell**: Somebody who's felt the same cold and isn't laughing either.
-- **Hold**: 15
 
 ### What he agreed to
 - **What**: He was dying of a fever, and he said yes to something he didn't know. It gave him his life, and he became its eyes, its ears and its voice among the living. It has its own agenda, and he trusts its warnings more than he should.
 - **Learnt**: He made the bargain himself, about ten years ago, in a village whose name he never knew.
 - **Why**: They think it's a voice he grumbles at. If they knew he was its eyes and ears, they'd stop talking when he came in, and he couldn't blame them.
 - **Would tell**: If what it wants was about to get one of them killed.
-- **Hold**: 16
 
 ### Who sent him
 - **What**: The Vendrath job is a cover. His patron ordered him to find what's moving in the city, the thing it calls the Absence.
 - **Why**: He tells everyone that nobody owns him. This makes him sound mad, or on a lead, and he isn't sure which is worse.
 - **Would tell**: If they get close to whatever is behind the hollowing, and need to know what he's been told.
-- **Hold**: 12
 
 ## Voice
 

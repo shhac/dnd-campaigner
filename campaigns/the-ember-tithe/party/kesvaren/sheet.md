@@ -224,7 +224,6 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - **Why**: He'd be the son of a woman who tried to sell out Valduri, setting himself up as the settlement's conscience. Nobody would let him serve it again. It's the one thing he'd lie about
 - **Above all**: Verdakho. He could never question the man's authority again
 - **Would tell**: Nothing he can think of, unless it came out anyway
-- **Hold**: 18
 
 ### The nodding
 - **What**: He finds himself agreeing with Verdakho, admiring him and wanting his approval, and he never chose to. He no longer trusts his own judgement of the man
@@ -232,7 +231,6 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - **Why**: He's the one who asks the hard questions here. They'd stop listening if they knew that he can't trust the answers
 - **Above all**: Verdakho. It'd be handing him the last of it
 - **Would tell**: Someone else admitting that they feel it too
-- **Hold**: 15
 
 ### What's in the journal
 - **What**: He keeps notes on everyone who matters here: their loyalties, their weak points, what would move them. What he writes about Verdakho is evidence
@@ -240,12 +238,10 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - **Why**: It's habit and not malice, but nobody would read it that way. He's trying to build trust
 - **Above all**: Verdakho. He'd see that a case is being made against him
 - **Would tell**: Needing to show somebody the evidence
-- **Hold**: 14
 
 ### The bedroll
 - **What**: The bedroll he sleeps in came out of a dead man's pack
 - **Why**: He came here to show people how decent folk run things, and that's how he sleeps
-- **Hold**: 12
 
 ## Notes
 

@@ -262,21 +262,18 @@ Medium - Korimeth is cautious and analytical, preferring to gather information b
 - **Learnt**: She was there, and she didn't move
 - **Why**: She has written down everything else. She can't account for that, and they'd be right to ask why she didn't run
 - **Would tell**: One of them telling her honestly about a time they froze
-- **Hold**: 17
 
 ### The report she hasn't made
 - **What**: Protocol says that she reports the Eth'koru to the Keth'vorah and waits for orders. She hasn't. They'll send someone to recover it
 - **Learnt**: Every initiate is taught the protocol
 - **Why**: The others might hand it over, or think that she's here to take it from them. She wants to know why her teacher chose them first
 - **Would tell**: Somebody from the order turning up, or a sign that they're close
-- **Hold**: 13
 
 ### What she thinks of the order
 - **What**: She has begun to think that the Keth'vorah itself may be compromised, and that Nethara'kora kept the Eth'koru from it on purpose
 - **Learnt**: Nethara'kora never acted without reason, and she gave it to strangers
 - **Why**: It's a theory and she can't prove it. If she's wrong she has slandered the people who raised her, and she'll never earn her name
 - **Would tell**: Evidence that she could put in front of them
-- **Hold**: 15
 
 ### The signs
 - **What**: She knows the phrases and hand positions that the order's members know each other by, and that open some of its caches
@@ -284,7 +281,6 @@ Medium - Korimeth is cautious and analytical, preferring to gather information b
 - **Why**: She was trusted with them, and they aren't hers to give away. Anyone who had them could walk in
 - **Knows**: Others in the order
 - **Would tell**: Their being the only way to keep her companions alive
-- **Hold**: 15
 
 ## The Question of Faith
 
