@@ -1,6 +1,6 @@
 # The night it happened
 
-The Friday two weeks and a bit before play begins, in the workshop at Nancarrow's Yard, with Jory Tallack by himself. Two or three minutes altogether. Somebody watching should come out of it knowing what happens to women who are found out, what's happened to him, and that nobody must ever know.
+The Friday two weeks and a bit before play begins, in the workshop at Nancarrow's Yard, with Jory Tallack by himself. Three or four minutes altogether. Somebody watching should come out of it knowing what happens to women who are found out, what's happened to him, and that nobody must ever know.
 
 **What's settled**: the crystal goes into his left hand, and he wakes there before dawn, changed. **What isn't**: everything he does about it. Whatever he does tonight is what happened, and it comes back later (`gm/opening.md`, *If the night was played*). So listen for the thing he hides, the lie he tells and whoever he nearly calls for.
 
@@ -39,11 +39,22 @@ If he called out, or got as far as a door, somebody nearly came: say what he can
 
 **Then bring in Digby Nankervis** with `enter`, as "Digby Nankervis", and `cue` him once. He has the yard next door. He's up on a bucket in his nightshirt, talking over the wall at a window that's frosted over, because their engine's kept him awake all night. He knows who he is, so he needs no brief.
 
-**Hand over to Jory** with this: the engine's running on nothing, the crate's standing open in the middle of the floor, there's a man at the window who wants an answer, and it'll be light in an hour. What does he do, and what does he say?
+**Hand over to Jory** with this: the engine's running on nothing, and there's a man at the window who wants an answer. What does he do, and what does he say?
+
+## An hour till light
+
+Settle what he did: whether Little Nan stopped, and whether Nankervis was satisfied. He goes back to bed either way. `exit` him.
+
+Then it's quiet, and there are two things left in the room that weren't a trouble to anybody yesterday:
+
+- The crate, standing open in the middle of the floor, with the rest of the clinker in it.
+- The goods-in book, on its shelf by the door, open at yesterday. *Lot 61, mixed scrap*, and a carrier's mark, and under it the only name on the page, which is his.
+
+**Hand over to him** with this: the hooter goes in an hour, and then there'll be people in here. What does he do about the crate, and the book? Don't suggest anything. Leaving either of them where it is counts as an answer.
 
 ## What he knows
 
-Settle what he did: whether Little Nan stopped, where the crate is now (he can't get it out of the gate alone, so it's somewhere in the yard), and whether Nankervis was satisfied. He goes back to bed either way. `exit` him.
+Settle it. He can't get the crate out of the gate alone, so it's somewhere in the yard. Put down in your notes where it is, and what's become of his name in the book.
 
 Then end on Jory in the first grey light, in two short paragraphs. The hooter goes for the morning shift. Up on the hill there's one lit window in the Quiet House. He's a man, and everybody knows that it doesn't happen to men. If it did, there'd be a basin, and somebody would get five crowns, and it might be anybody he had breakfast with. Then one last picture, of something small: his hand, and whatever he's got to cover it with.
 

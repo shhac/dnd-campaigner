@@ -92,7 +92,7 @@ Vosper accepts tea. He's heard about the steriliser, and asks before anything el
 
 If somebody shows him the crate, he's relieved, has it put on the cart, and asks what was taken out of it. If nobody does, the guards will find it on day 3.
 
-1. **The missing page.** He finds it in under a minute. "Ah." Someone needs to say something. Deception against his Insight (+5). He isn't trying to trap anybody. He says that whoever handled the thing may be very ill, and that the Office has a doctor.
+1. **The missing page**, or the name that's on it, if Jory never tore it out. He finds it in under a minute. "Ah." Someone needs to say something. Deception against his Insight (+5). He isn't trying to trap anybody. He says that whoever handled the thing may be very ill, and that the Office has a doctor.
 2. **The offer.** If somebody owns up now, he'll take their name, thank them, and leave them till last.
 3. **Everyone's hands.** He tests the whole yard, men as well. It's the first time anyone's heard of that, and somebody says so. He seems embarrassed about it. Whoever handled the thing may be ill, he says, and it might be anybody, so it's to be everybody. A hand in ice water, to the turn of the glass. It ought to come out white.
 4. **He asks Kunle to read them**, since there's a dresser present. It's usual. Loveday's comes out white as a plate. So does Hepzibah's, and Digory's, and Kunle's own.

@@ -118,7 +118,6 @@ He doesn't call them spells. They're things that happen when he pushes at the wa
 ### Pack Contents
 - Tinker's tools, some of them his own
 - A pocket prayer book with Davy's name in the front
-- One page, folded small, torn from the yard's goods-in book: *Lot 61, mixed scrap*, a carrier's mark he doesn't know, and his own signature
 - His masterpiece, not finished: a brass gauge that's clamped to the outside of a boiler and rings a bell when the iron's working harder than it should
 - Half a saffron bun in paper
 
@@ -147,9 +146,9 @@ Hepzibah Nancarrow took him on at the yard the week they buried Davy. He served 
 
 The Guild looks at masterpieces once a year, on a Monday six weeks from today. If it passes his, he's a fitter, on a crown and a half. If he misses it, that's another year. The gauge is for people like his mother. A dial inside an engine house tells the engineer that something's wrong. This one would hang in the street and tell everybody.
 
-Two weeks ago last Friday a crate of scrap came in, rods and valve chests and clinker. Hepzibah was in bed with her back, so he signed for it. Sorting it that night, alone, he picked out a crystal the size of his thumb, glassy and grey-blue. It was warm, and the crate had been standing in the frost. It went into his left hand, and it didn't hurt. He woke on the workshop floor before dawn with all the lamps out, Little Nan, the yard's small engine, turning over by herself with no fire in her, and a mark in his palm like a frosted star.
+Two weeks ago last Friday a crate of scrap came in, rods and valve chests and clinker. Hepzibah was in bed with her back, so he signed the yard's goods-in book for it. Sorting it that night, alone, he picked out a crystal the size of his thumb, glassy and grey-blue. It was warm, and the crate had been standing in the frost. It went into his left hand, and it didn't hurt. He woke on the workshop floor before dawn with all the lamps out, Little Nan, the yard's small engine, turning over by herself with no fire in her, and a mark in his palm like a frosted star.
 
-The rest of the crate's still in the yard, where he hid it that night. He's been through it twice and it's only scrap. Hepzibah knows that some came in and hasn't asked. When the notice went up on Saturday, he tore the page out of the book.
+The rest of the crate's still in the yard, where he left it that night. He's been through it twice and it's only scrap. Hepzibah knows that some came in and hasn't asked. On Saturday a notice went up on the gate, asking after it.
 
 Since that night his old smallpox scars have faded. On the Tuesday after, he burnt his forearm to the blister in front of Kunle, and by Wednesday there was nothing there. He bandaged it for a week, said that it was healing slowly, and has kept his sleeves down since. Half the Row has the grippe, and he hasn't so much as sneezed. When he's upset the lamps lean. He knows what the Chapel calls this in a woman. Everybody knows that men don't get it. He thinks that something evil has touched him, and he says his prayers twice a night now.
 
@@ -181,7 +180,7 @@ Since that night his old smallpox scars have faded. On the Tuesday after, he bur
 - **Would tell**: Someone else being taken for what he's done, or being caught with it in his hands
 
 ### Lot 61
-- **What**: He signed for the crate called Lot 61, and he took the page. His is the only name on it
+- **What**: He signed for the crate called Lot 61. His is the only name that was ever put to it
 - **Learnt**: He did it
 - **Why**: It ties him to what happened, in his own handwriting
 - **Above all**: Hepzibah. It's her yard they'd shut

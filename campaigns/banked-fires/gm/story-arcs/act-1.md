@@ -10,7 +10,7 @@ Days 1 to 9, and the morning after. The question is what the people at one break
   - *They can't pray, or won't.* Wenna says grace. Badly.
   - *The basin proves it.* It proves that somebody has warm hands. Fever, fright, drink or a run uphill will all do. Kunle can demonstrate it in five minutes, with a volunteer.
 - **The glass can do it to a man.** Wenna's gran had heard of a tinker, and that's all anyone at the yard will hear of it for now. Nobody in act 1 knows what the glass is, or where it comes from.
-- **Lot 61 came out of the Chapel's own breaking yard.** The page in Jory's pack has the carrier's mark on it, *C.B.Y.*, and so has the crate, with a number stencilled below, almost rubbed away. Hepzibah knows the mark, and so does any scrap dealer (History or Investigation DC 12). Why the Chapel should have had such a thing is a question for act 2.
+- **Lot 61 came out of the Chapel's own breaking yard.** The page that Jory signed, wherever it is now, has the carrier's mark on it, *C.B.Y.*, and so has the crate, with a number stencilled below, almost rubbed away. Hepzibah knows the mark, and so does any scrap dealer (History or Investigation DC 12). Why the Chapel should have had such a thing is a question for act 2.
 - **Ebrel Hocking has no power at all**, and the Office is going to still her anyway.
 - **The numbers.** Since harvest every Prover on the Steps has been given a figure to reach. Vosper's is nine a month. It used to be one or two. He's asked why, in writing, and been thanked for his letter.
 

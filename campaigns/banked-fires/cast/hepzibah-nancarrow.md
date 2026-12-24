@@ -36,7 +36,7 @@ Loud, rude and fond. Orders shouted over a machine that isn't running. She insul
 **You'd tell someone who earned it** (one of your own, who's stopped lying to you)
 - A blessed shop engine does a third more work than there's coal in it to do. You measured it on nine of them. It can't be so, and it is. That was your essay. You've still got a copy in the drawer
 - You've seen the lamps lean toward the lad, and you've left cold water where he'd find it. You don't know what it is. You've known him six years, and you do know what *he* is
-- Some scrap came in the week your back was bad. The lad's not mentioned it. On Saturday night you looked in the goods-in book, and there's a page gone. You've been waiting for him to tell you
+- Some scrap came in the week your back was bad. The lad's not mentioned it. On Saturday night, with that notice on your gate, you had a look in the goods-in book, and it was as good as telling you. You've been waiting for him to do it himself
 - You mended Gwenifer Rosewarne's mill engine once, thirty years ago. You told her she was a fool. You've written once a year ever since
 
 **You never tell**

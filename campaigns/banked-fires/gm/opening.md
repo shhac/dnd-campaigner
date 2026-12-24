@@ -8,12 +8,13 @@ What is true as play begins, including what the party can't see.
 
 ## If the night was played
 
-Some games begin with a prologue, and then you've seen it happen. **What Jory did that night is what happened**, and where another file says different, the night wins. In particular these files take it that the crate's behind the coal hole under a tarpaulin, and that he told Digby Nankervis next door that it was new coal, on trial.
+Some games begin with a prologue, and then you've seen it happen. **What Jory did that night is what happened**, and where another file says different, the night wins. In particular these files take it that the crate's behind the coal hole under a tarpaulin, that he told Digby Nankervis next door that it was new coal, on trial, and that he tore his page out of the goods-in book when the notice went up. If he didn't do those things, they didn't happen, so don't tell him that they did.
 
 Bring back at least two of these on day 1, in passing, and let him squirm:
 
 - **What he told Nankervis.** Nankervis has thought of little else. He says it again, word for word, over the wall or to a guard, in front of somebody Jory would rather hadn't heard. If Jory was short with him, he's offended, and that's worse.
 - **Where he put the crate.** That's where somebody goes to fetch something at breakfast. On day 3 it's the last place that the guards look, or the first, if it was a poor one.
+- **What he did about his name in the book.** If he left it there, it's there now, and there's a notice on the gate asking after Lot 61. Put the book in front of him before breakfast's over, with somebody else's hand on it, and let him decide again.
 - **What he'd stayed up to do.** It's still not finished. Somebody asks him why.
 - **Whoever he called for, or thought of.** They half remember it. "Were you shouting, that Friday? I thought I dreamt it."
 
@@ -25,7 +26,7 @@ Lowena Hicks, whom he saw walked down the Row that day, went up on the next Cage
 
 - **The steriliser**: mend and test the Infirmary's boiler, and have it on the cart by six. Given by Hepzibah. She left out that the yard loses its lease if Friday's rent isn't paid.
 - **Ebrel's witness**: speak for her at her test on Friday. Given by Ebrel, who'll admit that two other people have already said no.
-- **Lot 61**: own up, or don't. The page is missing from the yard's book, and a missing page is easy to see.
+- **Lot 61**: own up, or don't. His name's on the page in the yard's book, or else the page is missing, and a missing page is easy to see.
 - **Davy's stone**: nine crowns short.
 
 ## Who stands where
@@ -61,4 +62,4 @@ Lowena Hicks, whom he saw walked down the Row that day, went up on the next Cage
   Jory's player hasn't been told about the tune, so tell him the first time he catches himself at it.
 - Kunle signed the slip that brought Ebrel here. She thinks it was a customer.
 - The carter who brought Lot 61 has gone up the canal until Thursday (act 1, day 4). He'll remember a young man with grey eyes who gave him a bun.
-- The page from the yard's book is in Jory's pack.
+- The page from the yard's book is in Jory's pack, folded small, unless the night went another way.

@@ -8,7 +8,7 @@ Her own page is `cast/hepzibah-nancarrow.md`.
 ## What she doesn't know
 
 - Why the sums don't come out. She's right that they don't. Act 2 has the answer
-- What was in Lot 61. She knows that some scrap came in, and that there's a page gone from the book, and can guess who tore it out
+- What was in Lot 61. She knows that some scrap came in, and what the book says of it, or that there's a page gone and who must have torn it out. If she's asked what she saw there on Saturday night, tell her what's true in this game
 - What Gwenifer Rosewarne is. She thinks she's a hypochondriac with a good brain, and must look dreadful by now
 
 ## Getting her to talk
