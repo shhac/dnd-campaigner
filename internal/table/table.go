@@ -24,9 +24,6 @@ const (
 	maxRounds = 6
 	// maxQuiet is how many rounds a character can go without a turn.
 	maxQuiet = 3
-	// maxTurnsEach is how often one character can go in a round, so two of them
-	// can talk without shutting out the rest.
-	maxTurnsEach = 2
 )
 
 // Config is what a session is played with.
@@ -72,8 +69,11 @@ type Table struct {
 	// Both start afresh when a game is continued.
 	quiet  map[string]int
 	rounds int
-	// owed is who was still to have a turn when a round was cut short.
-	owed []string
+	// owed is who was still to have a turn when a round was cut short, and
+	// unanswered whoever had been spoken to but had gone as often as they could.
+	owed, unanswered []string
+	// silent counts the turns others have had since each character's last.
+	silent map[string]int
 
 	portraits portraits
 
@@ -123,7 +123,7 @@ func New(c Config) *Table {
 	if c.Asking == nil {
 		c.Asking = func(string, bool) {}
 	}
-	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, unseen: map[string]stealth{}, portraits: newPortraits(), played: newPlayed()}
+	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, silent: map[string]int{}, unseen: map[string]stealth{}, portraits: newPortraits(), played: newPlayed()}
 }
 
 // Play runs the session until it ends or ctx is cancelled. A cancelled session
@@ -242,90 +242,11 @@ func (t *Table) quietest() []string {
 	return []string{slices.MaxFunc(present, func(a, b string) int { return t.quiet[a] - t.quiet[b] })}
 }
 
-// round gives each named character a turn, and anyone who has been left out too
-// long. Whoever is spoken to answers next, so that a reply follows what it's a
-// reply to. When someone tries something the rest can't see, the round stops
-// for the GM to settle it, or they'd go on as if nothing had changed. It returns
-// whoever was still to come.
-func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
-	for _, id := range t.state().Present() {
-		if t.quiet[id]++; t.quiet[id] > maxQuiet && !slices.Contains(queue, id) {
-			queue = append(queue, id)
-		}
-	}
-	turns := map[string]int{}
-	for {
-		first := t.keen(turns)
-		queue = append(first, slices.DeleteFunc(queue, func(id string) bool { return slices.Contains(first, id) })...)
-		if len(queue) == 0 {
-			return nil, nil
-		}
-		id := queue[0]
-		queue = queue[1:]
-		t.served(id)
-		turns[id]++
-		t.quiet[id] = 0
-		before := len(t.Log.Events())
-		asks, reminder := t.asks(id)
-		if _, err := t.next(ctx, &turn{who: id}, asks, reminder); err != nil {
-			return nil, err
-		}
-		did := t.Log.Events()[before:]
-		answering := slices.DeleteFunc(t.addressed(did), func(id string) bool { return turns[id] >= t.turnsEach(id) })
-		queue = append(answering, slices.DeleteFunc(queue, func(id string) bool { return slices.Contains(answering, id) })...)
-		if slices.ContainsFunc(did, t.unnoticed) {
-			return queue, nil
-		}
-	}
-}
-
-// unnoticed is something tried that somebody who's there can't see.
-func (t *Table) unnoticed(e game.Event) bool {
-	return e.Kind == game.Attempt && len(e.SeenBy) < len(t.sees(e.Actor, false))
-}
-
-// turnsEach is how often someone can go in a round. The scene is the party's, so
-// anyone else gets one answer unless the GM cues them.
-func (t *Table) turnsEach(id string) int {
-	if _, ok := game.InCast(id); ok {
-		return 1
-	}
-	return maxTurnsEach
-}
-
 func (t *Table) asks(id string) (ask, reminder string) {
 	if _, ok := game.InCast(id); ok {
 		return t.clothes(id) + t.exposed(id) + fmt.Sprintf(castBriefing, t.called(id)), castReminder
 	}
 	return t.clothes(id) + t.exposed(id) + playerBriefing, playerReminder
-}
-
-// addressed is everyone who heard somebody speak to them, the last one spoken to
-// first. The GM's own words come with a hand-over, so they don't count.
-func (t *Table) addressed(events []game.Event) []string {
-	var found []string
-	for _, e := range slices.Backward(events) {
-		if e.Kind != game.Speech || e.Actor == game.GM {
-			continue
-		}
-		for _, id := range e.SeenBy {
-			if id == game.GM || id == e.Actor || slices.Contains(found, id) {
-				continue
-			}
-			if len(e.To) > 0 || t.mentioned(id, e.Text) {
-				found = append(found, id)
-			}
-		}
-	}
-	return found
-}
-
-func (t *Table) mentioned(id, text string) bool {
-	if c, ok := t.Campaign.Character(id); ok {
-		return c.Mentioned(text)
-	}
-	role, ok := t.state().Cast[id]
-	return ok && campaign.Named(text, role.Name, role.Called)
 }
 
 // end lets everyone write their private record, then closes the session.

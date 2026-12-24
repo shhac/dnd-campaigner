@@ -110,8 +110,9 @@ func TestBeingSpokenToEarnsAReply(t *testing.T) {
 	if err := ember(t, openLog(t), 1, fake).Play(t.Context()); err != nil {
 		t.Fatal(err)
 	}
-	// Each speaks twice, and then the round is over however much they still have to say.
-	if want := []string{"Drakkenne", "Lasinne", "Drakkenne", "Lasinne", "Drakkenne"}; !slices.Equal(order[:5], want) {
+	// Each speaks twice, and then someone else may cut in before the round is over,
+	// however much they still have to say.
+	if want := []string{"Drakkenne", "Lasinne", "Drakkenne", "Lasinne", "Ossara", "Drakkenne"}; !slices.Equal(order[:6], want) {
 		t.Errorf("%v", order)
 	}
 }

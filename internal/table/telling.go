@@ -296,6 +296,9 @@ func (t *Table) standing(s game.State) []string {
 	if odd := t.oddlyDressed(s.Present()); odd != "" {
 		lines = append(lines, odd)
 	}
+	if len(t.unanswered) > 0 {
+		lines = append(lines, "A conversation has gone back and forth, and is waiting on: "+strings.Join(t.names(t.unanswered), ", ")+". Hand over to them to let it go on, or move the story along.")
+	}
 	if len(t.owed) > 0 {
 		lines = append(lines, "Still to have a turn, after whoever you hand over to: "+strings.Join(t.names(t.owed), ", ")+".")
 	}
