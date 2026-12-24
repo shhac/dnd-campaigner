@@ -1,0 +1,27 @@
+{
+  "who": "gideon-harrowmoor",
+  "look": "home",
+  "for": "for a day off",
+  "mood": "surprised",
+  "stance": "Boredom gone: both eyebrows high, amber eyes wide, mouth a little open; head pulled back into the collar, right hand up with fingers spread, tail flicked out sideways.",
+  "shows": {
+    "kind": "tiefling man",
+    "age": "late thirties",
+    "build": "tall and lean",
+    "hair": "long and black, tied back; short black beard",
+    "skin": "copper-brown",
+    "clothes": "a charcoal shirt and a plum waistcoat, with ink on his fingers",
+    "marks": "ridged black horns, a tail, a tarnished silver ring"
+  },
+  "head": {
+    "x": 0.52,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/gideon-harrowmoor/appearance.md",
+    "sha256": "5b66f1b9230ec42b43f95634034f6842795b32fc4a2357df544523a1e897050f"
+  },
+  "approved": true
+}

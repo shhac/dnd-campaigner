@@ -1,0 +1,27 @@
+{
+  "who": "corwin-voss",
+  "look": "night",
+  "for": "for bed",
+  "mood": "angry",
+  "stance": "Smile gone flat and closed, jaw tight, eyes for once fixed dead ahead without blinking; head lowered, thumb out of the belt and that hand closed in a fist, lantern held perfectly still.",
+  "shows": {
+    "kind": "human man",
+    "age": "about thirty",
+    "build": "slight and wiry",
+    "hair": "short untidy black curls, stubble",
+    "skin": "light brown",
+    "clothes": "a rich man's gold and teal brocade dressing gown, two sizes too big",
+    "marks": "a crooked nose"
+  },
+  "head": {
+    "x": 0.466,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/corwin-voss/appearance.md",
+    "sha256": "24eddb98c64a07ac6ad6c4d8029c76ecb642330caca4e8e4d0acdf0dc424fedf"
+  },
+  "approved": true
+}

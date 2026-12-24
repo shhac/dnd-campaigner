@@ -1,0 +1,27 @@
+{
+  "who": "corwin-voss",
+  "look": "home",
+  "for": "for a day off",
+  "mood": "surprised",
+  "stance": "Eyebrows shot up, eyes round, mouth open mid-word; head jerked back on his neck, free hand flung up palm out, lantern swung wide of his body.",
+  "shows": {
+    "kind": "human man",
+    "age": "about thirty",
+    "build": "slight and wiry",
+    "hair": "short untidy black curls, stubble",
+    "skin": "light brown",
+    "clothes": "a loose faded-teal shirt, a brown waistcoat and rolled sleeves",
+    "marks": "a crooked nose"
+  },
+  "head": {
+    "x": 0.477,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/corwin-voss/appearance.md",
+    "sha256": "24eddb98c64a07ac6ad6c4d8029c76ecb642330caca4e8e4d0acdf0dc424fedf"
+  },
+  "approved": true
+}

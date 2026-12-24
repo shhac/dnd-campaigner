@@ -1,0 +1,27 @@
+{
+  "who": "seraphine-duskhollow",
+  "look": "home",
+  "for": "for a day off",
+  "mood": "angry",
+  "stance": "No shouting: face smooth and hard, chin up, eyes wide open and unblinking, lips pressed together; shoulders squared, shield brought forward between her and the viewer, knuckles tight on the mace.",
+  "shows": {
+    "kind": "half-elf woman",
+    "age": "looks about thirty",
+    "build": "tall, full-figured",
+    "hair": "long black waves to the waist, slim plaits at the temples",
+    "skin": "fair",
+    "clothes": "a long, high-necked dove-grey dress with a silver sash",
+    "marks": "pointed ears; an amulet of a skeletal arm holding scales"
+  },
+  "head": {
+    "x": 0.509,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/seraphine-duskhollow/appearance.md",
+    "sha256": "3cc055c548fefd31be3bf4b5071dd2dcf42851063565e63d6ef15e2eecb3ed12"
+  },
+  "approved": true
+}
