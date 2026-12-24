@@ -37,6 +37,11 @@ type State struct {
 	Things  map[string][]Thing
 	Parting map[string][]string
 	Purses  map[string]map[string]int
+	// Clock is the time, in minutes from the start of the day before the first. It
+	// is 0 until the story opens. Slept is when each last woke from a night's sleep.
+	Clock     int
+	Slept     map[string]int
+	Deadlines []Deadline
 	// Pending are attempts the GM hasn't settled, oldest first.
 	Pending []Event
 }
@@ -70,7 +75,7 @@ type Role struct{ Name, Called, Place string }
 func Begin() State {
 	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{},
 		Bodies: map[string]Body{}, Counts: map[string]map[string]Count{},
-		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}}
+		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Slept: map[string]int{}}
 }
 
 // Replay works out the state after some events.
@@ -84,6 +89,7 @@ func Replay(events []Event) State {
 
 // Apply takes in the next event.
 func (s *State) Apply(e Event) {
+	s.tell(e)
 	switch e.Kind {
 	case Session:
 		s.Open = !e.Closed
@@ -111,6 +117,8 @@ func (s *State) Apply(e Event) {
 		s.fare(e.Actor, *e.Saves)
 	case Afflict:
 		s.condition(e)
+	case Due:
+		s.deadline(e)
 	case Hand:
 		s.exchange(*e.Exchange)
 	case Tally:

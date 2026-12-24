@@ -15,5 +15,6 @@
       "ossara": "A cloth merchant’s daughter. Quick with a joke, and quicker with a price."
     }
   },
-  "money": [{"gold crown": 10, "silver mark": 1}]
+  "money": [{"gold crown": 10, "silver mark": 1}],
+  "time": {"hour": "16:30", "dark": ["18:30", "6:30"]}
 }

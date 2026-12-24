@@ -14,5 +14,16 @@
       "kunle-adeyo": "A dresser at the Infirmary, who pays for his breakfast in gossip."
     }
   },
-  "money": [{"crown": 100, "bit": 10, "penny": 1}]
+  "money": [{"crown": 100, "bit": 10, "penny": 1}],
+  "time": {"day": 1, "weekday": "Monday", "hour": "5:00", "dark": ["16:30", "8:00"], "coming": [
+    {"what": "Have the steriliser mended, tested and on its cart", "day": 1, "hour": "18:00", "known": true},
+    {"what": "The Board dismisses Wenna and changes the locks on some of the hatches", "day": 2, "hour": "9:00"},
+    {"what": "Old Mr Teague dies of the grippe, unless he's been properly nursed", "day": 3, "hour": "20:00"},
+    {"what": "The carter who brought Lot 61 is back from up the canal", "day": 4, "hour": "9:00"},
+    {"what": "The Office brings Ebrel's test forward, and a boy is sent to fetch her", "day": 5, "hour": "9:40"},
+    {"what": "Ebrel's test at the Proving Office", "day": 5, "hour": "11:00", "known": true},
+    {"what": "The yard's rent is due, or it loses its lease", "day": 5, "hour": "17:00"},
+    {"what": "The Gauge prints a cartoon of the basin, and two stokers are arrested for selling it", "day": 7, "hour": "8:00"},
+    {"what": "The Cage takes whoever's in the cells up to the Rim", "day": 9, "hour": "16:30"}
+  ]}
 }

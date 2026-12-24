@@ -65,7 +65,7 @@ type (
 func (t *Table) gmTools() []seat.Tool {
 	to := seat.List("to", "Who perceives this: names, or \"everyone\". If it's said quietly, or only some are close enough or sharp enough to catch it, name them.")
 	seenBy := seat.Maybe(seat.List("seen_by", "Other party members who would see the roll. The one rolling always does."))
-	return append(slices.Concat(t.castGMTools(), t.sceneryTools(), t.dressingTools(), t.healthTools(), t.countingTools(), t.belongingTools()),
+	return append(slices.Concat(t.castGMTools(), t.sceneryTools(), t.dressingTools(), t.healthTools(), t.countingTools(), t.belongingTools(), t.clockTools()),
 		seat.NewTool("narrate", "Describe what the party perceives. People speak for themselves, so don't write their words here: cue them.",
 			seat.Object(seat.Text("text", "Prose for the players. No DCs, no numbers, nothing they couldn't perceive."), to),
 			gmTool(t, func(_ *turn, a narrateArgs) (string, error) {
@@ -112,7 +112,8 @@ func (t *Table) gmTools() []seat.Tool {
 				return t.record(game.Event{Kind: game.Note, Actor: game.GM, Text: a.Text, SeenBy: []string{game.GM}}, "Noted.")
 			})),
 		seat.NewTool("end_beat", "Close this scene. Narrate how it ends first. If the session goes on, set the next scene and hand over.",
-			seat.Object(seat.Text("summary", "What changed, in a sentence or two. Only you see this.")),
+			seat.Object(seat.Text("summary", "What changed, in a sentence or two. Only you see this."),
+				seat.Number("took", "How many minutes the scene took, besides any you've moved on with pass_time or rest. Talk around a table is 10 or 20.")),
 			gmTool(t, t.endBeat)),
 		seat.NewTool("hand_over", "Give party members the next turn, in order, and end yours. Choose whoever has most at stake, and don't leave anyone out for long.",
 			seat.Object(seat.Each("turns", "One entry for each character who should go next.",
@@ -267,6 +268,7 @@ func (t *Table) arrive(_ *turn, a arriveArgs) (string, error) {
 
 func (t *Table) endBeat(_ *turn, a struct {
 	Summary string `json:"summary"`
+	Took    int    `json:"took"`
 }) (string, error) {
 	if t.state().Past == game.Telling {
 		return "", movesByItself
@@ -277,14 +279,18 @@ func (t *Table) endBeat(_ *turn, a struct {
 	if err := t.nothingPending(); err != nil {
 		return "", err
 	}
-	if _, err := t.Log.Record(game.Event{Kind: game.Beat, Actor: game.GM, Text: a.Summary, SeenBy: []string{game.GM}}); err != nil {
+	if a.Took < 0 || a.Took > longestScene {
+		return "", seat.Refuse("Say in took how many minutes this scene took. If a long time passes after it, use pass_time in the next one.")
+	}
+	before := t.state().Clock
+	if _, err := t.Log.Record(t.taking(game.Event{Kind: game.Beat, Actor: game.GM, Text: a.Summary, SeenBy: []string{game.GM}}, a.Took)); err != nil {
 		return "", err
 	}
 	t.rounds = 0
 	if t.finished() {
 		return "That was the last scene of the session. End your turn here.", nil
 	}
-	return "Closed. Set the next scene, then hand over.", nil
+	return "Closed." + t.passed(before) + " Set the next scene, then hand over.", nil
 }
 
 func (t *Table) nothingPending() error {

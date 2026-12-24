@@ -29,7 +29,12 @@ func TestTheGMChoosesWhatAPlaceLooksLike(t *testing.T) {
 			use("end_beat", m{"summary": "Done."})
 			return nil
 		}
-		use("show_place", m{"place": "where the story opens", "picture": "planted-square", "light": "night"})
+		early := use("show_place", m{"place": "where the story opens", "picture": "planted-square", "light": "night"})
+		if !strings.Contains(early, "It's Day 1, 16:30, so it's day.") {
+			t.Errorf("night in the afternoon was answered with %q", early)
+		}
+		use("pass_time", m{"until": "22:00"})
+		use("show_place", m{"place": "where the story opens", "picture": "planted-square"})
 		refused = append(refused,
 			use("show_place", m{"place": "where the story opens", "picture": "planted-belfry", "light": "noon"}),
 			use("show_place", m{"place": "the stair", "picture": "planted-belfry"}))

@@ -5,7 +5,7 @@
 @media(max-height:780px) {
   :root{--tall:min(46vh,70vw)}
   #where{top:10px}
-  #where b{font-size:25px}
+  #spot{font-size:25px}
   #say .body{font-size:22px}
 }
 @media(max-width:1279px) {
@@ -34,7 +34,7 @@
   #keys #play{flex-grow:1.4}
   #where{max-width:88vw}
   #where #crowd{display:none}
-  #where b{font-size:23px}
+  #spot{font-size:23px}
   .who.deaf{opacity:0}
   #say .body{font-size:20px;padding:26px 24px 20px}
   #say .tag{font-size:18px}
@@ -65,7 +65,7 @@
 @media(max-height:500px) {
   :root{--foot:56px;--tall:38vh}
   #where{top:6px;max-width:40vw;padding:6px 26px 7px 34px}
-  #where b{font-size:18px}
+  #spot{font-size:18px}
   #where span{font-size:13px}
   #where #crowd{display:none}
   #eyes{min-height:36px;font-size:14px}

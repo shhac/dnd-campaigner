@@ -69,6 +69,8 @@ type Table struct {
 	// Both start afresh when a game is continued.
 	quiet  map[string]int
 	rounds int
+	// unsure is whether this game was saved before the table kept the time.
+	unsure bool
 	// owed is who was still to have a turn when a round was cut short, and
 	// unanswered whoever had been spoken to but had gone as often as they could.
 	owed, unanswered []string
@@ -114,6 +116,9 @@ func (t *Table) Play(ctx context.Context) error {
 		return err
 	}
 	if err := t.prologue(ctx); err != nil {
+		return err
+	}
+	if err := t.startClock(); err != nil {
 		return err
 	}
 	if err := t.arrival(); err != nil {

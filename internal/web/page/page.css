@@ -25,7 +25,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-
 
 /* top */
 #where{position:absolute;left:-14px;top:22px;max-width:min(480px,46vw);background:var(--paper);color:var(--ink);padding:9px 34px 10px 40px;transform:rotate(calc(var(--lean)*-1));clip-path:polygon(0 0,100% calc(var(--ragged)*8%),calc(100% - var(--ragged)*4%) 100%,0 calc(100% - var(--ragged)*6%));z-index:5}
-#where b{display:block;font:800 30px/1.05 var(--head);text-wrap:balance;overflow-wrap:anywhere}
+#spot{display:block;min-height:0;padding:0;text-align:left;font:800 30px/1.05 var(--head);text-wrap:balance;overflow-wrap:anywhere}
+#spot:disabled{cursor:default}
+#spot small{display:inline-block;font:600 max(13px,.52em)/1 var(--head);opacity:.75;white-space:nowrap}
 #where span{font:600 16px/1.2 var(--head)}
 /* there when it's wanted, and otherwise out of the way */
 #cog{position:absolute;right:8px;top:8px;width:46px;height:46px;min-height:0;padding:0;display:grid;place-items:center;z-index:9;background:none;color:var(--paper);opacity:.5;filter:drop-shadow(0 0 3px var(--ink)) drop-shadow(0 0 1px var(--ink));transition:opacity .15s}

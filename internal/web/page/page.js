@@ -4,7 +4,7 @@ import { $ } from './dom.js'
 import { now, world, forget, current, shown, finished, lastPart, isPlate, wordsShown, playing, member } from './reading.js'
 import { backdrop, drawPeople, drawThinking, say, thread, alarm } from './stage.js'
 import { dice } from './dice.js'
-import { where, party, status, story, sheet, choices } from './panels.js'
+import { ahead, where, party, status, story, sheet, choices } from './panels.js'
 import { label } from './icons.js'
 import { controls, menu, toggle } from './options.js'
 import { sound, play, mute, turn, wake } from './sound.js'
@@ -279,6 +279,7 @@ const named = {
   how: () => { toggle(false); ask(true) },
   eyes: b => choices(b.dataset.id, b),
   raise, back,
+  spot: ahead,
   secret: () => open('', !now.game.private),
   next: pressOn,
   cog: () => toggle(),

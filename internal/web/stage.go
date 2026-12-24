@@ -22,7 +22,7 @@ func (v *view) notice(e game.Event, shown bool) {
 		}
 	case moved || e.Kind == game.Session || e.Kind == game.Narration:
 		v.lookAround(v.As)
-	case e.Kind == game.Setting:
+	case e.Kind == game.Setting || e.Kind == game.Time || e.Kind == game.Rest:
 		v.stage.Picture, v.stage.Night = v.backdrop(v.stage.Place) // but not who is there, which they may not have noticed
 	case v.appears(e):
 		v.stage.People = append(slices.Clone(v.stage.People), e.Actor)
@@ -83,7 +83,7 @@ func (v *view) lookAround(who string) {
 		place = at
 	}
 	picture, night := v.backdrop(place)
-	v.stage = Stage{Place: place, Picture: picture, Night: night, People: slices.DeleteFunc(v.state.Company(place), v.unseen)}
+	v.stage.Place, v.stage.Picture, v.stage.Night, v.stage.People = place, picture, night, slices.DeleteFunc(v.state.Company(place), v.unseen)
 }
 
 // backdrop is a handle for a place's picture, which this viewer may have from
@@ -144,4 +144,20 @@ func (v *view) offStage(id string) bool { return !slices.Contains(v.stage.People
 
 func (v *view) stageWithout(ids []string) []string {
 	return slices.DeleteFunc(slices.Clone(v.stage.People), func(id string) bool { return slices.Contains(ids, id) })
+}
+
+// keepTime puts the hour on the stage, and what this viewer knows to be coming.
+// Somebody watching the whole table is told only what one of the party knows,
+// unless they have asked for the private parts.
+func (v *view) keepTime() {
+	clock, when := v.state.Clock, v.campaign.Time
+	if clock == 0 {
+		return
+	}
+	v.stage.Hour, v.stage.Coming = when.Say(clock), nil
+	for _, d := range v.learnt.Deadlines {
+		if v.Private || slices.ContainsFunc(d.Known, v.campaign.InParty) {
+			v.stage.Coming = append(v.stage.Coming, Coming{What: d.What, By: when.Say(d.Due), Late: d.Due <= clock})
+		}
+	}
 }

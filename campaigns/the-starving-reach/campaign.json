@@ -13,5 +13,6 @@
       "tamar-dzvelishvili": "The guide. Remarks on the snow, and lets you work out why.",
       "ruska-pellervo": "Seven feet tall. Has been up there once before, and came back."
     }
-  }
+  },
+  "time": {"hour": "7:30", "dark": ["16:30", "7:00"]}
 }

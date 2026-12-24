@@ -270,6 +270,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 		case 2:
 			use("move", m{"who": []string{"Verdakho"}, "place": "<<tower=GVTM>>"})
 			split = true
+			use("pass_time", m{"until": "22:00"})
 			use("show_place", m{"place": "<<tower=GVTM>>", "picture": "planted-belfry", "light": "night"})
 			use("narrate", m{"text": say("nowhere", ""), "to": all})
 			use("narrate", m{"text": say("above", above), "to": []string{"Verdakho"}})
@@ -284,6 +285,9 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("hurt", m{"who": "Lasinne", "dice": "1", "from": say("hurt-below", below), "to": []string{"Drakkenne", "Ossara", "Currodze"}})
 			use("tally", m{"who": "Drakkenne", "what": "<<fury=GD>>", "change": 2})
 			use("rest", m{"who": []string{"Drakkenne", "Lasinne"}})
+			use("deadline", m{"what": "<<due=GD>>", "hour": "23:00", "to": []string{"Drakkenne"}})
+			use("deadline", m{"what": "<<due-gm=G>>", "hour": "23:30"})
+			use("deadline", m{"what": "<<due-below=GDLOC>>", "hour": "23:45", "to": []string{"Drakkenne", "Lasinne", "Ossara", "Currodze"}})
 			use("change_hands", m{"what": "<<trinket=GD>>", "into": "Drakkenne", "notes": "<<trinket-notes=GD>>", "to": []string{"Drakkenne"}})
 			use("change_hands", m{"what": "<<jewel=GDLOC>>", "into": "Ossara", "notes": "<<jewel-notes=GO>>", "to": []string{"Drakkenne", "Lasinne", "Currodze"}})
 			use("change_hands", m{"what": "<<jewel=GDLOC>>", "from": "Ossara", "into": "Drakkenne", "notes": "<<theft=GD>>", "to": []string{"Drakkenne"}})
@@ -351,6 +355,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Lasinne nudge-V1=L",
 		"Drakkenne hurt2=GD", "Lasinne hurt-below2=GDLOC", "Drakkenne ill-notes2=GD", "Ossara lit2=GDLOC", "gm marked2=G",
 		"Ossara power=GO", "gm power=GO", "Drakkenne fury=GD",
+		"Drakkenne due=GD", "gm due-gm=G", "Ossara due-below=GDLOC",
 		"Drakkenne trinket=GD", "Drakkenne trinket-notes=GD", "Lasinne jewel=GDLOC", "Ossara jewel-notes=GO", "Drakkenne theft=GD",
 		"Ossara garb-open=" + everyone, "Verdakho garb-secret=GVTM", "Mardvex garb-secret=GVTM",
 	} {

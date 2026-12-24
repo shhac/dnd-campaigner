@@ -7,5 +7,6 @@
       "gideon-harrowmoor": "Knows about magic and the dead. Has been heard talking to nobody.",
       "seraphine-duskhollow": "A priest of the god of the dead. The calmest person in any room."
     }
-  }
+  },
+  "time": {"hour": "21:30", "dark": ["18:30", "6:30"]}
 }

@@ -54,6 +54,15 @@ func (t *Table) tell(to string, e game.Event) string {
 		return t.tellCondition(to, who, e)
 	case game.Tally:
 		return "[" + who + ": " + changing(e.Counts) + "]"
+	case game.Time:
+		if e.Text != "" {
+			return "[" + e.Text + ". It's " + t.Campaign.Time.Say(e.Clock) + "]"
+		}
+	case game.Due:
+		if e.Deadline.Over {
+			return "[Dealt with: " + e.Deadline.What + "]"
+		}
+		return "[To remember: " + e.Deadline.What + ", by " + t.Campaign.Time.Say(e.Deadline.Due) + "]"
 	case game.Hand:
 		return t.tellHand(to, e)
 	case game.Rest:

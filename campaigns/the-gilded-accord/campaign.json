@@ -7,5 +7,8 @@
       "goitxarri-zumarratz-errialde": "The Rampart’s. Keeps to the rules, and says what he thinks.",
       "theodarrhe-nocenne": "The Veil’s. Asks what they already know the answer to."
     }
-  }
+  },
+  "time": {"day": 3, "hour": "9:00", "coming": [
+    {"what": "A Fifth Principal must be confirmed, or the Accord is in crisis", "day": 30, "hour": "23:59", "known": true}
+  ]}
 }

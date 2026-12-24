@@ -1,6 +1,7 @@
 package web
 
 import (
+	"reflect"
 	"slices"
 
 	"github.com/shhac/dnd-campaigner/internal/campaign"
@@ -50,6 +51,9 @@ func (v *view) take(e game.Event) {
 	if !v.Everyone() && !e.Witnessed(v.As) {
 		return
 	}
+	if e.Kind == game.Due {
+		v.learnt.Apply(e)
+	}
 	line := Line{Kind: e.Kind, Skill: e.Skill, seq: e.Seq, seenBy: e.SeenBy, raw: e.Text}
 	shown := v.shows(e)
 	if shown || e.Kind == game.Arrival {
@@ -65,9 +69,10 @@ func (v *view) take(e game.Event) {
 	v.meetStage()
 	v.seeAlive()
 	line.Met = v.changed()
-	if v.told == nil || v.told.Place != v.stage.Place || v.told.Picture != v.stage.Picture || !slices.Equal(v.told.People, v.stage.People) {
+	v.keepTime()
+	if v.told == nil || !reflect.DeepEqual(*v.told, v.stage) {
 		now := v.stage
-		v.told, line.Stage = &now, &Stage{Place: v.placeName(now.Place), Picture: now.Picture, Night: now.Night, People: v.handles(now.People)}
+		v.told, line.Stage = &now, &Stage{Place: v.placeName(now.Place), Picture: now.Picture, Night: now.Night, Hour: now.Hour, Coming: now.Coming, People: v.handles(now.People)}
 	}
 	v.word(e, &line)
 	line.Answers = v.answers(e, line)
@@ -82,6 +87,8 @@ func (v *view) shows(e game.Event) bool {
 		return true
 	case game.Afflict:
 		return !v.unmet(e.Actor) && (v.Private || slices.ContainsFunc(e.SeenBy, v.campaign.InParty))
+	case game.Time:
+		return e.Text != ""
 	case game.Hand:
 		return v.Private || slices.ContainsFunc(e.SeenBy, v.campaign.InParty)
 	case game.Roll:

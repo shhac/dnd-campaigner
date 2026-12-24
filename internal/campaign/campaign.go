@@ -40,6 +40,7 @@ type Campaign struct {
 	Prologue  *Prologue // nil if the campaign has none
 	Cover     Cover
 	Money     Money
+	Time      Time
 
 	docs []Doc
 }
@@ -58,6 +59,7 @@ type settings struct {
 	Prologue      *Prologue `json:"prologue"`
 	Cover         Cover     `json:"cover"`
 	Money         Money     `json:"money"`
+	Time          Time      `json:"time"`
 }
 
 // Load reads the whole campaign once, so nothing written to the folder during a
@@ -86,7 +88,10 @@ func Load(dir string) (*Campaign, error) {
 	if c.Prologue, err = c.prologue(chosen.Prologue); err != nil {
 		return nil, err
 	}
-	c.Cover = chosen.Cover
+	c.Cover, c.Time = chosen.Cover, chosen.Time
+	if err := c.Time.settle(); err != nil {
+		return nil, err
+	}
 	if c.Money = chosen.Money; len(c.Money) == 0 {
 		c.Money = ordinary
 	}

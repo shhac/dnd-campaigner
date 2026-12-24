@@ -27,11 +27,11 @@ func (t *Table) sceneryTools() []seat.Tool {
 		return nil
 	}
 	return []seat.Tool{
-		seat.NewTool("show_place", "Choose the picture behind a place where people are, and its light. Do it when they go somewhere that has a picture, and when day turns to night. The pictures, with the light each has: "+strings.Join(all, "; ")+".",
+		seat.NewTool("show_place", "Choose the picture behind a place where people are, and its light. Do it when they go somewhere that has a picture, and it follows the clock from day to night by itself. The pictures, with the light each has: "+strings.Join(all, "; ")+".",
 			seat.Object(
 				seat.Text("place", "The place, by the name it has in play."),
 				seat.OneOf("picture", "The one that shows it. If none does, leave it as it is.", ids...),
-				seat.Maybe(seat.Text("light", "One of the lights that picture has. Leave out to keep the hour as it is."))),
+				seat.Maybe(seat.Text("light", "One of the lights that picture has. Leave out to go by the hour."))),
 			gmTool(t, t.setting)),
 	}
 }
@@ -48,6 +48,9 @@ func (t *Table) setting(_ *turn, a settingArgs) (string, error) {
 	}
 	if a.Light != "" && !slices.Contains(p.Lights, a.Light) {
 		return "", seat.Refuse("%s has been drawn in: %s.", p.ID, strings.Join(p.Lights, ", "))
+	}
+	if s.Clock > 0 && (a.Light == game.Day || a.Light == game.Night) && a.Light != s.Light {
+		return "", seat.Refuse("It's %s, so it's %s. Leave light out to follow the clock, or move it on with pass_time.", t.Campaign.Time.Dated(s.Clock), s.Light)
 	}
 	return t.record(game.Event{Kind: game.Setting, Actor: game.GM, Place: place, Look: p.ID, Light: a.Light, SeenBy: withGM(perceiving(s, company, "", game.Blinded))}, "Shown.")
 }

@@ -86,6 +86,8 @@ const (
 	Dying     Kind = "dying"     // how the actor is faring with none left
 	Afflict   Kind = "condition" // the actor has a condition, or no longer does
 	Tally     Kind = "tally"     // the actor used up something that's counted, or got it back
+	Time      Kind = "time"      // the clock moves on
+	Due       Kind = "due"       // something will happen by a time, or is dealt with
 	Hand      Kind = "hand"      // a thing or some money changed hands
 	Rest      Kind = "rest"      // people had a rest
 	Tick      Kind = "tick"      // one of the actor's turns has gone, for conditions that are counted
@@ -118,6 +120,8 @@ type Event struct {
 	Points    *Points      `json:"points,omitempty"` // for a change of hit points
 	Saves     *Saves       `json:"saves,omitempty"`  // for someone dying
 	Condition *Condition   `json:"condition,omitempty"`
+	Clock     int          `json:"clock,omitempty"` // what the time is after this, if this takes any
+	Deadline  *Deadline    `json:"deadline,omitempty"`
 	Exchange  *Exchange    `json:"exchange,omitempty"`
 	Counts    []Count      `json:"counts,omitempty"` // for a tally
 	Long      bool         `json:"long,omitempty"`   // for a rest: it was a night's sleep

@@ -35,6 +35,7 @@ Paths are inside the campaign's folder. Templates are in `campaign-templates/`.
 | `party/opening.md` | `party-opening.md` |
 | `campaign.json`: `cover` | see *The start screen* below |
 | `campaign.json`: `money` | only if the coins aren't gp, sp and cp. Such as `[{"crown": 100, "bit": 10, "penny": 1}]`: one group for each sort that can be changed for each other, and what each coin is worth in the smallest |
+| `campaign.json`: `time` | see *The clock* below |
 | `gm/overview.md`, `gm/opening.md`, `gm/style.md` | `overview.md`, `gm-opening.md`, `style.md` |
 | `gm/story-arcs/UNLOCK.md`, `act-1.md` to `act-3.md` | `unlock.md`, `act.md` |
 | `cast/`: the two or three people met first, each as they know themselves | `cast.md` |
@@ -49,6 +50,20 @@ Paths are inside the campaign's folder. Templates are in `campaign-templates/`.
 Leave out sections that have nothing to say. Give the opening a reason for the characters to disagree, not only a reason to cooperate.
 
 Whoever plays or watches has read none of this, and decides in the first five minutes whether to stay. So the first beat in `act-1-beats.md` needs, before any errand, sum or history: two people who plainly matter to each other, something one of them wants badly, and something the audience knows that somebody at the table doesn't. Have it said aloud what a person stands to lose.
+
+### The clock
+
+The table keeps the time, and tells whoever runs the game when something falls due. `time` in `campaign.json` sets it:
+
+```json
+{"time": {"hour": "7:30", "dark": ["19:00", "6:00"], "coming": [
+  {"what": "The ferry leaves without them", "day": 1, "hour": "18:00", "known": true},
+  {"what": "The magistrate's men search the inn", "day": 3, "hour": "9:00"}
+]}}
+```
+
+- `hour` is when play opens, on day 1. Add `"weekday": "Monday"` if the world has our week. `dark` is when night falls and when it ends.
+- `coming` is what the villains and the world do if nobody stops them, and what the party has promised to do by a time. Three or four are plenty, and one should fall due in the first session. Put `known` only on what the party has been told by then, in words they'd use.
 
 ### The start screen
 

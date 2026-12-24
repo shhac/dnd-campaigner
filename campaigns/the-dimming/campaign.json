@@ -14,5 +14,6 @@
       "thaneshi": "Vel’ashi. Lives alone in the forest, and sleeps in trees."
     }
   },
-  "money": [{"standard credit": 1}, {"trade token": 1}]
+  "money": [{"standard credit": 1}, {"trade token": 1}],
+  "time": {"hour": "16:30"}
 }

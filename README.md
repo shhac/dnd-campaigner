@@ -86,6 +86,8 @@ Some things run out: spell slots, powers that need a rest, a healer's kit. When 
 
 The table also keeps everybody's money, and remembers who has anything worth remembering. **Give** hands something over, pays for it or leaves it behind, and you can do that unnoticed. The Game Master says when you find, buy or lose something. Whoever is robbed without noticing goes on thinking they have it, until they reach for it. Your sheet shows what you have under **Belongings**.
 
+The table keeps the time of day too. The hour is beside the name of the place, and touching it shows what you know to be coming, and by when. Scenes, journeys and rests move the clock on, the Game Master is told when something falls due, and nobody can sleep a night through twice in one day.
+
 If your character has a condition, you can try to make use of it, and the Game Master says whether that's allowed.
 
 Otherwise do as many as you like in one turn, then press **I'm done**. The arrow in the corner puts the panel away while you reread something. You have as long as you want, and the game waits. It has the same rules for you as for an AI, and tells you when something isn't allowed.
@@ -167,7 +169,7 @@ Each `new` is a conversation with a designer that asks, proposes, then writes th
 
 ## How secrets stay secret
 
-A Go program runs the table. It holds the story so far, rolls the dice, keeps count of hit points, conditions, money, belongings and whatever runs out, decides whose turn it is (whoever is spoken to answers next, until two people have gone back and forth long enough for somebody else or the Game Master to come in), and gives each character a sealed AI session of their own. People outside the party get one too, whenever the Game Master brings them in, so an innkeeper can only give away what the innkeeper knows. A character's session is given the character's own sheet, what everyone knows, and what the character has witnessed. It has no other way to look anything up, so secrets, motives and journals stay private because nothing else can reach them, not because a prompt asked nicely.
+A Go program runs the table. It holds the story so far, rolls the dice, keeps count of hit points, conditions, money, belongings, the time and whatever runs out, decides whose turn it is (whoever is spoken to answers next, until two people have gone back and forth long enough for somebody else or the Game Master to come in), and gives each character a sealed AI session of their own. People outside the party get one too, whenever the Game Master brings them in, so an innkeeper can only give away what the innkeeper knows. A character's session is given the character's own sheet, what everyone knows, and what the character has witnessed. It has no other way to look anything up, so secrets, motives and journals stay private because nothing else can reach them, not because a prompt asked nicely.
 
 The Game Master sees every sheet and page, but never a journal or a private roll.
 

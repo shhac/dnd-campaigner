@@ -31,8 +31,8 @@ type (
 
 func (t *Table) countingTools() []seat.Tool {
 	return []seat.Tool{
-		seat.NewTool("rest", "Give party members a rest: an hour or so, or a night's sleep if long. The table gives back what it restores, such as hit points and spell slots, and tells you. Use it instead of heal, tally or condition. Narrate how the time goes.",
-			seat.Object(seat.List("who", "Everyone who rests."), seat.Maybe(seat.Flag("long", "true for a night's sleep, or as good as one."))),
+		seat.NewTool("rest", "Give party members a rest: an hour, or 8 hours' sleep if long. The table gives back what it restores, such as hit points and spell slots, and tells you. Use it instead of heal, tally or condition. Narrate how the time goes.",
+			seat.Object(seat.List("who", "Everyone who rests at the same time."), seat.Maybe(seat.Flag("long", "true for a night's sleep, or as good as one."))),
 			gmTool(t, t.rest)),
 		seat.NewTool("tally", "Change something on a party member's What Runs Out or What Builds Up, when it changes without them saying so: a slot spent on a reaction or a smite, a slot recovered, heat lost to cold water. Whatever they say they use in try or act is counted already.",
 			seat.Object(seat.Text("who", "The party member."), seat.Text("what", "Its name on their sheet."), seat.Number("change", "-1 for one used, 1 for one got back. For what builds up, 2 makes it 2 higher.")),
@@ -176,9 +176,17 @@ func (t *Table) rest(_ *turn, a restArgs) (string, error) {
 	if err := t.nothingPending(); err != nil {
 		return "", err
 	}
-	s := t.state()
-	if i := slices.IndexFunc(ids, func(id string) bool { return s.Down(id) && !s.Bodies[id].Saves.Stable() }); i >= 0 {
-		return "", seat.Refuse("%s is dying, so there's no resting yet.", t.name(ids[i]))
+	if err := t.nobodyDying(ids); err != nil {
+		return "", err
+	}
+	s, takes := t.state(), game.NapLong
+	if a.Long {
+		takes = game.SleepLong
+	}
+	for _, id := range ids {
+		if err := t.sleeps(s, id); a.Long && err != nil {
+			return "", err
+		}
 	}
 	known := slices.Clone(ids)
 	for _, id := range ids {
@@ -188,10 +196,10 @@ func (t *Table) rest(_ *turn, a restArgs) (string, error) {
 			}
 		}
 	}
-	if _, err := t.Log.Record(game.Event{Kind: game.Rest, Actor: game.GM, Who: ids, Long: a.Long, SeenBy: withGM(known)}); err != nil {
+	if _, err := t.Log.Record(t.taking(game.Event{Kind: game.Rest, Actor: game.GM, Who: ids, Long: a.Long, SeenBy: withGM(known)}, takes)); err != nil {
 		return "", err
 	}
-	lines := []string{"Rested."}
+	lines := []string{"Rested." + t.passed(s.Clock)}
 	for _, id := range ids {
 		how, err := t.rested(id, a.Long)
 		if err != nil {

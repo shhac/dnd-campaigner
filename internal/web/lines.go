@@ -68,6 +68,16 @@ type Stage struct {
 	Picture string `json:"picture,omitempty"`
 	// Night is whether that picture is a dark one.
 	Night bool `json:"night,omitempty"`
+	// Hour is the time, and Coming what this viewer knows to be due.
+	Hour   string   `json:"hour,omitempty"`
+	Coming []Coming `json:"coming,omitempty"`
+}
+
+// Coming is something to be done, or that will happen, by a time.
+type Coming struct {
+	What string `json:"what"`
+	By   string `json:"by"`
+	Late bool   `json:"late,omitempty"`
 }
 
 // Person is somebody this viewer has met. ID is a handle that means nothing

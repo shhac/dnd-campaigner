@@ -146,6 +146,10 @@ func (s *Screen) Event(e game.Event) {
 		s.condition(e)
 	case game.Tally:
 		s.tally(e)
+	case game.Time:
+		if e.Text != "" {
+			s.rule(e.Text)
+		}
 	case game.Hand:
 		who, how := e.Exchange.How(func(id string) string { return s.people([]string{id}) }, e.Exchange.From == "" || e.Witnessed(e.Exchange.From))
 		s.block(who+s.paint(dim, " · "+how), "", "")
