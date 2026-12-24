@@ -2,7 +2,7 @@
 
 Play a D&D campaign where the Game Master and the rest of the party are AIs, and nobody at the table knows what they shouldn't.
 
-**Being rebuilt.** An all-AI party can play today, and you can watch in your browser or the terminal. A seat for you is next. The earlier system, which ran on Claude Code Teams, is under `archive/2026-h1/` and in its original layout at the tag `2026-H1-system`.
+**Being rebuilt.** You can play today, as one of the characters or watching an all-AI party, in your browser, on your phone or in the terminal. Turning a game into a book comes next. The earlier system, which ran on Claude Code Teams, is under `archive/2026-h1/` and in its original layout at the tag `2026-H1-system`.
 
 ## Play
 
@@ -17,7 +17,7 @@ bin/campaigner continue --web                 # play the newest game's next sess
 
 `play` takes a campaign's folder name: `banked-fires`, `the-dimming`, `the-ember-tithe`, `the-gilded-accord`, `the-rot-beneath`, `the-starving-reach` or `the-vault-of-echoes`. [campaigns/](campaigns/README.md) says what each is about.
 
-The AIs play everyone, unless you [play a character yourself](#playing-a-character) or nudge one, which you can do in the browser at any point. A scene takes roughly 5 to 10 minutes, and a session is four unless you say otherwise, so try `--beats 1` first.
+The AIs play everyone, unless you [play a character yourself](#playing-a-character) or nudge one, which you can do in the browser at any point. A scene is 15 to 40 minutes of reading, and a session is four of them unless you say otherwise. You can stop anywhere, or try `--beats 1` first.
 
 **Stop at any time with Ctrl-C.** Everything so far is saved, and `continue` picks up where it stopped. Each `play` starts a separate game, so with several on the go, name the one you want:
 
@@ -44,7 +44,7 @@ The game waits for you: while you read one turn, the next is being prepared, and
 | read a character's sheet | press them, then **Character sheet** |
 | reread or jump back | the open book |
 
-Three dots over someone's head mean they're thinking. A character who is somewhere else has only a small card on the right, with "???" for how they're doing.
+Three dots over someone's head mean they're thinking. When somebody tries something that might fail, a badge under their words names the skill, and whoever throws the dice is shown throwing them. Whether it was enough comes out in the story. A character who is somewhere else has only a small card on the right, with "???" for how they're doing.
 
 Dice, speech, whispers, comings and goings and the end of a scene each have a sound. Quiet music plays under it all, made up as it goes: each campaign has its own key, pace and instruments, and it grows tense, sad or cheerful with the last few things people said and did. Your browser may keep them off until you've clicked somewhere on the page.
 
@@ -164,7 +164,7 @@ The Game Master sees every sheet and page, but never a journal or a private roll
 
 ## The plan
 
-1. **The table**: an all-AI session in the terminal. *Works now*
-2. **Your seat**: play a character yourself, in a web page. *You can watch there now*
-3. **LitRPG**: turn a played game, with its real rolls, into chapters
+1. **The table**: an all-AI session, in the browser or the terminal. *Works now*
+2. **Your seat**: play a character yourself, in the browser or on your phone. *Works now*
+3. **LitRPG**: turn a played game, with its real rolls, into chapters. *Next*
 4. **Audiobook**: turn the chapters into audio
