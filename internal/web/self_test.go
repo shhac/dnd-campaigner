@@ -1,8 +1,11 @@
 package web
 
 import (
+	"slices"
 	"strings"
 	"testing"
+
+	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
 func TestASheetSaysWhoSomebodyIsFirst(t *testing.T) {
@@ -13,5 +16,19 @@ func TestASheetSaysWhoSomebodyIsFirst(t *testing.T) {
 	}
 	if can.Title != "What you can do" || !strings.Contains(can.Text, "### Attacks") || !strings.Contains(can.Text, "| **Hit Points** | 23 at most |") || strings.Contains(can.Text, "Death Saves") {
 		t.Errorf("the second page is %q", can)
+	}
+}
+
+// What somebody can do now would tell whoever plays their prologue how it ends.
+func TestAPrologueKeepsLaterAbilitiesBack(t *testing.T) {
+	bolt := func(s *Server) bool {
+		return slices.ContainsFunc(s.selfOf("jory-tallack").Checks, func(c check) bool { return c.Name == "fire bolt" })
+	}
+	if !bolt(open(t, "banked-fires")) {
+		t.Fatal("this tests nothing: he has no fire bolt")
+	}
+	then := open(t, "banked-fires", game.Event{Kind: game.Prologue, Who: []string{"jory-tallack"}, Place: "the workshop", SeenBy: withGM("jory-tallack")})
+	if bolt(then) || len(then.selfOf("jory-tallack").Checks) == 0 {
+		t.Error("the prologue offers what he can only do later")
 	}
 }

@@ -10,6 +10,8 @@ import (
 // do rather than who they are.
 var prowess = []string{"Ability Scores", "Combat Stats", "Skills", "Languages", "Features & Traits", "Spellcasting", runsOut, buildsUp, "Equipment"}
 
+const innerConflict = "Inner Conflict"
+
 var (
 	fullPoints    = regexp.MustCompile(`(\*\*Hit Points\*\* \| )\d+/(\d+)`)
 	whichCampaign = regexp.MustCompile(`(?m)^\*\*Campaign\*\*.*$`)
@@ -33,6 +35,8 @@ func Apart(sheet string) (who, can string) {
 				}
 				into.WriteString(line)
 			}
+		case heading == innerConflict:
+			is.WriteString("\n## What pulls at you\n" + pulls(words))
 		case slices.Contains(prowess, heading):
 			does.WriteString("\n## " + part + "\n")
 		default:
@@ -41,4 +45,22 @@ func Apart(sheet string) (who, can string) {
 	}
 	can = deathSaves.ReplaceAllString(fullPoints.ReplaceAllString(does.String(), "${1}${2} at most"), "")
 	return strings.TrimSpace(is.String()), strings.TrimSpace(can)
+}
+
+// pulls is somebody's inner conflicts as a person would want to read them: what
+// might win, without the numbers it takes.
+func pulls(table string) string {
+	rows, err := parseConflicts(table)
+	if err != nil {
+		return table
+	}
+	told := "\nWhen you can't decide, *Torn* rolls one of these for you. Nobody else sees it.\n\n"
+	for _, row := range rows {
+		var ends []string
+		for _, o := range row.Outcomes {
+			ends = append(ends, o.Means)
+		}
+		told += "- **" + row.When + "**: " + strings.Join(ends, "; or ") + ". " + row.Why + "\n"
+	}
+	return told
 }

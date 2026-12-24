@@ -246,7 +246,7 @@ func ParseSheet(text string) (Sheet, error) {
 	if s.Secrets, err = parseSecrets(text); err != nil {
 		return s, err
 	}
-	s.Conflicts, err = parseConflicts(section(text, "Inner Conflict"))
+	s.Conflicts, err = parseConflicts(section(text, innerConflict))
 	return s, err
 }
 

@@ -38,8 +38,12 @@ func (s *Server) selfOf(id string) *self {
 	if !ok {
 		return nil
 	}
-	mine := &self{}
+	mine, past := &self{}, game.Replay(s.Events()).Past
 	for _, name := range c.Sheet.Everything() {
+		attack := slices.ContainsFunc(c.Sheet.Attacks, func(a campaign.Attack) bool { return strings.EqualFold(a.Name, name) })
+		if attack && past == game.Telling {
+			continue // their sheet is who they are later, and what they can do then would give it away
+		}
 		bonus, _ := c.Sheet.Modifier(name) // every one of these is on the sheet
 		mine.Checks = append(mine.Checks, check{name, bonus})
 	}
@@ -51,7 +55,7 @@ func (s *Server) selfOf(id string) *self {
 			mine.Outfits = append(mine.Outfits, outfit(o))
 		}
 	}
-	docs := s.Campaign.ForPlayer(id, game.Replay(s.Events()).Past)
+	docs := s.Campaign.ForPlayer(id, past)
 	slices.Reverse(docs) // who they are matters before what everyone knows
 	for _, d := range docs {
 		if strings.HasSuffix(d.Path, "/sheet.md") {
