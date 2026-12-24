@@ -6,6 +6,21 @@ What is true as play begins, including what the party can't see.
 
 **Actually happening**: The crate called Lot 61 came from the Chapel's own breaking yard and should never have left it. Among the clinker was a crystal, glassy and grey-blue, that the Chapel wants back badly. It's now in Jory Tallack's left hand, for good. Prover Vosper has been told only that a "consecrated fragment, grey-blue, the length of a thumb" is missing, that whoever handled it may be ill, and that there may be a mark on the hand like a white star. He's coming today, about four o'clock. He didn't put the hour on the notice.
 
+## If the night was played
+
+Some games begin with a prologue, and then you've seen it happen. **What Jory did that night is what happened**, and where another file says different, the night wins. In particular these files take it that the crate's behind the coal hole under a tarpaulin, and that he told Digby Nankervis next door that it was new coal, on trial.
+
+Bring back at least two of these on day 1, in passing, and let him squirm:
+
+- **What he told Nankervis.** Nankervis has thought of little else. He says it again, word for word, over the wall or to a guard, in front of somebody Jory would rather hadn't heard. If Jory was short with him, he's offended, and that's worse.
+- **Where he put the crate.** That's where somebody goes to fetch something at breakfast. On day 3 it's the last place that the guards look, or the first, if it was a poor one.
+- **What he'd stayed up to do.** It's still not finished. Somebody asks him why.
+- **Whoever he called for, or thought of.** They half remember it. "Were you shouting, that Friday? I thought I dreamt it."
+
+If the night wasn't played, his player has been told how it went in a page of his own, and you've been given the same page.
+
+Lowena Hicks, whom he saw walked down the Row that day, went up on the next Cage. Nobody's taken her shop.
+
 ## Quests
 
 - **The steriliser**: mend and test the Infirmary's boiler, and have it on the cart by six. Given by Hepzibah. She left out that the yard loses its lease if Friday's rent isn't paid.

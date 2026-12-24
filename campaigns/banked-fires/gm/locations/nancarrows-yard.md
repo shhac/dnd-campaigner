@@ -31,7 +31,7 @@ A cobbled yard with a forge, a long workshop and a crooked house round three sid
 
 ## Hidden
 
-- **Lot 61**, in its crate, behind the coal hole under a tarpaulin (Perception DC 12 for anyone fetching coal). Rods, valve chests, clinker.
+- **Lot 61**, in its crate, behind the coal hole under a tarpaulin, unless the prologue put it somewhere else (Perception DC 12 for anyone fetching coal). Rods, valve chests, clinker.
 - **The torn-out page** from the yard's book: the stub's plain to see (no roll). That the ink on the next page has taken an impression, *J. Tallack*, is Investigation DC 14.
 - **The drawer.** Hepzibah's essay, *On the Excess of Work Done by Certain Engines*, thirty-one years old. Thieves' tools DC 14, or ask her, once she trusts you.
 - **The chimney.** Something's bricked up in it. Perception DC 15 to see that the mortar's newer. She'll say it's a bad memory. Leave it for act 2.

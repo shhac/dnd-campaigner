@@ -8,7 +8,9 @@ One long day at Nancarrow's Yard, and two sittings. The first ends on three knoc
 
 ## Before breakfast
 
-Five in the morning, and dark. Play it with Jory alone, before anybody else has a line. He's woken too hot again, with the skylight streaming, and come down to the yard in his shirt. The quench tank's frozen. He breaks the ice with his elbow and puts both arms in to the shoulder, and the steam goes up past his face. For a minute it's bliss. Little Nan ticks in the workshop, though nobody's lit her. Ask his player what he says his prayers about.
+Leave this out if a person's playing Loveday or Kunle: open on the table, and them at it.
+
+Five in the morning, and dark. Play it with Jory alone, before anybody else has a line, and keep it to a couple of minutes. If the night in the workshop has just been played, this is what two weeks of it have done to him: he's got a routine. Don't tell that story again. He's woken too hot again, with the skylight streaming, and come down to the yard in his shirt. The quench tank's frozen. He breaks the ice with his elbow and puts both arms in to the shoulder, and the steam goes up past his face. For a minute it's bliss. The rag for his left hand is laid out ready on the step. Ask his player what he says his prayers about.
 
 Then boots on the stair. It's Hepzibah, with a lamp and one eye open. She looks at the tank, which hasn't a scrap of ice on it now, and at him. "Kettle's not going to fill itself, Clem," she says. Clem had the job before him. She goes in. There's a full bucket standing on the step. He didn't fill it.
 
