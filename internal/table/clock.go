@@ -114,7 +114,7 @@ func (t *Table) passTime(now *turn, a timeArgs) (string, error) {
 	if err := t.nobodyDying(s.Present()); err != nil {
 		return "", err
 	}
-	if err := t.unheard(now, ""); err != nil {
+	if err := t.unheard(now, anyone); err != nil {
 		return "", err
 	}
 	minutes := a.Minutes
@@ -127,6 +127,9 @@ func (t *Table) passTime(now *turn, a timeArgs) (string, error) {
 	}
 	if minutes <= 0 || minutes > longestSkip {
 		return "", seat.Refuse("It's %s. Say how many minutes pass, or an hour that's still to come.", t.Campaign.Time.Dated(s.Clock))
+	}
+	if err := t.unasked(now, minutes); err != nil {
+		return "", err
 	}
 	aware := append(s.Present(), s.Outsiders()...)
 	later := t.taking(game.Event{Kind: game.Time, Actor: game.GM, Text: capital(game.Span(minutes) + " later"), SeenBy: withGM(perceiving(s, aware, "", ""))}, minutes)

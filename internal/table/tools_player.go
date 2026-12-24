@@ -138,8 +138,11 @@ func (t *Table) passTool(id string) seat.Tool {
 }
 
 func needs(text string) error {
-	if strings.TrimSpace(text) == "" {
+	switch len([]rune(strings.TrimSpace(text))) {
+	case 0:
 		return seat.Refuse("There was nothing in it.")
+	case 1:
+		return seat.Refuse("That was only one letter. Say what you mean in a few words.")
 	}
 	return nil
 }

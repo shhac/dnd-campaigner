@@ -22,7 +22,7 @@ func (t *Table) tell(to string, e game.Event) string {
 	case game.Narration:
 		return e.Text
 	case game.Speech:
-		return fmt.Sprintf("%s%s: “%s”", t.speaker(to, who, e), looking(e), e.Text) + introduced(to, e) + givingAway(to, e)
+		return fmt.Sprintf("%s%s: “%s”", t.speaker(to, who, e), looking(e), e.Text) + privately(to, e) + introduced(to, e) + givingAway(to, e)
 	case game.Action:
 		return t.deed(e, who) + looking(e) + hidden(to, e) + givingAway(to, e)
 	case game.Attempt:
@@ -179,6 +179,15 @@ func hidden(to string, e game.Event) string {
 		return ""
 	}
 	return " [Nobody else sees this.]"
+}
+
+// privately reminds the GM who didn't hear something, or the next thing asked of
+// the others is about it.
+func privately(to string, e game.Event) string {
+	if to != game.GM || len(e.To) == 0 {
+		return ""
+	}
+	return " [Nobody else heard this.]"
 }
 
 // be is somebody and the verb that goes with them.

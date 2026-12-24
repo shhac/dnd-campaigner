@@ -210,7 +210,7 @@ func (t *Table) arrival() error {
 
 // gmTurn gives the GM a turn and returns who goes next.
 func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
-	last := t.rounds >= maxRounds
+	last := t.rounds >= maxRounds+maxExtra || (t.rounds >= maxRounds && !t.wanted())
 	briefing := t.gmBriefing(last)
 	clear(t.questions)
 	done, err := t.next(ctx, &turn{who: game.GM}, briefing, gmReminder)

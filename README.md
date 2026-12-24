@@ -72,11 +72,11 @@ Choose somebody when the game starts, or change your mind later: the cog, then *
 | take a character over | **Play as** them. If they're in the middle of a turn and haven't said or done anything yet, it becomes yours |
 | hand them back | **Hand them back**. An AI carries on from there, knowing what the character knows |
 | have a word with whoever an AI is playing | **Nudge them**, with a sentence such as "be blunter with her". Their turn comes sooner, and they do it when it fits what's happening, in their own way, or let it go if the chance has passed. Nobody else at the table hears it. Until they do, **Take back the nudge** is in the same menu |
-| speak before your turn comes | the raised hand, beside the arrows, while you're playing somebody |
+| speak before your turn comes | the raised hand, beside the arrows, while you're playing somebody. The scene can't close, and no time can go by, until you've had your turn |
 
 When your turn comes, a panel opens once you've read what led up to it:
 
-- **Say** something aloud, or quietly to people you pick, or sing it. If you can be heard next door, you can also **Shout it**.
+- **Say** something aloud, or quietly to people you pick, or sing it. If you can be heard next door, you can also **Shout it**. When the last words to you were quiet ones, it starts out quiet, to whoever said them, and **Aloud** changes that.
 - **Go** somewhere close by, once in a turn. Only the people where you are can hear you, so go to somebody before you speak to them. Everyone you leave and everyone you come to sees you go, unless you slip away.
 - **Do** something, openly or unnoticed. Nobody, you or an AI, can keep doing things unnoticed: after two turns of it, you're told how many of your turns must pass first. A new scene, a new place, somebody joining you or a fight lifts that sooner.
 - **Try** something that might fail, and which skill, or which of your attacks, you're trying it with. The Game Master decides how hard it is, and the dice decide the rest, so this ends your turn, and it's settled before anybody else goes.
@@ -87,7 +87,7 @@ Some things run out: spell slots, powers that need a rest, a healer's kit. When 
 
 The table also keeps everybody's money, and remembers who has anything worth remembering. **Give** hands something over, pays for it or leaves it behind, and you can do that unnoticed. The Game Master says when you find, buy or lose something. Whoever is robbed without noticing goes on thinking they have it, until they reach for it. Your sheet shows what you have under **Belongings**.
 
-The table keeps the time of day too. The hour is beside the name of the place, and touching it shows what you're trying to do, what the place is like and what you know to be coming, and by when. Scenes, journeys and rests move the clock on, the Game Master is told when something falls due, and nobody can sleep a night through twice in one day.
+The table keeps the time of day too. The hour is beside the name of the place, and touching it shows what you're trying to do, what the place is like and what you know to be coming, and by when. Scenes, journeys and rests move the clock on, the Game Master is told when something falls due, and nobody can sleep a night through twice in one day. Before a long time goes by, the Game Master is made to ask you what you do, unless you've only just had a turn.
 
 It keeps what each place is like as well. Nobody has a turn somewhere until the Game Master has described it, and everyone there is told the same, whoever comes later included, along with who's with them and where they could walk to. What only some of them know about a place, such as a loose board, is told to them alone.
 

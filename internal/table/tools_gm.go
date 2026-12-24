@@ -242,13 +242,16 @@ func (t *Table) rollFor(_ *turn, a rollArgs) (string, error) {
 	return t.record(game.Event{Kind: game.Roll, Actor: game.GM, Text: game.RollText(a.For, rolled), Roll: &rolled, SeenBy: withGM(seenBy)}, rolled.String())
 }
 
-func (t *Table) move(_ *turn, a moveArgs) (string, error) {
+func (t *Table) move(now *turn, a moveArgs) (string, error) {
 	ids, err := t.people(a.Who)
 	if err != nil {
 		return "", err
 	}
 	if len(ids) == 0 || strings.TrimSpace(a.Place) == "" {
 		return "", seat.Refuse("Say who moves, and where to.")
+	}
+	if err := t.unheard(now, splitting(ids)); err != nil {
+		return "", err
 	}
 	a.Place = t.samePlace(a.Place)
 	text := fmt.Sprintf("%s: now at %s", strings.Join(t.names(ids), ", "), a.Place)
@@ -298,7 +301,10 @@ func (t *Table) endBeat(now *turn, a struct {
 	if err := t.leftUnsaid(now); err != nil {
 		return "", err
 	}
-	if err := t.unheard(now, ""); err != nil {
+	if err := t.unheard(now, anyone); err != nil {
+		return "", err
+	}
+	if err := t.unasked(now, a.Took); err != nil {
 		return "", err
 	}
 	if a.Took < 0 || a.Took > longestScene {

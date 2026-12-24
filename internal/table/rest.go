@@ -14,7 +14,7 @@ type restArgs struct {
 	Long bool     `json:"long"`
 }
 
-func (t *Table) rest(_ *turn, a restArgs) (string, error) {
+func (t *Table) rest(now *turn, a restArgs) (string, error) {
 	ids, err := t.party(a.Who)
 	if err != nil {
 		return "", err
@@ -36,6 +36,12 @@ func (t *Table) rest(_ *turn, a restArgs) (string, error) {
 		if err := t.sleeps(s, id); a.Long && err != nil {
 			return "", err
 		}
+	}
+	if err := t.unheard(now, anyone); err != nil {
+		return "", err
+	}
+	if err := t.unasked(now, takes); err != nil {
+		return "", err
 	}
 	known := slices.Clone(ids)
 	for _, id := range ids {
