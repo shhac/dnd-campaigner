@@ -27,7 +27,7 @@ func TestClothesChangedOutOfSightShowWhenTheyMeetAgain(t *testing.T) {
 	}
 	opened := func() (page *web.Server, ossaras openPage, verdakho string) {
 		t.Helper()
-		page, err := web.Start(web.Config{Campaign: load(t, dir), Gallery: gallery, Theme: theme(t), Scenes: 1, Events: log.Events, Finished: true})
+		page, err := web.Start(web.Config{Campaign: load(t, dir), Gallery: gallery, Theme: theme(t), Events: log.Events, Finished: true})
 		if err != nil {
 			t.Fatal(err)
 		}

@@ -33,7 +33,7 @@ func open(t *testing.T, id string, events ...game.Event) *Server {
 	for i := range events {
 		events[i].Seq = i + 1
 	}
-	s, err := Start(Config{Campaign: c, Theme: theme, Gallery: pictures, Scenes: 1, Events: func() []game.Event { return events }, Finished: true})
+	s, err := Start(Config{Campaign: c, Theme: theme, Gallery: pictures, Events: func() []game.Event { return events }, Finished: true})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -275,9 +275,6 @@ func TestCaptionsStayShort(t *testing.T) {
 	if many := lines[2].FromName; many != "Corwin, Tilda, Gideon, Seraphine and 2 others" {
 		t.Errorf("a crowd moving is called %q", many)
 	}
-	if end := lines[len(lines)-1]; end.Scene != 2 {
-		t.Errorf("after two scenes, the session ends in scene %d", end.Scene)
-	}
 }
 
 func TestTheLetteringComesWithThePage(t *testing.T) {
@@ -299,5 +296,13 @@ func TestTheLetteringComesWithThePage(t *testing.T) {
 		if kind := answer.Header.Get("Content-Type"); answer.StatusCode != http.StatusOK || kind != "font/woff2" {
 			t.Errorf("%s: %d, %q", f[1], answer.StatusCode, kind)
 		}
+	}
+}
+
+func TestAnAttemptSaysItsSkillApartFromItsWords(t *testing.T) {
+	s := open(t, "the-rot-beneath", game.Event{Kind: game.Attempt, Actor: "corwin-voss", Text: "Listens at the door.", Skill: "perception", SeenBy: []string{"corwin-voss"}})
+	line := through(s, "").catchUp()[0]
+	if line.Skill != "perception" || strings.Contains(marked(line.Text), "perception") {
+		t.Errorf("the attempt is shown as %+v", line)
 	}
 }

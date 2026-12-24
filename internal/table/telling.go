@@ -163,7 +163,7 @@ func (t *Table) tell(to string, e game.Event) string {
 	case game.Action:
 		return t.deed(e, who) + looking(e) + hidden(to, e)
 	case game.Attempt:
-		return t.deed(e, who) + looking(e) + hidden(to, e) + " [This might fail. How it goes isn't settled yet.]"
+		return fmt.Sprintf("%s (%s)", t.deed(e, who), e.Skill) + looking(e) + hidden(to, e) + " [This might fail. How it goes isn't settled yet.]"
 	case game.Roll:
 		return fmt.Sprintf("[Roll] %s, %s", who, e.Text)
 	case game.Ruling:
@@ -276,7 +276,7 @@ func (t *Table) gmBriefing(last bool) string {
 		lines = append(lines, "Quiet for a while: "+strings.Join(quiet, ", ")+".")
 	}
 	for _, a := range s.Pending {
-		lines = append(lines, fmt.Sprintf("Waiting for you to settle: %s, %s", t.name(a.Actor), a.Text))
+		lines = append(lines, fmt.Sprintf("Waiting for you to settle: %s, %s", t.name(a.Actor), a.Trying()))
 	}
 	switch {
 	case last:

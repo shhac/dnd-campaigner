@@ -29,6 +29,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-
 #where{position:absolute;left:-14px;top:22px;max-width:min(480px,46vw);background:var(--paper);color:var(--ink);padding:9px 34px 10px 40px;transform:rotate(calc(var(--lean)*-1));clip-path:polygon(0 0,100% calc(var(--ragged)*8%),calc(100% - var(--ragged)*4%) 100%,0 calc(100% - var(--ragged)*6%));z-index:5}
 #where b{display:block;font:800 30px/1.05 var(--head);text-wrap:balance;overflow-wrap:anywhere}
 #where span{font:600 16px/1.2 var(--head)}
+/* there when it's wanted, and otherwise out of the way */
+#cog{position:absolute;right:8px;top:8px;width:46px;height:46px;min-height:0;padding:0;display:grid;place-items:center;z-index:9;background:none;color:var(--paper);opacity:.5;filter:drop-shadow(0 0 3px var(--ink)) drop-shadow(0 0 1px var(--ink));transition:opacity .15s}
+#cog:is(:hover,:focus-visible,[aria-expanded=true]){opacity:1}#cog[aria-expanded=true]{background:var(--ink);filter:none}
 #eyes{white-space:nowrap;display:flex;align-items:center;gap:8px;margin:5px 0 0 -10px;padding:0 10px;font:600 16px/1.1 var(--head);text-align:left;background:var(--ink);color:var(--paper);border-bottom:4px solid var(--c)}
 #eyes .icon{width:20px;height:20px}#eyes[hidden],#options [hidden]{display:none}
 
@@ -71,7 +74,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-
 #say.plate{left:50%;bottom:auto;top:36%}#say.plate .body{font:800 32px/1.15 var(--head);text-align:center;text-wrap:balance}#say.plate .tail,#say.plate .tag{display:none}
 #say.journal{max-width:min(690px,calc(100vw - 32px))}#say.journal .tail{display:none}
 #say.journal .body{background:#fff8dd;color:#1a1512;font:italic 22px/30px var(--read);max-height:min(46vh,450px);overflow:auto;clip-path:none;transform:rotate(calc(var(--lean)*-.25));background-image:repeating-linear-gradient(transparent 0 29px,#d9cba4 29px 30px);background-attachment:local}
-#say .more{position:absolute;right:7%;bottom:-10px;background:var(--ink);color:var(--paper);font:800 16px/1 var(--head);padding:6px 11px 7px}
+#say .under{position:absolute;right:5%;bottom:-15px;display:flex;gap:5px;font:800 16px/1 var(--head);white-space:nowrap}#say.flip .under{right:auto;left:5%}
+#say .under>*{display:flex;align-items:center;gap:6px;background:var(--ink);color:var(--paper);padding:7px 11px 8px;font-weight:800}
+#say .under b{background:var(--c);color:var(--ink)}#say .under b span::first-letter{text-transform:uppercase}#say .under b span{display:inline-block}#say:has(.under>*) .body{padding-bottom:30px}#say .under .icon{width:17px;height:17px}
 @keyframes pop{0%{transform:scale(.7) rotate(calc(var(--lean)*-2));opacity:0}70%{transform:scale(calc(1 + var(--move)*.04));opacity:1}100%{transform:none}}
 @keyframes seep{from{opacity:0;transform:translateX(-14px)}}
 .pop{animation:pop .28s cubic-bezier(.2,1,.3,1)}.seep{animation:seep .5s}
@@ -85,15 +90,36 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-
 #status:empty{display:none}#status.stop{background:var(--ground);color:var(--ink);background:var(--paper)}
 
 /* dice */
-#dice{position:absolute;inset:0;z-index:7;display:none;pointer-events:none}#dice.on{display:block}#dice .out{pointer-events:auto}#say,#dice .out{cursor:pointer;touch-action:manipulation}
-#dice .bar{position:absolute;left:-4%;right:-4%;top:25%;height:42%;background:var(--c);transform:rotate(calc(var(--lean)*-1.8));animation:slash .35s cubic-bezier(.1,.9,.2,1);border-block:10px solid var(--ink)}
+#dice{--band:min(44vh,430px);--die:min(calc(var(--band)*.36),calc(24vw/min(var(--n),6)));position:absolute;inset:0;z-index:7;display:none;pointer-events:none}#dice.on{display:block}
+#stage:has(#dice.on) #people{opacity:0}#people{transition:opacity .2s}
+#say,#dice .band{cursor:pointer;touch-action:manipulation}
+#dice .band{position:absolute;left:-4%;right:-4%;top:24%;height:var(--band);color:var(--ink);transform:rotate(calc(var(--lean)*-.9 - 2deg));pointer-events:auto}
+#dice .bar{position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 40px,color-mix(in srgb,var(--ink) 13%,transparent) 40px 62px) var(--c);border-block:10px solid var(--ink);animation:slash .3s cubic-bezier(.1,.9,.2,1)}
 @keyframes slash{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0)}}
-#dice .out{position:absolute;inset:25% 5% 33%;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:4vw;transform:rotate(calc(var(--lean)*-1.8))}
-#dice .sum{display:grid;gap:12px;font:800 32px/1.05 var(--head);max-width:44vw}#dice .sum small{font:600 21px/1.1 var(--head)}
-#dice .sum div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-#dice .die{display:grid;place-items:center;width:76px;height:76px;background:var(--ink);color:var(--paper);font:800 34px/1 var(--head);clip-path:polygon(50% 0,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%)}
-#dice .die.d6{clip-path:none;width:64px;height:64px}#dice .die.lost{opacity:.42;text-decoration:line-through}
-#dice .total{font:800 min(30vh,20vw)/.85 var(--head);letter-spacing:-.04em}
+/* the head may come out over the top edge, but nothing below the bottom one */
+#dice .hero{position:absolute;inset:0;clip-path:inset(-30% 0 10px);animation:lunge .38s cubic-bezier(.1,.9,.2,1)}
+#dice .hero img{position:absolute;left:27%;top:0;height:215%;width:auto;max-width:none;translate:calc(var(--hx)*-100%) calc(var(--hy)*-100% - var(--band)*.07);user-select:none}
+@keyframes lunge{from{transform:translateX(-45%);opacity:0}}
+#dice .out{position:absolute;inset:10px 7% 10px 47%;display:grid;grid-template:auto auto/minmax(0,1fr) auto;align-content:center;align-items:center;column-gap:3vw;row-gap:calc(var(--band)*.04)}
+#dice.faceless .out{left:20%}
+#dice .what{font:800 calc(var(--band)*.105)/1.02 var(--head);overflow-wrap:anywhere}#dice .what::first-letter{text-transform:uppercase}
+#dice .what.long{font-size:calc(var(--band)*.085)}#dice .what.wordy{font-size:calc(var(--band)*.068)}
+#dice .thrown{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font:800 calc(var(--band)*.13)/1 var(--head)}
+#dice .die{width:var(--die);height:var(--die);flex:none;overflow:visible;fill:var(--ink);font:800 28px var(--head)}#dice .die text{fill:var(--paper)}
+#dice .edges{fill:none;stroke:var(--paper);stroke-width:1.6;stroke-linejoin:round;opacity:.75}
+#dice:not(.landed) .die{animation:tumble .27s linear infinite}#dice:not(.landed) .die:nth-child(2n){animation-direction:reverse}
+@keyframes tumble{0%{transform:rotate(-16deg)}25%{transform:translateY(-9%) rotate(9deg)}50%{transform:rotate(20deg)}75%{transform:translateY(-6%) rotate(-5deg)}100%{transform:rotate(-16deg)}}
+#dice.landed .die{animation:land .22s cubic-bezier(.2,1.6,.4,1)}@keyframes land{from{transform:scale(1.28)}}
+#dice .lost{transition:opacity .25s,scale .25s}#dice.landed .lost{opacity:.3;scale:.72}
+#dice .total{grid-area:1/2/3/3;justify-self:end;font:800 min(calc(var(--band)*.74),19vw)/.8 var(--head);letter-spacing:-.03em;padding-right:.05em;-webkit-text-stroke:14px var(--paper);paint-order:stroke fill}
+#dice .total,#dice .stamp{visibility:hidden}#dice.landed :is(.total,.stamp){visibility:visible;animation:pop .28s}
+#dice .tag{position:absolute;left:7%;bottom:-13px;max-width:86%;display:flex;font:800 21px/1 var(--head);white-space:nowrap}
+#dice .tag b{flex:none;background:var(--paper);color:var(--ink);padding:9px 15px 10px}#dice .tag span{background:var(--ink);color:var(--paper);padding:9px 15px 10px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+#dice .stamp{position:absolute;right:7%;top:-19px;background:var(--ink);color:var(--paper);font:800 27px/1 var(--head);padding:10px 18px 11px}
+@media(max-width:600px){#dice{--band:min(47vh,340px);--die:min(84px,calc(41vw/min(var(--n),4)))}#dice .band{top:21%}#dice .hero img{left:21%;height:190%}
+ #dice .out{inset:10px 9% 10px 46%;grid-template:auto/minmax(0,1fr);row-gap:12px}#dice.faceless .out{left:12%}#dice .total{grid-area:auto;justify-self:end;font-size:min(calc(var(--band)*.38),30vw);-webkit-text-stroke-width:10px}
+ #dice .what{font-size:26px}#dice .what.long{font-size:21px}#dice .what.wordy{font-size:17px}#dice .thrown{font-size:30px;gap:4px 7px}
+ #dice .tag{font-size:18px}#dice .stamp{font-size:21px}}
 
 /* party and controls */
 #foot{position:absolute;left:0;right:0;bottom:0;height:var(--foot);display:flex;gap:14px;padding:0 18px 14px;z-index:7;align-items:end}
@@ -112,11 +138,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-
 .card:not(.away)+.card.away{margin-left:auto}
 .many .card{grid-template-columns:1fr}.many .card .face,.many .card small{display:none}
 #keys{display:flex;gap:6px;align-items:center;min-height:84px}
-#keys button{display:grid;place-items:center;width:54px;padding:0;min-height:50px;background:var(--paper);color:var(--ink)}#keys #play,#keys #speed,#keys #cog{background:var(--ink);color:var(--paper)}#keys #play{width:70px}#back .icon,#next .icon,#play .icon{fill:currentColor}
+#keys button{display:grid;place-items:center;width:54px;padding:0;min-height:50px;background:var(--paper);color:var(--ink)}#keys #play{background:var(--ink);color:var(--paper)}#keys #play{width:70px}#back .icon,#next .icon,#play .icon{fill:currentColor}
 .icon{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#options{position:absolute;right:18px;bottom:calc(var(--foot) + 6px);width:min(330px,calc(100vw - 24px));max-height:calc(100vh - var(--foot) - 20px);overflow:auto;background:var(--ink);border-top:6px solid var(--ground);padding:16px 18px;z-index:11;visibility:hidden;opacity:0;transform:translateY(10px);transition:transform .2s,opacity .2s,visibility .2s}
+#options{position:absolute;right:8px;top:54px;width:min(330px,calc(100vw - 24px));max-height:calc(100vh - 66px);overflow:auto;background:var(--ink);border-top:6px solid var(--ground);padding:16px 18px;z-index:11;visibility:hidden;opacity:0;transform:translateY(-10px);transition:transform .2s,opacity .2s,visibility .2s}
 #options.open{visibility:visible;opacity:1;transform:none}
-#options h3{font:800 19px/1 var(--head);margin:14px 0 6px}#options h3:first-child{margin-top:0}#options p{margin:14px 0 0;font:500 15px/1.35 var(--head);opacity:.8}
+#options h2{font:800 23px/1.1 var(--head);margin:0 0 16px}#options h3{font:800 19px/1 var(--head);margin:14px 0 6px}#options p{margin:14px 0 0;font:500 15px/1.35 var(--head);opacity:.8}
 #options button{display:flex;align-items:center;gap:12px;width:100%;padding:0 12px;text-align:left;font-weight:600}#options button:hover{background:color-mix(in srgb,var(--paper) 10%,var(--ink))}
 #options [data-speed][aria-pressed=true],#secret[aria-pressed=true]{background:var(--paper);color:var(--ink)}
 #options .row{display:flex;align-items:center;gap:12px}#options .row button{width:auto;flex:none;min-width:138px}#options .row :disabled{opacity:.35}#options .row input{flex:1;min-width:0;accent-color:var(--ground)}
@@ -168,7 +194,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-
  .who.deaf{opacity:0}#say .body{font-size:20px;padding:26px 24px 20px}#say .tag{font-size:18px}#say:not(.plate) .body{min-width:min(280px,78vw)}#say.told .body,#say.journal .body{font-size:19px}}
 @media(max-width:860px) and (max-height:720px){:root{--tall:min(33vh,66vw)}#stage:has(#eyes:not([hidden])){--tall:min(27vh,60vw)}}
 @media(max-width:480px){#say.told .body{font-size:17px;line-height:1.4;padding:24px 20px 18px}}
-@media(max-width:480px){#where{max-width:96vw;padding-right:26px}#say.action .body,#say.attempt .body,#say.inner .body{font-size:18px}
+@media(max-width:480px){#where{max-width:calc(100vw - 44px);padding-right:26px}#say.action .body,#say.attempt .body,#say.inner .body{font-size:18px}
  #status{right:12px;padding:5px 10px;font-size:15px}
  .card .dots{left:21px;bottom:2px;padding:4px 5px;gap:3px}.card .dots i{width:6px;height:6px}.card .dots::after{display:none}}
 /* a phone on its side */
@@ -177,7 +203,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-
  #eyes{min-height:36px;font-size:14px}
  #foot{flex-direction:row;align-items:end;justify-content:space-between;gap:10px;padding:0 10px 5px}#keys{min-height:46px;gap:5px}#keys button{flex:none;width:48px;min-height:44px}#keys #play{width:60px}
  #party,.many#party{display:flex;flex:none;gap:5px}.card,.many .card{width:46px;height:46px;grid-template-columns:46px;border-bottom-width:4px}.many .card .face{display:grid;font-size:20px}.card .is,.card.away{display:none}.card:hover,.card.live{translate:0 -4px}
- #say .body{font-size:18px;padding:18px 20px 12px}#say.action .body,#say.attempt .body,#say.inner .body{font-size:18px;line-height:1.28}#say.told .body,#say.journal .body{font-size:17px;line-height:1.3}#say.plate .body{font-size:24px}#say .tag{font-size:15px;top:-13px}#say .tag b,#say .tag span{padding:5px 10px 6px}#say .more{font-size:14px;padding:4px 9px 5px}
- #dice .sum{font-size:24px;gap:8px}#dice .sum small{font-size:17px}#dice .die,#dice .die.d6{width:54px;height:54px;font-size:25px}}
+ #say .body{font-size:18px;padding:18px 20px 12px}#say.action .body,#say.attempt .body,#say.inner .body{font-size:18px;line-height:1.28}#say.told .body,#say.journal .body{font-size:17px;line-height:1.3}#say.plate .body{font-size:24px}#say .tag{font-size:15px;top:-13px}#say .tag b,#say .tag span{padding:5px 10px 6px}#say .under{font-size:14px}#say .under>*{padding:4px 9px 5px}
+ #dice{--band:47vh}#dice .band{top:20%}#dice .tag{font-size:16px;bottom:-16px}#dice .stamp{font-size:18px}}
 @media(pointer:coarse){button{touch-action:manipulation}#options p{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

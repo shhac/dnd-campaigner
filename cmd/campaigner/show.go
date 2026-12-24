@@ -38,7 +38,7 @@ func showCommand() *cobra.Command {
 				return errors.New("choose whose eyes to look through on the page itself, not with --as")
 			}
 			if view.inBrowser() {
-				_, closePage, err := openPage(cmd, web.Config{Campaign: design, Scenes: g.Settings.Beats, Events: func() []game.Event { return events }, Finished: true, Private: reveal}, view)
+				_, closePage, err := openPage(cmd, web.Config{Campaign: design, Events: func() []game.Event { return events }, Finished: true, Private: reveal}, view)
 				if err != nil {
 					return err
 				}

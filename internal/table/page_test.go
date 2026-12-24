@@ -253,7 +253,7 @@ func TestThePageShowsNoMoreDuringPlay(t *testing.T) {
 func TestStoppingWhileTheGameWaits(t *testing.T) {
 	log := openLog(t)
 	design := load(t, "../../campaigns/the-ember-tithe")
-	page, err := web.Start(web.Config{Campaign: design, Theme: theme(t), Scenes: 1, Events: log.Events})
+	page, err := web.Start(web.Config{Campaign: design, Theme: theme(t), Events: log.Events})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -297,7 +297,7 @@ func TestThePageDoesNotGiveAwayWhoIsAround(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	page, err := web.Start(web.Config{Campaign: load(t, "../../campaigns/the-ember-tithe"), Theme: theme(t), Scenes: 1, Events: log.Events, Finished: true})
+	page, err := web.Start(web.Config{Campaign: load(t, "../../campaigns/the-ember-tithe"), Theme: theme(t), Events: log.Events, Finished: true})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -347,7 +347,7 @@ func tell(t *testing.T, page *web.Server, what, body string) int {
 
 func TestTheGameWaitsToBeRead(t *testing.T) {
 	log := openLog(t)
-	page, err := web.Start(web.Config{Campaign: load(t, "../../campaigns/the-ember-tithe"), Theme: theme(t), Scenes: 1, Events: log.Events})
+	page, err := web.Start(web.Config{Campaign: load(t, "../../campaigns/the-ember-tithe"), Theme: theme(t), Events: log.Events})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -433,7 +433,7 @@ func TestAPictureShowsAsSoonAsAnyoneSpeaks(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	page, err := web.Start(web.Config{Campaign: load(t, dir), Gallery: gallery, Theme: theme(t), Scenes: 1, Events: log.Events, Finished: true})
+	page, err := web.Start(web.Config{Campaign: load(t, dir), Gallery: gallery, Theme: theme(t), Events: log.Events, Finished: true})
 	if err != nil {
 		t.Fatal(err)
 	}

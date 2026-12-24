@@ -39,7 +39,6 @@ export function hand() {
   box.classList.toggle('open', open && !folded)
   $('#turn').hidden = !(open && folded)
   $('#raise').hidden = !playing()
-  $('#speed').hidden = playing()
   if (!open) return void (drawn = '')
   box.style.setProperty('--c', whose().colour)
   $('#turn').style.setProperty('--c', whose().colour)

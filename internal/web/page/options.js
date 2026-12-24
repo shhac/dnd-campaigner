@@ -13,13 +13,7 @@ const speeds = {
   free: 'Don’t wait for me',
 }
 
-// The dial on the bar goes round the three speeds. The other two change how the
-// game runs, so they're chosen from the menu.
-export const faster = speed => ({ slow: 'normal', normal: 'fast', fast: 'slow' })[speed] || 'normal'
-
 export function controls() {
-  const speed = speeds[now.speed] ? now.speed : 'normal'
-  label($('#speed'), speed, `Reading speed: ${speeds[speed]}`)
   label($('#cog'), 'cog', 'Options')
   for (const b of document.querySelectorAll('[data-speed]')) b.setAttribute('aria-pressed', b.dataset.speed === now.speed)
   const m = $('#mute')
@@ -32,6 +26,7 @@ export function controls() {
   $('#music').disabled = !sound.on
   $('#musicvolume').value = music.volume
   $('#musicvolume').disabled = !sound.on || !music.on
+  $('#campaign').textContent = now.game?.title || ''
   $('#showing').hidden = !now.game || !!now.game.as
   $('#secret').setAttribute('aria-pressed', !!now.game?.private)
 }
@@ -47,7 +42,7 @@ export function menu() {
     s.setAttribute('aria-label', says)
     return s
   }
-  $('#options').replaceChildren(
+  $('#options').replaceChildren(el('h2', { id: 'campaign' }),
     el('h3', {}, 'Sound'), el('div', { className: 'row' }, el('button', { id: 'mute' }), slider('volume', 'Volume')),
     el('div', { className: 'row' }, el('button', { id: 'music' }), slider('musicvolume', 'Music volume')),
     el('h3', {}, 'Reading speed'), ...Object.entries(speeds).map(speed),

@@ -4,6 +4,7 @@
 package game
 
 import (
+	"regexp"
 	"slices"
 	"strings"
 	"time"
@@ -77,6 +78,7 @@ type Event struct {
 	SeenBy []string          `json:"seen_by"`
 
 	Roll   *dice.Result `json:"roll,omitempty"`
+	Skill  string       `json:"skill,omitempty"`  // for an attempt: what it is tried with
 	Who    []string     `json:"who,omitempty"`    // for a move, an arrival, an entrance, an exit, a change of clothes or a session
 	Place  string       `json:"place,omitempty"`  // for a move, an arrival or an entrance
 	Name   string       `json:"name,omitempty"`   // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
@@ -94,6 +96,27 @@ func (e Event) Witnessed(by string) bool { return slices.Contains(e.SeenBy, by) 
 // whoever did it.
 func (e Event) Others() []string {
 	return slices.DeleteFunc(slices.Clone(e.SeenBy), func(id string) bool { return id == GM || id == e.Actor })
+}
+
+// Trying is an attempt in words, with the skill it is tried with.
+func (e Event) Trying() string {
+	if e.Skill == "" {
+		return e.Text
+	}
+	return e.Text + " (" + e.Skill + ")"
+}
+
+// skillAtEnd is where attempts kept their skill before it had a field.
+var skillAtEnd = regexp.MustCompile(`(?s)^(.*) \(([^()]+)\)$`)
+
+func (e Event) upgraded() Event {
+	if e.Kind != Attempt || e.Skill != "" {
+		return e
+	}
+	if parts := skillAtEnd.FindStringSubmatch(e.Text); parts != nil {
+		e.Text, e.Skill = parts[1], parts[2]
+	}
+	return e
 }
 
 // RollText is how a roll is written down, and RolledFor takes it apart again.

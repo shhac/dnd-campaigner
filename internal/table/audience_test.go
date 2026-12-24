@@ -263,7 +263,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			t.Fatal(err)
 		}
 	}
-	return web.Config{Campaign: design, Gallery: gallery, Theme: theme(t), Scenes: 2, Events: log.Events}, fake
+	return web.Config{Campaign: design, Gallery: gallery, Theme: theme(t), Events: log.Events}, fake
 }
 
 func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {

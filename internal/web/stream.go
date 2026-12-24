@@ -18,7 +18,6 @@ type hello struct {
 	Run     string   `json:"run"`
 	Page    string   `json:"page"`
 	Title   string   `json:"title"`
-	Scenes  int      `json:"scenes"`
 	Style   Style    `json:"style"`
 	As      string   `json:"as"`
 	Private bool     `json:"private"`
@@ -104,7 +103,7 @@ func (s *Server) events(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) greeting(p *page, moment int, lines []Line, now live) hello {
-	h := hello{Run: s.run, Page: p.id, Title: s.Campaign.Title, Scenes: s.Scenes, Style: s.Theme.Style, Private: p.view.secrets(),
+	h := hello{Run: s.run, Page: p.id, Title: s.Campaign.Title, Style: s.Theme.Style, Private: p.view.secrets(),
 		Eyes: s.eyes(), At: upTo(lines, moment), Lines: lines, Live: now}
 	if !p.view.everyone() {
 		h.As, h.Self = s.look.handle(p.view.As), s.selfOf(p.view.As)

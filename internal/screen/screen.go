@@ -127,7 +127,7 @@ func (s *Screen) Event(e game.Event) {
 	case game.Action:
 		s.block(s.route(e, ""), italic, e.Text)
 	case game.Attempt:
-		s.block(s.route(e, ""), italic, e.Text)
+		s.block(s.route(e, e.Skill), italic, e.Text)
 	case game.Roll:
 		s.roll(e)
 	case game.Move:

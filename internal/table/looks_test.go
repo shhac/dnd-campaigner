@@ -112,7 +112,7 @@ func TestAStrangerGetsThePictureOfSomeoneLikeThem(t *testing.T) {
 		t.Errorf("the wrong faces: %v", faces)
 	}
 
-	page, err := web.Start(web.Config{Campaign: table.Campaign, Gallery: gallery, Theme: theme(t), Scenes: 1, Events: log.Events, Finished: true})
+	page, err := web.Start(web.Config{Campaign: table.Campaign, Gallery: gallery, Theme: theme(t), Events: log.Events, Finished: true})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -245,7 +245,7 @@ func TestAStrangerIsDrawnWhilePlayGoesOn(t *testing.T) {
 	if faces := table.state().Faces; faces["cast/pell"] != "extras/77" {
 		t.Fatalf("the picture was never put up: %v", faces)
 	}
-	page, err := web.Start(web.Config{Campaign: table.Campaign, Gallery: gallery, Theme: theme(t), Scenes: 1, Events: log.Events, Finished: true})
+	page, err := web.Start(web.Config{Campaign: table.Campaign, Gallery: gallery, Theme: theme(t), Events: log.Events, Finished: true})
 	if err != nil {
 		t.Fatal(err)
 	}

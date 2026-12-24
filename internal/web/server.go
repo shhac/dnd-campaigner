@@ -30,7 +30,6 @@ type Config struct {
 	Campaign *campaign.Campaign
 	Theme    Theme
 	Gallery  art.Gallery
-	Scenes   int
 	// Events is everything so far.
 	Events func() []game.Event
 	// Finished is a game nobody is playing, to be read from its beginning.

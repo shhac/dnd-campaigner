@@ -36,7 +36,7 @@ The game waits for you: while you read one turn, the next is being prepared, and
 |---|---|
 | pause, or go on | space, or ⏸ and ▶ in the middle |
 | go back or forward | the arrow keys, or the arrows either side. Pressing the words goes forward too |
-| change how long each line stays | the dial, for slow, normal or fast. The cog has two more: wait until you go on yourself, or let the game run on without you |
+| change how long each line stays | the cog in the top corner: slow, normal or fast, or wait until you go on yourself, or let the game run on without you |
 | turn the sound off, or change its volume | M, or the cog |
 | turn off only the music, or change its volume | the cog |
 | see only what one character knows | press them, then **See through their eyes**. Their name at the top, with an ×, takes you back |

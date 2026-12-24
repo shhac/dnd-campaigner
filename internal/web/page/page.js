@@ -2,10 +2,11 @@
 // have read. It decides nothing about who may know what.
 import { $ } from './dom.js'
 import { now, world, forget, current, shown, finished, lastPart, isPlate, wordsShown, playing } from './reading.js'
-import { backdrop, drawPeople, drawThinking, say, thread, dice } from './stage.js'
+import { backdrop, drawPeople, drawThinking, say, thread } from './stage.js'
+import { dice } from './dice.js'
 import { where, party, status, story, sheet, choices } from './panels.js'
 import { label } from './icons.js'
-import { controls, menu, toggle, faster } from './options.js'
+import { controls, menu, toggle } from './options.js'
 import { sound, play, mute, turn, wake } from './sound.js'
 import { music, score, feeling, hush, turnMusic } from './music.js'
 import { hand, nudge, drop, take } from './hand.js'
@@ -244,7 +245,6 @@ function pressed(b) {
   if (b.id === 'cog') return toggle()
   if (b.id === 'mute') return silence(sound.on)
   if (b.id === 'music') { hush(music.on); return controls() }
-  if (b.id === 'speed') return pace(faster(now.speed))
   if (b.dataset.speed) return pace(b.dataset.speed)
   if (b.id === 'play') return pause(!now.live.paused)
   if (b.id === 'story') { $('#log').classList.toggle('open'); return story() }
@@ -255,7 +255,7 @@ function pressed(b) {
 
 // A press on the words goes on to the next ones, unless it was to put away a
 // menu or to pick some of them out.
-const pressedOn = e => e.target.closest('#say,#dice .out') && !$('#options.open,#choices.open') && getSelection().isCollapsed
+const pressedOn = e => e.target.closest('#say,#dice .band') && !$('#options.open,#choices.open') && getSelection().isCollapsed
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button'), on = pressedOn(e)

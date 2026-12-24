@@ -44,10 +44,11 @@ type Line struct {
 	Mood  string   `json:"mood,omitempty"`
 	Aimed []string `json:"aimed,omitempty"`
 	// Deaf are those on stage who are known not to have perceived it.
-	Deaf  []string `json:"deaf,omitempty"`
-	Text  []Span   `json:"text,omitempty"`
-	Roll  *Roll    `json:"roll,omitempty"`
-	Scene int      `json:"scene,omitempty"`
+	Deaf []string `json:"deaf,omitempty"`
+	Text []Span   `json:"text,omitempty"`
+	Roll *Roll    `json:"roll,omitempty"`
+	// Skill is what an attempt is tried with.
+	Skill string `json:"skill,omitempty"`
 	// Stage is who can be seen and where, when that has changed.
 	Stage *Stage `json:"stage,omitempty"`
 	// Met are people to draw from now on, or who are now called something else.
@@ -146,7 +147,7 @@ func (v *view) take(e game.Event) {
 	if !v.everyone() && !e.Witnessed(v.As) {
 		return
 	}
-	line := Line{Kind: e.Kind, seq: e.Seq}
+	line := Line{Kind: e.Kind, Skill: e.Skill, seq: e.Seq}
 	shown := v.shows(e)
 	if shown {
 		line.Met = v.meet(e)

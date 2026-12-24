@@ -1,5 +1,6 @@
 // The people, and what they say and do.
 import { $, el, draw } from './dom.js'
+import { icon } from './icons.js'
 import { now, world, current, colour, moodOf, kind, isPlate, parts, range, words, route, thinker } from './reading.js'
 
 // Whoever has no picture is a plain shape with their initial.
@@ -10,7 +11,7 @@ const shapes = [
 ]
 const pick = id => [...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % shapes.length
 const initial = name => ([...name.replace(/^(the|a|an) /i, '')][0] || '?').toUpperCase()
-const picture = (p, mood = 'neutral') => `art/${now.game.page}/${p.id}/${p.look}/${mood}`
+export const picture = (p, mood = 'neutral') => `art/${now.game.page}/${p.id}/${p.look}/${mood}`
 export const dots = () => el('span', { className: 'dots' }, el('i'), el('i'), el('i'))
 
 // face is a small square of someone's face.
@@ -116,7 +117,7 @@ export function say(l) {
   box.style.setProperty('--below', under($('#where')) + 'px')
   box.replaceChildren(el('div', { className: now.part ? '' : told || l.quiet ? 'seep' : 'pop' },
     el('div', { className: 'tag' }, el('b', {}, l.fromName || ''), how ? el('span', {}, how) : ''), bubble(l), el('div', { className: 'tail' }),
-    count > 1 ? el('div', { className: 'more' }, `${now.part + 1} of ${count}`) : ''))
+    el('div', { className: 'under' }, l.skill ? el('b', {}, icon('try'), el('span', {}, l.skill)) : '', count > 1 ? el('span', {}, `${now.part + 1} of ${count}`) : '')))
   if (!plate && !told) place(box, l, who)
 }
 
@@ -126,13 +127,15 @@ function place(box, l, who) {
   const half = box.offsetWidth / 2, x = middle(who), aside = l.kind === 'journal' && innerWidth > 860
   const centre = aside ? x + (half + innerWidth * .11) * (x > innerWidth * .45 ? -1 : 1) : x
   const left = Math.min(innerWidth - half - 20, Math.max(half + 20, centre))
-  const top = left - half < $('#where').offsetWidth ? under($('#where')) : 40
+  const top = left - half < $('#where').offsetWidth ? under($('#where')) : left + half > innerWidth - 60 ? 70 : 40
   const tall = who.offsetHeight * parseFloat(who.style.getPropertyValue('--h'))
   const overhead = parseFloat(getComputedStyle(who).bottom) + Math.max(tall * 1.08, tall * 1.02 + tail)
   const bottom = aside ? innerHeight * .27 : Math.min(overhead, innerHeight - box.offsetHeight - top)
   box.style.setProperty('--bx', left + 'px')
   box.style.setProperty('--by', bottom + 'px')
-  box.style.setProperty('--t', Math.max(-half + 30, Math.min(half - 80, x - left - 20)) + 'px')
+  const point = Math.max(-half + 30, Math.min(half - 80, x - left - 20))
+  box.style.setProperty('--t', point + 'px')
+  box.classList.toggle('flip', point > 0) // so that the tail and what hangs beside it stay apart
 }
 
 // thread joins a whisper to whoever it was for.
@@ -142,21 +145,4 @@ export function thread(l) {
     const y = innerHeight - parseFloat(getComputedStyle(from).bottom) - from.offsetHeight * .6, a = middle(from), b = middle(e)
     return draw('path', { d: `M${a} ${y}Q${(a + b) / 2} ${y - 70} ${b} ${y}` })
   }))
-}
-
-export function dice(l) {
-  const box = $('#dice'), r = l.roll
-  box.classList.toggle('on', !!r)
-  if (!r) return box.replaceChildren()
-  box.style.setProperty('--c', world().people.get(l.from)?.colour || now.game.style.ground)
-  const spare = [...(r.kept || r.dice)]
-  const thrown = r.dice.map(n => {
-    const i = spare.indexOf(n), kept = i >= 0
-    if (kept) spare.splice(i, 1)
-    return el('span', { className: `die d${r.sides}${kept ? '' : ' lost'}` }, String(n))
-  })
-  const plus = r.modifier ? el('span', {}, r.modifier > 0 ? '+' + r.modifier : '−' + -r.modifier) : ''
-  box.replaceChildren(el('div', { className: 'bar' }), el('div', { className: 'out' },
-    el('div', { className: 'sum' }, el('span', {}, `${l.fromName}: ${r.what}`), el('div', {}, ...thrown, plus), route(l) ? el('small', {}, route(l)) : ''),
-    el('div', { className: 'total' }, String(r.total))))
 }

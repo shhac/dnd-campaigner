@@ -153,3 +153,18 @@ func TestOneBadGameDoesNotHideTheRest(t *testing.T) {
 		t.Errorf("%+v, %v", games, err)
 	}
 }
+
+func TestAnOldAttemptGivesUpItsSkill(t *testing.T) {
+	old := Event{Kind: Attempt, Text: "Listens (hard) at the door. (insight)"}.upgraded()
+	if old.Text != "Listens (hard) at the door." || old.Skill != "insight" {
+		t.Errorf("an attempt from before skills had a field became %+v", old)
+	}
+	for _, e := range []Event{
+		{Kind: Attempt, Text: "Waits (as asked)", Skill: "stealth"},
+		{Kind: Action, Text: "Waits (as asked)"},
+	} {
+		if got := e.upgraded(); got.Text != e.Text || got.Skill != e.Skill {
+			t.Errorf("%+v was changed to %+v", e, got)
+		}
+	}
+}

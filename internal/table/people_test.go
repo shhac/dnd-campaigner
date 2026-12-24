@@ -222,7 +222,7 @@ func TestANudgeBringsATurnForward(t *testing.T) {
 // down as them.
 func TestThePagePlaysOnlyWhoeverItLooksThrough(t *testing.T) {
 	log := openLog(t)
-	page, err := web.Start(web.Config{Campaign: load(t, "../../campaigns/the-ember-tithe"), Theme: theme(t), Scenes: 1, Events: log.Events})
+	page, err := web.Start(web.Config{Campaign: load(t, "../../campaigns/the-ember-tithe"), Theme: theme(t), Events: log.Events})
 	if err != nil {
 		t.Fatal(err)
 	}

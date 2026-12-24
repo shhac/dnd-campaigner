@@ -92,7 +92,7 @@ func read(r io.Reader) ([]Event, int64, error) {
 		if e.Seq != len(events)+1 {
 			return nil, 0, fmt.Errorf("the game's log is out of order: event %d is numbered %d", len(events)+1, e.Seq)
 		}
-		events = append(events, e)
+		events = append(events, e.upgraded())
 		good += int64(len(line))
 	}
 }

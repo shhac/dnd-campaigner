@@ -48,7 +48,7 @@ export const playing = () => !!now.game?.as && !!now.live.played?.includes(now.g
 
 let known
 export function forget() {
-  known = { upTo: 0, people: new Map(), moods: new Map(), stage: { place: '', people: [] }, order: [], scene: 1 }
+  known = { upTo: 0, people: new Map(), moods: new Map(), stage: { place: '', people: [] }, order: [] }
 }
 forget()
 
@@ -67,8 +67,6 @@ export function world() {
     if (l.quiet && l.aimed?.length) known.order = beside(known.order, l.from, l.aimed[0])
     if (['speech', 'action', 'attempt'].includes(l.kind)) known.moods.set(l.from, l.mood)
     if (l.kind === 'beat') known.moods.clear()
-    if (l.kind === 'session') known.scene = 1
-    if (l.scene) known.scene = l.scene + 1
   }
   return known
 }

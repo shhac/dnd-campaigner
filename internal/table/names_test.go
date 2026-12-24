@@ -114,7 +114,7 @@ func TestANameIsKnownOnlyToThoseToldIt(t *testing.T) {
 		t.Error("the GM wasn't told who knows the name")
 	}
 
-	page, err := web.Start(web.Config{Campaign: table.Campaign, Theme: theme(t), Scenes: 1, Events: log.Events, Finished: true})
+	page, err := web.Start(web.Config{Campaign: table.Campaign, Theme: theme(t), Events: log.Events, Finished: true})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -37,11 +37,10 @@ func (v *view) word(e game.Event, line *Line) {
 	case game.Session:
 		line.From, line.FromName, line.How, line.Text = "", "", "The session begins", nil
 		if e.Closed {
-			line.How, line.Scene = "The session ends", v.state.Beats
+			line.How = "The session ends"
 		}
 		return
 	case game.Beat:
-		line.Scene = v.state.Beats
 		if !v.Private {
 			line.Text = nil
 		}

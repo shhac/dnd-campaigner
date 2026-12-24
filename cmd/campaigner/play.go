@@ -253,7 +253,7 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 	if !c.view.inBrowser() {
 		return stopped(table.New(config).Play(ctx), g)
 	}
-	page, closePage, err := openPage(cmd, web.Config{Campaign: design, Scenes: g.Settings.Beats, Events: log.Events, Private: c.reveal}, c.view)
+	page, closePage, err := openPage(cmd, web.Config{Campaign: design, Events: log.Events, Private: c.reveal}, c.view)
 	if err != nil {
 		return err
 	}

@@ -179,7 +179,7 @@ func (t *Table) try(now *turn, id string, a tryArgs) (string, error) {
 		return "", seat.Refuse("%v", err)
 	}
 	now.tried = true
-	return t.record(game.Event{Kind: game.Attempt, Actor: id, Text: fmt.Sprintf("%s (%s)", a.Doing, a.Skill), Mood: a.Mood, SeenBy: t.sees(id, a.Hidden)},
+	return t.record(game.Event{Kind: game.Attempt, Actor: id, Text: a.Doing, Skill: a.Skill, Mood: a.Mood, SeenBy: t.sees(id, a.Hidden)},
 		"The Game Master will settle it. End your turn here.")
 }
 

@@ -12,9 +12,8 @@ const short = s => s?.replace(/ \(.*/, '')
 const top = title => el('header', {}, el('h2', {}, title), label(el('button', { className: 'x' }), 'close', 'Close'))
 
 export function where() {
-  const { stage: { place }, scene } = world(), { title, scenes, as } = now.game
+  const { place } = world().stage, { title, as } = now.game
   $('#spot').textContent = place ? place[0].toUpperCase() + place.slice(1) : title
-  $('#when').textContent = (place ? title : '') + (as || !place ? '' : `, scene\u00a0${Math.min(scene, scenes)}\u00a0of\u00a0${scenes}`)
   const eyes = now.game.eyes.find(p => p.id === as), back = $('#eyes')
   back.hidden = !eyes
   if (!eyes) return
@@ -85,7 +84,7 @@ function entry(l, i) {
   const beat = l.kind === 'beat', { quoted, done } = kind(l)
   const text = l.roll ? [`${l.roll.what}: ${l.roll.dice.join(', ')}, total ${l.roll.total}`] : words(l)
   const e = el('button', { className: 'entry' + (i === shown() ? ' now' : ''), css: { '--c': colour(l.from) } },
-    el('h3', {}, el('b', {}, beat ? '' : l.fromName || ''), ' ' + (beat ? 'The scene ends' : route(l))),
+    el('h3', {}, el('b', {}, beat ? '' : l.fromName || ''), ' ' + [beat ? 'The scene ends' : route(l), l.skill].filter(Boolean).join(', ')),
     el('span', { className: done ? 'did' : '' }, quoted ? '“' : '', ...text, quoted ? '”' : ''))
   e.dataset.line = i
   return e
