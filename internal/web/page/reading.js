@@ -122,10 +122,11 @@ function breaks(text, size, most) {
 // A small screen has less space above people's heads, and a bubble that is too
 // tall hides the face of whoever is talking.
 const small = matchMedia('(max-width:860px),(max-height:500px)')
+const phone = matchMedia('(max-width:480px)')
 export function parts(l) {
   const { room = Infinity, boxed } = kind(l)
   if (!small.matches || room === Infinity) return breaks(plain(l), room, room * 1.7)
-  const size = boxed ? 220 : 115
+  const size = !boxed ? 115 : phone.matches ? 195 : 220
   return breaks(plain(l), size, size * 1.25)
 }
 // range is which letters of a line are being shown.
