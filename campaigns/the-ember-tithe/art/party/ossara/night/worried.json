@@ -1,0 +1,27 @@
+{
+  "who": "ossara",
+  "look": "night",
+  "for": "for sleeping",
+  "mood": "worried",
+  "stance": "The sums don't come out. Smile gone, brows bunched and uneven, eyes sliding away to one side, lips pursed to one corner. The weighing hand has closed and its thumb rubs across her fingertips as if counting coins; the other drags the coat tight across her chest.",
+  "shows": {
+    "kind": "human woman",
+    "age": "mid-twenties",
+    "build": "slender, upright",
+    "hair": "her dark hair up in a burgundy silk scarf tied like a turban",
+    "skin": "light, freckled",
+    "clothes": "a ruffled burgundy silk bed jacket she sewed from a ruined hem, over a plain petticoat",
+    "marks": "gold hoop earrings"
+  },
+  "head": {
+    "x": 0.519,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/ossara/appearance.md",
+    "sha256": "635cb5472da26fef4a95895f70e57224c57c788aaf0bf592f406c6907ae390f8"
+  },
+  "approved": true
+}

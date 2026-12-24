@@ -1,0 +1,27 @@
+{
+  "who": "ossara",
+  "look": "night",
+  "for": "for sleeping",
+  "mood": "surprised",
+  "stance": "Outbid. Eyes round, both brows shot up, jaw dropped. Head jerked back so her loose hair swings, the weighing hand flat against her own collarbone, the coat falling off her shoulder as the other hand lets it slip to her elbow.",
+  "shows": {
+    "kind": "human woman",
+    "age": "mid-twenties",
+    "build": "slender, upright",
+    "hair": "her dark hair up in a burgundy silk scarf tied like a turban",
+    "skin": "light, freckled",
+    "clothes": "a ruffled burgundy silk bed jacket she sewed from a ruined hem, over a plain petticoat",
+    "marks": "gold hoop earrings"
+  },
+  "head": {
+    "x": 0.531,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/ossara/appearance.md",
+    "sha256": "635cb5472da26fef4a95895f70e57224c57c788aaf0bf592f406c6907ae390f8"
+  },
+  "approved": true
+}

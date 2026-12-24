@@ -1,0 +1,27 @@
+{
+  "who": "marthenne",
+  "look": "night",
+  "for": "for sleeping",
+  "mood": "determined",
+  "stance": "She'll do it herself, then. Jaw firm, mouth straight, eyes clear and looking right at you, one brow a fraction lower. Leaning slightly in, the sack settled high and tight on her shoulder, the crossbow brought upright against her other shoulder.",
+  "shows": {
+    "kind": "human woman",
+    "age": "early thirties",
+    "build": "tall, strong, broad",
+    "hair": "her thick hair in one plain plait over her shoulder",
+    "skin": "light, wind-tanned, freckled",
+    "clothes": "a big red-checked work shirt with the sleeves rolled, over thick cream wool long johns",
+    "marks": "a small mole beside her mouth; bright darning on her clothes"
+  },
+  "head": {
+    "x": 0.499,
+    "top": 0.045
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/marthenne/appearance.md",
+    "sha256": "1bcd9d5fa2e31c68c620b66befb47193c578b24c2e20be45fb43ba24e381b148"
+  },
+  "approved": true
+}

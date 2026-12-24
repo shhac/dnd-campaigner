@@ -1,0 +1,27 @@
+{
+  "who": "drakkenne",
+  "look": "night",
+  "for": "for sleeping",
+  "mood": "sad",
+  "stance": "Shut down. Eyes lowered to the rim of her own shield, lids heavy, lips pressed together, jaw held tight against it. Chin sunk into the high collar, both arms slack, sword and shield hanging, shoulders finally carrying the weight of them.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late twenties",
+    "build": "compact, athletic, strong",
+    "hair": "dark, cropped short and tousled",
+    "skin": "brown, sun-darkened",
+    "clothes": "her green quilted gambeson with the collar and laces undone, over a linen shirt",
+    "marks": "a pale raised scar along her jaw"
+  },
+  "head": {
+    "x": 0.502,
+    "top": 0.078
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/drakkenne/appearance.md",
+    "sha256": "79df3ba678ea0a98431ca42f6d6bee667afdc98aeec04187282bfc0e4b932879"
+  },
+  "approved": true
+}

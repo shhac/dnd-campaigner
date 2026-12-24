@@ -1,0 +1,27 @@
+{
+  "who": "ossara",
+  "look": "night",
+  "for": "for sleeping",
+  "mood": "determined",
+  "stance": "Making the deal. Chin high, eyes level and unblinking, mouth firm with the smallest confident tuck at one corner. The coat is shrugged straight on both shoulders; one fist is planted on her hip, the other hand held out flat and steady: these are the terms.",
+  "shows": {
+    "kind": "human woman",
+    "age": "mid-twenties",
+    "build": "slender, upright",
+    "hair": "her dark hair up in a burgundy silk scarf tied like a turban",
+    "skin": "light, freckled",
+    "clothes": "a ruffled burgundy silk bed jacket she sewed from a ruined hem, over a plain petticoat",
+    "marks": "gold hoop earrings"
+  },
+  "head": {
+    "x": 0.508,
+    "top": 0.031
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/ossara/appearance.md",
+    "sha256": "635cb5472da26fef4a95895f70e57224c57c788aaf0bf592f406c6907ae390f8"
+  },
+  "approved": true
+}

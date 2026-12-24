@@ -1,0 +1,27 @@
+{
+  "who": "verdakho",
+  "look": "night",
+  "for": "for sleeping",
+  "mood": "surprised",
+  "stance": "Caught without a plan. Eyes wide, both eyebrows high under his hair, lips parted on a breath. Head drawn back, shoulders lifted, the ledger tipping in his hand and the pencil held up in mid-air, forgotten.",
+  "shows": {
+    "kind": "human man",
+    "age": "mid-twenties",
+    "build": "average, lean",
+    "hair": "dark brown-black, untidy, over the ears",
+    "skin": "light",
+    "clothes": "the shirt and grey waistcoat he works in, buttoned one hole out, with the collar gone",
+    "marks": "stubble, a few faint old scratches on one cheek"
+  },
+  "head": {
+    "x": 0.53,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/verdakho/appearance.md",
+    "sha256": "44853a378091b33f2220f13d72c7970bee1dac5b28fdc51a6c17cf14c7bf127e"
+  },
+  "approved": true
+}

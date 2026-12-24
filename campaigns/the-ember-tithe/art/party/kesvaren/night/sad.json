@@ -1,0 +1,27 @@
+{
+  "who": "kesvaren",
+  "look": "night",
+  "for": "for sleeping",
+  "mood": "sad",
+  "stance": "Grief held to attention. Still straight-backed, but the head is bowed and turned away, eyes shut or nearly, brows raised at the centre, mouth soft and downturned. The raised hand has sunk to lie flat on his waistcoat, the other hanging open at his side.",
+  "shows": {
+    "kind": "human man",
+    "age": "late twenties",
+    "build": "tall, lean, upright",
+    "hair": "his long dark brown hair loose and brushed over his shoulders",
+    "skin": "light",
+    "clothes": "a rough grey blanket pinned with a silver brooch and worn like a prince’s mantle",
+    "marks": "clean-shaven, a plain silver ring"
+  },
+  "head": {
+    "x": 0.503,
+    "top": 0.04
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/kesvaren/appearance.md",
+    "sha256": "9aa5296595604fa288b05cfeca6ec7f915a7cd74a89c30a791389e5cde49e987"
+  },
+  "approved": true
+}

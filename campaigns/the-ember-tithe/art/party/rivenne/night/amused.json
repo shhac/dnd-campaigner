@@ -1,0 +1,27 @@
+{
+  "who": "rivenne",
+  "look": "night",
+  "for": "for sleeping",
+  "mood": "amused",
+  "stance": "Lit up by an idea. Eyes huge and shining, brows high, a wide, open-mouthed smile, cheeks bunched. Leaning in much too close, the journal turned round to show you, the pencil jabbing the air beside it.",
+  "shows": {
+    "kind": "human woman",
+    "age": "about twenty",
+    "build": "slight, hidden in a huge coat",
+    "hair": "her dark auburn hair loose, messy and tangled to the shoulder",
+    "skin": "fair, thickly freckled",
+    "clothes": "a smock made from grain sacks, with charcoal diagrams drawn all over it",
+    "marks": "a small plain wooden token on a cord"
+  },
+  "head": {
+    "x": 0.525,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/rivenne/appearance.md",
+    "sha256": "9072a869f322f3e6dd32ddb6c954d3adc4792aae224e16aee1d3c860c8a04187"
+  },
+  "approved": true
+}

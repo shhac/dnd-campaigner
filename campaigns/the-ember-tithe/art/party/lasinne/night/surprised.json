@@ -1,0 +1,27 @@
+{
+  "who": "lasinne",
+  "look": "night",
+  "for": "for sleeping",
+  "mood": "surprised",
+  "stance": "Startled into stillness. Eyes huge and round, brows high, mouth a small open 'oh'. She has rocked back upright, the outstretched hand sprung open with fingers spread, the other flown up to her collar.",
+  "shows": {
+    "kind": "human woman",
+    "age": "early twenties",
+    "build": "thin, slight",
+    "hair": "her very long dark brown hair loose, over one shoulder",
+    "skin": "light",
+    "clothes": "a patched cream shift, and a jacket knitted from odd ends of wool by people she has nursed",
+    "marks": "tired eyes, a scrape on one cheek, herb-stained fingers"
+  },
+  "head": {
+    "x": 0.572,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/lasinne/appearance.md",
+    "sha256": "f92c3f3803463c37bbe6d8f7dde27728bfd29229fd16fc65977d3faab59521bb"
+  },
+  "approved": true
+}

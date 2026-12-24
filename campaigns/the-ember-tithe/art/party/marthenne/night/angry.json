@@ -1,0 +1,27 @@
+{
+  "who": "marthenne",
+  "look": "night",
+  "for": "for sleeping",
+  "mood": "angry",
+  "stance": "A bull at the gate. Brows down hard, eyes flat and hot, nostrils wide, lower jaw pushed forward, mouth shut like a trap. Head lowered, shoulders squared and swollen, the crossbow gripped tight across her front, the sack hauled in against her neck.",
+  "shows": {
+    "kind": "human woman",
+    "age": "early thirties",
+    "build": "tall, strong, broad",
+    "hair": "her thick hair in one plain plait over her shoulder",
+    "skin": "light, wind-tanned, freckled",
+    "clothes": "a big red-checked work shirt with the sleeves rolled, over thick cream wool long johns",
+    "marks": "a small mole beside her mouth; bright darning on her clothes"
+  },
+  "head": {
+    "x": 0.511,
+    "top": 0.046
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/marthenne/appearance.md",
+    "sha256": "1bcd9d5fa2e31c68c620b66befb47193c578b24c2e20be45fb43ba24e381b148"
+  },
+  "approved": true
+}

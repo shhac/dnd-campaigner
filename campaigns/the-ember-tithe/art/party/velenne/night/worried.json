@@ -1,0 +1,27 @@
+{
+  "who": "velenne",
+  "look": "night",
+  "for": "for sleeping",
+  "mood": "worried",
+  "stance": "Watching a small thing go wrong. Brows gathered and lifted in the middle, eyes following something low and off to one side, lips parted. Leaning a little that way, one hand half reaching out at hip height, the other closed at her breastbone.",
+  "shows": {
+    "kind": "human woman",
+    "age": "a little over forty",
+    "build": "tall, thin, strong hands",
+    "hair": "her hair loose over her shoulders",
+    "skin": "sun-darkened, fading, freckled",
+    "clothes": "a long, plain, undyed shirt far too big for her, its sleeves hanging past her hands",
+    "marks": "a very still face, dirt-edged nails"
+  },
+  "head": {
+    "x": 0.6,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/velenne/appearance.md",
+    "sha256": "c72c82b408de25e795b83599e0a4f2ee87fa2bb5bd7fbde3a578b953db2e2394"
+  },
+  "approved": true
+}

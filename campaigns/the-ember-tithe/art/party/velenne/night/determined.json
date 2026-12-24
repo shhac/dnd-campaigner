@@ -1,0 +1,27 @@
+{
+  "who": "velenne",
+  "look": "night",
+  "for": "for sleeping",
+  "mood": "determined",
+  "stance": "There is work, and she'll do it. Eyes lowered to the task and focused, brows level, mouth calm and firm. Shoulders set, one hand pushing the opposite sleeve higher up a strong forearm, that hand already closed and ready.",
+  "shows": {
+    "kind": "human woman",
+    "age": "a little over forty",
+    "build": "tall, thin, strong hands",
+    "hair": "her hair loose over her shoulders",
+    "skin": "sun-darkened, fading, freckled",
+    "clothes": "a long, plain, undyed shirt far too big for her, its sleeves hanging past her hands",
+    "marks": "a very still face, dirt-edged nails"
+  },
+  "head": {
+    "x": 0.511,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/velenne/appearance.md",
+    "sha256": "c72c82b408de25e795b83599e0a4f2ee87fa2bb5bd7fbde3a578b953db2e2394"
+  },
+  "approved": true
+}

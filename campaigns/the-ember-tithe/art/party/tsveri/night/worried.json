@@ -1,0 +1,27 @@
+{
+  "who": "tsveri",
+  "look": "night",
+  "for": "for sleeping",
+  "mood": "worried",
+  "stance": "Checking every corner. Eyes cut far sideways, brows drawn up and in, teeth biting the inside of her lip. Shoulders hunched, half turned as if to put her back to a wall, the bandaged hand scrubbing hard against the quilting at her side, the gauntlet tight on the scabbard.",
+  "shows": {
+    "kind": "human woman",
+    "age": "early twenties",
+    "build": "tall, thin with hunger",
+    "hair": "dark brown, plaited in a crown",
+    "skin": "pale, a few freckles and scratches",
+    "clothes": "a farmer's huge slate-blue smock with a rope belt, somebody's kindness, and her boots still on",
+    "marks": "one bandaged hand, deep shadows under her eyes"
+  },
+  "head": {
+    "x": 0.465,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/tsveri/appearance.md",
+    "sha256": "7943095abc5af4ed8b7cda115b999afc7869c7624575527a32b51a85681157e7"
+  },
+  "approved": true
+}
