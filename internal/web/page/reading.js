@@ -134,7 +134,8 @@ export function range(l) {
   return [ends[now.part - 1] || 0, ends[now.part]]
 }
 export const lastPart = l => parts(l).length - 1
-export const wordsShown = l => plain(l).slice(...range(l)).split(/\s+/).length
+export const answered = l => (now.part === 0 && l.answers) || null
+export const wordsShown = l => (plain(l).slice(...range(l)) + ' ' + (answered(l)?.text || '')).trim().split(/\s+/).length
 
 // Every word of a song rises and falls, one after another.
 const sway = text => text.split(/(\s+)/).filter(Boolean).map(w => (w.trim() ? el('span', { className: 'sway' }, w) : w))

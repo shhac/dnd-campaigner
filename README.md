@@ -48,6 +48,8 @@ The game waits for you: while you read one turn, the next is being prepared, and
 
 Three dots over someone's head mean they're thinking. When somebody tries something that might fail, a badge under their words names the skill, and whoever throws the dice is shown throwing them. Whether it was enough comes out in the story. A character who is somewhere else has only a small card on the right, with "???" for how they're doing.
 
+When somebody answers a line that others have talked over, their speech bubble quotes it.
+
 Dice, speech, whispers, comings and goings and the end of a scene each have a sound. Quiet music plays under it all, made up as it goes: each campaign has its own key, pace and instruments, and it grows tense, sad or cheerful with the last few things people said and did. Your browser may keep them off until you've clicked somewhere on the page.
 
 Every campaign here has pictures: faces change with how people feel, and the Game Master chooses the place shown behind them, by day or by night. Characters who have been drawn in other clothes, such as something to sleep in, can change into them, and anyone who wasn't there finds out when they next meet. Some also have extras: pictures of people who are nobody in particular, for whoever the Game Master makes up as you play. One face is never two people in the same game.

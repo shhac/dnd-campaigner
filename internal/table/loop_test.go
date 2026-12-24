@@ -260,3 +260,65 @@ func TestACampaignWithNobodyInItIsRefused(t *testing.T) {
 		t.Errorf("%v", err)
 	}
 }
+
+func TestAReplyFollowsWhatItIsAReplyTo(t *testing.T) {
+	fake := newFake(t, func(who string, turn int, told string, use call) error {
+		switch {
+		case closing(told):
+		case who == game.GM && turn == 1:
+			use("hand_over", handTo("Ossara", "Drakkenne"))
+		case who == game.GM:
+			use("end_beat", m{"summary": "Done."})
+		case who == "Ossara" && turn == 1:
+			use("say", m{"text": "Verdakho, you're quiet."})
+			use("say", m{"text": "Do you trust her, Lasinne?"})
+		default:
+			use("say", m{"text": "Perhaps."})
+		}
+		return nil
+	})
+	log := openLog(t)
+	if err := ember(t, log, 1, fake).Play(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	if got := order(log); got != "ossara ossara lasinne verdakho drakkenne" {
+		t.Errorf("%s", got)
+	}
+}
+
+func TestWhatNobodyElseSeesIsSettledBeforeTheyGoOn(t *testing.T) {
+	for _, hidden := range []bool{true, false} {
+		waiting := ""
+		fake := newFake(t, func(who string, turn int, told string, use call) error {
+			switch {
+			case closing(told):
+			case who == game.GM && turn == 1:
+				use("hand_over", handTo("Ossara", "Drakkenne"))
+			case who == game.GM && turn == 2:
+				waiting = told
+				use("narrate", m{"text": "The back door bangs.", "to": []string{"everyone"}})
+				use("hand_over", handTo("Verdakho"))
+			case who == game.GM:
+				use("end_beat", m{"summary": "Done."})
+			case who == "Ossara" && turn == 1:
+				use("try", m{"skill": "stealth", "doing": "Ossara slips out of the back door.", "hidden": hidden})
+			default:
+				use("say", m{"text": "Perhaps."})
+			}
+			return nil
+		})
+		log := openLog(t)
+		if err := ember(t, log, 1, fake).Play(t.Context()); err != nil {
+			t.Fatal(err)
+		}
+		events := log.Events()
+		bang := slices.IndexFunc(events, func(e game.Event) bool { return strings.Contains(e.Text, "bangs") })
+		answer := slices.IndexFunc(events, func(e game.Event) bool { return e.Actor == "drakkenne" })
+		if answer < 0 || (bang < answer) != hidden {
+			t.Errorf("hidden %v: Drakkenne went at %d and the GM settled it at %d", hidden, answer, bang)
+		}
+		if strings.Contains(waiting, "Still to have a turn, after whoever you hand over to: Drakkenne.") != hidden {
+			t.Errorf("hidden %v: the GM wasn't told the truth about who is waiting", hidden)
+		}
+	}
+}

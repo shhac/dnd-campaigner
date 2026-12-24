@@ -1,7 +1,7 @@
 // The people, and what they say and do.
 import { $, el, draw } from './dom.js'
 import { icon } from './icons.js'
-import { now, world, current, colour, moodOf, kind, isPlate, parts, range, words, route, thinker } from './reading.js'
+import { now, world, current, colour, moodOf, kind, isPlate, parts, range, words, route, thinker, answered } from './reading.js'
 
 // Whoever has no picture is a plain shape with their initial.
 const shapes = [
@@ -99,13 +99,16 @@ function song(l) {
   said.filter(w => w.className === 'sway').forEach((w, i) => w.style.setProperty('--i', i))
   return el('div', { className: 'body' }, icon('note'), ' ', ...said, ' ', icon('music'))
 }
+// reminder is what somebody's replying to, when others have spoken since.
+const reminder = ({ from, fromName, text }) => el('div', { className: 'reminder', css: { '--w': colour(from) } }, el('span', {}, el('b', {}, fromName), ` “${text}”`))
 const rising = () => el('div', { className: 'notes' }, ...['note', 'music', 'note'].map(n => icon(n)))
 
 function bubble(l) {
   if (isPlate(l)) return el('div', { className: 'body' }, caption(l))
   const last = parts(l).length - 1, { quoted } = kind(l)
   if (l.sung) return song(l)
-  return el('div', { className: 'body' }, quoted && now.part === 0 ? '“' : '', ...words(l, ...range(l)), quoted && now.part === last ? '”' : '')
+  const to = answered(l)
+  return el('div', { className: 'body' }, to ? reminder(to) : '', quoted && now.part === 0 ? '“' : '', ...words(l, ...range(l)), quoted && now.part === last ? '”' : '')
 }
 
 // settle puts the same bubble right again when the people under it have moved.

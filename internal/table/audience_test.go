@@ -230,7 +230,11 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("act", m{"text": say(me+"-hidden", "G"+me), "hidden": true, "mood": "hurt"})
 			use("act", m{"text": say(me+"-misplaced", ""), "to": []string{"Lasinne"}})
 			use("torn", m{"over": "Going along with a plan"})
-			use("try", m{"skill": "stealth", "doing": say(me+"-try", "G"+me), "hidden": true})
+			if who == "Ossara" { // the last to go, because the GM settles what's hidden before anyone else does
+				use("try", m{"skill": "stealth", "doing": say(me+"-try", "G"+me), "hidden": true})
+				return nil
+			}
+			use("try", m{"skill": "stealth", "doing": say(me+"-try", company)})
 			return nil
 		}
 		for _, name := range []string{"Verdakho", "Drakkenne", "Lasinne", "Ossara", "Tsveri"} {

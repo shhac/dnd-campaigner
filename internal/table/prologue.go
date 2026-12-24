@@ -63,7 +63,7 @@ func (t *Table) part(ctx context.Context, p *campaign.Prologue, part int) error 
 		return err
 	}
 	if !last {
-		if err := t.round(ctx, []string{p.Who}); err != nil {
+		if _, err := t.round(ctx, []string{p.Who}); err != nil {
 			return err
 		}
 	}

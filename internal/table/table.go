@@ -72,6 +72,8 @@ type Table struct {
 	// Both start afresh when a game is continued.
 	quiet  map[string]int
 	rounds int
+	// owed is who was still to have a turn when a round was cut short.
+	owed []string
 
 	portraits portraits
 
@@ -141,6 +143,7 @@ func (t *Table) Play(ctx context.Context) error {
 		return err
 	}
 	for {
+		scene := t.state().Beats
 		next, err := t.gmTurn(ctx)
 		if err != nil {
 			return err
@@ -148,10 +151,20 @@ func (t *Table) Play(ctx context.Context) error {
 		if t.finished() {
 			return t.end(ctx)
 		}
-		if err := t.round(ctx, next); err != nil {
+		if t.state().Beats == scene {
+			next = append(next, slices.DeleteFunc(t.owed, func(id string) bool { return slices.Contains(next, id) || !t.about(id) })...)
+		}
+		if t.owed, err = t.round(ctx, next); err != nil {
 			return err
 		}
 	}
+}
+
+// about is whether someone is still in play.
+func (t *Table) about(id string) bool {
+	s := t.state()
+	_, outside := s.Cast[id]
+	return outside || slices.Contains(s.Present(), id)
 }
 
 func (t *Table) state() game.State { return game.Replay(t.Log.Events()) }
@@ -228,9 +241,12 @@ func (t *Table) quietest() []string {
 	return []string{slices.MaxFunc(present, func(a, b string) int { return t.quiet[a] - t.quiet[b] })}
 }
 
-// round gives each named character a turn, then anyone they spoke to, and
-// anyone who has been left out too long.
-func (t *Table) round(ctx context.Context, queue []string) error {
+// round gives each named character a turn, and anyone who has been left out too
+// long. Whoever is spoken to answers next, so that a reply follows what it's a
+// reply to. When someone tries something the rest can't see, the round stops
+// for the GM to settle it, or they'd go on as if nothing had changed. It returns
+// whoever was still to come.
+func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 	for _, id := range t.state().Present() {
 		if t.quiet[id]++; t.quiet[id] > maxQuiet && !slices.Contains(queue, id) {
 			queue = append(queue, id)
@@ -241,7 +257,7 @@ func (t *Table) round(ctx context.Context, queue []string) error {
 		first := t.keen(turns)
 		queue = append(first, slices.DeleteFunc(queue, func(id string) bool { return slices.Contains(first, id) })...)
 		if len(queue) == 0 {
-			return nil
+			return nil, nil
 		}
 		id := queue[0]
 		queue = queue[1:]
@@ -251,14 +267,20 @@ func (t *Table) round(ctx context.Context, queue []string) error {
 		before := len(t.Log.Events())
 		asks, reminder := t.asks(id)
 		if _, err := t.next(ctx, &turn{who: id}, asks, reminder); err != nil {
-			return err
+			return nil, err
 		}
-		for _, spokenTo := range t.addressed(t.Log.Events()[before:]) {
-			if turns[spokenTo] < t.turnsEach(spokenTo) && !slices.Contains(queue, spokenTo) {
-				queue = append(queue, spokenTo)
-			}
+		did := t.Log.Events()[before:]
+		answering := slices.DeleteFunc(t.addressed(did), func(id string) bool { return turns[id] >= t.turnsEach(id) })
+		queue = append(answering, slices.DeleteFunc(queue, func(id string) bool { return slices.Contains(answering, id) })...)
+		if slices.ContainsFunc(did, t.unnoticed) {
+			return queue, nil
 		}
 	}
+}
+
+// unnoticed is something tried that somebody who's there can't see.
+func (t *Table) unnoticed(e game.Event) bool {
+	return e.Kind == game.Attempt && len(e.SeenBy) < len(t.sees(e.Actor, false))
 }
 
 // turnsEach is how often someone can go in a round. The scene is the party's, so
@@ -277,11 +299,11 @@ func (t *Table) asks(id string) (ask, reminder string) {
 	return t.clothes(id) + playerBriefing, playerReminder
 }
 
-// addressed is everyone who heard somebody speak to them. The GM's own words
-// come with a hand-over, so they don't count.
+// addressed is everyone who heard somebody speak to them, the last one spoken to
+// first. The GM's own words come with a hand-over, so they don't count.
 func (t *Table) addressed(events []game.Event) []string {
 	var found []string
-	for _, e := range events {
+	for _, e := range slices.Backward(events) {
 		if e.Kind != game.Speech || e.Actor == game.GM {
 			continue
 		}

@@ -66,6 +66,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-
 #say .tag b{flex:none;background:var(--c);color:var(--ink);padding:8px 14px 9px}
 #say .tag span{background:var(--ink);color:var(--paper);padding:8px 14px 9px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
 #say.quiet .body{background:var(--hush);color:var(--paper);font-size:22px;font-style:italic}#say.quiet .tail{background:var(--hush);width:26px}
+#say .reminder{margin:0 0 9px;padding:1px 0 1px 10px;border-left:5px solid var(--w);font-size:.74em;line-height:1.25;opacity:.78}
+#say .reminder span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #say.sung .body{font-style:italic;line-height:1.5}#say.sung .body .icon{display:inline-block;width:1em;height:1em;vertical-align:-.12em;color:color-mix(in srgb,var(--c),var(--ink) 45%)}
 .sway{display:inline-block;animation:sway 1.9s calc(var(--i,0)*.13s) infinite ease-in-out}
 @keyframes sway{0%,100%{transform:translateY(.09em)}50%{transform:translateY(-.13em) rotate(-1deg)}}

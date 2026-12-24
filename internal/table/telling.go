@@ -296,6 +296,9 @@ func (t *Table) standing(s game.State) []string {
 	if odd := t.oddlyDressed(s.Present()); odd != "" {
 		lines = append(lines, odd)
 	}
+	if len(t.owed) > 0 {
+		lines = append(lines, "Still to have a turn, after whoever you hand over to: "+strings.Join(t.names(t.owed), ", ")+".")
+	}
 	var quiet []string
 	for _, id := range s.Present() {
 		if t.quiet[id] > 1 {

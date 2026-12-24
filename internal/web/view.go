@@ -47,7 +47,9 @@ type Line struct {
 	// Deaf are those on stage who are known not to have perceived it.
 	Deaf []string `json:"deaf,omitempty"`
 	Text []Span   `json:"text,omitempty"`
-	Roll *Roll    `json:"roll,omitempty"`
+	// Answers is what this replies to, if others have spoken since.
+	Answers *Answered `json:"answers,omitempty"`
+	Roll    *Roll     `json:"roll,omitempty"`
 	// Skill is what an attempt is tried with.
 	Skill string `json:"skill,omitempty"`
 	// Stage is who can be seen and where, when that has changed.
@@ -55,7 +57,16 @@ type Line struct {
 	// Met are people to draw from now on, or who are now called something else.
 	Met []Person `json:"met,omitempty"`
 
-	seq int // where it came from in the log, which the page is never told
+	seq    int      // where it came from in the log, which the page is never told
+	seenBy []string // nor this
+	raw    string   // nor the words as they were written
+}
+
+// Answered is the part of what somebody said that a line replies to.
+type Answered struct {
+	From     string `json:"from"`
+	FromName string `json:"fromName"`
+	Text     string `json:"text"`
 }
 
 // Roll is a throw of the dice. Whether it was enough is known only to the GM.
@@ -150,7 +161,7 @@ func (v *view) take(e game.Event) {
 	if !v.everyone() && !e.Witnessed(v.As) {
 		return
 	}
-	line := Line{Kind: e.Kind, Skill: e.Skill, seq: e.Seq}
+	line := Line{Kind: e.Kind, Skill: e.Skill, seq: e.Seq, seenBy: e.SeenBy, raw: e.Text}
 	shown := v.shows(e)
 	if shown {
 		line.Met = v.meet(e)
@@ -165,6 +176,7 @@ func (v *view) take(e game.Event) {
 		v.told, line.Stage = &now, &Stage{Place: v.placeName(now.Place), Picture: now.Picture, Night: now.Night, People: v.handles(now.People)}
 	}
 	v.word(e, &line)
+	line.Answers = v.answers(e, line)
 	line.N = len(v.lines) + 1
 	v.lines = append(v.lines, line)
 }
