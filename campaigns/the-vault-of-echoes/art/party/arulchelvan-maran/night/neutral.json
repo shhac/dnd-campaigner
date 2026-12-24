@@ -10,16 +10,16 @@
     "build": "slim, graceful",
     "hair": "black, wavy, swept back, short beard",
     "skin": "warm medium brown",
-    "clothes": "a white silk waistcloth with a gold border, a peacock shirt and a perfectly pleated shawl",
+    "clothes": "a white silk waistcloth with a broad gold border, and a light peacock shirt",
     "marks": "gently pointed ears"
   },
   "head": {
-    "x": 0.449,
+    "x": 0.494,
     "top": 0.034
   },
   "made": {
     "by": "gpt-6.3-astra",
-    "on": "2026-12-23",
+    "on": "2026-12-24",
     "from": "party/arulchelvan-maran/appearance.md",
     "sha256": "3db4f7a32f12a9134c597ef8049d54947467575d9932f72dbf7644e39e02f0e7"
   },
