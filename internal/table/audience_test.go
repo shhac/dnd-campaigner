@@ -327,6 +327,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 				use("hand_over", handTo("Tsveri", "Verdakho"))
 			}
 		default:
+			use("narrate", m{"text": say("reopening", "GL"), "to": []string{"Lasinne"}})
 			use("cue", m{"who": "Currodze", "prompt": say("cue-c", "GC")})
 			for range 2 {
 				use("cue", m{"who": "Mardvex", "prompt": say("cue-m", "GM")})

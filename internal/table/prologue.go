@@ -37,7 +37,7 @@ func (t *Table) prologue(ctx context.Context) error {
 	// What anyone was given for it says nothing of what comes next, so they all
 	// start again from the log.
 	t.leave()
-	t.rounds = 0
+	t.sceneOver()
 	if _, err := t.rested(p.Who, true); err != nil { // every prologue is some time before
 		return err
 	}

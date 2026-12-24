@@ -6,6 +6,7 @@ import (
 
 	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/game"
+	"github.com/shhac/dnd-campaigner/internal/seat"
 )
 
 const (
@@ -79,7 +80,7 @@ func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 			t.unanswered = ahead(slices.DeleteFunc(addressed, game.Outside), t.unanswered)
 		}
 		if len(addressed) > 0 && o.cuts < maxCuts {
-			o.letIn(t.leftOut(id, o))
+			o.interrupt(t.leftOut(id, o), answered)
 		}
 	}
 }
@@ -91,6 +92,7 @@ type lineup struct {
 	cuts      int
 	cutting   string // who goes next because they'd been silent
 	uninvited bool   // and wasn't going to have a turn otherwise
+	patient   bool   // somebody has already waited for a reply before cutting in
 }
 
 // next takes whoever is at the front, with anything they should be told first.
@@ -120,6 +122,17 @@ func (o *lineup) follow(addressed []string) bool {
 	answering := slices.DeleteFunc(slices.Clone(addressed), func(id string) bool { return o.turns[id] >= turnsEach(id) })
 	o.queue = ahead(answering, o.queue)
 	return len(answering) > 0
+}
+
+// interrupt lets somebody who has been silent in, but not between a question and
+// the reply to it. They wait for one reply and no more, or two people who never
+// stop would keep them out for good.
+func (o *lineup) interrupt(who string, answered bool) {
+	if who != "" && answered && !o.patient {
+		o.patient = true
+		return
+	}
+	o.letIn(who)
 }
 
 // letIn has somebody who has been silent go next.
@@ -258,4 +271,30 @@ func (t *Table) mentioned(id, text string) bool {
 	}
 	role, ok := t.state().Cast[id]
 	return ok && campaign.Named(text, role.Name, role.Called)
+}
+
+// unheard stops the GM once in a turn from going on while one of the party has
+// just been spoken to and hasn't had the chance to answer. With somebody to
+// speak again, only those they spoke to themselves count. A scene that has run
+// its length closes regardless.
+func (t *Table) unheard(now *turn, speaking string) error {
+	if t.rounds >= maxRounds {
+		return nil
+	}
+	s := t.state()
+	waiting := slices.DeleteFunc(t.able(s.Present()), func(id string) bool {
+		by, spoken := t.spokenTo[id]
+		return !spoken || (speaking != "" && by != speaking) || !slices.Contains(s.Beside(id), by)
+	})
+	if len(waiting) == 0 {
+		return nil
+	}
+	if now.hasty { // they've been asked, and say there's nothing to answer
+		for _, id := range waiting {
+			delete(t.spokenTo, id)
+		}
+		return nil
+	}
+	now.hasty = true
+	return seat.Refuse("%s has just been spoken to by %s, and hasn't had the chance to answer. Hand over to them first. If there's nothing to answer, do it again just as you did.", t.name(waiting[0]), t.name(t.spokenTo[waiting[0]]))
 }

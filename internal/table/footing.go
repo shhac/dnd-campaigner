@@ -39,7 +39,7 @@ type (
 func introFields() []seat.Field {
 	return []seat.Field{
 		seat.Maybe(seat.Text("known_for", "Who they are to the party, in a few words that could follow their name, such as: the yard's carter. For a stranger, only what can be seen. Leave out if nobody can see them yet, or if the party has been told and it hasn't changed.")),
-		seat.Maybe(seat.Text("here_because", "Why they're here now, in a few words, as far as everyone who's told can tell, such as: waiting to take the boiler up the hill. If only one of them knows the reason, give the rest what they'd suppose. If nobody can tell, say so.")),
+		seat.Maybe(seat.Text("here_because", "Why they're here now, in a few words, as far as everyone who's told can tell, such as: waiting to take the boiler up the hill. If only one of them knows the reason, give the rest what they'd suppose. If nobody can tell, say what they can be seen doing.")),
 	}
 }
 
@@ -115,8 +115,23 @@ func (t *Table) introduced(id string, a introArgs, to []string) error {
 	if len(to) == 0 {
 		return nil
 	}
-	_, err := t.write(game.Event{Kind: game.Introduced, Actor: game.GM, Who: []string{id}, Text: known, Here: here, SeenBy: withGM(to)})
+	now := game.Event{Kind: game.Introduced, Actor: game.GM, Who: []string{id}, Text: known, Here: here, SeenBy: withGM(to)}
+	if t.alreadySaid(now) {
+		return nil
+	}
+	_, err := t.write(now)
 	return err
+}
+
+// alreadySaid is whether the last introduction of somebody said this to all the
+// same people.
+func (t *Table) alreadySaid(now game.Event) bool {
+	for _, e := range slices.Backward(t.Log.Events()) {
+		if e.Kind == game.Introduced && slices.Equal(e.Who, now.Who) {
+			return e.Text == now.Text && e.Here == now.Here && !slices.ContainsFunc(now.SeenBy, func(id string) bool { return !e.Witnessed(id) })
+		}
+	}
+	return false
 }
 
 func (t *Table) aim(_ *turn, a aimArgs) (string, error) {
@@ -145,6 +160,19 @@ func (t *Table) oriented(ids ...string) error {
 		return nil
 	}
 	return seat.Refuse("%s\nThen do this again.", strings.Join(missing, "\n"))
+}
+
+// unopened is whether a scene has begun and nobody has been told how it opens.
+func (t *Table) unopened() bool {
+	for _, e := range slices.Backward(t.Log.Events()) {
+		switch e.Kind {
+		case game.Narration:
+			return false
+		case game.Beat:
+			return true
+		}
+	}
+	return false
 }
 
 func (t *Table) aimless(ids []string) string {

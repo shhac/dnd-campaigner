@@ -46,7 +46,7 @@ func TestAConversationLetsTheOthersIn(t *testing.T) {
 		order, told := chatter(t, whisper, []string{"Drakkenne", "Verdakho"}, nothing)
 		want := []string{
 			game.GM, "Drakkenne", "Lasinne", "Drakkenne", "Lasinne", "Ossara", // four turns of talk, and then whoever has been silent
-			game.GM, "Drakkenne", "Verdakho", "Lasinne", "Drakkenne", "Lasinne", game.GM, // only one cuts in, so the replies aren't broken up again
+			game.GM, "Drakkenne", "Lasinne", "Verdakho", "Drakkenne", "Lasinne", game.GM, // a reply comes first, and only one cuts in, so they aren't broken up again
 		}
 		if len(order) < len(want) || !slices.Equal(order[:len(want)], want) {
 			t.Fatalf("whispering %v: %v", whisper, order)
@@ -54,8 +54,8 @@ func TestAConversationLetsTheOthersIn(t *testing.T) {
 		if !strings.Contains(told[5], "cut in") || strings.Contains(told[5], "And you, Lasinne") != !whisper {
 			t.Errorf("whispering %v: Ossara was told %q", whisper, told[5])
 		}
-		if strings.Contains(told[8], "cut in") {
-			t.Errorf("Verdakho was handed the turn, so shouldn't have been offered one: %q", told[8])
+		if strings.Contains(told[9], "cut in") {
+			t.Errorf("Verdakho was handed the turn, so shouldn't have been offered one: %q", told[9])
 		}
 		if !strings.Contains(told[6], "is waiting on: Drakkenne.") || !strings.Contains(told[6], "after whoever you hand over to: Verdakho.") {
 			t.Errorf("the GM was told %q", told[6])
@@ -221,6 +221,45 @@ func TestNobodyGoesTwiceWhileAnAttemptIsUnsettled(t *testing.T) {
 	play(t, ember(t, openLog(t), 1, fake))
 	if want := []string{game.GM, "Drakkenne", "Lasinne", game.GM}; !slices.Equal(order, want) {
 		t.Errorf("%v", order)
+	}
+}
+
+func TestSomebodySpokenToGetsTheChanceToAnswer(t *testing.T) {
+	var answers []string
+	fake := newFake(t, func(who string, turn int, told string, use call) error {
+		switch {
+		case closing(told):
+		case who == "Currodze":
+			use("say", m{"text": "Where's your cap, Ossara?"})
+		case who == game.GM && turn == 1:
+			use("enter", m{"who": "Currodze", "as": "the hatter", "known_for": "a hatter", "here_because": "looking for a cap"})
+			use("describe", m{"place": game.OpeningPlace, "what": "A square."})
+			use("aim", m{"what": "Get by."})
+			use("cue", m{"who": "Currodze", "prompt": "They're bareheaded."})
+			answers = append(answers, use("cue", m{"who": "Currodze", "prompt": "And you've a present."}))
+			use("hand_over", handTo("Ossara"))
+		case who == game.GM && turn == 2:
+			answers = append(answers, use("cue", m{"who": "Currodze", "prompt": "Ask again."}))
+			answers = append(answers, use("pass_time", m{"minutes": 5}), use("pass_time", m{"minutes": 5}))
+			use("hand_over", handTo("Drakkenne"))
+		case who == game.GM:
+			answers = append(answers, use("end_beat", m{"summary": "Done.", "took": 1}))
+		case who == "Ossara":
+			use("pass", m{}) // which is an answer of a kind
+		case who == "Drakkenne":
+			use("say", m{"text": "What do you make of that, Verdakho?"})
+		default:
+			use("say", m{"text": "Nothing much."})
+		}
+		return nil
+	})
+	fake.careful = true
+	table := ember(t, openLog(t), 1, fake)
+	play(t, table)
+	for i, want := range []string{"Ossara has just been spoken to by the hatter", "Where's your cap", "Ossara has just been spoken to", "5 minutes later", "last scene"} {
+		if i >= len(answers) || !strings.Contains(answers[i], want) {
+			t.Fatalf("answer %d should say %q: %q", i, want, answers)
+		}
 	}
 }
 

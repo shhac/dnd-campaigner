@@ -165,3 +165,14 @@ func TestWhoIsWithSomebodyIsAsFarAsTheyKnow(t *testing.T) {
 		t.Errorf("Lasinne was told that Ossara had slipped away: %q", told)
 	}
 }
+
+func TestTheGMIsToldWhenNobodyCouldWalkFromAPlace(t *testing.T) {
+	table := ember(t, openLog(t), 1, newFake(t, nil))
+	s := game.State{Sights: map[string]game.Sight{"shut": {Open: "Bare stone."}, "open": {Open: "Grass.", Ways: []string{"the lane"}}}}
+	if told := table.sight(s, "shut"); !strings.Contains(told, "Nobody can walk anywhere from there") {
+		t.Error(told)
+	}
+	if told := table.sight(s, "open"); strings.Contains(told, "Nobody can walk") || !strings.Contains(told, "the lane") {
+		t.Error(told)
+	}
+}

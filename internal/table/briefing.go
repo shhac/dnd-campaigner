@@ -28,7 +28,7 @@ func (t *Table) gmBriefing(last bool) string {
 	case last:
 		lines = append(lines, "This scene has run long. Bring it to a close this turn with end_beat.")
 	case s.Beats+1 >= t.Settings.Beats:
-		lines = append(lines, "This is the last scene of the session. Build it to a resting place, or a question worth coming back for.")
+		lines = append(lines, "This is the last scene of the session. Build it to a resting place, or a question worth coming back for. Settle anybody who's elsewhere before you get there, so that nothing is told after the moment it stops on.")
 	}
 	return strings.Join(lines, "\n")
 }

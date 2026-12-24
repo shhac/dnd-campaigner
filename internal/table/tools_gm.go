@@ -298,6 +298,9 @@ func (t *Table) endBeat(now *turn, a struct {
 	if err := t.leftUnsaid(now); err != nil {
 		return "", err
 	}
+	if err := t.unheard(now, ""); err != nil {
+		return "", err
+	}
 	if a.Took < 0 || a.Took > longestScene {
 		return "", seat.Refuse("Say in took how many minutes this scene took. If a long time passes after it, use pass_time in the next one.")
 	}
@@ -305,7 +308,7 @@ func (t *Table) endBeat(now *turn, a struct {
 	if _, err := t.write(t.taking(game.Event{Kind: game.Beat, Actor: game.GM, Text: a.Summary, SeenBy: []string{game.GM}}, a.Took)); err != nil {
 		return "", err
 	}
-	t.rounds, t.view = 0, view{}
+	t.sceneOver()
 	if t.finished() {
 		return "That was the last scene of the session. End your turn here.", nil
 	}

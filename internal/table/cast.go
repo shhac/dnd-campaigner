@@ -216,6 +216,12 @@ func (t *Table) cue(ctx context.Context, a cueArgs) (string, error) {
 		if err := t.oriented(id); err != nil {
 			return "", err
 		}
+		if err := t.unheard(now, id); err != nil {
+			return "", err
+		}
+		if t.unopened() {
+			return "", seat.Refuse("This scene hasn't opened yet. Use narrate first, so that whoever is watching knows where this is and what's going on.")
+		}
 		now.cues++
 		now.nested.Add(1)
 		gm = now

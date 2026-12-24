@@ -27,7 +27,8 @@ type script func(who string, turn int, told string, use call) error
 type fakeOpener struct {
 	t    *testing.T
 	play script
-	// careful is a GM that is left to describe places without help.
+	// careful is a GM that is left to describe places without help, and to insist
+	// when it's asked to let somebody answer.
 	careful bool
 
 	mu     sync.Mutex
@@ -87,7 +88,7 @@ func (s *fakeSeat) Turn(ctx context.Context, text string) (string, error) {
 	s.f.turns[s.who]++
 	return "", s.f.play(s.who, s.f.turns[s.who], text, func(name string, arguments any) string {
 		answer := s.use(ctx, name, arguments)
-		if s.f.careful || !s.orient(ctx, answer) {
+		if s.f.careful || (!s.orient(ctx, answer) && !strings.Contains(answer, "chance to answer")) {
 			return answer
 		}
 		return s.use(ctx, name, arguments)

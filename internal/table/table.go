@@ -84,8 +84,11 @@ type Table struct {
 	// questions are what the GM has asked in handing over, until each one's turn
 	// comes. The GM's next turn does away with any that never did.
 	questions map[string]handOverTurn
-	view      view
-	held      held
+	// spokenTo is who last said something to each person who hasn't had a turn
+	// since.
+	spokenTo map[string]string
+	view     view
+	held     held
 	// silent counts the turns others have had since each character's last.
 	silent map[string]int
 
@@ -113,7 +116,7 @@ func New(c Config) *Table {
 	if c.Asking == nil {
 		c.Asking = func(string, bool) {}
 	}
-	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, silent: map[string]int{}, questions: map[string]handOverTurn{}, unseen: map[string]stealth{}, portraits: newPortraits(), played: newPlayed()}
+	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, silent: map[string]int{}, questions: map[string]handOverTurn{}, spokenTo: map[string]string{}, unseen: map[string]stealth{}, portraits: newPortraits(), played: newPlayed()}
 }
 
 // Play runs the session until it ends or ctx is cancelled. A cancelled session
@@ -229,7 +232,7 @@ func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
 // closeScene ends a scene that has run its length. The last one of a session
 // gets a final word from the GM, so it doesn't stop mid-breath.
 func (t *Table) closeScene(ctx context.Context) error {
-	defer func() { t.rounds, t.view = 0, view{} }()
+	defer t.sceneOver()
 	if t.state().Beats+1 >= t.Settings.Beats {
 		if _, err := t.next(ctx, &turn{who: game.GM}, lastWord, ""); err != nil {
 			return err
@@ -240,6 +243,12 @@ func (t *Table) closeScene(ctx context.Context) error {
 	}
 	_, err := t.write(game.Event{Kind: game.Beat, Actor: game.GM, Text: "The scene ran its length.", SeenBy: []string{game.GM}})
 	return err
+}
+
+// sceneOver starts afresh whatever is counted scene by scene.
+func (t *Table) sceneOver() {
+	t.rounds, t.view = 0, view{}
+	clear(t.spokenTo)
 }
 
 func (t *Table) quietest() []string {

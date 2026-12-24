@@ -120,6 +120,8 @@ func (t *Table) sight(s game.State, place string) string {
 	told := " What's there: " + sight.Open
 	if len(sight.Ways) > 0 {
 		told += " People can walk to: " + strings.Join(sight.Ways, "; ") + "."
+	} else {
+		told += " Nobody can walk anywhere from there by themselves. If somewhere's close by, describe it again as it is, with ways."
 	}
 	if len(sight.Earshot) > 0 {
 		told += " A shout is heard at: " + strings.Join(sight.Earshot, "; ") + "."

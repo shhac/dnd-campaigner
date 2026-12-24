@@ -29,6 +29,7 @@ type turn struct {
 	vetted    int      // how often what they were about to tell was stopped
 	stopped   []string // and what it was, which goes through a second time
 	reminded  bool     // that something should have been said by now
+	hasty     bool     // they've been told that somebody hasn't had the chance to answer
 	failure   error    // a fault of the table's own, such as a full disk
 
 	over   bool            // the model has finished, so a late call is refused
@@ -68,6 +69,8 @@ func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*tur
 		return now, err
 	}
 	t.begins(now.who)
+	delete(t.spokenTo, now.who)
+	before := len(t.Log.Events())
 	if t.seated(now.who) {
 		t.Status("It's up to whoever is playing " + t.name(now.who))
 	} else {
@@ -83,6 +86,9 @@ func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*tur
 	}
 	if now.who == game.GM || now.closing {
 		return now, nil
+	}
+	for _, id := range t.addressed(t.Log.Events()[before:]) {
+		t.spokenTo[id] = now.who
 	}
 	return now, t.wearsOff(now.who)
 }

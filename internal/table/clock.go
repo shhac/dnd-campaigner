@@ -103,7 +103,7 @@ func (t *Table) passed(before int) string {
 	return told
 }
 
-func (t *Table) passTime(_ *turn, a timeArgs) (string, error) {
+func (t *Table) passTime(now *turn, a timeArgs) (string, error) {
 	s := t.state()
 	if s.Past == game.Telling {
 		return "", movesByItself
@@ -112,6 +112,9 @@ func (t *Table) passTime(_ *turn, a timeArgs) (string, error) {
 		return "", err
 	}
 	if err := t.nobodyDying(s.Present()); err != nil {
+		return "", err
+	}
+	if err := t.unheard(now, ""); err != nil {
 		return "", err
 	}
 	minutes := a.Minutes
