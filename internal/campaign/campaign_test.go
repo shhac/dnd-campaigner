@@ -35,6 +35,9 @@ func TestEveryRealCampaignIsPlayable(t *testing.T) {
 			t.Errorf("%s:\n  %s", c.ID, strings.Join(problems, "\n  "))
 		}
 		characters += len(c.Party)
+		if _, err := os.Stat(filepath.Join("../../campaigns", c.ID, "art", "style.txt")); err != nil {
+			t.Errorf("nobody made up during play can be drawn: %v", err)
+		}
 	}
 	if characters != 36 {
 		t.Errorf("found %d characters, want 36", characters)
