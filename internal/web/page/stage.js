@@ -1,7 +1,7 @@
 // The people, and what they say and do.
 import { $, el, draw } from './dom.js'
 import { icon } from './icons.js'
-import { now, world, current, colour, moodOf, kind, isPlate, parts, range, words, route, thinker, answered } from './reading.js'
+import { now, world, current, colour, moodOf, kind, isPlate, parts, range, words, route, thinker, answered, introduced } from './reading.js'
 
 // Whoever has no picture is a plain shape with their initial.
 const shapes = [
@@ -120,8 +120,9 @@ function bubble(l) {
   if (isPlate(l)) return el('div', { className: 'body' }, caption(l), because(l))
   const last = parts(l).length - 1, { quoted } = kind(l)
   if (l.sung) return song(l)
-  const to = answered(l)
-  return el('div', { className: 'body' }, to ? reminder(to) : '', quoted && now.part === 0 ? '“' : '', ...words(l, ...range(l)), quoted && now.part === last ? '”' : '')
+  const to = answered(l), who = introduced(l)
+  const first = who ? el('div', { className: 'reminder', css: { '--w': colour(l.from) } }, el('span', {}, who)) : to ? reminder(to) : ''
+  return el('div', { className: 'body' }, first, quoted && now.part === 0 ? '“' : '', ...words(l, ...range(l)), quoted && now.part === last ? '”' : '')
 }
 
 // settle puts the same bubble right again when the people under it have moved.

@@ -49,6 +49,7 @@ type (
 	arriveArgs struct {
 		Who   string `json:"who"`
 		Place string `json:"place"`
+		introArgs
 	}
 	readArgs struct {
 		File string `json:"file"`
@@ -66,7 +67,7 @@ type (
 func (t *Table) gmTools() []seat.Tool {
 	to := seat.List("to", "Who perceives this: names, or \"everyone\". If it's said quietly, or only some are close enough or sharp enough to catch it, name them.")
 	seenBy := seat.Maybe(seat.List("seen_by", "Other party members who would see the roll. The one rolling always does."))
-	return append(slices.Concat(t.castGMTools(), []seat.Tool{t.describeTool(), t.foundOutTool()}, t.sceneryTools(), t.dressingTools(), t.healthTools(), t.countingTools(), t.belongingTools(), t.clockTools()),
+	return append(slices.Concat(t.castGMTools(), []seat.Tool{t.describeTool(), t.foundOutTool()}, t.footingTools(), t.sceneryTools(), t.dressingTools(), t.healthTools(), t.countingTools(), t.belongingTools(), t.clockTools()),
 		seat.NewTool("narrate", "Describe what the party perceives. People speak for themselves, so don't write their words here: cue them.",
 			seat.Object(seat.Text("text", "Prose for the players. No DCs, no numbers, nothing they couldn't perceive."), to),
 			gmTool(t, func(_ *turn, a narrateArgs) (string, error) {
@@ -94,7 +95,7 @@ func (t *Table) gmTools() []seat.Tool {
 			seat.Object(seat.List("who", "Everyone who moves, in the party or brought in with enter."), seat.Text("place", "A short name for where they are now. Use the same name to bring people together.")),
 			gmTool(t, t.move)),
 		seat.NewTool("arrive", "Bring someone into the party who hasn't been in the game yet. You'll be given their sheet.",
-			seat.Object(seat.Text("who", "Their name."), seat.Text("place", "Where they are.")),
+			seat.Object(append([]seat.Field{seat.Text("who", "Their name."), seat.Text("place", "Where they are.")}, introFields()...)...),
 			gmTool(t, t.arrive)),
 		seat.NewTool("read", "Open one of the campaign's files.",
 			seat.Object(seat.Text("file", "A path from the list you were given.")),
@@ -260,9 +261,15 @@ func (t *Table) arrive(_ *turn, a arriveArgs) (string, error) {
 	if !ok || slices.Contains(s.Present(), c.ID) || strings.TrimSpace(a.Place) == "" {
 		return "", seat.Refuse("Name a party member who isn't in the game yet, and a place.")
 	}
+	if err := t.introducible(c.ID, c.Name, a.introArgs); err != nil {
+		return "", err
+	}
 	a.Place = t.samePlace(a.Place)
 	seenBy := withGM(with(c.ID, perceiving(s, s.At(a.Place), c.ID, game.Blinded)))
 	if _, err := t.Log.Record(game.Event{Kind: game.Arrival, Actor: game.GM, Who: []string{c.ID}, Place: a.Place, SeenBy: seenBy}); err != nil {
+		return "", err
+	}
+	if err := t.introduced(c.ID, a.introArgs, t.state().Beside(c.ID)); err != nil {
 		return "", err
 	}
 	var sheets []string
@@ -341,7 +348,7 @@ func (t *Table) handOver(now *turn, a handOverArgs) (string, error) {
 		}
 		t.turnTo(ids[0])
 	}
-	if err := t.described(ids...); err != nil {
+	if err := t.oriented(ids...); err != nil {
 		return "", err
 	}
 	for i, id := range ids {

@@ -49,6 +49,7 @@ func (t *Table) standing(s game.State) []string {
 			lines = append(lines, fmt.Sprintf("The party has heard the name %s. If they'd know by now that it's %q, use enter again with the name in as.", role.Name, role.Called))
 		}
 	}
+	lines = append(lines, t.aims(s)...)
 	lines = append(lines, t.hour(s)...)
 	lines = append(lines, t.ailments(s)...)
 	lines = append(lines, t.shortages(s)...)
@@ -104,5 +105,5 @@ func (t *Table) asks(id string) (ask, reminder string) {
 
 // reminders are what somebody is told as their turn starts, whatever has happened.
 func (t *Table) reminders(id string) string {
-	return t.surroundings(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id) + t.secretive(id)
+	return t.surroundings(id) + t.bearings(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id) + t.secretive(id)
 }

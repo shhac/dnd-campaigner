@@ -56,8 +56,8 @@ func (t *Table) describe(_ *turn, a describeArgs) (string, error) {
 	return t.record(e, "Only "+strings.Join(t.names(ids), ", ")+" will know.")
 }
 
-// described refuses to give people a turn somewhere that nobody has described.
-func (t *Table) described(ids ...string) error {
+// blank says which places these people are in that nobody has described.
+func (t *Table) blank(ids []string) string {
 	s := t.state()
 	var blank []string
 	for _, id := range ids {
@@ -67,9 +67,9 @@ func (t *Table) described(ids ...string) error {
 		}
 	}
 	if len(blank) == 0 {
-		return nil
+		return ""
 	}
-	return seat.Refuse("Nobody has been told what it's like at %s, so each of them would picture it differently. Use describe first, then do this again.", strings.Join(blank, " or "))
+	return fmt.Sprintf("Nobody has been told what it's like at %s, so each of them would picture it differently. Use describe.", strings.Join(blank, " or "))
 }
 
 // surroundings is where somebody is, as their turn starts.

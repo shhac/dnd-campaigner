@@ -170,3 +170,42 @@ func (v *view) keepTime() {
 		}
 	}
 }
+
+// keepAims puts on the stage what those in it are trying to do. A character
+// knows only their own.
+func (v *view) keepAims() {
+	here := []string{v.As}
+	if v.Everyone() {
+		here = v.state.At(v.stage.Place)
+	}
+	var aims []string
+	sharing := map[string][]string{}
+	for _, id := range here {
+		what := v.learnt.Aims[id].What
+		if what == "" {
+			continue
+		}
+		if sharing[what] == nil {
+			aims = append(aims, what)
+		}
+		sharing[what] = append(sharing[what], id)
+	}
+	aims = slices.DeleteFunc(aims, func(what string) bool { return v.Everyone() && !v.open(sharing[what], here) })
+	v.stage.Aims = nil
+	for _, what := range aims {
+		who := v.names(sharing[what])
+		if len(sharing[what]) == len(here) {
+			who = ""
+		}
+		v.stage.Aims = append(v.stage.Aims, Aim{who, what})
+	}
+}
+
+// open is whether an aim can be shown to somebody watching everyone who hasn't
+// asked for secrets. One that a person doesn't share with the party around them
+// may rest on something they're keeping quiet.
+func (v *view) open(sharing, beside []string) bool {
+	return v.Secrets() || len(sharing) > 1 || !slices.ContainsFunc(beside, func(id string) bool {
+		return v.campaign.InParty(id) && !slices.Contains(sharing, id)
+	})
+}

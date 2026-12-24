@@ -28,6 +28,7 @@ func TestNobodyHasATurnSomewhereThatIsntDescribed(t *testing.T) {
 			return nil
 		}
 		use("move", m{"who": []string{"Ossara"}, "place": "the loft"})
+		use("aim", m{"what": "Find the thief."})
 		both := handTo("Drakkenne", "Ossara")
 		answers = append(answers, use("hand_over", both))
 		use("describe", m{"place": game.OpeningPlace, "what": "A square with a well."})

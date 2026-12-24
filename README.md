@@ -86,9 +86,11 @@ Some things run out: spell slots, powers that need a rest, a healer's kit. When 
 
 The table also keeps everybody's money, and remembers who has anything worth remembering. **Give** hands something over, pays for it or leaves it behind, and you can do that unnoticed. The Game Master says when you find, buy or lose something. Whoever is robbed without noticing goes on thinking they have it, until they reach for it. Your sheet shows what you have under **Belongings**.
 
-The table keeps the time of day too. The hour is beside the name of the place, and touching it shows what the place is like and what you know to be coming, and by when. Scenes, journeys and rests move the clock on, the Game Master is told when something falls due, and nobody can sleep a night through twice in one day.
+The table keeps the time of day too. The hour is beside the name of the place, and touching it shows what you're trying to do, what the place is like and what you know to be coming, and by when. Scenes, journeys and rests move the clock on, the Game Master is told when something falls due, and nobody can sleep a night through twice in one day.
 
 It keeps what each place is like as well. Nobody has a turn somewhere until the Game Master has described it, and everyone there is told the same, whoever comes later included. What only some of them know about a place, such as a loose board, is told to them alone.
+
+And it sees that nobody loses the thread. Nobody has a turn beside someone until they've been told who that is and why they're there, as far as anyone can tell, which is shown with the first thing that person says or does, and again when you press them. In every scene the Game Master also has to say what the party is trying to do and what's lost if they don't. That comes up when it changes, and the name of the place shows it at any time, with how things stood when the story began if you're watching everyone. Your character is told only their own.
 
 If your character has a condition, you can try to make use of it, and the Game Master says whether that's allowed.
 

@@ -60,41 +60,43 @@ func Unquoted(text string) string { return strings.Trim(text, "“”\"") }
 type Kind string
 
 const (
-	Narration Kind = "narration" // the GM describes something
-	Speech    Kind = "speech"
-	Action    Kind = "action"
-	Attempt   Kind = "attempt" // an action whose outcome the GM must settle
-	Roll      Kind = "roll"
-	Ruling    Kind = "ruling"  // why a roll was made, its DC and how it went
-	Prompt    Kind = "prompt"  // the GM asking one character what they do
-	Inner     Kind = "inner"   // a private roll, or a choice to tell a secret and why
-	Journal   Kind = "journal" // a character's private record
-	Note      Kind = "note"    // the GM's private record
-	Move      Kind = "move"
-	Arrival   Kind = "arrival"
-	Beat      Kind = "beat"      // the GM closed a scene
-	Session   Kind = "session"   // a session opened or closed
-	Enter     Kind = "enter"     // the GM gave someone outside the party a player, or told them more
-	Exit      Kind = "exit"      // that player isn't needed any more
-	Setting   Kind = "setting"   // the GM chose how a place looks
-	Described Kind = "described" // what a place is like, or what only those in Who know about it
-	Kept      Kind = "kept"      // somebody has a secret that isn't on their sheet
-	Learnt    Kind = "learnt"    // people found out somebody's secret without being told
-	Nudge     Kind = "nudge"     // the owner telling one character's model which way to lean
-	Dress     Kind = "dress"     // someone changed their clothes
-	Face      Kind = "face"      // someone outside the party has been drawn since they came in
-	Prologue  Kind = "prologue"  // a scene from before the opening began or ended
-	Part      Kind = "part"      // a part of it is done
-	Hurt      Kind = "hurt"      // the actor lost or regained hit points
-	Dying     Kind = "dying"     // how the actor is faring with none left
-	Afflict   Kind = "condition" // the actor has a condition, or no longer does
-	Tally     Kind = "tally"     // the actor used up something that's counted, or got it back
-	Sorted    Kind = "sorted"    // what some names are the names of, which only changes how they look
-	Time      Kind = "time"      // the clock moves on
-	Due       Kind = "due"       // something will happen by a time, or is dealt with
-	Hand      Kind = "hand"      // a thing or some money changed hands
-	Rest      Kind = "rest"      // people had a rest
-	Tick      Kind = "tick"      // one of the actor's turns has gone, for conditions that are counted
+	Narration  Kind = "narration" // the GM describes something
+	Speech     Kind = "speech"
+	Action     Kind = "action"
+	Attempt    Kind = "attempt" // an action whose outcome the GM must settle
+	Roll       Kind = "roll"
+	Ruling     Kind = "ruling"  // why a roll was made, its DC and how it went
+	Prompt     Kind = "prompt"  // the GM asking one character what they do
+	Inner      Kind = "inner"   // a private roll, or a choice to tell a secret and why
+	Journal    Kind = "journal" // a character's private record
+	Note       Kind = "note"    // the GM's private record
+	Move       Kind = "move"
+	Arrival    Kind = "arrival"
+	Beat       Kind = "beat"       // the GM closed a scene
+	Session    Kind = "session"    // a session opened or closed
+	Enter      Kind = "enter"      // the GM gave someone outside the party a player, or told them more
+	Exit       Kind = "exit"       // that player isn't needed any more
+	Setting    Kind = "setting"    // the GM chose how a place looks
+	Described  Kind = "described"  // what a place is like, or what only those in Who know about it
+	Introduced Kind = "introduced" // who somebody is, and why they're here
+	Aimed      Kind = "aim"        // what some of the party are trying to do
+	Kept       Kind = "kept"       // somebody has a secret that isn't on their sheet
+	Learnt     Kind = "learnt"     // people found out somebody's secret without being told
+	Nudge      Kind = "nudge"      // the owner telling one character's model which way to lean
+	Dress      Kind = "dress"      // someone changed their clothes
+	Face       Kind = "face"       // someone outside the party has been drawn since they came in
+	Prologue   Kind = "prologue"   // a scene from before the opening began or ended
+	Part       Kind = "part"       // a part of it is done
+	Hurt       Kind = "hurt"       // the actor lost or regained hit points
+	Dying      Kind = "dying"      // how the actor is faring with none left
+	Afflict    Kind = "condition"  // the actor has a condition, or no longer does
+	Tally      Kind = "tally"      // the actor used up something that's counted, or got it back
+	Sorted     Kind = "sorted"     // what some names are the names of, which only changes how they look
+	Time       Kind = "time"       // the clock moves on
+	Due        Kind = "due"        // something will happen by a time, or is dealt with
+	Hand       Kind = "hand"       // a thing or some money changed hands
+	Rest       Kind = "rest"       // people had a rest
+	Tick       Kind = "tick"       // one of the actor's turns has gone, for conditions that are counted
 )
 
 // Event is one thing that happened. SeenBy lists everyone who knows of it, the
@@ -119,6 +121,7 @@ type Event struct {
 	Untold    bool         `json:"untold,omitempty"` // it had to reach something, but knowing what would give something away
 	Skill     string       `json:"skill,omitempty"`  // for an attempt: what it is tried with
 	Who       []string     `json:"who,omitempty"`    // for a move, an arrival, an entrance, an exit, a change of clothes, a rest, a session or a prologue
+	Here      string       `json:"here,omitempty"`   // for an introduction: why they're here
 	Place     string       `json:"place,omitempty"`  // for a move, an arrival, an entrance or a prologue
 	Name      string       `json:"name,omitempty"`   // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
 	Settle    int          `json:"settle,omitempty"` // for a ruling: the attempt it answers

@@ -39,6 +39,7 @@ const kinds = {
   rest: { plate: true },
   hand: { plate: true },
   time: { plate: true },
+  aim: { room: 300, boxed: true },
 }
 export const kind = l => kinds[l.kind] || {}
 // A plate is a caption with nobody's words on it.
@@ -56,7 +57,7 @@ export const playing = () => !!now.game?.as && !!now.live.played?.includes(now.g
 
 let known
 export function forget() {
-  known = { upTo: 0, people: new Map(), moods: new Map(), stage: { place: '', people: [] }, order: [] }
+  known = { upTo: 0, people: new Map(), moods: new Map(), stage: { place: '', people: [] }, order: [], told: new Map(), fresh: new Set() }
 }
 forget()
 
@@ -72,6 +73,7 @@ export function world() {
       known.stage = l.stage
       known.order = [...known.order.filter(id => here.includes(id)), ...here.filter(id => !known.order.includes(id))]
     }
+    introduce(l)
     if (l.quiet && l.aimed?.length) known.order = beside(known.order, l.from, l.aimed[0])
     if (['speech', 'action', 'attempt'].includes(l.kind)) known.moods.set(l.from, l.mood)
     if (l.kind === 'hurt') known.moods.set(l.from, l.good ? 'neutral' : 'hurt')
@@ -79,6 +81,18 @@ export function world() {
   }
   return known
 }
+
+// introduce notes the first thing somebody says or does after the page is told who
+// they are or why they've come, which is when to say so.
+function introduce({ n, from, kind }) {
+  const p = known.people.get(from), who = p && about(p)
+  if (!who || !['speech', 'action', 'attempt'].includes(kind) || known.told.get(from) === who) return
+  known.told.set(from, who)
+  known.fresh.add(n)
+}
+export const about = p => [p.known, p.here].filter(Boolean).map(s => s[0].toUpperCase() + s.slice(1).replace(/\.$/, '') + '.').join(' ')
+// introduced is who somebody is, while they need introducing.
+export const introduced = l => (now.part === 0 && world().fresh.has(l.n) ? about(world().people.get(l.from)) : '')
 
 // drawn is somebody with their picture, even if they weren't drawn until later:
 // a reader is often behind, and it's ready by the time they get there.
@@ -170,7 +184,7 @@ export function range(l) {
 }
 export const lastPart = l => parts(l).length - 1
 export const answered = l => (now.part === 0 && l.answers) || null
-export const wordsShown = l => (plain(l).slice(...range(l)) + ' ' + (answered(l)?.text || '')).trim().split(/\s+/).length
+export const wordsShown = l => (plain(l).slice(...range(l)) + ' ' + (introduced(l) || answered(l)?.text || '')).trim().split(/\s+/).length
 
 // Every word of a song rises and falls, one after another.
 const sway = text => text.split(/(\s+)/).filter(Boolean).map(w => (w.trim() ? el('span', { className: 'sway' }, w) : w))

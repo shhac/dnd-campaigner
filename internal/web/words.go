@@ -31,6 +31,12 @@ func (v *view) word(e game.Event, line *Line) {
 		line.caption(v.crowd(e.Who), game.Resting(len(e.Who), e.Long))
 	case game.Session:
 		line.caption("", map[bool]string{false: "The session begins", true: "The session ends"}[e.Closed])
+	case game.Aimed:
+		line.caption("", "")
+		if v.Everyone() && len(e.Who) < len(v.state.Present()) {
+			line.How = v.names(e.Who)
+		}
+		line.FromName, line.Text = "What now", v.spans(e.Text)
 	case game.Hurt, game.Dying, game.Afflict:
 		v.bodily(e, line)
 	case game.Beat:

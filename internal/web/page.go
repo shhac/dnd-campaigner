@@ -61,11 +61,12 @@ func (p *page) around() []string {
 	return p.view.around()
 }
 
-// past is how much of the prologue this page has been told of.
-func (p *page) past() game.Past {
+// past is how much of the prologue this page has been told of, and whether the
+// story itself has begun.
+func (p *page) past() (game.Past, bool) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	return p.view.state.Past
+	return p.view.state.Past, p.view.state.Begun && p.view.state.Past != game.Telling
 }
 
 func (p *page) thinker(id string) string {

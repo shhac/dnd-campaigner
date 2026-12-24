@@ -76,6 +76,14 @@ type Stage struct {
 	// Hour is the time, and Coming what this viewer knows to be due.
 	Hour   string   `json:"hour,omitempty"`
 	Coming []Coming `json:"coming,omitempty"`
+	// Aims are what the party here are trying to do, as far as this viewer knows.
+	Aims []Aim `json:"aims,omitempty"`
+}
+
+// Aim is what some people are trying to do. Who is empty if that's everyone.
+type Aim struct {
+	Who  string `json:"who,omitempty"`
+	What string `json:"what"`
 }
 
 // Coming is something to be done, or that will happen, by a time.
@@ -95,7 +103,10 @@ type Person struct {
 	Colour string `json:"colour"`
 	Looks  string `json:"looks,omitempty"`
 	// Line says who they are, for somebody choosing whom to play.
-	Line    string   `json:"line,omitempty"`
+	Line string `json:"line,omitempty"`
+	// Known is who they are to this viewer, and Here why they've come.
+	Known   string   `json:"known,omitempty"`
+	Here    string   `json:"here,omitempty"`
 	Numbers *Numbers `json:"numbers,omitempty"`
 	// Conditions are what this viewer knows they have.
 	Conditions []Condition `json:"conditions,omitempty"`

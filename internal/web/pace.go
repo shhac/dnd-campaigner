@@ -35,6 +35,8 @@ type live struct {
 	Eyes []Person `json:"eyes"`
 	// Past changes when the prologue ends, and with it what a player's own pages say.
 	Past game.Past `json:"past"`
+	// Begun is whether the story has opened, when how things stood can be told.
+	Begun bool `json:"begun"`
 	// Played are the characters that people are playing, and Yours is what the
 	// one this page looks through has to do now: a turn, or their journal.
 	Played []string `json:"played,omitempty"`

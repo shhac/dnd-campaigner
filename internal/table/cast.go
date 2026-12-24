@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"context"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -27,6 +28,7 @@ type (
 		As    string `json:"as"`
 		Brief string `json:"brief"`
 		Place string `json:"place"`
+		introArgs
 		looksArgs
 	}
 	cueArgs struct {
@@ -49,7 +51,7 @@ func (t *Table) castGMTools() []seat.Tool {
 	}
 	return []seat.Tool{
 		seat.NewTool("enter", "Bring someone outside the party into play, with a player of their own who speaks and acts for them. Use it again to tell them more, or when the party learns what to call them.",
-			seat.Object(append(whom, t.looksFields()...)...),
+			seat.Object(slices.Concat(whom, introFields(), t.looksFields())...),
 			gmTool(t, t.enter)),
 		seat.NewTool("cue", "Give someone you've brought in a moment to speak or act, and hear what they do. They've seen and heard what happened around them.",
 			seat.Object(
@@ -80,6 +82,9 @@ func (t *Table) enter(_ *turn, a enterArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	if err := t.introducible(n.id, n.as, a.introArgs); err != nil {
+		return "", err
+	}
 	looks, err := t.appearance(n.id, n.name, a.looksArgs, !n.returning && len(n.pages) == 0)
 	if err != nil {
 		return "", err
@@ -88,6 +93,9 @@ func (t *Table) enter(_ *turn, a enterArgs) (string, error) {
 		n.brief = strings.TrimSpace(n.brief + "\n\nHow you look: " + looks.self + ".")
 	}
 	if _, err := t.Log.Record(game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{n.id}, Name: n.name, Voice: n.as, Place: place, Look: looks.look, Text: n.brief, SeenBy: []string{game.GM, n.id}}); err != nil {
+		return "", err
+	}
+	if err := t.introduced(n.id, a.introArgs, t.state().Beside(n.id)); err != nil {
 		return "", err
 	}
 	if looks.draw {
@@ -201,7 +209,7 @@ func (t *Table) cue(ctx context.Context, a cueArgs) (string, error) {
 		if t.state().Helpless(id) {
 			return "", seat.Refuse("%s can't do anything just now.", t.name(id))
 		}
-		if err := t.described(id); err != nil {
+		if err := t.oriented(id); err != nil {
 			return "", err
 		}
 		now.cues++

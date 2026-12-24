@@ -266,7 +266,10 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("narrate", m{"text": say("noticed", "GO"), "to": []string{"Ossara"}})
 			use("narrate", m{"text": say("unaddressed", "")})
 			use("cue", m{"who": "Currodze", "prompt": say("too-soon", "")})
-			use("enter", m{"who": "Currodze", "as": "the woman at the crates", "brief": say("brief-c", "GC")})
+			use("enter", m{"who": "Currodze", "as": "the woman at the crates", "brief": say("brief-c", "GC"), "known_for": "<<woman-known=GVDLO>>", "here_because": "<<woman-here=GVDLO>>"})
+			use("introduce", m{"who": "the woman at the crates", "known_for": "<<woman-more=GO>>", "to": []string{"Ossara"}})
+			use("aim", m{"what": "<<aim-all=GVDLO>>"})
+			use("aim", m{"what": "<<aim-d=GD>>", "who": []string{"Drakkenne"}})
 			use("cue", m{"who": "Currodze", "prompt": say("cue-c", "GC")})
 			use("narrate", m{"text": say("with-c", everyone), "to": all})
 			use("narrate", m{"text": say("only-c", "GC"), "to": []string{"the woman at the crates"}})
@@ -286,6 +289,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("narrate", m{"text": say("nowhere", ""), "to": all})
 			use("narrate", m{"text": say("above", above), "to": []string{"Verdakho"}})
 			use("enter", m{"who": "Mardvex", "as": "the watchman", "place": "<<tower=GVTM>>", "brief": say("brief-m", "GM"),
+				"known_for": "<<watchman-known=GV>>", "here_because": "<<watchman-here=GV>>",
 				"looks": m{"people": "human", "sex": "man", "age": "old", "build": "bent", "hair": "none", "skin": "grey", "clothes": say("look-m", "GVTM")}})
 			above = "GVM"
 			use("dress", m{"who": []string{"Verdakho"}, "outfit": "garb-secret"})
@@ -308,10 +312,13 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("condition", m{"who": "Drakkenne", "condition": say("marked", "G"), "notes": say("marked-notes", "G"), "unaware": true})
 			use("condition", m{"who": "Drakkenne", "condition": say("lit", below), "notes": say("lit-notes", "GD"), "to": []string{"Lasinne", "Ossara", "Currodze"}})
 			use("end_beat", m{"summary": say("summary", "G")})
+			use("aim", m{"what": "<<aim-above=GV>>", "who": []string{"Verdakho"}})
+			use("aim", m{"what": "<<aim-below=GDLO>>", "who": []string{"Drakkenne", "Lasinne", "Ossara"}})
 			use("hand_over", handTo("Verdakho", "Drakkenne", "Lasinne", "Ossara"))
 		case 3, 4:
 			if turn == 3 {
 				use("arrive", m{"who": "Tsveri", "place": "<<TOWER=GVTM>>"})
+				use("aim", m{"what": "<<aim-t=GT>>", "who": []string{"Tsveri"}})
 				above = "GVTM"
 			}
 			for range 2 { // it may be too soon to cut away, and then it takes asking twice
@@ -350,7 +357,23 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 
 func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 	const everyone = everyoneHere
-	_, fake := plantedGame(t)
+	shown, fake := plantedGame(t)
+	for _, e := range shown.Events() {
+		if e.Kind != game.Introduced && e.Kind != game.Aimed {
+			continue
+		}
+		for _, found := range marker.FindAllStringSubmatch(e.Text+e.Here, -1) {
+			for _, id := range e.SeenBy {
+				who := id
+				if c, ok := shown.Campaign.Character(id); ok {
+					who, _, _ = strings.Cut(c.Name, " ")
+				}
+				if !allowed(who, found[1]) {
+					t.Errorf("%s is down as knowing %s", who, found[1])
+				}
+			}
+		}
+	}
 	seen := map[string]bool{}
 	for who, given := range fake.given {
 		for _, found := range marker.FindAllStringSubmatch(given.String(), -1) {
@@ -362,7 +385,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 	}
 	// A test that withheld everything would pass the check above.
 	for _, want := range []string{
-		"Ossara file:party/ossara/sheet.md", "Ossara file:common/world.md", "Ossara file:party/opening.md", "Currodze file:common/world.md", "Ossara file:party/lasinne/appearance.md",
+		"Lasinne woman-here=GVDLO", "Ossara woman-more=GO", "Verdakho aim-all=GVDLO", "Tsveri aim-t=GT", "Ossara aim-below=GDLO", "Ossara file:party/ossara/sheet.md", "Ossara file:common/world.md", "Ossara file:party/opening.md", "Currodze file:common/world.md", "Ossara file:party/lasinne/appearance.md",
 		"Tsveri file:party/verdakho/appearance.md", "Verdakho file:party/tsveri/appearance.md",
 		"gm file:party/tsveri/gm.md", "gm file:gm/npcs/ayantu.md", "gm file:gm/story-arcs/act-1.md",
 		"Ossara noticed1=GO", "Lasinne O-whisper1=GLO", "Verdakho V-journal1=V",

@@ -155,6 +155,10 @@ func (s *Screen) Event(e game.Event) {
 		s.block(who+s.paint(dim, " · "+how), "", "")
 	case game.Rest:
 		s.block(s.people(e.Who)+s.paint(dim, " · "+game.Resting(len(e.Who), e.Long)), "", "")
+	case game.Introduced:
+		s.block(s.people(e.Who)+s.paint(dim, " · "+strings.Trim(e.Text+", "+e.Here, ", ")), "", "")
+	case game.Aimed:
+		s.block(s.paint(bold, "What now")+s.paint(dim, " · ")+s.people(e.Who), "", e.Text)
 	case game.Prompt:
 		s.private(s.name(game.GM)+s.arrow()+s.people(e.Who), "asks", e.Text)
 	case game.Enter:

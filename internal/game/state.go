@@ -27,6 +27,9 @@ type State struct {
 	Light    string
 	// Sights are what places are like.
 	Sights map[string]Sight
+	// About is who people are, and Aims what the party are trying to do.
+	About map[string]About
+	Aims  map[string]Aim
 	// Secrets are what people have come to keep since play began, Told who has
 	// learnt any secret, by whose it is and what
 	// it's called. Keepings are how telling one has gone for those who roll for it.
@@ -88,7 +91,7 @@ type Role struct{ Name, Called, Place string }
 
 // Begin is a game in which nothing has happened.
 func Begin() State {
-	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{}, Sights: map[string]Sight{},
+	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{}, Sights: map[string]Sight{}, About: map[string]About{}, Aims: map[string]Aim{},
 		Secrets: map[string][]Secret{}, Told: map[string]map[string][]string{}, Keepings: map[string]Keeping{},
 		Bodies: map[string]Body{}, Counts: map[string]map[string]Count{},
 		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Slept: map[string]int{}}
@@ -115,6 +118,7 @@ func (s *State) Apply(e Event) {
 		}
 		s.Sessions++
 		s.loosen()
+		s.drift()
 		s.Beats = 0
 	case Prologue:
 		s.prologue(e)
@@ -163,9 +167,14 @@ func (s *State) Apply(e Event) {
 		s.set(e)
 	case Described:
 		s.describe(e)
+	case Introduced:
+		s.introduce(e)
+	case Aimed:
+		s.aim(e)
 	case Beat:
 		s.Beats++
 		s.loosen()
+		s.drift()
 	case Speech, Action:
 		s.learn(e.Actor, e.Reveals, e.Others())
 	case Learnt:

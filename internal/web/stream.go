@@ -17,17 +17,18 @@ import (
 
 // hello is the first thing an open page is sent.
 type hello struct {
-	Run     string `json:"run"`
-	Page    string `json:"page"`
-	Title   string `json:"title"`
-	Style   Style  `json:"style"`
-	As      string `json:"as"`
-	Private bool   `json:"private"`
-	Cover   string `json:"cover"`
-	At      int    `json:"at"` // how many lines come before the one to show
-	Lines   []Line `json:"lines"`
-	Live    live   `json:"live"`
-	Self    *self  `json:"self,omitempty"` // for whoever is being looked through
+	Run     string  `json:"run"`
+	Page    string  `json:"page"`
+	Title   string  `json:"title"`
+	Style   Style   `json:"style"`
+	As      string  `json:"as"`
+	Private bool    `json:"private"`
+	Cover   string  `json:"cover"`
+	At      int     `json:"at"` // how many lines come before the one to show
+	Lines   []Line  `json:"lines"`
+	Live    live    `json:"live"`
+	Self    *self   `json:"self,omitempty"`  // for whoever is being looked through
+	Began   []sheet `json:"began,omitempty"` // how things stood as play began, for somebody watching everyone
 }
 
 // viewer is who a request looks as. Someone watching the whole table starts with
@@ -112,6 +113,12 @@ func (s *Server) greeting(p *page, moment int, lines []Line, now live) hello {
 		Cover: s.Campaign.Cover.Text, At: upTo(lines, moment), Lines: append([]Line{}, lines...), Live: now} // never null, even before anything has happened
 	if !p.view.Everyone() {
 		h.As, h.Self = s.look.handle(p.view.As), s.selfOf(p.view.As)
+		return h
+	}
+	if now.Begun {
+		for _, d := range s.Campaign.ForParty() {
+			h.Began = append(h.Began, sheet{titled(d), body(d.Text)})
+		}
 	}
 	return h
 }
@@ -181,7 +188,8 @@ func (s stream) beat() error {
 func (s *Server) seen(p *page, now live, t taking) live {
 	now.Thinking = p.thinker(now.Thinking)
 	now.Open = t.seats != nil && !now.Over
-	now.Eyes, now.Past = s.eyes(p), p.past()
+	now.Eyes = s.eyes(p)
+	now.Past, now.Begun = p.past()
 	now.Played = nil
 	for _, id := range t.sat {
 		now.Played = append(now.Played, s.look.handle(id))

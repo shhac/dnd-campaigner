@@ -87,17 +87,38 @@ func (s *fakeSeat) Turn(ctx context.Context, text string) (string, error) {
 	s.f.turns[s.who]++
 	return "", s.f.play(s.who, s.f.turns[s.who], text, func(name string, arguments any) string {
 		answer := s.use(ctx, name, arguments)
-		if s.f.careful || !strings.Contains(answer, undescribed) {
+		if s.f.careful || !s.orient(ctx, answer) {
 			return answer
-		}
-		for _, place := range quoted.FindAllStringSubmatch(answer, -1) {
-			s.use(ctx, "describe", m{"place": place[1], "what": "It's a plain sort of place."})
 		}
 		return s.use(ctx, name, arguments)
 	})
 }
 
-const undescribed = "Nobody has been told what it's like at"
+// orient does whatever a refusal says that nobody has been told, and is whether
+// there was anything.
+func (s *fakeSeat) orient(ctx context.Context, answer string) bool {
+	done := false
+	for line := range strings.Lines(answer) {
+		tool, about := "", func(string) m { return nil }
+		switch {
+		case strings.HasPrefix(line, "Nobody has been told what it's like at"):
+			tool, about = "describe", func(place string) m { return m{"place": place, "what": "It's a plain sort of place."} }
+		case strings.HasPrefix(line, "Not everybody there has been told who"):
+			tool, about = "introduce", func(who string) m { return m{"who": who, "known_for": "somebody or other"} }
+		case strings.HasPrefix(line, "Nobody has said what"):
+			s.use(ctx, "aim", m{"what": "Get through the day."})
+			done = true
+		}
+		if tool == "" {
+			continue
+		}
+		for _, name := range quoted.FindAllStringSubmatch(line, -1) {
+			s.use(ctx, tool, about(name[1]))
+		}
+		done = true
+	}
+	return done
+}
 
 var quoted = regexp.MustCompile(`"([^"]+)"`)
 

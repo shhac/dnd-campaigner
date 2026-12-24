@@ -1,0 +1,218 @@
+package table
+
+import (
+	"fmt"
+	"slices"
+	"strings"
+
+	"github.com/shhac/dnd-campaigner/internal/campaign"
+	"github.com/shhac/dnd-campaigner/internal/game"
+	"github.com/shhac/dnd-campaigner/internal/seat"
+)
+
+// This file sees that nobody is lost, the person watching least of all: who
+// somebody is and why they've turned up, and what everyone is trying to do. A GM
+// says each of these once in passing, if at all, and forgets that hours go by.
+
+const (
+	maxKnown = 80
+	maxHere  = 140
+	maxAim   = 240
+)
+
+type (
+	introArgs struct {
+		Known string `json:"known_for"`
+		Here  string `json:"here_because"`
+	}
+	introduceArgs struct {
+		Who string `json:"who"`
+		introArgs
+		To []string `json:"to"`
+	}
+	aimArgs struct {
+		What string   `json:"what"`
+		Who  []string `json:"who"`
+	}
+)
+
+func introFields() []seat.Field {
+	return []seat.Field{
+		seat.Maybe(seat.Text("known_for", "Who they are to the party, in a few words that could follow their name, such as: the yard's carter. For a stranger, only what can be seen. Leave out if nobody can see them yet, or if the party has been told and it hasn't changed.")),
+		seat.Maybe(seat.Text("here_because", "Why they're here now, in a few words, as far as the party can tell, such as: waiting to take the boiler up the hill. If the party can't tell, say so. Nothing hidden.")),
+	}
+}
+
+func (t *Table) footingTools() []seat.Tool {
+	who := seat.Text("who", "Who, by name.")
+	to := seat.Maybe(seat.List("to", "Leave out for everyone with them. Otherwise only those who know this."))
+	return []seat.Tool{
+		seat.NewTool("introduce", "Tell the party who somebody is and why they're here, in case they've forgotten or never knew. It's shown beside them. If only some of them know this person, introduce them twice, each time with to, those who know them last. Do it again when the party learns something that changes it.",
+			seat.Object(append(append([]seat.Field{who}, introFields()...), to)...), gmTool(t, t.introduce)),
+		seat.NewTool("aim", "Set down what the party is trying to do in this scene, so that nobody loses the thread. Every scene needs one before anybody has a turn. It's the situation they're in, not how to deal with it, which is up to them.",
+			seat.Object(
+				seat.Text("what", "In one plain sentence, what they're trying to do, by when if there's a time to it, and what's lost if they don't. Say it for somebody who has forgotten, using only what these people know."),
+				seat.Maybe(seat.List("who", "Leave out for the whole party. If some of them are about something else, or know something the others don't, name who this is for and do the others separately."))),
+			gmTool(t, t.aim)),
+	}
+}
+
+func (t *Table) introduce(_ *turn, a introduceArgs) (string, error) {
+	ids, err := t.people([]string{a.Who})
+	if err != nil {
+		return "", err
+	}
+	id := ids[0]
+	if strings.TrimSpace(a.Known) == "" && t.state().About[id].Known == "" {
+		return "", seat.Refuse("Say in known_for who they are.")
+	}
+	to := t.state().Beside(id)
+	if len(a.To) > 0 {
+		if to, err = t.people(a.To); err != nil {
+			return "", err
+		}
+	}
+	if err := t.introducible(id, t.called(id), a.introArgs); err != nil {
+		return "", err
+	}
+	if err := t.introduced(id, a.introArgs, to); err != nil {
+		return "", err
+	}
+	return "They'll know.", nil
+}
+
+// introducible refuses an introduction that is too long to sit beside a name, or
+// gives away one that the party hasn't learnt.
+func (t *Table) introducible(id, called string, a introArgs) error {
+	if len([]rune(a.Known)) > maxKnown || len([]rune(a.Here)) > maxHere {
+		return seat.Refuse("Keep known_for and here_because to a few words each. They're shown beside the name.")
+	}
+	name := t.name(id)
+	if role, ok := t.state().Cast[id]; ok {
+		name = role.Name
+	}
+	if game.Outside(id) && !campaign.Named(called, name) && campaign.Named(a.Known+" "+a.Here, name) {
+		return seat.Refuse("The party knows them only as %q, so don't use the name %s.", called, name)
+	}
+	return nil
+}
+
+func (t *Table) introduced(id string, a introArgs, to []string) error {
+	known, here := strings.TrimSpace(a.Known), strings.TrimSpace(a.Here)
+	if known == "" && here == "" {
+		return nil
+	}
+	to = slices.DeleteFunc(perceiving(t.state(), to, "", ""), func(other string) bool { return other == id })
+	if len(to) == 0 {
+		return nil
+	}
+	_, err := t.Log.Record(game.Event{Kind: game.Introduced, Actor: game.GM, Who: []string{id}, Text: known, Here: here, SeenBy: withGM(to)})
+	return err
+}
+
+func (t *Table) aim(_ *turn, a aimArgs) (string, error) {
+	if err := needs(a.What); err != nil {
+		return "", err
+	}
+	if len([]rune(a.What)) > maxAim {
+		return "", seat.Refuse("Keep it to one plain sentence.")
+	}
+	ids := t.state().Present()
+	if len(a.Who) > 0 {
+		var err error
+		if ids, err = t.party(a.Who); err != nil {
+			return "", err
+		}
+	}
+	return t.record(game.Event{Kind: game.Aimed, Actor: game.GM, Who: ids, Text: strings.TrimSpace(a.What), SeenBy: withGM(ids)}, "They'll remember.")
+}
+
+// oriented refuses to give people a turn while there's something about where they
+// are, who they're with or what they're doing that nobody has told them. It says
+// everything that's missing at once.
+func (t *Table) oriented(ids ...string) error {
+	missing := slices.DeleteFunc(append([]string{t.blank(ids), t.aimless(ids)}, t.strangers(ids)...), func(s string) bool { return s == "" })
+	if len(missing) == 0 {
+		return nil
+	}
+	return seat.Refuse("%s\nThen do this again.", strings.Join(missing, "\n"))
+}
+
+func (t *Table) aimless(ids []string) string {
+	s := t.state()
+	lost := slices.DeleteFunc(slices.Clone(ids), func(id string) bool { return !t.Campaign.InParty(id) || s.Aims[id].Fresh })
+	if len(lost) == 0 || s.Past == game.Telling {
+		return ""
+	}
+	return fmt.Sprintf("Nobody has said what %s would be trying to do in this scene. Use aim, even if it's the same as before.", strings.Join(t.names(lost), " or "))
+}
+
+// strangers is everyone who needs introducing: whoever the party members among
+// these can see without knowing who they are, and any of these about to show
+// themselves.
+func (t *Table) strangers(ids []string) []string {
+	var lines []string
+	for _, id := range t.strangersAmong(ids) {
+		lines = append(lines, fmt.Sprintf("Not everybody there has been told who %q is. Use introduce.", t.name(id)))
+	}
+	return lines
+}
+
+func (t *Table) strangersAmong(ids []string) []string {
+	s := t.state()
+	var all []string
+	meet := func(viewer, other string) {
+		met := slices.Contains(t.Campaign.Starting, other) || t.known(viewer).About[other].Known != ""
+		if !met && !s.Senseless(viewer) && !slices.Contains(all, other) {
+			all = append(all, other)
+		}
+	}
+	for _, id := range ids {
+		beside := s.Beside(id)
+		if game.Outside(id) {
+			for _, viewer := range beside {
+				if t.Campaign.InParty(viewer) {
+					meet(viewer, id)
+				}
+			}
+			continue
+		}
+		for _, other := range t.noticed(id, beside) {
+			meet(id, other)
+		}
+	}
+	return all
+}
+
+// aims reminds the GM what everyone has been told they're trying to do.
+func (t *Table) aims(s game.State) []string {
+	var lines []string
+	for _, id := range s.Present() {
+		if a := s.Aims[id]; a.What != "" {
+			lines = append(lines, fmt.Sprintf("What %s has been told they're trying to do: %s", t.name(id), a.What))
+		}
+	}
+	return lines
+}
+
+// bearings is what somebody is trying to do, as their turn starts.
+func (t *Table) bearings(id string) string {
+	if a := t.state().Aims[id]; a.What != "" {
+		return "What's in front of you, though how you deal with it is up to you: " + a.What + "\n\n"
+	}
+	return ""
+}
+
+func (t *Table) tellFooting(to string, e game.Event) string {
+	if e.Kind == game.Aimed {
+		if to != game.GM {
+			return "" // they're told on each turn
+		}
+		return fmt.Sprintf("[What %s would be trying to do] %s", strings.Join(t.names(e.Who), ", "), e.Text)
+	}
+	return fmt.Sprintf("[Who %s is] %s", t.called(e.Who[0]), introduction(e.Text, e.Here))
+}
+
+func introduction(known, here string) string {
+	return strings.Join(slices.DeleteFunc([]string{known, here}, func(s string) bool { return s == "" }), ". Here because: ")
+}

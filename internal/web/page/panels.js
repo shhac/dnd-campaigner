@@ -1,7 +1,7 @@
 // Everything around the stage: the party's cards, the state of play, and the
 // two panels that slide in.
 import { $, el } from './dom.js'
-import { now, world, colour, kind, shown, finished, words, route, thinker, playing, me, member, signed, range, lastPart } from './reading.js'
+import { about, now, world, colour, kind, shown, finished, words, route, thinker, playing, me, member, signed, range, lastPart } from './reading.js'
 import { dots, face } from './stage.js'
 import { icon, label } from './icons.js'
 import { waiting } from './sound.js'
@@ -16,10 +16,10 @@ const spot = () => {
 }
 
 export function where() {
-  const { hour, here } = world().stage, { as } = now.game
+  const { hour, here, aims } = world().stage, { as } = now.game
   $('#spot').replaceChildren(spot(), ...(hour ? [' ', el('small', {}, hour)] : []))
-  $('#spot').disabled = !hour && !here
-  $('#spot').title = hour || here ? 'Where you are, and what’s coming' : ''
+  $('#spot').disabled = !hour && !here && !aims
+  $('#spot').title = hour || here || aims ? 'What’s going on, and where' : ''
   const eyes = member(as), back = $('#eyes')
   back.hidden = !eyes
   if (!eyes) return
@@ -136,23 +136,26 @@ export function sheet(id) {
   if (!p) return
   box.style.setProperty('--c', p.colour)
   const looks = p.looks ? [el('h3', {}, 'What people see'), el('p', {}, p.looks)] : []
+  const line = about(p) || member(id)?.line, who = line && !own ? [el('h3', {}, 'Who they are'), el('p', {}, line)] : []
   const page = ({ title, text }, i) => el('details', { open: !i }, el('summary', {}, title), ...prose(text))
   // Whoever plays them needs to know who they are before what they're good at.
   const pages = own ? own.pages.map(page) : []
-  box.replaceChildren(top(p.name), ...conditions(p), ...pages.slice(0, 1), ...numbers(p.numbers), ...looks, ...pages.slice(1))
+  box.replaceChildren(top(p.name), ...who, ...conditions(p), ...pages.slice(0, 1), ...numbers(p.numbers), ...looks, ...pages.slice(1))
   box.classList.add('open')
   box.scrollTop = 0
 }
 
-// ahead is what the place is like, the time, and what this viewer knows to be
-// coming.
+// ahead is what they're trying to do, what the place is like, the time, and what
+// this viewer knows to be coming.
 export function ahead() {
-  const { here, known, hour, coming = [] } = world().stage, box = $('#sheet')
-  if (!hour && !here) return
+  const { here, known, hour, coming = [], aims = [] } = world().stage, box = $('#sheet')
+  if (!hour && !here && !aims.length) return
   box.style.removeProperty('--c')
   const one = ({ what, by, late }) => el('li', {}, el('b', {}, what), late ? `It was to be by ${by}` : `By ${by}`)
   const time = hour ? [el('h3', {}, hour), coming.length ? el('ul', { className: 'how' }, ...coming.map(one)) : el('p', {}, 'Nothing’s coming that you know of.')] : []
-  box.replaceChildren(top(spot()), here ? el('p', {}, here) : '', ...(known ? [el('h3', {}, 'Only you know'), el('p', {}, known)] : []), ...time)
+  const what = aims.length ? [el('h3', {}, now.game.as ? 'What you’re trying to do' : 'What they’re trying to do'), ...aims.map(a => el('p', {}, a.who ? el('b', {}, a.who + ': ') : '', a.what))] : []
+  const began = (now.game.began || []).map(({ title, text }) => el('details', {}, el('summary', {}, title), ...prose(text)))
+  box.replaceChildren(top(spot()), ...what, ...(here ? [el('h3', {}, 'What it’s like here'), el('p', {}, here)] : []), ...(known ? [el('h3', {}, 'Only you know'), el('p', {}, known)] : []), ...time, ...began)
   box.classList.add('open')
   box.scrollTop = 0
 }

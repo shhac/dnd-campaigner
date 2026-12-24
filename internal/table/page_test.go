@@ -94,16 +94,16 @@ func look(t *testing.T, address string) (string, openPage) {
 	}
 }
 
-func withoutNotes(t *testing.T, given string) string {
+func withoutNotes(t *testing.T, given, notes string) string {
 	t.Helper()
 	var all map[string]json.RawMessage
 	if err := json.Unmarshal([]byte(given), &all); err != nil {
 		t.Fatal(err)
 	}
-	if len(all["self"]) == 0 {
-		t.Error("a character's page has nothing to play them from")
+	if len(all[notes]) == 0 {
+		t.Errorf("a page has no %s to go by", notes)
 	}
-	delete(all, "self")
+	delete(all, notes)
 	rest, _ := json.Marshal(all)
 	return string(rest)
 }
@@ -127,6 +127,7 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 	shown.Finished = true
 	page := serve(t, shown)
 	public, table := look(t, page.URL()+"events")
+	public = withoutNotes(t, public, "began")
 	_, revealed := look(t, page.URL()+"events?private=true")
 	seen := map[string]bool{}
 	pages, pictures := map[string]string{}, map[string]map[string]string{}
@@ -160,7 +161,7 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 			}
 		}
 		// What they were given to play from can name people they haven't met.
-		for _, given := range []string{withoutNotes(t, given), public} {
+		for _, given := range []string{withoutNotes(t, given, "self"), public} {
 			for _, secret := range []string{"cast/", "Mardvex", "mardvex", "Currodze", "currodze", " DC ", "seen_by", `"at":"`, "planted-"} {
 				if strings.Contains(given, secret) {
 					t.Errorf("a page has %q in it", secret)
@@ -171,6 +172,7 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 	// A page that showed nothing would pass everything above.
 	for _, want := range []string{
 		"Ossara noticed1=GO", "Lasinne O-whisper1=GLO", "Verdakho V-journal1=V", "Verdakho V-hidden1=GV", "Ossara ask-o1=GO", "Lasinne nudge-V1=L", "Ossara power=GO", "Ossara loose-stone=GO", "Lasinne square-later=GDLOC", "Drakkenne fury=GD", "Drakkenne due=GD", "Ossara due-below=GDLOC", "Drakkenne trinket-notes=GD", "Lasinne jewel=GDLOC", "Ossara jewel-notes=GO", "Drakkenne theft=GD",
+		"Lasinne woman-known=GVDLO", "Ossara woman-more=GO", "Verdakho watchman-here=GV", "Verdakho aim-above=GV", "Drakkenne aim-d=GD", "Ossara aim-below=GDLO",
 		"Drakkenne C-aloud1=" + everyoneHere, "Verdakho M-aloud1=GVM", "Ossara file:party/lasinne/appearance.md",
 		"Ossara planted-square-day=" + everyoneHere, "Verdakho planted-belfry-night=GVTM", "Tsveri planted-belfry-night=GVTM",
 	} {
@@ -187,7 +189,7 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 	if belfry == "" || answer.StatusCode != http.StatusNotFound {
 		t.Errorf("Ossara's page answered %s for the picture of a place she hasn't been", answer.Status)
 	}
-	for _, private := range []string{"journal", "nudge", "note", "ask-", "brief-", "cue-", "why-", "summary", "power=", "fury=", "-notes", "theft", "due-gm", "file:party/ossara/sheet.md"} {
+	for _, private := range []string{"journal", "nudge", "note", "ask-", "brief-", "cue-", "why-", "summary", "power=", "fury=", "-notes", "theft", "due-gm", "aim-d", "file:party/ossara/sheet.md"} {
 		if strings.Contains(public, private) {
 			t.Errorf("the whole table's page has %s without being asked for it", private)
 		}
@@ -391,9 +393,10 @@ func TestTheGameWaitsToBeRead(t *testing.T) {
 	read(1) // the session begins
 	settle(2, "while the GM's turn is read")
 	read(2) // Rain.
+	read(3) // what they're trying to do
 	settle(3, "while Verdakho's turn is read")
 	tell(t, page, "pace", fmt.Sprintf(`{"page":%q,"paused":true}`, open.Page))
-	read(3)
+	read(4)
 	settle(3, "while paused")
 	tell(t, page, "pace", fmt.Sprintf(`{"page":%q,"paused":false}`, open.Page))
 	settle(4, "once it goes on")
