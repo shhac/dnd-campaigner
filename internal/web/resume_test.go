@@ -236,6 +236,29 @@ func TestAStrangerIsNamedOnlyAmongSecrets(t *testing.T) {
 	}
 }
 
+func TestTheGMAsksOnlyWhenThereIsAQuestion(t *testing.T) {
+	for said, want := range map[string]string{"Do you go in?": "asks Ossara", "He's waiting for an answer.": "to Ossara"} {
+		lines := through(open(t, "the-ember-tithe",
+			game.Event{Kind: game.Session, Who: []string{"ossara"}, SeenBy: withGM("ossara")},
+			game.Event{Kind: game.Prompt, Actor: game.GM, Who: []string{"ossara"}, Text: said, SeenBy: withGM("ossara")}), "ossara").catchUp()
+		if how := lines[len(lines)-1].How; how != want {
+			t.Errorf("%q: the GM %s, want %s", said, how, want)
+		}
+	}
+}
+
+func TestSomebodyCanChangeTheirClothesInAPrologue(t *testing.T) {
+	const jory = "jory-tallack"
+	p := through(open(t, "banked-fires",
+		game.Event{Kind: game.Prologue, Who: []string{jory}, Place: "the forge", SeenBy: withGM(jory)},
+		game.Event{Kind: game.Speech, Actor: jory, Text: "Cold.", SeenBy: withGM(jory)},
+		game.Event{Kind: game.Dress, Who: []string{jory}, Look: "home", SeenBy: withGM(jory)}), jory)
+	p.catchUp()
+	if got := p.view.outfit(known{id: jory, face: p.view.face(jory)}); got != "home" {
+		t.Errorf("shown in %q", got)
+	}
+}
+
 func TestAPictureCannotBeAskedForByAnotherName(t *testing.T) {
 	s := split(t)
 	h, _ := visit(t, s, "as="+s.look.handle("ossara"))
@@ -284,6 +307,11 @@ func TestAnArrivalIsNotGivenAwayBeforeItIsDescribed(t *testing.T) {
 		p.catchUp()
 		if here := slices.Contains(p.view.stage.People, "tsveri"); here != c.here || p.view.knows("tsveri") != c.here {
 			t.Errorf("%s: Tsveri on stage is %v, and known is %v", why, here, p.view.knows("tsveri"))
+		}
+		own := through(s, "tsveri")
+		own.catchUp()
+		if !own.view.knows("tsveri") {
+			t.Errorf("%s: Tsveri doesn't see that they've arrived", why)
 		}
 	}
 }
