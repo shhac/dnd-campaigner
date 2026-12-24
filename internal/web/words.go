@@ -72,7 +72,7 @@ func (v *view) deed(e game.Event, line *Line) {
 		line.Text = v.spans(game.Unquoted(e.Text))
 		line.Quiet, line.Sung = len(e.To) > 0, e.Sung
 	case game.Roll:
-		line.Roll = &Roll{What: e.RolledFor(), Dice: e.Roll.Dice, Kept: e.Roll.Kept, Modifier: e.Roll.Modifier, Total: e.Roll.Total, Sides: e.Roll.Sides()}
+		line.Roll = &Roll{What: e.RolledFor(), Dice: e.Roll.Dice, Kept: e.Roll.Kept, Modifier: e.Roll.Modifier, Total: e.Roll.Total, Sides: e.Roll.Sides(), Need: e.Need, Untold: e.Untold}
 	default:
 		line.Text = v.spans(e.Text)
 	}

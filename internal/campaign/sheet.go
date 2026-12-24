@@ -85,6 +85,16 @@ func Checks() string {
 	return strings.Join(slices.Sorted(maps.Keys(skillAbility)), ", ") + ", an ability such as strength, a save such as wisdom save, or a tool or an attack on their sheet"
 }
 
+// uncertain are checks that somebody can fail without knowing it: they'd think
+// there was nothing there, or that nobody had seen them.
+var uncertain = []string{"insight", "investigation", "perception", "stealth"}
+
+// Uncertain is whether how close a check came would tell somebody something they
+// couldn't know.
+func Uncertain(check string) bool {
+	return slices.Contains(uncertain, strings.ToLower(strings.TrimSpace(check)))
+}
+
 // Everything is each check this character can try, those they are good at first.
 func (s Sheet) Everything() []string {
 	listed := maps.Clone(skillAbility)

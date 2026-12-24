@@ -46,7 +46,7 @@ The game waits for you: while you read one turn, the next is being prepared, and
 | read a character's sheet | press them, then **Character sheet** |
 | reread or jump back | the open book |
 
-Three dots over someone's head mean they're thinking. When somebody tries something that might fail, a badge under their words names the skill, and whoever throws the dice is shown throwing them. Whether it was enough comes out in the story. A character who is somewhere else has only a small card on the right, with "???" for how they're doing.
+Three dots over someone's head mean they're thinking. When somebody tries something that might fail, a badge under their words names the skill, and whoever throws the dice is shown throwing them, with what they need and how close they came. When knowing that would give something away, as with a Perception check that misses, it says "???", and how it went comes out in the story. A character who is somewhere else has only a small card on the right, with "???" for how they're doing.
 
 When somebody answers a line that others have talked over, their speech bubble quotes it.
 

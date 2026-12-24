@@ -253,7 +253,17 @@ func (s *Screen) roll(e game.Event) {
 	}
 	what := e.RolledFor()
 	text := fmt.Sprintf("⚄ %s: %s rolled %v, total ", what, e.Roll.Expr, e.Roll.Dice)
-	s.block(s.route(e, ""), "", s.paint(dim, text)+s.paint(bold, fmt.Sprint(e.Roll.Total)))
+	s.block(s.route(e, ""), "", s.paint(dim, text)+s.paint(bold, fmt.Sprint(e.Roll.Total))+s.paint(dim, needed(e)))
+}
+
+func needed(e game.Event) string {
+	switch {
+	case e.Untold:
+		return ", needing ???"
+	case e.Need > 0:
+		return fmt.Sprintf(", needing %d", e.Need)
+	}
+	return ""
 }
 
 func (s *Screen) session(e game.Event) {

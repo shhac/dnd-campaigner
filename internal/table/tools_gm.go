@@ -31,6 +31,7 @@ type (
 		Why    string    `json:"why"`
 		Mode   dice.Mode `json:"mode"`
 		SeenBy []string  `json:"seen_by"`
+		Untold bool      `json:"untold"`
 	}
 	noRollArgs struct {
 		Who string `json:"who"`
@@ -80,7 +81,8 @@ func (t *Table) gmTools() []seat.Tool {
 				seat.Text("skill", campaign.Checks()+"."),
 				seat.Number("dc", "What they need. 10 to 12 routine, 13 to 14 hard, 15 or more very hard. For an attack, the target's armour class."),
 				seat.Text("why", "What is at stake. Only you see this."),
-				seat.Maybe(seat.OneOf("mode", "Leave out for a normal roll.", string(dice.Normal), string(dice.Advantage), string(dice.Disadvantage))), seenBy),
+				seat.Maybe(seat.OneOf("mode", "Leave out for a normal roll.", string(dice.Normal), string(dice.Advantage), string(dice.Disadvantage))),
+				seat.Maybe(seat.Flag("untold", "true if seeing how close they came would tell them something they couldn't know, such as that there was anything to find. Otherwise it's shown with the roll.")), seenBy),
 			gmTool(t, t.check)),
 		seat.NewTool("no_roll", "Settle what a party member last tried without dice, because it plainly works or plainly can't.",
 			seat.Object(seat.Text("who", "The party member waiting on you."), seat.Text("why", "How it goes and why. Only you see this, so narrate it too.")),
@@ -175,7 +177,11 @@ func (t *Table) check(_ *turn, a checkArgs) (string, error) {
 	if rolled.Total < a.DC {
 		outcome = "fails"
 	}
-	if _, err := t.Log.Record(game.Event{Kind: game.Roll, Actor: c.ID, Text: game.RollText(a.Skill, rolled), Roll: &rolled, SeenBy: withGM(with(c.ID, others))}); err != nil {
+	thrown := game.Event{Kind: game.Roll, Actor: c.ID, Text: game.RollText(a.Skill, rolled), Roll: &rolled, Need: a.DC, SeenBy: withGM(with(c.ID, others))}
+	if a.Untold || campaign.Uncertain(a.Skill) {
+		thrown.Need, thrown.Untold = 0, true
+	}
+	if _, err := t.Log.Record(thrown); err != nil {
 		return "", err
 	}
 	ruling := fmt.Sprintf("%s's %s check %s: %d against DC %d. At stake: %s", c.Name, a.Skill, outcome, rolled.Total, a.DC, a.Why)

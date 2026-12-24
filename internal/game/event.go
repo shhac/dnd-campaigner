@@ -112,6 +112,8 @@ type Event struct {
 	SeenBy []string          `json:"seen_by"`
 
 	Roll      *dice.Result `json:"roll,omitempty"`
+	Need      int          `json:"need,omitempty"`   // what a roll had to reach, if whoever sees it may know
+	Untold    bool         `json:"untold,omitempty"` // it had to reach something, but knowing what would give something away
 	Skill     string       `json:"skill,omitempty"`  // for an attempt: what it is tried with
 	Who       []string     `json:"who,omitempty"`    // for a move, an arrival, an entrance, an exit, a change of clothes, a rest, a session or a prologue
 	Place     string       `json:"place,omitempty"`  // for a move, an arrival, an entrance or a prologue

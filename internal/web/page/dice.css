@@ -13,7 +13,7 @@
 @keyframes lunge{from{transform:translateX(-45%);opacity:0}}
 #dice .out{position:absolute;inset:10px 7% 10px 47%;display:grid;grid-template:auto auto/minmax(0,1fr) auto;align-content:center;align-items:center;column-gap:3vw;row-gap:calc(var(--band)*.04)}
 #dice.faceless .out{left:20%}
-#dice .what{font:800 calc(var(--band)*.105)/1.02 var(--head);overflow-wrap:anywhere}
+#dice .what{font:800 calc(var(--band)*.105)/1.02 var(--head);-webkit-text-stroke:5px var(--c);paint-order:stroke fill;overflow-wrap:anywhere}
 #dice .what::first-letter{text-transform:uppercase}
 #dice .what.long{font-size:calc(var(--band)*.085)}
 #dice .what.wordy{font-size:calc(var(--band)*.068)}
@@ -31,6 +31,19 @@
 #dice .total{grid-area:1/2/3/3;justify-self:end;font:800 min(calc(var(--band)*.74),19vw)/.8 var(--head);letter-spacing:-.03em;padding-right:.05em;-webkit-text-stroke:14px var(--paper);paint-order:stroke fill}
 #dice .total,#dice .stamp{visibility:hidden}
 #dice.landed :is(.total,.stamp){visibility:visible;animation:pop .28s}
+/* What they needed, on a plate of its own so that it can be read over anybody. */
+#dice .need{grid-column:1/-1;padding:.5em .65em .6em;background:var(--ink);color:var(--paper);font:800 calc(var(--band)*.07)/1 var(--head)}
+#dice .need p{display:flex;justify-content:space-between;gap:10px;margin:0;white-space:nowrap}
+#dice .need:not(:has(.scale)){justify-self:start}
+#dice .need b{visibility:hidden;color:var(--c)}
+#dice .missed b{color:inherit}
+#dice.landed .need b{visibility:visible;animation:pop .28s .3s both}
+/* a rule as long as the best throw, filled to where this one came, with a mark to reach */
+#dice .scale{position:relative;height:.5em;margin-top:.6em;background:color-mix(in srgb,var(--paper) 24%,transparent)}
+#dice .scale::before{content:"";position:absolute;inset:0;background:var(--c);transform:scaleX(0);transform-origin:left}
+#dice .missed .scale::before{background:color-mix(in srgb,var(--paper) 62%,var(--ink))}
+#dice.landed .scale::before{transform:scaleX(var(--total));transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+#dice .scale::after{content:"";position:absolute;left:calc(var(--need)*100%);top:-.22em;bottom:-.22em;width:4px;margin-left:-4px;background:var(--paper);box-shadow:0 0 0 2px var(--ink)}
 #dice .tag{position:absolute;left:7%;bottom:-13px;max-width:86%;display:flex;font:800 21px/1 var(--head);white-space:nowrap}
 #dice .tag b{flex:none;background:var(--paper);color:var(--ink);padding:9px 15px 10px}
 #dice .tag span{background:var(--ink);color:var(--paper);padding:9px 15px 10px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
@@ -46,6 +59,9 @@
   #dice .what.long{font-size:21px}
   #dice .what.wordy{font-size:17px}
   #dice .thrown{font-size:30px;gap:4px 7px}
+  #dice .need{font-size:16px;margin-left:-14%}
+  #dice .out:has(.scale) .total{font-size:min(calc(var(--band)*.3),24vw)}
+  #dice .out:has(.scale){row-gap:8px}
   #dice .tag{font-size:18px}
   #dice .stamp{font-size:21px}
 }

@@ -243,7 +243,7 @@ func (t *Table) ailing() error {
 // saves rolls to see whether somebody dying holds on.
 func (t *Table) saves(id string, so game.Saves) error {
 	rolled, known := t.Roll.D20(0, dice.Normal), t.sees(id, false)
-	if _, err := t.Log.Record(game.Event{Kind: game.Roll, Actor: id, Text: game.RollText("Death save", rolled), Roll: &rolled, SeenBy: known}); err != nil {
+	if _, err := t.Log.Record(game.Event{Kind: game.Roll, Actor: id, Text: game.RollText("Death save", rolled), Roll: &rolled, Need: deathSave, SeenBy: known}); err != nil {
 		return err
 	}
 	switch {

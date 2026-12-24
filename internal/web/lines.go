@@ -50,7 +50,7 @@ type Answered struct {
 	Text     string `json:"text"`
 }
 
-// Roll is a throw of the dice. Whether it was enough is known only to the GM.
+// Roll is a throw of the dice, and what it had to reach unless that is Untold.
 type Roll struct {
 	What     string `json:"what"`
 	Dice     []int  `json:"dice"`
@@ -58,6 +58,8 @@ type Roll struct {
 	Modifier int    `json:"modifier"`
 	Total    int    `json:"total"`
 	Sides    int    `json:"sides"`
+	Need     int    `json:"need,omitempty"`
+	Untold   bool   `json:"untold,omitempty"`
 }
 
 // Stage is a place and the people in it.

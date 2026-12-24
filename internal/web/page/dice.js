@@ -1,5 +1,5 @@
 // A throw of the dice: whoever threw them, close up, and the dice tumbling to a
-// stop. It never says whether that was enough, which only the Game Master knows.
+// stop. It says what they needed from the start, and how close it was at the end.
 import { $, el, draw } from './dom.js'
 import { now, world, route, moodOf, signed } from './reading.js'
 import { picture } from './stage.js'
@@ -40,6 +40,17 @@ function tumble(box, dice, r) {
 
 const stamp = r => (r.sides === 20 && r.kept?.length === 1 ? { 20: 'Natural 20', 1: 'Natural 1' }[r.kept[0]] : '')
 
+// needed is what the throw had to reach, on a scale of all it could have come to.
+function needed(r) {
+  if (r.untold) return el('div', { className: 'need' }, el('p', {}, 'Needs ???'))
+  if (!r.need) return ''
+  const by = r.total - r.need
+  const most = Math.max((r.sides || 20) + Math.max(r.modifier, 0), r.need, r.total)
+  const verdict = by === 0 ? 'Only just!' : by > 0 ? `Made it by ${by}` : `Missed by ${-by}`
+  return el('div', { className: 'need ' + (by < 0 ? 'missed' : 'made'), css: { '--need': r.need / most, '--total': Math.max(r.total, 0) / most } },
+    el('p', {}, `Needs ${r.need}`, el('b', {}, verdict)), el('div', { className: 'scale' }))
+}
+
 export function dice(l) {
   const box = $('#dice'), r = l.roll
   if (r && shown === l) return // a turned phone draws the page again, but nobody threw again
@@ -63,7 +74,7 @@ export function dice(l) {
     el('div', { className: 'out' },
       el('div', { className: 'what' + (r.what.length > 40 ? ' wordy' : r.what.length > 16 ? ' long' : '') }, r.what),
       el('div', { className: 'thrown' }, ...thrown, r.modifier ? el('span', {}, signed(r.modifier)) : ''),
-      el('div', { className: 'total' }, String(r.total))),
+      el('div', { className: 'total' }, String(r.total)), needed(r)),
     el('div', { className: 'tag' }, el('b', {}, l.fromName || ''), to ? el('span', {}, to) : ''),
     said ? el('div', { className: 'stamp' }, said) : ''))
   tumble(box, thrown, r)
