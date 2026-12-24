@@ -11,5 +11,13 @@
   "time": {"day": 3, "hour": "9:00", "coming": [
     {"what": "A Fifth Principal must be confirmed, or the Accord is in crisis", "day": 30, "hour": "23:59", "known": true}
   ]},
+  "early": [
+    {"what": "Five rival factions have ruled the city together for three hundred years, and the Accord they signed is all that stops them killing each other", "scene": 1},
+    {"what": "The dead man held the fifth seat, the tiebreaker that belongs to no faction, and everybody trusted him", "scene": 1},
+    {"what": "If nobody's confirmed in his place within thirty days the Accord ends, this is the third day, and nobody can be confirmed without the Founding Seal, which is missing", "scene": 1},
+    {"what": "Each of the four was sent by a different faction, and has to answer to it as well as to the Council", "scene": 1},
+    {"what": "Nobody had ever been killed in the Accord Chamber, and its wards were meant to make sure of that", "scene": 2},
+    {"what": "What the Pose of Accord is, and why leaving a dead man in it is either an honour or an insult", "scene": 2}
+  ],
   "places": ["Môrivôs", "the Alcyone Coast", "the Pallisette", "the Accord Chamber", "the Salle de Consigne", "Salthook", "the Spillways"]
 }

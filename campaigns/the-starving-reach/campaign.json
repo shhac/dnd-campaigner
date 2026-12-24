@@ -15,5 +15,13 @@
     }
   },
   "time": {"hour": "7:30", "dark": ["16:30", "7:00"]},
+  "early": [
+    {"what": "Commander Seppanen took forty soldiers north six weeks ago, and nobody has heard from them since", "scene": 1},
+    {"what": "The hum: people feel it more than they hear it, it's been growing for months, and nobody knows what makes it", "scene": 1},
+    {"what": "They have ten days' food each, and the ruin they're bound for is about eight days away with no road and nowhere to buy more", "scene": 1},
+    {"what": "Why the Crown is sending these four, and not another forty", "scene": 1},
+    {"what": "Nobody knows who built the ruins, and people here won't touch a stone with writing on it", "scene": 2},
+    {"what": "Whisper owls call for miles, and when they go quiet it means that something worse is about", "scene": 2}
+  ],
   "places": ["the Nalkamaa", "the Starving Land", "Harmaakallio", "Kylmaharju", "Valkeasuo", "Tsikhe-Dzveli", "the Reeve's Hall"]
 }

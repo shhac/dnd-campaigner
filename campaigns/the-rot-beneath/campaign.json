@@ -9,5 +9,13 @@
     }
   },
   "time": {"hour": "21:30", "dark": ["18:30", "6:30"]},
+  "early": [
+    {"what": "Who Lysara Vendrath is, what she's paying them to find out, and how much", "scene": 1},
+    {"what": "Goods are rotting overnight in her warehouses, behind doors that were still locked in the morning", "scene": 1},
+    {"what": "What's happening to the workers: they turn up for their shifts, and there's nobody behind their eyes", "scene": 1},
+    {"what": "The Flaming Fist, who are the law down here, call it disease and won't look into it", "scene": 1},
+    {"what": "What each of the four stands to gain by this job, or can't afford to lose", "scene": 2},
+    {"what": "The sewers run under all of it, the thieves' Guild treats them as its own, and sensible people stay out", "scene": 2}
+  ],
   "places": ["Baldur's Gate", "the Gate", "the Sword Coast", "the River Chionthar", "the Upper City", "the Lower City", "the Outer City", "the Sewers", "the Blushing Mermaid"]
 }

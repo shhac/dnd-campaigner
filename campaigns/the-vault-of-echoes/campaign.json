@@ -11,5 +11,13 @@
   "time": {"hour": "21:30", "coming": [
     {"what": "The Festival of Sealed Words begins", "day": 3, "hour": "9:00", "known": true}
   ]},
+  "early": [
+    {"what": "A contract signed in Kanakkur marks your skin, and the mark burns, drags you back and at last cripples you if you break it", "scene": 1},
+    {"what": "What Paavai found, and why it frightened her enough to betray the House she's worked at for eighteen years", "scene": 1},
+    {"what": "What she wants stolen, from whom, and what each of them would get for it", "scene": 1},
+    {"what": "The wards in the streets record what people say and do there, which is why they're meeting in a pawnbroker's back room", "scene": 1},
+    {"what": "Selvan House is the strongest of the four families whose contracts run the city, and the Echoguard work for the families", "scene": 2},
+    {"what": "The Festival of Sealed Words is two days off, and what it changes for anyone who means to rob a vault", "scene": 2}
+  ],
   "places": ["Kanakkur", "the Marai Quarter", "Kovil Plaza", "Teff Row", "the Nallur Vaults", "Warka Hall"]
 }

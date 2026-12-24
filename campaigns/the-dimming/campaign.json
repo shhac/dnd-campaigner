@@ -16,5 +16,13 @@
   },
   "money": [{"standard credit": 1}, {"trade token": 1}],
   "time": {"hour": "16:30"},
+  "early": [
+    {"what": "The dead woman begged them to stop something called the Dimming, and nobody in the room knows what that is", "scene": 1},
+    {"what": "The orb she gave them points west, at Second Anchor, a mining town that everybody left in a hurry seventy years ago", "scene": 1},
+    {"what": "She was one of the Keth'vorah, an old order that keeps dangerous relics to itself and will want to know what became of her", "scene": 1},
+    {"what": "On Keth'toh magic is as ordinary as weather, and nobody knows where it comes from", "scene": 2},
+    {"what": "The Vel'ashi have always lived here, humans came two hundred years ago, and why a skin that changes colour makes the two uneasy with each other", "scene": 2},
+    {"what": "Second Anchor is four or five days away on foot, through a forest that turns travellers round and over open hills", "scene": 2}
+  ],
   "places": ["Dustmeet", "Chalawan-II", "First Anchor", "Second Anchor", "Third Anchor", "the Shimmerwood", "the Pale Reach", "the Layered Rest"]
 }

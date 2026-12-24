@@ -17,5 +17,13 @@
   },
   "money": [{"gold crown": 10, "silver mark": 1}],
   "time": {"hour": "16:30", "dark": ["18:30", "6:30"]},
+  "early": [
+    {"what": "The Communion took the capital in one night three weeks ago, the king's dead, and nobody is coming to help", "scene": 1},
+    {"what": "There's food for a few days, the first frost is about two weeks off, and people without shelter and stores by then will die", "scene": 1},
+    {"what": "A Communion patrol came through ten days ago and took the stores, and there'll be another", "scene": 1},
+    {"what": "What each of the four did before the Fall, and what brought them here and not somewhere else", "scene": 2},
+    {"what": "Valduri has no magic to speak of, so anything that can't be explained frightens people", "scene": 2},
+    {"what": "The Communion says it came to burn a blight out of the ground, and almost nobody in Valduri believes it", "scene": 3}
+  ],
   "places": ["Kethenvari", "Gorundtzal", "Valduri", "the Greyveil Sea", "the Northern Frontier", "the Mountain Passes"]
 }
