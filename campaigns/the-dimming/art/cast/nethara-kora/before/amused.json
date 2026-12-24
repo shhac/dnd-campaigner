@@ -1,0 +1,27 @@
+{
+  "who": "nethara-kora",
+  "look": "before",
+  "mood": "amused",
+  "stance": "Rare, and it changes her whole face: a warm lopsided smile, sharp cheeks lifted, eyes softened and creased; head tilted.",
+  "shows": {
+    "kind": "Vel'ashi woman",
+    "age": "middle-aged",
+    "build": "lean, short",
+    "hair": "black-teal, chin length, windblown",
+    "skin": "blue-green, faintly mottled grey and brown",
+    "clothes": "a slanted heather-purple wind-cape over grey, fastened with a horn toggle",
+    "carrying": "a closed leather notebook, a flat travelling bag",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.478,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "cast/nethara-kora/prologue.md",
+    "sha256": "4a67ea5f19a0f2c8a166afecb22f4f656bf943c0595f1c6e4e8e50cb5a5746d1"
+  },
+  "approved": true
+}

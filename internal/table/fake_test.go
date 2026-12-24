@@ -122,6 +122,15 @@ func load(t *testing.T, dir string) *campaign.Campaign {
 	return c
 }
 
+// straightIn is a campaign that starts at its opening, for tests of everything
+// but prologues.
+func straightIn(t *testing.T) *campaign.Campaign {
+	t.Helper()
+	c := load(t, "../../campaigns/the-ember-tithe")
+	c.Prologue = nil
+	return c
+}
+
 func openLog(t *testing.T) *game.Log {
 	t.Helper()
 	log, err := game.OpenLog(filepath.Join(t.TempDir(), "log.jsonl"))
@@ -134,7 +143,7 @@ func openLog(t *testing.T) *game.Log {
 
 func ember(t *testing.T, log *game.Log, beats int, f *fakeOpener) *Table {
 	return New(Config{
-		Campaign: load(t, "../../campaigns/the-ember-tithe"), Log: log, Opener: f,
+		Campaign: straightIn(t), Log: log, Opener: f,
 		Settings: game.Settings{FadeToBlack: true, Beats: beats, Act: 1},
 		Roll:     dice.Fair, TurnLimit: time.Minute,
 	})

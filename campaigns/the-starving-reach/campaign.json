@@ -1,4 +1,10 @@
 {
+  "prologue": {
+    "who": "ruska-pellervo",
+    "place": "the north gate",
+    "light": "day",
+    "then": "Six weeks later"
+  },
   "cover": {
     "text": "North of the last town there’s only forest, then ice, and stone ruins covered in writing that nobody can read. Lately there’s a hum from up there, too low to hear. You feel it. People who live near have begun to have strange dreams.\n\nThe Crown sends forty soldiers to find out what it is. When they don’t come back, it sends four people to find them.",
     "lines": {

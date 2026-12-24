@@ -1,0 +1,27 @@
+{
+  "who": "eero-pellervo",
+  "look": "before",
+  "mood": "worried",
+  "stance": "The grin gone crooked, brows high in the middle, eyes sliding to one side; one hand rubbing the other forearm across the body.",
+  "shows": {
+    "kind": "goliath, young adult",
+    "age": "early twenties",
+    "build": "nearly seven feet tall, lean, strong",
+    "hair": "black, loose, to the jaw",
+    "skin": "very dark brown",
+    "clothes": "a scout's hooded white snow smock over grey wool",
+    "carrying": "snowshoes on the back, a horn whistle",
+    "marks": "a black thorn-twig patch"
+  },
+  "head": {
+    "x": 0.548,
+    "top": 0.041
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "cast/eero-pellervo/prologue.md",
+    "sha256": "8ea123c3d591d9c3ed804871b94558cd92de34fa769d1cf1f501981f1d63638c"
+  },
+  "approved": true
+}

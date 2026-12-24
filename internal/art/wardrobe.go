@@ -26,7 +26,7 @@ func (g Gallery) Wardrobe(id string) []Outfit {
 	defer g.mu.RUnlock()
 	var all []Outfit
 	for name, p := range g.pictures {
-		if name == id+"/"+p.Look+"/"+Neutral {
+		if p.Look != Before && name == id+"/"+p.Look+"/"+Neutral {
 			all = append(all, Outfit{Look: p.Look, For: p.For, Clothes: p.Shows["clothes"]})
 		}
 	}

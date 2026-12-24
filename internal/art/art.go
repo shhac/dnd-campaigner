@@ -18,6 +18,9 @@ import (
 const (
 	// Usual is how someone looks unless something has changed it.
 	Usual = "usual"
+	// Before is how someone looked in the prologue, if they have changed since. It
+	// isn't an outfit, so nobody can change into it.
+	Before = "before"
 	// Neutral is the picture every other of the same look is drawn from.
 	Neutral = "neutral"
 )

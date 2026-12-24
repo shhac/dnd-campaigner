@@ -148,7 +148,7 @@ A palm-sized piece of metalwork Korimeth has been studying for two years. It was
 
 **Ideal**: Truth - "Understanding how something works matters more than what we wish it to be. Even uncomfortable truths serve better than comfortable lies."
 
-**Bond**: Nethara'kora taught her to question carefully and observe precisely. Three weeks ago, her mentor sent her to Dustmeet with cryptic instructions and no explanation. Now Nethara'kora is dead, strangers carry the Eth'koru, and Korimeth owes it to her teacher to understand why.
+**Bond**: Nethara'kora taught her to question carefully and observe precisely. Three weeks ago, her mentor sent her to Dustmeet with cryptic instructions and almost no explanation. Now Nethara'kora is dead, strangers carry the Eth'koru, and Korimeth owes it to her teacher to understand why.
 
 **Flaw**: Questions everything - including authorities she should trust and allies who need her confidence. Her analytical distance can read as cold or suspicious when warmth would serve better.
 
@@ -162,7 +162,7 @@ Nethara'kora was assigned as her mentor five years ago - a senior Investigator k
 
 Under Nethara'kora's guidance, Korimeth flourished. She developed particular expertise in artifact analysis - the careful study of pre-Collapse objects to understand their function and origin. She documented anomalies the order preferred to overlook. She asked questions that made her superiors uncomfortable, shielded by her mentor's protection.
 
-Three weeks ago, Nethara'kora summoned her unexpectedly. "Go to Dustmeet. Rent a room. Wait for me or my message. There is something I need you to see, but I must verify it first." No other explanation. No timeline. No context for why Dustmeet, why now, why the urgency in her mentor's voice.
+Three weeks ago, Nethara'kora summoned her unexpectedly. "Go to Dustmeet. Rent a room. Wait for me or my message. There is something I need you to see, but I must verify it first." She allowed one question, and answered only that. No timeline. No account of the urgency in her voice.
 
 Korimeth went. She waited. She filled her journal with observations about the trading post - its architecture, its people, the subtle tensions between Vel'ashi and human visitors. She noted a photosynthetic human who asked too many questions and a diplomat from the 'shen family who watched everyone with curious eyes.
 

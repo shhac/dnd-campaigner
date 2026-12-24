@@ -94,7 +94,10 @@ func (t *Table) enter(_ *turn, a enterArgs) (string, error) {
 		return "", seat.Refuse("Say in as what the party would call them.")
 	}
 	inner, _ := game.InCast(id)
-	pages := t.Campaign.PersonForGM(inner)
+	if s.Past == game.Telling && !t.Campaign.InPrologue(inner) {
+		return "", seat.Refuse("%s isn't in the prologue. Their page knows what comes later.", name)
+	}
+	pages := t.Campaign.PersonForGM(inner, s.Past)
 	if brief == "" && !returning && len(pages) == 0 {
 		return "", seat.Refuse("%s has no page in cast/, so say in brief who they are, what they know and what they want.", who)
 	}
@@ -336,5 +339,5 @@ func (t *Table) overheard(id string, role game.Role) bool {
 
 func (t *Table) castContext(id string, upTo int) string {
 	inner, _ := game.InCast(id)
-	return t.contextWith(id, t.Campaign.ForPerson(inner), upTo)
+	return t.contextWith(id, t.Campaign.ForPerson(inner, t.state().Past), upTo)
 }

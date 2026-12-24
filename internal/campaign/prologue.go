@@ -26,7 +26,11 @@ type Prologue struct {
 	before Doc
 }
 
-const prologueFile = "gm/prologue.md"
+const (
+	prologueFile = "gm/prologue.md"
+	// prologuePage is who somebody was in the prologue, in their own folder.
+	prologuePage = "prologue.md"
+)
 
 // Parts are what has to happen, in order. The Game Master is given each as its
 // turn comes.
@@ -54,7 +58,7 @@ func (c *Campaign) prologue(p *Prologue) (*Prologue, error) {
 		return nil, fmt.Errorf("%s has no parts. Give each a heading that starts with ##", prologueFile)
 	}
 	var ok bool
-	if p.mine, ok = c.doc(path.Join("party", p.Who, "prologue.md")); !ok {
+	if p.mine, ok = c.doc(path.Join("party", p.Who, prologuePage)); !ok {
 		return nil, fmt.Errorf("party/%s has no prologue.md, so whoever plays them couldn't be told who they are in the prologue", p.Who)
 	}
 	p.before, _ = c.doc(path.Join("party", p.Who, "before.md"))
@@ -77,5 +81,8 @@ func (c *Campaign) inPrologue(id string, past game.Past) bool {
 
 // ofPrologue is whether a file is one that is handed out only when it applies.
 func (c *Campaign) ofPrologue(file string) bool {
+	if strings.HasPrefix(file, "cast/") && path.Base(file) == prologuePage {
+		return true
+	}
 	return c.Prologue != nil && slices.Contains([]string{prologueFile, c.Prologue.mine.Path, c.Prologue.before.Path}, file)
 }

@@ -66,6 +66,14 @@ The party has been assembled in Kylmaharju at the Crown's request. Commander Kal
 
 The settlers of Kylmaharju are uneasy. The hum is faint but present even here. Dreams have been strange. The whisper owls have gone silent in the far north, and only a few still call near town.
 
+## If the parting was played
+
+Some games begin with a prologue, and then you've seen Ruska say goodbye to Eero at the north gate, six weeks ago. **What the two of them said is what was said.** The rest of the party never heard it, and still doesn't know that she has anybody out there. If it wasn't played, her player has been told how it went in a page of their own, and you've been given the same page.
+
+- **On day 1 they leave by the same gate.** The token with the magpie scratched on it is still on the cairn. Let Ruska see it, and let somebody notice her looking.
+- **What Ruska told Eero about her first trip north**, or wouldn't tell. Whatever Eero knew, the expedition's scout knew. It's in what they did next: a camp pitched off the ridge, a watch kept in pairs.
+- **The last thing she called out**, word for word. Eero has held on to it. Keep it for the first time that she hears that voice again. The real Eero would say what they felt when they heard it. Something that only had the words would only have the words.
+
 ## Unresolved Threads
 
 - What happened to Seppanen's expedition?

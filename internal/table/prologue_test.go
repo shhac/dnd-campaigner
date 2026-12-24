@@ -9,6 +9,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/shhac/dnd-campaigner/internal/art"
 	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
@@ -245,5 +246,80 @@ func TestOnlyWhatAppliesOfThePrologueIsForTheGM(t *testing.T) {
 	}
 	if docs := design.ForPlayer("jory-tallack", game.Telling); slices.ContainsFunc(docs, func(d campaign.Doc) bool { return strings.HasSuffix(d.Path, "sheet.md") }) {
 		t.Error("whoever plays the prologue has the sheet, which knows how it ends")
+	}
+}
+
+// parting plays a prologue with somebody who has a page of their own, and then
+// brings them back in the story.
+func parting(who string, _ int, told string, use call) error {
+	switch {
+	case closing(told):
+		return nil
+	case who == game.GM && strings.Contains(told, "This is the prologue"):
+		use("enter", m{"who": "Old Pentti", "as": "the old man"})
+		use("enter", m{"who": "Eero Pellervo", "as": "Eero"})
+		use("cue", m{"who": "Eero Pellervo", "prompt": "Your sister has come."})
+		use("hand_over", handTo("Ruska"))
+	case who == game.GM && strings.Contains(told, "Waiting"):
+		use("end_beat", m{"summary": "Done."})
+	case who == game.GM:
+		use("enter", m{"who": "Eero Pellervo", "as": "Eero"})
+		use("cue", m{"who": "Eero Pellervo", "prompt": "Somebody has found you."})
+		use("hand_over", handTo("Ruska"))
+	case strings.Contains(who, "Eero"):
+		use("say", m{"text": "Hello."})
+	case strings.Contains(who, "Ruska"):
+		use("say", m{"text": "Harakka."})
+	default:
+		use("pass", m{})
+	}
+	return nil
+}
+
+func TestSomebodyInThePrologueKnowsNothingOfWhatComesLater(t *testing.T) {
+	const then, later = "<<file:cast/eero-pellervo/prologue.md>>", "<<file:cast/eero-pellervo.md>>"
+	fake, log, dir := newFake(t, parting), openLog(t), plantedFiles(t, "the-starving-reach")
+	table := banked(t, dir, log, fake)
+	if err := table.Play(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	if entered := kinds(log, game.Enter); slices.ContainsFunc(entered, func(e game.Event) bool { return strings.Contains(e.Name, "Pentti") }) {
+		t.Error("somebody whose page knows what comes later was brought into the prologue")
+	}
+	eero := fake.given["Eero Pellervo"].String()
+	first, second := strings.Index(eero, then), strings.Index(eero, later)
+	if first < 0 || second < first {
+		t.Errorf("Eero had who they were then at %d, and who they are now at %d", first, second)
+	}
+	if strings.LastIndex(eero, then) > second {
+		t.Error("Eero was given who they had been again, after the prologue")
+	}
+	for _, d := range table.Campaign.GMFiles(3) {
+		if strings.HasSuffix(d, "/prologue.md") {
+			t.Errorf("the GM is offered %s to look up", d)
+		}
+	}
+
+	plantOutfit(t, dir, "cast/eero-pellervo", "before", "G")
+	gallery, err := art.Load(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	page, err := web.Start(web.Config{Campaign: table.Campaign, Theme: theme(t), Gallery: gallery, Events: log.Events, Finished: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer page.Close()
+	_, all := look(t, page.URL()+"events")
+	var worn []string
+	for _, l := range all.Lines {
+		for _, p := range l.Met {
+			if p.Name == "Eero" {
+				worn = append(worn, p.Look)
+			}
+		}
+	}
+	if !slices.Equal(worn, []string{"before", "usual"}) {
+		t.Errorf("Eero was shown as %q", worn)
 	}
 }

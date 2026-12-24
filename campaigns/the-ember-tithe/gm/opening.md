@@ -33,6 +33,17 @@ Three weeks ago, the Ash Veil Communion broke through Kethenvari's walls in a si
 
 The journey north was hard. Roads clogged with refugees. Communion patrols sweeping the countryside. Food scarce. The hero has arrived at Gorundtzal to find a waystation that's been raided but not destroyed — its walls still stand, its well still works, and a few dozen other survivors have had the same idea.
 
+## If the night was played
+
+Some games begin with a prologue, and then you've seen Verdakho's last night in Kethenvari. **What he did that night is what happened.** Nobody at Gorundtzal knows any of it. If it wasn't played, his player has been told how it went in a page of his own, and you've been given the same page.
+
+Bring back at least one of these in the first two sessions, and let him feel it more than he'd like:
+
+- **Bekko**, the girl who ran messages. If he sent her somewhere, somebody who comes in from the road was there too, and may know. Decide what became of her by what he did, not by what would hurt most.
+- **What he told Ostrakhe** about the light under his shirt. It's the first lie he told about it. When somebody else asks, notice whether he tells the same one.
+- **Whether he stopped for Ostrakhe.** Either way, one of the survivors saw a clerk in a teal coat in that street.
+- **What he did with his last breath.** It's what he goes back to when the Mark is loudest.
+
 ## Unresolved Threads
 
 - What is the Mark on the hero's body? Why did it appear?

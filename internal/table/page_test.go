@@ -254,7 +254,7 @@ func TestThePageShowsNoMoreDuringPlay(t *testing.T) {
 
 func TestStoppingWhileTheGameWaits(t *testing.T) {
 	log := openLog(t)
-	design := load(t, "../../campaigns/the-ember-tithe")
+	design := straightIn(t)
 	page, err := web.Start(web.Config{Campaign: design, Theme: theme(t), Events: log.Events})
 	if err != nil {
 		t.Fatal(err)
@@ -299,7 +299,7 @@ func TestThePageDoesNotGiveAwayWhoIsAround(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	page, err := web.Start(web.Config{Campaign: load(t, "../../campaigns/the-ember-tithe"), Theme: theme(t), Events: log.Events, Finished: true})
+	page, err := web.Start(web.Config{Campaign: straightIn(t), Theme: theme(t), Events: log.Events, Finished: true})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -349,14 +349,14 @@ func tell(t *testing.T, page *web.Server, what, body string) int {
 
 func TestTheGameWaitsToBeRead(t *testing.T) {
 	log := openLog(t)
-	page, err := web.Start(web.Config{Campaign: load(t, "../../campaigns/the-ember-tithe"), Theme: theme(t), Events: log.Events})
+	page, err := web.Start(web.Config{Campaign: straightIn(t), Theme: theme(t), Events: log.Events})
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer page.Close()
 	log.Recorded = page.Recorded
 	var turns atomic.Int32
-	table := New(Config{Campaign: load(t, "../../campaigns/the-ember-tithe"), Log: log, Roll: dice.Fair, TurnLimit: time.Minute,
+	table := New(Config{Campaign: straightIn(t), Log: log, Roll: dice.Fair, TurnLimit: time.Minute,
 		Settings: game.Settings{Beats: 1, Act: 1}, Hold: page.Hold, Thinking: page.Thinking,
 		Opener: newFake(t, func(who string, _ int, told string, use call) error {
 			turns.Add(1)

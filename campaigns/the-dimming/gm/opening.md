@@ -28,6 +28,14 @@ The campaign begins in medias res. Nethara'kora stumbled into the Layered Rest, 
 
 The artifact is warm to the touch and pulses with inner light. Even now, a needle-like beam within it points steadily toward the west - toward the abandoned Second Anchor.
 
+## If the parting was played
+
+Some games begin with a prologue, and then you've seen Nethara'kora send Korimeth to Dustmeet, three weeks ago. **What they said there is what was said.** The rest of the party never heard it, and doesn't know what the dead woman was to her. If it wasn't played, her player has been told how it went in a page of their own, and you've been given the same page.
+
+- **What Korimeth gave her** is on the body. The constable finds it, in the first scene, and asks whose it is.
+- **What Korimeth asked**, and the answer. It's the first real clue that anybody has. Let what they find on the road bear it out, or make it mean something worse.
+- **What Korimeth promised**, about the order's rules and her own judgement. The order's envoy will ask her to choose, and so will strangers holding the Eth'koru.
+
 ## Unresolved Threads
 
 - What wounded Nethara'kora?

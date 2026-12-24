@@ -1,0 +1,18 @@
+{
+  "name": "The canal junction",
+  "called": [
+    "the canal landing",
+    "under House Pellinaste",
+    "the landing"
+  ],
+  "lights": [
+    "night",
+    "rising"
+  ],
+  "shows": "A vaulted stone landing underneath a merchant's house, where a city canal comes in. At the back a low, wide arch opens onto black water and a glimpse of the night canal. Worn stone steps climb the left wall to a plain wooden door. At the right, tall stacks of rolled deep-blue woollen cloth stand against a damp wall, beside a small hoist with a hanging chain. An iron ring and a mooring post stand at the edge of the water. The stone floor in the foreground is broad, wet and empty.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}

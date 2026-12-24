@@ -44,7 +44,7 @@ func (d *designer) readings(design *campaign.Campaign) ([]reading, error) {
 	}
 	for _, p := range design.Cast {
 		if drafted("cast/" + p.ID + ".md") {
-			all = append(all, reading{p.Name, joined(design.ForPerson(p.ID))})
+			all = append(all, reading{p.Name, joined(design.ForPerson(p.ID, game.Untold))})
 		}
 	}
 	return all, nil

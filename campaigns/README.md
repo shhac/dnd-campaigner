@@ -18,6 +18,7 @@ The folder decides, and nothing else does. A file outside `common/`, `party/` an
 | `party/{character}/before.md` | that character's player and the GM, in a game that left the prologue out |
 | `party/{character}/gm.md` | the GM |
 | `cast/{name}.md` | whoever plays that person, and the GM |
+| `cast/{name}/prologue.md` | the same, in place of that page, while a prologue is played |
 | `gm/**` | the GM. `gm/prologue.md` only while it's played, a part at a time |
 | `campaign.json`: `cover` | anyone choosing how to play, before they're anybody |
 | `gm/story-arcs/act-N.md` | the GM, up to the act the game is set to with `--act` |
@@ -53,6 +54,7 @@ Some campaigns turn on something that has already happened to one character. If 
 
 - `gm/prologue.md` says how to run it, then has a `##` heading for each part. The program gives the GM a part a turn, and the character answers before the next. So what has to happen does, whatever they do, and the last part is only the GM's. Three or four short parts are enough. Say what's settled, leave the rest to them, and have `gm/opening.md` bring back what they did.
 - `party/{character}/prologue.md` is who they were then. They don't have their sheet yet, because it knows how this ends.
+- `cast/{name}/prologue.md` is anyone from `cast/` who's in it, as they were then. Without one they can't be brought in, because their page knows what comes later. If they've changed since, draw how they looked in `art/cast/{name}/before/`.
 - `party/{character}/before.md` is how it went when it wasn't played. Their sheet must be true either way, so anything they could have done differently goes here.
 
 Pictures show only what the party could see for themselves, and are never shared between campaigns.

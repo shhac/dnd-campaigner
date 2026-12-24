@@ -1,0 +1,18 @@
+{
+  "name": "Kethenvari",
+  "called": [
+    "the canal street",
+    "the burning city",
+    "the capital",
+    "the bridge at Kethenvari"
+  ],
+  "lights": [
+    "night"
+  ],
+  "shows": "A street beside a stone-edged canal in an old terraced city of pale stone. Tall, narrow merchants' houses with shutters and small balconies line the left side, one of them fallen across part of the paving. An arched stone bridge crosses the canal in the middle distance. An open gateway, a low shed and an empty handcart stand at the right. Above the roofs, terraces of the city climb a hill. The paving in the foreground is broad and bare.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}

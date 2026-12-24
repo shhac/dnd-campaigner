@@ -249,10 +249,22 @@ func (v *view) wears(k known) string {
 	if !v.everyone() && k.id != v.As && !together {
 		return k.look
 	}
-	if _, drawn := v.look.gallery.Of(k.face, v.state.Wearing[k.id], art.Neutral); !drawn {
+	if _, here := v.state.Cast[k.id]; !here && !k.party {
+		return k.look
+	}
+	return v.outfit(k)
+}
+
+// outfit is what someone really has on, as far as it has been drawn.
+func (v *view) outfit(k known) string {
+	wearing := v.state.Wearing[k.id]
+	if v.state.Past == game.Telling {
+		wearing = art.Before
+	}
+	if _, drawn := v.look.gallery.Of(k.face, wearing, art.Neutral); !drawn {
 		return art.Usual
 	}
-	return v.state.Wearing[k.id]
+	return wearing
 }
 
 // redrawn is everyone this viewer already knows whose picture has changed.
@@ -271,6 +283,9 @@ func (v *view) learn(k known) []Person {
 	i := slices.IndexFunc(v.people, func(p known) bool { return p.id == k.id })
 	if i < 0 {
 		k.colour, k.look = v.colour(k), art.Usual
+		if v.state.Past == game.Telling {
+			k.look = v.outfit(k)
+		}
 		v.people = append(v.people, k)
 		i = len(v.people) - 1
 	}

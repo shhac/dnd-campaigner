@@ -1,8 +1,10 @@
 package table
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"slices"
@@ -49,6 +51,7 @@ func plantedFiles(t *testing.T, id string) string {
 func planted(t *testing.T) string {
 	t.Helper()
 	to := plantedFiles(t, "the-ember-tithe")
+	leaveOutPrologue(t, to)
 	lights := map[string]string{"planted-square": `"day", "night"`, "planted-belfry": `"day", "night"`, "planted-attic": `"day"`}
 	for id, who := range map[string]string{"planted-square": everyoneHere, "planted-belfry": "GVTM", "planted-attic": "G"} {
 		dir := filepath.Join(to, "art", "places", id)
@@ -62,20 +65,44 @@ func planted(t *testing.T) string {
 			}
 		}
 	}
-	plantOutfit(t, to, "verdakho", "garb-secret", "GVTM") // put on in the tower
-	plantOutfit(t, to, "verdakho", "garb-open", everyoneHere)
+	plantOutfit(t, to, "party/verdakho", "garb-secret", "GVTM") // put on in the tower
+	plantOutfit(t, to, "party/verdakho", "garb-open", everyoneHere)
 	return to
+}
+
+// leaveOutPrologue makes a copied campaign start at its opening.
+func leaveOutPrologue(t *testing.T, dir string) {
+	t.Helper()
+	for _, name := range []string{"gm/prologue.md", "party/verdakho/prologue.md", "party/verdakho/before.md"} {
+		if err := os.Remove(filepath.Join(dir, name)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	file := filepath.Join(dir, "campaign.json")
+	raw, err := os.ReadFile(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var settings map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &settings); err != nil {
+		t.Fatal(err)
+	}
+	delete(settings, "prologue")
+	rest, _ := json.Marshal(settings)
+	if err := os.WriteFile(file, rest, 0o600); err != nil {
+		t.Fatal(err)
+	}
 }
 
 // plantOutfit draws someone in clothes that say who may know of them.
 func plantOutfit(t *testing.T, dir, who, look, to string) {
 	t.Helper()
-	at := filepath.Join(dir, "art", "party", who, look)
+	at := filepath.Join(dir, "art", who, look)
 	if err := os.MkdirAll(at, 0o700); err != nil {
 		t.Fatal(err)
 	}
 	mark := "<<" + look + "=" + to + ">>"
-	tags := fmt.Sprintf(`{"who": %q, "look": %q, "mood": "neutral", "for": "for a test", "shows": {"clothes": %q}, "approved": true}`, who, look, mark)
+	tags := fmt.Sprintf(`{"who": %q, "look": %q, "mood": "neutral", "for": "for a test", "shows": {"clothes": %q}, "approved": true}`, path.Base(who), look, mark)
 	for name, text := range map[string]string{"neutral.json": tags, "neutral.webp": mark} {
 		if err := os.WriteFile(filepath.Join(at, name), []byte(text), 0o600); err != nil {
 			t.Fatal(err)

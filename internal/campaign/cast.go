@@ -1,6 +1,7 @@
 package campaign
 
 import (
+	"github.com/shhac/dnd-campaigner/internal/game"
 	"path"
 	"slices"
 	"strings"
@@ -14,15 +15,20 @@ type Person struct {
 	Name string
 
 	page      Doc
+	then      Doc // who they were in the prologue, if they're in it
 	answersTo []string
 }
 
 func (c *Campaign) people() []Person {
 	var all []Person
 	for _, d := range c.under("cast/") {
+		if path.Base(d.Path) == prologuePage {
+			continue
+		}
 		id := strings.TrimSuffix(path.Base(d.Path), ".md")
 		name := heading(d.Text, id)
-		all = append(all, Person{ID: id, Name: name, page: d, answersTo: names(id, name)})
+		then, _ := c.doc(path.Join("cast", id, prologuePage))
+		all = append(all, Person{ID: id, Name: name, page: d, then: then, answersTo: names(id, name)})
 	}
 	return all
 }
@@ -34,17 +40,31 @@ func (c *Campaign) People(name string) []Person {
 }
 
 // ForPerson is all that whoever plays someone outside the party may read:
-// what everyone knows, and that person's own page if they have one.
-func (c *Campaign) ForPerson(id string) []Doc {
-	docs := c.Common()
-	if d, ok := c.doc("cast/" + id + ".md"); ok {
-		docs = append(docs, d)
+// what everyone knows, and that person's own page if they have one. In the
+// prologue it's who they were then, because their page knows what comes later.
+func (c *Campaign) ForPerson(id string, past game.Past) []Doc {
+	i := slices.IndexFunc(c.Cast, func(p Person) bool { return p.ID == id })
+	switch {
+	case i < 0:
+		return c.Common()
+	case past == game.Telling:
+		return append(c.Common(), c.Cast[i].then)
 	}
-	return docs
+	return append(c.Common(), c.Cast[i].page)
+}
+
+// InPrologue is whether someone with a page may be met in the prologue.
+func (c *Campaign) InPrologue(id string) bool {
+	return !slices.ContainsFunc(c.Cast, func(p Person) bool { return p.ID == id && p.then.Text == "" })
 }
 
 // PersonForGM is what the Game Master is given about someone in cast/.
-func (c *Campaign) PersonForGM(id string) []Doc {
+func (c *Campaign) PersonForGM(id string, past game.Past) []Doc {
+	if past == game.Telling {
+		if d, ok := c.doc(path.Join("cast", id, prologuePage)); ok {
+			return []Doc{d}
+		}
+	}
 	var docs []Doc
 	for _, p := range []string{"cast/" + id + ".md", "gm/npcs/" + id + ".md"} {
 		if d, ok := c.doc(p); ok {
