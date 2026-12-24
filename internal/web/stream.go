@@ -140,6 +140,9 @@ func (s *Server) follow(ctx context.Context, out stream, p *page, sent int, now 
 			}
 			sent = len(lines)
 		}
+		if again := p.again(sent); len(again) > 0 && out.send("again", again) != nil {
+			return
+		}
 		then = s.seen(p, then, part)
 		if reflect.DeepEqual(then, now) {
 			continue

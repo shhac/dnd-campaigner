@@ -59,25 +59,39 @@ func (v *view) spans(text string) []Span {
 	return append(all, v.named(text[from:], false)...)
 }
 
+// named picks out names. The longest wins, so that somebody's yard isn't taken
+// for somebody.
 func (v *view) named(text string, written bool) []Span {
-	runes, plain := []rune(text), []rune(straight(text))
+	return divide(Span{Text: text, Written: written}, func(plain []rune, i int) (Span, int) {
+		s, _ := v.spellingAt(plain, i)
+		if m, _ := v.markAt("", plain, i); len(m.runes) > len(s.runes) {
+			return Span{Is: m.is}, len(m.runes)
+		}
+		return Span{Person: s.person}, len(s.runes)
+	})
+}
+
+// divide cuts a text wherever find says that a name starts, and how long it is.
+func divide(text Span, find func(plain []rune, i int) (name Span, length int)) []Span {
+	runes, plain := []rune(text.Text), []rune(straight(text.Text))
 	var all []Span
 	from := 0
 	for i := 0; i < len(plain); {
-		s, ok := v.spellingAt(plain, i)
-		if !ok {
+		name, length := find(plain, i)
+		if length == 0 {
 			i++
 			continue
 		}
 		if i > from {
-			all = append(all, Span{Text: string(runes[from:i]), Written: written})
+			all = append(all, Span{Text: string(runes[from:i]), Written: text.Written})
 		}
-		i += len(s.runes)
-		all = append(all, Span{Text: string(runes[i-len(s.runes) : i]), Person: s.person, Written: written})
+		name.Text, name.Written = string(runes[i:i+length]), text.Written
+		all = append(all, name)
+		i += length
 		from = i
 	}
 	if from < len(runes) {
-		all = append(all, Span{Text: string(runes[from:]), Written: written})
+		all = append(all, Span{Text: string(runes[from:]), Written: text.Written})
 	}
 	return all
 }

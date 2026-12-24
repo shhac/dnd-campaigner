@@ -101,7 +101,7 @@ function entry(l, i) {
   const end = cutShort ? ' …' : !quoted ? '' : l.sung ? ' ♪' : '”'
   const text = l.roll ? [`${l.roll.what}: ${l.roll.dice.join(', ')}, total ${l.roll.total}`] : words(l, 0, cutShort ? range(l)[1] : undefined)
   return el('button', { className: 'entry' + (i === shown() ? ' now' : ''), 'data-line': i, css: { '--c': colour(l.from) } },
-    el('h3', {}, el('b', {}, beat ? '' : l.fromName || ''), ' ' + [beat ? 'The scene ends' : route(l), l.skill].filter(Boolean).join(', ')),
+    el('h3', {}, el('b', {}, beat ? '' : l.fromName || ''), ' ' + [beat ? 'The scene ends' : route(l) || ''][0], l.skill ? el('span', { className: 'skill' }, l.skill) : ''),
     el('span', { className: done ? 'did' : '' }, quoted ? (l.sung ? '♪ ' : '“') : '', ...text, end))
 }
 

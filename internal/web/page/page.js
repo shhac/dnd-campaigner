@@ -197,6 +197,12 @@ function open(as, secrets) {
     render()
     play(current())
   })
+  // What some names are names of can take a moment to find out.
+  opened.addEventListener('again', e => {
+    const again = JSON.parse(e.data)
+    for (const { n, text } of again) now.lines[n - 1].text = text
+    if (again.some(({ n }) => n === current()?.n)) render()
+  })
   opened.addEventListener('live', e => {
     const { paused, past, open: seats } = now.live
     now.live = JSON.parse(e.data)

@@ -114,6 +114,8 @@ Devices signed in to Tailscale as you go straight in. Anybody else on your netwo
 
 Each block says who it came from and who noticed. Speech is in quotes and actions are in italics. Each party member has a colour, and everyone outside the party shares another.
 
+In the browser, a name always looks like what it names: the party in their own colours, anybody else underlined, a place with a pin before it, and a skill with a hexagon. A name is marked only once you'd know what it is, so a mark never gives anything away.
+
 ```
 the innkeeper → everyone
   “We're shut.”
@@ -149,6 +151,7 @@ Give these to `play` or `continue`. All but `--web` and `--reveal` are saved wit
 | `--fade-to-black=false` | stops cutting away from intimate scenes. On by default |
 | `--act 2` | lets the Game Master read the campaign's secrets up to that act. Starts at 1, and only you can raise it |
 | `--gm`, `--players`, `--npcs` | which model plays the Game Master, the party, and everyone else. `claude:opus`, `claude:opus` and `claude:sonnet` unless you say |
+| `--names` | in the browser, which model tells people from places when somebody says a name that the campaign doesn't explain. `claude:haiku` unless you say; `none` turns it off. It is given only the words the name was said in, and play never waits for it |
 | `--model Lasinne=claude:sonnet` | a different model for one person, in the party or with a page in `cast/`. Repeat it for more |
 | `--reveal` | also shows journals, private rolls and the Game Master's notes. In the browser, it starts with everybody's secrets on. **Spoilers** |
 

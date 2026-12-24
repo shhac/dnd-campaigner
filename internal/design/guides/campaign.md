@@ -35,6 +35,7 @@ Paths are inside the campaign's folder. Templates are in `campaign-templates/`.
 | `party/opening.md` | `party-opening.md` |
 | `campaign.json`: `cover` | see *The start screen* below |
 | `campaign.json`: `money` | only if the coins aren't gp, sp and cp. Such as `[{"crown": 100, "bit": 10, "penny": 1}]`: one group for each sort that can be changed for each other, and what each coin is worth in the smallest |
+| `campaign.json`: `places` | the places that anybody living there would know, by the names people use, such as `["the Long Water", "Fettle Row"]`. Only ones that `common/` or `party/opening.md` mentions: a place in this list is marked as one whenever it's said, so one that is a secret would be given away |
 | `campaign.json`: `time` | see *The clock* below |
 | `gm/overview.md`, `gm/opening.md`, `gm/style.md` | `overview.md`, `gm-opening.md`, `style.md` |
 | `gm/story-arcs/UNLOCK.md`, `act-1.md` to `act-3.md` | `unlock.md`, `act.md` |

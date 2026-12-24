@@ -14,5 +14,6 @@
       "ruska-pellervo": "Seven feet tall. Has been up there once before, and came back."
     }
   },
-  "time": {"hour": "7:30", "dark": ["16:30", "7:00"]}
+  "time": {"hour": "7:30", "dark": ["16:30", "7:00"]},
+  "places": ["the Nalkamaa", "the Starving Land", "Harmaakallio", "Kylmaharju", "Valkeasuo", "Tsikhe-Dzveli", "the Reeve's Hall"]
 }

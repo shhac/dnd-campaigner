@@ -30,6 +30,21 @@ func (p *page) catchUp() []Line {
 	return p.view.lines
 }
 
+// again is every line that has changed since it was last asked for, among the
+// first so many.
+func (p *page) again(among int) []Line {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	var all []Line
+	for _, i := range p.view.remarked {
+		if i < among {
+			all = append(all, Line{N: p.view.lines[i].N, Text: p.view.lines[i].Text})
+		}
+	}
+	p.view.remarked = nil
+	return all
+}
+
 // lastShown is the last event this page shows, among the first so many.
 func (p *page) lastShown(among int) int {
 	lines := p.catchUp()

@@ -15,5 +15,6 @@
     }
   },
   "money": [{"standard credit": 1}, {"trade token": 1}],
-  "time": {"hour": "16:30"}
+  "time": {"hour": "16:30"},
+  "places": ["Dustmeet", "Chalawan-II", "First Anchor", "Second Anchor", "Third Anchor", "the Shimmerwood", "the Pale Reach", "the Layered Rest"]
 }

@@ -25,5 +25,6 @@
     {"what": "The yard's rent is due, or it loses its lease", "day": 5, "hour": "17:00"},
     {"what": "The Gauge prints a cartoon of the basin, and two stokers are arrested for selling it", "day": 7, "hour": "8:00"},
     {"what": "The Cage takes whoever's in the cells up to the Rim", "day": 9, "hour": "16:30"}
-  ]}
+  ]},
+  "places": ["Kerrow", "the Rim", "the Steps", "the Sump", "the Collar", "the Long Water", "the Quiet House", "Fettle Row", "the Row", "Cuff Street", "Nancarrow's Yard", "the Infirmary", "Wheal Constance", "the Proving Office"]
 }

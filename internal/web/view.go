@@ -29,6 +29,8 @@ type view struct {
 	seen      map[string]bool // people outside the party who have shown themselves where they are
 	arriving  map[string]bool // those in it whose arrival nobody has described yet
 	spellings []spelling
+	marks     []mark
+	remarked  []int             // lines that changed after they were made
 	backdrops map[string]string // files, by their handles
 	// learnt is how people are as far as this viewer has been shown, which can lag
 	// behind the truth. Who is where is for state and stage to say.
@@ -36,8 +38,12 @@ type view struct {
 	sent   map[string]Person // everybody as the page last had them
 }
 
-func newView(v Viewer, c *campaign.Campaign, l *look) *view {
-	return &view{Viewer: v, campaign: c, look: l, state: game.Begin(), seen: map[string]bool{}, arriving: map[string]bool{}, backdrops: map[string]string{}, learnt: game.Begin(), sent: map[string]Person{}}
+func newView(who Viewer, c *campaign.Campaign, l *look) *view {
+	v := &view{Viewer: who, campaign: c, look: l, state: game.Begin(), seen: map[string]bool{}, arriving: map[string]bool{}, backdrops: map[string]string{}, learnt: game.Begin(), sent: map[string]Person{}}
+	v.learnNames(c.Known...)
+	mine, _ := c.Character(v.As)
+	v.learnNames(skills(mine, v.As != "")...)
+	return v
 }
 
 // take adds the line an event makes for this viewer, if it makes one.
@@ -53,6 +59,9 @@ func (v *view) take(e game.Event) {
 	}
 	if e.Kind == game.Due {
 		v.learnt.Apply(e)
+	}
+	if e.Kind == game.Sorted && v.learnNames(e.Names...) {
+		v.remark()
 	}
 	line := Line{Kind: e.Kind, Skill: e.Skill, seq: e.Seq, seenBy: e.SeenBy, raw: e.Text}
 	shown := v.shows(e)
@@ -70,6 +79,7 @@ func (v *view) take(e game.Event) {
 	v.seeAlive()
 	line.Met = v.changed()
 	v.keepTime()
+	v.learnNames(game.Name{Name: v.placeName(v.stage.Place), Is: game.Place})
 	if v.told == nil || !reflect.DeepEqual(*v.told, v.stage) {
 		now := v.stage
 		v.told, line.Stage = &now, &Stage{Place: v.placeName(now.Place), Picture: now.Picture, Night: now.Night, Hour: now.Hour, Coming: now.Coming, People: v.handles(now.People)}

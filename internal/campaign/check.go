@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"path"
 	"strings"
+
+	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
 // NoParty is the problem of a campaign that has no characters yet.
@@ -41,6 +43,12 @@ func (c *Campaign) Problems() []string {
 	for id := range c.Cover.Lines {
 		if !c.InParty(id) {
 			found = append(found, fmt.Sprintf("campaign.json has a line about %q, who isn't in party/", id))
+		}
+	}
+	common := c.common()
+	for _, k := range c.Known {
+		if !strings.Contains(common, game.Bare(k.Name)) {
+			found = append(found, fmt.Sprintf("campaign.json lists the place %q, which neither common/ nor party/opening.md mentions, so nobody should know of it yet", k.Name))
 		}
 	}
 	for _, d := range c.docs {

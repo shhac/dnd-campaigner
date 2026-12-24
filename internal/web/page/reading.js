@@ -166,6 +166,13 @@ export const wordsShown = l => (plain(l).slice(...range(l)) + ' ' + (answered(l)
 // Every word of a song rises and falls, one after another.
 const sway = text => text.split(/(\s+)/).filter(Boolean).map(w => (w.trim() ? el('span', { className: 'sway' }, w) : w))
 
+// Each sort of name always looks the same: one of the party, somebody else, a
+// place or a skill.
+function named(s, t) {
+  if (s.p) return el('span', { className: world().people.get(s.p)?.party ? 'nm' : 'nm other', css: { '--n': colour(s.p) } }, t)
+  return s.is ? el('span', { className: { person: 'nm other', place: 'place', skill: 'skill' }[s.is] }, t) : t
+}
+
 export function words(l, from = 0, to = Infinity) {
   const out = []
   let i = 0
@@ -173,8 +180,8 @@ export function words(l, from = 0, to = Infinity) {
     const t = s.t.slice(Math.max(0, from - i), Math.max(0, to - i))
     i += s.t.length
     if (!t) continue
-    if (l.sung && !s.p) { out.push(...sway(t)); continue }
-    const inner = s.p ? el('span', { className: 'nm', css: { '--n': colour(s.p) } }, t) : t
+    if (l.sung && !s.p && !s.is) { out.push(...sway(t)); continue }
+    const inner = named(s, t)
     out.push(s.w ? el('em', { className: 'written' }, inner) : inner)
   }
   return out

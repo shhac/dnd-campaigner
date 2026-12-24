@@ -10,5 +10,6 @@
   },
   "time": {"hour": "21:30", "coming": [
     {"what": "The Festival of Sealed Words begins", "day": 3, "hour": "9:00", "known": true}
-  ]}
+  ]},
+  "places": ["Kanakkur", "the Marai Quarter", "Kovil Plaza", "Teff Row", "the Nallur Vaults", "Warka Hall"]
 }

@@ -143,5 +143,6 @@ type Condition struct {
 type Span struct {
 	Text    string `json:"t"`
 	Person  string `json:"p,omitempty"`
+	Is      string `json:"is,omitempty"` // a place, a skill, or a person not met yet
 	Written bool   `json:"w,omitempty"`
 }

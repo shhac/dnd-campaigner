@@ -62,6 +62,9 @@ var defaultConflicts = []Conflict{
 	{When: "Committing to something big", Outcomes: []Outcome{{1, 9, "serious reservations"}, {10, 15, "names a price"}, {16, 20, "commits"}}},
 }
 
+// SkillNames are the skills that everybody has, in lower case.
+func SkillNames() []string { return slices.Sorted(maps.Keys(skillAbility)) }
+
 var skillAbility = map[string]string{
 	"acrobatics": "DEX", "animal handling": "WIS", "arcana": "INT", "athletics": "STR",
 	"deception": "CHA", "history": "INT", "insight": "WIS", "intimidation": "CHA",

@@ -14,6 +14,7 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
+	"github.com/shhac/dnd-campaigner/internal/names"
 	"github.com/shhac/dnd-campaigner/internal/screen"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 	"github.com/shhac/dnd-campaigner/internal/table"
@@ -40,6 +41,7 @@ func (c *choices) flags(cmd *cobra.Command) {
 	f.StringVar(&c.settings.GM, "gm", d.GM, "who plays the Game Master, as engine:model")
 	f.StringVar(&c.settings.Players, "players", d.Players, "who plays the party, as engine:model")
 	f.StringVar(&c.settings.NPCs, "npcs", d.NPCs, "who plays everyone else in the world, as engine:model")
+	f.StringVar(&c.settings.Names, "names", d.Names, "in the browser, who tells people from places when a name isn't in the campaign, as engine:model, or none")
 	f.StringToStringVar(&c.own, "model", nil, "who plays one person, as NAME=engine:model, for someone in party/ or cast/")
 	f.BoolVar(&c.reveal, "reveal", false, "also show journals, private rolls and the Game Master's notes")
 	c.view.flags(cmd, "show the game in your browser, where it waits for you to read")
@@ -59,6 +61,9 @@ func (c *choices) over(cmd *cobra.Command, design *campaign.Campaign, saved game
 	}
 	if cmd.Flags().Changed("draw") {
 		saved.Draw = c.settings.Draw
+	}
+	if cmd.Flags().Changed("names") || saved.Names == "" { // or it was saved before there was a choice
+		saved.Names = c.settings.Names
 	}
 	if cmd.Flags().Changed("gm") {
 		saved.GM = c.settings.GM
@@ -103,6 +108,7 @@ func personCalled(design *campaign.Campaign, name string) (string, error) {
 // models are who plays whom.
 type models struct {
 	gm, players, npcs seat.Model
+	names             *seat.Model // nil if names aren't to be sorted
 	own               map[string]seat.Model
 }
 
@@ -113,6 +119,10 @@ func playedBy(s game.Settings) (models, error) {
 	m.players, errs[1] = seat.ParseModel(s.Players)
 	m.npcs, errs[2] = seat.ParseModel(s.NPCs)
 	err := errors.Join(errs[:]...)
+	if s.Names != "none" {
+		sorter, bad := seat.ParseModel(s.Names)
+		m.names, err = &sorter, errors.Join(err, bad)
+	}
 	for id, name := range s.Models {
 		own, bad := seat.ParseModel(name)
 		m.own[id], err = own, errors.Join(err, bad)
@@ -250,7 +260,7 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 		Status: status(play),
 	}
 	if c.view.inBrowser() {
-		return stopped(c.inBrowser(cmd, config, draw), g)
+		return stopped(c.inBrowser(cmd, config, draw, who.names), g)
 	}
 	if text := design.Cover.Text; text != "" && len(log.Events()) == 0 {
 		play.Cover(text)
@@ -260,7 +270,7 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 
 // inBrowser plays on the page, and leaves it open once the session is over. The
 // game runs ahead of whoever is reading, so none of it is printed here.
-func (c *choices) inBrowser(cmd *cobra.Command, config table.Config, draw draws) error {
+func (c *choices) inBrowser(cmd *cobra.Command, config table.Config, draw draws, sorter *seat.Model) error {
 	ctx, log := cmd.Context(), config.Log
 	page, closePage, err := openPage(cmd, web.Config{Campaign: config.Campaign, Events: log.Events, Private: c.reveal}, c.view)
 	if err != nil {
@@ -268,6 +278,16 @@ func (c *choices) inBrowser(cmd *cobra.Command, config table.Config, draw draws)
 	}
 	defer closePage()
 	log.Recorded, config.Hold, config.Thinking, config.Asking = page.Recorded, page.Hold, page.Thinking, page.Asking
+	if sorter != nil {
+		reader := &names.Reader{Opener: config.Opener, Model: *sorter}
+		defer reader.Close()
+		listening := names.Listen(ctx, config.Campaign, log, reader.Ask)
+		defer listening.Close()
+		log.Recorded = func(e game.Event) {
+			page.Recorded(e)
+			listening.Hear(e)
+		}
+	}
 	config.Gallery = page.Gallery // nobody sees a picture in the terminal
 	if draw != nil {
 		config.Draw = func(ctx context.Context, looks art.Looks) (string, error) {

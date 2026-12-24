@@ -31,3 +31,16 @@ func (e Event) Called(by string) string {
 	}
 	return e.Voice
 }
+
+// What a name can be the name of.
+const (
+	Person = "person"
+	Place  = "place"
+)
+
+// Name is a name and what it names. Is is empty when that is neither a person nor
+// a place.
+type Name struct {
+	Name string `json:"name"`
+	Is   string `json:"is,omitempty"`
+}

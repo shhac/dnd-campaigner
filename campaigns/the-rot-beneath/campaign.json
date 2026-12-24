@@ -8,5 +8,6 @@
       "seraphine-duskhollow": "A priest of the god of the dead. The calmest person in any room."
     }
   },
-  "time": {"hour": "21:30", "dark": ["18:30", "6:30"]}
+  "time": {"hour": "21:30", "dark": ["18:30", "6:30"]},
+  "places": ["Baldur's Gate", "the Gate", "the Sword Coast", "the River Chionthar", "the Upper City", "the Lower City", "the Outer City", "the Sewers", "the Blushing Mermaid"]
 }

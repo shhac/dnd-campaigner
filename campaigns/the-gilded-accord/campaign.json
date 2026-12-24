@@ -10,5 +10,6 @@
   },
   "time": {"day": 3, "hour": "9:00", "coming": [
     {"what": "A Fifth Principal must be confirmed, or the Accord is in crisis", "day": 30, "hour": "23:59", "known": true}
-  ]}
+  ]},
+  "places": ["Môrivôs", "the Alcyone Coast", "the Pallisette", "the Accord Chamber", "the Salle de Consigne", "Salthook", "the Spillways"]
 }

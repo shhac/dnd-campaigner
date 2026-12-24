@@ -41,6 +41,7 @@ type Campaign struct {
 	Cover     Cover
 	Money     Money
 	Time      Time
+	Known     []game.Name // people and places that everybody knows of
 
 	docs []Doc
 }
@@ -60,6 +61,7 @@ type settings struct {
 	Cover         Cover     `json:"cover"`
 	Money         Money     `json:"money"`
 	Time          Time      `json:"time"`
+	Places        []string  `json:"places"`
 }
 
 // Load reads the whole campaign once, so nothing written to the folder during a
@@ -103,6 +105,7 @@ func Load(dir string) (*Campaign, error) {
 		}
 	}
 	c.Cast = c.people()
+	c.Known = c.known(chosen.Places)
 	return c, nil
 }
 
