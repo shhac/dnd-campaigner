@@ -255,7 +255,7 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 	fmt.Printf("%s\nSaved as %s\n\n", design.Title, g.ID)
 	config := table.Config{
 		Campaign: design, Log: log, Settings: g.Settings,
-		Opener: seat.Sealed{Dir: folder}, Roll: dice.Fair,
+		Opener: seat.Sealed{Dir: folder}, Roll: dice.Fair, Lots: dice.Fair,
 		GM: who.gm, Player: who.players, NPC: who.npcs, Own: who.own, TurnLimit: turnLimit,
 		Status: status(play),
 	}
