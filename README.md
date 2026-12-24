@@ -114,7 +114,7 @@ Devices signed in to Tailscale as you go straight in. Anybody else on your netwo
 
 Each block says who it came from and who noticed. Speech is in quotes and actions are in italics. Each party member has a colour, and everyone outside the party shares another.
 
-In the browser, a name always looks like what it names: the party in their own colours, anybody else underlined, a place with a pin before it, and a skill with a hexagon. A name is marked only once you'd know what it is, so a mark never gives anything away.
+In the browser, a name always looks like what it names: people are bold, the party in their own colours, while places are tinted green and skills violet. A name is marked only once you'd know what it is, so a mark never gives anything away.
 
 ```
 the innkeeper → everyone
