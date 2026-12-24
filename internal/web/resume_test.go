@@ -287,31 +287,30 @@ func TestAPartyOfAnySizeHasColours(t *testing.T) {
 }
 
 func TestAnArrivalIsNotGivenAwayBeforeItIsDescribed(t *testing.T) {
+	all := withGM("ossara", "tsveri")
 	arrived := []game.Event{
 		{Kind: game.Session, Who: []string{"ossara"}, SeenBy: withGM("ossara")},
 		{Kind: game.Arrival, Who: []string{"ossara"}, Place: "the inn", SeenBy: withGM("ossara")},
-		{Kind: game.Arrival, Actor: game.GM, Who: []string{"tsveri"}, Place: "the inn", SeenBy: withGM("ossara", "tsveri")},
-		{Kind: game.Narration, Actor: game.GM, Text: "The door creaks.", SeenBy: withGM("ossara", "tsveri")},
+		{Kind: game.Arrival, Actor: game.GM, Who: []string{"tsveri"}, Place: "the inn", SeenBy: all},
 	}
 	for why, c := range map[string]struct {
+		as   string
 		then game.Event
 		here bool
 	}{
-		"nothing more": {game.Event{Kind: game.Narration, Actor: game.GM, Text: "Rain."}, false},
-		"described":    {game.Event{Kind: game.Narration, Actor: game.GM, Text: "Tsveri shakes off the rain."}, true},
-		"they speak":   {game.Event{Kind: game.Speech, Actor: "tsveri", Text: "Evening."}, true},
+		"nothing more":        {"ossara", game.Event{Kind: game.Narration, Actor: game.GM, Text: "Rain."}, false},
+		"described":           {"ossara", game.Event{Kind: game.Narration, Actor: game.GM, Text: "Tsveri shakes off the rain."}, true},
+		"they speak":          {"ossara", game.Event{Kind: game.Speech, Actor: "tsveri", Text: "Evening."}, true},
+		"somebody names them": {"ossara", game.Event{Kind: game.Speech, Actor: "ossara", Text: "Where's Tsveri?"}, false},
+		"it's them":           {"tsveri", game.Event{Kind: game.Narration, Actor: game.GM, Text: "Rain."}, true},
+		"the whole table":     {"", game.Event{Kind: game.Narration, Actor: game.GM, Text: "Rain."}, true},
 	} {
-		c.then.SeenBy = withGM("ossara", "tsveri")
-		s := open(t, "the-ember-tithe", append(slices.Clone(arrived), c.then)...)
-		p := through(s, "ossara")
+		c.then.SeenBy = all
+		s := open(t, "the-ember-tithe", append(slices.Clone(arrived), c.then, game.Event{Kind: game.Narration, Actor: game.GM, Text: "Night falls.", SeenBy: all})...)
+		p := through(s, c.as)
 		p.catchUp()
 		if here := slices.Contains(p.view.stage.People, "tsveri"); here != c.here || p.view.knows("tsveri") != c.here {
 			t.Errorf("%s: Tsveri on stage is %v, and known is %v", why, here, p.view.knows("tsveri"))
-		}
-		own := through(s, "tsveri")
-		own.catchUp()
-		if !own.view.knows("tsveri") {
-			t.Errorf("%s: Tsveri doesn't see that they've arrived", why)
 		}
 	}
 }

@@ -11,8 +11,9 @@ import (
 var prowess = []string{"Ability Scores", "Combat Stats", "Skills", "Languages", "Features & Traits", "Spellcasting", "Equipment"}
 
 var (
-	fullPoints = regexp.MustCompile(`(\*\*Hit Points\*\* \| )\d+/(\d+)`)
-	deathSaves = regexp.MustCompile(`(?m)^\*\*Death Saves\*\*.*\n`)
+	fullPoints    = regexp.MustCompile(`(\*\*Hit Points\*\* \| )\d+/(\d+)`)
+	whichCampaign = regexp.MustCompile(`(?m)^\*\*Campaign\*\*.*$`)
+	deathSaves    = regexp.MustCompile(`(?m)^\*\*Death Saves\*\*.*\n`)
 )
 
 // Apart is a character sheet in two halves: who somebody is, and what they can
@@ -22,7 +23,8 @@ func Apart(sheet string) (who, can string) {
 	for i, part := range strings.Split("\n"+sheet, "\n## ") {
 		heading, words, _ := strings.Cut(part, "\n")
 		switch {
-		case i == 0: // which campaign it's for
+		case i == 0:
+			is.WriteString(whichCampaign.ReplaceAllString(part, ""))
 		case heading == "Basic Information":
 			for line := range strings.Lines(words) {
 				into := &is

@@ -259,3 +259,48 @@ func TestAPersonWhoTriesALotDoesNotUseTheSceneUp(t *testing.T) {
 		t.Errorf("after %d tries the scene had gone %d rounds", tried, longest)
 	}
 }
+
+func TestAQuestionIsPutOnlyOnce(t *testing.T) {
+	briefed := ""
+	fake := newFake(t, func(who string, turn int, told string, use call) error {
+		switch {
+		case closing(told):
+		case who == game.GM && turn == 1:
+			use("hand_over", m{"turns": []m{
+				{"who": "Drakkenne", "prompt": "Do you drink?", "decision": false},
+				{"who": "Ossara", "prompt": "Do you go?", "decision": false},
+				{"who": "Verdakho", "prompt": "Do you hide?", "decision": false},
+			}})
+		case who == game.GM && turn == 2:
+			briefed = told
+			use("no_roll", m{"who": "Ossara", "why": "Nobody's looking."})
+			use("hand_over", m{"turns": []m{{"who": "Drakkenne", "prompt": "And now?", "decision": false}}})
+		case who == game.GM:
+			use("end_beat", m{"summary": "Done."})
+		case who == "Drakkenne" && turn == 1:
+			use("say", m{"text": "Cheers, Lasinne."})
+		case who == "Lasinne" && turn == 1:
+			use("say", m{"text": "And you, Drakkenne."})
+		case who == "Ossara" && turn == 1:
+			use("say", m{"text": "Stay there, Lasinne."})
+			use("try", m{"skill": "stealth", "doing": "Ossara slips out.", "hidden": true})
+		default:
+			use("pass", m{})
+		}
+		return nil
+	})
+	log := openLog(t)
+	play(t, ember(t, log, 1, fake))
+	var asked []string
+	for _, e := range log.Events() {
+		if e.Kind == game.Prompt {
+			asked = append(asked, e.Text)
+		}
+	}
+	if want := []string{"Do you drink?", "Do you go?", "And now?"}; !slices.Equal(asked, want) {
+		t.Errorf("%q", asked)
+	}
+	if fake.turns["Verdakho"] < 1 || !strings.Contains(briefed, "They never heard what you asked them: Verdakho.") || !strings.Contains(briefed, "whoever you hand over to: Lasinne, Verdakho.") {
+		t.Errorf("Verdakho had %d turns, and the GM was told %q", fake.turns["Verdakho"], briefed)
+	}
+}
