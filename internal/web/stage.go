@@ -1,6 +1,7 @@
 package web
 
 import (
+	"cmp"
 	"maps"
 	"slices"
 
@@ -11,6 +12,16 @@ import (
 // left behind that someone has gone, so a character notices when the GM next
 // describes something, or when they go somewhere themselves.
 func (v *view) notice(e game.Event, shown bool) {
+	if e.Kind == game.Recap {
+		if shown {
+			v.lookBack(e)
+		}
+		return
+	}
+	if v.recalling && shown {
+		v.recalling, v.longAgo = false, false
+		v.lookAround(cmp.Or(v.As, v.focus(e)))
+	}
 	if shown {
 		v.sight(e)
 	}
@@ -29,6 +40,20 @@ func (v *view) notice(e game.Event, shown bool) {
 	case v.appears(e):
 		v.stage.People = append(slices.Clone(v.stage.People), e.Actor)
 	}
+}
+
+// lookBack sets the stage as this viewer last saw it at a moment of the last
+// session. A page with no place is about now, wherever they are.
+func (v *view) lookBack(e game.Event) {
+	v.recalling = true
+	v.longAgo = e.Place != ""
+	if !v.longAgo {
+		v.lookAround(v.As)
+		return
+	}
+	then := v.last[e.Place]
+	v.stage.Place, v.stage.Picture, v.stage.Night = e.Place, then.Picture, then.Night
+	v.stage.People = slices.DeleteFunc(slices.Clone(e.Who), v.unmet)
 }
 
 // leave takes whoever has walked away off the stage, unless they've come back.

@@ -15,6 +15,7 @@ export const now = {
 
 // How each kind of line is told. Room is how many letters go in one part.
 const kinds = {
+  recap: { room: 300, boxed: true },
   narration: { room: 300, boxed: true },
   prompt: { room: 300, boxed: true },
   enter: { room: 300, boxed: true },

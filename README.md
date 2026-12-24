@@ -32,6 +32,8 @@ With `--web`, the program prints an address to open on this computer. Without it
 
 A new game starts by asking how you want to play: watch everyone, or be one of the characters there at the start. You can change it whenever you like. Some campaigns open with a short scene that only one character was there for. You're shown it if you're watching or playing them, and it's left out if you're somebody else, who wouldn't know.
 
+Each session after the first opens with a short **Previously**: a few pages of what happened last time and where things stand, made from only what you saw of it. **Skip** goes straight to the game.
+
 The game waits for you: while you read one turn, the next is being prepared, and nothing goes further until you get there. Closing the page holds the game too.
 
 | To | Do |
@@ -159,7 +161,7 @@ Give these to `play` or `continue`. All but `--web` and `--reveal` are saved wit
 | `--act 2` | lets the Game Master read the campaign's secrets up to that act. Starts at 1, and only you can raise it |
 | `--gm`, `--players`, `--npcs` | which model plays the Game Master, the party, and everyone else. `claude:opus`, `claude:opus` and `claude:sonnet` unless you say |
 | `--names` | in the browser, which model tells people from places when somebody says a name that the campaign doesn't explain. `claude:haiku` unless you say; `none` turns it off. It is given only the words the name was said in, and play never waits for it |
-| `--reader` | which model reads what the Game Master is about to tell people, for things they couldn't know. `claude:sonnet` unless you say; `none` turns it off. It adds a few seconds to some of the Game Master's turns |
+| `--reader` | which model reads what the Game Master is about to tell people, for things they couldn't know, and writes what each session opens with. `claude:sonnet` unless you say; `none` turns both off. It adds a few seconds to some of the Game Master's turns |
 | `--model Lasinne=claude:sonnet` | a different model for one person, in the party or with a page in `cast/`. Repeat it for more |
 | `--reveal` | also shows journals, private rolls and choices, and the Game Master's notes. In the browser, it starts with everybody's secrets on. **Spoilers** |
 

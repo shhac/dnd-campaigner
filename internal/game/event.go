@@ -97,6 +97,7 @@ const (
 	Due        Kind = "due"        // something will happen by a time, or is dealt with
 	Hand       Kind = "hand"       // a thing or some money changed hands
 	Rest       Kind = "rest"       // people had a rest
+	Recap      Kind = "recap"      // one of the party, or whoever is watching, was reminded of the last session
 	Tick       Kind = "tick"       // one of the actor's turns has gone, for conditions that are counted
 )
 

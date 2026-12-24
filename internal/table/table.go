@@ -16,6 +16,7 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/overhear"
+	"github.com/shhac/dnd-campaigner/internal/recap"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 )
 
@@ -49,6 +50,8 @@ type Config struct {
 	// Overhear reads what the GM is about to tell some people, given what has
 	// happened lately, and finds what they couldn't know. Without it, nobody does.
 	Overhear func(ctx context.Context, lately []string, to, passage string) (overhear.Slip, bool)
+	// Recap reminds somebody of the last session. Without it, nobody is reminded.
+	Recap func(context.Context, recap.Story) ([]recap.Page, error)
 	// TurnLimit is how long one turn may take.
 	TurnLimit time.Duration
 	// Status is told what the table is doing, for the owner to watch.
@@ -137,7 +140,7 @@ func (t *Table) Play(ctx context.Context) error {
 	if err := t.arrival(); err != nil {
 		return err
 	}
-	if err := t.sit(); err != nil {
+	if err := t.gather(ctx); err != nil {
 		return err
 	}
 	for {

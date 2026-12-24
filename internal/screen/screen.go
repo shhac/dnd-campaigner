@@ -124,6 +124,10 @@ func (s *Screen) Event(e game.Event) {
 		if e.Closed {
 			s.rule(e.Text)
 		}
+	case game.Recap:
+		if !s.Everyone() || !slices.ContainsFunc(e.SeenBy, s.campaign.InParty) {
+			s.block(s.paint(bold, "Previously"), "", e.Text)
+		}
 	case game.Narration:
 		s.block(s.route(e, ""), "", e.Text)
 	case game.Speech:

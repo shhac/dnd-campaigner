@@ -16,6 +16,7 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/names"
 	"github.com/shhac/dnd-campaigner/internal/overhear"
+	"github.com/shhac/dnd-campaigner/internal/recap"
 	"github.com/shhac/dnd-campaigner/internal/screen"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 	"github.com/shhac/dnd-campaigner/internal/table"
@@ -43,7 +44,7 @@ func (c *choices) flags(cmd *cobra.Command) {
 	f.StringVar(&c.settings.Players, "players", d.Players, "who plays the party, as engine:model")
 	f.StringVar(&c.settings.NPCs, "npcs", d.NPCs, "who plays everyone else in the world, as engine:model")
 	f.StringVar(&c.settings.Names, "names", d.Names, "in the browser, who tells people from places when a name isn't in the campaign, as engine:model, or none")
-	f.StringVar(&c.settings.Reader, "reader", d.Reader, "who reads what the Game Master is about to tell people, for things they couldn't know, as engine:model, or none")
+	f.StringVar(&c.settings.Reader, "reader", d.Reader, "who reads what the Game Master is about to tell people, for things they couldn't know, and reminds you of the last session, as engine:model, or none")
 	f.StringToStringVar(&c.own, "model", nil, "who plays one person, as NAME=engine:model, for someone in party/ or cast/")
 	f.BoolVar(&c.reveal, "reveal", false, "also show journals, private rolls and the Game Master's notes")
 	c.view.flags(cmd, "show the game in your browser, where it waits for you to read")
@@ -271,6 +272,7 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 	}
 	if who.reader != nil {
 		config.Overhear = overhear.Reader{Opener: config.Opener, Model: *who.reader}.Read
+		config.Recap = recap.Writer{Opener: config.Opener, Model: *who.reader}.Write
 	}
 	if c.view.inBrowser() {
 		return stopped(c.inBrowser(cmd, config, draw, who.names), g)

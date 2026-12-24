@@ -31,7 +31,8 @@ type Settings struct {
 	// doesn't explain, or that none does.
 	Names string `json:"names,omitempty"`
 	// Reader says which model reads what the GM is about to tell people, for
-	// things they couldn't know, or that none does.
+	// things they couldn't know, and writes the reminder that a session opens
+	// with, or that none does.
 	Reader string `json:"reader,omitempty"`
 	// Models are exceptions for one person, by the name the log gives them.
 	Models map[string]string `json:"models,omitempty"`

@@ -49,6 +49,7 @@ async function ready(src) {
 // backdrop shows where they are. The last place stays until the next is ready,
 // and one fades into the other, so that nothing flashes.
 export async function backdrop() {
+  $('#stage').classList.toggle('past', current()?.kind === 'recap')
   const box = $('#place'), picture = world().stage.picture || ''
   if (box.dataset.picture === picture) return
   box.dataset.picture = picture
@@ -148,7 +149,8 @@ export function say(l) {
   box.style.setProperty('--below', below() + 'px')
   box.replaceChildren(el('div', { className: now.part ? '' : told || l.quiet ? 'seep' : 'pop' },
     el('div', { className: 'tag' }, el('b', {}, l.fromName || ''), how ? el('span', {}, how) : ''), bubble(l), l.sung ? rising() : '', el('div', { className: 'tail' }),
-    el('div', { className: 'under' }, l.skill ? el('b', {}, icon('try'), el('span', {}, l.skill)) : '', count > 1 ? el('span', {}, `${now.part + 1} of ${count}`) : '')))
+    el('div', { className: 'under' }, l.skill ? el('b', {}, icon('try'), el('span', {}, l.skill)) : '', count > 1 ? el('span', {}, `${now.part + 1} of ${count}`) : '',
+      l.kind === 'recap' ? el('button', { id: 'skip' }, 'Skip', icon('next')) : '')))
   if (!plate && !told) place(box, l, who)
 }
 

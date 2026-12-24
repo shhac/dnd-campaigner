@@ -29,6 +29,9 @@ func (v *view) word(e game.Event, line *Line) {
 		line.caption(v.crowd(e.Who), e.Text)
 	case game.Prologue:
 		line.caption("", e.Text)
+	case game.Recap:
+		line.caption("Previously", "")
+		line.Text = v.spans(e.Text)
 	case game.Time:
 		line.caption(v.later(e), v.campaign.Time.Say(e.Clock))
 	case game.Hand:

@@ -42,10 +42,15 @@ type view struct {
 	// underway is whether anybody has said or done anything in this scene.
 	underway bool
 	hour     int // on the clock when the last line was made
+	// recalling is whether this viewer is being reminded of the last session, and
+	// longAgo whether the stage is as it was then.
+	recalling, longAgo bool
+	// last is how each place looked when this viewer was last there.
+	last map[string]Stage
 }
 
 func newView(who Viewer, c *campaign.Campaign, l *look) *view {
-	v := &view{Viewer: who, campaign: c, look: l, state: game.Begin(), seen: map[string]bool{}, arriving: map[string]bool{}, backdrops: map[string]string{}, learnt: game.Begin(), sent: map[string]Person{}}
+	v := &view{Viewer: who, campaign: c, look: l, state: game.Begin(), seen: map[string]bool{}, arriving: map[string]bool{}, backdrops: map[string]string{}, learnt: game.Begin(), last: map[string]Stage{}, sent: map[string]Person{}}
 	v.learnNames(c.Known...)
 	mine, _ := c.Character(v.As)
 	v.learnNames(skills(mine, v.As != "")...)
@@ -86,13 +91,20 @@ func (v *view) take(e game.Event) {
 	v.meetStage()
 	v.seeAlive()
 	line.Met = v.changed()
-	v.keepPlace()
-	v.keepTime()
-	v.keepAims()
+	if v.longAgo { // anything more would be about now
+		v.stage = Stage{Place: v.stage.Place, Picture: v.stage.Picture, Night: v.stage.Night, People: v.stage.People}
+	} else {
+		v.keepPlace()
+		v.keepTime()
+		v.keepAims()
+	}
 	v.learnNames(game.Name{Name: v.placeName(v.stage.Place), Is: game.Place})
 	if v.told == nil || !reflect.DeepEqual(*v.told, v.stage) {
 		now := v.stage
 		v.told, line.Stage = &now, &Stage{Place: v.placeName(now.Place), Picture: now.Picture, Night: now.Night, Here: now.Here, Known: now.Known, Hour: now.Hour, Coming: now.Coming, Aims: now.Aims, Ways: now.Ways, Earshot: now.Earshot, People: v.handles(now.People)}
+	}
+	if !v.recalling {
+		v.last[v.stage.Place] = v.stage
 	}
 	v.word(e, &line)
 	line.Answers = v.answers(e, line)
@@ -123,6 +135,8 @@ func (v *view) shows(e game.Event) bool {
 			before := v.learnt.Aims[id].What
 			return (id == v.As || v.Everyone() && v.open(e.Who, v.state.Beside(id))) && before != e.Text && (before == "" || !v.underway)
 		})
+	case game.Recap: // each has their own, and whoever watches everyone has the one that's nobody's
+		return !v.Everyone() || !slices.ContainsFunc(e.SeenBy, v.campaign.InParty)
 	case game.Time:
 		return e.Text != ""
 	case game.Hand:

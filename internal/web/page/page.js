@@ -142,6 +142,14 @@ function pressOn() {
   if (performance.now() - turned >= tooSoon) onward()
 }
 
+// skipPast leaves out what's left of the reminder of last time.
+function skipPast() {
+  const last = now.lines.findLastIndex((l, i) => i >= shown() && l.kind === 'recap' && now.lines.slice(shown(), i).every(l => l.kind === 'recap'))
+  now.at = last
+  now.part = lastPart(now.lines[last])
+  onward()
+}
+
 function backward() {
   const i = shown()
   if (now.part > 0) { now.at = i; now.part-- }
@@ -300,6 +308,7 @@ const named = {
   spot: ahead,
   secret: () => open('', !now.game.private),
   next: pressOn,
+  skip: skipPast,
   cog: () => toggle(),
   mute: () => silence(sound.on),
   music: () => { hush(music.on); controls() },
@@ -317,7 +326,7 @@ function pressed(b) {
 
 // A press on the words goes on to the next ones, unless it was to put away a
 // menu or to pick some of them out.
-const pressedOn = e => e.target.closest('#say,#dice .band') && !$('#options.open,#choices.open') && getSelection().isCollapsed
+const pressedOn = e => e.target.closest('#say,#dice .band') && !e.target.closest('button') && !$('#options.open,#choices.open') && getSelection().isCollapsed
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button'), on = pressedOn(e)
