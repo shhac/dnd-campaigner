@@ -170,6 +170,10 @@ func numbers(c campaign.Character, s game.State, private bool) *Numbers {
 	n := &Numbers{Level: c.Fact("Level"), Armour: c.Fact("Armor Class"), HitPoints: c.Points(s), Abilities: c.Sheet.Abilities}
 	if private {
 		n.Class, n.Skills = c.Fact("Class"), c.Sheet.Skills
+		for _, what := range c.Sheet.Counts {
+			now := c.Count(s, what)
+			n.Counts = append(n.Counts, Count{Name: now.Name, Now: now.Now, Of: now.Of, Use: what.Usable()})
+		}
 	}
 	return n
 }

@@ -90,14 +90,17 @@
 - **Vicious Mockery**: 1d4 psychic damage, WIS save, disadvantage on next attack
 - **Mending**: Repair a single break or tear in an object
 
-### Spell Slots
-| 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th | 9th |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 4 | 2 | - | - | - | - | - | - | - |
-
 ### Known Spells (6)
 **1st Level**: Charm Person, Dissonant Whispers, Healing Word, Detect Magic
 **2nd Level**: Suggestion, Detect Thoughts
+
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| 1st-level spell slots | 4 | long rest |
+| 2nd-level spell slots | 2 | long rest |
+| Bardic Inspiration | 3 | long rest |
 
 ## Equipment
 

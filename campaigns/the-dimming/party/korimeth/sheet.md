@@ -88,16 +88,17 @@
 - **Mending**: Repair a single break or tear in an object
 - **Acid Splash**: 1d6 acid damage to one or two creatures within 5 ft of each other, DEX save
 
-### Spell Slots
-| 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th | 9th |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 2 | - | - | - | - | - | - | - | - |
-
 ### Prepared Spells (INT + half Artificer level, rounded down = 3)
 **1st Level**:
 - **Detect Magic**: Sense magic within 30 ft for 10 minutes (concentration, ritual)
 - **Identify**: Determine properties of a magic item or object (ritual)
 - **Cure Wounds**: Touch, 1d8+2 healing
+
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| 1st-level spell slots | 2 | long rest |
 
 ## Equipment
 

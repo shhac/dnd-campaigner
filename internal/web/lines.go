@@ -103,6 +103,17 @@ type Numbers struct {
 	HitPoints game.Points    `json:"hitPoints"`
 	Abilities map[string]int `json:"abilities"`
 	Skills    map[string]int `json:"skills"`
+	// Counts are what they use up, and what builds up in them.
+	Counts []Count `json:"counts,omitempty"`
+}
+
+// Count is how much somebody has of something. Of is nothing for what builds up,
+// and Use is whether they can choose to use it.
+type Count struct {
+	Name string `json:"name"`
+	Now  int    `json:"now"`
+	Of   int    `json:"of,omitempty"`
+	Use  bool   `json:"use,omitempty"`
 }
 
 // Condition is something that has hold of somebody.

@@ -91,17 +91,20 @@
 - **Minor Illusion**: Create a sound or image for 1 minute
 - **Thaumaturgy**: Minor sensory effects (from Infernal Legacy)
 
-### Pact Magic Slots
-| 2nd |
-|:---:|
-| 2 (regain on short rest) |
-
 ### Known Spells (4)
 **1st Level (cast at 2nd)**: Charm Person, Faerie Fire
 **2nd Level**: Misty Step, Suggestion
 
 ### Infernal Legacy (1/long rest)
 **Hellish Rebuke** (2nd level): Reaction when damaged, 3d10 fire damage (DEX save half)
+
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| 2nd-level spell slots | 2 | short rest |
+| Fey Presence | 1 | short rest |
+| Hellish Rebuke | 1 | long rest |
 
 ## Equipment
 

@@ -77,6 +77,14 @@ Age 27. She.
 ### Background Feature
 - **Make Way**: In a fire, a flood or a collapse, people do what the coat tells them. She can enter any building on the Steps to inspect it for fire, day or night
 
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| Second Wind | 1 | short rest |
+| Action Surge | 1 | short rest |
+| Superiority Dice | 4 | short rest |
+
 ## Equipment
 
 ### Worn/Carried

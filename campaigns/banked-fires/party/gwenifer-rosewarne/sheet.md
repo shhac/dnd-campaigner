@@ -88,14 +88,23 @@ It's all one thing to her, the moving of warmth from here to there: frost to sto
 ### Cantrips
 - Mage Hand, Message, Ray of Frost
 
-### Spell Slots
-| 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th | 9th |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 4 | 2 | - | - | - | - | - | - | - |
-
 ### Prepared/Known Spells
 **1st Level**: Detect Magic, Mage Armor, Shield, Sleep (prepared); Alarm, Feather Fall, Fog Cloud, Ice Knife (in the book)
 **2nd Level**: Arcane Lock, Hold Person
+
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| 1st-level spell slots | 4 | long rest |
+| 2nd-level spell slots | 2 | long rest |
+| Arcane Recovery | 1 | long rest |
+
+## What Builds Up
+
+| What | Goes up with | A short rest takes off |
+|---|---|---|
+| Heat | spell slots, by their level | 2 |
 
 ## Equipment
 

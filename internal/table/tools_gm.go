@@ -65,7 +65,7 @@ type (
 func (t *Table) gmTools() []seat.Tool {
 	to := seat.List("to", "Who perceives this: names, or \"everyone\". If it's said quietly, or only some are close enough or sharp enough to catch it, name them.")
 	seenBy := seat.Maybe(seat.List("seen_by", "Other party members who would see the roll. The one rolling always does."))
-	return append(slices.Concat(t.castGMTools(), t.sceneryTools(), t.dressingTools(), t.healthTools()),
+	return append(slices.Concat(t.castGMTools(), t.sceneryTools(), t.dressingTools(), t.healthTools(), t.countingTools()),
 		seat.NewTool("narrate", "Describe what the party perceives. People speak for themselves, so don't write their words here: cue them.",
 			seat.Object(seat.Text("text", "Prose for the players. No DCs, no numbers, nothing they couldn't perceive."), to),
 			gmTool(t, func(_ *turn, a narrateArgs) (string, error) {

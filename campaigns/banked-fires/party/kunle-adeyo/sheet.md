@@ -82,6 +82,12 @@ Age 31. He. The first name is said KOON-leh.
 ### Background Feature
 - **Attending**: The apron gets him into sickrooms, cells and morgues. Provers often ask a dresser to look at a hand and say what he sees
 
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| Healer's kit | 10 | - |
+
 ## Equipment
 
 ### Worn/Carried

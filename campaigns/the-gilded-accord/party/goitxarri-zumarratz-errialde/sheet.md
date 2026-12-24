@@ -84,6 +84,14 @@
 ### Background Feature
 - **Military Rank**: Soldiers loyal to the Rampart recognize Goitxarri's rank and defer to his authority. He can invoke his rank to requisition simple equipment or horses from Rampart garrisons, and to gain access to military installations.
 
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| Second Wind | 1 | short rest |
+| Action Surge | 1 | short rest |
+| Superiority Dice | 4 | short rest |
+
 ## Equipment
 
 ### Worn/Carried

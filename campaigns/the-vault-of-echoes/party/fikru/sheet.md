@@ -98,14 +98,16 @@ A small mechanical spider that sits on Sparks' shoulder. Functions as scout, loo
 - Mending
 - Fire Bolt (1d10 fire, range 120 ft)
 
-### Spell Slots
-| 1st |
-|:---:|
-| 3 |
-
 ### Prepared Spells (INT mod + half artificer level = 4)
 **1st Level**: Detect Magic, Identify, Magic Missile, Thunderwave
 **Always Prepared (Armorer)**: Magic Missile, Thunderwave
+
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| 1st-level spell slots | 3 | long rest |
+| Fury of the Small | 1 | short rest |
 
 ## Equipment
 

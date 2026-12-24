@@ -150,6 +150,8 @@ function numbers(n) {
   return [
     el('div', { className: 'big' }, fact(n.class, 'class'), fact(n.level, 'level'), fact(points(n), 'hit points'), fact(n.armour, 'armour class')),
     el('dl', {}, ...['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'].map(a => el('div', {}, el('dt', {}, a), el('dd', {}, signed(n.abilities[a] ?? 0))))),
+    n.counts?.length ? el('h3', {}, 'What’s left') : '',
+    el('ul', {}, ...(n.counts || []).map(c => el('li', {}, el('span', {}, c.name), el('b', {}, c.of ? `${c.now} of ${c.of}` : c.now)))),
     skills.length ? el('h3', {}, 'Good at') : '',
     el('ul', {}, ...skills.map(([k, v]) => el('li', {}, el('span', {}, k), el('b', {}, signed(v))))),
   ]

@@ -71,6 +71,18 @@
 ### Background Feature
 - **Military Rank**: Eamon served in the Third Anchor security forces. Other soldiers from human settlements recognize his training and may defer to his experience. He can invoke his former rank to request assistance from active-duty personnel, though compliance is not guaranteed.
 
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| Second Wind | 1 | short rest |
+
+## What Builds Up
+
+| What | Goes up with | A short rest takes off |
+|---|---|---|
+| Shield heat | each hit while the shield is up | all |
+
 ## Equipment
 
 ### Worn/Carried

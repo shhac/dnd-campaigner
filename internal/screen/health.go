@@ -3,6 +3,7 @@ package screen
 import (
 	"fmt"
 	"slices"
+	"strings"
 
 	"github.com/shhac/dnd-campaigner/internal/game"
 )
@@ -52,4 +53,20 @@ func (s *Screen) condition(e game.Event) {
 		notes = e.Condition.Notes
 	}
 	s.block(s.people([]string{e.Actor})+s.paint(dim, " · "+what), dim, notes)
+}
+
+// tally says what somebody used up or got back, to whoever may know what they have.
+func (s *Screen) tally(e game.Event) {
+	if !s.Means(e.Actor) {
+		return
+	}
+	var all []string
+	for _, c := range e.Counts {
+		if c.Rises() {
+			all = append(all, fmt.Sprintf("%s now %d", c.Name, c.Now))
+			continue
+		}
+		all = append(all, fmt.Sprintf("%s, %d of %d left", c.Name, c.Now, c.Of))
+	}
+	s.block(s.people([]string{e.Actor})+s.paint(dim, " · "+strings.Join(all, "; ")), "", "")
 }

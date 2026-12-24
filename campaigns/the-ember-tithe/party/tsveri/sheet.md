@@ -72,6 +72,12 @@ Tsveri has no formal class. What she has is Communion infantry training -- six m
 ### Background Feature
 - **Communion Deserter**: Tsveri knows Communion military structure from the inside -- patrol schedules, chain of command, the hymns they sing before a cauterization, the substance they pour into the channels, the blessing the officers read over the dead. This knowledge is tactically valuable and emotionally unbearable. When the party encounters Communion forces, she can identify unit types, estimate strength, and predict tactics -- but each time she does, it costs her something she doesn't show.
 
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| Killing Blow | 1 | short rest |
+
 ## Equipment
 
 ### Worn/Carried

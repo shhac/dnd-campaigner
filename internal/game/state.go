@@ -28,6 +28,9 @@ type State struct {
 	// Bodies are what play has done to people, and Dead whoever has died.
 	Bodies map[string]Body
 	Dead   []string
+	// Counts are what people have used up or that has built up in them, by whose
+	// they are and what they're called. Whatever isn't here is as their sheet says.
+	Counts map[string]map[string]Count
 	// Pending are attempts the GM hasn't settled, oldest first.
 	Pending []Event
 }
@@ -60,7 +63,7 @@ type Role struct{ Name, Called, Place string }
 // Begin is a game in which nothing has happened.
 func Begin() State {
 	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{},
-		Bodies: map[string]Body{}}
+		Bodies: map[string]Body{}, Counts: map[string]map[string]Count{}}
 }
 
 // Replay works out the state after some events.
@@ -101,6 +104,8 @@ func (s *State) Apply(e Event) {
 		s.fare(e.Actor, *e.Saves)
 	case Afflict:
 		s.condition(e)
+	case Tally:
+		s.tally(e)
 	case Tick:
 		s.tick(e.Actor)
 	case Enter:

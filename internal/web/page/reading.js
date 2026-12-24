@@ -35,6 +35,7 @@ const kinds = {
   hurt: { plate: true },
   dying: { plate: true },
   condition: { plate: true },
+  rest: { plate: true },
 }
 export const kind = l => kinds[l.kind] || {}
 // A plate is a caption with nobody's words on it.

@@ -18,13 +18,13 @@ const ways = {
   },
   act: {
     name: 'Do', sent: 'Done. Add something more, or you’re done.', tab: () => true, asks: p => `What ${p.name} does, such as: ${p.name} sits down.`, send: () => 'Do it',
-    details: () => [unseen(), face()],
-    args: text => ({ text, hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
+    details: () => [...spending(), unseen(), face()],
+    args: text => ({ text, using: using(), hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
   },
   try: {
     name: 'Try', tab: () => true, asks: p => `What ${p.name} attempts, but not how it goes. Then your turn is over.`, send: () => 'Try it',
-    details: ({ checks }) => [choose('skill', 'With', checks.map(c => [c.name, `${c.name} ${signed(c.bonus)}`])), unseen(), face()],
-    args: text => ({ skill: draft.skill, doing: text, hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
+    details: ({ checks }) => [choose('skill', 'With', checks.map(c => [c.name, `${c.name} ${signed(c.bonus)}`])), ...spending(), unseen(), face()],
+    args: text => ({ skill: draft.skill, doing: text, using: using(), hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
   },
   torn: {
     name: 'Torn', tab: () => true, send: () => 'Roll for it',
@@ -47,7 +47,7 @@ const ways = {
 const moods = ['amused', 'angry', 'worried', 'sad', 'surprised', 'determined', 'hurt']
 
 // What has been written stays until it's sent, whatever happens on the page.
-const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, mood: '', skill: '', over: '', outfit: '' })
+const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, mood: '', skill: '', over: '', outfit: '', spend: false, using: {} })
 let draft = fresh()
 let nudged = '' // whoever is being nudged, if anybody is
 let folded = false
@@ -72,7 +72,7 @@ export function hand() {
   if (!open) return void (drawn = '')
   box.style.setProperty('--c', whose().colour)
   $('#turn').style.setProperty('--c', whose().colour)
-  const wanted = [nudged, now.live.yours, way(), folded, wearing(), how(), ...world().stage.people].join(' ')
+  const wanted = [nudged, now.live.yours, way(), folded, wearing(), how(), ...have().map(c => c.now), ...world().stage.people].join(' ')
   if (wanted === drawn) return
   const first = !drawn
   drawn = wanted
@@ -112,7 +112,9 @@ function tabs(chosen) {
   return el('div', { className: 'ways' }, ...offered.map(([id, { name }]) => el('button', { 'data-way': id, 'aria-pressed': id === chosen }, icon(id), name)))
 }
 
-const how = () => (me() ? condition(me()) : '')
+const how = () => (me() ? [condition(me()), ...counts().filter(c => !c.of && c.now).map(c => `${c.name} ${c.now}`)].filter(Boolean).join(' · ') : '')
+const counts = () => me()?.numbers?.counts || []
+const have = () => counts().filter(c => c.use)
 const wearing = () => me()?.look
 
 // quietly is whoever is near enough to say something to alone.
@@ -126,6 +128,22 @@ function quietly() {
   return [chip({ 'data-to': '' }, !draft.whisper, 'Aloud'),
     one ? chip({ 'data-to': one.id }, draft.to.length > 0, `Quietly to ${one.name}`) : chip({ 'data-does': 'whisper', 'aria-expanded': draft.whisper }, draft.whisper, draft.whisper ? 'Quietly to' : 'Quietly…'),
     ...(draft.whisper && !one ? near.map(p => chip({ 'data-to': p.id }, draft.to.includes(p.id), p.name)) : [])]
+}
+
+// spending is what this could use up. Each touch uses one more, until there are
+// no more of it.
+function spending() {
+  if (!have().length) return []
+  const chosen = Object.keys(draft.using).length > 0, open = draft.spend || chosen
+  const chip = ({ name, now: left }) => {
+    const n = draft.using[name] || 0
+    return el('button', { className: 'chip', 'data-use': name, 'aria-pressed': n > 0, disabled: !left }, `${name}${n > 1 ? ` ×${n}` : ''} `, el('small', {}, `${left - n} left`))
+  }
+  return [el('button', { className: 'chip', 'data-does': 'spend', 'aria-expanded': open, 'aria-pressed': false }, icon('spend'), open ? 'Using' : 'Use up…'), ...(open ? have().map(chip) : [])]
+}
+const using = () => {
+  const all = Object.entries(draft.using).map(([what, how_many]) => ({ what, how_many }))
+  return all.length ? all : undefined
 }
 
 const unseen = () => toggle('hide', 'unseen', 'Unnoticed', draft.hidden)
@@ -144,7 +162,7 @@ async function send() {
   const answer = await (who ? post('seat', { who, do: 'nudge', text: text.value }) : post('move', { tool: doing, with: ways[doing].args(text?.value.trim() || '') }))
   if (!answer.ok) return refused(answer.says)
   if (text) text.value = ''
-  Object.assign(draft, { mood: '', hidden: false, sung: false, whisper: false, to: [] })
+  Object.assign(draft, { mood: '', hidden: false, sung: false, whisper: false, to: [], spend: false, using: {} })
   if (who) return drop(`${member(who).name} will lean that way when their turn comes.`)
   build()
   tell(doing === 'torn' ? answer.says : ways[doing].sent || '')
@@ -187,11 +205,20 @@ const does = {
   drop: () => drop(),
   hide: () => { draft.hidden = !draft.hidden; build() },
   whisper: () => { draft.whisper = true; build() },
+  spend: () => { draft.spend = !draft.spend; draft.using = {}; build() },
   sing: () => { draft.sung = !draft.sung; build() },
 }
 
-function pressed({ dataset: { does: what, way: chosen, to } }) {
+function use(name) {
+  const n = (draft.using[name] || 0) + 1
+  if (n > have().find(c => c.name === name).now) delete draft.using[name]
+  else draft.using[name] = n
+  build()
+}
+
+function pressed({ dataset: { does: what, way: chosen, to, use: one } }) {
   if (chosen) { draft.way = chosen; return hand() }
+  if (one) return use(one)
   if (to === undefined) return does[what]?.()
   draft.whisper = !!to
   // Only Aloud stops it being quiet, so nothing meant for one person is ever

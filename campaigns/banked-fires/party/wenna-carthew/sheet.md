@@ -88,14 +88,24 @@ It's a knack with warmth, and that's all it is: moving it out of here and into t
 ### Cantrips
 - Mending, Produce Flame, Shape Water
 
-### Spell Slots
-| 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th | 9th |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 4 | 2 | - | - | - | - | - | - | - |
-
 ### Prepared/Known Spells
 **1st Level**: Cure Wounds, Fog Cloud, Healing Word, Ice Knife
 **2nd Level**: Heat Metal, Hold Person (the cold takes their legs), Lesser Restoration, Spike Growth (ice)
+
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| 1st-level spell slots | 4 | long rest |
+| 2nd-level spell slots | 2 | long rest |
+| Banking down | 2 | short rest |
+| Natural Recovery | 1 | long rest |
+
+## What Builds Up
+
+| What | Goes up with | A short rest takes off |
+|---|---|---|
+| Heat | spell slots, by their level | 2 |
 
 ## Equipment
 

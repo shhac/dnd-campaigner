@@ -87,11 +87,6 @@
 - **Prestidigitation**: Minor magical effects
 - **Minor Illusion**: Sound or image for 1 minute (racial)
 
-### Spell Slots
-| 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th | 9th |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 4 | 2 | - | - | - | - | - | - | - |
-
 ### Spellbook
 **1st Level**: Mage Armor, Detect Magic (divination), Identify (divination), Find Familiar (conjuration), Shield, Comprehend Languages (divination), Alarm (abjuration)
 **2nd Level**: Augury (divination), See Invisibility (divination)
@@ -99,6 +94,15 @@
 ### Typical Prepared Spells (INT mod + wizard level = 6)
 **1st Level**: Mage Armor, Detect Magic, Shield, Find Familiar
 **2nd Level**: Augury, See Invisibility
+
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| 1st-level spell slots | 4 | long rest |
+| 2nd-level spell slots | 2 | long rest |
+| Arcane Recovery | 1 | long rest |
+| Portent | 2 | long rest |
 
 ## Equipment
 

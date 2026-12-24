@@ -86,16 +86,21 @@
 **Spell Save DC**: 12 (8 + 2 proficiency + 2 CHA)
 **Spell Attack Bonus**: +4
 
-### Spell Slots
-| 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th | 9th |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 3 | - | - | - | - | - | - | - | - |
-
 ### Oath Spells (Always Prepared)
 **1st Level**: Protection from Evil and Good, Sanctuary
 
 ### Prepared Spells (CHA mod + half paladin level = 3)
 **1st Level**: Cure Wounds, Shield of Faith, Command
+
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| 1st-level spell slots | 3 | long rest |
+| Divine Sense | 3 | long rest |
+| Lay on Hands | 15 | long rest |
+| Channel Divinity | 1 | short rest |
+| Healer's kit | 10 | - |
 
 ## Equipment
 

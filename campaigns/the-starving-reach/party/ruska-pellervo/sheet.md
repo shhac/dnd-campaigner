@@ -83,6 +83,13 @@ When raging, the first creature Ruska hits with an attack on her turn has spectr
 ### Background Feature
 - **Wanderer**: Excellent memory for geography and terrain. Can always find food and fresh water for herself and five others in wilderness, provided the land offers berries, small game, water, etc.
 
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| Stone's Endurance | 1 | short rest |
+| Rage | 3 | long rest |
+
 ## Equipment
 
 ### Worn/Carried

@@ -85,13 +85,23 @@ Age 34, and looks a year or two less. She's beautiful, very tall and dark-eyed, 
 
 Heat into a wound, to close it. Heat into the rod, till it glows. A stillness that she can put round somebody like a coat. She'd call it sin, and uses it when there's nobody to see.
 
-### Spell Slots
-| 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th | 9th |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 3 | - | - | - | - | - | - | - | - |
-
 ### Prepared/Known Spells
 **1st Level**: Command, Cure Wounds, Heroism (prepared, any three); Sanctuary, Shield of Faith (always ready, by her oath. Shield of Faith stands in for Protection from Evil and Good, which this world has no use for)
+
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| 1st-level spell slots | 3 | long rest |
+| Divine Sense | 3 | long rest |
+| Lay on Hands | 15 | long rest |
+| Channel Divinity | 1 | short rest |
+
+## What Builds Up
+
+| What | Goes up with | A short rest takes off |
+|---|---|---|
+| Heat | spell slots, by their level | 2 |
 
 ## Equipment
 

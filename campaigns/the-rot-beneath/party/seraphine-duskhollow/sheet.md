@@ -94,11 +94,6 @@
 - Sacred Flame
 - Guidance
 
-### Spell Slots
-| 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th | 9th |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 2 | - | - | - | - | - | - | - | - |
-
 ### Prepared Spells
 Can prepare WIS mod + Cleric level = 4 spells (plus domain spells)
 
@@ -107,6 +102,13 @@ Can prepare WIS mod + Cleric level = 4 spells (plus domain spells)
 - Detect Magic
 - Guiding Bolt
 - Shield of Faith
+
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| 1st-level spell slots | 2 | long rest |
+| Eyes of the Grave | 3 | long rest |
 
 ## Equipment
 

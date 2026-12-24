@@ -95,14 +95,23 @@ It all goes through her voice and her breath: a shimmer of hot air that changes 
 ### Cantrips
 - Minor Illusion, Vicious Mockery
 
-### Spell Slots
-| 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th | 9th |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 4 | 2 | - | - | - | - | - | - | - |
-
 ### Prepared/Known Spells
 **1st Level**: Disguise Self, Healing Word, Heroism, Thunderwave
 **2nd Level**: Shatter, Suggestion
+
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| 1st-level spell slots | 4 | long rest |
+| 2nd-level spell slots | 2 | long rest |
+| Bardic Inspiration | 3 | long rest |
+
+## What Builds Up
+
+| What | Goes up with | A short rest takes off |
+|---|---|---|
+| Heat | spell slots, by their level | 2 |
 
 ## Equipment
 

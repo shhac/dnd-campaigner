@@ -77,6 +77,14 @@
 ### Feat
 - **Tough**: +2 HP per level (included in HP total)
 
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| Second Wind | 1 | short rest |
+| Action Surge | 1 | short rest |
+| Superiority Dice | 4 | short rest |
+
 ## Equipment
 
 ### Worn/Carried

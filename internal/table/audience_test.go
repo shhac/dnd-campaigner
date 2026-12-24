@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/shhac/dnd-campaigner/internal/art"
+	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/web"
@@ -230,6 +231,9 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("act", m{"text": say(me+"-hidden", "G"+me), "hidden": true, "mood": "hurt"})
 			use("act", m{"text": say(me+"-misplaced", ""), "to": []string{"Lasinne"}})
 			use("torn", m{"over": "Going along with a plan"})
+			if who == "Ossara" {
+				use("act", m{"text": "Ossara waits.", "using": uses("<<power=GO>>")})
+			}
 			if who == "Ossara" { // the last to go, because the GM settles what's hidden before anyone else does
 				use("try", m{"skill": "stealth", "doing": say(me+"-try", "G"+me), "hidden": true})
 				return nil
@@ -278,6 +282,8 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("roll", m{"dice": "1d6", "for": say("damage", "GV"), "seen_by": []string{"Verdakho"}})
 			use("hurt", m{"who": "Drakkenne", "dice": "1", "from": say("hurt", "GD"), "to": []string{"Drakkenne"}})
 			use("hurt", m{"who": "Lasinne", "dice": "1", "from": say("hurt-below", below), "to": []string{"Drakkenne", "Ossara", "Currodze"}})
+			use("tally", m{"who": "Drakkenne", "what": "<<fury=GD>>", "change": 2})
+			use("rest", m{"who": []string{"Drakkenne", "Lasinne"}})
 			use("condition", m{"who": "Drakkenne", "condition": say("ill", "GD"), "notes": say("ill-notes", "GD")})
 			use("condition", m{"who": "Drakkenne", "condition": say("marked", "G"), "notes": say("marked-notes", "G"), "unaware": true})
 			use("condition", m{"who": "Drakkenne", "condition": say("lit", below), "notes": say("lit-notes", "GD"), "to": []string{"Lasinne", "Ossara", "Currodze"}})
@@ -298,6 +304,14 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 
 	dir := planted(t)
 	design, log := load(t, dir), openLog(t)
+	for i, c := range design.Party {
+		switch c.ID {
+		case "ossara":
+			design.Party[i].Sheet.Counts = []campaign.Counted{{Name: "<<power=GO>>", Of: 9}}
+		case "drakkenne":
+			design.Party[i].Sheet.Counts = []campaign.Counted{{Name: "<<fury=GD>>", Rises: true}}
+		}
+	}
 	gallery, err := art.Load(dir)
 	if err != nil {
 		t.Fatal(err)
@@ -333,6 +347,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Verdakho M-aloud1=GVM", "Mardvex brief-m2=GM", "Mardvex look-m2=GVTM", "Mardvex T-aloud1=GVTM", "Lasinne C-whisper1=GLC",
 		"Lasinne nudge-V1=L",
 		"Drakkenne hurt2=GD", "Lasinne hurt-below2=GDLOC", "Drakkenne ill-notes2=GD", "Ossara lit2=GDLOC", "gm marked2=G",
+		"Ossara power=GO", "gm power=GO", "Drakkenne fury=GD",
 		"Ossara garb-open=" + everyone, "Verdakho garb-secret=GVTM", "Mardvex garb-secret=GVTM",
 	} {
 		if !seen[want] {

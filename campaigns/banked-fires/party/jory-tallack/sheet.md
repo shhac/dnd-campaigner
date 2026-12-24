@@ -90,14 +90,23 @@ He doesn't call them spells. They're things that happen when he pushes at the wa
 ### Cantrips
 - Control Flames, Fire Bolt, Mending, Prestidigitation
 
-### Spell Slots
-| 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th | 9th |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 4 | 2 | - | - | - | - | - | - | - |
-
 ### Prepared/Known Spells
 **1st Level**: Absorb Elements, Burning Hands, Catapult
 **2nd Level**: Heat Metal (not usually a sorcerer's, but it's what he does best)
+
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| 1st-level spell slots | 4 | long rest |
+| 2nd-level spell slots | 2 | long rest |
+| Sorcery Points | 3 | long rest |
+
+## What Builds Up
+
+| What | Goes up with | A short rest takes off |
+|---|---|---|
+| Heat | spell slots, by their level | 2 |
 
 ## Equipment
 

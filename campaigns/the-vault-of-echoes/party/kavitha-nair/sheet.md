@@ -78,6 +78,13 @@
 ### Background Feature
 - **Foreign Observer**: Kavitha claims to be a scholar from a distant city-state, studying Kanakkur's contract magic system. This cover grants access to academic circles and provides a plausible excuse for asking detailed questions about ward systems, contract law, and civic infrastructure.
 
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| Unsettling Visage | 1 | short rest |
+| Wails from the Grave | 2 | long rest |
+
 ## Equipment
 
 ### Worn/Carried

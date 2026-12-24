@@ -8,7 +8,7 @@ import (
 
 // prowess is the parts of a character sheet that are about what somebody can
 // do rather than who they are.
-var prowess = []string{"Ability Scores", "Combat Stats", "Skills", "Languages", "Features & Traits", "Spellcasting", "Equipment"}
+var prowess = []string{"Ability Scores", "Combat Stats", "Skills", "Languages", "Features & Traits", "Spellcasting", runsOut, buildsUp, "Equipment"}
 
 var (
 	fullPoints    = regexp.MustCompile(`(\*\*Hit Points\*\* \| )\d+/(\d+)`)

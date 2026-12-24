@@ -87,17 +87,19 @@
 - **Vicious Mockery**: 1d4 psychic damage, WIS save, disadvantage on next attack
 - **Minor Illusion**: Create a sound or image for 1 minute
 
-### Spell Slots
-| 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th | 9th |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 2 | - | - | - | - | - | - | - | - |
-
 ### Known Spells (4)
 **1st Level**:
 - **Charm Person**: Humanoid regards you as friendly; WIS save
 - **Dissonant Whispers**: 3d6 psychic damage, target must flee; WIS save for half, no flee
 - **Healing Word**: Bonus action, 1d4+2 healing at 60 ft range
 - **Detect Magic**: Sense magic within 30 ft for 10 minutes (concentration, ritual)
+
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| 1st-level spell slots | 2 | long rest |
+| Bardic Inspiration | 2 | long rest |
 
 ## Equipment
 

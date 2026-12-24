@@ -76,14 +76,22 @@
 ### Cantrips
 - {Cantrip 1}
 
-### Spell Slots
-| 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th | 9th |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| {slots} | {slots} | {slots} | {slots} | {slots} | {slots} | {slots} | {slots} | {slots} |
-
 ### Prepared/Known Spells
 **1st Level**: {Spell 1}, {Spell 2}
 **2nd Level**: {Spell 1}
+
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| 1st-level spell slots | {slots} | long rest |
+| {Power with a limit} | {uses} | {short rest, long rest, or - if it has to be bought or found} |
+
+## What Builds Up
+
+| What | Goes up with | A short rest takes off |
+|---|---|---|
+| {Such as heat or strain} | {spell slots, by their level. Or anything else, which the GM counts} | {a number, or all} |
 
 ## Equipment
 

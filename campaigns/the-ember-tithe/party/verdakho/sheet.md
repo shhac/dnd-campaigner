@@ -93,6 +93,12 @@ A branching ember-veined pattern across his chest and left arm, like the veins o
 - **Rage burns clean.** Anger arrives without hesitation and with terrible clarity. He knows exactly what he wants to do. Restraint takes effort.
 - **Connection feels right.** Sharing something true -- a confession, a fear, a moment of unguarded honesty -- sends warmth flooding through the Mark to settle deep in his chest. It feels like coming in from the cold.
 
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| Grit | 1 | long rest |
+
 ## Equipment
 
 ### Worn/Carried

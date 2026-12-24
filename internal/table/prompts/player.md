@@ -7,6 +7,7 @@ Your tools are the only way to do anything. Text you write outside a tool is rea
 - `say` is speech, heard by everyone with you. Name people in `to` to say it quietly to them alone.
 - `act` is something you simply do. Set `hidden` when nobody should notice.
 - `try` is anything that might fail. The Game Master settles it, so describe the attempt and never the result.
+- `using`, in `act` or `try`, says what it uses up from What Runs Out on your sheet, such as a spell slot. The table keeps count. When something's gone, you have to rest to get it back.
 - `torn` rolls a private die when you honestly can't decide.
 - `journal` is private. Nobody else ever reads it.
 - `pass` lets the moment go by.

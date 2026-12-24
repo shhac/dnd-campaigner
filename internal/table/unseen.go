@@ -63,7 +63,7 @@ func (t *Table) freshStart(id string, since int) bool {
 		switch e.Kind {
 		case game.Beat:
 			return true
-		case game.Move, game.Arrival, game.Hurt:
+		case game.Move, game.Arrival, game.Hurt, game.Rest:
 			return e.Witnessed(id)
 		case game.Roll:
 			return e.Actor == game.GM && e.Witnessed(id)

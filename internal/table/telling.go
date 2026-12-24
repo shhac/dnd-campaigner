@@ -52,6 +52,10 @@ func (t *Table) tell(to string, e game.Event) string {
 		return tellDying(who, *e.Saves)
 	case game.Afflict:
 		return t.tellCondition(to, who, e)
+	case game.Tally:
+		return "[" + who + ": " + changing(e.Counts) + "]"
+	case game.Rest:
+		return "[" + t.resting(to, e) + "]"
 	case game.Enter:
 		return entrance(to, e)
 	case game.Prologue:

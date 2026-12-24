@@ -85,15 +85,15 @@
 - Minor Illusion
 - Thaumaturgy (racial)
 
-### Spell Slots
-| 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th | 9th |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 1 | - | - | - | - | - | - | - | - |
-
-**Pact Magic**: All warlock spell slots are 1st level. Slots recover on short rest.
-
 ### Known Spells
 **1st Level**: Arms of Hadar, Cause Fear
+
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| 1st-level spell slots | 1 | short rest |
+| Form of Dread | 1 | long rest |
 
 ## Equipment
 

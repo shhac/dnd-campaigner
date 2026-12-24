@@ -144,6 +144,10 @@ func (s *Screen) Event(e game.Event) {
 		s.block(s.people([]string{e.Actor})+s.paint(dim, " · "+s.faring(e)), "", "")
 	case game.Afflict:
 		s.condition(e)
+	case game.Tally:
+		s.tally(e)
+	case game.Rest:
+		s.block(s.people(e.Who)+s.paint(dim, " · "+game.Resting(len(e.Who), e.Long)), "", "")
 	case game.Prompt:
 		s.private(s.name(game.GM)+s.arrow()+s.people(e.Who), "asks", e.Text)
 	case game.Enter:

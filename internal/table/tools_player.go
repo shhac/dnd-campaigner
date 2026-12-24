@@ -35,15 +35,17 @@ type (
 		Sung    bool     `json:"sung"`
 	}
 	actArgs struct {
-		Text   string `json:"text"`
-		Hidden bool   `json:"hidden"`
-		Mood   string `json:"mood"`
+		Text   string    `json:"text"`
+		Hidden bool      `json:"hidden"`
+		Mood   string    `json:"mood"`
+		Using  []useArgs `json:"using"`
 	}
 	tryArgs struct {
-		Skill  string `json:"skill"`
-		Doing  string `json:"doing"`
-		Hidden bool   `json:"hidden"`
-		Mood   string `json:"mood"`
+		Skill  string    `json:"skill"`
+		Doing  string    `json:"doing"`
+		Hidden bool      `json:"hidden"`
+		Mood   string    `json:"mood"`
+		Using  []useArgs `json:"using"`
 	}
 	tornArgs struct {
 		Over string `json:"over"`
@@ -60,13 +62,14 @@ func (t *Table) playerTools(id string) []seat.Tool {
 	for _, c := range character.Sheet.Conflicts {
 		conflicts = append(conflicts, c.When)
 	}
+	uses := usingField(character.Sheet.Uses())
 	return append(t.wardrobe(id),
 		t.sayTool(id),
-		t.actTool(id, "Do something that can't fail. One or two sentences, third person, present tense."),
+		t.actTool(id, "Do something that can't fail. One or two sentences, third person, present tense.", uses...),
 		seat.NewTool("try", "Attempt something that might fail. The Game Master settles how it goes, so end your turn afterwards.",
-			seat.Object(
+			seat.Object(append([]seat.Field{
 				seat.Text("skill", "The skill, ability, saving throw, tool or attack that fits best: "+campaign.Checks()+"."),
-				seat.Text("doing", "What you are attempting and how, never how it turns out."), hiddenFlag(), moodField()),
+				seat.Text("doing", "What you are attempting and how, never how it turns out."), hiddenFlag(), moodField()}, uses...)...),
 			during(t, id, playing, func(now *turn, a tryArgs) (string, error) { return t.try(now, id, a) })),
 		seat.NewTool("torn", "Roll privately when you honestly can't decide. Nobody else learns that you rolled.",
 			seat.Object(seat.OneOf("over", "Which of your inner conflicts this is.", conflicts...)),
@@ -112,9 +115,9 @@ func (t *Table) sayTool(id string) seat.Tool {
 		during(t, id, playing, func(now *turn, a sayArgs) (string, error) { return t.say(now, id, a) }))
 }
 
-func (t *Table) actTool(id, about string) seat.Tool {
+func (t *Table) actTool(id, about string, more ...seat.Field) seat.Tool {
 	return seat.NewTool("act", about,
-		seat.Object(seat.Text("text", "What your character does, as a full sentence that names them."), hiddenFlag(), moodField()),
+		seat.Object(append([]seat.Field{seat.Text("text", "What your character does, as a full sentence that names them."), hiddenFlag(), moodField()}, more...)...),
 		during(t, id, playing, func(now *turn, a actArgs) (string, error) { return t.act(now, id, a) }))
 }
 
@@ -172,26 +175,40 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 	if now.did == maxDid {
 		return "", seat.Refuse("That's plenty for one turn. Let the moment land.")
 	}
+	spent, err := t.spends(id, a.Using)
+	if err != nil {
+		return "", err
+	}
 	e := t.voiced(game.Event{Kind: game.Action, Actor: id, Text: a.Text, Mood: a.Mood, SeenBy: witnesses})
-	answer, err := t.does(e, a.Hidden, "Done.")
+	answer, err := t.does(e, a.Hidden, spent, "Done.")
 	if err == nil {
 		now.did++
 	}
 	return answer, err
 }
 
-// does records something done, if it can go unnoticed when it's meant to.
-func (t *Table) does(e game.Event, hidden bool, answer string) (string, error) {
-	if !hidden {
-		return t.record(e, answer)
+// does records something done and what it used up, if it can go unnoticed when
+// it's meant to.
+func (t *Table) does(e game.Event, hidden bool, spent []game.Count, answer string) (string, error) {
+	if hidden {
+		if err := t.hides(e.Actor); err != nil {
+			return "", err
+		}
 	}
-	if err := t.hides(e.Actor); err != nil {
+	counted, err := t.counted(e.Actor, spent)
+	if err != nil {
 		return "", err
 	}
 	if _, err := t.Log.Record(e); err != nil {
 		return "", err
 	}
-	return answer + t.hid(e.Actor), nil
+	if counted != "" {
+		answer += " " + counted
+	}
+	if hidden {
+		answer += t.hid(e.Actor)
+	}
+	return answer, nil
 }
 
 func (t *Table) try(now *turn, id string, a tryArgs) (string, error) {
@@ -202,8 +219,12 @@ func (t *Table) try(now *turn, id string, a tryArgs) (string, error) {
 	if _, err := character.Sheet.Modifier(a.Skill); err != nil {
 		return "", seat.Refuse("%v", err)
 	}
+	spent, err := t.spends(id, a.Using)
+	if err != nil {
+		return "", err
+	}
 	e := game.Event{Kind: game.Attempt, Actor: id, Text: a.Doing, Skill: a.Skill, Mood: a.Mood, SeenBy: t.sees(id, a.Hidden)}
-	answer, err := t.does(e, a.Hidden, "The Game Master will settle it. End your turn here.")
+	answer, err := t.does(e, a.Hidden, spent, "The Game Master will settle it. End your turn here.")
 	if err == nil {
 		now.tried = true
 	}

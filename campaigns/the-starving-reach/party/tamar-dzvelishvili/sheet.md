@@ -93,14 +93,21 @@
 - **Produce Flame**: 1d8 fire, 30 ft range; also provides light
 - **Shillelagh**: Bonus action, quarterstaff becomes 1d8+WIS for 1 minute
 
-### Spell Slots
-| 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th | 9th |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 4 | 2 | - | - | - | - | - | - | - |
-
 ### Prepared Spells (WIS mod + druid level = 6)
 **1st Level**: Goodberry, Healing Word, Entangle, Fog Cloud
 **2nd Level**: Hold Person (circle), Spike Growth (circle)
+
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| 1st-level spell slots | 4 | long rest |
+| 2nd-level spell slots | 2 | long rest |
+| Wild Shape | 2 | short rest |
+| Hidden Step | 1 | short rest |
+| Firbolg Detect Magic | 1 | short rest |
+| Firbolg Disguise Self | 1 | short rest |
+| Warding ritual | 1 | long rest |
 
 ## Equipment
 

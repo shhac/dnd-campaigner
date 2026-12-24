@@ -76,6 +76,12 @@ This is not a class born from ambition or training. It is the accumulated compet
 ### Background Feature
 - **Salt of the Earth**: Velenne is recognizable to common folk -- farmers, herders, laborers, refugees from rural settlements. She carries herself like one of them because she is one of them. People who distrust soldiers, merchants, and scholars will share a fire with her, tell her which roads are watched, which wells are poisoned, where the Communion hasn't reached. She doesn't ask for trust. She just sits down and starts helping, and trust follows.
 
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| Tend the Living | 1 | long rest |
+
 ## Equipment
 
 ### Worn/Carried

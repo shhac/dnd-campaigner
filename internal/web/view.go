@@ -78,7 +78,7 @@ func (v *view) take(e game.Event) {
 // shows says whether an event this viewer knows of makes a line.
 func (v *view) shows(e game.Event) bool {
 	switch e.Kind {
-	case game.Narration, game.Speech, game.Action, game.Attempt, game.Session, game.Hurt, game.Dying:
+	case game.Narration, game.Speech, game.Action, game.Attempt, game.Session, game.Hurt, game.Dying, game.Rest:
 		return true
 	case game.Afflict:
 		return !v.unmet(e.Actor) && (v.Private || slices.ContainsFunc(e.SeenBy, v.campaign.InParty))

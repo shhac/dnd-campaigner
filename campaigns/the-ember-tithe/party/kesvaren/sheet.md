@@ -70,6 +70,12 @@
 ### Background Feature
 - **Position of Privilege (Diminished)**: House Kesvaren held minor but recognized standing among the Valduri nobility — regional politics, diplomatic postings, the administrative tier below the great houses. That world is gone. But the bearing remains: Kesvaren carries himself like someone accustomed to authority, and other Valduri nobility or educated survivors may recognize the name or the manner. Among refugees, his education and competence stand out. Among the Communion, his diplomatic notation skills could be a dangerous asset or a fatal liability.
 
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| Rhetorical Training | 1 | short rest |
+
 ## Equipment
 
 ### Worn/Carried

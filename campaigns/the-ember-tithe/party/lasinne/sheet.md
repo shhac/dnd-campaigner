@@ -71,6 +71,12 @@
 ### Background Feature
 - **Temple Training**: Lasinne was raised in a healing temple and is recognized by those who served or were served by similar institutions. Refugees and the faithful will share shelter and information with her. She knows the prayers and rituals of the healing traditions even though she no longer believes in the gods behind them. This grants her access to communities of faith and the desperate alike.
 
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| Healer's kit | 10 | - |
+
 ## Equipment
 
 ### Worn/Carried

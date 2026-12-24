@@ -69,6 +69,12 @@
 ### Background Feature
 - **Military Rank (Flaming Fist)**: Former rank still carries weight. Soldiers loyal to the old ways recognize her authority. She can invoke her former position to gain access to Fist facilities or request simple assistance from low-ranking soldiers - though her resignation means this comes with complications.
 
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| Second Wind | 1 | short rest |
+
 ## Equipment
 
 ### Worn/Carried

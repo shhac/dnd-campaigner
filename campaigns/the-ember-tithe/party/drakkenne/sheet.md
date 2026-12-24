@@ -71,6 +71,12 @@
 ### Background Feature
 - **Military Rank**: Drakkenne served in the Valduri frontier infantry. Other soldiers — including those scattered by the fall — recognize her bearing and may defer to her practical experience. She knows how garrisons operate, how supply lines work, and how military chains of command fracture under stress.
 
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| Second Wind | 1 | short rest |
+
 ## Equipment
 
 ### Worn/Carried

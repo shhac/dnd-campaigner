@@ -27,6 +27,19 @@ func NowAt(place string) string {
 	return "now at " + place
 }
 
+// Resting says what people having a rest do.
+func Resting(people int, long bool) string {
+	switch {
+	case long && people == 1:
+		return "sleeps the night"
+	case long:
+		return "sleep the night"
+	case people == 1:
+		return "rests for a while"
+	}
+	return "rest for a while"
+}
+
 // castPrefix marks someone outside the party. No folder's name has a slash in it.
 const castPrefix = "cast/"
 
@@ -72,6 +85,8 @@ const (
 	Hurt      Kind = "hurt"      // the actor lost or regained hit points
 	Dying     Kind = "dying"     // how the actor is faring with none left
 	Afflict   Kind = "condition" // the actor has a condition, or no longer does
+	Tally     Kind = "tally"     // the actor used up something that's counted, or got it back
+	Rest      Kind = "rest"      // people had a rest
 	Tick      Kind = "tick"      // one of the actor's turns has gone, for conditions that are counted
 )
 
@@ -94,7 +109,7 @@ type Event struct {
 
 	Roll      *dice.Result `json:"roll,omitempty"`
 	Skill     string       `json:"skill,omitempty"`  // for an attempt: what it is tried with
-	Who       []string     `json:"who,omitempty"`    // for a move, an arrival, an entrance, an exit, a change of clothes, a session or a prologue
+	Who       []string     `json:"who,omitempty"`    // for a move, an arrival, an entrance, an exit, a change of clothes, a rest, a session or a prologue
 	Place     string       `json:"place,omitempty"`  // for a move, an arrival, an entrance or a prologue
 	Name      string       `json:"name,omitempty"`   // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
 	Settle    int          `json:"settle,omitempty"` // for a ruling: the attempt it answers
@@ -102,9 +117,11 @@ type Event struct {
 	Points    *Points      `json:"points,omitempty"` // for a change of hit points
 	Saves     *Saves       `json:"saves,omitempty"`  // for someone dying
 	Condition *Condition   `json:"condition,omitempty"`
-	Mood      string       `json:"mood,omitempty"`  // how the actor looks as they do it, to whoever sees them
-	Look      string       `json:"look,omitempty"`  // for a setting: which picture shows the place. For an entrance or a face: which extra they look like, or Unlike. For a change of clothes: the outfit
-	Light     string       `json:"light,omitempty"` // for a setting or a prologue: day, night or another light it has been drawn in
+	Counts    []Count      `json:"counts,omitempty"` // for a tally
+	Long      bool         `json:"long,omitempty"`   // for a rest: it was a night's sleep
+	Mood      string       `json:"mood,omitempty"`   // how the actor looks as they do it, to whoever sees them
+	Look      string       `json:"look,omitempty"`   // for a setting: which picture shows the place. For an entrance or a face: which extra they look like, or Unlike. For a change of clothes: the outfit
+	Light     string       `json:"light,omitempty"`  // for a setting or a prologue: day, night or another light it has been drawn in
 }
 
 // Witnessed reports whether someone knows of the event.

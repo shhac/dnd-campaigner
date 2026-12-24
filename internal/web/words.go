@@ -23,6 +23,8 @@ func (v *view) word(e game.Event, line *Line) {
 		line.caption(v.crowd(e.Who), e.Text)
 	case game.Prologue:
 		line.caption("", e.Text)
+	case game.Rest:
+		line.caption(v.crowd(e.Who), game.Resting(len(e.Who), e.Long))
 	case game.Session:
 		line.caption("", map[bool]string{false: "The session begins", true: "The session ends"}[e.Closed])
 	case game.Hurt, game.Dying, game.Afflict:

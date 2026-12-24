@@ -88,14 +88,18 @@
 - Minor Illusion
 - Vicious Mockery (2d4 psychic, WIS save DC 13, disadvantage on next attack)
 
-### Spell Slots
-| 1st | 2nd |
-|:---:|:---:|
-| 4 | 2 |
-
 ### Known Spells
 **1st Level**: Charm Person, Disguise Self, Healing Word, Dissonant Whispers
 **2nd Level**: Suggestion, Invisibility
+
+## What Runs Out
+
+| What | How many | Comes back after a |
+|---|---|---|
+| 1st-level spell slots | 4 | long rest |
+| 2nd-level spell slots | 2 | long rest |
+| Bardic Inspiration | 3 | long rest |
+| Words of Terror | 1 | short rest |
 
 ## Equipment
 

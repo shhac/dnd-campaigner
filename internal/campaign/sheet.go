@@ -21,6 +21,8 @@ type Sheet struct {
 	Conflicts []Conflict
 	// Left and HitPoints are how many hit points they start with, and at most.
 	Left, HitPoints int
+	// Counts is what they use up, what builds up in them, and their hit dice.
+	Counts []Counted
 
 	unscored []string // skills listed without a bonus
 }
@@ -217,8 +219,11 @@ func ParseSheet(text string) (Sheet, error) {
 	}
 	s.Attacks = parseAttacks(combat)
 	s.Skills, s.unscored = parseSkills(section(text, "Skills"))
-	conflicts, err := parseConflicts(section(text, "Inner Conflict"))
-	s.Conflicts = conflicts
+	var err error
+	if s.Counts, err = parseCounts(text); err != nil {
+		return s, err
+	}
+	s.Conflicts, err = parseConflicts(section(text, "Inner Conflict"))
 	return s, err
 }
 
