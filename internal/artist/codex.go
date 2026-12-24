@@ -28,16 +28,24 @@ func codex(ctx context.Context, job Job) error {
 	ctx, done := context.WithTimeout(ctx, patience)
 	defer done()
 	args := []string{"exec", "-m", by, "-c", `model_reasoning_effort="medium"`, "--cd", job.Dir, "--skip-git-repo-check", "--sandbox", "workspace-write"}
-	if job.From != "" {
-		picture, err := os.ReadFile(job.From)
+	attach := func(from, as string) error {
+		picture, err := os.ReadFile(from)
 		if err != nil {
 			return err
 		}
-		reference := filepath.Join(job.Dir, "reference.png")
-		if err := os.WriteFile(reference, picture, 0o600); err != nil {
+		reference := filepath.Join(job.Dir, as)
+		args = append(args, "-i", reference)
+		return os.WriteFile(reference, picture, 0o600)
+	}
+	if job.From != "" {
+		if err := attach(job.From, "reference.png"); err != nil {
 			return err
 		}
-		args = append(args, "-i", reference)
+	}
+	for _, picture := range job.With {
+		if err := attach(picture, filepath.Base(picture)); err != nil {
+			return err
+		}
 	}
 	cmd := exec.CommandContext(ctx, "codex", append(args, "-")...)
 	cmd.Stdin = strings.NewReader(job.Prompt)

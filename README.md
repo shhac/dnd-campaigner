@@ -66,6 +66,8 @@ bin/campaigner extras the-rot-beneath                   # who and where has been
 bin/campaigner extras keep the-rot-beneath 1766530000   # move one into the campaign's folder, to commit
 ```
 
+The biggest moments get a picture of their own: somebody owns up, is taken away, is lost or is saved. There are two in a session at most. The Game Master picks them, play carries on while they're drawn, and only those who saw the moment see the picture. If it's ready when you get there it follows the words, and a tap puts it away. If it isn't, the next pause offers it. Either way it's beside those words in the story so far. These pictures are kept with the game and never with the extras.
+
 ### Playing a character
 
 Choose somebody when the game starts, or change your mind later: the cog, then **How you're playing**, or the menu that opens when you press a character. It needs a game being played with `--web`.
@@ -164,7 +166,7 @@ Give these to `play` or `continue`. All but `--web` and `--reveal` are saved wit
 | Flag | Does |
 |---|---|
 | `--web` | shows the game in your browser instead of the terminal |
-| `--draw` | has people and places the Game Master makes up drawn, when no picture suits them. Only in the browser |
+| `--draw` | has people and places the Game Master makes up drawn, when no picture suits them, and the biggest moments. Only in the browser |
 | `--beats 4` | how many scenes to play this session |
 | `--fade-to-black=false` | stops cutting away from intimate scenes. On by default |
 | `--act 2` | lets the Game Master read the campaign's secrets up to that act. Starts at 1, and only you can raise it |

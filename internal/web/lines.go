@@ -39,6 +39,8 @@ type Line struct {
 	Changes []Change `json:"changes,omitempty"`
 	// Grown is what somebody has become.
 	Grown *Grown `json:"grown,omitempty"`
+	// Picture is one of the moment this line tells of.
+	Picture *Plate `json:"picture,omitempty"`
 	// Stage is who can be seen and where, when that has changed.
 	Stage *Stage `json:"stage,omitempty"`
 	// Met are people to draw from now on, or who are now called something else.
@@ -56,6 +58,12 @@ type Change struct {
 	Did   []Span `json:"did"`
 	Later int    `json:"later,omitempty"`
 	After []Span `json:"after"`
+}
+
+// Plate is a picture of a moment, with the words that go under it.
+type Plate struct {
+	ID   string `json:"id"`
+	Says []Span `json:"says"`
 }
 
 // Grown is what going up a level changed.

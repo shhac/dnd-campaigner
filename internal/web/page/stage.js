@@ -1,6 +1,7 @@
 // The people, and what they say and do.
 import { $, el, draw } from './dom.js'
 import { icon } from './icons.js'
+import { late } from './moment.js'
 import { now, world, current, colour, moodOf, kind, isPlate, pairs, risen, parts, range, words, route, thinker, answered, introduced } from './reading.js'
 
 // Whoever has no picture is a plain shape with their initial.
@@ -128,6 +129,13 @@ function bubble(l) {
   return el('div', { className: 'body' }, first, quoted && now.part === 0 ? '“' : '', ...words(l, ...range(l)), quoted && now.part === last ? '”' : '')
 }
 
+// withLate has a picture that wasn't ready in time go under a pause.
+function withLate(l) {
+  const body = bubble(l), picture = late(l)
+  if (picture) body.append(picture)
+  return body
+}
+
 // changed is each choice and what came of it. Its words go on to the next line
 // like any others, so only the arrows lead back to where it happened.
 export function changed(all) {
@@ -170,7 +178,7 @@ export function say(l) {
   box.style.setProperty('--c', colour(l.from))
   box.style.setProperty('--below', below() + 'px')
   box.replaceChildren(el('div', { className: now.part ? '' : told || l.quiet ? 'seep' : 'pop' },
-    el('div', { className: 'tag' }, el('b', {}, l.fromName || ''), how ? el('span', {}, how) : ''), bubble(l), l.sung ? rising() : '', el('div', { className: 'tail' }),
+    el('div', { className: 'tag' }, el('b', {}, l.fromName || ''), how ? el('span', {}, how) : ''), withLate(l), l.sung ? rising() : '', el('div', { className: 'tail' }),
     el('div', { className: 'under' }, l.skill ? el('b', {}, icon('try'), el('span', {}, l.skill)) : '', count > 1 ? el('span', {}, `${now.part + 1} of ${count}`) : '',
       l.kind === 'recap' ? el('button', { id: 'skip' }, 'Skip', icon('next')) : '')))
   if (!plate && !told) place(box, l, who)

@@ -333,6 +333,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("hand_over", handTo("Verdakho", "Drakkenne", "Lasinne", "Ossara"))
 		case 3, 4:
 			if turn == 3 {
+				use("illustrate", m{"words": "<<above2=GV>>", "what": say("sketch", "G"), "who": []string{"Verdakho"}})
 				use("arrive", m{"who": "Tsveri", "place": "<<TOWER=GVTM>>"})
 				use("aim", m{"what": "<<aim-t=GT>>", "who": []string{"Tsveri"}})
 				above = "GVTM"
@@ -366,12 +367,17 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	moments := t.TempDir()
+	draw := func(_ context.Context, of int, _ art.Moment) (string, error) {
+		name := fmt.Sprintf("%d.webp", of)
+		return name, os.WriteFile(filepath.Join(moments, name), []byte("<<plate=GV>>"), 0o600)
+	}
 	for range 2 { // the second session starts from the log alone
 		table = New(Config{Campaign: design, Gallery: gallery, Log: log, Opener: fake, Roll: dice.Fair, TurnLimit: time.Minute,
-			Settings: game.Settings{Beats: 2, Act: 1}, Recap: parrot, Weigh: echo, Tutor: marked})
+			Settings: game.Settings{Beats: 2, Act: 1}, Recap: parrot, Weigh: echo, Tutor: marked, DrawMoment: draw})
 		play(t, table)
 	}
-	return web.Config{Campaign: design, Gallery: gallery, Theme: theme(t), Events: log.Events}, fake
+	return web.Config{Campaign: design, Gallery: gallery, Theme: theme(t), Events: log.Events, Moments: moments}, fake
 }
 
 func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {

@@ -49,6 +49,9 @@ type Config struct {
 	Draw func(context.Context, art.Looks) (string, error)
 	// DrawPlace does the same for a place, and says which picture it is.
 	DrawPlace func(context.Context, art.Scene) (string, error)
+	// DrawMoment draws something that happened, by the number of the event, and says
+	// which of the game's own pictures it is.
+	DrawMoment func(ctx context.Context, of int, m art.Moment) (string, error)
 	// Overhear reads what the GM is about to tell some people, given what has
 	// happened lately, and finds what they couldn't know. Without it, nobody does.
 	Overhear func(ctx context.Context, lately []string, to, passage string) (overhear.Slip, bool)
@@ -106,6 +109,7 @@ type Table struct {
 
 	portraits portraits
 	backdrops backdrops
+	plates    plates
 
 	// mu guards turn, played and unseen: tool calls arrive on another goroutine while the
 	// table waits for the model to finish, and people come and go as they like.
@@ -132,7 +136,7 @@ func New(c Config) *Table {
 	if c.Log != nil { // there is none when seats are only being checked
 		c.Campaign = c.Campaign.Grown(game.Replay(c.Log.Events()))
 	}
-	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, silent: map[string]int{}, questions: map[string]handOverTurn{}, spokenTo: map[string]string{}, unseen: map[string]stealth{}, portraits: newPortraits(), backdrops: newBackdrops(), played: newPlayed()}
+	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, silent: map[string]int{}, questions: map[string]handOverTurn{}, spokenTo: map[string]string{}, unseen: map[string]stealth{}, portraits: newPortraits(), backdrops: newBackdrops(), plates: newPlates(), played: newPlayed()}
 }
 
 // Play runs the session until it ends or ctx is cancelled. A cancelled session
@@ -315,6 +319,9 @@ func (t *Table) end(ctx context.Context) error {
 		}
 	}
 	if err := t.grow(ctx, <-offers); err != nil {
+		return err
+	}
+	if err := t.dry(ctx); err != nil {
 		return err
 	}
 	_, err := t.write(game.Event{Kind: game.Session, Closed: true, SeenBy: withGM(present)})

@@ -27,7 +27,8 @@ const (
 type Job struct {
 	Dir    string // where to work, and to leave picture.png
 	Prompt string
-	From   string // the drawing to change, or nothing for a new one
+	From   string   // the drawing to change, or nothing for a new one
+	With   []string // others to go by, in the order that the prompt numbers them
 }
 
 // Artist draws for one campaign.

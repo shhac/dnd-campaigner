@@ -60,6 +60,7 @@ func (t *Table) standing(s game.State) []string {
 	lines = append(lines, t.shortages(s)...)
 	lines = append(lines, t.holdings(s)...)
 	lines = append(lines, t.secrecy(s)...)
+	lines = append(lines, t.worthDrawing(s)...)
 	if odd := t.oddlyDressed(s.Present()); odd != "" {
 		lines = append(lines, odd)
 	}

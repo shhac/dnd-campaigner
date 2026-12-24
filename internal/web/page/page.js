@@ -13,6 +13,7 @@ import { music, score, feeling, hush, turnMusic } from './music.js'
 import { post } from './post.js'
 import { hand, nudge, relent, drop, take } from './hand.js'
 import { start, ask, refused } from './start.js'
+import { begin as unseen, fetchPictures, due, reveal, picture, late, onShow, leave } from './moment.js'
 
 const typefaces = {
   poster: '"Barlow Condensed","Arial Narrow",sans-serif',
@@ -44,13 +45,14 @@ function carryOn() {
   start()
   status()
   light(!now.live.paused && !now.lost && !document.hidden && !(now.live.over && finished()))
-  if (now.live.paused || now.speed === 'wait' || now.lost || finished() || document.hidden) return
-  timer = setTimeout(byItself, dwell(current()))
+  if (now.live.paused || now.speed === 'wait' || now.lost || document.hidden) return
+  if (onShow() ? onShow() === 'asked' : finished()) return
+  timer = setTimeout(byItself, onShow() ? 6500 : dwell(current()))
 }
 
 function dwell(l) {
   if (l.roll) return 3800
-  if (isPlate(l)) return l.why || l.falls ? 3200 : 2200
+  if (isPlate(l)) return (l.why || l.falls ? 3200 : 2200) + (late(l) ? 3000 : 0)
   if (playing() && l.from === now.game.as) return 1200 // they wrote it themselves
   return 1100 + (wordsShown(l) / perMinute[now.speed]) * 60000
 }
@@ -123,14 +125,22 @@ function done(l) {
 }
 
 function onward() {
+  if (onShow()) return putAway()
   if (finished()) return
   const l = current()
   if (now.part < lastPart(l)) { now.part++; return render() }
+  if (due(l)) { reveal(l, 'told'); turned = performance.now(); return carryOn() }
   done(l)
   if (finished()) return carryOn() // the last line stays until there is another
   now.part = 0
   render()
   play(current())
+}
+
+// putAway closes a picture. One that came with its words was the last of them.
+function putAway() {
+  if (leave() === 'told') onward()
+  else carryOn()
 }
 
 function byItself() {
@@ -192,15 +202,18 @@ function open(as, secrets) {
     showing = opened
     const game = JSON.parse(e.data)
     if (now.game && now.game.run !== game.run) return location.reload() // another game is on at this address
-    const back = sessionStorage.playing ?? localStorage.playing // whoever they were playing when the page closed
-    if (!now.game && game.live.played?.includes(back)) { now.game = game; return open(back, false) }
+    const sat = sessionStorage.playing ?? localStorage.playing // whoever they were playing when the page closed
+    if (!now.game && game.live.played?.includes(sat)) { now.game = game; return open(sat, false) }
     now.game = game; now.live = game.live; now.lines = game.lines; now.lost = false
     if (!again) now.at = game.at
     now.at = Math.min(now.at, now.lines.length)
+    const back = again
     if (!again) now.part = finished() && current() ? lastPart(current()) : 0
     again = true
     told = 0
     forget()
+    unseen(back)
+    fetchPictures(render)
     $('#people').replaceChildren()
     dress()
     runFree()
@@ -214,6 +227,7 @@ function open(as, secrets) {
     now.lines.push(...more)
     if (more.some(l => l.met?.some(p => p.head))) forget() // they may have been on the page undrawn
     now.notice = ''
+    fetchPictures(render)
     if (!waiting) { drawThinking(); return status() }
     now.part = 0
     turned = performance.now()
@@ -223,8 +237,10 @@ function open(as, secrets) {
   // What some names are names of can take a moment to find out.
   opened.addEventListener('again', e => {
     const again = JSON.parse(e.data)
-    for (const { n, text } of again) now.lines[n - 1].text = text
-    if (again.some(({ n }) => n === current()?.n)) render()
+    const before = current()?.text
+    for (const { n, text, picture } of again) Object.assign(now.lines[n - 1], { text, picture })
+    fetchPictures(render)
+    if (before?.length !== current()?.text?.length) render()
   })
   opened.addEventListener('live', e => {
     const { paused, past, begun, level, open: seats } = now.live
@@ -297,6 +313,7 @@ function back() {
 // looked at first, because the button for whose eyes these are does one thing for
 // a player and another for somebody watching.
 const carrying = {
+  picture: n => { picture(+n); carryOn() },
   play: begin,
   sheet,
   eyes: id => { sessionStorage.playing = id; open(id, false) },
@@ -336,6 +353,7 @@ function pressed(b) {
 const pressedOn = e => e.target.closest('#say,#dice .band') && !e.target.closest('button') && !$('#options.open,#choices.open') && getSelection().isCollapsed
 
 document.addEventListener('click', e => {
+  if (onShow()) return pressOn()
   const b = e.target.closest('button'), on = pressedOn(e)
   if (!e.target.closest('#options,#cog')) toggle(false)
   if (!e.target.closest('#choices,.card,.who,#eyes')) $('#choices').classList.remove('open')
@@ -349,6 +367,10 @@ $('#options').addEventListener('input', e => (e.target.id === 'volume' ? turn : 
 $('#options').addEventListener('change', e => e.target.id === 'volume' && play({ kind: 'speech' })) // so the new volume can be judged
 for (const touch of ['pointerdown', 'keydown']) addEventListener(touch, () => wake()?.then(status), { capture: true })
 addEventListener('keydown', e => {
+  if (onShow()) {
+    if (['Escape', 'ArrowRight', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); pressOn() }
+    return
+  }
   if (e.key === 'Escape') return close()
   if (!now.game || now.live.choosing || e.target.matches('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return
   if (e.key === 'ArrowRight') pressOn()

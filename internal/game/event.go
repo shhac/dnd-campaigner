@@ -103,6 +103,7 @@ const (
 	Reached    Kind = "milestone"  // what the party came through, for which they all go up a level
 	Offered    Kind = "offered"    // what somebody could become, for whoever plays them
 	Grew       Kind = "grew"       // what they became, and why in their own words
+	Pictured   Kind = "pictured"   // a picture of something that happened is finished
 	Tick       Kind = "tick"       // one of the actor's turns has gone, for conditions that are counted
 )
 

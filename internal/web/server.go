@@ -13,6 +13,7 @@ import (
 	"net"
 	"net/http"
 	"path"
+	"path/filepath"
 	"strings"
 	"sync/atomic"
 	"time"
@@ -32,6 +33,8 @@ type Config struct {
 	Gallery  art.Gallery
 	// Events is everything so far.
 	Events func() []game.Event
+	// Moments is the folder of pictures of what happened in it.
+	Moments string
 	// Finished is a game nobody is playing, to be read from its beginning.
 	Finished bool
 	// Private starts the page with journals, private rolls and the GM's side.
@@ -104,6 +107,7 @@ func (s *Server) handler() http.Handler {
 	mux.HandleFunc("GET /events", s.events)
 	mux.HandleFunc("GET /art/{page}/{person}/{look}/{mood}", s.picture)
 	mux.HandleFunc("GET /place/{page}/{picture}", s.backdrop)
+	mux.HandleFunc("GET /moment/{page}/{picture}", s.plate)
 	mux.HandleFunc("POST /read", s.reading)
 	mux.HandleFunc("POST /pace", s.pacing)
 	mux.HandleFunc("POST /begin", s.beginning)
@@ -209,6 +213,21 @@ func (s *Server) backdrop(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	send(w, r, file)
+}
+
+// plate gives a page a picture of something its viewer saw happen.
+func (s *Server) plate(w http.ResponseWriter, r *http.Request) {
+	p := s.pace.page(r.PathValue("page"))
+	if p == nil {
+		http.NotFound(w, r)
+		return
+	}
+	file, ok := p.plate(r.PathValue("picture"))
+	if !ok {
+		http.NotFound(w, r)
+		return
+	}
+	send(w, r, filepath.Join(s.Moments, filepath.Base(file)))
 }
 
 func send(w http.ResponseWriter, r *http.Request, picture string) {

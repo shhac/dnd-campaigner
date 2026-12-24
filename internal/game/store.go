@@ -131,5 +131,8 @@ func (s Store) List() ([]Game, error) {
 	return games, unread
 }
 
+// Moments is where the pictures of what happened in a game are.
+func (s Store) Moments(id string) string { return filepath.Join(s.Dir, id, "moments") }
+
 // LogFile is where a game's events are kept.
 func (s Store) LogFile(id string) string { return filepath.Join(s.Dir, id, "log.jsonl") }

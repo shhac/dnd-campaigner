@@ -33,6 +33,7 @@ type view struct {
 	marks     []mark
 	remarked  []int             // lines that changed after they were made
 	backdrops map[string]string // files, by their handles
+	plates    map[string]string // the same, for pictures of moments
 	// learnt is how people are as far as this viewer has been shown, which can lag
 	// behind the truth. Who is where is for state and stage to say.
 	learnt game.State
@@ -51,7 +52,7 @@ type view struct {
 }
 
 func newView(who Viewer, c *campaign.Campaign, l *look) *view {
-	v := &view{Viewer: who, campaign: c, base: c, look: l, state: game.Begin(), seen: map[string]bool{}, arriving: map[string]bool{}, backdrops: map[string]string{}, learnt: game.Begin(), last: map[string]Stage{}, sent: map[string]Person{}}
+	v := &view{Viewer: who, campaign: c, base: c, look: l, state: game.Begin(), seen: map[string]bool{}, arriving: map[string]bool{}, backdrops: map[string]string{}, plates: map[string]string{}, learnt: game.Begin(), last: map[string]Stage{}, sent: map[string]Person{}}
 	v.learnNames(c.Known...)
 	v.learnSkills()
 	return v
@@ -73,6 +74,10 @@ func (v *view) take(e game.Event) {
 		v.learnt.Apply(e)
 	}
 	if !v.Everyone() && !e.Witnessed(v.As) {
+		return
+	}
+	if e.Kind == game.Pictured {
+		v.illustrate(e)
 		return
 	}
 	if e.Kind == game.Due || e.Kind == game.Introduced || e.Kind == game.Promised {

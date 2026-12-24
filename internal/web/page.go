@@ -38,7 +38,7 @@ func (p *page) again(among int) []Line {
 	var all []Line
 	for _, i := range p.view.remarked {
 		if i < among {
-			all = append(all, Line{N: p.view.lines[i].N, Text: p.view.lines[i].Text})
+			all = append(all, Line{N: p.view.lines[i].N, Text: p.view.lines[i].Text, Picture: p.view.lines[i].Picture})
 		}
 	}
 	p.view.remarked = nil
@@ -93,6 +93,14 @@ func (p *page) backdrop(handle string) (string, bool) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	file, ok := p.view.backdrops[handle]
+	return file, ok
+}
+
+// plate is the picture of something its viewer saw happen.
+func (p *page) plate(handle string) (string, bool) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	file, ok := p.view.plates[handle]
 	return file, ok
 }
 

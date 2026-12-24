@@ -66,6 +66,10 @@ func (t *Table) atADesk(draw func(context.Context) error) {
 func (t *Table) hang() error {
 	for {
 		select {
+		case p := <-t.plates.done:
+			if err := t.bind(p); err != nil {
+				return err
+			}
 		case b := <-t.backdrops.done:
 			if err := t.unveil(b); err != nil {
 				return err

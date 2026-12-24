@@ -43,6 +43,7 @@ type pageLine struct {
 		Picture string
 		Ways    []string
 	}
+	Picture     *struct{ ID string }
 	Deaf, Aimed []string
 }
 
@@ -132,7 +133,7 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 	public = withoutNotes(t, public, "began")
 	_, revealed := look(t, page.URL()+"events?private=true")
 	seen := map[string]bool{}
-	pages, pictures := map[string]string{}, map[string]map[string]string{}
+	pages, pictures, plate := map[string]string{}, map[string]map[string]string{}, ""
 	for _, eyes := range table.Live.Eyes {
 		given, through := look(t, page.URL()+"events?as="+eyes.ID)
 		for _, found := range marker.FindAllStringSubmatch(given, -1) {
@@ -150,6 +151,15 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 		for _, l := range through.Lines {
 			if l.Mood == "hurt" && l.From != eyes.ID {
 				t.Errorf("%s's page shows how somebody looked doing something unseen", eyes.Name)
+			}
+			if l.Picture != nil {
+				plate = l.Picture.ID
+				for _, found := range marker.FindAllStringSubmatch(fetch(t, page.URL()+"moment/"+through.Page+"/"+plate), -1) {
+					seen[eyes.Name+" "+found[1]] = true
+					if !allowed(eyes.Name, found[1]) {
+						t.Errorf("%s's page has the picture %s", eyes.Name, found[1])
+					}
+				}
 			}
 			if l.Stage == nil || l.Stage.Picture == "" {
 				continue
@@ -177,20 +187,21 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 		"Ossara milestone=GVDLOT", "Ossara way-O=O", "Ossara gain-O=GO", "Verdakho gain-V=GV",
 		"Lasinne woman-known=GVDLO", "Ossara woman-more=GO", "Verdakho watchman-here=GV", "Verdakho aim-above=GV", "Drakkenne aim-d=GD", "Ossara aim-below=GDLO",
 		"Drakkenne C-aloud1=" + everyoneHere, "Verdakho M-aloud1=GVM", "Ossara file:party/lasinne/appearance.md",
-		"Ossara planted-square-day=" + everyoneHere, "Verdakho planted-belfry-night=GVTM", "Tsveri planted-belfry-night=GVTM",
+		"Ossara planted-square-day=" + everyoneHere, "Verdakho planted-belfry-night=GVTM", "Verdakho plate=GV", "Tsveri planted-belfry-night=GVTM",
 	} {
 		if !seen[want] {
 			t.Errorf("never shown: %s", want)
 		}
 	}
-	belfry := pictures["Verdakho"]["planted-belfry-night=GVTM"]
-	answer, err := http.Get(page.URL() + "place/" + pages["Ossara"] + "/" + belfry)
-	if err != nil {
-		t.Fatal(err)
-	}
-	answer.Body.Close()
-	if belfry == "" || answer.StatusCode != http.StatusNotFound {
-		t.Errorf("Ossara's page answered %s for the picture of a place she hasn't been", answer.Status)
+	for sort, picture := range map[string]string{"place": pictures["Verdakho"]["planted-belfry-night=GVTM"], "moment": plate} {
+		answer, err := http.Get(page.URL() + sort + "/" + pages["Ossara"] + "/" + picture)
+		if err != nil {
+			t.Fatal(err)
+		}
+		answer.Body.Close()
+		if picture == "" || answer.StatusCode != http.StatusNotFound {
+			t.Errorf("Ossara's page answered %s for the picture of a %s she hasn't seen", answer.Status, sort)
+		}
 	}
 	for _, private := range []string{"journal", "nudge", "note", "ask-", "brief-", "cue-", "why-", "way-", "other-", "gain-", "learnt", "summary", "power=", "fury=", "-notes", "theft", "due-gm", "aim-d", "file:party/ossara/sheet.md"} {
 		if strings.Contains(public, private) {

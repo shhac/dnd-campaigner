@@ -341,7 +341,11 @@ func (t *Table) secrecy(s game.State) []string {
 // noticed leaves out anyone somebody doesn't know to be there, so that being
 // stopped before telling a secret can't give them away.
 func (t *Table) noticed(id string, there []string) []string {
-	events := game.Witnessed(t.Log.Events(), id)
+	return noticedBy(id, there, t.Log.Events())
+}
+
+func noticedBy(id string, there []string, events []game.Event) []string {
+	events = game.Witnessed(events, id)
 	return slices.DeleteFunc(slices.Clone(there), func(who string) bool {
 		if who == game.GM || who == id {
 			return true

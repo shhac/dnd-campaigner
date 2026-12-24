@@ -3,6 +3,7 @@ import { $, el } from './dom.js'
 import { now, world, colour, kind, shown, words, route, me, member, range, lastPart } from './reading.js'
 import { become, changed, face } from './stage.js'
 import { conditions, top } from './panels.js'
+import { kept } from './moment.js'
 
 let page = 'story', who = '' // whose entry is open
 
@@ -14,7 +15,7 @@ export function book() {
   if (!box.classList.contains('open')) return
   const eyes = member(now.game.as)
   box.replaceChildren(top(page === 'story' ? 'Story so far' : 'People'), el('nav', {}, tab('story', 'Story'), tab('people', 'People')),
-    ...(page === 'story' ? [eyes ? `Only what ${eyes.name} knows` : '', ...now.lines.slice(0, shown() + 1).map(entry)] : everybody()))
+    ...(page === 'story' ? [eyes ? `Only what ${eyes.name} knows` : '', ...now.lines.slice(0, shown() + 1).flatMap((l, i) => [entry(l, i), kept(l, i)])] : everybody()))
   if (page === 'story') box.scrollTop = box.scrollHeight
 }
 

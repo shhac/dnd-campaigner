@@ -35,7 +35,7 @@ func overdue(e, h game.Event) bool {
 	switch e.Kind {
 	case game.Beat, game.Session, game.Prologue:
 		return true
-	case game.Described, game.Introduced, game.Promised, game.Setting, game.Aimed, game.Face, game.Sorted:
+	case game.Described, game.Introduced, game.Promised, game.Setting, game.Aimed, game.Face, game.Sorted, game.Pictured:
 		return false // these only say how things stand, whenever they're shown
 	}
 	return slices.ContainsFunc(h.SeenBy, func(id string) bool { return id != game.GM && e.Witnessed(id) })
@@ -82,6 +82,13 @@ func (t *Table) release(due func(game.Event) bool) error {
 		}
 	}
 	return nil
+}
+
+// untold is whether some words are held back still.
+func (t *Table) untold(words string) bool {
+	t.held.mu.Lock()
+	defer t.held.mu.Unlock()
+	return slices.ContainsFunc(t.held.waits, func(h game.Event) bool { return quotes(h.Text, words) })
 }
 
 // yetToCome reminds the GM of what play hasn't got to.

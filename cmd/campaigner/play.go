@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"maps"
 	"os"
+	"path/filepath"
 	"time"
 
 	"github.com/spf13/cobra"
@@ -41,7 +42,7 @@ func (c *choices) flags(cmd *cobra.Command) {
 	f.BoolVar(&c.settings.FadeToBlack, "fade-to-black", d.FadeToBlack, "cut away from intimate scenes at the threshold")
 	f.IntVar(&c.settings.Beats, "beats", d.Beats, "how many scenes the session runs")
 	f.IntVar(&c.settings.Act, "act", d.Act, "the furthest act the Game Master may read")
-	f.BoolVar(&c.settings.Draw, "draw", d.Draw, "in the browser, have Codex draw people and places the Game Master makes up, when no picture suits them")
+	f.BoolVar(&c.settings.Draw, "draw", d.Draw, "in the browser, have Codex draw people and places the Game Master makes up, when no picture suits them, and the biggest moments")
 	f.StringVar(&c.settings.GM, "gm", d.GM, "who plays the Game Master, as engine:model")
 	f.StringVar(&c.settings.Players, "players", d.Players, "who plays the party, as engine:model")
 	f.StringVar(&c.settings.NPCs, "npcs", d.NPCs, "who plays everyone else in the world, as engine:model")
@@ -277,7 +278,7 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 		config.Tutor = tutor.Tutor{Opener: config.Opener, Model: *who.reader}.Ways
 	}
 	if c.view.inBrowser() {
-		return stopped(c.inBrowser(cmd, config, hand, who.names), g)
+		return stopped(c.inBrowser(cmd, config, store().Moments(g.ID), hand, who.names), g)
 	}
 	if text := design.Cover.Text; text != "" && len(log.Events()) == 0 {
 		play.Cover(text)
@@ -287,9 +288,9 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 
 // inBrowser plays on the page, and leaves it open once the session is over. The
 // game runs ahead of whoever is reading, so none of it is printed here.
-func (c *choices) inBrowser(cmd *cobra.Command, config table.Config, hand *artist.Artist, sorter *seat.Model) error {
+func (c *choices) inBrowser(cmd *cobra.Command, config table.Config, moments string, hand *artist.Artist, sorter *seat.Model) error {
 	ctx, log := cmd.Context(), config.Log
-	page, closePage, err := openPage(cmd, web.Config{Campaign: config.Campaign, Events: log.Events, Private: c.reveal}, c.view)
+	page, closePage, err := openPage(cmd, web.Config{Campaign: config.Campaign, Events: log.Events, Private: c.reveal, Moments: moments}, c.view)
 	if err != nil {
 		return err
 	}
@@ -301,6 +302,10 @@ func (c *choices) inBrowser(cmd *cobra.Command, config table.Config, hand *artis
 	config.Gallery = page.Gallery // nobody sees a picture in the terminal
 	if hand != nil {
 		draws(&config, *hand)
+		config.DrawMoment = func(ctx context.Context, of int, m art.Moment) (string, error) {
+			name := fmt.Sprintf("%d.webp", of)
+			return name, hand.Moment(ctx, m, filepath.Join(moments, name))
+		}
 	}
 	if err := onPage(ctx, page, config); err != nil {
 		return err
