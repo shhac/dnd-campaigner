@@ -74,7 +74,7 @@ Choose somebody when the game starts, or change your mind later: the cog, then *
 | take a character over | **Play as** them. If they're in the middle of a turn and haven't said or done anything yet, it becomes yours |
 | hand them back | **Hand them back**. An AI carries on from there, knowing what the character knows |
 | have a word with whoever an AI is playing | **Nudge them**, with a sentence such as "be blunter with her". Their turn comes sooner, and they do it when it fits what's happening, in their own way, or let it go if the chance has passed. Nobody else at the table hears it. Until they do, **Take back the nudge** is in the same menu |
-| speak before your turn comes | the raised hand, beside the arrows, while you're playing somebody. The scene can't close, and no time can go by, until you've had your turn. When others have talked in front of you for a while it lights up and says **Cut in?** Nothing waits for you to answer, so you can go on listening |
+| speak before your turn comes | the raised hand, beside the arrows, while you're playing somebody. The scene can't close, and no time can go by, until you've had your turn. When somebody says your character's name, **Cut in?** pops up over it. Nothing waits for you to answer, so you can go on listening |
 
 When your turn comes, a panel opens once you've read what led up to it:
 

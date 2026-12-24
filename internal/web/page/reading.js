@@ -11,7 +11,6 @@ export const now = {
   lost: false,
   acting: false, // whether they have been shown that it's their turn
   notice: '', // something to say until the next line comes
-  hadTurn: 0, // how many lines there were when they last had a turn
   asked: false, // whether they've asked for the next one
 }
 
@@ -57,20 +56,11 @@ export const caughtUp = () => { const l = current(); return !!l && shown() === n
 export const playing = () => !!now.game?.as && !!now.live.played?.includes(now.game.as)
 
 const deeds = ['speech', 'action', 'attempt']
-// passedBy is how many turns others have had in front of whoever is being played
-// since they had one, by the line being read. The page has only what they saw and
-// heard, so nobody in another place counts.
-export function passedBy() {
-  const { as } = now.game
-  let turns = 0, last = ''
-  for (let i = shown(); i >= now.hadTurn; i--) {
-    const { kind, from } = now.lines[i]
-    if (from === as || kind === 'session' || kind === 'recap') break
-    if (!deeds.includes(kind) || from === last) continue
-    turns++
-    last = from
-  }
-  return turns
+
+// calledOn is whether somebody else is saying the name of whoever is being played.
+export function calledOn() {
+  const l = current(), { as } = now.game
+  return l?.kind === 'speech' && l.from !== as && l.text.some(t => t.p === as)
 }
 
 // ---- what the viewer knows by the line being read ----
