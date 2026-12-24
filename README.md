@@ -15,7 +15,7 @@ bin/campaigner play the-ember-tithe --web     # start a game, play its first ses
 bin/campaigner continue --web                 # play the newest game's next session
 ```
 
-`play` takes a campaign's folder name: `the-dimming`, `the-ember-tithe`, `the-gilded-accord`, `the-rot-beneath`, `the-starving-reach` or `the-vault-of-echoes`. [campaigns/](campaigns/README.md) says what each is about.
+`play` takes a campaign's folder name: `banked-fires`, `the-dimming`, `the-ember-tithe`, `the-gilded-accord`, `the-rot-beneath`, `the-starving-reach` or `the-vault-of-echoes`. [campaigns/](campaigns/README.md) says what each is about.
 
 The AIs play everyone, unless you [play a character yourself](#playing-a-character) or nudge one, which you can do in the browser at any point. A scene takes roughly 5 to 10 minutes, and a session is four unless you say otherwise, so try `--beats 1` first.
 

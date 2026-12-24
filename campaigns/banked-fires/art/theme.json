@@ -1,0 +1,23 @@
+{
+  "sky": "#2e2422",
+  "ground": "#4fa387",
+  "ink": "#15100f",
+  "paper": "#f4ead3",
+  "hush": "#1d3a44",
+  "slant": 0,
+  "ragged": 0.2,
+  "movement": 0.65,
+  "dots": 0.4,
+  "heading": "poster",
+  "reading": "plain",
+  "people": {
+    "jory-tallack": "#ffb03b",
+    "loveday-angove": "#ff7661",
+    "kunle-adeyo": "#56c4f5",
+    "wenna-carthew": "#d2e35c",
+    "abeni-okuro": "#ff8ccb",
+    "gwenifer-rosewarne": "#bda6ff",
+    "sidwell-nance": "#d5dce0"
+  },
+  "others": ["#e3b98a", "#a9d6b8", "#e6a49b", "#c9c2e0", "#dccf8a", "#a7cbd9"]
+}

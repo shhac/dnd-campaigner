@@ -1,0 +1,213 @@
+# Wenna Carthew
+
+**Campaign**: Banked Fires
+
+## Basic Information
+
+| | |
+|---|---|
+| **Race** | Human |
+| **Class** | Druid (Circle of the Land, arctic) |
+| **Level** | 3 |
+| **Background** | Pipe-walker (Urchin) |
+| **Alignment** | Chaotic Good |
+
+Age 101. She looks thirty-three, and that's what she says. She's a beauty, with dark red curls and a figure that oilskins don't hide, and always has been. She's had seventy years to get used to being looked at, and mostly forgets. She.
+
+**She wants** to get whoever's under trouble out of it, one at a time, and to be there when Keren goes. She'd give the rest of her years to know what became of Nessa.
+**She's afraid** that Keren will call her Mam in front of the wrong person, and of the cold cells, which she's been in once.
+**As play begins** it's a Monday in the first week of Rime, ten weeks before Founding Night, and she's at work in the pipe tunnel under Fettle Row. There's a repair shop up above called Nancarrow's Yard. She means to knock at its floor hatch this afternoon, and has a pasty in her pocket in case they're hungry.
+
+## Ability Scores
+
+| STR | DEX | CON | INT | WIS | CHA |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 13 | 14 | 15 | 11 | 16 | 9 |
+| +1 | +2 | +2 | +0 | +3 | -1 |
+
+## Combat Stats
+
+| | |
+|---|---|
+| **Armor Class** | 13 (oilskins, as leather + DEX) |
+| **Hit Points** | 24/24 |
+| **Hit Dice** | 3d8 |
+| **Speed** | 30 ft |
+| **Initiative** | +2 |
+| **Proficiency Bonus** | +2 |
+
+**Death Saves**: Successes [ ][ ][ ] | Failures [ ][ ][ ]
+
+### Saving Throws
+- **Proficient**: Intelligence, Wisdom
+- STR +1 | DEX +2 | CON +2 | INT +2 | WIS +5 | CHA -1
+
+### Attacks
+| Weapon | Attack Bonus | Damage | Notes |
+|--------|-------------|--------|-------|
+| Sounding rod (quarterstaff) | +3 | 1d6+1 bludgeoning | 1d8+1 in two hands |
+| Sling and rivets | +4 | 1d4+2 bludgeoning | 30/120 |
+| Produce Flame | +5 | 1d8 fire | 30 ft |
+
+## Skills
+
+**Proficient** (add proficiency bonus +2):
+- Athletics (STR) +3
+- Medicine (WIS) +5
+- Perception (WIS) +5
+- Stealth (DEX) +4
+- Herbalism kit (WIS) +5
+
+## Languages
+- Common
+- Pipe-knock, the tapping code walkers use along the mains
+
+## Features & Traits
+
+### Racial Traits
+- **Human**: +1 to every ability score (already counted)
+
+### Class Features
+- **Woken**: She never catches ordinary sickness, and she doesn't wear. In seventy-four years her face has hardly changed
+- **Running hot**: Each spell of 1st level or higher leaves her hotter by the spell's level. At 2 it can be felt, at 4 it can be seen, and at 6 each further spell slot needs a CON save (DC 10 + her heat) or costs her a level of exhaustion. Cantrips are free, up to three in a scene. The fourth adds 1, and so does each one after it. A short rest takes off 2, a long rest all of it. Ten minutes with her hands in cold water or snow, or on iron, takes off 2
+- **The draw**: Warm things close by go cold when she casts. Fog's the best cover for that, and there's always a steam-cock handy
+- **Banking down** (she has this in place of Wild Shape): Twice per rest she can draw it all in under a lid. For an hour she counts as 3 cooler than she is, to look at, to touch and in the basin, where she also has advantage. It doesn't help her cast. If she does cast, the lid's off
+- **Natural Recovery**: Once a day, on a short rest, recover 2 levels of spell slots
+
+### Background Feature
+- **The Warren**: She knows the pipe tunnels under the city and can cross it twice as fast as anybody in the street
+
+## Spellcasting
+
+**Spellcasting Ability**: Wisdom
+**Spell Save DC**: 13
+**Spell Attack Bonus**: +5
+
+It's a knack with warmth, and that's all it is: moving it out of here and into there. Take it from the air and you get fog, or ice. Put it into a chest and you get a better morning.
+
+### Cantrips
+- Mending, Produce Flame, Shape Water
+
+### Spell Slots
+| 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th | 9th |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 4 | 2 | - | - | - | - | - | - | - |
+
+### Prepared/Known Spells
+**1st Level**: Cure Wounds, Fog Cloud, Healing Word, Ice Knife
+**2nd Level**: Heat Metal, Hold Person (the cold takes their legs), Lesser Restoration, Spike Growth (ice)
+
+## Equipment
+
+### Worn/Carried
+- Board oilskins, lined in mustard yellow. Hat with a lamp, sounding rod (it serves as her focus), keys to about half the hatches on the Steps
+- A thimble on a string round her neck
+
+### Pack Contents
+- Tin of goose-grease and thyme, for chests
+- Chalk, twine, a sling and a pocketful of rivets
+- A cold pasty, always
+- Nessa's hair ribbon, folded small
+- A brass pipe-layer's tally stamped S. CARTHEW, worn nearly smooth
+
+### Currency
+4 gp (crowns), 9 sp (bits)
+
+## Personality
+
+**Personality Traits**:
+- She feeds people first and asks questions afterwards
+- She's bossy when she's frightened, and she'd deny being either
+- She's in no hurry about anything that can wait. Most things that are shouted about on Monday are forgotten by the spring. A handcart stopping at somebody's gate can't wait
+
+**Ideal**: One at a time. You get the one in front of you out, then you go back for the next
+
+**Bond**: Her granddaughter Nessa, who passed for her sister, and was stilled four years ago. Wenna was two streets away, eating her dinner. She heard the handcart go by over the cobbles, and wondered who it was for, and finished her pie. And her daughter Keren, who's seventy-three
+
+**Flaw**: She does things herself and tells people later. She can't stand to watch somebody else take a risk she could have taken
+
+## Backstory
+
+Wenna Tregear was born in the Sump a hundred and one years ago, when it was lit by candles and choked by nine hundred private furnaces. At twenty-five she married Sam Carthew, a pipe-layer. He dug the first street main in Kerrow, down Treacle Stair, and she brought the gang their dinner. There was a sun-picture taken of it.
+
+It woke in her at twenty-seven, one bad winter, when a neighbour was dying of the rattles, and then wasn't. Gran sat her down and told her what she was, and to keep it under a lid. Gran had it. Her mother didn't. The next year Keren was born, and then Perran.
+
+She and Sam had thirty-six years. By the end he was a stout old man of sixty-three, and she took his arm in the street and called him Father. He thought it was funny, most days. She's buried him, and two lots of friends. Perran went down the canal at twenty, and wrote to his mother. When she got too young for that, he wrote to her as if she were a niece. He died an old man.
+
+You can stay fifteen years in a place, if you're careful. Then somebody says that you never change. She's been Mrs Carthew, and Jane Moyle at the dye works, and a cousin from down the canal, and for the last nine years she's been Wenna Carthew again, pipe-walker, on Sam's old name, and granddaughter to an old lady in Lag Alley. The old lady's Keren. It skipped her. She's white-haired and bent, and forgetful since last winter, and she used to be carried about on Wenna's hip.
+
+Keren's girl Nessa had it, though. It woke in her at twenty-six, and Wenna taught her, and they passed for sisters and had such a time of it. Nessa wasn't careful, because she was happy. A man she'd turned down went to the Office. She was thirty-two.
+
+They came for the rest of the family the same week, since it runs in families. Keren's hand went white at once, there being nothing in her. They had Wenna in an iced cell for two nights first, and then in the basin, and she'd stood all that time with her arms against the wall to get the cold into them. It went white. They've had her back every spring since, and it's gone white every time. She's kept the name, because to change it now would be as good as telling them.
+
+Wenna works for the Mending Rooms, which is a charity that darns stockings for the poor, and which also gets women out of the city by barge. Bersaba Pender runs it. Wenna goes down the tunnels to fetch them. She's fetched twenty-three. She does her own rounds as well, a hand on a chest here and there in the worst streets, and doesn't tell Bersaba about that, because Bersaba would be right to shout.
+
+A fortnight ago the main under Nancarrow's Yard started running cold at night, just at one spot, under somebody's bed. She's been back four times to listen. Someone up there has just woken, and hasn't a notion what to do about it. There are two women in the house, and one of them's past sixty. So she thinks it's the one in the fire-watch.
+
+## Knowledge & Secrets
+
+**Knows**:
+- Every tunnel, hatch and valve on the Steps and most of the Sump. The hatch at Nancarrow's comes up in the coal hole. The street main runs right beside the ladder, with a big steam-cock on it: opened all the way, it would fill that yard with fog in a breath or two. From the ladder she can hear most of what's said in the yard, and in the pipes she can hear the rest
+- A Prover's visit, by ear: iron wheels on the cobbles, ice going into enamel, and then a long quiet while the sandglass runs
+- The power isn't wicked. You can do harm or good with it, the same as with an axe. When she stops a fever it doesn't go next door. It just stops
+- It comes down through mothers and wakes when you're grown, if it's going to
+- She can't tell who has it by looking at them. She goes by cold pipes and leaning lamps. There's a hat-seller on Cuff Street called for Friday, a Miss Hocking, and she's no idea whether that one has it or not
+- She can stop a fever. She can't stop wear, in Keren or in anyone
+- How to beat the basin: get your arms really cold beforehand, for an hour if you can stand it
+- How the Mending works: a thimble shown at the door in Darning Court, three nights in the cellar, then a coal barge
+- In an iced cell there's no warmth to take hold of. She's just a woman in a cold room, unless she burns her own, and that hurts
+- Kerrow before the pipes. It was blacker and quieter, and people died of the smoke. She misses the malt-house, the lake fair and her gran's washing songs
+- Gran had heard of a man who got it, once, a tinker. It killed him. She never heard of another
+
+**Suspects**:
+- That Nessa's dead, and that "peaceful" is what they write in every letter
+- That half the slips are signed by somebody who's behind with the rent
+
+**Hides**:
+- Her rounds, from Bersaba
+- What she is, from everyone outside the Mending
+- How old she is, even from the few who know the rest. As far as she can tell, Bersaba believes in thirty-three. Wenna remembers Bersaba at four, and that she bit
+- That Keren's her daughter. On the stairs she calls her Gran. This morning was a good one: Keren knew who she was, ate an egg, and only asked once whether Nessa was up yet
+- That she's tired. She isn't ill, and she isn't sad. It's more the way you're tired at a party when everyone you came with has gone home
+
+## Voice
+
+**Speech Pattern**: Loud, homely and unhurried, all food and plumbing. She asks a question and answers it herself. "My lover" and "my bird" to everyone, as the old Sump families say it, and it means nothing. Her slang's fifty years behind: the Cage is "the new lift", a crown's "a pumper", and anything good is "bettermost". She gives directions by buildings that aren't there, and then catches herself and says that her gran used to call it that. She doesn't argue with the young. She waits.
+
+> "Well, you're lit, aren't you, my lover? Don't fret. So's a kettle. Now, have you eaten?"
+
+**When threatened**: She makes a lot of noise and goes toward it, so that somebody else can go the other way
+**When moved**: She gives you food
+
+**The others, so far**: She knows the yard by its pipes. Somebody up there sings to engines. Somebody paces at night. Somebody eats a great deal of toast, and that one she does know, though he's never shown any sign of knowing her: he's Kunle Adeyo, from the Infirmary, and his grandmother was the best friend Wenna had in forty years. She ate at that cookshop when it was a barrow. At the end she promised the old lady that she'd keep an eye on the boy. For all she knows, he put her down as a stranger who'd come to the funeral for the food.
+
+## Speaks Up When
+
+- Someone wants to stand up in public and tell the truth: she'll say that Nessa was happy too. She's seen it tried three times
+- People are planning a rescue on an empty stomach, or with no second way out
+- Anyone calls a woman a prize, a cause or a risk while she's in the room
+
+**Strong opinions**: You don't owe the city anything it hasn't asked you for politely. The pipes did more good than she ever has, whoever's getting rich by them: she remembers the smoke. Nobody should be moved who hasn't said yes. The truth won't put a coat on anyone's back
+**Role in the group**: The one who knows the way out
+
+## Acts Privately When
+
+- Someone's sick and she's within reach
+- She thinks a plan will get a person hurt who needn't be
+- There's any news at all of Nessa
+- Keren's had a bad day, and has started calling her Mam in front of people
+
+**Secrecy style**: She hides in plain sight by being loud. It works on everyone but children and cats
+**Lines they won't cross**: She won't trade one woman for another. She won't let anybody get fond of her in earnest without telling them how old she is. She won't be the reason a door gets shut
+
+## Inner Conflict
+
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
+
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-12: feeling wins | | 13-20: sense wins | Someone's always cold, or hungry, or crying |
+| Two goals pull apart | 1-11: the person in front of her | | 12-20: the road, and all the ones after | She knows which one Bersaba would pick |
+| Going along with a plan | 1-9: objects, with a better route | 10-15: agrees if she goes first | 16-20: on board | It's her tunnels and her neck |
+| Committing to something big | 1-12: serious reservations | 13-17: names a price | 18-20: commits | She's outlived three big ideas |
+| Flaw in play | 1-10: goes off and does it alone | | 11-20: tells somebody first | When anybody's in danger that she could take on herself. She's had her share of years, and they haven't |

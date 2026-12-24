@@ -1,0 +1,27 @@
+{
+  "who": "kunle-adeyo",
+  "look": "night",
+  "for": "for bed",
+  "mood": "sad",
+  "stance": "Eyes closed, pinching the bridge of his nose with finger and thumb; shoulders dropped, suddenly tired out.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "lean, elegant",
+    "hair": "black, cropped close, neat short beard",
+    "skin": "dark brown",
+    "clothes": "very loud sky-blue and orange checked pyjamas and a tasselled smoking cap",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.544,
+    "top": 0.101
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/kunle-adeyo/appearance.md",
+    "sha256": "2281c310fed1750cbe6444a462b521fd98166a1507d8fffca395eecc0fbf600a"
+  },
+  "approved": true
+}

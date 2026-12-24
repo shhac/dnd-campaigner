@@ -1,0 +1,19 @@
+{
+  "name": "the yard kitchen",
+  "called": [
+    "the kitchen",
+    "Hepzibah's kitchen",
+    "the breakfast table",
+    "where the story opens"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "The crooked, low-beamed kitchen of a repair yard. A big black iron range far to one side with a thick lagged pipe running along the wall behind a cushioned bench; one long, scarred wooden table set well back with odd chairs; shelves of blue and white plates, onions hanging, a clock with no hands. A wide floor of worn brick fills the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}

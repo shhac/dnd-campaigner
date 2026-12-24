@@ -1,0 +1,27 @@
+{
+  "who": "kunle-adeyo",
+  "look": "home",
+  "for": "for a morning or evening at home",
+  "mood": "surprised",
+  "stance": "Head pulled back into his collar, both eyebrows up, mouth a round 'oh'; one hand flat on his own chest.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "lean, elegant",
+    "hair": "black, cropped close, neat short beard",
+    "skin": "dark brown",
+    "clothes": "an open-necked white shirt, a sky-blue patterned dressing jacket and soft slippers",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.462,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/kunle-adeyo/appearance.md",
+    "sha256": "2281c310fed1750cbe6444a462b521fd98166a1507d8fffca395eecc0fbf600a"
+  },
+  "approved": true
+}

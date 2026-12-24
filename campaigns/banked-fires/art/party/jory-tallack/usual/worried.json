@@ -1,0 +1,27 @@
+{
+  "who": "jory-tallack",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Brows up in the middle, biting his lower lip, eyes sliding sideways; his bandaged hands hold on to each other tight in front of his chest.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "slight, with workshop shoulders",
+    "hair": "brown, tousled, too long",
+    "skin": "fair, sooty",
+    "clothes": "an amber-ochre work shirt, braces, a canvas apron full of pockets",
+    "carrying": "a small brass valve, pocket tools",
+    "marks": "both palms wrapped in rag"
+  },
+  "head": {
+    "x": 0.455,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/jory-tallack/appearance.md",
+    "sha256": "a19af7f979e971c30910b7ed1c7c233d6eba2e64c430159c7e162edbef1e20da"
+  },
+  "approved": true
+}

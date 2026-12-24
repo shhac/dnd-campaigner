@@ -1,0 +1,17 @@
+{
+  "name": "Founders' Square",
+  "called": [
+    "the Jubilee Engine",
+    "the square"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A grand civic square on the heights in winter: at its far side a brand-new iron engine tower seven storeys high, half wrapped in scaffolding, with looping garlands of plain bunting; a marble hall with columns and a green copper dome to one side; a bandstand. Tiny figures only as far-off shapes. A vast swept paved square in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}

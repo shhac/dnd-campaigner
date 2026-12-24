@@ -1,0 +1,27 @@
+{
+  "who": "bersaba-pender",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "The sweetness switched off: mouth small and hard, eyes like needles, one knitting needle pointed.",
+  "shows": {
+    "kind": "human woman",
+    "age": "old",
+    "build": "round, soft, strong hands",
+    "hair": "fluffy white, under a cap",
+    "skin": "pink, lined",
+    "clothes": "a lavender-striped dress, a cream apron and shawl",
+    "carrying": "her knitting",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.463,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "cast/bersaba-pender.md",
+    "sha256": "32171c6c614421e44bcd7ee6a7b36bc099cec333f420c151b469dbe10dd31699"
+  },
+  "approved": true
+}

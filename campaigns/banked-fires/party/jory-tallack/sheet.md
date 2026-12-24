@@ -1,0 +1,208 @@
+# Jory Tallack
+
+**Campaign**: Banked Fires
+
+## Basic Information
+
+| | |
+|---|---|
+| **Race** | Human |
+| **Class** | Sorcerer (Banked Fire) |
+| **Level** | 3 |
+| **Background** | Improver (Guild Artisan) |
+| **Alignment** | Neutral Good |
+
+Age 23. He.
+
+**He wants** to find out what's happened to him and have it undone before anybody knows, and to have his masterpiece ready for the Guild, six weeks from today.
+**He's afraid** that he's making other people ill, and that Loveday will find out and look at him the way she looked at the woman who was stilled for drowning Davy.
+
+## Ability Scores
+
+| STR | DEX | CON | INT | WIS | CHA |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 11 | 15 | 14 | 13 | 9 | 16 |
+| +0 | +2 | +2 | +1 | -1 | +3 |
+
+## Combat Stats
+
+| | |
+|---|---|
+| **Armor Class** | 15 |
+| **Hit Points** | 23/23 |
+| **Hit Dice** | 3d6 |
+| **Speed** | 30 ft |
+| **Initiative** | +2 |
+| **Proficiency Bonus** | +2 |
+
+**Death Saves**: Successes [ ][ ][ ] | Failures [ ][ ][ ]
+
+### Saving Throws
+- **Proficient**: Constitution, Charisma
+- STR +0 | DEX +2 | CON +4 | INT +1 | WIS -1 | CHA +5
+
+### Attacks
+| Weapon | Attack Bonus | Damage | Notes |
+|--------|-------------|--------|-------|
+| Hammer (light) | +2 | 1d4 bludgeoning | Light, thrown (20/60) |
+| Long file (dagger) | +4 | 1d4+2 piercing | Finesse, thrown (20/60) |
+| Fire Bolt | +5 | 1d10 fire | 120 ft. Anyone watching will know |
+
+## Skills
+
+**Proficient** (add proficiency bonus +2):
+- Deception (CHA) +5
+- Investigation (INT) +3
+- Religion (INT) +3
+- Sleight of Hand (DEX) +4
+- Tinker's tools (INT) +3
+
+## Languages
+- Common
+- Shop hand-talk, the signs people use beside a running engine
+
+## Features & Traits
+
+### Racial Traits
+- **Human**: +1 to every ability score (already counted)
+
+### Class Features
+- **Since that night**: He hasn't caught anything since. Cuts and burns close overnight, clean, as if they were a week old. Blows skid off his skin (AC 13 + DEX, and 1 extra hit point per level, both already counted).
+- **Banked Fire**: The heat sits under his skin like a fire covered over for the night. It toughens him: that's where the armour and the extra hit points come from. Fire's what comes most easily to it. He can also take heat in: with his hands on something hot, up to the size of a boiler, he can drink the heat out of it. That takes a 1st-level slot, or a CHA check at DC 12, which leaves him 3 hotter if it works and has cost him the moment if it doesn't.
+- **Running hot**: Each spell of 1st level or higher leaves him hotter by the spell's level. At 2 anyone touching him can feel it. At 4 anyone can see something's wrong: flushed, eyes catching the light, wet clothes steaming. At 6 the lamps lean and his skin hurts, and each further spell slot needs a CON save (DC 10 + his heat) or he gains a level of exhaustion. Cantrips are free, up to three in a scene. The fourth adds 1, and so does each one after it. A short rest takes off 2, and so do ten minutes with his hands in cold water or snow, or on iron. A long rest takes it all.
+- **The draw**: When he casts, small warm things near him go cold: tea, a lamp, somebody's fingers.
+- **Sorcery Points**: 3 per long rest
+- **Subtle Spell** (1 point): cast with no word or gesture. Things still go cold
+- **Careful Spell** (1 point): choose up to 3 people who automatically save against his spell
+
+### Background Feature
+- **Shop hands**: Years of finding faults have given him Investigation, in place of one of a sorcerer's usual skills. He's proficient with a light hammer as a weapon, having swung one every working day since he was seventeen. His file, or any tool of his own, serves as a focus for his spells
+- **The Trade**: Any workshop on the Steps will give him a stool, a cup of tea and the news, and will lend him tools if he's careful
+
+## Spellcasting
+
+**Spellcasting Ability**: Charisma
+**Spell Save DC**: 13
+**Spell Attack Bonus**: +5
+
+He doesn't call them spells. They're things that happen when he pushes at the warmth in something: a pan too hot to hold, a gout of fire, a puff of steam that throws a hammer across the yard, a flame that goes into his hands and stops.
+
+### Cantrips
+- Control Flames, Fire Bolt, Mending, Prestidigitation
+
+### Spell Slots
+| 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th | 9th |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 4 | 2 | - | - | - | - | - | - | - |
+
+### Prepared/Known Spells
+**1st Level**: Absorb Elements, Burning Hands, Catapult
+**2nd Level**: Heat Metal (not usually a sorcerer's, but it's what he does best)
+
+## Equipment
+
+### Worn/Carried
+- Canvas apron, wool shirt, scuffed boots, a muffler his mother knitted
+- Light hammer, long file
+- Rag wraps on both palms, as he's worn at the forge for years. These days the left one never comes off in company
+
+### Pack Contents
+- Tinker's tools, some of them his own
+- A pocket prayer book with Davy's name in the front
+- One page, folded small, torn from the yard's goods-in book: *Lot 61, mixed scrap*, a carrier's mark he doesn't know, and his own signature
+- His masterpiece, not finished: a brass gauge that's clamped to the outside of a boiler and rings a bell when the iron's working harder than it should
+- Half a saffron bun in paper
+
+### Currency
+2 gp (crowns), 7 sp (bits), 12 cp
+
+## Personality
+
+**Personality Traits**:
+- He can't leave a thing alone if it's running badly. He'll take the back off a clock in someone else's parlour.
+- He jokes when he's frightened, and apologises when he's angry.
+
+**Ideal**: Good work. A thing properly made is a kind of prayer.
+
+**Bond**: His mother, Morwen, who takes in washing at the bottom of the Sump and has a chest like a cracked bellows. She lives because the pumps run and the Infirmary's steam-tent is free on Thursdays.
+
+**Flaw**: He hides trouble until it's too big to hide, and tells himself that he's sparing people.
+
+## Backstory
+
+Jory grew up in two rooms in the Sump with his mother and his brother Davy, who was six years older and could make anybody laugh. When Jory was seventeen, Wheal Constance stopped in the night. Davy got their mother and Jory up on to the roof, went back down for the old couple on the ground floor, and wasn't seen again until Thursday. The Office held an inquiry and said that a cleaner at the pump house was a witch, and had done it. Jory has never doubted it. He's hated her for six years, in a steady, ordinary way, like a bad tooth.
+
+The winter before that, Davy bet the whole of Eel Court that he could cross the frozen canal on a tea-tray, pulled by a dog. He got two-thirds of the way. He came up through the ice with the tray held over his head like a waiter, and asked if anyone had ordered soup. Loveday hauled him out with a boathook. Jory laughed until he was sick, and the three of them sat round a brazier eating pipers, with Davy in somebody's grandmother's shawl. It's the memory he takes out most.
+
+Hepzibah Nancarrow took him on at the yard the week they buried Davy. He served his time, and since last spring he has been her improver: past his apprenticeship, not yet a fitter, on nine bits a week and glad of it. He loves the yard. He loves the noise of it, and the smell of hot flux, and Hepzibah shouting the wrong names at people.
+
+The Guild looks at masterpieces once a year, on a Monday six weeks from today. If it passes his, he's a fitter, on a crown and a half. If he misses it, that's another year. The gauge is for people like his mother. A dial inside an engine house tells the engineer that something's wrong. This one would hang in the street and tell everybody.
+
+Two weeks ago last Friday a crate of scrap came in, rods and valve chests and clinker. Hepzibah was in bed with her back, so he signed for it. Sorting it that night, alone, he picked out a crystal the size of his thumb, glassy and grey-blue. He took it for lake-glass, the kind people hang in windows. It was warm, and the crate had been standing in the frost. When he closed his hand on it, it went in. It didn't hurt. He woke on the floor before dawn with all the lamps out, ice on the quench tank, Little Nan, the yard's small engine, turning over by herself, and a mark in his left palm like a frosted star.
+
+The rest of the crate's behind the coal hole under a tarpaulin. He's been through it twice and it's only scrap. Hepzibah knows that some came in and hasn't asked. When the notice went up on Saturday, he tore the page out of the book.
+
+Since that night his old smallpox scars have faded. On the Tuesday after, he burnt his forearm to the blister in front of Kunle, and by Wednesday there was nothing there. He bandaged it for a week, said that it was healing slowly, and has kept his sleeves down since. Half the Row has the grippe, and he hasn't so much as sneezed. When he's upset the lamps lean. He knows what the Chapel calls this in a woman. Everybody knows that men don't get it. He thinks that something evil has touched him, and he says his prayers twice a night now.
+
+## Knowledge & Secrets
+
+**Knows**:
+- Engines, boilers, gauges and pipework, and how a crack sounds before it shows
+- The lodging houses, stairs and back ways between the Steps and the Sump
+- Cold water, snow and iron will cool him down when he's running hot
+- Ebrel Hocking's shop. He's mended her hat-steamer three times. She once paid him with a cap he's too shy to wear
+
+**Believes**: that it's evil. Something wicked was in that crystal, and it found him because there was already something wrong with him
+
+**Hopes**, on his better days:
+- That it's only a poison. The dye works throw out some terrible stuff, and it might pass off
+- That it's what his mother would say it is, the lake, getting in where it can
+
+**Suspects**:
+- That the grippe on the Row is his doing
+- That the Office is all over Cuff Street and the Row because of him, and Ebrel's been caught in the net
+
+**Hides**:
+- All of it, and from Loveday above everyone. She's sure that a witch cost her one Tallack, and so is he
+- That he signed for Lot 61, and took the page. His is the only name on it
+
+## Voice
+
+**Speech Pattern**: Quick and low, with half-finished sentences and shop words. Precise about machines, vague about himself. He says "it's nothing" when it's something.
+
+> "Hold on. Hear that? No, under that. She's not broken, she's just asking for something."
+
+**When threatened**: He talks faster, makes a joke, and puts himself between the trouble and the nearest person
+**When moved**: He goes quiet and finds something of yours to repair
+
+**The others, so far**: Loveday is as near to a sister as he's got, and the best person he knows, and he's afraid of her finding out. The two of them can still set each other off by saying "tea-tray". Kunle makes him laugh, and sees far too much. He's started avoiding Kunle's eye when his sleeves are up.
+
+## Speaks Up When
+
+- Someone means to run a machine past what it will bear: he'll say so, and stand on the valve if he has to
+- Someone calls a person "clinker"
+- Somebody else suggests lying to Hepzibah or his mother. He's doing it himself, and can't bear to hear it said
+
+**Strong opinions**: Tools should be put back. Davy should have a proper stone. The Heat Board charges the Sump more than the Rim, and he's seen the meters
+**Role in the group**: The one who can fix it
+
+## Acts Privately When
+
+- Somebody he loves is ill and he thinks he might be able to help
+- He's running hot and has to find cold water
+- There's a chance to learn what he is, from anybody at all
+
+**Secrecy style**: Good lies and bad nerves. The words are convincing. His hands aren't: he can't leave the left one alone
+**Lines they won't cross**: He won't let someone else be punished for what he's done
+
+## Inner Conflict
+
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
+
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-12: feeling wins | | 13-20: sense wins | He's careful with engines. It doesn't carry over |
+| Two goals pull apart | 1-11: protects the person in front of him | | 12-20: protects his secret | He's always meant to do both |
+| Going along with a plan | 1-8: objects, or finds the weak bolt in it | 9-14: agrees if one thing is changed | 15-20: on board | He can't not see what will break |
+| Committing to something big | 1-10: puts it off | 11-16: names a price | 17-20: commits | He thinks he's damned, and doesn't want company there |
+| Flaw in play | 1-9: says it's nothing | | 10-20: tells somebody some of it | It's getting harder to hide |

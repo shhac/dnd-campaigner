@@ -1,0 +1,27 @@
+{
+  "who": "loveday-angove",
+  "look": "home",
+  "for": "for a morning or evening at home",
+  "mood": "neutral",
+  "stance": "one hand on her hip, a plate held out in the other",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "tall, broad-shouldered, athletic",
+    "hair": "fair, short tousled waves",
+    "skin": "fair, sun-warmed",
+    "clothes": "a cream linen blouse with rolled sleeves, a coral-red wool waistcoat and a long brown skirt",
+    "marks": "an old burn below her left ear"
+  },
+  "head": {
+    "x": 0.51,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/loveday-angove/appearance.md",
+    "sha256": "cb9c81f31b28ef366a4e6aac8e72644be433a495431296ef0e4e20138dda22bf"
+  },
+  "approved": true
+}

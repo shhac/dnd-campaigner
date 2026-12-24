@@ -36,8 +36,8 @@ func TestEveryRealCampaignIsPlayable(t *testing.T) {
 		}
 		characters += len(c.Party)
 	}
-	if characters != 29 {
-		t.Errorf("found %d characters, want 29", characters)
+	if characters != 36 {
+		t.Errorf("found %d characters, want 36", characters)
 	}
 }
 

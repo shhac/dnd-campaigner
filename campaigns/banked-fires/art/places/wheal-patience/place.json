@@ -1,0 +1,18 @@
+{
+  "name": "Wheal Patience",
+  "called": [
+    "the pump house",
+    "the engine house",
+    "the Wheal"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "The inside of a great pumping station as tall as a cathedral: one immense iron beam engine, its forty-foot rocking beam high overhead between fluted iron columns, a giant polished cylinder, a round brass railing at its foot round a sealed, closed brass casket the size of a trunk, arched windows, an iron gallery. A vast swept floor of patterned iron plates in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}

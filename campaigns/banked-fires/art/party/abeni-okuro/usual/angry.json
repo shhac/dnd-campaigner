@@ -1,0 +1,27 @@
+{
+  "who": "abeni-okuro",
+  "look": "usual",
+  "mood": "angry",
+  "stance": "Magnificent: chin high, eyes flashing, lips curled as if on the last line of a tragedy; one arm flung straight out, pointing.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "long-limbed, graceful",
+    "hair": "long fine black braids with gold rings, tied up in a yellow scarf",
+    "skin": "deep brown",
+    "clothes": "a plum tailcoat over a raspberry corset-waistcoat and ivory ruffles",
+    "carrying": "a cane with a brass bird handle",
+    "marks": "ink-stained fingertips"
+  },
+  "head": {
+    "x": 0.455,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/abeni-okuro/appearance.md",
+    "sha256": "5e5271360c91622fe09631cff60b4cdfe63655815f79dac9cec6e6ccef41ccc3"
+  },
+  "approved": true
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Fettle Row",
+  "called": [
+    "the Row",
+    "the Steps",
+    "Cuff Street",
+    "the street"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A steep, stepped street of workshops and narrow leaning houses on a hillside city, with iron handrails, fat lagged steam pipes running up the walls and over the street in arches, washing lines, shop signs that are only shapes, no writing. The steps fall away to a hazy bowl of roofs and chimneys far below. A broad snowy landing in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}

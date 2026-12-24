@@ -1,0 +1,27 @@
+{
+  "who": "kunle-adeyo",
+  "look": "usual",
+  "mood": "neutral",
+  "stance": "leaning back, one eyebrow raised",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "lean, elegant",
+    "hair": "black, cropped close, neat short beard",
+    "skin": "dark brown",
+    "clothes": "a black frock coat over a sky-blue waistcoat and white apron",
+    "carrying": "a scuffed leather medical bag",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.513,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/kunle-adeyo/appearance.md",
+    "sha256": "2281c310fed1750cbe6444a462b521fd98166a1507d8fffca395eecc0fbf600a"
+  },
+  "approved": true
+}

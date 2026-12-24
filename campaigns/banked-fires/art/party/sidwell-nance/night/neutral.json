@@ -1,0 +1,27 @@
+{
+  "who": "sidwell-nance",
+  "look": "night",
+  "for": "for bed",
+  "mood": "neutral",
+  "stance": "one hand hiding something behind her back",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "very tall, statuesque, strong",
+    "hair": "black, sleek, cut straight at the jaw",
+    "skin": "pale olive",
+    "clothes": "an enormous navy and pale grey striped sailor's jersey, worn thin, and soft grey trousers",
+    "marks": "a scar through one eyebrow"
+  },
+  "head": {
+    "x": 0.489,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/sidwell-nance/appearance.md",
+    "sha256": "05d66699dacec75e1b5e68c23f5e8e59c4e300f904db6e9627bed9015efeef7c"
+  },
+  "approved": true
+}

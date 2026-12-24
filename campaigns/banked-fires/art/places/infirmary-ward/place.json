@@ -1,0 +1,18 @@
+{
+  "name": "Ward Four",
+  "called": [
+    "the Infirmary",
+    "the ward",
+    "the hospital"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A long, high, plain hospital ward with two rows of iron beds with white covers, all empty or with only folded blankets, going far away to a tall arched window; a fat steam radiator between each pair, a white enamel trolley to one side, a canvas steam-tent on a frame at the back. A broad scrubbed board floor in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}

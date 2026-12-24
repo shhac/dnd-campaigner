@@ -1,0 +1,27 @@
+{
+  "who": "wenna-carthew",
+  "look": "night",
+  "for": "for bed",
+  "mood": "angry",
+  "stance": "Eyes blazing green, brows crashed down, mouth open mid-scolding; one finger shaking right at you, the other fist on her hip.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "voluptuous, sturdy",
+    "hair": "her long dark red curls all down, tumbling over one shoulder, one mustard ribbon in them",
+    "skin": "fair, freckled",
+    "clothes": "a long mustard velvet nightdress, laced in at the waist with chestnut ribbon",
+    "marks": "a gap between her front teeth"
+  },
+  "head": {
+    "x": 0.53,
+    "top": 0.044
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/wenna-carthew/appearance.md",
+    "sha256": "9a329215617482496874a122ae686761444438fbfedaa8b1091c684d536a808b"
+  },
+  "approved": true
+}

@@ -1,0 +1,17 @@
+{
+  "name": "the Winter Garden",
+  "called": [
+    "the glass palace",
+    "the tea-room"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A glass and white iron palace full of palms and orange trees: soaring curved ribs, a tiled fountain at the back, small round tea tables with white cloths set among the leaves far to one side, a spiral iron stair. Snow lies on the glass outside. A wide patterned tile floor in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}

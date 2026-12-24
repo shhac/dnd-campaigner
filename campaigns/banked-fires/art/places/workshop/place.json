@@ -1,0 +1,18 @@
+{
+  "name": "the workshop",
+  "called": [
+    "the yard workshop",
+    "the forge",
+    "the bench"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A long engine-repair workshop. Leather drive belts run from a shaft under the roof down to a lathe and a drill far back; a small, neat upright steam engine with a brass flywheel stands at one side; a wall of tools hangs over a long bench; a riveted copper boiler the height of a man waits on trestles at the back; tall many-paned windows. A broad swept floor of dark planks in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}

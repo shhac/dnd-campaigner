@@ -1,0 +1,27 @@
+{
+  "who": "gwenifer-rosewarne",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Eyes shut, lips pressed white, head bent; one hand gripping her own forearm hard, refusing to make a sound.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "small, slender, very upright",
+    "hair": "brown, glossy, swept up, a pencil through it",
+    "skin": "pale",
+    "clothes": "a fitted, high-collared lilac-grey silk dress with white lace",
+    "carrying": "a slim notebook, a silver watch on a ribbon, steel spectacles",
+    "marks": "a tiny mole beside her mouth"
+  },
+  "head": {
+    "x": 0.51,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/gwenifer-rosewarne/appearance.md",
+    "sha256": "746d65173b886fa0cffc286f9d97852a77febb2dd67c13cd07c9be41033235fe"
+  },
+  "approved": true
+}

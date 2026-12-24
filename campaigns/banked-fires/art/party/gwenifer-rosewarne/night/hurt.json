@@ -1,0 +1,27 @@
+{
+  "who": "gwenifer-rosewarne",
+  "look": "night",
+  "for": "for bed",
+  "mood": "hurt",
+  "stance": "Eyes shut, lips pressed white, head bent; one hand gripping her own forearm hard, refusing to make a sound.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "small, slender, very upright",
+    "hair": "her glossy chestnut hair let down for once, in long smooth waves over one shoulder",
+    "skin": "pale",
+    "clothes": "a long, liquid lilac satin gown with a cream lace collar",
+    "marks": "a tiny mole beside her mouth"
+  },
+  "head": {
+    "x": 0.499,
+    "top": 0.045
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/gwenifer-rosewarne/appearance.md",
+    "sha256": "746d65173b886fa0cffc286f9d97852a77febb2dd67c13cd07c9be41033235fe"
+  },
+  "approved": true
+}

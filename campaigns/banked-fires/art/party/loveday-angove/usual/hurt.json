@@ -1,0 +1,27 @@
+{
+  "who": "loveday-angove",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "One eye shut, teeth bared, breath hissing; one hand clamped to her opposite upper arm, shoulder hunched.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "tall, broad-shouldered, athletic",
+    "hair": "fair, short tousled waves",
+    "skin": "fair, sun-warmed",
+    "clothes": "a belted coral-red leather coat with brass scales",
+    "carrying": "a long-handled fire axe, a medal and a ring at her throat",
+    "marks": "an old burn below her left ear"
+  },
+  "head": {
+    "x": 0.564,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/loveday-angove/appearance.md",
+    "sha256": "cb9c81f31b28ef366a4e6aac8e72644be433a495431296ef0e4e20138dda22bf"
+  },
+  "approved": true
+}

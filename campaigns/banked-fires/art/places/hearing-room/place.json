@@ -1,0 +1,17 @@
+{
+  "name": "the hearing room",
+  "called": [
+    "the testing room",
+    "the basin room"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A plain panelled hearing room: rows of empty wooden seats going up at the back, a raised desk with a tall chair, a small iron stove, a round clock, and in the middle distance a white enamel basin on a slender iron stand, all by itself. A wide bare floor in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}

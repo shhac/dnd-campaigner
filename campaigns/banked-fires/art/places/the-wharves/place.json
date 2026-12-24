@@ -1,0 +1,18 @@
+{
+  "name": "the wharves",
+  "called": [
+    "the Long Water",
+    "the canal basin",
+    "the docks"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "Winter wharves on a wide canal basin at the bottom of the city: broad-beamed barges with painted cabins, a timber crane, stacks of coal sacks under snow, a long high stone embankment closing off the far side like a cliff. Thin plates of ice at the water's edge. A wide snowy quay in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}

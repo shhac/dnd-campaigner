@@ -1,0 +1,27 @@
+{
+  "who": "piran-opie",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Bent double round his papers, eyes shut, one hand gripping his knee.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "long, thin, untidy",
+    "hair": "wild and grey",
+    "skin": "ruddy, creased",
+    "clothes": "a rumpled rusty-black gown, white bands and a long scarf",
+    "carrying": "loose papers, a small book, spectacles on his head",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.613,
+    "top": 0.046
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "cast/piran-opie.md",
+    "sha256": "dd734290e9e6166b395b1630e5e78779d127f11440fbe98eb38b45fcf949ecf2"
+  },
+  "approved": true
+}

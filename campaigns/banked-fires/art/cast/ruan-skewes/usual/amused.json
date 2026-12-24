@@ -1,0 +1,27 @@
+{
+  "who": "ruan-skewes",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Huge open-mouthed laugh, head back, one hand slapping his chest.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "big, barrel-chested",
+    "hair": "black, curly, with a short beard",
+    "skin": "golden brown, coal-grained",
+    "clothes": "a coal-streaked white shirt with a scarlet neckcloth and braces",
+    "carrying": "nothing",
+    "marks": "two fingers missing from his left hand"
+  },
+  "head": {
+    "x": 0.507,
+    "top": 0.04
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "cast/ruan-skewes.md",
+    "sha256": "c1d2470a96925f1316722fd30b720333b7bdab14bd23ad16e044f70d49fff059"
+  },
+  "approved": true
+}

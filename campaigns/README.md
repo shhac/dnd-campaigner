@@ -56,6 +56,7 @@ Start one from the repo's root with `bin/campaigner play` and its folder name. [
 
 | Campaign | Folder | Characters | In a line |
 |---|---|---|---|
+| Banked Fires | `banked-fires` | 7, 3 at the start | In a steam city that hunts witches, a young engine-fitter has something to hide |
 | The Dimming | `the-dimming` | 4 | A dying investigator's compass, on a world slowly forgetting itself |
 | The Ember Tithe | `the-ember-tithe` | 9, usually 3 to 5 at once | Dark romance horror among the survivors of a conquered kingdom. Mature themes |
 | The Gilded Accord | `the-gilded-accord` | 4 | Rival factions' operatives share one murder investigation and a thirty-day clock |

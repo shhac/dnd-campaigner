@@ -1,0 +1,27 @@
+{
+  "who": "ebrel-hocking",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Mouth and eyes wide open, one hand flown up to hold her hat on.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "trim, hourglass",
+    "hair": "glossy chestnut ringlets",
+    "skin": "peach-fair",
+    "clothes": "a fitted turquoise-blue jacket and skirt",
+    "carrying": "a magnificent hat with silk roses and a feather",
+    "marks": "two crooked lines drawn beside her mouth"
+  },
+  "head": {
+    "x": 0.56,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "cast/ebrel-hocking.md",
+    "sha256": "c157728a2b720202be8c11fde790f0fd81894e642fd5fc159802eac84c2ac51c"
+  },
+  "approved": true
+}

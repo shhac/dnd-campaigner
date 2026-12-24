@@ -1,0 +1,27 @@
+{
+  "who": "corentin-vosper",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Very straight for once, chin level, sorrowful, steady eyes; hat under one arm, one hand held out flat for something to be given to him.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "thin, stooping, neat",
+    "hair": "sandy, thinning, combed flat",
+    "skin": "fair, tired",
+    "clothes": "a buttoned slate-grey greatcoat, ink on one cuff",
+    "carrying": "a document case, his hat, a teaspoon in his pocket",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.489,
+    "top": 0.031
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "cast/corentin-vosper.md",
+    "sha256": "62f1434a74771b7e9592899c30e3e2a0e75e1183aeca935be6763ea618c16591"
+  },
+  "approved": true
+}

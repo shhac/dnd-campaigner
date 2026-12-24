@@ -1,0 +1,18 @@
+{
+  "name": "Eel Court",
+  "called": [
+    "the Sump",
+    "the tenements",
+    "Darning Court"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "The bottom of the city: a courtyard of brick tenements six floors high around a narrow canal running a rich dye blue, iron balconies and outside stairs, a web of lagged pipes overhead dripping steam, washing hung across at every floor, a little humped iron bridge. Between the roofs, a strip of sky very far up. Wide wet flagstones in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}

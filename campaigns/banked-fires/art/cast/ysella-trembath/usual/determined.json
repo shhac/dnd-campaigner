@@ -1,0 +1,27 @@
+{
+  "who": "ysella-trembath",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Sleeves pushed up, plans tucked under her arm, jaw set, one hand already reaching out for a tool.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "lean, upright",
+    "hair": "steel-grey, short",
+    "skin": "weathered, fair",
+    "clothes": "a navy wool dress under a brown oilskin coat",
+    "carrying": "a roll of plans, a man's watch pinned to her front",
+    "marks": "a scar across the back of one hand"
+  },
+  "head": {
+    "x": 0.508,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "cast/ysella-trembath.md",
+    "sha256": "f0de9e0feaf2a12459cddfb815fdc62e0c187b2db29045e1fc86f31273f89d8e"
+  },
+  "approved": true
+}

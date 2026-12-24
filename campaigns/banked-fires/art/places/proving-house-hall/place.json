@@ -1,0 +1,18 @@
+{
+  "name": "the Proving House hall",
+  "called": [
+    "the front hall",
+    "the Proving House",
+    "the Proving Office"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "The public front hall of a severe grey stone official building: a long polished counter at the back with a brass rail and a tea urn, one hard bench along the side wall, a row of hooks with heavy grey greatcoats, a brass boiler gauge the size of a cartwheel mounted high as an emblem, a wide stair going up. A broad shining floor in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}

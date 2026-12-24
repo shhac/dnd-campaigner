@@ -1,0 +1,27 @@
+{
+  "who": "sidwell-nance",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Jaw locked, one eye closed, breath held; bent slightly over one hand pressed to her waist, still on her feet.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "very tall, statuesque, strong",
+    "hair": "black, sleek, cut straight at the jaw",
+    "skin": "pale olive",
+    "clothes": "a tailored pale silver-grey greatcoat over fine mail",
+    "carrying": "a short iron rod at her belt",
+    "marks": "a scar through one eyebrow"
+  },
+  "head": {
+    "x": 0.521,
+    "top": 0.043
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/sidwell-nance/appearance.md",
+    "sha256": "05d66699dacec75e1b5e68c23f5e8e59c4e300f904db6e9627bed9015efeef7c"
+  },
+  "approved": true
+}

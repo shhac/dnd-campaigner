@@ -1,0 +1,27 @@
+{
+  "who": "wenna-carthew",
+  "look": "home",
+  "for": "for a morning or evening at home",
+  "mood": "amused",
+  "stance": "Roaring with laughter, head thrown back, the gap in her teeth showing, eyes shut; one hand on her stomach.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "voluptuous, sturdy",
+    "hair": "her dark red curls loosely pinned up, with many escaping round her face and neck",
+    "skin": "fair, freckled",
+    "clothes": "a mustard-yellow cotton house dress with rolled sleeves and a flowered apron",
+    "marks": "a gap between her front teeth"
+  },
+  "head": {
+    "x": 0.509,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/wenna-carthew/appearance.md",
+    "sha256": "9a329215617482496874a122ae686761444438fbfedaa8b1091c684d536a808b"
+  },
+  "approved": true
+}

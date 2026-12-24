@@ -1,0 +1,18 @@
+{
+  "name": "the Cage station",
+  "called": [
+    "the Cage",
+    "the winding house",
+    "the bottom station"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "The bottom station of a cable car in a winding house of iron and brick: a white-painted car with frosted windows waits on a steep track that climbs away through an arched opening into a dark tunnel; one huge spoked winding wheel to one side; iron railings. A broad stone platform in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}

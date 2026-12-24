@@ -1,0 +1,27 @@
+{
+  "who": "gwenifer-rosewarne",
+  "look": "home",
+  "for": "for a morning or evening at home",
+  "mood": "amused",
+  "stance": "One corner of her mouth gives way, eyes bright over the top of her spectacles, one fine eyebrow up; a finger laid against her cheek.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "small, slender, very upright",
+    "hair": "her glossy chestnut hair in a lower, softer knot, two loose curls at the neck",
+    "skin": "pale",
+    "clothes": "a soft lilac tea gown with a lace collar and a grey cashmere shawl",
+    "marks": "a tiny mole beside her mouth"
+  },
+  "head": {
+    "x": 0.495,
+    "top": 0.046
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/gwenifer-rosewarne/appearance.md",
+    "sha256": "746d65173b886fa0cffc286f9d97852a77febb2dd67c13cd07c9be41033235fe"
+  },
+  "approved": true
+}

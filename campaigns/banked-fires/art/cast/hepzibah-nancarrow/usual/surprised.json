@@ -1,0 +1,27 @@
+{
+  "who": "hepzibah-nancarrow",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Eyebrows up under her cap, jaw dropped, spectacles crooked; the spanner forgotten in mid-air.",
+  "shows": {
+    "kind": "human woman",
+    "age": "old",
+    "build": "square, solid",
+    "hair": "iron-grey, in a bun under a cap",
+    "skin": "ruddy, lined",
+    "clothes": "a dusty-blue work dress and a leather apron",
+    "carrying": "a large spanner, mended spectacles",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.487,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "cast/hepzibah-nancarrow.md",
+    "sha256": "bec97fbef62a36a9538ccf08f2df9ceeef5ec80e30237e7787da4568538a1da8"
+  },
+  "approved": true
+}

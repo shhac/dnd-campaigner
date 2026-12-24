@@ -1,0 +1,17 @@
+{
+  "name": "Nancarrow's Yard",
+  "called": [
+    "the yard",
+    "the cobbled yard"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A cobbled repair yard closed in on three sides by a brick forge with a thick, lopsided chimney, a long workshop with tall many-paned windows, and a tall crooked timber house. A row of mended copper kettles waits on a bench by a door, a hand-crane arm hangs from the workshop, a waist-high stone water tank stands to one side. An open gateway shows steep snowy roofs climbing the hill. Broad clear snow-dusted cobbles in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}

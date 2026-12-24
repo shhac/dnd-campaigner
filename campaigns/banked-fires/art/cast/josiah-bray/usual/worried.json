@@ -1,0 +1,27 @@
+{
+  "who": "josiah-bray",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Brows up in the middle, biting his lower lip, peering closely at the thermometer he holds up in front of his face in one hand; the other hand rubs his bald head.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "big, pear-shaped",
+    "hair": "bald, with ginger side-whiskers like wings",
+    "skin": "fair, rosy",
+    "clothes": "a bottle-green velvet coat with a fox-fur collar, a white waistcoat",
+    "carrying": "a row of glass thermometers",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.511,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "cast/josiah-bray.md",
+    "sha256": "326d66a6802ae8564beedff8355ff7d50f4da8bae447068fcf986762bd686302"
+  },
+  "approved": true
+}

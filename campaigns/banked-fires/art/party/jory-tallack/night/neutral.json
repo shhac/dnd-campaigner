@@ -1,0 +1,27 @@
+{
+  "who": "jory-tallack",
+  "look": "night",
+  "for": "for bed",
+  "mood": "neutral",
+  "stance": "a clock with its back off, a tiny screwdriver",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "slight, with workshop shoulders",
+    "hair": "brown, tousled, too long",
+    "skin": "fair, sooty",
+    "clothes": "a one-piece amber wool union suit, buttoned up the front and darned at both elbows",
+    "marks": "both palms wrapped in rag"
+  },
+  "head": {
+    "x": 0.478,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/jory-tallack/appearance.md",
+    "sha256": "a19af7f979e971c30910b7ed1c7c233d6eba2e64c430159c7e162edbef1e20da"
+  },
+  "approved": true
+}

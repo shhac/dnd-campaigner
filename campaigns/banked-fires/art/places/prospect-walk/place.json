@@ -1,0 +1,19 @@
+{
+  "name": "Prospect Walk",
+  "called": [
+    "the Rim",
+    "the railings",
+    "Carriers' Lane",
+    "the top of the city"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A wide, elegant promenade along the rim of a great round valley: bare plane trees, tall pale stone houses with shutters on one side, a long iron railing on the other with the whole steaming city laid out far below in the bowl, chimneys and domes tiny in the mist. The pavement is clear and dry between clean banks of snow. A broad pale pavement in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}
