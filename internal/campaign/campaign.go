@@ -190,6 +190,29 @@ func (c *Campaign) Character(id string) (Character, bool) {
 	return c.Party[i], true
 }
 
+// InParty is whether an id is one of the party's.
+func (c *Campaign) InParty(id string) bool {
+	_, ok := c.Character(id)
+	return ok
+}
+
+// Playing is who in the party is in the game, or who will be there when it starts.
+func (c *Campaign) Playing(s game.State) []string {
+	if present := s.Present(); len(present) > 0 {
+		return present
+	}
+	return c.Starting
+}
+
+// Points is how many hit points somebody has: their sheet's, until play changes
+// them.
+func (m Character) Points(s game.State) game.Points {
+	if p, changed := s.Points[m.ID]; changed {
+		return p
+	}
+	return game.Points{Left: m.Sheet.Left, Of: m.Sheet.HitPoints}
+}
+
 // Resolve finds the one party member who answers to a name. A name that two of
 // them share finds neither, since guessing could tell one of them a secret meant
 // for the other.

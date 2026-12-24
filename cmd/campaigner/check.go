@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"os"
-	"path/filepath"
 
 	"github.com/spf13/cobra"
 
@@ -55,7 +54,7 @@ func check(cmd *cobra.Command, id string) (problems []string, summary string) {
 		return []string{err.Error()}, ""
 	}
 	problems = c.Problems()
-	dir := filepath.Join(campaignsFolder(cmd), id)
+	dir := folderOf(cmd, c.ID)
 	if _, err := web.ReadTheme(dir); err != nil {
 		problems = append(problems, err.Error())
 	}
@@ -116,7 +115,7 @@ func prove(cmd *cobra.Command, design *campaign.Campaign, model seat.Model) erro
 		return err
 	}
 	defer os.RemoveAll(folder)
-	gallery, err := art.Load(filepath.Join(campaignsFolder(cmd), design.ID))
+	gallery, err := art.Load(folderOf(cmd, design.ID))
 	if err != nil {
 		return err
 	}

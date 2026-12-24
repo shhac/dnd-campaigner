@@ -2,7 +2,6 @@ package table
 
 import (
 	"fmt"
-	"maps"
 	"slices"
 	"strings"
 
@@ -117,11 +116,12 @@ func recent(story []string) string {
 // met is every party member someone has shared a place with, except themselves.
 func met(events []game.Event, id string) []string {
 	var known []string
-	for i, e := range events {
+	s := game.Begin()
+	for _, e := range events {
+		s.Apply(e)
 		if e.Kind != game.Arrival && e.Kind != game.Move && e.Kind != game.Enter {
 			continue
 		}
-		s := game.Replay(events[:i+1])
 		for _, other := range s.Beside(id) {
 			if _, member := s.Places[other]; member && other != id && !slices.Contains(known, other) {
 				known = append(known, other)
@@ -293,7 +293,7 @@ func (t *Table) standing(s game.State) []string {
 	for _, place := range places(s) {
 		lines = append(lines, fmt.Sprintf("At %q: %s.%s", place, strings.Join(t.names(s.At(place)), ", "), t.scenery(s, place)))
 	}
-	for _, id := range slices.Sorted(maps.Keys(s.Cast)) {
+	for _, id := range s.Outsiders() {
 		role := s.Cast[id]
 		lines = append(lines, fmt.Sprintf("In play: %s, known as %s, at %q.", role.Name, t.knownAs(id), role.Place))
 		if t.overheard(id, role) {
@@ -328,7 +328,7 @@ func (t *Table) standing(s game.State) []string {
 // occupied is everywhere that anyone is, the party's places first.
 func occupied(s game.State) []string {
 	all := places(s)
-	for _, id := range slices.Sorted(maps.Keys(s.Cast)) {
+	for _, id := range s.Outsiders() {
 		if place := s.Cast[id].Place; !slices.Contains(all, place) {
 			all = append(all, place)
 		}
@@ -344,4 +344,12 @@ func places(s game.State) []string {
 		}
 	}
 	return all
+}
+
+// be is somebody and the verb that goes with them.
+func be(who string) string {
+	if who == "You" {
+		return "You are"
+	}
+	return who + " is"
 }

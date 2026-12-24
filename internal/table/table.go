@@ -188,9 +188,7 @@ func (t *Table) begin() error {
 	if len(present) == 0 && len(s.Dead) > 0 {
 		return errors.New("everybody in this game has died. Start another with: campaigner play")
 	}
-	if len(present) == 0 {
-		present = t.Campaign.Starting
-	}
+	present = t.Campaign.Playing(s)
 	if len(present) == 0 {
 		return fmt.Errorf("%s has nobody to play. Add someone with: campaigner new character %s", t.Campaign.Title, t.Campaign.ID)
 	}
@@ -252,10 +250,15 @@ func (t *Table) quietest() []string {
 }
 
 func (t *Table) asks(id string) (ask, reminder string) {
-	if _, ok := game.InCast(id); ok {
-		return t.clothes(id) + t.health(id) + t.exposed(id) + fmt.Sprintf(castBriefing, t.called(id)), castReminder
+	if game.Outside(id) {
+		return t.reminders(id) + fmt.Sprintf(castBriefing, t.called(id)), castReminder
 	}
-	return t.clothes(id) + t.health(id) + t.exposed(id) + playerBriefing, playerReminder
+	return t.reminders(id) + playerBriefing, playerReminder
+}
+
+// reminders are what somebody is told as their turn starts, whatever has happened.
+func (t *Table) reminders(id string) string {
+	return t.clothes(id) + t.health(id) + t.exposed(id)
 }
 
 // end lets everyone write their private record, then closes the session.
@@ -379,7 +382,7 @@ func (t *Table) limited(ctx context.Context, who string) (context.Context, conte
 	if t.seated(who) {
 		return context.WithCancel(ctx)
 	}
-	if _, ok := game.InCast(who); ok {
+	if game.Outside(who) {
 		return context.WithTimeout(ctx, min(t.TurnLimit, cueLimit))
 	}
 	return context.WithTimeout(ctx, t.TurnLimit)
@@ -412,7 +415,7 @@ func (t *Table) name(id string) string {
 	if c, ok := t.Campaign.Character(id); ok {
 		return c.Name
 	}
-	if _, ok := game.InCast(id); ok {
+	if game.Outside(id) {
 		return t.called(id)
 	}
 	return "The Game Master"

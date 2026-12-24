@@ -212,7 +212,7 @@ func (s State) Where(id string) (string, bool) {
 
 // Company is everyone in a place, the party first.
 func (s State) Company(place string) []string {
-	others := slices.DeleteFunc(slices.Sorted(maps.Keys(s.Cast)), func(id string) bool { return s.Cast[id].Place != place })
+	others := slices.DeleteFunc(s.Outsiders(), func(id string) bool { return s.Cast[id].Place != place })
 	return append(s.At(place), others...)
 }
 
@@ -226,3 +226,6 @@ func (s State) Together() bool {
 	present := s.Present()
 	return len(present) > 0 && len(s.At(s.Places[present[0]])) == len(present)
 }
+
+// Outsiders is everyone outside the party who is in play.
+func (s State) Outsiders() []string { return slices.Sorted(maps.Keys(s.Cast)) }

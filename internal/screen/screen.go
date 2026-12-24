@@ -52,7 +52,7 @@ type Screen struct {
 	out      io.Writer
 	campaign *campaign.Campaign
 
-	events  []game.Event
+	state   game.State
 	called  map[string]string // what the party calls anyone outside it
 	colours map[string]string
 	last    string // the header of the block being printed
@@ -60,7 +60,7 @@ type Screen struct {
 }
 
 func New(out io.Writer, c *campaign.Campaign, o Options) *Screen {
-	return &Screen{Options: o, out: out, campaign: c, called: map[string]string{}, colours: map[string]string{}}
+	return &Screen{Options: o, out: out, campaign: c, state: game.Begin(), called: map[string]string{}, colours: map[string]string{}}
 }
 
 // Status says what the table is doing until the next thing is printed.
@@ -91,7 +91,7 @@ func (s *Screen) Cover(text string) { s.block("", dim, text) }
 // Meet takes note of an event without printing it: who is around, and what they
 // are called.
 func (s *Screen) Meet(e game.Event) {
-	s.events = append(s.events, e)
+	s.state.Apply(e)
 	for _, id := range e.Who {
 		if e.Kind == game.Enter {
 			s.called[id] = e.Voice
@@ -127,7 +127,7 @@ func (s *Screen) Event(e game.Event) {
 	case game.Narration:
 		s.block(s.route(e, ""), "", e.Text)
 	case game.Speech:
-		s.block(s.route(e, manner(e)), s.speech(e), "“"+strings.Trim(e.Text, "“”\"")+"”")
+		s.block(s.route(e, manner(e)), s.speech(e), "“"+game.Unquoted(e.Text)+"”")
 	case game.Action:
 		s.block(s.route(e, ""), italic, e.Text)
 	case game.Attempt:
@@ -192,7 +192,7 @@ func (s *Screen) arrow() string { return s.paint(dim, " → ") }
 func (s *Screen) audience(e game.Event) string {
 	perceived := func(id string) bool { return id == e.Actor || slices.Contains(e.SeenBy, id) }
 	others := e.Others()
-	party := game.Replay(s.events).Present()
+	party := s.state.Present()
 	if len(others) > 1 && !slices.ContainsFunc(party, func(id string) bool { return !perceived(id) }) {
 		return s.paint(dim, "everyone")
 	}
@@ -217,7 +217,7 @@ func (s *Screen) name(id string) string {
 	if c, ok := s.campaign.Character(id); ok {
 		return s.paint(bold+s.colour(id), c.Name)
 	}
-	if _, outside := game.InCast(id); !outside {
+	if !game.Outside(id) {
 		return s.paint(bold, "Game Master")
 	}
 	name := s.called[id]

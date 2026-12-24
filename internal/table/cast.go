@@ -184,6 +184,9 @@ func (t *Table) cue(ctx context.Context, a cueArgs) (string, error) {
 		if now.cues == maxCues {
 			return "", seat.Refuse("That's plenty from them for now. Hand over, so the party can answer.")
 		}
+		if t.state().Helpless(id) {
+			return "", seat.Refuse("%s can't do anything just now.", t.name(id))
+		}
 		now.cues++
 		now.nested.Add(1)
 		gm = now
@@ -265,7 +268,7 @@ func (t *Table) called(id string) string {
 // voiced is something said or done by anyone, with what those who only know them
 // by sight would call them.
 func (t *Table) voiced(e game.Event) game.Event {
-	if _, ok := game.InCast(e.Actor); ok {
+	if game.Outside(e.Actor) {
 		e.Voice, e.Told = game.Names(t.Log.Events(), e.Actor)
 	}
 	return e
@@ -330,10 +333,7 @@ func (t *Table) overheard(id string, role game.Role) bool {
 		return false
 	}
 	return slices.ContainsFunc(events, func(e game.Event) bool {
-		return (e.Kind == game.Speech || e.Kind == game.Narration) && campaign.Named(e.Text, role.Name) && slices.ContainsFunc(e.SeenBy, func(who string) bool {
-			_, member := t.Campaign.Character(who)
-			return member
-		})
+		return (e.Kind == game.Speech || e.Kind == game.Narration) && campaign.Named(e.Text, role.Name) && slices.ContainsFunc(e.SeenBy, t.Campaign.InParty)
 	})
 }
 

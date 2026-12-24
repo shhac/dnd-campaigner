@@ -22,7 +22,7 @@ func stockFolder(campaign string) string {
 
 // pictures is a campaign's gallery, with the extras kept on this computer.
 func pictures(cmd *cobra.Command, campaign string) (art.Gallery, error) {
-	g, err := art.Load(filepath.Join(campaignsFolder(cmd), campaign))
+	g, err := art.Load(folderOf(cmd, campaign))
 	if err != nil {
 		return g, err
 	}
@@ -31,7 +31,7 @@ func pictures(cmd *cobra.Command, campaign string) (art.Gallery, error) {
 
 // drawing is an artist for a campaign, if it says how its people are drawn.
 func drawing(cmd *cobra.Command, design *campaign.Campaign) (artist.Artist, error) {
-	style, err := os.ReadFile(filepath.Join(campaignsFolder(cmd), design.ID, "art", "style.txt"))
+	style, err := os.ReadFile(filepath.Join(folderOf(cmd, design.ID), "art", "style.txt"))
 	if err != nil {
 		return artist.Artist{}, fmt.Errorf("--draw needs the campaign's art/style.txt, which says how its people are drawn: %w", err)
 	}
@@ -49,7 +49,7 @@ func extrasCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			g, err := art.Load(filepath.Join(campaignsFolder(cmd), design.ID))
+			g, err := art.Load(folderOf(cmd, design.ID))
 			if err != nil {
 				return err
 			}
@@ -83,7 +83,7 @@ func keepCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			to := filepath.Join(campaignsFolder(cmd), design.ID, "art", "extras")
+			to := filepath.Join(folderOf(cmd, design.ID), "art", "extras")
 			if err := os.MkdirAll(to, 0o755); err != nil {
 				return err
 			}

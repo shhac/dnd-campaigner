@@ -46,8 +46,8 @@ func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 	turns := map[string]int{}
 	cutting, uninvited, cuts := "", false, 0
 	for {
-		eager := t.keen(turns)
-		queue = t.able(ahead(eager, queue))
+		eager := t.able(t.keen(turns))
+		queue = ahead(eager, t.able(queue))
 		if len(queue) == 0 {
 			return nil, nil
 		}
@@ -72,7 +72,7 @@ func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 			return queue, nil
 		}
 		if len(answering) == 0 {
-			t.unanswered = ahead(slices.DeleteFunc(addressed, t.outside), t.unanswered)
+			t.unanswered = ahead(slices.DeleteFunc(addressed, game.Outside), t.unanswered)
 		}
 		if cutting == id {
 			cutting = ""
@@ -111,7 +111,7 @@ func (t *Table) goes(ctx context.Context, id, extra string) ([]game.Event, error
 func (t *Table) leftOut(talking string, queue []string, turns map[string]int) string {
 	longest := ""
 	for _, id := range t.able(t.state().Beside(talking)) {
-		if id == talking || t.outside(id) || t.silent[id] < maxSilent || turns[id] >= maxTurnsEach || (t.seated(id) && !slices.Contains(queue, id)) {
+		if id == talking || game.Outside(id) || t.silent[id] < maxSilent || turns[id] >= maxTurnsEach || (t.seated(id) && !slices.Contains(queue, id)) {
 			continue
 		}
 		if longest == "" || t.silent[id] > t.silent[longest] {
@@ -126,11 +126,6 @@ func ahead(first, queue []string) []string {
 	return append(slices.Clone(first), slices.DeleteFunc(slices.Clone(queue), func(id string) bool { return slices.Contains(first, id) })...)
 }
 
-func (t *Table) outside(id string) bool {
-	_, ok := game.InCast(id)
-	return ok
-}
-
 // unnoticed is something tried that somebody who's there can't see.
 func (t *Table) unnoticed(e game.Event) bool {
 	return e.Kind == game.Attempt && len(e.SeenBy) < len(t.sees(e.Actor, false))
@@ -139,7 +134,7 @@ func (t *Table) unnoticed(e game.Event) bool {
 // turnsEach is how often someone can go in a round. The scene is the party's, so
 // anyone else gets one answer unless the GM cues them.
 func (t *Table) turnsEach(id string) int {
-	if t.outside(id) {
+	if game.Outside(id) {
 		return 1
 	}
 	return maxTurnsEach

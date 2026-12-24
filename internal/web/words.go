@@ -19,7 +19,7 @@ func (v *view) word(e game.Event, line *Line) {
 	line.Text, line.Mood = v.spans(e.Text), e.Mood
 	switch e.Kind {
 	case game.Speech:
-		line.Text = v.spans(strings.Trim(e.Text, "“”\""))
+		line.Text = v.spans(game.Unquoted(e.Text))
 		line.Quiet, line.Sung = len(e.To) > 0, e.Sung
 	case game.Roll:
 		line.Roll = &Roll{What: e.RolledFor(), Dice: e.Roll.Dice, Kept: e.Roll.Kept, Modifier: e.Roll.Modifier, Total: e.Roll.Total, Sides: e.Roll.Sides()}
@@ -140,8 +140,7 @@ func (v *view) stageWithout(ids []string) []string {
 
 // name is what this viewer knows someone as.
 func (v *view) name(id string) string {
-	i := slices.IndexFunc(v.people, func(k known) bool { return k.id == id })
-	if i >= 0 {
+	if i := v.find(id); i >= 0 {
 		return v.people[i].name
 	}
 	if c, ok := v.campaign.Character(id); ok {

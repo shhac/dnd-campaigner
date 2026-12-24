@@ -43,7 +43,7 @@ func (s *Screen) condition(e game.Event) {
 	if e.Closed {
 		what = "no longer " + what
 	}
-	secret := !slices.ContainsFunc(e.SeenBy, func(id string) bool { _, ok := s.campaign.Character(id); return ok })
+	secret := !slices.ContainsFunc(e.SeenBy, s.campaign.InParty)
 	if secret && !(s.Everyone() && s.Private) {
 		return
 	}

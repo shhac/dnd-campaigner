@@ -36,6 +36,13 @@ func CastID(name string) string { return castPrefix + name }
 // InCast is the name inside a CastID, and whether it was one.
 func InCast(id string) (string, bool) { return strings.CutPrefix(id, castPrefix) }
 
+// Outside is whether an id is of somebody outside the party.
+func Outside(id string) bool { return strings.HasPrefix(id, castPrefix) }
+
+// Unquoted is what somebody said, without the quotation marks a model may have put
+// round it.
+func Unquoted(text string) string { return strings.Trim(text, "“”\"") }
+
 // Kind is what sort of thing happened.
 type Kind string
 

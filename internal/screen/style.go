@@ -33,7 +33,7 @@ func (s *Screen) paint(style, text string) string {
 
 // colour is a party member's own. The Game Master goes without.
 func (s *Screen) colour(id string) string {
-	if _, ok := s.campaign.Character(id); !ok {
+	if !s.campaign.InParty(id) {
 		return ""
 	}
 	if s.colours[id] == "" {

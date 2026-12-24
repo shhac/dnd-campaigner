@@ -104,7 +104,7 @@ func (t *Table) sayTool(id string) seat.Tool {
 		seat.Maybe(seat.Text("talking_to", "Only when these words are for yourself, or for an animal or thing that can't answer: which it is, in a few plain words, such as \"herself\" or \"the old mule\". Use say again for words to anyone or anything else.")),
 		seat.Maybe(seat.Flag("sung", "true if you sing these words.")),
 	}
-	if _, ok := game.InCast(id); ok {
+	if game.Outside(id) {
 		fields = append(fields, seat.Maybe(seat.Text("known_as", "Only when these words tell people what to call you: the name you give them, true or not.")))
 	}
 	return seat.NewTool("say", "Say something aloud, in your character's voice. Everyone with you hears it.",

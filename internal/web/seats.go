@@ -242,20 +242,17 @@ func (s *Server) playable(w http.ResponseWriter, opened string) (Seats, *page, b
 		http.Error(w, "That page isn't open any more.", http.StatusGone)
 		return nil, nil, false
 	}
-	s.pace.mu.Lock()
-	seats := s.pace.seats
-	s.pace.mu.Unlock()
-	if seats == nil {
+	_, part, _, _ := s.pace.now()
+	if part.seats == nil {
 		http.Error(w, "Nobody is playing this game just now.", http.StatusConflict)
 		return nil, nil, false
 	}
-	return seats, p, true
+	return part.seats, p, true
 }
 
 func (s *Server) sitting() []string {
-	s.pace.mu.Lock()
-	defer s.pace.mu.Unlock()
-	return s.pace.sat
+	_, part, _, _ := s.pace.now()
+	return part.sat
 }
 
 // whose is the party member a handle means.

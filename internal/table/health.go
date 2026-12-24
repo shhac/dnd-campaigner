@@ -80,14 +80,6 @@ func (t *Table) healthTools() []seat.Tool {
 	}
 }
 
-// points is how many hit points one of the party has.
-func (t *Table) points(c campaign.Character) game.Points {
-	if p, known := t.state().Points[c.ID]; known {
-		return p
-	}
-	return game.Points{Left: c.Sheet.Left, Of: c.Sheet.HitPoints}
-}
-
 // amount is a number, or what some dice come to.
 func (t *Table) amount(text string) (int, *dice.Result, error) {
 	n, err := strconv.Atoi(strings.TrimSpace(text))
@@ -117,7 +109,8 @@ func (t *Table) hurt(_ *turn, a hurtArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	before, s := t.points(c), t.state()
+	s := t.state()
+	before := c.Points(s)
 	left := max(0, before.Left-lost)
 	if s.Past == game.Telling {
 		left = max(1, left) // they live, or there'd be no story
@@ -145,7 +138,7 @@ func (t *Table) heal(_ *turn, a hurtArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	before := t.points(c)
+	before := c.Points(t.state())
 	if before.Left >= before.Of {
 		return "", seat.Refuse("%s isn't hurt.", c.Name)
 	}
@@ -247,7 +240,7 @@ func (t *Table) wearsOff(id string) error {
 // Someone dying holds on or slips, and time passes for the rest.
 func (t *Table) ailing() error {
 	s := t.state()
-	for _, id := range slices.Concat(s.Present(), slices.Sorted(maps.Keys(s.Cast))) {
+	for _, id := range slices.Concat(s.Present(), s.Outsiders()) {
 		if s.Down(id) && !s.Saves[id].Stable() {
 			if err := t.saves(id, s.Saves[id]); err != nil {
 				return err
@@ -355,7 +348,7 @@ func lasts(c game.Condition) string {
 // ailments is what the GM should bear in mind about how people are.
 func (t *Table) ailments(s game.State) []string {
 	var lines []string
-	for _, id := range slices.Concat(s.Present(), slices.Sorted(maps.Keys(s.Cast))) {
+	for _, id := range slices.Concat(s.Present(), s.Outsiders()) {
 		var how []string
 		if p, known := s.Points[id]; known && p.Left < p.Of {
 			how = append(how, fmt.Sprintf("%d of %d hit points", p.Left, p.Of))
@@ -390,10 +383,7 @@ func faring(so game.Saves) string {
 // tellHurt puts a change of hit points into words. Only whoever it happened to and
 // the GM are told the numbers.
 func (t *Table) tellHurt(to, who string, e game.Event) string {
-	p, are := e.Points, "is"
-	if who == "You" {
-		are = "are"
-	}
+	p := e.Points
 	if !(game.Eyes{As: to}).Counts(e.Actor) {
 		if p.Left == 0 {
 			return fmt.Sprintf("[%s goes down: %s]", who, e.Text)
@@ -404,39 +394,39 @@ func (t *Table) tellHurt(to, who string, e game.Event) string {
 		return fmt.Sprintf("[%s is hurt: %s]", who, e.Text)
 	}
 	if p.Left == 0 {
-		return fmt.Sprintf("[%s %s down, with no hit points left: %s]", who, are, e.Text)
+		return fmt.Sprintf("[%s down, with no hit points left: %s]", be(who), e.Text)
 	}
-	what := fmt.Sprintf("%d hit points gone", -p.Change)
+	what := hitPoints(-p.Change) + " gone"
 	if p.Change > 0 {
-		what = fmt.Sprintf("%d hit points back", p.Change)
+		what = hitPoints(p.Change) + " back"
 	}
 	return fmt.Sprintf("[%s: %s, from %s. %d of %d left.]", who, what, e.Text, p.Left, p.Of)
 }
 
 func (t *Table) tellCondition(to, who string, e game.Event) string {
-	are, c := "is", *e.Condition
-	if who == "You" {
-		are = "are"
-	}
+	c := *e.Condition
 	if e.Closed {
-		return fmt.Sprintf("[%s %s no longer %s]", who, are, c.Name)
+		return "[" + be(who) + " no longer " + c.Name + "]"
 	}
 	if !(game.Eyes{As: to}).Means(e.Actor) {
-		return fmt.Sprintf("[%s %s %s]", who, are, c.Name)
+		return "[" + be(who) + " " + c.Name + "]"
 	}
-	return fmt.Sprintf("[%s %s %s]", who, are, described(c))
+	return "[" + be(who) + " " + described(c) + "]"
 }
 
 func tellDying(who string, so game.Saves) string {
-	are := "is"
-	if who == "You" {
-		are = "are"
-	}
 	switch {
 	case so.Dead():
 		return "[" + who + " died]"
 	case so.Stable():
-		return fmt.Sprintf("[%s %s out of danger, but still out cold]", who, are)
+		return "[" + be(who) + " out of danger, but still out cold]"
 	}
-	return fmt.Sprintf("[%s %s dying]", who, are)
+	return "[" + be(who) + " dying]"
+}
+
+func hitPoints(n int) string {
+	if n == 1 {
+		return "1 hit point"
+	}
+	return fmt.Sprintf("%d hit points", n)
 }

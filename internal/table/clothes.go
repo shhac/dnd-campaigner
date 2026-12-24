@@ -151,11 +151,10 @@ func (t *Table) changed(to string, e game.Event) string {
 	var each []string
 	for i, name := range t.namesTo(to, e.Who) {
 		o, _ := t.Gallery.Outfit(e.Who[i], e.Look)
-		subject := name + " is"
 		if to == e.Who[i] {
-			subject = "You are"
+			name = "You"
 		}
-		each = append(each, subject+" now wearing "+cmp.Or(o.Clothes, "something else"))
+		each = append(each, be(name)+" now wearing "+cmp.Or(o.Clothes, "something else"))
 	}
 	return "[" + strings.Join(each, "; ") + "]"
 }

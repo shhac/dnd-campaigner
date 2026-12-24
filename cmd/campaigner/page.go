@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"path/filepath"
 
 	"github.com/spf13/cobra"
 
@@ -29,7 +28,7 @@ func (v viewing) inBrowser() bool { return v.browser || v.tailscale }
 // openPage serves a game to the owner's browser and says where to find it. The
 // page is there until what it returns is called.
 func openPage(cmd *cobra.Command, c web.Config, v viewing) (*web.Server, func(), error) {
-	dir := filepath.Join(campaignsFolder(cmd), c.Campaign.ID)
+	dir := folderOf(cmd, c.Campaign.ID)
 	var err error
 	if c.Theme, err = web.ReadTheme(dir); err != nil {
 		return nil, nil, err

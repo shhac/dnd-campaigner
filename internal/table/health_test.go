@@ -254,3 +254,18 @@ func TestAConditionWearsOffSomebodyWhoCannotTakeTurns(t *testing.T) {
 		t.Error("Lasinne never came out of it")
 	}
 }
+
+func TestSomebodyOutColdCannotBeCuedOrHoldUpTheGM(t *testing.T) {
+	refused := ""
+	p := ordeal{next: []string{"Drakkenne"}, until: 3, rolls: []int{12, 12}, gm: on(1, func(use call) {
+		use("enter", m{"who": "Vesh", "as": "the porter", "brief": "Carries bags."})
+		use("condition", m{"who": "Vesh", "condition": "asleep", "to": []string{"everyone"}})
+		refused = use("cue", m{"who": "Vesh", "prompt": "Wake up."})
+	})}.play(t)
+	if !strings.Contains(refused, "can't do anything just now") {
+		t.Errorf("a sleeping porter was cued: %q", refused)
+	}
+	if slices.Contains(p.order, "Vesh") {
+		t.Errorf("Vesh took a turn: %v", p.order)
+	}
+}

@@ -45,6 +45,11 @@ func campaignIDs(cmd *cobra.Command) ([]string, error) {
 	return ids, nil
 }
 
+// folderOf is where a campaign is kept.
+func folderOf(cmd *cobra.Command, id string) string {
+	return filepath.Join(campaignsFolder(cmd), id)
+}
+
 // loadCampaign accepts a campaign's folder name, with or without "the-".
 func loadCampaign(cmd *cobra.Command, name string) (*campaign.Campaign, error) {
 	ids, err := campaignIDs(cmd)
@@ -53,7 +58,7 @@ func loadCampaign(cmd *cobra.Command, name string) (*campaign.Campaign, error) {
 	}
 	for _, id := range ids {
 		if id == name || id == "the-"+name {
-			return campaign.Load(filepath.Join(campaignsFolder(cmd), id))
+			return campaign.Load(folderOf(cmd, id))
 		}
 	}
 	return nil, fmt.Errorf("there is no campaign called %q. There is: %s", name, strings.Join(ids, ", "))

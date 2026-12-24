@@ -42,11 +42,7 @@ func (s *Server) viewer(r *http.Request) (Viewer, bool) {
 }
 
 func (s *Server) present() []string {
-	present := game.Replay(s.Events()).Present()
-	if len(present) == 0 {
-		return s.Campaign.Starting
-	}
-	return present
+	return s.Campaign.Playing(game.Replay(s.Events()))
 }
 
 // eyes are who in the party the person watching can choose to be, as they'd be
@@ -57,7 +53,7 @@ func (s *Server) eyes(p *page) []Person {
 		c, _ := s.Campaign.Character(id)
 		one := Person{ID: s.look.handle(id), Name: c.Name, Party: true, Colour: s.look.party[id], Line: s.Campaign.Cover.Lines[id]}
 		if drawn, ok := s.Gallery.Of(id, art.Usual, art.Neutral); ok {
-			one.Look, one.Head = art.Usual, &Head{X: drawn.Head.X, Top: drawn.Head.Top}
+			one.Look, one.Head = art.Usual, &drawn.Head
 		}
 		all = append(all, one)
 	}

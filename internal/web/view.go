@@ -101,17 +101,11 @@ type Person struct {
 	Down bool `json:"down,omitempty"`
 	Dead bool `json:"dead,omitempty"`
 	// Head is where the head is in their picture, if they have one.
-	Head *Head `json:"head,omitempty"`
+	Head *art.Head `json:"head,omitempty"`
 	// Look is what they're wearing, as part of the address of their pictures.
 	Look string `json:"look,omitempty"`
 	// Moods are what else they have been drawn as.
 	Moods []string `json:"moods,omitempty"`
-}
-
-// Head is a place in a picture, as parts of its width and height.
-type Head struct {
-	X   float64 `json:"x"`
-	Top float64 `json:"top"`
 }
 
 // Numbers are what a character's own player has on their sheet.
@@ -205,11 +199,11 @@ func (v *view) shows(e game.Event) bool {
 	case game.Narration, game.Speech, game.Action, game.Attempt, game.Session, game.Hurt, game.Dying:
 		return true
 	case game.Afflict:
-		return !v.unmet(e.Actor) && (v.Private || slices.ContainsFunc(e.SeenBy, v.inParty))
+		return !v.unmet(e.Actor) && (v.Private || slices.ContainsFunc(e.SeenBy, v.campaign.InParty))
 	case game.Roll:
 		return e.Roll != nil
 	case game.Move:
-		return v.Secrets() || slices.ContainsFunc(e.SeenBy, v.inParty)
+		return v.Secrets() || slices.ContainsFunc(e.SeenBy, v.campaign.InParty)
 	case game.Dress:
 		return !slices.ContainsFunc(e.Who, v.unmet)
 	case game.Beat:
@@ -316,7 +310,7 @@ func (v *view) changed() []Person {
 }
 
 func (v *view) learn(k known) {
-	i := slices.IndexFunc(v.people, func(p known) bool { return p.id == k.id })
+	i := v.find(k.id)
 	if i < 0 {
 		k.colour, k.look = v.colour(k), art.Usual
 		if v.state.Past == game.Telling {
@@ -353,7 +347,7 @@ func (v *view) colour(k known) string {
 func (v *view) person(k known) Person {
 	p := Person{ID: v.look.handle(k.id), Name: k.name, Party: k.party, Colour: k.colour}
 	if drawn, ok := v.look.gallery.Of(k.face, k.look, art.Neutral); ok {
-		p.Look, p.Head = k.look, &Head{X: drawn.Head.X, Top: drawn.Head.Top}
+		p.Look, p.Head = k.look, &drawn.Head
 		p.Moods = v.look.gallery.MoodsOf(k.face, k.look)
 	}
 	p.Down, p.Dead, p.Conditions = v.learnt.Down(k.id), slices.Contains(v.learnt.Dead, k.id), v.conditions(k.id)
@@ -371,11 +365,7 @@ func (v *view) person(k known) Person {
 // numbers leaves out the class unless its owner is looking, since it can be the
 // secret itself: a deserter's says so.
 func numbers(c campaign.Character, s game.State, private bool) *Numbers {
-	points, changed := s.Points[c.ID]
-	if !changed {
-		points = game.Points{Left: c.Sheet.Left, Of: c.Sheet.HitPoints}
-	}
-	n := &Numbers{Level: c.Fact("Level"), Armour: c.Fact("Armor Class"), HitPoints: points, Abilities: c.Sheet.Abilities}
+	n := &Numbers{Level: c.Fact("Level"), Armour: c.Fact("Armor Class"), HitPoints: c.Points(s), Abilities: c.Sheet.Abilities}
 	if private {
 		n.Class, n.Skills = c.Fact("Class"), c.Sheet.Skills
 	}
@@ -492,19 +482,17 @@ func (v *view) placeOf(id string) string {
 	return place
 }
 
-func (v *view) knows(id string) bool {
-	return slices.ContainsFunc(v.people, func(k known) bool { return k.id == id })
+// find is where somebody is among the people this viewer has met, or -1.
+func (v *view) find(id string) int {
+	return slices.IndexFunc(v.people, func(k known) bool { return k.id == id })
 }
 
-func (v *view) inParty(id string) bool {
-	_, ok := v.campaign.Character(id)
-	return ok
-}
+func (v *view) knows(id string) bool { return v.find(id) >= 0 }
 
 // unmet is somebody outside the party who has never shown themselves, and unseen
 // is one who hasn't since they got where they are.
-func (v *view) unmet(id string) bool  { return !v.inParty(id) && !v.knows(id) }
-func (v *view) unseen(id string) bool { return !v.inParty(id) && !v.seen[id] }
+func (v *view) unmet(id string) bool  { return !v.campaign.InParty(id) && !v.knows(id) }
+func (v *view) unseen(id string) bool { return !v.campaign.InParty(id) && !v.seen[id] }
 
 // thinker is who this viewer can tell is thinking. Anyone out of their sight is
 // the Game Master's business, so it reads as that.
@@ -512,7 +500,7 @@ func (v *view) thinker(id string) string {
 	if id == "" || id == game.GM {
 		return id
 	}
-	if slices.Contains(v.stage.People, id) || (v.inParty(id) && v.Everyone()) {
+	if slices.Contains(v.stage.People, id) || (v.campaign.InParty(id) && v.Everyone()) {
 		return v.look.handle(id)
 	}
 	return game.GM
@@ -522,10 +510,7 @@ func (v *view) thinker(id string) string {
 // through a character's eyes is offered only people that character has met, so
 // that nobody's arrival is given away.
 func (v *view) around() []string {
-	present := v.state.Present()
-	if len(present) == 0 { // a new game, about to begin
-		present = v.campaign.Starting
-	}
+	present := v.campaign.Playing(v.state)
 	if v.Everyone() {
 		return present
 	}

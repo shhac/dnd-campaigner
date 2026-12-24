@@ -133,11 +133,7 @@ func (t *Table) Use(ctx context.Context, id, tool string, arguments json.RawMess
 }
 
 func (t *Table) playable(id string) error {
-	present := t.state().Present()
-	if len(present) == 0 { // a new game, about to begin
-		present = t.Campaign.Starting
-	}
-	if !slices.Contains(present, id) {
+	if !slices.Contains(t.Campaign.Playing(t.state()), id) {
 		return seat.Refuse("They aren't in the game.")
 	}
 	return nil

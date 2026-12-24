@@ -74,7 +74,7 @@ func (t *Table) spec(c *chair) seat.Spec {
 		return seat.Spec{Model: t.GM, Instructions: prompt("gm.md", data), Tools: t.gmTools(),
 			Context: func() (string, error) { return t.gmContext(c.told), nil }}
 	}
-	if _, ok := game.InCast(c.id); ok {
+	if game.Outside(c.id) {
 		return seat.Spec{Model: t.model(c.id, t.NPC), Instructions: prompt("cast.md", data), Tools: t.castTools(c.id),
 			Context: func() (string, error) { return t.castContext(c.id, c.told), nil }}
 	}

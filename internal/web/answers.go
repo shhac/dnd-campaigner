@@ -71,7 +71,7 @@ const brief = 110
 // point is what's most likely to be answered: all of it if it's short, or else
 // the last question once they've been named, or the sentence that names them.
 func (v *view) point(l Line, to string) string {
-	raw := strings.Trim(l.raw, "“”\"")
+	raw := game.Unquoted(l.raw)
 	all := sentences(raw)
 	if len(all) == 0 || len([]rune(raw)) <= brief {
 		return strings.TrimSpace(raw)
