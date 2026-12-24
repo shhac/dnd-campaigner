@@ -394,7 +394,7 @@ func (t *Table) tellHurt(to, who string, e game.Event) string {
 	if who == "You" {
 		are = "are"
 	}
-	if to != game.GM && to != e.Actor {
+	if !(game.Eyes{As: to}).Counts(e.Actor) {
 		if p.Left == 0 {
 			return fmt.Sprintf("[%s goes down: %s]", who, e.Text)
 		}
@@ -421,7 +421,7 @@ func (t *Table) tellCondition(to, who string, e game.Event) string {
 	if e.Closed {
 		return fmt.Sprintf("[%s %s no longer %s]", who, are, c.Name)
 	}
-	if to != game.GM && to != e.Actor {
+	if !(game.Eyes{As: to}).Means(e.Actor) {
 		return fmt.Sprintf("[%s %s %s]", who, are, c.Name)
 	}
 	return fmt.Sprintf("[%s %s %s]", who, are, described(c))

@@ -63,7 +63,7 @@ func (v *view) word(e game.Event, line *Line) {
 	case game.Inner, game.Journal, game.Note, game.Ruling, game.Nudge:
 		return
 	}
-	if v.everyone() {
+	if v.Everyone() {
 		v.toTable(e, line)
 	} else {
 		v.toCharacter(e, line)

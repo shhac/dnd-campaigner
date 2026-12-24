@@ -50,7 +50,7 @@ func showCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			options := screen.For(os.Stdout, reveal || as != "")
+			options := screen.For(os.Stdout, reveal)
 			if c, ok := design.Resolve(as); ok {
 				options.As = c.ID
 			}

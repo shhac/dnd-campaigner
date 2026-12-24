@@ -23,12 +23,9 @@ const (
 
 // Options are how to print.
 type Options struct {
-	// Reveal also shows journals, private rolls and the Game Master's side.
-	Reveal bool
+	game.Eyes
 	Colour bool
 	Width  int
-	// As is whose knowledge is being shown, or nobody for the whole party's.
-	As string
 	// Live is a terminal somebody is watching, where a passing status can be
 	// wiped away again.
 	Live bool
@@ -37,7 +34,7 @@ type Options struct {
 // For fits the options to where the output is going. NO_COLOR turns colour off,
 // as it does in other programs.
 func For(out *os.File, reveal bool) Options {
-	o := Options{Reveal: reveal, Width: maxWidth}
+	o := Options{Eyes: game.Eyes{Private: reveal}, Width: maxWidth}
 	fd := int(out.Fd())
 	if !term.IsTerminal(fd) || os.Getenv("TERM") == "dumb" {
 		return o
@@ -108,7 +105,7 @@ func (s *Screen) Meet(e game.Event) {
 // known is what whoever is watching knows someone outside the party as.
 func (s *Screen) known(e game.Event) string {
 	for _, c := range s.campaign.Party {
-		if name := e.Told[c.ID]; name != "" && (s.As == "" || s.As == c.ID) {
+		if name := e.Told[c.ID]; name != "" && (s.Everyone() || s.As == c.ID) {
 			return name
 		}
 	}
@@ -144,7 +141,7 @@ func (s *Screen) Event(e game.Event) {
 	case game.Hurt:
 		s.block(s.people([]string{e.Actor})+s.paint(dim, " · "+s.points(e)), "", "")
 	case game.Dying:
-		s.block(s.people([]string{e.Actor})+s.paint(dim, " · "+faring(*e.Saves)), "", "")
+		s.block(s.people([]string{e.Actor})+s.paint(dim, " · "+s.faring(e)), "", "")
 	case game.Afflict:
 		s.condition(e)
 	case game.Prompt:
@@ -264,7 +261,7 @@ func (s *Screen) beat(e game.Event) {
 
 // private prints something only one person at the table knows.
 func (s *Screen) private(from, what, text string) {
-	if s.Reveal {
+	if s.Secrets() {
 		s.block(from+s.paint(dim, " · "+what), dim, text)
 	}
 }

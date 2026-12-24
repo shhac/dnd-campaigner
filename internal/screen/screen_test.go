@@ -87,7 +87,7 @@ func TestEverythingSaysWhoToWhom(t *testing.T) {
 }
 
 func TestRevealAddsWhatOnlyOnePersonKnows(t *testing.T) {
-	got := shown(t, Options{Width: 80, Reveal: true})
+	got := shown(t, Options{Width: 80, Eyes: game.Eyes{Private: true}})
 	for _, want := range []string{
 		"Game Master · brings in Currodze, known as “the innkeeper”\n  You want them gone.",
 		"Game Master → Ossara · asks\n  She means it.", "Lasinne · journal\n  I liked her.", "Game Master · sums up\n  They stayed.",

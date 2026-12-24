@@ -2,6 +2,7 @@ package web
 
 import (
 	"cmp"
+	"reflect"
 	"slices"
 	"strings"
 
@@ -15,19 +16,7 @@ import (
 // can be read there.
 
 // Viewer is whose eyes the page looks through.
-type Viewer struct {
-	// As is a party member, or nobody for the whole table.
-	As string
-	// Private adds journals, private rolls and the Game Master's side for
-	// someone watching the whole table. A character always has their own.
-	Private bool
-}
-
-// everyone is whether the page is looking at the table, not through a character.
-func (v Viewer) everyone() bool { return v.As == "" }
-
-// secrets is whether private things that reach this viewer are shown.
-func (v Viewer) secrets() bool { return v.Private || !v.everyone() }
+type Viewer = game.Eyes
 
 // Line is one thing to show. N counts only what this viewer is shown, since a gap
 // would say that something happened elsewhere.
@@ -156,7 +145,10 @@ type view struct {
 	seen      map[string]bool // people outside the party who have shown themselves where they are
 	spellings []spelling
 	backdrops map[string]string // files, by their handles
-	how       map[string]wellbeing
+	// learnt is how people are as far as this viewer has been shown, which can lag
+	// behind the truth. Who is where is for state and stage to say.
+	learnt game.State
+	sent   map[string]Person // everybody as the page last had them
 }
 
 // known is somebody this viewer has met, by what they last heard them called.
@@ -169,26 +161,34 @@ type known struct {
 }
 
 func newView(v Viewer, c *campaign.Campaign, l *look) *view {
-	return &view{Viewer: v, campaign: c, look: l, state: game.Begin(), seen: map[string]bool{}, backdrops: map[string]string{}, how: map[string]wellbeing{}}
+	return &view{Viewer: v, campaign: c, look: l, state: game.Begin(), seen: map[string]bool{}, backdrops: map[string]string{}, learnt: game.Begin(), sent: map[string]Person{}}
 }
 
 // take adds the line an event makes for this viewer, if it makes one.
 func (v *view) take(e game.Event) {
 	v.state.Apply(e)
 	v.loseSight(e)
-	if !v.everyone() && !e.Witnessed(v.As) {
+	if e.Kind == game.Tick {
+		v.learnt.Apply(e)
+	}
+	if !v.Everyone() && !e.Witnessed(v.As) {
 		return
 	}
 	line := Line{Kind: e.Kind, Skill: e.Skill, seq: e.Seq, seenBy: e.SeenBy, raw: e.Text}
 	shown := v.shows(e)
+	if shown || e.Kind == game.Arrival {
+		v.learnt.Apply(e)
+	}
 	if shown {
-		line.Met = v.meet(e)
+		v.meet(e)
 	}
 	v.notice(e, shown)
 	if !shown {
 		return
 	}
-	line.Met = append(append(append(line.Met, v.meetStage()...), v.redrawn()...), v.unwell(e)...)
+	v.meetStage()
+	v.seeAlive()
+	line.Met = v.changed()
 	if v.told == nil || v.told.Place != v.stage.Place || v.told.Picture != v.stage.Picture || !slices.Equal(v.told.People, v.stage.People) {
 		now := v.stage
 		v.told, line.Stage = &now, &Stage{Place: v.placeName(now.Place), Picture: now.Picture, Night: now.Night, People: v.handles(now.People)}
@@ -209,17 +209,17 @@ func (v *view) shows(e game.Event) bool {
 	case game.Roll:
 		return e.Roll != nil
 	case game.Move:
-		return v.secrets() || slices.ContainsFunc(e.SeenBy, v.inParty)
+		return v.Secrets() || slices.ContainsFunc(e.SeenBy, v.inParty)
 	case game.Dress:
 		return !slices.ContainsFunc(e.Who, v.unmet)
 	case game.Beat:
-		return v.everyone()
+		return v.Everyone()
 	case game.Prologue:
 		return e.Closed
 	case game.Prompt, game.Inner, game.Journal, game.Nudge:
-		return v.secrets()
+		return v.Secrets()
 	case game.Ruling, game.Note, game.Enter, game.Exit:
-		return v.everyone() && v.Private
+		return v.Everyone() && v.Private
 	}
 	return false
 }
@@ -227,16 +227,16 @@ func (v *view) shows(e game.Event) bool {
 // meet is what an event teaches this viewer about whoever acts in it. People
 // outside the party are known only once they've been seen to do something, so
 // that a name isn't given away and nobody hidden is.
-func (v *view) meet(e game.Event) []Person {
+func (v *view) meet(e game.Event) {
 	if e.Actor == "" || e.Actor == game.GM {
-		return nil
+		return
 	}
 	name := v.called(e)
 	c, party := v.campaign.Character(e.Actor)
 	if party {
 		name = c.Name
 	}
-	return v.learn(known{id: e.Actor, name: name, face: v.face(e.Actor), party: party})
+	v.learn(known{id: e.Actor, name: name, face: v.face(e.Actor), party: party})
 }
 
 // face is whose pictures show someone: their own, or an extra's.
@@ -251,7 +251,7 @@ func (v *view) face(id string) string {
 // what they're doing. The whole table knows whatever anyone in the party does.
 func (v *view) called(e game.Event) string {
 	viewers := []string{v.As}
-	if v.everyone() {
+	if v.Everyone() {
 		viewers = v.state.Present()
 	}
 	for _, who := range viewers {
@@ -265,21 +265,19 @@ func (v *view) called(e game.Event) string {
 	return e.Voice
 }
 
-func (v *view) meetStage() []Person {
-	var met []Person
+func (v *view) meetStage() {
 	for _, id := range v.stage.People {
 		if c, ok := v.campaign.Character(id); ok {
-			met = append(met, v.learn(known{id: id, name: c.Name, face: id, party: true})...)
+			v.learn(known{id: id, name: c.Name, face: id, party: true})
 		}
 	}
-	return met
 }
 
 // wears is what this viewer last saw someone in. Clothes changed out of sight
 // aren't noticed until the two are together again.
 func (v *view) wears(k known) string {
 	together := v.placeOf(k.id) == v.placeOf(v.As) && slices.Contains(v.stage.People, k.id)
-	if !v.everyone() && k.id != v.As && !together {
+	if !v.Everyone() && k.id != v.As && !together {
 		return k.look
 	}
 	if _, here := v.state.Cast[k.id]; !here && !k.party {
@@ -300,19 +298,24 @@ func (v *view) outfit(k known) string {
 	return wearing
 }
 
-// redrawn is everyone this viewer already knows whose picture has changed.
-func (v *view) redrawn() []Person {
-	var changed []Person
+// changed is everyone this viewer knows whom the page should draw differently
+// from now on.
+func (v *view) changed() []Person {
+	var all []Person
 	for _, k := range slices.Clone(v.people) {
-		if face, look := v.face(k.id), v.wears(k); face != k.face || look != k.look {
-			k.face, k.look = face, look
-			changed = append(changed, v.learn(k)...)
+		k.face, k.look = v.face(k.id), v.wears(k)
+		v.learn(k)
+		p := v.person(k)
+		if last, sent := v.sent[k.id]; sent && reflect.DeepEqual(last, p) {
+			continue
 		}
+		v.sent[k.id] = p
+		all = append(all, p)
 	}
-	return changed
+	return all
 }
 
-func (v *view) learn(k known) []Person {
+func (v *view) learn(k known) {
 	i := slices.IndexFunc(v.people, func(p known) bool { return p.id == k.id })
 	if i < 0 {
 		k.colour, k.look = v.colour(k), art.Usual
@@ -324,16 +327,13 @@ func (v *view) learn(k known) []Person {
 	}
 	before := v.people[i]
 	k.colour, k.look, k.worn = before.colour, cmp.Or(k.look, before.look), before.worn
-	fresh := len(k.worn) == 0
 	if !slices.Contains(k.worn, k.look) {
 		k.worn = append(slices.Clone(k.worn), k.look)
 	}
-	if !fresh && before.name == k.name && before.face == k.face && before.look == k.look {
-		return nil
-	}
 	v.people[i] = k
-	v.spellings = v.spell()
-	return []Person{v.person(k)}
+	if len(before.worn) == 0 || before.name != k.name {
+		v.spellings = v.spell()
+	}
 }
 
 // colour is a party member's own, or the next one kept for people outside it.
@@ -356,14 +356,14 @@ func (v *view) person(k known) Person {
 		p.Look, p.Head = k.look, &Head{X: drawn.Head.X, Top: drawn.Head.Top}
 		p.Moods = v.look.gallery.MoodsOf(k.face, k.look)
 	}
-	p.Down, p.Dead, p.Conditions = v.how[k.id].down, v.how[k.id].dead, v.how[k.id].conditions
+	p.Down, p.Dead, p.Conditions = v.learnt.Down(k.id), slices.Contains(v.learnt.Dead, k.id), v.conditions(k.id)
 	c, ok := v.campaign.Character(k.id)
 	if !ok {
 		return p
 	}
 	p.Looks = body(v.campaign.Appearance(k.id).Text)
-	if v.everyone() || v.As == k.id {
-		p.Numbers = numbers(c, v.state, v.secrets())
+	if v.Counts(k.id) {
+		p.Numbers = numbers(c, v.state, v.Secrets())
 	}
 	return p
 }
@@ -399,7 +399,7 @@ func (v *view) notice(e game.Event, shown bool) {
 	}
 	moved := (e.Kind == game.Move || e.Kind == game.Arrival || e.Kind == game.Prologue) && slices.Contains(e.Who, v.As)
 	switch {
-	case v.everyone():
+	case v.Everyone():
 		if shown {
 			v.lookAround(v.focus(e))
 		}
@@ -512,7 +512,7 @@ func (v *view) thinker(id string) string {
 	if id == "" || id == game.GM {
 		return id
 	}
-	if slices.Contains(v.stage.People, id) || (v.inParty(id) && v.everyone()) {
+	if slices.Contains(v.stage.People, id) || (v.inParty(id) && v.Everyone()) {
 		return v.look.handle(id)
 	}
 	return game.GM
@@ -526,7 +526,7 @@ func (v *view) around() []string {
 	if len(present) == 0 { // a new game, about to begin
 		present = v.campaign.Starting
 	}
-	if v.everyone() {
+	if v.Everyone() {
 		return present
 	}
 	if !slices.Contains(present, v.As) { // they have died, and whoever was watching may still turn away
@@ -538,7 +538,7 @@ func (v *view) around() []string {
 // met is whose pictures show the person a handle means, if this viewer has met
 // them. Only then may they have one, unless they are choosing whom to play.
 func (v *view) met(handle, look string) (string, bool) {
-	if i := slices.IndexFunc(v.around(), func(id string) bool { return v.look.handle(id) == handle }); i >= 0 && look == art.Usual && v.everyone() {
+	if i := slices.IndexFunc(v.around(), func(id string) bool { return v.look.handle(id) == handle }); i >= 0 && look == art.Usual && v.Everyone() {
 		return v.around()[i], true
 	}
 	i := slices.IndexFunc(v.people, func(k known) bool { return v.look.handle(k.id) == handle })

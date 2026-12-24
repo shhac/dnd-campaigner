@@ -10,7 +10,7 @@ import (
 func (s *Screen) points(e game.Event) string {
 	p := *e.Points
 	counted := ""
-	if s.As == "" || s.As == e.Actor {
+	if s.Counts(e.Actor) {
 		counted = fmt.Sprintf(" (%+d, %d of %d hit points left)", p.Change, p.Left, p.Of)
 	}
 	switch {
@@ -22,12 +22,16 @@ func (s *Screen) points(e game.Event) string {
 	return "hurt: " + e.Text + counted
 }
 
-func faring(so game.Saves) string {
+func (s *Screen) faring(e game.Event) string {
+	so := *e.Saves
 	switch {
 	case so.Dead():
 		return "dead"
 	case so.Stable():
 		return "out of danger, but out cold"
+	}
+	if !s.Counts(e.Actor) {
+		return "dying"
 	}
 	return fmt.Sprintf("dying: %d of 3 saves passed, %d of 3 failed", so.Passed, so.Failed)
 }
@@ -40,11 +44,11 @@ func (s *Screen) condition(e game.Event) {
 		what = "no longer " + what
 	}
 	secret := !slices.ContainsFunc(e.SeenBy, func(id string) bool { _, ok := s.campaign.Character(id); return ok })
-	if secret && !s.Reveal {
+	if secret && !(s.Everyone() && s.Private) {
 		return
 	}
 	notes := ""
-	if s.Reveal || s.As == e.Actor {
+	if s.Means(e.Actor) {
 		notes = e.Condition.Notes
 	}
 	s.block(s.people([]string{e.Actor})+s.paint(dim, " · "+what), dim, notes)

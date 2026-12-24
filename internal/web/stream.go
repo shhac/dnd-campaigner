@@ -108,9 +108,9 @@ func (s *Server) events(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) greeting(p *page, moment int, lines []Line, now live) hello {
-	h := hello{Run: s.run, Page: p.id, Title: s.Campaign.Title, Style: s.Theme.Style, Private: p.view.secrets(),
+	h := hello{Run: s.run, Page: p.id, Title: s.Campaign.Title, Style: s.Theme.Style, Private: p.view.Secrets(),
 		Cover: s.Campaign.Cover.Text, At: upTo(lines, moment), Lines: append([]Line{}, lines...), Live: now} // never null, even before anything has happened
-	if !p.view.everyone() {
+	if !p.view.Everyone() {
 		h.As, h.Self = s.look.handle(p.view.As), s.selfOf(p.view.As)
 	}
 	return h
