@@ -30,10 +30,7 @@ export function start() {
 }
 
 function way(id, art, name, says, chosen, colour) {
-  const b = el('button', { className: 'way', css: colour ? { '--c': colour } : {} }, art, el('span', {}, el('b', {}, name), says ? el('small', {}, says) : ''))
-  b.dataset.play = id
-  b.setAttribute('aria-pressed', chosen)
-  return b
+  return el('button', { className: 'way', 'data-play': id, 'aria-pressed': chosen, css: colour ? { '--c': colour } : {} }, art, el('span', {}, el('b', {}, name), says ? el('small', {}, says) : ''))
 }
 
 export function refused(says) { $('#start .no').textContent = says || 'That didn’t reach the table. Try again.' }

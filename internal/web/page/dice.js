@@ -1,7 +1,7 @@
 // A throw of the dice: whoever threw them, close up, and the dice tumbling to a
 // stop. It never says whether that was enough, which only the Game Master knows.
 import { $, el, draw } from './dom.js'
-import { now, world, route, moodOf } from './reading.js'
+import { now, world, route, moodOf, signed } from './reading.js'
 import { picture } from './stage.js'
 
 // Each die is an outline, its edges, and where the number goes and how big.
@@ -62,7 +62,7 @@ export function dice(l) {
     p?.head ? el('div', { className: 'hero' }, el('img', { src: picture(p, moodOf(p)), alt: '', css: { '--hx': p.head.x, '--hy': p.head.top } })) : '',
     el('div', { className: 'out' },
       el('div', { className: 'what' + (r.what.length > 40 ? ' wordy' : r.what.length > 16 ? ' long' : '') }, r.what),
-      el('div', { className: 'thrown' }, ...thrown, r.modifier ? el('span', {}, r.modifier > 0 ? '+' + r.modifier : '−' + -r.modifier) : ''),
+      el('div', { className: 'thrown' }, ...thrown, r.modifier ? el('span', {}, signed(r.modifier)) : ''),
       el('div', { className: 'total' }, String(r.total))),
     el('div', { className: 'tag' }, el('b', {}, l.fromName || ''), to ? el('span', {}, to) : ''),
     said ? el('div', { className: 'stamp' }, said) : ''))

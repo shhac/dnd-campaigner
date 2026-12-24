@@ -1,20 +1,19 @@
 // Everything around the stage: the party's cards, the state of play, and the
 // two panels that slide in.
 import { $, el } from './dom.js'
-import { now, world, colour, kind, shown, finished, words, route, thinker, playing } from './reading.js'
+import { now, world, colour, kind, shown, finished, words, route, thinker, playing, member, signed } from './reading.js'
 import { dots, face } from './stage.js'
 import { icon, label } from './icons.js'
 import { waiting } from './sound.js'
 import { prose } from './prose.js'
 
-const signed = n => (n < 0 ? '−' + -n : '+' + n)
 const short = s => s?.replace(/ \(.*/, '')
 const top = title => el('header', {}, el('h2', {}, title), label(el('button', { className: 'x' }), 'close', 'Close'))
 
 export function where() {
   const { place } = world().stage, { title, as } = now.game
   $('#spot').textContent = place ? place[0].toUpperCase() + place.slice(1) : title
-  const eyes = now.live.eyes.find(p => p.id === as), back = $('#eyes')
+  const eyes = member(as), back = $('#eyes')
   back.hidden = !eyes
   if (!eyes) return
   back.style.setProperty('--c', eyes.colour)
@@ -53,10 +52,8 @@ function present(p, l) {
 const points = n => `${n.hitPoints.left}/${n.hitPoints.of}`
 
 function card(p, state, facts) {
-  const e = el('button', { className: 'card ' + state, css: { '--c': p.colour, '--letters': [...p.name].length } }, state === 'away' ? '' : face(p),
+  return el('button', { className: 'card ' + state, 'data-id': p.id, css: { '--c': p.colour, '--letters': [...p.name].length } }, state === 'away' ? '' : face(p),
     el('span', { className: 'is' }, el('b', {}, p.name), facts ? el('small', {}, facts) : ''), dots())
-  e.dataset.id = p.id
-  return e
 }
 
 const me = () => world().people.get(now.game.as)
@@ -87,7 +84,7 @@ export function status() {
 export function story() {
   const box = $('#log')
   if (!box.classList.contains('open')) return
-  const eyes = now.live.eyes.find(p => p.id === now.game.as)
+  const eyes = member(now.game.as)
   box.replaceChildren(top('Story so far'), eyes ? `Only what ${eyes.name} knows` : '', ...now.lines.slice(0, shown() + 1).map(entry))
   box.scrollTop = box.scrollHeight
 }
@@ -95,32 +92,26 @@ export function story() {
 function entry(l, i) {
   const beat = l.kind === 'beat', { quoted, done } = kind(l)
   const text = l.roll ? [`${l.roll.what}: ${l.roll.dice.join(', ')}, total ${l.roll.total}`] : words(l)
-  const e = el('button', { className: 'entry' + (i === shown() ? ' now' : ''), css: { '--c': colour(l.from) } },
+  return el('button', { className: 'entry' + (i === shown() ? ' now' : ''), 'data-line': i, css: { '--c': colour(l.from) } },
     el('h3', {}, el('b', {}, beat ? '' : l.fromName || ''), ' ' + [beat ? 'The scene ends' : route(l), l.skill].filter(Boolean).join(', ')),
     el('span', { className: done ? 'did' : '' }, quoted ? (l.sung ? '♪ ' : '“') : '', ...text, quoted ? (l.sung ? ' ♪' : '”') : ''))
-  e.dataset.line = i
-  return e
 }
 
 // choices is what can be done with one of the party, beside whatever was touched.
 export function choices(id, touched) {
-  const box = $('#choices'), p = now.live.eyes.find(p => p.id === id), again = box.classList.contains('open') && box.dataset.of === id
+  const box = $('#choices'), p = member(id), again = box.classList.contains('open') && box.dataset.of === id
   box.classList.toggle('open', !!p && !again)
   if (!p) return sheet(id)
   if (again) return
-  const choice = (name, says, data) => {
-    const b = el('button', {}, icon(name), says)
-    Object.assign(b.dataset, data)
-    return b
-  }
+  const choice = (name, says, data) => el('button', data, icon(name), says)
   box.dataset.of = id
   box.style.setProperty('--c', p.colour)
   const { open, played } = now.live, theirs = played?.includes(id), through = now.game.as === id
-  box.replaceChildren(el('h3', {}, p.name), choice('sheet', theirs && through ? 'Your character' : 'Character sheet', { sheet: id }),
-    through ? choice('everyone', 'Watch everyone', { eyes: '' }) : choice('eye', theirs ? 'Go back to playing them' : 'See through their eyes', { eyes: id }),
-    open && !theirs ? choice('nudge', 'Nudge them', { nudge: id }) : '',
-    open && !theirs ? choice('raise', `Play as ${p.name}`, { sit: id }) : '',
-    open && theirs ? choice('out', 'Hand them back', { rise: id }) : '')
+  box.replaceChildren(el('h3', {}, p.name), choice('sheet', theirs && through ? 'Your character' : 'Character sheet', { 'data-sheet': id }),
+    through ? choice('everyone', 'Watch everyone', { 'data-eyes': '' }) : choice('eye', theirs ? 'Go back to playing them' : 'See through their eyes', { 'data-eyes': id }),
+    open && !theirs ? choice('nudge', 'Nudge them', { 'data-nudge': id }) : '',
+    open && !theirs ? choice('raise', `Play as ${p.name}`, { 'data-sit': id }) : '',
+    open && theirs ? choice('out', 'Hand them back', { 'data-rise': id }) : '')
   const at = touched.getBoundingClientRect(), above = Math.max(8, Math.min(at.top, innerHeight * .8) - box.offsetHeight - 8)
   box.style.setProperty('left', Math.max(8, Math.min(at.left, innerWidth - box.offsetWidth - 8)) + 'px')
   box.style.setProperty('top', above + 'px')

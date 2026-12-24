@@ -25,10 +25,7 @@ export function face(p) {
 function figure(p) {
   const s = p.head ? { h: 1 } : shapes[pick(p.id)]
   const art = p.head ? el('img', { src: picture(p, moodOf(p)), alt: '' }) : draw('svg', { viewBox: '0 0 200 300', preserveAspectRatio: 'xMidYMax meet' }, draw('path', { class: 'coat', d: s.d }), draw('text', { x: 100, y: 226 }, initial(p.name)))
-  const e = el('button', { className: 'who', css: { '--c': p.colour, '--h': s.h } }, el('span', { className: 'body' }, art), dots())
-  e.dataset.id = p.id
-  e.setAttribute('aria-label', p.name)
-  return e
+  return el('button', { className: 'who', 'data-id': p.id, 'aria-label': p.name, css: { '--c': p.colour, '--h': s.h } }, el('span', { className: 'body' }, art), dots())
 }
 
 const figureOf = id => (id ? $('#people').querySelector(`[data-id="${id}"]`) : null)

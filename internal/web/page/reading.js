@@ -92,9 +92,13 @@ function beside(order, who, other) {
   return rest
 }
 
-export const colour = id => world().people.get(id)?.colour || now.live.eyes.find(p => p.id === id)?.colour || now.game.style.paper
+// member is one of the party this viewer could look through or play.
+export const member = id => now.live.eyes.find(p => p.id === id)
+export const colour = id => world().people.get(id)?.colour || member(id)?.colour || now.game.style.paper
 
 // ---- words ----
+
+export const signed = n => (n < 0 ? '−' + -n : '+' + n)
 
 const plain = l => (l.text || []).map(s => s.t).join('')
 const sentences = new Intl.Segmenter('en', { granularity: 'sentence' })

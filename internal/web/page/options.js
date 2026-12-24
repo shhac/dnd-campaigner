@@ -33,16 +33,8 @@ export function controls() {
 }
 
 export function menu() {
-  const speed = ([id, name]) => {
-    const b = el('button', {}, icon(id), name)
-    b.dataset.speed = id
-    return b
-  }
-  const slider = (id, says) => {
-    const s = el('input', { id, type: 'range', min: 0, max: 100, step: 5 })
-    s.setAttribute('aria-label', says)
-    return s
-  }
+  const speed = ([id, name]) => el('button', { 'data-speed': id }, icon(id), name)
+  const slider = (id, says) => el('input', { id, type: 'range', min: 0, max: 100, step: 5, 'aria-label': says })
   $('#options').replaceChildren(el('h2', { id: 'campaign' }),
     el('button', { id: 'how' }, icon('raise'), 'How you’re playing'),
     el('h3', {}, 'Sound'), el('div', { className: 'row' }, el('button', { id: 'mute' }), slider('volume', 'Volume')),

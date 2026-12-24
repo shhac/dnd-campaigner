@@ -9,6 +9,7 @@ import { label } from './icons.js'
 import { controls, menu, toggle } from './options.js'
 import { sound, play, mute, turn, wake } from './sound.js'
 import { music, score, feeling, hush, turnMusic } from './music.js'
+import { post } from './post.js'
 import { hand, nudge, drop, take } from './hand.js'
 import { start, ask, refused } from './start.js'
 
@@ -63,11 +64,6 @@ function light(on) {
 }
 
 // ---- moving through it ----
-
-function post(what, body) {
-  return fetch(what, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ page: now.game.page, ...body }) })
-    .then(async r => ({ ok: r.ok, says: (await r.text()).trim() }), () => ({ ok: false, says: '' }))
-}
 
 function tell(says) { now.notice = says; status() }
 
@@ -248,30 +244,41 @@ function jump(line) {
   if (!now.live.paused) pause(true)
 }
 
-function pressed(b) {
-  if (b.classList.contains('x')) return close()
-  if ('play' in b.dataset) return begin(b.dataset.play)
-  if (b.id === 'how') { toggle(false); return ask(true) }
-  if (b.classList.contains('who') || b.classList.contains('card')) return choices(b.dataset.id, b)
-  if (b.dataset.sheet) return sheet(b.dataset.sheet)
-  if ('eyes' in b.dataset) { sessionStorage.playing = b.dataset.eyes; return open(b.dataset.eyes, false) }
-  if (b.dataset.nudge) return nudge(b.dataset.nudge)
-  if (b.dataset.sit) return sit(b.dataset.sit)
-  if (b.dataset.rise) return rise(b.dataset.rise)
-  if (b.id === 'eyes') return choices(b.dataset.id, b)
-  if (b.id === 'raise') return raise()
-  if (b.dataset.line) return jump(+b.dataset.line)
-  if (b.id === 'secret') return open('', !now.game.private)
-  if (b.id === 'next') return pressOn()
-  if (b.id === 'cog') return toggle()
-  if (b.id === 'mute') return silence(sound.on)
-  if (b.id === 'music') { hush(music.on); return controls() }
-  if (b.dataset.speed) return pace(b.dataset.speed)
-  if (b.id === 'play') return pause(!now.live.paused)
-  if (b.id === 'story') { $('#log').classList.toggle('open'); return story() }
-  if (b.id !== 'back') return
+function back() {
   backward()
   if (!now.live.paused && now.speed !== 'wait') pause(true)
+}
+
+// What a button does is by what it carries, or else by what it is. The first is
+// looked at first, because the button for whose eyes these are does one thing for
+// a player and another for somebody watching.
+const carrying = {
+  play: begin,
+  sheet,
+  eyes: id => { sessionStorage.playing = id; open(id, false) },
+  nudge, sit, rise,
+  line: at => jump(+at),
+  speed: pace,
+}
+const named = {
+  how: () => { toggle(false); ask(true) },
+  eyes: b => choices(b.dataset.id, b),
+  raise, back,
+  secret: () => open('', !now.game.private),
+  next: pressOn,
+  cog: () => toggle(),
+  mute: () => silence(sound.on),
+  music: () => { hush(music.on); controls() },
+  play: () => pause(!now.live.paused),
+  story: () => { $('#log').classList.toggle('open'); story() },
+}
+
+function pressed(b) {
+  if (b.classList.contains('x')) return close()
+  if (b.matches('.who,.card')) return choices(b.dataset.id, b)
+  const what = Object.keys(carrying).find(k => k in b.dataset)
+  if (what) return carrying[what](b.dataset[what])
+  named[b.id]?.(b)
 }
 
 // A press on the words goes on to the next ones, unless it was to put away a
@@ -309,6 +316,6 @@ document.addEventListener('visibilitychange', () => now.game && carryOn())
 menu()
 for (const [id, says] of [['back', 'Back'], ['next', 'Next'], ['story', 'Story so far']]) label($('#' + id), id, says)
 document.fonts.addEventListener('loadingdone', () => current() && say(current())) // bubbles are placed by their size
-take(post, carryOn)
+take(carryOn)
 wake()
 open('')

@@ -2,6 +2,8 @@
 // model writes can become part of the page.
 export const $ = s => document.querySelector(s)
 
+// el makes an element. Options that aren't properties, such as data-id and
+// aria-label, become attributes.
 export function el(tag, options = {}, ...children) {
   const { css = {}, ...rest } = options
   const e = document.createElement(tag)

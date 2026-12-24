@@ -2,17 +2,46 @@
 // table decides whether a move is allowed, and says why when it isn't.
 import { $, el } from './dom.js'
 import { settle } from './stage.js'
-import { now, world, caughtUp, playing } from './reading.js'
+import { post } from './post.js'
+import { now, world, caughtUp, playing, member, signed } from './reading.js'
 import { icon, label } from './icons.js'
 
+// Each way of doing something: what it's called, what to write, what else can be
+// chosen, and what the table is sent. Those with a tab can be picked during a turn.
 const ways = {
-  say: { name: 'Say', asks: p => `What ${p.name} says`, send: 'Say it' },
-  act: { name: 'Do', asks: p => `What ${p.name} does, such as: ${p.name} sits down.`, send: 'Do it' },
-  try: { name: 'Try', asks: p => `What ${p.name} attempts, but not how it goes. Then your turn is over.`, send: 'Try it' },
-  torn: { name: 'Torn', asks: () => '', send: 'Roll for it' },
-  wear: { name: 'Wear', asks: () => '', send: 'Change' },
-  journal: { name: 'Journal', asks: p => `What ${p.name} wants to remember of today. Nobody else reads it.`, send: 'Write it' },
-  nudge: { name: 'Nudge', asks: p => `What should ${p.name} lean towards? They’ll do it in their own way.`, send: 'Nudge' },
+  say: {
+    name: 'Say', tab: () => true, asks: p => `What ${p.name} says`,
+    send: () => (draft.to.length ? 'Say it quietly' : 'Say it'),
+    details: () => [...quietly(), toggle('sing', 'music', 'Sing it', draft.sung), face()],
+    args: text => ({ text, to: draft.to.length ? draft.to.map(id => world().people.get(id).name) : undefined, sung: draft.sung || undefined, mood: draft.mood || undefined }),
+  },
+  act: {
+    name: 'Do', tab: () => true, asks: p => `What ${p.name} does, such as: ${p.name} sits down.`, send: () => 'Do it',
+    details: () => [unseen(), face()],
+    args: text => ({ text, hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
+  },
+  try: {
+    name: 'Try', tab: () => true, asks: p => `What ${p.name} attempts, but not how it goes. Then your turn is over.`, send: () => 'Try it',
+    details: ({ checks }) => [choose('skill', 'With', checks.map(c => [c.name, `${c.name} ${signed(c.bonus)}`])), unseen(), face()],
+    args: text => ({ skill: draft.skill, doing: text, hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
+  },
+  torn: {
+    name: 'Torn', tab: () => true, send: () => 'Roll for it',
+    details: ({ conflicts }) => [choose('over', 'Over', conflicts.map(c => [c, c]))],
+    args: () => ({ over: draft.over }),
+  },
+  wear: {
+    name: 'Wear', tab: () => !!now.game.self?.outfits, send: () => 'Change',
+    details: ({ outfits }) => [choose('outfit', 'Into', outfits.filter(o => o.look !== wearing()).map(o => [o.look, o.for ? o.for.replace(/^./, c => c.toUpperCase()) : 'Your usual clothes']))],
+    args: () => ({ outfit: draft.outfit }),
+  },
+  journal: {
+    title: p => `The session is over, ${p.name}`, asks: p => `What ${p.name} wants to remember of today. Nobody else reads it.`,
+    send: () => 'Write it', done: 'Leave it', args: text => ({ text }),
+  },
+  nudge: {
+    title: p => `Nudge ${p.name}`, asks: p => `What should ${p.name} lean towards? They’ll do it in their own way.`, send: () => 'Nudge', icon: 'nudge',
+  },
 }
 const moods = ['amused', 'angry', 'worried', 'sad', 'surprised', 'determined', 'hurt']
 
@@ -22,11 +51,9 @@ let draft = fresh()
 let nudged = '' // whoever is being nudged, if anybody is
 let folded = false
 let drawn = '' // what is on show, so that it's built only when that changes
-let post = async () => ({ ok: false, says: '' })
 
 const box = $('#hand')
-const person = id => now.live.eyes.find(p => p.id === id)
-const whose = () => person(nudged || now.game.as)
+const whose = () => member(nudged || now.game.as)
 const way = () => (nudged ? 'nudge' : now.live.yours === 'journal' ? 'journal' : draft.way)
 
 // hand shows whatever there is to do just now.
@@ -62,73 +89,38 @@ function stand() {
 }
 
 function build() {
-  const p = whose(), doing = way(), { asks, send } = ways[doing]
+  const p = whose(), chosen = way(), { title, asks, send, icon: picture = 'send', done = 'I’m done', tab, details } = ways[chosen]
   const words = box.querySelector('textarea')?.value || ''
-  const title = nudged ? `Nudge ${p.name}` : doing === 'journal' ? `The session is over, ${p.name}` : `Your turn, ${p.name}`
-  const text = el('textarea', { rows: 2, placeholder: asks(p), maxLength: 2000, value: words, enterKeyHint: 'send' })
-  text.setAttribute('aria-label', asks(p))
   box.replaceChildren(
-    el('header', {}, el('h2', {}, title), nudged ? button('drop', 'close', 'Close') : button('fold', 'fold', 'Put this away for now')),
-    nudged || doing === 'journal' ? '' : tabs(doing),
-    ['torn', 'wear'].includes(doing) ? '' : text,
-    el('div', { className: 'how' }, ...details(doing)),
+    el('header', {}, el('h2', {}, title ? title(p) : `Your turn, ${p.name}`), nudged ? button('drop', 'close', 'Close') : button('fold', 'fold', 'Put this away for now')),
+    tab ? tabs(chosen) : '',
+    asks ? el('textarea', { rows: 2, placeholder: asks(p), maxLength: 2000, value: words, enterKeyHint: 'send', 'aria-label': asks(p) }) : '',
+    el('div', { className: 'how' }, ...(details?.(now.game.self || { checks: [], conflicts: [] }) || [])),
     el('p', { className: 'no', role: 'alert' }),
-    el('div', { className: 'go' }, worded('send', doing === 'nudge' ? 'nudge' : 'send', doing === 'say' && draft.to.length ? 'Say it quietly' : send), nudged ? '' : worded('done', 'done', doing === 'journal' ? 'Leave it' : 'I’m done')))
+    el('div', { className: 'go' }, worded('send', picture, send()), nudged ? '' : worded('done', 'done', done)))
 }
 
-const button = (does, picture, says) => { const b = label(el('button', {}), picture, says); b.dataset.does = does; return b }
-const worded = (does, picture, says) => { const b = el('button', { className: does }, icon(picture), says); b.dataset.does = does; return b }
+const button = (does, picture, says) => label(el('button', { 'data-does': does }), picture, says)
+const worded = (does, picture, says) => el('button', { className: does, 'data-does': does }, icon(picture), says)
+const toggle = (does, picture, says, on) => el('button', { className: 'chip', 'data-does': does, 'aria-pressed': on }, icon(picture), says)
 
-function tabs(doing) {
-  return el('div', { className: 'ways' }, ...['say', 'act', 'try', 'torn', ...(now.game.self?.outfits ? ['wear'] : [])].map(id => {
-    const b = el('button', {}, icon(id), ways[id].name)
-    b.dataset.way = id
-    b.setAttribute('aria-pressed', id === doing)
-    return b
-  }))
+function tabs(chosen) {
+  const offered = Object.entries(ways).filter(([, w]) => w.tab?.())
+  return el('div', { className: 'ways' }, ...offered.map(([id, { name }]) => el('button', { 'data-way': id, 'aria-pressed': id === chosen }, icon(id), name)))
 }
 
 const wearing = () => world().people.get(now.game.as)?.look
-
-function details(doing) {
-  const { checks, conflicts } = now.game.self || { checks: [], conflicts: [] }
-  const signed = n => (n < 0 ? '−' + -n : '+' + n)
-  if (doing === 'say') return [...quietly(), singing(), face()]
-  if (doing === 'act') return [unseen(), face()]
-  if (doing === 'try') return [choose('skill', 'With', checks.map(c => [c.name, `${c.name} ${signed(c.bonus)}`])), unseen(), face()]
-  if (doing === 'torn') return [choose('over', 'Over', conflicts.map(c => [c, c]))]
-  if (doing === 'wear') return [choose('outfit', 'Into', now.game.self.outfits.filter(o => o.look !== wearing()).map(o => [o.look, o.for ? o.for.replace(/^./, c => c.toUpperCase()) : 'Your usual clothes']))]
-  return []
-}
 
 // quietly is whoever is near enough to say something to alone.
 function quietly() {
   const near = world().stage.people.filter(id => id !== now.game.as).map(id => world().people.get(id)).filter(Boolean)
   draft.to = draft.to.filter(id => near.some(p => p.id === id))
   if (!near.length) return []
-  const chip = (id, name, on) => {
-    const b = el('button', { className: 'chip' }, name)
-    b.dataset.to = id
-    b.setAttribute('aria-pressed', on)
-    return b
-  }
+  const chip = (id, name, on) => el('button', { className: 'chip', 'data-to': id, 'aria-pressed': on }, name)
   return [chip('', 'Aloud', !draft.to.length), ...near.map(p => chip(p.id, `Quietly to ${p.name}`, draft.to.includes(p.id)))]
 }
 
-function singing() {
-  const b = el('button', { className: 'chip' }, icon('music'), 'Sing it')
-  b.dataset.does = 'sing'
-  b.setAttribute('aria-pressed', draft.sung)
-  return b
-}
-
-function unseen() {
-  const b = el('button', { className: 'chip' }, icon('unseen'), 'Unnoticed')
-  b.dataset.does = 'hide'
-  b.setAttribute('aria-pressed', draft.hidden)
-  return b
-}
-
+const unseen = () => toggle('hide', 'unseen', 'Unnoticed', draft.hidden)
 const face = () => choose('mood', 'Looking', [['', 'the same as before'], ...moods.map(m => [m, m])])
 
 function choose(what, says, options) {
@@ -137,27 +129,14 @@ function choose(what, says, options) {
   return el('label', {}, says, s)
 }
 
-function move() {
-  const text = box.querySelector('textarea')?.value.trim() || '', mood = draft.mood || undefined
-  const names = draft.to.map(id => world().people.get(id).name)
-  return {
-    say: { text, to: names.length ? names : undefined, sung: draft.sung || undefined, mood },
-    act: { text, hidden: draft.hidden || undefined, mood },
-    try: { skill: draft.skill, doing: text, hidden: draft.hidden || undefined, mood },
-    torn: { over: draft.over },
-    wear: { outfit: draft.outfit },
-    journal: { text },
-  }[way()]
-}
-
 async function send() {
   const doing = way(), who = nudged, text = box.querySelector('textarea')
   if (text && !text.value.trim()) return text.focus()
-  const answer = await (who ? post('seat', { who, do: 'nudge', text: text.value }) : post('move', { tool: doing, with: move() }))
+  const answer = await (who ? post('seat', { who, do: 'nudge', text: text.value }) : post('move', { tool: doing, with: ways[doing].args(text?.value.trim() || '') }))
   if (!answer.ok) return refused(answer.says)
   if (text) text.value = ''
   Object.assign(draft, { mood: '', hidden: false, sung: false, to: [] })
-  if (who) return drop(`${person(who).name} will lean that way when their turn comes.`)
+  if (who) return drop(`${member(who).name} will lean that way when their turn comes.`)
   build()
   if (doing === 'torn') refused(answer.says)
   box.querySelector('textarea')?.focus()
@@ -192,20 +171,24 @@ export function nudge(id) {
 
 function fold(away) { folded = away; hand() }
 
-function pressed(b) {
-  const { does, way: chosen, to } = b.dataset
+const does = {
+  send, done,
+  fold: () => fold(true),
+  drop: () => drop(),
+  hide: () => { draft.hidden = !draft.hidden; build() },
+  sing: () => { draft.sung = !draft.sung; build() },
+}
+
+function pressed({ dataset: { does: what, way: chosen, to } }) {
   if (chosen) { draft.way = chosen; return hand() }
-  if (to !== undefined) {
-    draft.to = to && !draft.to.includes(to) ? [...draft.to, to] : to ? draft.to.filter(id => id !== to) : []
-    return build()
-  }
-  return { send, done, fold: () => fold(true), drop: () => drop(), hide: () => { draft.hidden = !draft.hidden; build() }, sing: () => { draft.sung = !draft.sung; build() } }[does]?.()
+  if (to === undefined) return does[what]?.()
+  draft.to = !to ? [] : draft.to.includes(to) ? draft.to.filter(id => id !== to) : [...draft.to, to]
+  build()
 }
 
 let changed = () => {}
-// take is how this reaches the table, and what to do when there's news.
-export function take(how, then) {
-  post = how
+// take sets this up, and is told what to do when there's news.
+export function take(then) {
   changed = then
   label($('#raise'), 'raise', 'Speak next')
   $('#turn').replaceChildren(icon('raise'), 'Your turn')
