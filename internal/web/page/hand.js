@@ -4,7 +4,7 @@ import { $, el } from './dom.js'
 import { settle } from './stage.js'
 import { condition } from './panels.js'
 import { post } from './post.js'
-import { now, world, caughtUp, playing, me, member, signed } from './reading.js'
+import { now, world, caughtUp, playing, passedBy, me, member, signed } from './reading.js'
 import { icon, label } from './icons.js'
 
 // Each way of doing something: what it's called, what to write, what else can be
@@ -83,7 +83,7 @@ export function hand() {
   if (!nudged && !now.live.yours) folded = false
   box.classList.toggle('open', open && !folded)
   $('#turn').hidden = !(open && folded)
-  $('#raise').hidden = !playing()
+  offer()
   if (!open) return void (drawn = '')
   box.style.setProperty('--c', whose().colour)
   $('#turn').style.setProperty('--c', whose().colour)
@@ -93,6 +93,21 @@ export function hand() {
   drawn = wanted
   build()
   if (first && keys.matches) box.querySelector('textarea')?.focus()
+}
+
+// offer is a way into a conversation that has gone on without them for a while.
+// Nothing waits for it, and if they'd rather listen it goes on by itself.
+const longTalk = 3
+function offer() {
+  const b = $('#raise'), { yours } = now.live
+  b.hidden = !playing()
+  if (b.hidden) return
+  if (yours) { now.asked = false; now.hadTurn = now.lines.length }
+  const cutIn = !yours && !now.asked && passedBy() >= longTalk
+  b.classList.toggle('offer', cutIn)
+  b.style.setProperty('--c', member(now.game.as).colour)
+  b.setAttribute('aria-pressed', !yours && now.asked)
+  label(b, 'raise', cutIn ? 'Cut in' : 'Speak next')
 }
 
 // stand keeps everybody on top of whatever is at the foot of the page.

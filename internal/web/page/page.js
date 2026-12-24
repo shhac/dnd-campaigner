@@ -110,6 +110,8 @@ async function begin(id) {
 
 async function raise() {
   const answer = await post('seat', { who: now.game.as, do: 'ask' })
+  now.asked = answer.ok
+  hand()
   tell(answer.ok ? 'You’re next, after whatever has been said already.' : answer.says)
 }
 

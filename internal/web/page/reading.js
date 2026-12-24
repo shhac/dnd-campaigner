@@ -11,6 +11,8 @@ export const now = {
   lost: false,
   acting: false, // whether they have been shown that it's their turn
   notice: '', // something to say until the next line comes
+  hadTurn: 0, // how many lines there were when they last had a turn
+  asked: false, // whether they've asked for the next one
 }
 
 // How each kind of line is told. Room is how many letters go in one part.
@@ -54,6 +56,23 @@ export const caughtUp = () => { const l = current(); return !!l && shown() === n
 // playing is whether whoever is being looked through is played by a person.
 export const playing = () => !!now.game?.as && !!now.live.played?.includes(now.game.as)
 
+const deeds = ['speech', 'action', 'attempt']
+// passedBy is how many turns others have had in front of whoever is being played
+// since they had one, by the line being read. The page has only what they saw and
+// heard, so nobody in another place counts.
+export function passedBy() {
+  const { as } = now.game
+  let turns = 0, last = ''
+  for (let i = shown(); i >= now.hadTurn; i--) {
+    const { kind, from } = now.lines[i]
+    if (from === as || kind === 'session' || kind === 'recap') break
+    if (!deeds.includes(kind) || from === last) continue
+    turns++
+    last = from
+  }
+  return turns
+}
+
 // ---- what the viewer knows by the line being read ----
 
 let known
@@ -76,7 +95,7 @@ export function world() {
     }
     introduce(l)
     if (l.quiet && l.aimed?.length) known.order = beside(known.order, l.from, l.aimed[0])
-    if (['speech', 'action', 'attempt'].includes(l.kind)) known.moods.set(l.from, l.mood)
+    if (deeds.includes(l.kind)) known.moods.set(l.from, l.mood)
     if (l.kind === 'hurt') known.moods.set(l.from, l.good ? 'neutral' : 'hurt')
     if (l.kind === 'beat') known.moods.clear()
   }
@@ -87,7 +106,7 @@ export function world() {
 // when to say who they are. After that it's there for whoever touches them.
 function introduce({ n, from, kind }) {
   const p = known.people.get(from), who = p && about(p)
-  if (!who || !['speech', 'action', 'attempt'].includes(kind) || known.told.get(from) === p.name) return
+  if (!who || !deeds.includes(kind) || known.told.get(from) === p.name) return
   known.told.set(from, p.name)
   known.fresh.add(n)
 }

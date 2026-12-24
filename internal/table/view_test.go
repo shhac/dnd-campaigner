@@ -91,6 +91,18 @@ func TestSomebodyAloneIsLeftSooner(t *testing.T) {
 	}
 }
 
+func TestAPersonWhoHasListenedLongEnoughGoesFirst(t *testing.T) {
+	for silent, want := range map[int]string{maxSilent - 1: "a", maxSilent: "b"} {
+		table := New(Config{Lots: func(int) int { return 20 }})
+		table.silent["a"], table.silent["b"] = 9, silent
+		table.played.seated["b"] = true
+		ids := []string{"a", "b"}
+		if table.drawLots(ids); ids[0] != want {
+			t.Errorf("after %d turns, %s goes first", silent, ids[0])
+		}
+	}
+}
+
 func TestLotsDecideWhoGoesFirst(t *testing.T) {
 	rolls := []int{3, 17, 3, 20}
 	table := &Table{Config: Config{Lots: func(int) int { r := rolls[0]; rolls = rolls[1:]; return r }}}

@@ -85,7 +85,8 @@ func (t *Table) tooSoon(now *turn, ids ...string) error {
 }
 
 // drawLots decides who goes first out of several, with a roll that nobody is
-// told of.
+// told of. A person who has been listening for long enough goes before any of
+// them. The caller holds mu.
 func (t *Table) drawLots(ids []string) {
 	if t.Lots == nil {
 		return
@@ -93,6 +94,9 @@ func (t *Table) drawLots(ids []string) {
 	rolled := map[string]int{}
 	for _, id := range ids {
 		rolled[id] = t.Lots(20)
+		if t.played.seated[id] && t.silent[id] >= maxSilent {
+			rolled[id] += 20
+		}
 	}
 	slices.SortStableFunc(ids, func(a, b string) int { return rolled[b] - rolled[a] })
 }
