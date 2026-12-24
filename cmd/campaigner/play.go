@@ -249,43 +249,53 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 		GM: who.gm, Player: who.players, NPC: who.npcs, Own: who.own, TurnLimit: turnLimit,
 		Status: status(play),
 	}
-	ctx := cmd.Context()
-	if !c.view.inBrowser() {
-		if text := design.Cover.Text; text != "" && len(log.Events()) == 0 {
-			play.Cover(text)
-		}
-		return stopped(table.New(config).Play(ctx), g)
+	if c.view.inBrowser() {
+		return stopped(c.inBrowser(cmd, config, draw), g)
 	}
-	page, closePage, err := openPage(cmd, web.Config{Campaign: design, Events: log.Events, Private: c.reveal}, c.view)
+	if text := design.Cover.Text; text != "" && len(log.Events()) == 0 {
+		play.Cover(text)
+	}
+	return stopped(table.New(config).Play(cmd.Context()), g)
+}
+
+// inBrowser plays on the page, and leaves it open once the session is over. The
+// game runs ahead of whoever is reading, so none of it is printed here.
+func (c *choices) inBrowser(cmd *cobra.Command, config table.Config, draw draws) error {
+	ctx, log := cmd.Context(), config.Log
+	page, closePage, err := openPage(cmd, web.Config{Campaign: config.Campaign, Events: log.Events, Private: c.reveal}, c.view)
 	if err != nil {
 		return err
 	}
 	defer closePage()
-	// The game runs ahead of whoever is reading the page, so none of it is
-	// printed here.
 	log.Recorded, config.Hold, config.Thinking, config.Asking = page.Recorded, page.Hold, page.Thinking, page.Asking
 	config.Gallery = page.Gallery // nobody sees a picture in the terminal
 	if draw != nil {
 		config.Draw = func(ctx context.Context, looks art.Looks) (string, error) {
 			extra, err := draw(ctx, looks)
-			return extra, errors.Join(err, page.Gallery.Stock(stockFolder(design.ID)))
+			return extra, errors.Join(err, page.Gallery.Stock(stockFolder(config.Campaign.ID)))
 		}
 	}
+	if err := onPage(ctx, page, config); err != nil {
+		return err
+	}
+	fmt.Println("\nThe session is over. The page stays open until you press Ctrl-C.")
+	<-ctx.Done()
+	return nil
+}
+
+// onPage plays a session, once somebody has said how they want to play if the
+// game is new.
+func onPage(ctx context.Context, page *web.Server, config table.Config) error {
+	defer page.Over()
 	at := table.New(config)
 	page.Seat(at)
-	if len(log.Events()) == 0 {
+	if len(config.Log.Events()) == 0 {
 		config.Status("Waiting to be told, in the browser, how you want to play")
-		err = page.Choose(ctx)
+		if err := page.Choose(ctx); err != nil {
+			return err
+		}
 	}
-	if err == nil {
-		err = at.Play(ctx)
-	}
-	page.Over()
-	if err == nil {
-		fmt.Println("\nThe session is over. The page stays open until you press Ctrl-C.")
-		<-ctx.Done()
-	}
-	return stopped(err, g)
+	return at.Play(ctx)
 }
 
 // stopped says how to go on after the owner stops a game.

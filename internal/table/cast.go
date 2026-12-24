@@ -1,6 +1,7 @@
 package table
 
 import (
+	"cmp"
 	"context"
 	"fmt"
 	"strings"
@@ -69,68 +70,82 @@ func (t *Table) castTools(id string) []seat.Tool {
 }
 
 func (t *Table) enter(_ *turn, a enterArgs) (string, error) {
-	who, as, brief := strings.TrimSpace(a.Who), strings.TrimSpace(a.As), strings.TrimSpace(a.Brief)
-	if campaign.Slug(who) == "" {
-		return "", seat.Refuse("Say who.")
-	}
-	for _, name := range []string{who, as} {
-		if t.Campaign.Answers(name) {
-			return "", seat.Refuse("Someone in the party goes by %s, and only their player speaks for them. If this is someone else, use a fuller name.", name)
-		}
-	}
-	id, name, err := t.identify(who)
+	n, err := t.newcomer(strings.TrimSpace(a.Who), strings.TrimSpace(a.As), strings.TrimSpace(a.Brief))
 	if err != nil {
 		return "", err
 	}
-	s := t.state()
-	before, returning := s.Cast[id]
-	if as == "" {
-		as = before.Called
-	}
-	if as == "" {
-		return "", seat.Refuse("Say in as what the party would call them.")
-	}
-	inner, _ := game.InCast(id)
-	if s.Past == game.Telling && !t.Campaign.InPrologue(inner) {
-		return "", seat.Refuse("%s isn't in the prologue. Their page knows what comes later.", name)
-	}
-	pages := t.Campaign.PersonForGM(inner, s.Past)
-	if brief == "" && !returning && len(pages) == 0 {
-		return "", seat.Refuse("%s has no page in cast/, so say in brief who they are, what they know and what they want.", who)
-	}
-	for other, role := range s.Cast {
-		if other != id && strings.EqualFold(role.Called, as) {
-			return "", seat.Refuse("%s is already called %q. Tell them apart.", role.Name, as)
-		}
-	}
-	place, err := t.placeFor(a.Place, before, s)
+	place, err := t.placeFor(a.Place, n.before, t.state())
 	if err != nil {
 		return "", err
 	}
-	looks, err := t.appearance(id, name, a.looksArgs, !returning && len(pages) == 0)
+	looks, err := t.appearance(n.id, n.name, a.looksArgs, !n.returning && len(n.pages) == 0)
 	if err != nil {
 		return "", err
 	}
 	if looks.self != "" {
-		brief = strings.TrimSpace(brief + "\n\nHow you look: " + looks.self + ".")
+		n.brief = strings.TrimSpace(n.brief + "\n\nHow you look: " + looks.self + ".")
 	}
-	if _, err := t.Log.Record(game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{id}, Name: name, Voice: as, Place: place, Look: looks.look, Text: brief, SeenBy: []string{game.GM, id}}); err != nil {
+	if _, err := t.Log.Record(game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{n.id}, Name: n.name, Voice: n.as, Place: place, Look: looks.look, Text: n.brief, SeenBy: []string{game.GM, n.id}}); err != nil {
 		return "", err
 	}
 	if looks.draw {
-		t.commission(id)
+		t.commission(n.id)
 	}
-	if returning {
-		return strings.TrimSpace(fmt.Sprintf("%s is known as %q, at %s. %s", name, as, place, looks.news)), nil
+	if n.returning {
+		return strings.TrimSpace(fmt.Sprintf("%s is known as %q, at %s. %s", n.name, n.as, place, looks.news)), nil
 	}
-	parts := []string{fmt.Sprintf("%s is in play, known as %q, at %s. Narrate what the party sees, then cue them.", name, as, place)}
+	parts := []string{fmt.Sprintf("%s is in play, known as %q, at %s. Narrate what the party sees, then cue them.", n.name, n.as, place)}
 	if looks.news != "" {
 		parts = append(parts, looks.news)
 	}
-	for _, d := range pages {
+	for _, d := range n.pages {
 		parts = append(parts, t.document(game.GM, d))
 	}
 	return strings.Join(parts, "\n\n"), nil
+}
+
+// newcomer is somebody the GM is bringing into play, or bringing back.
+type newcomer struct {
+	id, name  string
+	as, brief string
+	before    game.Role // what they were, if they're returning
+	returning bool
+	pages     []campaign.Doc
+}
+
+// newcomer refuses anybody who can't come in like this.
+func (t *Table) newcomer(who, as, brief string) (newcomer, error) {
+	if campaign.Slug(who) == "" {
+		return newcomer{}, seat.Refuse("Say who.")
+	}
+	for _, name := range []string{who, as} {
+		if t.Campaign.Answers(name) {
+			return newcomer{}, seat.Refuse("Someone in the party goes by %s, and only their player speaks for them. If this is someone else, use a fuller name.", name)
+		}
+	}
+	id, name, err := t.identify(who)
+	if err != nil {
+		return newcomer{}, err
+	}
+	s := t.state()
+	inner, _ := game.InCast(id)
+	before, returning := s.Cast[id]
+	n := newcomer{id: id, name: name, as: cmp.Or(as, before.Called), brief: brief, before: before, returning: returning, pages: t.Campaign.PersonForGM(inner, s.Past)}
+	if n.as == "" {
+		return n, seat.Refuse("Say in as what the party would call them.")
+	}
+	if s.Past == game.Telling && !t.Campaign.InPrologue(inner) {
+		return n, seat.Refuse("%s isn't in the prologue. Their page knows what comes later.", name)
+	}
+	if brief == "" && !returning && len(n.pages) == 0 {
+		return n, seat.Refuse("%s has no page in cast/, so say in brief who they are, what they know and what they want.", who)
+	}
+	for other, role := range s.Cast {
+		if other != id && strings.EqualFold(role.Called, n.as) {
+			return n, seat.Refuse("%s is already called %q. Tell them apart.", role.Name, n.as)
+		}
+	}
+	return n, nil
 }
 
 // identify matches a name with someone already in play or a page in cast/, and

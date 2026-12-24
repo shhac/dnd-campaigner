@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"io"
 	"os"
 
 	"github.com/spf13/cobra"
@@ -34,34 +35,18 @@ func showCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if view.inBrowser() && as != "" {
+			if !view.inBrowser() {
+				return readBack(cmd.OutOrStdout(), design, events, as, reveal)
+			}
+			if as != "" {
 				return errors.New("choose whose eyes to look through on the page itself, not with --as")
 			}
-			if view.inBrowser() {
-				_, closePage, err := openPage(cmd, web.Config{Campaign: design, Events: func() []game.Event { return events }, Finished: true, Private: reveal}, view)
-				if err != nil {
-					return err
-				}
-				defer closePage()
-				<-cmd.Context().Done()
-				return nil
-			}
-			witness, err := witnessing(design, as)
+			_, closePage, err := openPage(cmd, web.Config{Campaign: design, Events: func() []game.Event { return events }, Finished: true, Private: reveal}, view)
 			if err != nil {
 				return err
 			}
-			options := screen.For(os.Stdout, reveal)
-			if c, ok := design.Resolve(as); ok {
-				options.As = c.ID
-			}
-			play := screen.New(cmd.OutOrStdout(), design, options)
-			for _, e := range events {
-				if !witness(e) {
-					play.Meet(e)
-					continue
-				}
-				play.Event(e)
-			}
+			defer closePage()
+			<-cmd.Context().Done()
 			return nil
 		},
 	}
@@ -69,6 +54,27 @@ func showCommand() *cobra.Command {
 	view.flags(cmd, "play it back in your browser")
 	cmd.Flags().StringVar(&as, "as", "", "show only what this character knows of, private parts included")
 	return cmd
+}
+
+// readBack prints a game, as one character knows it or in full.
+func readBack(out io.Writer, design *campaign.Campaign, events []game.Event, as string, reveal bool) error {
+	witness, err := witnessing(design, as)
+	if err != nil {
+		return err
+	}
+	options := screen.For(os.Stdout, reveal)
+	if c, ok := design.Resolve(as); ok {
+		options.As = c.ID
+	}
+	play := screen.New(out, design, options)
+	for _, e := range events {
+		if !witness(e) {
+			play.Meet(e)
+			continue
+		}
+		play.Event(e)
+	}
+	return nil
 }
 
 // witnessing picks the events one character knows of, or all of them for nobody.

@@ -1,6 +1,7 @@
 package web
 
 import (
+	"cmp"
 	"fmt"
 	"slices"
 	"strings"
@@ -11,55 +12,60 @@ import (
 
 const narrator = "Game Master"
 
-// word puts an event into words for this viewer.
+// word puts an event into words for this viewer. A kind that isn't here says only
+// who it's from, so that a new one can't give away what was written in it.
 func (v *view) word(e game.Event, line *Line) {
 	line.From, line.FromName = v.from(e)
-	line.Text, line.Mood = v.spans(e.Text), e.Mood
+	switch e.Kind {
+	case game.Move:
+		line.caption(v.crowd(e.Who), game.NowAt(cmp.Or(v.placeName(e.Place), e.Place)))
+	case game.Dress:
+		line.caption(v.crowd(e.Who), e.Text)
+	case game.Prologue:
+		line.caption("", e.Text)
+	case game.Session:
+		line.caption("", map[bool]string{false: "The session begins", true: "The session ends"}[e.Closed])
+	case game.Hurt, game.Dying, game.Afflict:
+		v.bodily(e, line)
+	case game.Beat:
+		if v.Private {
+			line.Text = v.spans(e.Text)
+		}
+	case game.Narration, game.Speech, game.Action, game.Attempt, game.Roll:
+		v.deed(e, line)
+	case game.Prompt, game.Enter, game.Exit, game.Inner, game.Journal, game.Note, game.Ruling, game.Nudge:
+		line.Text, line.Mood = v.spans(e.Text), e.Mood
+		line.How = v.behind(e)
+	}
+}
+
+// caption is a line about somebody that isn't theirs, so nobody acts in it.
+func (l *Line) caption(who, how string) { l.From, l.FromName, l.How = "", who, how }
+
+// behind is what the GM did where the party can't see.
+func (v *view) behind(e game.Event) string {
+	switch e.Kind {
+	case game.Prompt:
+		return "asks " + v.names(e.Who)
+	case game.Enter:
+		return "brings in " + e.Name + ", known as “" + e.Voice + "”"
+	case game.Exit:
+		return "lets " + e.Voice + " go"
+	}
+	return ""
+}
+
+// deed is anything said or done, which says who it was for.
+func (v *view) deed(e game.Event, line *Line) {
+	line.Mood = e.Mood
 	switch e.Kind {
 	case game.Speech:
 		line.Text = v.spans(game.Unquoted(e.Text))
 		line.Quiet, line.Sung = len(e.To) > 0, e.Sung
 	case game.Roll:
 		line.Roll = &Roll{What: e.RolledFor(), Dice: e.Roll.Dice, Kept: e.Roll.Kept, Modifier: e.Roll.Modifier, Total: e.Roll.Total, Sides: e.Roll.Sides()}
-		line.Text = nil
-	case game.Move:
-		line.From, line.FromName, line.Text = "", v.crowd(e.Who), nil
-		line.How = game.NowAt(e.Place)
-		if name := v.placeName(e.Place); name != "" {
-			line.How = game.NowAt(name)
-		}
-		return
-	case game.Dress:
-		line.From, line.FromName, line.How, line.Text = "", v.crowd(e.Who), e.Text, nil
-		return
-	case game.Hurt, game.Dying, game.Afflict:
-		v.bodily(e, line)
-		return
-	case game.Session:
-		line.From, line.FromName, line.How, line.Text = "", "", "The session begins", nil
-		if e.Closed {
-			line.How = "The session ends"
-		}
-		return
-	case game.Prologue:
-		line.From, line.FromName, line.How, line.Text = "", "", e.Text, nil
-		return
-	case game.Beat:
-		if !v.Private {
-			line.Text = nil
-		}
-		return
-	case game.Prompt:
-		line.How = "asks " + v.names(e.Who)
-		return
-	case game.Enter:
-		line.How = "brings in " + e.Name + ", known as “" + e.Voice + "”"
-		return
-	case game.Exit:
-		line.How = "lets " + e.Voice + " go"
-		return
-	case game.Inner, game.Journal, game.Note, game.Ruling, game.Nudge:
-		return
+	default:
+		line.Text = v.spans(e.Text)
 	}
 	if v.Everyone() {
 		v.toTable(e, line)

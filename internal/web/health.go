@@ -45,7 +45,6 @@ func (v *view) seeAlive() {
 
 // bodily puts what has happened to somebody's body into words.
 func (v *view) bodily(e game.Event, line *Line) {
-	line.Text = nil
 	switch e.Kind {
 	case game.Hurt:
 		v.points(e, line)
