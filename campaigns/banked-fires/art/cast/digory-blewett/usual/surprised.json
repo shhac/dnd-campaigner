@@ -18,7 +18,9 @@
   },
   "made": {
     "by": "gpt-6.3-astra",
-    "on": "2026-12-24"
+    "on": "2026-12-24",
+    "from": "cast/digory-blewett.md",
+    "sha256": "ff8337c67cb07ca8c682e8462b9e4175330b9e42ee4bf659a74ee882ac21f845"
   },
   "approved": true
 }
