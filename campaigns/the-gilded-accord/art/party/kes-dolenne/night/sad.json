@@ -1,0 +1,27 @@
+{
+  "who": "kes-dolenne",
+  "look": "night",
+  "for": "for bed",
+  "mood": "sad",
+  "stance": "The energy gone out of him: head hanging, curls over his brow, eyes down, mouth pulled in; shoulders slumped, one hand closed round the pendant.",
+  "shows": {
+    "kind": "human man",
+    "age": "early twenties",
+    "build": "wiry, strong forearms",
+    "hair": "loose sun-lightened brown curls",
+    "skin": "tawny brown",
+    "clothes": "a sleeveless red knitted vest and wide canvas sailor's trousers, tied with rope",
+    "marks": "a bronze orator's pendant; callused hands"
+  },
+  "head": {
+    "x": 0.532,
+    "top": 0.045
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/kes-dolenne/appearance.md",
+    "sha256": "159c48f619f314b7eb2684d4c8fe9c3873606e2799ce4b422c28982fc78e750c"
+  },
+  "approved": true
+}

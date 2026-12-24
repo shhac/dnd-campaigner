@@ -1,0 +1,27 @@
+{
+  "who": "kes-dolenne",
+  "look": "evening",
+  "for": "to pass for a merchant",
+  "mood": "determined",
+  "stance": "Feet planted, chin down, eyes burning straight ahead, mouth closed and hard; one fist held firmly against his chest over the pendant, the other gripping his belt.",
+  "shows": {
+    "kind": "human man",
+    "age": "early twenties",
+    "build": "wiry, strong forearms",
+    "hair": "loose sun-lightened brown curls",
+    "skin": "tawny brown",
+    "clothes": "a merchant's brown coat and a red waistcoat that don't quite fit",
+    "marks": "a bronze orator's pendant; callused hands"
+  },
+  "head": {
+    "x": 0.445,
+    "top": 0.04
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/kes-dolenne/appearance.md",
+    "sha256": "159c48f619f314b7eb2684d4c8fe9c3873606e2799ce4b422c28982fc78e750c"
+  },
+  "approved": true
+}

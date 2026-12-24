@@ -1,0 +1,27 @@
+{
+  "who": "theodarrhe-nocenne",
+  "look": "night",
+  "for": "for bed",
+  "mood": "neutral",
+  "stance": "a finger to their lips, smiling",
+  "shows": {
+    "kind": "tiefling, androgynous",
+    "age": "mid-twenties",
+    "build": "slight, lithe",
+    "hair": "straight black, jaw length",
+    "skin": "dusky lilac",
+    "clothes": "a slim charcoal suit of soft wool and a plum velvet sleeping cap with a laughing moon on it",
+    "marks": "short swept-back dark horns"
+  },
+  "head": {
+    "x": 0.503,
+    "top": 0.025
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/theodarrhe-nocenne/appearance.md",
+    "sha256": "db518dceb3b4542bea3d03408d041c471b8874dc38771aa6abf024e6230116ef"
+  },
+  "approved": true
+}

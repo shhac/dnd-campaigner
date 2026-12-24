@@ -1,0 +1,27 @@
+{
+  "who": "goitxarri-zumarratz-errialde",
+  "look": "night",
+  "for": "for bed",
+  "mood": "sad",
+  "stance": "Heavy brows slanted up in the middle, wet-eyed stare at the ground, beard sunk on his chest; the shield hangs low and his free hand lies flat over his heart.",
+  "shows": {
+    "kind": "hill dwarf man",
+    "age": "in his prime, like a human of thirty-five",
+    "build": "short, very broad, soldierly",
+    "hair": "his beard-braids undone and combed out into one wide dark brown beard",
+    "skin": "olive-tan, weathered",
+    "clothes": "regulation copper-orange wool underclothes, buttoned to the chin, with every crease in place",
+    "marks": "clan markings on the shoulders; an arched gate on the shield"
+  },
+  "head": {
+    "x": 0.545,
+    "top": 0.04
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/goitxarri-zumarratz-errialde/appearance.md",
+    "sha256": "9290cf6f601fa20a43eb8bebda5f85611a4b6fab22b284a2113c13a9e0ba475a"
+  },
+  "approved": true
+}

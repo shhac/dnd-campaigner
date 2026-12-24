@@ -1,0 +1,27 @@
+{
+  "who": "goitxarri-zumarratz-errialde",
+  "look": "evening",
+  "for": "for a ceremony",
+  "mood": "angry",
+  "stance": "Brows a solid black bar, nostrils flared, face flushed, mouth clamped; chin forward, shoulders swelling, the shield pulled across his belly and the hammer grip seized in his fist.",
+  "shows": {
+    "kind": "hill dwarf man",
+    "age": "in his prime, like a human of thirty-five",
+    "build": "short, very broad, soldierly",
+    "hair": "short dark brown hair, square beard with two braids",
+    "skin": "olive-tan, weathered",
+    "clothes": "a copper-orange dress tunic with a dark sash and polished boots",
+    "marks": "clan markings on the shoulders; an arched gate on the shield"
+  },
+  "head": {
+    "x": 0.512,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/goitxarri-zumarratz-errialde/appearance.md",
+    "sha256": "9290cf6f601fa20a43eb8bebda5f85611a4b6fab22b284a2113c13a9e0ba475a"
+  },
+  "approved": true
+}
