@@ -18,11 +18,17 @@ type turn struct {
 	acted     bool
 	said, did int
 	tried     bool
+	went      bool     // somewhere else
+	lost      bool     // and it hasn't been described yet
+	absent    bool     // they've been warned that whoever they spoke to isn't there
 	freely    bool     // they can tell a secret without being stopped, because the owner or the GM has seen to that
 	torn      bool     // they've rolled on a conflict of their own
 	weighed   []string // secrets they've been made to think about telling, and whom
 	handed    []string // characters the GM handed over to
 	warned    bool     // told that it's too soon to cut away
+	vetted    int      // how often what they were about to tell was stopped
+	stopped   []string // and what it was, which goes through a second time
+	reminded  bool     // that something should have been said by now
 	failure   error    // a fault of the table's own, such as a full disk
 
 	over   bool            // the model has finished, so a late call is refused
@@ -53,6 +59,11 @@ func (t *Table) next(ctx context.Context, now *turn, ask, reminder string) (*tur
 
 // take gives someone a turn. One that does nothing gets a single reminder.
 func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*turn, error) {
+	if now.who != game.GM {
+		if err := t.letGo(now.who); err != nil {
+			return now, err
+		}
+	}
 	if err := t.stir(now); err != nil {
 		return now, err
 	}
@@ -184,7 +195,7 @@ func (t *Table) fail(now *turn, err error) {
 
 // spent is whether a person's turn has nothing left in it: the Game Master has
 // something to settle, or the journal is written, or the table has a fault.
-func (n *turn) spent() bool { return n.tried || (n.closing && n.acted) || n.failure != nil }
+func (n *turn) spent() bool { return n.tried || n.lost || (n.closing && n.acted) || n.failure != nil }
 
 // finished ends a person's turn. The caller holds mu.
 func (n *turn) finished() {
@@ -197,6 +208,9 @@ func (n *turn) finished() {
 func (n *turn) allows(text string) error {
 	if n.tried {
 		return waiting
+	}
+	if n.lost {
+		return undescribed
 	}
 	return needs(text)
 }

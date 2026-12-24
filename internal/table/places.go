@@ -20,6 +20,8 @@ type describeArgs struct {
 	Place string   `json:"place"`
 	What  string   `json:"what"`
 	Known []string `json:"known_to"`
+	Ways  []string `json:"ways"`
+	Near  []string `json:"earshot"`
 }
 
 func (t *Table) describeTool() seat.Tool {
@@ -27,6 +29,8 @@ func (t *Table) describeTool() seat.Tool {
 		seat.Object(
 			seat.Text("place", "The place, by the name it has in play."),
 			seat.Text("what", "What anybody there can plainly see, in two or three sentences: whether it's indoors, how big, the ways in and out, and what's in it that could be used or matters. Nothing hidden. It takes the place of what you said before."),
+			seat.Maybe(seat.List("ways", "Every place that anybody here could simply walk to in a minute or two, by name, such as: the yard; the loft. People get about by these on their own, so think of everywhere they'd go. Leave out what's barred, locked, guarded or hidden, and say it again without a way that gets closed.")),
+			seat.Maybe(seat.List("earshot", "Every other place where a shout from here would be heard, such as through a gate or a thin wall.")),
 			seat.Maybe(seat.List("known_to", "Leave out for what anybody can see. For something only some people know about the place, such as a loose board, name them, and put only that in what."))),
 		gmTool(t, t.describe))
 }
@@ -45,6 +49,7 @@ func (t *Table) describe(_ *turn, a describeArgs) (string, error) {
 	}
 	e := game.Event{Kind: game.Described, Actor: game.GM, Place: place, Text: strings.TrimSpace(a.What)}
 	if len(a.Known) == 0 {
+		e.Ways, e.Earshot = t.nearby(place, a.Ways), t.nearby(place, a.Near)
 		e.SeenBy = withGM(perceiving(s, company, "", game.Blinded))
 		return t.record(e, "Everyone there knows what it's like.")
 	}
@@ -54,6 +59,18 @@ func (t *Table) describe(_ *turn, a describeArgs) (string, error) {
 	}
 	e.Who, e.SeenBy = ids, withGM(ids)
 	return t.record(e, "Only "+strings.Join(t.names(ids), ", ")+" will know.")
+}
+
+// nearby is the names already in use for some places, without the one they're
+// near.
+func (t *Table) nearby(place string, names []string) []string {
+	var all []string
+	for _, name := range names {
+		if name = t.samePlace(name); name != "" && name != place && !slices.Contains(all, name) {
+			all = append(all, name)
+		}
+	}
+	return all
 }
 
 // blank says which places these people are in that nobody has described.
@@ -87,6 +104,7 @@ func (t *Table) surroundings(id string) string {
 	if sight.Open != "" && !s.Has(id, game.Blinded) {
 		told += " " + sight.Open
 	}
+	told += t.among(id, s)
 	if known := sight.Known[id]; known != "" {
 		told += " Only you know this about it, unless you've told somebody: " + known
 	}
@@ -100,6 +118,12 @@ func (t *Table) sight(s game.State, place string) string {
 		return " Nobody has been told what it's like. Use describe."
 	}
 	told := " What's there: " + sight.Open
+	if len(sight.Ways) > 0 {
+		told += " People can walk to: " + strings.Join(sight.Ways, "; ") + "."
+	}
+	if len(sight.Earshot) > 0 {
+		told += " A shout is heard at: " + strings.Join(sight.Earshot, "; ") + "."
+	}
 	for _, id := range slices.Sorted(maps.Keys(sight.Known)) {
 		told += fmt.Sprintf(" Only %s knows: %s", t.name(id), sight.Known[id])
 	}

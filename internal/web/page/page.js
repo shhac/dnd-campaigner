@@ -10,7 +10,7 @@ import { controls, menu, toggle } from './options.js'
 import { sound, play, mute, turn, wake } from './sound.js'
 import { music, score, feeling, hush, turnMusic } from './music.js'
 import { post } from './post.js'
-import { hand, nudge, drop, take } from './hand.js'
+import { hand, nudge, relent, drop, take } from './hand.js'
 import { start, ask, refused } from './start.js'
 
 const typefaces = {
@@ -278,7 +278,7 @@ const carrying = {
   play: begin,
   sheet,
   eyes: id => { sessionStorage.playing = id; open(id, false) },
-  nudge, sit, rise,
+  nudge, relent, sit, rise,
   line: at => jump(+at),
   speed: pace,
 }

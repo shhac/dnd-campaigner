@@ -5,6 +5,7 @@ import { about, now, world, colour, kind, shown, finished, words, route, thinker
 import { dots, face } from './stage.js'
 import { icon, label } from './icons.js'
 import { waiting } from './sound.js'
+import { leaning } from './hand.js'
 import { prose } from './prose.js'
 
 const short = s => s?.replace(/ \(.*/, '')
@@ -123,6 +124,7 @@ export function choices(id, touched) {
   box.replaceChildren(el('h3', {}, p.name), choice('sheet', theirs && through ? 'Your character' : 'Character sheet', { 'data-sheet': id }),
     through ? choice('everyone', 'Watch everyone', { 'data-eyes': '' }) : choice('eye', theirs ? 'Go back to playing them' : 'See through their eyes', { 'data-eyes': id }),
     open && !theirs ? choice('nudge', 'Nudge them', { 'data-nudge': id }) : '',
+    open && !theirs && leaning(id) ? choice('close', 'Take back the nudge', { 'data-relent': id }) : '',
     open && !theirs ? choice('raise', `Play as ${p.name}`, { 'data-sit': id }) : '',
     open && theirs ? choice('out', 'Hand them back', { 'data-rise': id }) : '')
   const at = touched.getBoundingClientRect(), above = Math.max(8, Math.min(at.top, innerHeight * .8) - box.offsetHeight - 8)

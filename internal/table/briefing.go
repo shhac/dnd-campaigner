@@ -49,6 +49,10 @@ func (t *Table) standing(s game.State) []string {
 			lines = append(lines, fmt.Sprintf("The party has heard the name %s. If they'd know by now that it's %q, use enter again with the name in as.", role.Name, role.Called))
 		}
 	}
+	if far := t.scattered(s); far != "" {
+		lines = append(lines, far)
+	}
+	lines = append(lines, t.yetToCome()...)
 	lines = append(lines, t.aims(s)...)
 	lines = append(lines, t.hour(s)...)
 	lines = append(lines, t.ailments(s)...)
@@ -57,6 +61,10 @@ func (t *Table) standing(s game.State) []string {
 	lines = append(lines, t.secrecy(s)...)
 	if odd := t.oddlyDressed(s.Present()); odd != "" {
 		lines = append(lines, odd)
+	}
+	lines = append(lines, t.unsaidLines()...)
+	if worn := t.wornOut(game.GM); len(worn) > 0 {
+		lines = append(lines, "You've used these so often lately that they've stopped meaning anything, so find other words: “"+strings.Join(worn, "”; “")+"”.")
 	}
 	lines = append(lines, t.outstanding()...)
 	var quiet []string
@@ -105,5 +113,5 @@ func (t *Table) asks(id string) (ask, reminder string) {
 
 // reminders are what somebody is told as their turn starts, whatever has happened.
 func (t *Table) reminders(id string) string {
-	return t.surroundings(id) + t.bearings(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id) + t.secretive(id)
+	return t.surroundings(id) + t.bearings(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id) + t.secretive(id) + t.habits(id)
 }

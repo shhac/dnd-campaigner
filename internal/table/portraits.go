@@ -64,7 +64,7 @@ func (t *Table) hang() error {
 			if t.state().Faces[p.id] != "" {
 				continue // the GM has chosen another meanwhile
 			}
-			if _, err := t.Log.Record(game.Event{Kind: game.Face, Actor: game.GM, Who: []string{p.id}, Look: p.extra, SeenBy: []string{game.GM}}); err != nil {
+			if _, err := t.write(game.Event{Kind: game.Face, Actor: game.GM, Who: []string{p.id}, Look: p.extra, SeenBy: []string{game.GM}}); err != nil {
 				return err
 			}
 		default:

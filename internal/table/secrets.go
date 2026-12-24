@@ -235,7 +235,7 @@ func (t *Table) weighs(now *turn, id string, k game.Secret, news []string, a tel
 	if a.MovedBy == "" || strings.TrimSpace(a.Because) == "" {
 		return seat.Refuse("Say in moved_by and because what's making you tell “%s”, or keep it to yourself.", k.Name)
 	}
-	_, err := t.Log.Record(game.Event{Kind: game.Inner, Actor: id, Text: fmt.Sprintf("Telling %s “%s”: %s. %s", who, k.Name, a.MovedBy, ended(a.Because)), SeenBy: []string{id}})
+	_, err := t.write(game.Event{Kind: game.Inner, Actor: id, Text: fmt.Sprintf("Telling %s “%s”: %s. %s", who, k.Name, a.MovedBy, ended(a.Because)), SeenBy: []string{id}})
 	return err
 }
 
@@ -268,7 +268,7 @@ func (t *Table) nearlyTells(now *turn, id string, a telling, heard []string) ([]
 		e.Text = fmt.Sprintf("Telling “%s”, %d: you keep it to yourself.", secret, rolled.Total)
 		e.Reveals = named
 	}
-	if _, err := t.Log.Record(e); err != nil {
+	if _, err := t.write(e); err != nil {
 		return nil, err
 	}
 	if rolled.Total < need {
@@ -346,7 +346,9 @@ func (t *Table) noticed(id string, there []string) []string {
 		if who == game.GM || who == id {
 			return true
 		}
-		return game.Outside(who) && !slices.ContainsFunc(events, func(e game.Event) bool { return e.Actor == who })
+		return game.Outside(who) && !slices.ContainsFunc(events, func(e game.Event) bool {
+			return e.Actor == who || (e.Kind == game.Introduced && slices.Contains(e.Who, who))
+		})
 	})
 }
 

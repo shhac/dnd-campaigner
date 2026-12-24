@@ -1,0 +1,167 @@
+package table
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/shhac/dnd-campaigner/internal/game"
+)
+
+// yard is a game whose GM says that there's a yard within reach of the square,
+// where Ossara is, and an attic that nobody can get to. Everyone else plays as
+// they're told to, once each.
+func yard(t *testing.T, does map[string]func(use call)) (log *game.Log, told map[string][]string) {
+	t.Helper()
+	told = map[string][]string{}
+	fake := newFake(t, func(who string, turn int, heard string, use call) error {
+		told[who] = append(told[who], heard)
+		switch {
+		case closing(heard):
+		case who != game.GM && does[who] != nil && len(told[who]) == 1:
+			does[who](use)
+		case who != game.GM:
+			use("pass", m{})
+		case turn == 1:
+			use("move", m{"who": []string{"Ossara"}, "place": "the yard"})
+			use("describe", m{"place": "the yard", "what": "Mud and a pump."})
+			use("describe", m{"place": game.OpeningPlace, "what": "A square with a well.", "ways": []string{"The Yard", "the lane"}, "earshot": []string{"the yard"}})
+			use("hand_over", handTo("Drakkenne"))
+		case turn == 2:
+			for range 2 {
+				use("hand_over", handTo("Drakkenne", "Ossara"))
+			}
+		default:
+			use("end_beat", m{"summary": "Done.", "took": 1})
+		}
+		return nil
+	})
+	log = openLog(t)
+	play(t, ember(t, log, 1, fake))
+	return log, told
+}
+
+func find(t *testing.T, log *game.Log, text string) game.Event {
+	t.Helper()
+	for _, e := range log.Events() {
+		if strings.Contains(e.Text, text) {
+			return e
+		}
+	}
+	t.Fatalf("nobody ever %s", text)
+	return game.Event{}
+}
+
+func TestSomebodyWhoGoesToAnotherIsHeardThereAndNotWhereTheyWere(t *testing.T) {
+	var answers []string
+	log, told := yard(t, map[string]func(call){"Drakkenne": func(use call) {
+		answers = append(answers, use("go", m{"place": "the attic", "how": "Drakkenne climbs."}))
+		answers = append(answers, use("go", m{"place": "the yard", "how": "Drakkenne runs through the arch."}))
+		answers = append(answers, use("go", m{"place": game.OpeningPlace, "how": "Drakkenne runs back."}))
+		use("say", m{"text": "There you are."})
+	}})
+	for i, want := range []string{"From here you can walk to: the yard; the lane.", "Mud and a pump. Here with you: Ossara.", "already gone somewhere"} {
+		if !strings.Contains(answers[i], want) {
+			t.Errorf("answer %d should say %q: %q", i, want, answers[i])
+		}
+	}
+	for _, who := range []string{"lasinne", "ossara", "drakkenne", game.GM} {
+		if !find(t, log, "through the arch").Witnessed(who) {
+			t.Errorf("%s should have seen her go", who)
+		}
+	}
+	if said := find(t, log, "There you are"); !said.Witnessed("ossara") || said.Witnessed("lasinne") {
+		t.Errorf("heard by %v", said.SeenBy)
+	}
+	// Those left behind see how she goes, and aren't told where that took her.
+	for _, heard := range told["Lasinne"] {
+		if strings.Contains(heard, "now at") {
+			t.Errorf("Lasinne was told %q", heard)
+		}
+	}
+}
+
+func TestSomebodySlippingAwayIsSeenByNobody(t *testing.T) {
+	log, told := yard(t, map[string]func(call){"Drakkenne": func(use call) {
+		use("go", m{"place": "the yard", "how": "Drakkenne melts into the arch.", "hidden": true})
+	}})
+	if e := find(t, log, "melts"); len(e.SeenBy) != 2 {
+		t.Errorf("seen by %v", e.SeenBy)
+	}
+	for _, heard := range told["Ossara"] {
+		if strings.Contains(heard, "Here with you: Drakkenne") {
+			t.Errorf("Ossara was told %q", heard)
+		}
+	}
+}
+
+func TestWhereNobodyHasBeenIsLeftToTheGM(t *testing.T) {
+	var answers []string
+	yard(t, map[string]func(call){"Drakkenne": func(use call) {
+		answers = append(answers, use("go", m{"place": "the lane", "how": "Drakkenne walks off."}), use("say", m{"text": "Anyone here?"}))
+	}})
+	for _, answer := range answers {
+		if !strings.Contains(answer, "nobody has said yet what you find") {
+			t.Errorf("she was told %q", answer)
+		}
+	}
+}
+
+func TestAShoutCarriesAndTalkDoesnt(t *testing.T) {
+	log, _ := yard(t, map[string]func(call){"Drakkenne": func(use call) {
+		use("say", m{"text": "Get in here!", "shouted": true})
+		use("say", m{"text": "She won't come."})
+	}})
+	if !find(t, log, "Get in here").Witnessed("ossara") || find(t, log, "won't come").Witnessed("ossara") {
+		t.Error("Ossara should have heard the shout, and nothing else")
+	}
+}
+
+func TestSpeakingToSomebodyWhoIsntThereIsPointedOutOnce(t *testing.T) {
+	var answers []string
+	yard(t, map[string]func(call){"Drakkenne": func(use call) {
+		use("say", m{"text": "What did Ossara say?"})
+		for range 2 {
+			answers = append(answers, use("say", m{"text": "Lasinne, wait."}))
+		}
+	}})
+	if strings.Contains(answers[0], "isn't here") {
+		t.Errorf("Lasinne is there: %q", answers[0])
+	}
+	table := ember(t, openLog(t), 1, nil)
+	if err := table.arrival(); err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range []game.Event{
+		{Kind: game.Speech, Actor: "ossara", Text: "Morning.", SeenBy: []string{game.GM, "ossara", "drakkenne"}},
+		{Kind: game.Move, Actor: game.GM, Who: []string{"ossara"}, Place: "the yard", SeenBy: []string{game.GM, "ossara"}},
+		{Kind: game.Narration, Actor: game.GM, Text: "Ossara goes out.", SeenBy: []string{game.GM, "drakkenne", "lasinne"}},
+	} {
+		if _, err := table.write(e); err != nil {
+			t.Fatal(err)
+		}
+	}
+	now := &turn{who: "drakkenne"}
+	if err := table.tellAbsent(now, "drakkenne", sayArgs{Text: "I never trusted Ossara."}); err != nil {
+		t.Errorf("talking about somebody: %v", err)
+	}
+	if err := table.tellAbsent(now, "drakkenne", sayArgs{Text: "Come back, Ossara!"}); err == nil {
+		t.Error("nobody said that Ossara had gone")
+	}
+	if err := table.tellAbsent(now, "drakkenne", sayArgs{Text: "Come back, Ossara!"}); err != nil {
+		t.Errorf("it's only said once: %v", err)
+	}
+}
+
+func TestWhoIsWithSomebodyIsAsFarAsTheyKnow(t *testing.T) {
+	table := ember(t, openLog(t), 1, nil)
+	if err := table.arrival(); err != nil {
+		t.Fatal(err)
+	}
+	away := game.Event{Kind: game.Move, Actor: "ossara", Who: []string{"ossara"}, Place: "the yard", Text: "Ossara slips out.", SeenBy: []string{game.GM, "ossara"}}
+	if _, err := table.write(away); err != nil {
+		t.Fatal(err)
+	}
+	if told := table.surroundings("lasinne"); !strings.Contains(told, "Ossara") {
+		t.Errorf("Lasinne was told that Ossara had slipped away: %q", told)
+	}
+}

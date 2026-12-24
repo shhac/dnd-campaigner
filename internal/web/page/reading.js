@@ -82,12 +82,12 @@ export function world() {
   return known
 }
 
-// introduce notes the first thing somebody says or does after the page is told who
-// they are or why they've come, which is when to say so.
+// introduce notes the first thing somebody says or does under a name, which is
+// when to say who they are. After that it's there for whoever touches them.
 function introduce({ n, from, kind }) {
   const p = known.people.get(from), who = p && about(p)
-  if (!who || !['speech', 'action', 'attempt'].includes(kind) || known.told.get(from) === who) return
-  known.told.set(from, who)
+  if (!who || !['speech', 'action', 'attempt'].includes(kind) || known.told.get(from) === p.name) return
+  known.told.set(from, p.name)
   known.fresh.add(n)
 }
 export const about = p => [p.known, p.here].filter(Boolean).map(s => s[0].toUpperCase() + s.slice(1).replace(/\.$/, '') + '.').join(' ')
@@ -211,7 +211,7 @@ export function words(l, from = 0, to = Infinity) {
 }
 
 const you = how => (playing() && now.game.as !== current()?.from ? how.replace(me()?.name || '\0', 'you') : how)
-export const route = l => kind(l).label || you(l.how || '').replace(/^to /, '→ ') + (l.quiet ? ', quietly' : '') + (l.sung ? ' ♪' : '')
+export const route = l => kind(l).label || you(l.how || '').replace(/^to /, '→ ') + (l.quiet ? ', quietly' : '') + (l.loud ? ', shouting' : '') + (l.sung ? ' ♪' : '')
 
 // Whoever is thinking is working on what comes next, so it's shown only to
 // somebody who has caught up.

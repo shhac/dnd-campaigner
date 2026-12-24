@@ -38,8 +38,10 @@ type pageLine struct {
 	From, Mood          string
 	Met                 []struct{ ID, Name, Look string }
 	Stage               *struct {
+		Place   string
 		People  []string
 		Picture string
+		Ways    []string
 	}
 	Deaf, Aimed []string
 }
@@ -436,5 +438,75 @@ func TestAPictureShowsAsSoonAsAnyoneSpeaks(t *testing.T) {
 	last := through.Lines[len(through.Lines)-1]
 	if last.Stage == nil || last.Stage.Picture == "" {
 		t.Error("the picture waited for the next narration")
+	}
+}
+
+func TestThePageFollowsWhoeverWalksAway(t *testing.T) {
+	log := openLog(t)
+	all := []string{"verdakho", "ossara", "lasinne"}
+	left := []string{"verdakho", "ossara"}
+	aim := func(what string) game.Event {
+		return game.Event{Kind: game.Aimed, Actor: game.GM, Who: all, Text: what, SeenBy: withGM(all)}
+	}
+	for _, e := range []game.Event{
+		{Kind: game.Session, Who: all, SeenBy: withGM(all)},
+		{Kind: game.Arrival, Who: all, Place: "the inn", SeenBy: withGM(all)},
+		{Kind: game.Move, Actor: game.GM, Who: []string{"lasinne"}, Place: "the yard", SeenBy: []string{game.GM, "lasinne"}},
+		{Kind: game.Described, Actor: game.GM, Place: "the inn", Text: "Smoke.", Ways: []string{"the yard"}, SeenBy: withGM(left)},
+		{Kind: game.Narration, Actor: game.GM, Text: "Lasinne has gone out.", SeenBy: withGM(left)},
+		aim("Pay the bill."),
+		{Kind: game.Speech, Actor: "ossara", Text: "Late again.", SeenBy: withGM(left)},
+		aim("Pay the bill by noon."),
+		{Kind: game.Move, Actor: "ossara", Who: []string{"ossara"}, Place: "the yard", Text: "Ossara pushes out through the back.", SeenBy: withGM(all)},
+		{Kind: game.Speech, Actor: "verdakho", Text: "And stay out.", SeenBy: []string{game.GM, "verdakho"}},
+	} {
+		if _, err := log.Record(e); err != nil {
+			t.Fatal(err)
+		}
+	}
+	page := serve(t, web.Config{Campaign: straightIn(t), Theme: theme(t), Events: log.Events, Finished: true})
+	_, table := look(t, page.URL()+"events")
+	told := func(through string) (lines []string, around map[string]int, place string, ways int) {
+		address := page.URL() + "events"
+		for _, eyes := range table.Live.Eyes {
+			if eyes.Name == through {
+				address += "?as=" + eyes.ID
+			}
+		}
+		_, p := look(t, address)
+		around = map[string]int{}
+		people := 0
+		for _, l := range p.Lines {
+			if l.Stage != nil {
+				people, place, ways = len(l.Stage.People), l.Stage.Place, len(l.Stage.Ways)
+			}
+			text := ""
+			for _, part := range l.Text {
+				text += part.T
+			}
+			around[text] = people
+			lines = append(lines, l.Kind+": "+text)
+		}
+		return lines, around, place, ways
+	}
+	lines, around, place, ways := told("Verdakho")
+	const goes = "Ossara pushes out through the back."
+	if !slices.Contains(lines, "action: "+goes) || slices.ContainsFunc(lines, func(l string) bool { return strings.HasPrefix(l, "move") }) {
+		t.Errorf("Verdakho's page tells it as %q", lines)
+	}
+	if around[goes] != 2 || around["And stay out."] != 1 || place != "the inn" || ways != 1 {
+		t.Errorf("Verdakho's page has %v around, at %s, with %d ways out", around, place, ways)
+	}
+	if !slices.Contains(lines, "aim: Pay the bill.") || slices.Contains(lines, "aim: Pay the bill by noon.") {
+		t.Errorf("only what a scene opens with is announced: %q", lines)
+	}
+	if _, around, place, _ := told("Lasinne"); around[goes] != 2 || place != "the yard" {
+		t.Errorf("Lasinne's page has %v around at %s", around, place)
+	}
+	if _, _, place, _ := told("Ossara"); place != "the yard" {
+		t.Errorf("Ossara's page is still at %s", place)
+	}
+	if _, _, _, ways := told(""); ways != 0 {
+		t.Error("somebody watching everyone was offered somewhere to go")
 	}
 }

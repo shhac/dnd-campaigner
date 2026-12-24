@@ -34,6 +34,7 @@ type (
 		KnownAs string   `json:"known_as"`
 		Toward  string   `json:"talking_to"`
 		Sung    bool     `json:"sung"`
+		Loud    bool     `json:"shouted"`
 		telling
 	}
 	actArgs struct {
@@ -69,6 +70,7 @@ func (t *Table) playerTools(id string) []seat.Tool {
 	more := append(slices.Clone(uses), tellingFields(id)...)
 	return append(t.wardrobe(id),
 		t.sayTool(id),
+		t.goTool(id),
 		t.actTool(id, "Do something that can't fail. One or two sentences, third person, present tense.", more...),
 		t.giveTool(id),
 		seat.NewTool("try", "Attempt something that might fail. The Game Master settles how it goes, so end your turn afterwards.",
@@ -113,6 +115,7 @@ func (t *Table) sayTool(id string) seat.Tool {
 		seat.Maybe(seat.List("to", "Names, to say it quietly so that only they hear. Leave out to speak normally.")), moodField(),
 		seat.Maybe(seat.Text("talking_to", "Only when these words are for yourself, or for an animal or thing that can't answer: which it is, in a few plain words, such as \"herself\" or \"the old mule\". Use say again for words to anyone or anything else.")),
 		seat.Maybe(seat.Flag("sung", "true if you sing these words.")),
+		seat.Maybe(seat.Flag("shouted", "true if you shout them, so that they're also heard at the places in earshot that you were told of.")),
 	}
 	fields = append(fields, tellingFields(id)...)
 	if game.Outside(id) {
@@ -154,7 +157,16 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 	if len(a.To) > 0 && a.Toward != "" {
 		return "", seat.Refuse("Use to for people, or talking_to for something that can't answer, but not both.")
 	}
+	if len(a.To) > 0 && a.Loud {
+		return "", seat.Refuse("Everyone hears a shout. Leave out to, or don't shout.")
+	}
+	if err := t.tellAbsent(now, id, a); err != nil {
+		return "", err
+	}
 	heard := t.hears(id, a.To)
+	if a.Loud {
+		heard = append(heard, t.carries(id)...)
+	}
 	if err := t.unknown(id, a.Toward, heard); err != nil {
 		return "", err
 	}
@@ -170,7 +182,7 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 		return "", err
 	}
 	now.said++
-	return t.record(t.voiced(game.Event{Kind: game.Speech, Reveals: gone, Actor: id, Name: name, Text: a.Text, To: a.To, Toward: strings.TrimSpace(a.Toward), Sung: a.Sung, Mood: a.Mood, SeenBy: heard}), "Said.")
+	return t.record(t.voiced(game.Event{Kind: game.Speech, Reveals: gone, Actor: id, Name: name, Text: a.Text, To: a.To, Toward: strings.TrimSpace(a.Toward), Sung: a.Sung, Loud: a.Loud, Mood: a.Mood, SeenBy: heard}), "Said.")
 }
 
 func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
@@ -215,7 +227,7 @@ func (t *Table) does(e game.Event, hidden bool, spent []game.Count, answer strin
 	if err != nil {
 		return "", err
 	}
-	if _, err := t.Log.Record(e); err != nil {
+	if _, err := t.write(e); err != nil {
 		return "", err
 	}
 	if counted != "" {

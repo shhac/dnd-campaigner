@@ -68,6 +68,7 @@ func (t *Table) castGMTools() []seat.Tool {
 func (t *Table) castTools(id string) []seat.Tool {
 	return []seat.Tool{
 		t.sayTool(id),
+		t.goTool(id),
 		t.actTool(id, "Do something. One or two sentences, third person, present tense. If it might fail, describe only the attempt, and the Game Master says how it goes.", tellingFields(id)...),
 		t.passTool(id),
 	}
@@ -92,10 +93,10 @@ func (t *Table) enter(_ *turn, a enterArgs) (string, error) {
 	if looks.self != "" {
 		n.brief = strings.TrimSpace(n.brief + "\n\nHow you look: " + looks.self + ".")
 	}
-	if _, err := t.Log.Record(game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{n.id}, Name: n.name, Voice: n.as, Place: place, Look: looks.look, Text: n.brief, SeenBy: []string{game.GM, n.id}}); err != nil {
+	if _, err := t.write(game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{n.id}, Name: n.name, Voice: n.as, Place: place, Look: looks.look, Text: n.brief, SeenBy: []string{game.GM, n.id}}); err != nil {
 		return "", err
 	}
-	if err := t.introduced(n.id, a.introArgs, t.state().Beside(n.id)); err != nil {
+	if err := t.introduced(n.id, a.introArgs, t.introducedTo(n.id, nil)); err != nil {
 		return "", err
 	}
 	if looks.draw {
@@ -209,6 +210,9 @@ func (t *Table) cue(ctx context.Context, a cueArgs) (string, error) {
 		if t.state().Helpless(id) {
 			return "", seat.Refuse("%s can't do anything just now.", t.name(id))
 		}
+		if err := t.tooSoon(now, id); err != nil {
+			return "", err
+		}
 		if err := t.oriented(id); err != nil {
 			return "", err
 		}
@@ -250,7 +254,7 @@ func (t *Table) exit(_ *turn, a exitArgs) (string, error) {
 		return "", seat.Refuse("%s isn't in play.", a.Who)
 	}
 	name := t.name(id)
-	if _, err := t.Log.Record(game.Event{Kind: game.Exit, Actor: game.GM, Who: []string{id}, Voice: name, SeenBy: []string{game.GM, id}}); err != nil {
+	if _, err := t.write(game.Event{Kind: game.Exit, Actor: game.GM, Who: []string{id}, Voice: name, SeenBy: []string{game.GM, id}}); err != nil {
 		return "", err
 	}
 	t.stand(id)

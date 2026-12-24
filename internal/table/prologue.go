@@ -19,7 +19,7 @@ const movesByItself = seat.Refusal("The prologue moves on by itself. Hand over w
 func (t *Table) prologue(ctx context.Context) error {
 	p := t.Campaign.Prologue
 	if t.wantsPrologue() {
-		if _, err := t.Log.Record(game.Event{Kind: game.Prologue, Who: []string{p.Who}, Place: p.Place, Light: p.Light, SeenBy: withGM([]string{p.Who})}); err != nil {
+		if _, err := t.write(game.Event{Kind: game.Prologue, Who: []string{p.Who}, Place: p.Place, Light: p.Light, SeenBy: withGM([]string{p.Who})}); err != nil {
 			return err
 		}
 	}
@@ -41,7 +41,7 @@ func (t *Table) prologue(ctx context.Context) error {
 	if _, err := t.rested(p.Who, true); err != nil { // every prologue is some time before
 		return err
 	}
-	_, err := t.Log.Record(game.Event{Kind: game.Prologue, Closed: true, Text: p.Then, SeenBy: withGM([]string{p.Who})})
+	_, err := t.write(game.Event{Kind: game.Prologue, Closed: true, Text: p.Then, SeenBy: withGM([]string{p.Who})})
 	return err
 }
 
@@ -70,7 +70,7 @@ func (t *Table) part(ctx context.Context, p *campaign.Prologue, part int) error 
 			return err
 		}
 	}
-	_, err := t.Log.Record(game.Event{Kind: game.Part, Actor: game.GM, SeenBy: []string{game.GM}})
+	_, err := t.write(game.Event{Kind: game.Part, Actor: game.GM, SeenBy: []string{game.GM}})
 	return err
 }
 

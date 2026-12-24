@@ -186,7 +186,7 @@ func (t *Table) misses(id, what string) error {
 			return nil
 		}
 	}
-	if _, err := t.Log.Record(game.Event{Kind: game.Hand, Actor: id, Exchange: &x, SeenBy: withGM([]string{id})}); err != nil {
+	if _, err := t.write(game.Event{Kind: game.Hand, Actor: id, Exchange: &x, SeenBy: withGM([]string{id})}); err != nil {
 		return err
 	}
 	who, how := x.How(t.name, true)

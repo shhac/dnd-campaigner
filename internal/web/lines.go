@@ -17,6 +17,7 @@ type Line struct {
 	How   string `json:"how,omitempty"`
 	Quiet bool   `json:"quiet,omitempty"`
 	Sung  bool   `json:"sung,omitempty"`
+	Loud  bool   `json:"loud,omitempty"`
 	// Mood is what the face of whoever did it shows.
 	Mood  string   `json:"mood,omitempty"`
 	Aimed []string `json:"aimed,omitempty"`
@@ -78,6 +79,10 @@ type Stage struct {
 	Coming []Coming `json:"coming,omitempty"`
 	// Aims are what the party here are trying to do, as far as this viewer knows.
 	Aims []Aim `json:"aims,omitempty"`
+	// Ways are where a character could walk to from here, and Earshot whether
+	// anywhere else would hear them shout.
+	Ways    []string `json:"ways,omitempty"`
+	Earshot bool     `json:"earshot,omitempty"`
 }
 
 // Aim is what some people are trying to do. Who is empty if that's everyone.

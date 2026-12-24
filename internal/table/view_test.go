@@ -40,7 +40,8 @@ func TestEverybodyInOnePlaceGoesBeforeTheGameCutsAway(t *testing.T) {
 	})
 	want := []string{
 		game.GM, "Drakkenne", "Lasinne", // two turns aren't enough to leave them after
-		game.GM, "Drakkenne", "Lasinne", "Ossara", "Verdakho", // four are
+		game.GM, "Drakkenne", "Lasinne", // nor are four
+		game.GM, "Drakkenne", "Lasinne", "Ossara", "Verdakho", // six are
 	}
 	if len(order) < len(want) || !slices.Equal(order[:len(want)], want) {
 		t.Errorf("%v", order)

@@ -62,7 +62,7 @@ func (t *Table) startClock() error {
 	t.unsure = s.Begun // saved before there was a clock
 	when := t.Campaign.Time
 	present := withGM(t.Campaign.Playing(s))
-	if _, err := t.Log.Record(game.Event{Kind: game.Time, Clock: when.Opens(), Light: when.Light(when.Opens()), SeenBy: present}); err != nil {
+	if _, err := t.write(game.Event{Kind: game.Time, Clock: when.Opens(), Light: when.Light(when.Opens()), SeenBy: present}); err != nil {
 		return err
 	}
 	for _, c := range when.Coming {
@@ -70,7 +70,7 @@ func (t *Table) startClock() error {
 		if !c.Known {
 			known = withGM(nil)
 		}
-		if _, err := t.Log.Record(game.Event{Kind: game.Due, Deadline: &game.Deadline{What: c.What, Due: c.Due()}, SeenBy: known}); err != nil {
+		if _, err := t.write(game.Event{Kind: game.Due, Deadline: &game.Deadline{What: c.What, Due: c.Due()}, SeenBy: known}); err != nil {
 			return err
 		}
 	}
@@ -127,7 +127,7 @@ func (t *Table) passTime(_ *turn, a timeArgs) (string, error) {
 	}
 	aware := append(s.Present(), s.Outsiders()...)
 	later := t.taking(game.Event{Kind: game.Time, Actor: game.GM, Text: capital(game.Span(minutes) + " later"), SeenBy: withGM(perceiving(s, aware, "", ""))}, minutes)
-	if _, err := t.Log.Record(later); err != nil {
+	if _, err := t.write(later); err != nil {
 		return "", err
 	}
 	answer := later.Text + "."

@@ -3,12 +3,15 @@ package table
 import (
 	"cmp"
 	"slices"
+	"strings"
+
+	"github.com/shhac/dnd-campaigner/internal/seat"
 )
 
 const (
 	// minStay is how many turns a place where people are together gets before the
 	// game cuts away from it, so that a conversation there can be followed.
-	minStay = 4
+	minStay = 6
 	// minAlone is the same for somebody by themselves.
 	minAlone = 2
 )
@@ -56,6 +59,29 @@ func (t *Table) turnTo(id string) {
 	if !t.inView(id) {
 		t.view = view{place: t.whereabouts(id)}
 	}
+}
+
+// goWith has play follow somebody who has walked away, if they've gone to anyone
+// or left nobody behind.
+func (t *Table) goWith(id string) {
+	s := t.state()
+	if len(s.Beside(id)) > 1 || len(t.able(s.At(t.view.place))) == 0 {
+		t.view = view{place: t.whereabouts(id), turns: 1}
+	}
+}
+
+// tooSoon stops the GM once in a turn from cutting away from where play is, and
+// otherwise moves play to the first of these people.
+func (t *Table) tooSoon(now *turn, ids ...string) error {
+	if slices.ContainsFunc(ids, t.inView) {
+		return nil
+	}
+	if t.lingers() && !now.warned {
+		now.warned = true
+		return seat.Refuse("It's too soon to cut away from %q, where hardly anything has happened since we got there. Hand over to someone there: %s. If this really can't wait, do it again just as you did.", t.view.place, strings.Join(t.names(t.able(t.state().At(t.view.place))), ", "))
+	}
+	t.turnTo(ids[0])
+	return nil
 }
 
 // drawLots decides who goes first out of several, with a roll that nobody is

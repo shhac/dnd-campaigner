@@ -2,6 +2,7 @@ package table
 
 import (
 	"fmt"
+	"maps"
 	"slices"
 	"strings"
 
@@ -92,7 +93,8 @@ func places(s game.State) []string {
 // doesn't leave two people in one room unable to hear each other.
 func (t *Table) samePlace(name string) string {
 	name = strings.TrimSpace(name)
-	for _, known := range occupied(t.state()) {
+	s := t.state()
+	for _, known := range append(occupied(s), slices.Sorted(maps.Keys(s.Sights))...) {
 		if strings.EqualFold(known, name) {
 			return known
 		}

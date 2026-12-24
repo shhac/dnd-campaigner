@@ -36,6 +36,11 @@ type view struct {
 	// behind the truth. Who is where is for state and stage to say.
 	learnt game.State
 	sent   map[string]Person // everybody as the page last had them
+	// leaving is somebody who has just been seen to walk away, and is gone by the
+	// next line.
+	leaving string
+	// underway is whether anybody has said or done anything in this scene.
+	underway bool
 }
 
 func newView(who Viewer, c *campaign.Campaign, l *look) *view {
@@ -48,7 +53,9 @@ func newView(who Viewer, c *campaign.Campaign, l *look) *view {
 
 // take adds the line an event makes for this viewer, if it makes one.
 func (v *view) take(e game.Event) {
+	defer v.begins(e)
 	v.state.Apply(e)
+	v.leave()
 	v.loseSight(e)
 	v.arrives(e)
 	if e.Kind == game.Tick {
@@ -65,7 +72,7 @@ func (v *view) take(e game.Event) {
 	}
 	line := Line{Kind: e.Kind, Skill: e.Skill, seq: e.Seq, seenBy: e.SeenBy, raw: e.Text}
 	shown := v.shows(e)
-	if shown || e.Kind == game.Arrival {
+	if shown || e.Kind == game.Arrival || (e.Kind == game.Aimed && (v.Everyone() || slices.Contains(e.Who, v.As))) {
 		v.learnt.Apply(e)
 	}
 	if shown {
@@ -84,12 +91,23 @@ func (v *view) take(e game.Event) {
 	v.learnNames(game.Name{Name: v.placeName(v.stage.Place), Is: game.Place})
 	if v.told == nil || !reflect.DeepEqual(*v.told, v.stage) {
 		now := v.stage
-		v.told, line.Stage = &now, &Stage{Place: v.placeName(now.Place), Picture: now.Picture, Night: now.Night, Here: now.Here, Known: now.Known, Hour: now.Hour, Coming: now.Coming, Aims: now.Aims, People: v.handles(now.People)}
+		v.told, line.Stage = &now, &Stage{Place: v.placeName(now.Place), Picture: now.Picture, Night: now.Night, Here: now.Here, Known: now.Known, Hour: now.Hour, Coming: now.Coming, Aims: now.Aims, Ways: now.Ways, Earshot: now.Earshot, People: v.handles(now.People)}
 	}
 	v.word(e, &line)
 	line.Answers = v.answers(e, line)
 	line.N = len(v.lines) + 1
 	v.lines = append(v.lines, line)
+}
+
+// begins notes whether a scene has got going. What people are trying to do is
+// announced as it opens, and after that it's there for whoever asks.
+func (v *view) begins(e game.Event) {
+	switch e.Kind {
+	case game.Beat, game.Session, game.Prologue:
+		v.underway = false
+	case game.Speech, game.Action, game.Attempt:
+		v.underway = true
+	}
 }
 
 // shows says whether an event this viewer knows of makes a line.
@@ -101,7 +119,8 @@ func (v *view) shows(e game.Event) bool {
 		return !v.unmet(e.Actor) && (v.Private || slices.ContainsFunc(e.SeenBy, v.campaign.InParty))
 	case game.Aimed:
 		return slices.ContainsFunc(e.Who, func(id string) bool {
-			return (id == v.As || v.Everyone() && v.open(e.Who, v.state.Beside(id))) && v.learnt.Aims[id].What != e.Text
+			before := v.learnt.Aims[id].What
+			return (id == v.As || v.Everyone() && v.open(e.Who, v.state.Beside(id))) && before != e.Text && (before == "" || !v.underway)
 		})
 	case game.Time:
 		return e.Text != ""

@@ -50,7 +50,7 @@ func during[T any](t *Table, who string, kind use, do func(*turn, T) (string, er
 
 // record saves an event and answers the tool that caused it.
 func (t *Table) record(e game.Event, answer string) (string, error) {
-	if _, err := t.Log.Record(e); err != nil {
+	if _, err := t.write(e); err != nil {
 		return "", err
 	}
 	return answer, nil

@@ -30,13 +30,16 @@ type Settings struct {
 	// Names says which model tells people from places among names the campaign
 	// doesn't explain, or that none does.
 	Names string `json:"names,omitempty"`
+	// Reader says which model reads what the GM is about to tell people, for
+	// things they couldn't know, or that none does.
+	Reader string `json:"reader,omitempty"`
 	// Models are exceptions for one person, by the name the log gives them.
 	Models map[string]string `json:"models,omitempty"`
 }
 
 // DefaultSettings are a new game's.
 func DefaultSettings() Settings {
-	return Settings{FadeToBlack: true, Beats: 4, Act: 1, GM: "claude:opus", Players: "claude:opus", NPCs: "claude:sonnet", Names: "claude:haiku"}
+	return Settings{FadeToBlack: true, Beats: 4, Act: 1, GM: "claude:opus", Players: "claude:opus", NPCs: "claude:sonnet", Names: "claude:haiku", Reader: "claude:sonnet"}
 }
 
 // Game is a saved game: which campaign, and how the owner wants it played.

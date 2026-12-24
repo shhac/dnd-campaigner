@@ -51,7 +51,7 @@ func TestAConversationLetsTheOthersIn(t *testing.T) {
 		if len(order) < len(want) || !slices.Equal(order[:len(want)], want) {
 			t.Fatalf("whispering %v: %v", whisper, order)
 		}
-		if !strings.Contains(told[5], "cut in") || strings.Contains(told[5], "Lasinne") != !whisper {
+		if !strings.Contains(told[5], "cut in") || strings.Contains(told[5], "And you, Lasinne") != !whisper {
 			t.Errorf("whispering %v: Ossara was told %q", whisper, told[5])
 		}
 		if strings.Contains(told[8], "cut in") {

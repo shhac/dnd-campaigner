@@ -50,11 +50,18 @@ func (t *Table) tell(to string, e game.Event) string {
 	case game.Learnt:
 		return fmt.Sprintf("[%s found out “%s”]", strings.Join(t.names(e.Who), ", "), e.Reveals[0])
 	case game.Nudge:
-		return "[Which way you're leaning] " + e.Text
+		return "[Which way you're leaning] " + e.Text + t.since(e)
 	case game.Journal, game.Note, game.Beat:
 		return e.Text
 	case game.Move:
-		return "[" + e.Text + "]"
+		if !e.Walked() {
+			return "[" + e.Text + "]"
+		}
+		told := t.deed(e, who) + looking(e) + hidden(to, e)
+		if to == game.GM || to == e.Actor {
+			told += " [" + be(who) + " " + game.NowAt(e.Place) + ".]"
+		}
+		return told
 	case game.Dress:
 		return t.changed(to, e)
 	case game.Hurt:
@@ -90,6 +97,14 @@ func (t *Table) tell(to string, e game.Event) string {
 		}
 	}
 	return "" // sessions and arrivals are shown by what they change
+}
+
+// since reminds somebody that they've gone elsewhere since they were nudged.
+func (t *Table) since(e game.Event) string {
+	if e.Place == "" || e.Place == t.whereabouts(e.Actor) {
+		return ""
+	}
+	return " [You were at " + e.Place + " when this came to you.]"
 }
 
 // introduced says that someone now has a name for the speaker.
@@ -138,6 +153,9 @@ func (t *Table) deed(e game.Event, who string) string {
 func (t *Table) speaker(to, who string, e game.Event) string {
 	if e.Sung {
 		who += ", singing"
+	}
+	if e.Loud {
+		who += ", shouting"
 	}
 	if e.Toward != "" {
 		return who + ", to " + e.Toward

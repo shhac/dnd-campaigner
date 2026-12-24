@@ -33,6 +33,7 @@ const cutIn = "It's a while since you did anything. If there's something you'd s
 //     had changed;
 //   - a person tries anything, or there's an attempt to settle and everyone else
 //     has gone, so that nobody is left hanging in mid-air;
+//   - someone goes where nobody has said what there is to find;
 //   - someone who has had all their turns is spoken to again, so that a
 //     conversation goes on only if the GM lets it;
 //   - the rest are somewhere else, and it's too soon to cut away from here.
@@ -71,7 +72,7 @@ func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 			t.rounds = max(1, t.rounds-1) // a person who tries a lot doesn't use the scene up
 			return o.queue, nil
 		}
-		if slices.ContainsFunc(did, t.unnoticed) {
+		if slices.ContainsFunc(did, t.unnoticed) || t.astray(id, did) {
 			return o.queue, nil
 		}
 		if !answered {
@@ -158,7 +159,16 @@ func (t *Table) goes(ctx context.Context, id, extra string) ([]game.Event, error
 	if _, err := t.next(ctx, &turn{who: id}, extra+asks, reminder); err != nil {
 		return nil, err
 	}
-	return t.Log.Events()[before:], nil
+	did := t.Log.Events()[before:]
+	if slices.ContainsFunc(did, game.Event.Walked) {
+		t.goWith(id)
+	}
+	return did, nil
+}
+
+// astray is whether somebody has walked into a place that isn't described yet.
+func (t *Table) astray(id string, did []game.Event) bool {
+	return slices.ContainsFunc(did, game.Event.Walked) && t.blank([]string{id}) != ""
 }
 
 // put has somebody hear what the GM asked them, as their turn starts, so that
@@ -171,7 +181,7 @@ func (t *Table) put(id string) error {
 		return nil
 	}
 	delete(t.questions, id)
-	if _, err := t.Log.Record(game.Event{Kind: game.Prompt, Actor: game.GM, Who: []string{id}, Text: next.Prompt, SeenBy: withGM([]string{id})}); err != nil {
+	if _, err := t.write(game.Event{Kind: game.Prompt, Actor: game.GM, Who: []string{id}, Text: next.Prompt, SeenBy: withGM([]string{id})}); err != nil {
 		return err
 	}
 	if !*next.Decision || t.seated(id) {

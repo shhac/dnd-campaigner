@@ -18,6 +18,8 @@ type Seats interface {
 	// Nudge tells a character's model which way to lean, and Ask has a
 	// character's turn come soon.
 	Nudge(id, text string) error
+	// Relent takes back a nudge, if it isn't too late.
+	Relent(id string) error
 	Ask(id string) error
 	// Use does something in a person's turn, with one of the tools a model has.
 	Use(ctx context.Context, id, tool string, arguments json.RawMessage) (string, error)
@@ -103,10 +105,11 @@ func (s *Server) seating(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	do := map[string]func() error{
-		"sit":   func() error { return seats.Sit(id) },
-		"rise":  func() error { return seats.Rise(id) },
-		"nudge": func() error { return seats.Nudge(id, a.Text) },
-		"ask":   func() error { return seats.Ask(id) },
+		"sit":    func() error { return seats.Sit(id) },
+		"rise":   func() error { return seats.Rise(id) },
+		"nudge":  func() error { return seats.Nudge(id, a.Text) },
+		"relent": func() error { return seats.Relent(id) },
+		"ask":    func() error { return seats.Ask(id) },
 	}[a.Do]
 	if do == nil {
 		http.Error(w, "That didn't make sense.", http.StatusBadRequest)

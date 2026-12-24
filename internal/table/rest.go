@@ -45,7 +45,7 @@ func (t *Table) rest(_ *turn, a restArgs) (string, error) {
 			}
 		}
 	}
-	if _, err := t.Log.Record(t.taking(game.Event{Kind: game.Rest, Actor: game.GM, Who: ids, Long: a.Long, SeenBy: withGM(known)}, takes)); err != nil {
+	if _, err := t.write(t.taking(game.Event{Kind: game.Rest, Actor: game.GM, Who: ids, Long: a.Long, SeenBy: withGM(known)}, takes)); err != nil {
 		return "", err
 	}
 	lines := []string{"Rested." + t.passed(s.Clock)}
@@ -120,7 +120,7 @@ func (t *Table) mends(id string, long bool) (int, error) {
 		return 0, nil
 	}
 	after := game.Points{Change: mended, Left: left, Of: before.Of}
-	_, err := t.Log.Record(game.Event{Kind: game.Hurt, Actor: id, Text: "a rest", Points: &after, SeenBy: []string{game.GM, id}})
+	_, err := t.write(game.Event{Kind: game.Hurt, Actor: id, Text: "a rest", Points: &after, SeenBy: []string{game.GM, id}})
 	return mended, err
 }
 

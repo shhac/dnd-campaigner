@@ -80,6 +80,9 @@ const (
 type Sight struct {
 	Open  string
 	Known map[string]string
+	// Ways are the places somebody could walk to from here, and Earshot those
+	// where a shout is heard. Both hold in either direction.
+	Ways, Earshot []string
 }
 
 // Unlike is the look of someone whom none of the extras resemble.
@@ -230,7 +233,7 @@ func (s *State) set(e Event) {
 func (s *State) describe(e Event) {
 	sight := s.Sights[e.Place]
 	if len(e.Who) == 0 {
-		sight.Open = e.Text
+		sight.Open, sight.Ways, sight.Earshot = e.Text, e.Ways, e.Earshot
 	}
 	known := maps.Clone(sight.Known)
 	for _, id := range e.Who {
@@ -241,6 +244,31 @@ func (s *State) describe(e Event) {
 	}
 	sight.Known = known
 	s.Sights[e.Place] = sight
+	if len(e.Who) == 0 {
+		s.join(e.Place, e.Ways, e.Earshot)
+	}
+}
+
+// join has the places near one agree with what was last said of it, so that a
+// gate barred from inside is barred from outside too.
+func (s *State) join(place string, ways, earshot []string) {
+	for _, near := range slices.Concat(slices.Collect(maps.Keys(s.Sights)), ways, earshot) {
+		if near == place {
+			continue
+		}
+		sight := s.Sights[near]
+		sight.Ways = joined(sight.Ways, place, slices.Contains(ways, near))
+		sight.Earshot = joined(sight.Earshot, place, slices.Contains(earshot, near))
+		s.Sights[near] = sight
+	}
+}
+
+func joined(near []string, place string, is bool) []string {
+	rest := slices.DeleteFunc(slices.Clone(near), func(p string) bool { return p == place })
+	if is {
+		rest = append(rest, place)
+	}
+	return rest
 }
 
 // Scenery is the picture chosen for a place, if one was, and the light there. The

@@ -18,6 +18,11 @@ func (v *view) word(e game.Event, line *Line) {
 	line.From, line.FromName = v.from(e)
 	switch e.Kind {
 	case game.Move:
+		if e.Walked() {
+			line.Kind = game.Action
+			v.deed(e, line)
+			return
+		}
 		line.caption(v.crowd(e.Who), game.NowAt(cmp.Or(v.placeName(e.Place), e.Place)))
 	case game.Dress:
 		line.caption(v.crowd(e.Who), e.Text)
@@ -78,7 +83,7 @@ func (v *view) deed(e game.Event, line *Line) {
 	switch e.Kind {
 	case game.Speech:
 		line.Text = v.spans(game.Unquoted(e.Text))
-		line.Quiet, line.Sung = len(e.To) > 0, e.Sung
+		line.Quiet, line.Sung, line.Loud = len(e.To) > 0, e.Sung, e.Loud
 	case game.Roll:
 		line.Roll = &Roll{What: e.RolledFor(), Dice: e.Roll.Dice, Kept: e.Roll.Kept, Modifier: e.Roll.Modifier, Total: e.Roll.Total, Sides: e.Roll.Sides(), Need: e.Need, Untold: e.Untold}
 	default:

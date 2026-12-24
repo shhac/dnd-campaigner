@@ -37,6 +37,7 @@ Paths are inside the campaign's folder. Templates are in `campaign-templates/`.
 | `campaign.json`: `money` | only if the coins aren't gp, sp and cp. Such as `[{"crown": 100, "bit": 10, "penny": 1}]`: one group for each sort that can be changed for each other, and what each coin is worth in the smallest |
 | `campaign.json`: `places` | the places that anybody living there would know, by the names people use, such as `["the Long Water", "Fettle Row"]`. Only ones that `common/` or `party/opening.md` mentions: a place in this list is marked as one whenever it's said, so one that is a secret would be given away |
 | `campaign.json`: `time` | see *The clock* below |
+| `campaign.json`: `early` | see *What has to be plain* below |
 | `gm/overview.md`, `gm/opening.md`, `gm/style.md` | `overview.md`, `gm-opening.md`, `style.md` |
 | `gm/story-arcs/UNLOCK.md`, `act-1.md` to `act-3.md` | `unlock.md`, `act.md` |
 | `cast/`: the two or three people met first, each as they know themselves | `cast.md` |
@@ -65,6 +66,21 @@ The table keeps the time, and tells whoever runs the game when something falls d
 
 - `hour` is when play opens, on day 1. Add `"weekday": "Monday"` if the world has our week. `dark` is when night falls and when it ends.
 - `coming` is what the villains and the world do if nobody stops them, and what the party has promised to do by a time. Three or four are plenty, and one should fall due in the first session. Put `known` only on what the party has been told by then, in words they'd use.
+
+### What has to be plain
+
+Whoever watches has read none of the campaign, and whoever runs it has read it all and can't tell what's been left out. `early` in `campaign.json` lists the facts that the first session makes no sense without:
+
+```json
+{"early": [
+  {"what": "The magistrate hangs smugglers, and Tam's brother was one", "scene": 1},
+  {"what": "Why the ferryman won't cross after dark", "scene": 2}
+]}
+```
+
+Four to eight will do, each with the scene by whose end it should have been said or shown: what somebody stands to lose, what a custom or an office is for, what people have been promised, why anyone comes to the door today. Put in only what the party may know by then. The table asks for each one until it's ticked off.
+
+Whatever a plan depends on, such as an arrest or an escape, write what follows if it doesn't happen. Players will find the way out, and they should be let through it.
 
 ### The start screen
 

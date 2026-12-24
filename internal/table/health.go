@@ -101,7 +101,7 @@ func (t *Table) hurt(_ *turn, a hurtArgs) (string, error) {
 		left = max(1, left) // they live, or there'd be no story
 	}
 	after := game.Points{Change: left - before.Left, Left: left, Of: before.Of}
-	if _, err := t.Log.Record(game.Event{Kind: game.Hurt, Actor: c.ID, Text: a.From, Roll: rolled, Points: &after, SeenBy: known}); err != nil {
+	if _, err := t.write(game.Event{Kind: game.Hurt, Actor: c.ID, Text: a.From, Roll: rolled, Points: &after, SeenBy: known}); err != nil {
 		return "", err
 	}
 	switch {
@@ -217,7 +217,7 @@ func (t *Table) wearsOff(id string) error {
 	if !left {
 		return nil
 	}
-	_, err := t.Log.Record(game.Event{Kind: game.Tick, Actor: id, SeenBy: []string{game.GM}})
+	_, err := t.write(game.Event{Kind: game.Tick, Actor: id, SeenBy: []string{game.GM}})
 	return err
 }
 
@@ -243,12 +243,12 @@ func (t *Table) ailing() error {
 // saves rolls to see whether somebody dying holds on.
 func (t *Table) saves(id string, so game.Saves) error {
 	rolled, known := t.Roll.D20(0, dice.Normal), t.sees(id, false)
-	if _, err := t.Log.Record(game.Event{Kind: game.Roll, Actor: id, Text: game.RollText("Death save", rolled), Roll: &rolled, Need: deathSave, SeenBy: known}); err != nil {
+	if _, err := t.write(game.Event{Kind: game.Roll, Actor: id, Text: game.RollText("Death save", rolled), Roll: &rolled, Need: deathSave, SeenBy: known}); err != nil {
 		return err
 	}
 	switch {
 	case rolled.Total == 20:
-		_, err := t.Log.Record(game.Event{Kind: game.Hurt, Actor: id, Text: "sheer will", Points: &game.Points{Change: 1, Left: 1, Of: t.state().Bodies[id].Points.Of}, SeenBy: known})
+		_, err := t.write(game.Event{Kind: game.Hurt, Actor: id, Text: "sheer will", Points: &game.Points{Change: 1, Left: 1, Of: t.state().Bodies[id].Points.Of}, SeenBy: known})
 		return err
 	case rolled.Total == 1:
 		so.Failed += 2
@@ -261,7 +261,7 @@ func (t *Table) saves(id string, so game.Saves) error {
 }
 
 func (t *Table) fares(id string, so game.Saves) error {
-	_, err := t.Log.Record(game.Event{Kind: game.Dying, Actor: id, Saves: &so, SeenBy: t.sees(id, false)})
+	_, err := t.write(game.Event{Kind: game.Dying, Actor: id, Saves: &so, SeenBy: t.sees(id, false)})
 	return err
 }
 

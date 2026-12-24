@@ -71,12 +71,13 @@ Choose somebody when the game starts, or change your mind later: the cog, then *
 |---|---|
 | take a character over | **Play as** them. If they're in the middle of a turn and haven't said or done anything yet, it becomes yours |
 | hand them back | **Hand them back**. An AI carries on from there, knowing what the character knows |
-| have a word with whoever an AI is playing | **Nudge them**, with a sentence such as "be blunter with her". They do it on their next turn, which comes sooner, in their own way. Nobody else at the table hears it |
+| have a word with whoever an AI is playing | **Nudge them**, with a sentence such as "be blunter with her". Their turn comes sooner, and they do it when it fits what's happening, in their own way, or let it go if the chance has passed. Nobody else at the table hears it. Until they do, **Take back the nudge** is in the same menu |
 | speak before your turn comes | the raised hand, beside the arrows, while you're playing somebody |
 
 When your turn comes, a panel opens once you've read what led up to it:
 
-- **Say** something aloud, or quietly to people you pick, or sing it.
+- **Say** something aloud, or quietly to people you pick, or sing it. If you can be heard next door, you can also **Shout it**.
+- **Go** somewhere close by, once in a turn. Only the people where you are can hear you, so go to somebody before you speak to them. Everyone you leave and everyone you come to sees you go, unless you slip away.
 - **Do** something, openly or unnoticed. Nobody, you or an AI, can keep doing things unnoticed: after two turns of it, you're told how many of your turns must pass first. A new scene, a new place, somebody joining you or a fight lifts that sooner.
 - **Try** something that might fail, and which skill, or which of your attacks, you're trying it with. The Game Master decides how hard it is, and the dice decide the rest, so this ends your turn, and it's settled before anybody else goes.
 - **Torn**: roll for one of your character's own conflicts, when you'd rather they decided for themselves.
@@ -88,9 +89,11 @@ The table also keeps everybody's money, and remembers who has anything worth rem
 
 The table keeps the time of day too. The hour is beside the name of the place, and touching it shows what you're trying to do, what the place is like and what you know to be coming, and by when. Scenes, journeys and rests move the clock on, the Game Master is told when something falls due, and nobody can sleep a night through twice in one day.
 
-It keeps what each place is like as well. Nobody has a turn somewhere until the Game Master has described it, and everyone there is told the same, whoever comes later included. What only some of them know about a place, such as a loose board, is told to them alone.
+It keeps what each place is like as well. Nobody has a turn somewhere until the Game Master has described it, and everyone there is told the same, whoever comes later included, along with who's with them and where they could walk to. What only some of them know about a place, such as a loose board, is told to them alone.
 
-And it sees that nobody loses the thread. Nobody has a turn beside someone until they've been told who that is and why they're there, as far as anyone can tell, which is shown with the first thing that person says or does, and again when you press them. In every scene the Game Master also has to say what the party is trying to do and what's lost if they don't. That comes up when it changes, and the name of the place shows it at any time, with how things stood when the story began if you're watching everyone. Your character is told only their own.
+And it sees that nobody loses the thread. Nobody has a turn beside someone until they've been told who that is and why they're there, as far as anyone can tell, which is shown with the first thing that person says or does, and again when you press them. In every scene the Game Master also has to say what the party is trying to do and what's lost if they don't. That comes up as the scene opens, and the name of the place shows it at any time, with how things stood when the story began if you're watching everyone. Your character is told only their own.
+
+When people are in different places, the story stays with some of them for a while before it moves on, and what the Game Master tells the others waits until then. A second model reads what the Game Master is about to tell anyone, and points out what they couldn't know. Everybody, the Game Master included, is told when they've worn out a phrase. Some campaigns also list a few facts that nobody could follow the story without, and the Game Master is asked for each one until it's been said.
 
 If your character has a condition, you can try to make use of it, and the Game Master says whether that's allowed.
 
@@ -156,6 +159,7 @@ Give these to `play` or `continue`. All but `--web` and `--reveal` are saved wit
 | `--act 2` | lets the Game Master read the campaign's secrets up to that act. Starts at 1, and only you can raise it |
 | `--gm`, `--players`, `--npcs` | which model plays the Game Master, the party, and everyone else. `claude:opus`, `claude:opus` and `claude:sonnet` unless you say |
 | `--names` | in the browser, which model tells people from places when somebody says a name that the campaign doesn't explain. `claude:haiku` unless you say; `none` turns it off. It is given only the words the name was said in, and play never waits for it |
+| `--reader` | which model reads what the Game Master is about to tell people, for things they couldn't know. `claude:sonnet` unless you say; `none` turns it off. It adds a few seconds to some of the Game Master's turns |
 | `--model Lasinne=claude:sonnet` | a different model for one person, in the party or with a page in `cast/`. Repeat it for more |
 | `--reveal` | also shows journals, private rolls and choices, and the Game Master's notes. In the browser, it starts with everybody's secrets on. **Spoilers** |
 

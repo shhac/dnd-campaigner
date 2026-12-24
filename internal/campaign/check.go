@@ -45,6 +45,11 @@ func (c *Campaign) Problems() []string {
 			found = append(found, fmt.Sprintf("campaign.json has a line about %q, who isn't in party/", id))
 		}
 	}
+	for _, e := range c.Early {
+		if e.What == "" || e.Scene < 1 {
+			found = append(found, fmt.Sprintf("campaign.json has something to say early that needs both what and a scene from 1: %q", e.What))
+		}
+	}
 	common := c.common()
 	for _, k := range c.Known {
 		if !strings.Contains(common, game.Bare(k.Name)) {

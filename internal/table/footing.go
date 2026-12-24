@@ -39,7 +39,7 @@ type (
 func introFields() []seat.Field {
 	return []seat.Field{
 		seat.Maybe(seat.Text("known_for", "Who they are to the party, in a few words that could follow their name, such as: the yard's carter. For a stranger, only what can be seen. Leave out if nobody can see them yet, or if the party has been told and it hasn't changed.")),
-		seat.Maybe(seat.Text("here_because", "Why they're here now, in a few words, as far as the party can tell, such as: waiting to take the boiler up the hill. If the party can't tell, say so. Nothing hidden.")),
+		seat.Maybe(seat.Text("here_because", "Why they're here now, in a few words, as far as everyone who's told can tell, such as: waiting to take the boiler up the hill. If only one of them knows the reason, give the rest what they'd suppose. If nobody can tell, say so.")),
 	}
 }
 
@@ -48,12 +48,12 @@ func (t *Table) footingTools() []seat.Tool {
 	to := seat.Maybe(seat.List("to", "Leave out for everyone with them. Otherwise only those who know this."))
 	return []seat.Tool{
 		seat.NewTool("introduce", "Tell the party who somebody is and why they're here, in case they've forgotten or never knew. It's shown beside them. If only some of them know this person, introduce them twice, each time with to, those who know them last. Do it again when the party learns something that changes it.",
-			seat.Object(append(append([]seat.Field{who}, introFields()...), to)...), gmTool(t, t.introduce)),
+			seat.Object(append(append([]seat.Field{who}, introFields()...), to)...), vetted(t, t.presented, gmTool(t, t.introduce))),
 		seat.NewTool("aim", "Set down what the party is trying to do in this scene, so that nobody loses the thread. Every scene needs one before anybody has a turn. It's the situation they're in, not how to deal with it, which is up to them.",
 			seat.Object(
 				seat.Text("what", "In one plain sentence, what they're trying to do, by when if there's a time to it, and what's lost if they don't. Say it for somebody who has forgotten, using only what these people know."),
 				seat.Maybe(seat.List("who", "Leave out for the whole party. If some of them are about something else, or know something the others don't, name who this is for and do the others separately."))),
-			gmTool(t, t.aim)),
+			vetted(t, t.aimed, gmTool(t, t.aim))),
 	}
 }
 
@@ -66,16 +66,15 @@ func (t *Table) introduce(_ *turn, a introduceArgs) (string, error) {
 	if strings.TrimSpace(a.Known) == "" && t.state().About[id].Known == "" {
 		return "", seat.Refuse("Say in known_for who they are.")
 	}
-	to := t.state().Beside(id)
 	if len(a.To) > 0 {
-		if to, err = t.people(a.To); err != nil {
+		if _, err := t.party(a.To); err != nil {
 			return "", err
 		}
 	}
 	if err := t.introducible(id, t.called(id), a.introArgs); err != nil {
 		return "", err
 	}
-	if err := t.introduced(id, a.introArgs, to); err != nil {
+	if err := t.introduced(id, a.introArgs, t.introducedTo(id, a.To)); err != nil {
 		return "", err
 	}
 	return "They'll know.", nil
@@ -97,6 +96,16 @@ func (t *Table) introducible(id, called string, a introArgs) error {
 	return nil
 }
 
+// introducedTo is whichever of the party an introduction is for: those named, or
+// those there. Nobody else is told what's between the party and somebody.
+func (t *Table) introducedTo(id string, names []string) []string {
+	to := t.state().Beside(id)
+	if len(names) > 0 {
+		to, _ = t.party(names)
+	}
+	return slices.DeleteFunc(slices.Clone(to), game.Outside)
+}
+
 func (t *Table) introduced(id string, a introArgs, to []string) error {
 	known, here := strings.TrimSpace(a.Known), strings.TrimSpace(a.Here)
 	if known == "" && here == "" {
@@ -106,7 +115,7 @@ func (t *Table) introduced(id string, a introArgs, to []string) error {
 	if len(to) == 0 {
 		return nil
 	}
-	_, err := t.Log.Record(game.Event{Kind: game.Introduced, Actor: game.GM, Who: []string{id}, Text: known, Here: here, SeenBy: withGM(to)})
+	_, err := t.write(game.Event{Kind: game.Introduced, Actor: game.GM, Who: []string{id}, Text: known, Here: here, SeenBy: withGM(to)})
 	return err
 }
 

@@ -67,15 +67,15 @@ type (
 func (t *Table) gmTools() []seat.Tool {
 	to := seat.List("to", "Who perceives this: names, or \"everyone\". If it's said quietly, or only some are close enough or sharp enough to catch it, name them.")
 	seenBy := seat.Maybe(seat.List("seen_by", "Other party members who would see the roll. The one rolling always does."))
-	return append(slices.Concat(t.castGMTools(), []seat.Tool{t.describeTool(), t.foundOutTool()}, t.footingTools(), t.sceneryTools(), t.dressingTools(), t.healthTools(), t.countingTools(), t.belongingTools(), t.clockTools()),
+	return inOrder(append(slices.Concat(t.castGMTools(), []seat.Tool{t.describeTool(), t.foundOutTool(), t.plainTool()}, t.footingTools(), t.sceneryTools(), t.dressingTools(), t.healthTools(), t.countingTools(), t.belongingTools(), t.clockTools()),
 		seat.NewTool("narrate", "Describe what the party perceives. People speak for themselves, so don't write their words here: cue them.",
 			seat.Object(seat.Text("text", "Prose for the players. No DCs, no numbers, nothing they couldn't perceive."), to),
-			gmTool(t, func(_ *turn, a narrateArgs) (string, error) {
+			vetted(t, t.narrated, gmTool(t, func(_ *turn, a narrateArgs) (string, error) {
 				if spoken.MatchString(a.Text) {
 					return "", seat.Refuse("Someone speaks in that. Leave their words out and cue them instead. If it's something written, put it in *asterisks*.")
 				}
 				return t.gmSays(game.Event{Kind: game.Narration, Text: a.Text}, a.To)
-			})),
+			}))),
 		seat.NewTool("check", "Have a party member roll against a DC. The bonus comes from their sheet. This settles what they last tried, if they are waiting on you.",
 			seat.Object(
 				seat.Text("who", "The party member rolling."),
@@ -91,7 +91,7 @@ func (t *Table) gmTools() []seat.Tool {
 		seat.NewTool("roll", "Roll other dice, such as an enemy's attack. For harm to a party member use hurt, which rolls its own.",
 			seat.Object(seat.Text("dice", "Such as 2d6+3."), seat.Text("for", "What it is for."), seenBy),
 			gmTool(t, t.rollFor)),
-		seat.NewTool("move", "Put people in a different place from the others, or bring them back. They hear and see only what happens where they are. Only those who move are told, so narrate what anyone left behind sees.",
+		seat.NewTool("move", "Put people in a different place from the others, or bring them back. People walk to places close by on their own, with go, so use this for anywhere further, for somebody who is taken or led, or to follow what they said they'd do. They hear and see only what happens where they are. Only those who move are told, so narrate what anyone left behind sees.",
 			seat.Object(seat.List("who", "Everyone who moves, in the party or brought in with enter."), seat.Text("place", "A short name for where they are now. Use the same name to bring people together.")),
 			gmTool(t, t.move)),
 		seat.NewTool("arrive", "Bring someone into the party who hasn't been in the game yet. You'll be given their sheet.",
@@ -123,8 +123,8 @@ func (t *Table) gmTools() []seat.Tool {
 				seat.Text("who", "The party member."),
 				seat.Text("prompt", "What is in front of them, in a sentence. Only they see this."),
 				seat.Flag("decision", "true if they are being asked to agree to, commit to or go along with something."))),
-			gmTool(t, t.handOver)),
-	)
+			vetted(t, t.asked, gmTool(t, t.handOver))),
+	))
 }
 
 // gmTool is one that moves the game on, which stops once the GM has handed over
@@ -150,6 +150,9 @@ func (t *Table) gmSays(e game.Event, to []string) (string, error) {
 		return "", err
 	}
 	e.Actor, e.SeenBy = game.GM, seenBy
+	if t.later(e) {
+		return fmt.Sprintf("%s will have this when play gets to them. It's at %q now.", strings.Join(t.names(seenBy[1:]), ", "), t.view.place), nil
+	}
 	return t.record(e, "Told to "+strings.Join(t.names(seenBy[1:]), ", ")+".")
 }
 
@@ -182,7 +185,7 @@ func (t *Table) check(_ *turn, a checkArgs) (string, error) {
 	if a.Untold || campaign.Uncertain(a.Skill) {
 		thrown.Need, thrown.Untold = 0, true
 	}
-	if _, err := t.Log.Record(thrown); err != nil {
+	if _, err := t.write(thrown); err != nil {
 		return "", err
 	}
 	ruling := fmt.Sprintf("%s's %s check %s: %d against DC %d. At stake: %s", c.Name, a.Skill, outcome, rolled.Total, a.DC, a.Why)
@@ -266,10 +269,10 @@ func (t *Table) arrive(_ *turn, a arriveArgs) (string, error) {
 	}
 	a.Place = t.samePlace(a.Place)
 	seenBy := withGM(with(c.ID, perceiving(s, s.At(a.Place), c.ID, game.Blinded)))
-	if _, err := t.Log.Record(game.Event{Kind: game.Arrival, Actor: game.GM, Who: []string{c.ID}, Place: a.Place, SeenBy: seenBy}); err != nil {
+	if _, err := t.write(game.Event{Kind: game.Arrival, Actor: game.GM, Who: []string{c.ID}, Place: a.Place, SeenBy: seenBy}); err != nil {
 		return "", err
 	}
-	if err := t.introduced(c.ID, a.introArgs, t.state().Beside(c.ID)); err != nil {
+	if err := t.introduced(c.ID, a.introArgs, t.introducedTo(c.ID, nil)); err != nil {
 		return "", err
 	}
 	var sheets []string
@@ -279,7 +282,7 @@ func (t *Table) arrive(_ *turn, a arriveArgs) (string, error) {
 	return c.Name + " is in the game. Narrate their arrival.\n\n" + strings.Join(sheets, "\n\n"), nil
 }
 
-func (t *Table) endBeat(_ *turn, a struct {
+func (t *Table) endBeat(now *turn, a struct {
 	Summary string `json:"summary"`
 	Took    int    `json:"took"`
 }) (string, error) {
@@ -292,11 +295,14 @@ func (t *Table) endBeat(_ *turn, a struct {
 	if err := t.nothingPending(); err != nil {
 		return "", err
 	}
+	if err := t.leftUnsaid(now); err != nil {
+		return "", err
+	}
 	if a.Took < 0 || a.Took > longestScene {
 		return "", seat.Refuse("Say in took how many minutes this scene took. If a long time passes after it, use pass_time in the next one.")
 	}
 	before := t.state().Clock
-	if _, err := t.Log.Record(t.taking(game.Event{Kind: game.Beat, Actor: game.GM, Text: a.Summary, SeenBy: []string{game.GM}}, a.Took)); err != nil {
+	if _, err := t.write(t.taking(game.Event{Kind: game.Beat, Actor: game.GM, Text: a.Summary, SeenBy: []string{game.GM}}, a.Took)); err != nil {
 		return "", err
 	}
 	t.rounds, t.view = 0, view{}
@@ -341,12 +347,8 @@ func (t *Table) handOver(now *turn, a handOverArgs) (string, error) {
 	if len(ids) == 0 {
 		return "", seat.Refuse("Name at least one party member.")
 	}
-	if !slices.ContainsFunc(ids, t.inView) {
-		if t.lingers() && !now.warned {
-			now.warned = true
-			return "", seat.Refuse("It's too soon to cut away from %q, where hardly anything has happened since we got there. Hand over to someone there: %s. If this really can't wait, hand over again just as you did.", t.view.place, strings.Join(t.names(t.able(t.state().At(t.view.place))), ", "))
-		}
-		t.turnTo(ids[0])
+	if err := t.tooSoon(now, ids...); err != nil {
+		return "", err
 	}
 	if err := t.oriented(ids...); err != nil {
 		return "", err

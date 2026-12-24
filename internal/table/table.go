@@ -15,6 +15,7 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
+	"github.com/shhac/dnd-campaigner/internal/overhear"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 )
 
@@ -45,6 +46,9 @@ type Config struct {
 	// Draw makes a picture of someone nobody has drawn and says which extra it
 	// is, for an owner who wants that.
 	Draw func(context.Context, art.Looks) (string, error)
+	// Overhear reads what the GM is about to tell some people, given what has
+	// happened lately, and finds what they couldn't know. Without it, nobody does.
+	Overhear func(ctx context.Context, lately []string, to, passage string) (overhear.Slip, bool)
 	// TurnLimit is how long one turn may take.
 	TurnLimit time.Duration
 	// Status is told what the table is doing, for the owner to watch.
@@ -81,6 +85,7 @@ type Table struct {
 	// comes. The GM's next turn does away with any that never did.
 	questions map[string]handOverTurn
 	view      view
+	held      held
 	// silent counts the turns others have had since each character's last.
 	silent map[string]int
 
@@ -115,6 +120,7 @@ func New(c Config) *Table {
 // can be picked up where it stopped.
 func (t *Table) Play(ctx context.Context) error {
 	defer t.leave()
+	defer func() { _ = t.letGo("") }() // the session is stopping already, and says why
 	t.life = ctx
 	if err := t.begin(); err != nil {
 		return err
@@ -185,7 +191,7 @@ func (t *Table) begin() error {
 	if len(present) == 0 {
 		return fmt.Errorf("%s has nobody to play. Add someone with: campaigner new character %s", t.Campaign.Title, t.Campaign.ID)
 	}
-	_, err := t.Log.Record(game.Event{Kind: game.Session, Who: present, SeenBy: withGM(present)})
+	_, err := t.write(game.Event{Kind: game.Session, Who: present, SeenBy: withGM(present)})
 	return err
 }
 
@@ -195,7 +201,7 @@ func (t *Table) arrival() error {
 		return nil
 	}
 	present := t.Campaign.Starting
-	_, err := t.Log.Record(game.Event{Kind: game.Arrival, Who: present, Place: game.OpeningPlace, SeenBy: withGM(present)})
+	_, err := t.write(game.Event{Kind: game.Arrival, Who: present, Place: game.OpeningPlace, SeenBy: withGM(present)})
 	return err
 }
 
@@ -232,7 +238,7 @@ func (t *Table) closeScene(ctx context.Context) error {
 	if t.finished() {
 		return nil
 	}
-	_, err := t.Log.Record(game.Event{Kind: game.Beat, Actor: game.GM, Text: "The scene ran its length.", SeenBy: []string{game.GM}})
+	_, err := t.write(game.Event{Kind: game.Beat, Actor: game.GM, Text: "The scene ran its length.", SeenBy: []string{game.GM}})
 	return err
 }
 
@@ -271,6 +277,6 @@ func (t *Table) end(ctx context.Context) error {
 			return err
 		}
 	}
-	_, err := t.Log.Record(game.Event{Kind: game.Session, Closed: true, SeenBy: withGM(present)})
+	_, err := t.write(game.Event{Kind: game.Session, Closed: true, SeenBy: withGM(present)})
 	return err
 }

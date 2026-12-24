@@ -41,6 +41,7 @@ type Campaign struct {
 	Cover     Cover
 	Money     Money
 	Time      Time
+	Early     []Early
 	Known     []game.Name // people and places that everybody knows of
 
 	docs []Doc
@@ -55,6 +56,13 @@ type Cover struct {
 	Lines map[string]string `json:"lines"`
 }
 
+// Early is something that nobody watching could follow the story without, and the
+// scene by whose end it should have been said or shown.
+type Early struct {
+	What  string `json:"what"`
+	Scene int    `json:"scene"`
+}
+
 type settings struct {
 	StartingParty []string  `json:"starting_party"`
 	Prologue      *Prologue `json:"prologue"`
@@ -62,6 +70,7 @@ type settings struct {
 	Money         Money     `json:"money"`
 	Time          Time      `json:"time"`
 	Places        []string  `json:"places"`
+	Early         []Early   `json:"early"`
 }
 
 // Load reads the whole campaign once, so nothing written to the folder during a
@@ -90,7 +99,7 @@ func Load(dir string) (*Campaign, error) {
 	if c.Prologue, err = c.prologue(chosen.Prologue); err != nil {
 		return nil, err
 	}
-	c.Cover, c.Time = chosen.Cover, chosen.Time
+	c.Cover, c.Time, c.Early = chosen.Cover, chosen.Time, chosen.Early
 	if err := c.Time.settle(); err != nil {
 		return nil, err
 	}

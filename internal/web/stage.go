@@ -16,6 +16,8 @@ func (v *view) notice(e game.Event, shown bool) {
 	}
 	moved := (e.Kind == game.Move || e.Kind == game.Arrival || e.Kind == game.Prologue) && slices.Contains(e.Who, v.As)
 	switch {
+	case shown && e.Walked() && e.Actor != v.As && !v.offStage(e.Actor):
+		v.leaving = e.Actor
 	case v.Everyone():
 		if shown {
 			v.lookAround(v.focus(e))
@@ -27,6 +29,14 @@ func (v *view) notice(e game.Event, shown bool) {
 	case v.appears(e):
 		v.stage.People = append(slices.Clone(v.stage.People), e.Actor)
 	}
+}
+
+// leave takes whoever has walked away off the stage, unless they've come back.
+func (v *view) leave() {
+	if v.leaving != "" && v.placeOf(v.leaving) != v.stage.Place {
+		v.stage.People = v.stageWithout([]string{v.leaving})
+	}
+	v.leaving = ""
 }
 
 // sight is who an event shows to be there, among people outside the party and
@@ -152,6 +162,9 @@ func (v *view) keepPlace() {
 	v.stage.Here, v.stage.Known = sight.Open, sight.Known[v.As]
 	if v.state.Has(v.As, game.Blinded) {
 		v.stage.Here = ""
+	}
+	if !v.Everyone() {
+		v.stage.Ways, v.stage.Earshot = sight.Ways, len(sight.Earshot) > 0
 	}
 }
 
