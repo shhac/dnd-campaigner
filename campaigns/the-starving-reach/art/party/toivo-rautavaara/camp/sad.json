@@ -1,0 +1,27 @@
+{
+  "who": "toivo-rautavaara",
+  "look": "camp",
+  "for": "for a night in the tent",
+  "mood": "sad",
+  "stance": "Head bowed, eyes lowered to the shield's rim, mouth slack at the corners; his right hand lies flat and forgotten on the shield, his square shoulders sunk.",
+  "shows": {
+    "kind": "human man",
+    "age": "mid-thirties",
+    "build": "broad, solid, upright",
+    "hair": "dark blond, cropped close, with a short beard",
+    "skin": "fair, wind-reddened",
+    "clothes": "a thick cobalt cable-knit jumper with a mended shoulder, and wool trousers",
+    "marks": "an iron sun disc at the throat"
+  },
+  "head": {
+    "x": 0.554,
+    "top": 0.058
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/toivo-rautavaara/appearance.md",
+    "sha256": "5527bf1010315e52409c73100f6cd2267e6474f0f0eaa21d6479b110000b945a"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "tamar-dzvelishvili",
+  "look": "camp",
+  "for": "for a night in the tent",
+  "mood": "surprised",
+  "stance": "Ears shot upright, eyes wide open for once, chin tucked back, lips parted; her hand has slid up the staff and the shield has lifted a little by reflex.",
+  "shows": {
+    "kind": "firbolg woman",
+    "age": "looks in her late thirties",
+    "build": "very tall, statuesque, strong",
+    "hair": "her long hair loose and combed over one shoulder",
+    "skin": "dove grey",
+    "clothes": "a shepherd's huge shaggy felt cloak over a red-orange wool tunic",
+    "marks": "long drooping ears"
+  },
+  "head": {
+    "x": 0.432,
+    "top": 0.04
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/tamar-dzvelishvili/appearance.md",
+    "sha256": "2dca662469b86ec9470a86673904bcf1201cb684f8c429bea02096d03f19cf64"
+  },
+  "approved": true
+}
