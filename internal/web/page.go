@@ -61,6 +61,13 @@ func (p *page) around() []string {
 	return p.view.around()
 }
 
+// level is how many times whoever it looks through has gone up one.
+func (p *page) level() int {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return len(p.view.learnt.Grown[p.view.As])
+}
+
 // past is how much of the prologue this page has been told of, and whether the
 // story itself has begun.
 func (p *page) past() (game.Past, bool) {

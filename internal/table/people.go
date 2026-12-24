@@ -223,8 +223,8 @@ func (p person) Turn(ctx context.Context, _ string) (string, error) {
 	p.table.mu.Lock()
 	now := p.table.turn
 	p.table.mu.Unlock()
-	p.table.Asking(p.id, now.closing)
-	defer p.table.Asking("", false)
+	p.table.Asking(p.id, now.only())
+	defer p.table.Asking("", "")
 	select {
 	case <-ctx.Done():
 		return "", ctx.Err()
@@ -234,3 +234,14 @@ func (p person) Turn(ctx context.Context, _ string) (string, error) {
 }
 
 func (person) Close() {}
+
+// only is what a turn is for, if it isn't one like any other.
+func (n *turn) only() game.Kind {
+	switch {
+	case n.growing:
+		return game.Offered
+	case n.closing:
+		return game.Journal
+	}
+	return ""
+}

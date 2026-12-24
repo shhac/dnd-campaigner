@@ -26,6 +26,8 @@ const (
 type passage struct {
 	text string
 	to   []string
+	// after is whether it's told once the session is over.
+	after bool
 }
 
 // inOrder has the GM's tools used one at a time, in the order it asked. Reading
@@ -60,7 +62,7 @@ func (t *Table) vet(ctx context.Context, all []passage) error {
 	}
 	t.mu.Lock()
 	now := t.turn
-	open := now != nil && now.who == game.GM && !now.over && !now.closing && len(now.handed) == 0 && now.vetted < maxVetted
+	open := now != nil && now.who == game.GM && !now.over && now.closing == slices.ContainsFunc(all, func(p passage) bool { return p.after }) && len(now.handed) == 0 && now.vetted < maxVetted
 	t.mu.Unlock()
 	if !open {
 		return nil
@@ -139,14 +141,14 @@ func (t *Table) fullest(ids []string) []string {
 
 func (t *Table) narrated(a narrateArgs) []passage {
 	to, _ := t.audience(a.To)
-	return []passage{{a.Text, to}}
+	return []passage{{text: a.Text, to: to}}
 }
 
 func (t *Table) asked(a handOverArgs) []passage {
 	var all []passage
 	for _, next := range a.Turns {
 		to, _ := t.party([]string{next.Who})
-		all = append(all, passage{next.Prompt, to})
+		all = append(all, passage{text: next.Prompt, to: to})
 	}
 	return all
 }
@@ -156,7 +158,7 @@ func (t *Table) presented(a introduceArgs) []passage {
 	if err != nil {
 		return nil
 	}
-	return []passage{{introduction(game.Event{Text: a.Known, Here: a.Here, Seems: a.Seems}), t.introducedTo(who[0], a.To)}}
+	return []passage{{text: introduction(game.Event{Text: a.Known, Here: a.Here, Seems: a.Seems}), to: t.introducedTo(who[0], a.To)}}
 }
 
 func (t *Table) aimed(a aimArgs) []passage {
@@ -164,7 +166,7 @@ func (t *Table) aimed(a aimArgs) []passage {
 	if len(a.Who) > 0 {
 		to, _ = t.party(a.Who)
 	}
-	return []passage{{a.What, to}}
+	return []passage{{text: a.What, to: to}}
 }
 
 func (t *Table) cued(a cueArgs) []passage {
@@ -172,5 +174,5 @@ func (t *Table) cued(a cueArgs) []passage {
 	if !ok {
 		return nil
 	}
-	return []passage{{a.Prompt, []string{id}}}
+	return []passage{{text: a.Prompt, to: []string{id}}}
 }

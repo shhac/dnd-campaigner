@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"slices"
 
+	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 )
 
@@ -27,18 +28,18 @@ type Seats interface {
 
 // taking is who takes part, by the log's names.
 type taking struct {
-	seats   Seats
-	sat     []string
-	asked   string // whose turn is waiting for a person
-	journal bool   // all that turn is for
+	seats Seats
+	sat   []string
+	asked string    // whose turn is waiting for a person
+	only  game.Kind // all that turn is for, if it isn't one like any other
 }
 
 // Seat lets people reading the page take part from now on.
 func (s *Server) Seat(t Seats) { s.pace.change(func() { s.pace.seats = t }) }
 
 // Asking says whose turn is waiting for a person, or nobody's.
-func (s *Server) Asking(who string, journal bool) {
-	s.pace.change(func() { s.pace.asked, s.pace.journal = who, journal })
+func (s *Server) Asking(who string, only game.Kind) {
+	s.pace.change(func() { s.pace.asked, s.pace.only = who, only })
 }
 
 type beginRequest struct {

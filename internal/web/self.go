@@ -34,11 +34,13 @@ type sheet struct {
 }
 
 func (s *Server) selfOf(id string) *self {
-	c, ok := s.Campaign.Character(id)
+	now := game.Replay(s.Events())
+	grown := s.Campaign.Grown(now)
+	c, ok := grown.Character(id)
 	if !ok {
 		return nil
 	}
-	mine, past := &self{}, game.Replay(s.Events()).Past
+	mine, past := &self{}, now.Past
 	for _, name := range c.Sheet.Everything() {
 		attack := slices.ContainsFunc(c.Sheet.Attacks, func(a campaign.Attack) bool { return strings.EqualFold(a.Name, name) })
 		if attack && past == game.Telling {
@@ -55,7 +57,7 @@ func (s *Server) selfOf(id string) *self {
 			mine.Outfits = append(mine.Outfits, outfit(o))
 		}
 	}
-	docs := s.Campaign.ForPlayer(id, past)
+	docs := grown.ForPlayer(id, past)
 	slices.Reverse(docs) // who they are matters before what everyone knows
 	for _, d := range docs {
 		if strings.HasSuffix(d.Path, "/sheet.md") {

@@ -15,11 +15,11 @@ import (
 // takenBy has a person take every turn a table gives them, on another goroutine
 // as a page would.
 func takenBy(table *Table, id string, take func(journal bool, use call)) {
-	table.Asking = func(who string, journal bool) {
+	table.Asking = func(who string, only game.Kind) {
 		if who != id {
 			return
 		}
-		go take(journal, func(tool string, with any) string {
+		go take(only == game.Journal, func(tool string, with any) string {
 			raw, _ := json.Marshal(with)
 			answer, err := table.Use(table.life, id, tool, raw)
 			if err != nil {
@@ -237,10 +237,10 @@ func TestThePagePlaysOnlyWhoeverItLooksThrough(t *testing.T) {
 	fake := newFake(t, around("Ossara"))
 	table := ember(t, log, 1, fake)
 	asked := make(chan bool, 2)
-	table.Asking = func(who string, journal bool) {
-		page.Asking(who, journal)
+	table.Asking = func(who string, only game.Kind) {
+		page.Asking(who, only)
 		if who != "" {
-			asked <- journal
+			asked <- only == game.Journal
 		}
 	}
 	_, watching := look(t, page.URL()+"events")

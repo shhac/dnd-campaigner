@@ -1,7 +1,7 @@
 // Where somebody plays a character, or nudges one that a model is playing. The
 // table decides whether a move is allowed, and says why when it isn't.
 import { $, el } from './dom.js'
-import { settle } from './stage.js'
+import { settle, become } from './stage.js'
 import { condition } from './panels.js'
 import { post } from './post.js'
 import { now, world, caughtUp, playing, calledOn, me, member, signed } from './reading.js'
@@ -48,7 +48,12 @@ const ways = {
   },
   journal: {
     title: p => `The session is over, ${p.name}`, asks: p => `What ${p.name} wants to remember of today. Nobody else reads it.`,
-    send: () => 'Write it', done: 'Leave it', args: text => ({ text }),
+    details: () => [lesson()],
+    send: () => 'Write it', done: 'Leave it', args: text => ({ text, learnt: draft.learnt.trim() || undefined }),
+  },
+  offered: {
+    title: p => `${p.name} reaches level ${now.live.offer.all.level}`, tool: 'grow', send: () => 'Become this', done: 'You pick',
+    details: growing, args: () => ({ way: draft.grow }),
   },
   nudge: {
     title: p => `Nudge ${p.name}`, asks: p => `What should ${p.name} lean towards? They’ll do it in their own way.`, send: () => 'Nudge', icon: 'nudge',
@@ -59,7 +64,7 @@ const keys = matchMedia('(pointer:fine)')
 const moods = ['amused', 'angry', 'worried', 'sad', 'surprised', 'determined', 'hurt']
 
 // What has been written stays until it's sent, whatever happens on the page.
-const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', given: null, outfit: '', spend: false, using: {} })
+const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', given: null, outfit: '', spend: false, using: {}, learnt: '', grow: '' })
 let draft = fresh()
 let nudged = '' // whoever is being nudged, if anybody is
 let folded = false
@@ -67,7 +72,7 @@ let drawn = '' // what is on show, so that it's built only when that changes
 
 const box = $('#hand')
 const whose = () => member(nudged || now.game.as)
-const way = () => (nudged ? 'nudge' : now.live.yours === 'journal' ? 'journal' : draft.way)
+const way = () => (nudged ? 'nudge' : ways[now.live.yours] ? now.live.yours : draft.way)
 
 // hand shows whatever there is to do just now.
 export function hand() {
@@ -125,7 +130,7 @@ function build() {
     el('header', {}, el('h2', {}, title ? title(p) : `Your turn, ${p.name}`), tab ? el('span', { className: 'am' }, how()) : '', nudged ? button('drop', 'close', 'Close') : button('fold', 'fold', 'Put this away for now')),
     tab ? tabs(chosen) : '',
     asks ? el('textarea', { rows: 2, placeholder: asks(p), maxLength: 2000, value: words, enterKeyHint: keys.matches ? 'send' : 'enter', 'aria-label': asks(p) }) : '',
-    el('div', { className: 'how' }, ...(details?.(now.game.self || { checks: [], conflicts: [] }) || [])),
+    el('div', { className: 'how ' + chosen }, ...(details?.(now.game.self || { checks: [], conflicts: [] }) || [])),
     el('p', { className: 'no', role: 'alert' }),
     el('div', { className: 'go' }, worded('send', picture, send()), nudged ? '' : worded('done', 'done', done)))
 }
@@ -200,11 +205,22 @@ function choose(what, says, options, about = says) {
   return el('label', {}, says, s)
 }
 
+// lesson is short, and there needn't be one.
+const lesson = () => el('input', { name: 'learnt', maxLength: 180, value: draft.learnt, placeholder: 'What it taught you, if anything', 'aria-label': 'What it taught you, if anything' })
+
+// growing is what comes with a level whatever they choose, and then the choice.
+function growing() {
+  const { all, ways: open } = now.live.offer
+  const way = w => el('button', { className: 'way', 'data-grow': w.name, 'aria-pressed': draft.grow === w.name }, el('b', {}, w.name), ...become(w, 2))
+  return [...become(all, 3), el('h3', {}, 'And choose one:'), ...open.map(way)]
+}
+
 async function send() {
   const doing = way(), who = nudged, text = box.querySelector('textarea')
   if (text && !text.value.trim()) return text.focus()
+  if (doing === 'offered' && !draft.grow) return tell('Pick one of them first.')
   if (doing === 'say' && draft.whisper && !draft.to.length) return tell('Pick who hears it, or say it aloud.')
-  const answer = await (who ? post('seat', { who, do: 'nudge', text: text.value }) : post('move', { tool: doing, with: ways[doing].args(text?.value.trim() || '') }))
+  const answer = await (who ? post('seat', { who, do: 'nudge', text: text.value }) : post('move', { tool: ways[doing].tool || doing, with: ways[doing].args(text?.value.trim() || '') }))
   if (!answer.ok) return refused(answer.says)
   if (text) text.value = ''
   Object.assign(draft, { mood: '', hidden: false, sung: false, loud: false, spend: false, using: {}, ...reply() })
@@ -276,7 +292,8 @@ function use(name) {
   build()
 }
 
-function pressed({ dataset: { does: what, way: chosen, to, use: one, offer } }) {
+function pressed({ dataset: { does: what, way: chosen, to, use: one, offer, grow } }) {
+  if (grow) { draft.grow = grow; return build() }
   if (chosen) { draft.way = chosen; return hand() }
   if (one) return use(one)
   if (offer) { const text = box.querySelector('textarea'); text.value = offer; return text.focus() }
@@ -297,9 +314,9 @@ export function take(then) {
   $('#turn').replaceChildren(icon('raise'), 'Your turn')
   $('#turn').addEventListener('click', () => fold(false))
   box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pressed(b) })
-  box.addEventListener('change', e => { if (e.target.name) draft[e.target.name] = e.target.value })
+  box.addEventListener('input', e => { if (e.target.name) draft[e.target.name] = e.target.value })
   box.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && keys.matches && !e.shiftKey && e.target.matches('textarea') && !e.isComposing) { e.preventDefault(); send() }
+    if (e.key === 'Enter' && keys.matches && !e.shiftKey && e.target.matches('textarea,input') && !e.isComposing) { e.preventDefault(); send() }
   })
   new ResizeObserver(stand).observe(box)
   // A phone's keyboard covers the page and doesn't shrink it.

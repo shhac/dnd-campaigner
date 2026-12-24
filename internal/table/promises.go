@@ -44,6 +44,7 @@ type (
 	}
 	journalArgs struct {
 		Text      string       `json:"text"`
+		Learnt    string       `json:"learnt"`
 		Wondering []wonderArgs `json:"wondering"`
 	}
 	wonderArgs struct {

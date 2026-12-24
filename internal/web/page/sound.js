@@ -116,6 +116,7 @@ const sounds = {
     breath(c, out, at + .15, { from: 4800, to: 1600, narrow: .7, last: .22, rise: .03, level: .22 })
   },
   beat: (c, out, at) => chord(c, out, at, [147, 220, 294], .04, { last: 1.9, rise: .02, level: .12 }),
+  milestone: (c, out, at) => chord(c, out, at, [262, 330, 392, 523, 659], .1, { shape: 'triangle', last: 1.1, rise: .01, level: .14 }),
   session: (c, out, at) => chord(c, out, at, [196, 294, 392, 494], .13, { shape: 'triangle', last: 1.3, rise: .02, level: .13 }),
 }
 export const names = Object.keys(sounds)

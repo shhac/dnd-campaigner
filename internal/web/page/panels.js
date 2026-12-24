@@ -79,6 +79,7 @@ function message() {
   if (playing() && me()?.down) return 'You’re out cold. The table rolls to see whether you hold on.'
   if (!lines.length) return 'The table is being set'
   const left = unread()
+  if (live.yours === 'offered' && !now.acting) return 'You’ve gone up a level. Read on to choose how.'
   if (live.yours && !now.acting) return `Your turn is next, ${left > 0 ? `after ${left} more to read` : 'once you’ve read this'}.`
   if (now.notice) return now.notice
   if (who === 'gm' && lines.at(-1).kind === 'attempt') return 'The Game Master is deciding how that goes'
@@ -169,6 +170,8 @@ function numbers(n) {
     n.counts?.length ? el('h3', {}, 'What’s left') : '',
     el('ul', {}, ...(n.counts || []).map(c => el('li', {}, el('span', {}, c.name), el('b', {}, c.of ? `${c.now} of ${c.of}` : c.now)))),
     ...belongings(n),
+    n.learnt?.length ? el('h3', {}, 'What you’ve learnt') : '',
+    ...(n.learnt || []).toReversed().map(says => el('p', {}, says)),
     skills.length ? el('h3', {}, 'Good at') : '',
     el('ul', {}, ...skills.map(([k, v]) => el('li', {}, el('span', {}, k), el('b', {}, signed(v))))),
   ]

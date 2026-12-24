@@ -5,6 +5,7 @@ import (
 	"errors"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/shhac/dnd-campaigner/internal/game"
@@ -39,8 +40,11 @@ func TestASessionEndsWithWhatEachPersonsChoicesChanged(t *testing.T) {
 		t.Fatalf("a session that couldn't be looked back on has %d pages", n)
 	}
 	var asked []string
+	var mu sync.Mutex // everybody's is looked back on at once
 	play(t, table(func(ctx context.Context, s recap.Session) ([]recap.Change, error) {
+		mu.Lock()
 		asked = append(asked, s.For)
+		mu.Unlock()
 		return echo(ctx, s)
 	}))
 	// Ossara is the only one who did anything, and whoever is watching saw it.
@@ -87,7 +91,7 @@ func TestAPersonWritesTheirJournalWithWhatTheyChangedInFrontOfThem(t *testing.T)
 			order = append(order, strings.TrimSpace(string(e.Kind)+" "+e.Actor))
 		}
 	}
-	if got := strings.Join(order, ", "); got != "journal drakkenne, journal lasinne, journal verdakho, note gm, changed, changed, journal ossara" {
+	if got := strings.Join(order, ", "); got != "note gm, journal drakkenne, journal lasinne, journal verdakho, changed, changed, journal ossara" {
 		t.Error(got)
 	}
 }

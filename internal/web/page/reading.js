@@ -18,6 +18,8 @@ export const now = {
 const kinds = {
   recap: { room: 300, boxed: true },
   changed: { boxed: true },
+  milestone: { room: 300, boxed: true },
+  grew: { boxed: true, plate: true },
   narration: { room: 300, boxed: true },
   prompt: { room: 300, boxed: true },
   enter: { room: 300, boxed: true },
@@ -46,7 +48,7 @@ const kinds = {
 }
 export const kind = l => kinds[l.kind] || {}
 // A plate is a caption with nobody's words on it.
-export const isPlate = l => !!kind(l).plate && !l.text?.length
+export const isPlate = l => !!kind(l).plate && !l.text?.length && !l.grown
 
 export const shown = () => Math.min(now.at, now.lines.length - 1)
 export const current = () => now.lines[shown()]
@@ -141,6 +143,7 @@ export const signed = n => (n < 0 ? '−' + -n : '+' + n)
 
 const plain = l => (l.text || []).map(s => s.t).join('')
 const changes = l => pairs(l).flatMap(c => [...c.did, ...c.after]).map(s => s.t).join(' ')
+const rises = l => { const { changes: all, gains } = l.grown ? risen(l) : { changes: [], gains: [] }; return [...all.map(c => `${c.what} ${c.to}`), ...gains.map(g => `${g.name} ${g.text}`)].join(' ') }
 const sentences = new Intl.Segmenter('en', { granularity: 'sentence' })
 
 // cut is where to break a sentence that is too long: after a comma if there is
@@ -184,6 +187,7 @@ const small = matchMedia('(max-width:860px),(max-height:500px)')
 const phone = matchMedia('(max-width:480px)')
 export function parts(l) {
   if (l.changes) return small.matches ? l.changes.map(() => 0) : [0]
+  if (l.grown) return small.matches && l.grown.gains?.length ? [0, 0] : [0]
   const { room = Infinity, boxed, page } = kind(l)
   if (!small.matches || room === Infinity) return breaks(plain(l), room, room * 1.7)
   const size = page ? 230 : !boxed ? 115 : phone.matches ? 195 : 220
@@ -192,6 +196,12 @@ export function parts(l) {
 // pairs is which of the choices looked back on are being shown: a small screen has
 // room for one at a time.
 export const pairs = l => (small.matches ? (l.changes || []).slice(now.part, now.part + 1) : l.changes || [])
+// risen is what of a level is being shown: on a small screen the numbers come
+// first, and then what they can do now.
+export function risen({ grown: { changes, gains = [] } }) {
+  if (!small.matches || !gains.length) return { changes, gains }
+  return now.part ? { changes: [], gains } : { changes, gains: [] }
+}
 // range is which letters of a line are being shown, without the gap between
 // paragraphs when one part ends where the next begins.
 export function range(l) {
@@ -202,7 +212,7 @@ export const lastPart = l => parts(l).length - 1
 // unread is how many more times they'll press on before they have seen it all.
 export const unread = () => now.lines.slice(shown()).reduce((n, l) => n + parts(l).length, -1 - now.part)
 export const answered = l => (now.part === 0 && l.answers) || null
-export const wordsShown = l => (changes(l) + plain(l).slice(...range(l)) + ' ' + (introduced(l) || answered(l)?.text || '')).trim().split(/\s+/).length
+export const wordsShown = l => (changes(l) + rises(l) + plain(l).slice(...range(l)) + ' ' + (introduced(l) || answered(l)?.text || '')).trim().split(/\s+/).length
 
 // Every word of a song rises and falls, one after another.
 const sway = text => text.split(/(\s+)/).filter(Boolean).map(w => (w.trim() ? el('span', { className: 'sway' }, w) : w))

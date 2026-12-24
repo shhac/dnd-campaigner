@@ -40,6 +40,11 @@ func (v *view) word(e game.Event, line *Line) {
 		for _, c := range e.Changes {
 			line.Changes = append(line.Changes, Change{N: v.lineOf(c.Choice), Did: v.spans(c.Did), Later: v.lineOf(c.Later), After: v.spans(c.After)})
 		}
+	case game.Reached:
+		line.caption("Everyone goes up a level", "")
+		line.Text = v.spans(e.Text)
+	case game.Grew:
+		line.caption(v.name(e.Actor), fmt.Sprintf("reaches level %d", e.Growth.Level))
 	case game.Time:
 		line.caption(v.later(e), v.campaign.Time.Say(e.Clock))
 	case game.Hand:

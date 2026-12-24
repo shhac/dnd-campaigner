@@ -37,10 +37,14 @@ type live struct {
 	Past game.Past `json:"past"`
 	// Begun is whether the story has opened, when how things stood can be told.
 	Begun bool `json:"begun"`
+	// Level goes up with whoever this page looks through, and their own pages with it.
+	Level int `json:"level,omitempty"`
 	// Played are the characters that people are playing, and Yours is what the
-	// one this page looks through has to do now: a turn, or their journal.
+	// one this page looks through has to do now: a turn, their journal, or
+	// choosing how they've grown, from what's in Offer.
 	Played []string `json:"played,omitempty"`
 	Yours  string   `json:"yours,omitempty"`
+	Offer  *Offer   `json:"offer,omitempty"`
 }
 
 func newPace(already int) *pace {

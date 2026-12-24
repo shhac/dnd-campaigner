@@ -13,6 +13,7 @@ import (
 type turn struct {
 	who     string
 	closing bool // the session is over: only private records are open
+	growing bool // and this one is for choosing how they've grown
 	ending  bool // the last words of a prologue, which nobody answers
 
 	acted     bool

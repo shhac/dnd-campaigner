@@ -134,6 +134,16 @@ func (s *Screen) Event(e game.Event) {
 				s.block(s.paint(bold, "What came of it"), "", c.Did+" "+c.After)
 			}
 		}
+	case game.Reached:
+		s.block(s.paint(bold, "Everyone goes up a level"), "", e.Text)
+	case game.Grew:
+		var gains []string
+		if s.Means(e.Actor) {
+			for _, g := range e.Growth.Gains {
+				gains = append(gains, g.Name+": "+g.Text)
+			}
+		}
+		s.block(s.people([]string{e.Actor})+s.paint(dim, fmt.Sprintf(" · reaches level %d", e.Growth.Level)), "", strings.Join(gains, "\n"))
 	case game.Narration:
 		s.block(s.route(e, ""), "", e.Text)
 	case game.Speech:

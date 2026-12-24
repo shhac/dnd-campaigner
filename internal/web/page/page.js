@@ -227,9 +227,9 @@ function open(as, secrets) {
     if (again.some(({ n }) => n === current()?.n)) render()
   })
   opened.addEventListener('live', e => {
-    const { paused, past, begun, open: seats } = now.live
+    const { paused, past, begun, level, open: seats } = now.live
     now.live = JSON.parse(e.data)
-    if (opened === source && (past !== now.live.past || begun !== now.live.begun)) return open(now.game.as, now.game.private) // their own pages say more now
+    if (opened === source && (past !== now.live.past || begun !== now.live.begun || level !== now.live.level)) return open(now.game.as, now.game.private) // their own pages say more now
     if (seats !== now.live.open) controls()
     if (paused !== now.live.paused) return carryOn()
     where()

@@ -100,6 +100,9 @@ const (
 	Rest       Kind = "rest"       // people had a rest
 	Recap      Kind = "recap"      // one of the party, or whoever is watching, was reminded of the last session
 	Changed    Kind = "changed"    // what some choices in this session changed, for one of the party or whoever is watching
+	Reached    Kind = "milestone"  // what the party came through, for which they all go up a level
+	Offered    Kind = "offered"    // what somebody could become, for whoever plays them
+	Grew       Kind = "grew"       // what they became, and why in their own words
 	Tick       Kind = "tick"       // one of the actor's turns has gone, for conditions that are counted
 )
 
@@ -134,6 +137,9 @@ type Event struct {
 	Name      string       `json:"name,omitempty"`    // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
 	Settle    int          `json:"settle,omitempty"`  // for a ruling: the attempt it answers. For a promise: where it was said. For what came of one: the promise
 	Changes   []Change     `json:"changes,omitempty"`
+	Growth    *Growth      `json:"growth,omitempty"`
+	Choices   []Way        `json:"choices,omitempty"`
+	Lesson    string       `json:"lesson,omitempty"`
 	Outcome   string       `json:"outcome,omitempty"`   // for what came of a promise
 	Seems     string       `json:"seems,omitempty"`     // for an introduction: how they seem towards whoever is told
 	Wondering []Question   `json:"wondering,omitempty"` // for a journal

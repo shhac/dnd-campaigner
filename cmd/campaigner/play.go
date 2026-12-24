@@ -21,6 +21,7 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/screen"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 	"github.com/shhac/dnd-campaigner/internal/table"
+	"github.com/shhac/dnd-campaigner/internal/tutor"
 	"github.com/shhac/dnd-campaigner/internal/web"
 )
 
@@ -273,6 +274,7 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 		config.Overhear = overhear.Reader{Opener: config.Opener, Model: *who.reader}.Read
 		writer := recap.Writer{Opener: config.Opener, Model: *who.reader}
 		config.Recap, config.Weigh = writer.Write, writer.Changes
+		config.Tutor = tutor.Tutor{Opener: config.Opener, Model: *who.reader}.Ways
 	}
 	if c.view.inBrowser() {
 		return stopped(c.inBrowser(cmd, config, hand, who.names), g)

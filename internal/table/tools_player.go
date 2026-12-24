@@ -91,13 +91,21 @@ func (t *Table) playerTools(id string) []seat.Tool {
 			})),
 		t.keepTool(id),
 		seat.NewTool("journal", "Write in your private journal. Nobody else ever reads it, the Game Master included.",
-			seat.Object(seat.Text("text", "What you want to remember."), wonderingField()),
-			during(t, id, recording, func(_ *turn, a journalArgs) (string, error) {
+			seat.Object(seat.Text("text", "What you want to remember."), lessonField(), wonderingField()),
+			during(t, id, recording, func(now *turn, a journalArgs) (string, error) {
+				if now.growing {
+					return "", seat.Refuse("You've written that already. Choose with grow.")
+				}
 				if err := needs(a.Text); err != nil {
 					return "", err
 				}
-				return t.record(game.Event{Kind: game.Journal, Actor: id, Text: a.Text, Wondering: t.wonders(id, a.Wondering), SeenBy: []string{id}}, "Written.")
+				lesson := strings.TrimSpace(a.Learnt)
+				if len([]rune(lesson)) > maxLesson {
+					return "", seat.Refuse("Say what you've learnt in one sentence.")
+				}
+				return t.record(game.Event{Kind: game.Journal, Actor: id, Text: a.Text, Lesson: lesson, Wondering: t.wonders(id, a.Wondering), SeenBy: []string{id}}, "Written.")
 			})),
+		t.growTool(id),
 		t.passTool(id),
 	)
 }

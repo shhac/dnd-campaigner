@@ -162,6 +162,7 @@ func (v *view) person(k known) Person {
 		p.Numbers = numbers(c, v.state, v.Secrets())
 		if v.Secrets() {
 			p.Numbers.Money, p.Numbers.Things, p.Numbers.Gone = v.campaign.Money.Wealth(c.Purse(v.learnt)), v.learnt.Things[k.id], v.learnt.Parting[k.id]
+			p.Numbers.Learnt = v.learnt.Lessons[k.id]
 		}
 	}
 	return p

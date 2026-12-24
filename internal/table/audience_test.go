@@ -1,6 +1,7 @@
 package table
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -178,6 +179,14 @@ func whispered(company, me string) string {
 
 const everyoneHere = "GVDLOC"
 
+// marked teaches everybody something that only they and the GM may know of, in one
+// of two ways that only they are told.
+func marked(_ context.Context, c campaign.Character, next game.Growth) ([]game.Way, error) {
+	me := initial(c.Name)
+	next = c.With(next, game.Growth{Gains: []game.Gain{{Name: "<<gain-" + me + "=G" + me + ">>", Text: "It helps."}}})
+	return []game.Way{{Name: "<<other-" + me + "=" + me + ">>", Growth: next}, {Name: "<<way-" + me + "=" + me + ">>", Growth: next}}, nil
+}
+
 // plantedGame plays two sessions in which everything anyone does carries a marker
 // saying who may know of it.
 func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
@@ -188,14 +197,19 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 	var table *Table
 	fake.play = func(who string, turn int, told string, use call) error {
 		say := func(label, to string) string { return fmt.Sprintf("<<%s%d=%s>>", label, turn, to) }
+		if strings.Contains(told, "You're going up to level") {
+			use("grow", m{"way": "<<way-" + initial(who) + "=" + initial(who) + ">>", "why": say("grew-why", initial(who))})
+			return nil
+		}
 		if strings.Contains(told, "The session is over") {
 			if who == game.GM {
 				use("narrate", m{"text": say("late", ""), "to": all})
+				use("milestone", m{"came_through": "You came through <<milestone=GVDLOT>>."})
 				use("note", m{"text": say("note", "G")})
 				return nil
 			}
 			use("say", m{"text": say("late", "")})
-			use("journal", m{"text": say("journal", initial(who)), "wondering": []m{{"about": "Lasinne", "what": say("wonder", initial(who))}, {"about": "Ossara", "what": say("wonder", initial(who))}}})
+			use("journal", m{"text": say("journal", initial(who)), "learnt": say("learnt", initial(who)), "wondering": []m{{"about": "Lasinne", "what": say("wonder", initial(who))}, {"about": "Ossara", "what": say("wonder", initial(who))}}})
 			return nil
 		}
 		if who == "Currodze" || who == "Mardvex" {
@@ -343,9 +357,9 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 	for i, c := range design.Party {
 		switch c.ID {
 		case "ossara":
-			design.Party[i].Sheet.Counts = []campaign.Counted{{Name: "<<power=GO>>", Of: 9}}
+			design.Party[i].Sheet.Counts = append(c.Sheet.Counts, campaign.Counted{Name: "<<power=GO>>", Of: 9})
 		case "drakkenne":
-			design.Party[i].Sheet.Counts = []campaign.Counted{{Name: "<<fury=GD>>", Rises: true}}
+			design.Party[i].Sheet.Counts = append(c.Sheet.Counts, campaign.Counted{Name: "<<fury=GD>>", Rises: true})
 		}
 	}
 	gallery, err := art.Load(dir)
@@ -354,7 +368,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 	}
 	for range 2 { // the second session starts from the log alone
 		table = New(Config{Campaign: design, Gallery: gallery, Log: log, Opener: fake, Roll: dice.Fair, TurnLimit: time.Minute,
-			Settings: game.Settings{Beats: 2, Act: 1}, Recap: parrot, Weigh: echo})
+			Settings: game.Settings{Beats: 2, Act: 1}, Recap: parrot, Weigh: echo, Tutor: marked})
 		play(t, table)
 	}
 	return web.Config{Campaign: design, Gallery: gallery, Theme: theme(t), Events: log.Events}, fake
@@ -403,6 +417,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Ossara O-kept1=GO", "gm O-what1=GO", "Ossara O-above1=GO", "Ossara power=GO", "gm power=GO", "Drakkenne fury=GD",
 		"Drakkenne due=GD", "gm due-gm=G", "Ossara due-below=GDLOC",
 		"Drakkenne trinket=GD", "Drakkenne trinket-notes=GD", "Lasinne jewel=GDLOC", "Ossara jewel-notes=GO", "Drakkenne theft=GD",
+		"Ossara way-O=O", "Ossara other-O=O", "Ossara gain-O=GO", "Tsveri way-T=T", "Ossara learnt8=O",
 		"Ossara garb-open=" + everyone, "Verdakho garb-secret=GVTM", "Mardvex garb-secret=GVTM",
 	} {
 		if !seen[want] {

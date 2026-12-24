@@ -94,6 +94,10 @@ It remembers promises as well, in the words they were made in, and reminds every
 
 As a session ends, before you write in your journal, a page called **What you changed** looks back at up to three things you chose and what came of each. It's put together from only what your character saw, it says nothing of what might have been, and there's no page if nothing came of anything. The arrows go back to where it happened, and the page stays in the open book. If you're watching, it's about the whole party.
 
+Characters grow. When the party has come through something that will stay with them, well or badly, the Game Master can say so as a session ends, and everybody goes up a level. That's once every other session at most, and it isn't for keeping score: nobody counts kills or points. The program works out the numbers, a model that knows the rules says what each class gets, and where there's a choice you pick from two or three ways, on your own page, with what each would change. Everyone else picks for themselves, by what they've been through. The new sheet is there from then on.
+
+What they learn comes from their journals. With each one they can put down one thing that the day taught them, right or wrong. They're reminded of it as they play, and yours are on your character sheet.
+
 The table keeps the time of day too. The hour is beside the name of the place, and touching it shows what you're trying to do, what the place is like and what you know to be coming, and by when. Scenes, journeys and rests move the clock on, the Game Master is told when something falls due, and nobody can sleep a night through twice in one day. Before a long time goes by, the Game Master is made to ask you what you do, unless you've only just had a turn.
 
 It keeps what each place is like as well. Nobody has a turn somewhere until the Game Master has described it, and everyone there is told the same, whoever comes later included, along with who's with them and where they could walk to. What only some of them know about a place, such as a loose board, is told to them alone.
@@ -166,7 +170,7 @@ Give these to `play` or `continue`. All but `--web` and `--reveal` are saved wit
 | `--act 2` | lets the Game Master read the campaign's secrets up to that act. Starts at 1, and only you can raise it |
 | `--gm`, `--players`, `--npcs` | which model plays the Game Master, the party, and everyone else. `claude:opus`, `claude:opus` and `claude:sonnet` unless you say |
 | `--names` | in the browser, which model tells people from places when somebody says a name that the campaign doesn't explain. `claude:haiku` unless you say; `none` turns it off. It is given only the words the name was said in, and play never waits for it |
-| `--reader` | which model reads what the Game Master is about to tell people, for things they couldn't know, and writes what each session opens with and what it says you changed. `claude:sonnet` unless you say; `none` turns both off. It adds a few seconds to some of the Game Master's turns |
+| `--reader` | which model reads what the Game Master is about to tell people, for things they couldn't know, writes what each session opens with and what it says you changed, and says what each class gets with a new level. `claude:sonnet` unless you say. With `none` there's none of that, and a new level brings only what the rules give everybody. It adds a few seconds to some of the Game Master's turns |
 | `--model Lasinne=claude:sonnet` | a different model for one person, in the party or with a page in `cast/`. Repeat it for more |
 | `--reveal` | also shows journals, private rolls and choices, and the Game Master's notes. In the browser, it starts with everybody's secrets on. **Spoilers** |
 

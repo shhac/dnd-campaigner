@@ -2,6 +2,7 @@ package web
 
 import (
 	"github.com/shhac/dnd-campaigner/internal/art"
+	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
@@ -36,6 +37,8 @@ type Line struct {
 	Skill string `json:"skill,omitempty"`
 	// Changes are what came of some choices.
 	Changes []Change `json:"changes,omitempty"`
+	// Grown is what somebody has become.
+	Grown *Grown `json:"grown,omitempty"`
 	// Stage is who can be seen and where, when that has changed.
 	Stage *Stage `json:"stage,omitempty"`
 	// Met are people to draw from now on, or who are now called something else.
@@ -53,6 +56,20 @@ type Change struct {
 	Did   []Span `json:"did"`
 	Later int    `json:"later,omitempty"`
 	After []Span `json:"after"`
+}
+
+// Grown is what going up a level changed.
+type Grown struct {
+	Level   int                   `json:"level"`
+	Name    string                `json:"name,omitempty"` // what they chose, if there was a choice
+	Changes []campaign.Difference `json:"changes"`
+	Gains   []game.Gain           `json:"gains,omitempty"`
+}
+
+// Offer is what somebody could become. All is what comes with any of the ways.
+type Offer struct {
+	All  Grown   `json:"all"`
+	Ways []Grown `json:"ways"`
 }
 
 // Answered is the part of what somebody said that a line replies to.
@@ -177,6 +194,8 @@ type Numbers struct {
 	Money  string       `json:"money,omitempty"`
 	Things []game.Thing `json:"things,omitempty"`
 	Gone   []string     `json:"gone,omitempty"`
+	// Learnt is what they have taken to heart, the latest last.
+	Learnt []string `json:"learnt,omitempty"`
 }
 
 // Count is how much somebody has of something. Of is nothing for what builds up,

@@ -85,12 +85,7 @@ func (w Writer) Write(ctx context.Context, s Story) ([]Page, error) {
 // hand asks a model for something that it hands in with a tool, and is content
 // once it has.
 func (w Writer) hand(ctx context.Context, task string, tool seat.Tool, told string, handed func() bool) error {
-	open, err := w.Opener.Open(ctx, seat.Spec{Model: w.Model, Instructions: task, Context: func() (string, error) { return "", nil }, Tools: []seat.Tool{tool}})
-	if err != nil {
-		return err
-	}
-	defer open.Close()
-	_, err = open.Turn(ctx, told)
+	err := seat.Once(ctx, w.Opener, w.Model, task, told, tool)
 	switch {
 	case handed():
 		return nil

@@ -57,6 +57,9 @@ type Config struct {
 	// Weigh finds what somebody's choices changed, as a session ends. Without it,
 	// nobody is told.
 	Weigh func(context.Context, recap.Session) ([]recap.Change, error)
+	// Tutor says what somebody could become as they go up a level. Without it, they
+	// have only what the rules give everybody.
+	Tutor func(context.Context, campaign.Character, game.Growth) ([]game.Way, error)
 	// TurnLimit is how long one turn may take.
 	TurnLimit time.Duration
 	// Status is told what the table is doing, for the owner to watch.
@@ -67,8 +70,9 @@ type Config struct {
 	// Hold is asked before each turn, and returns when play may go on.
 	Hold func(context.Context) error
 	// Asking is told when it is up to a person what a character does, and nobody
-	// once they have done it. Journal is whether only that is left to write.
-	Asking func(who string, journal bool)
+	// once they have done it. What is the only thing they can do, if it isn't a
+	// turn like any other: write their journal, or choose how they've grown.
+	Asking func(who string, what game.Kind)
 }
 
 // Table is one session under way.
@@ -123,7 +127,10 @@ func New(c Config) *Table {
 		c.Hold = func(context.Context) error { return nil }
 	}
 	if c.Asking == nil {
-		c.Asking = func(string, bool) {}
+		c.Asking = func(string, game.Kind) {}
+	}
+	if c.Log != nil { // there is none when seats are only being checked
+		c.Campaign = c.Campaign.Grown(game.Replay(c.Log.Events()))
 	}
 	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, silent: map[string]int{}, questions: map[string]handOverTurn{}, spokenTo: map[string]string{}, unseen: map[string]stealth{}, portraits: newPortraits(), backdrops: newBackdrops(), played: newPlayed()}
 }
@@ -283,13 +290,18 @@ func (t *Table) written() []string {
 	return nil
 }
 
-// end lets everyone write their private record, then closes the session. People
-// write theirs last, once they can see what their choices changed.
+// end lets everyone write their private record, then closes the session. The GM
+// goes first, in case the party has come through something. People write theirs
+// last, once they can see what their choices changed.
 func (t *Table) end(ctx context.Context) error {
 	present := t.state().Present()
 	pages, still := t.weigh(ctx), except(present, t.written())
 	people := t.sitting(still)
-	for _, id := range append(except(still, people), game.GM) {
+	if err := t.closes(ctx, game.GM); err != nil {
+		return err
+	}
+	offers := t.teach(ctx)
+	for _, id := range except(still, people) {
 		if err := t.closes(ctx, id); err != nil {
 			return err
 		}
@@ -302,6 +314,9 @@ func (t *Table) end(ctx context.Context) error {
 			return err
 		}
 	}
+	if err := t.grow(ctx, <-offers); err != nil {
+		return err
+	}
 	_, err := t.write(game.Event{Kind: game.Session, Closed: true, SeenBy: withGM(present)})
 	return err
 }
@@ -310,7 +325,7 @@ func (t *Table) end(ctx context.Context) error {
 func (t *Table) closes(ctx context.Context, id string) error {
 	asks, reminder := journalPrompt, "Write it with journal."
 	if id == game.GM {
-		asks, reminder = notePrompt, "Write it with note."
+		asks, reminder = notePrompt+t.onMilestones(), "Write it with note."
 	}
 	_, err := t.next(ctx, &turn{who: id, closing: true}, asks, reminder)
 	return err

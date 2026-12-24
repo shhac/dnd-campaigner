@@ -1,7 +1,7 @@
 // The people, and what they say and do.
 import { $, el, draw } from './dom.js'
 import { icon } from './icons.js'
-import { now, world, current, colour, moodOf, kind, isPlate, pairs, parts, range, words, route, thinker, answered, introduced } from './reading.js'
+import { now, world, current, colour, moodOf, kind, isPlate, pairs, risen, parts, range, words, route, thinker, answered, introduced } from './reading.js'
 
 // Whoever has no picture is a plain shape with their initial.
 const shapes = [
@@ -120,6 +120,7 @@ const rising = () => el('div', { className: 'notes' }, ...['note', 'music', 'not
 function bubble(l) {
   if (isPlate(l)) return el('div', { className: 'body' }, caption(l), because(l))
   if (l.changes) return el('div', { className: 'body' }, ...changed(pairs(l)))
+  if (l.grown) return el('div', { className: 'body' }, ...become({ ...risen(l), name: '' }))
   const last = parts(l).length - 1, { quoted } = kind(l)
   if (l.sung) return song(l)
   const to = answered(l), who = introduced(l)
@@ -132,6 +133,19 @@ function bubble(l) {
 export function changed(all) {
   const half = (text, n, className) => el('p', { className }, el('span', {}, ...words({ text })), n ? el('button', { 'data-reread': n, 'aria-label': 'Read it again', title: 'Read it again' }, '›') : '')
   return all.map(c => el('section', { className: 'pair' }, half(c.did, c.n, 'choice'), half(c.after, c.later, 'came')))
+}
+
+// become is what somebody has turned into: the numbers that matter most, how many
+// others have gone up with them, and whatever they can do now.
+const telling = 5
+export function become({ name, changes, gains = [] }, most = telling) {
+  const few = changes.length > most + 1 ? changes.slice(0, most) : changes, rest = changes.slice(few.length)
+  const one = ({ what, from, to }) => el('li', {}, el('span', {}, what), el('b', {}, ...(from ? [el('small', {}, from), ' → '] : ['New: ']), to))
+  return [
+    few.length ? el('ul', { className: 'rises' }, ...few.map(one)) : '',
+    rest.length ? el('p', { className: 'rest' }, `${rest.length} more numbers go up with ${few.length > 1 ? 'these' : 'this'}.`) : '',
+    ...gains.map(g => el('p', { className: 'gain' }, g.name === name ? '' : el('b', {}, g.name + ' '), g.text)),
+  ].filter(Boolean)
 }
 
 // settle puts the same bubble right again when the people under it have moved.

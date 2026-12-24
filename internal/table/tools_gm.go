@@ -114,6 +114,7 @@ func (t *Table) gmTools() []seat.Tool {
 				}
 				return t.record(game.Event{Kind: game.Note, Actor: game.GM, Text: a.Text, SeenBy: []string{game.GM}}, "Noted.")
 			})),
+		t.milestoneTool(),
 		seat.NewTool("end_beat", "Close this scene. Narrate how it ends first. If the session goes on, set the next scene and hand over.",
 			seat.Object(seat.Text("summary", "What changed, in a sentence or two. Only you see this."),
 				seat.Number("took", "How many minutes the scene took, besides any you've moved on with pass_time or rest. Talk around a table is 10 or 20.")),

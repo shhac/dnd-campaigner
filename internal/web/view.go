@@ -18,7 +18,8 @@ type Viewer = game.Eyes
 // view turns a game's events into one viewer's lines, taking each event once.
 type view struct {
 	Viewer
-	campaign *campaign.Campaign
+	campaign *campaign.Campaign // with everybody as this viewer has seen them become
+	base     *campaign.Campaign // as it was written
 	look     *look
 	state    game.State
 
@@ -50,11 +51,15 @@ type view struct {
 }
 
 func newView(who Viewer, c *campaign.Campaign, l *look) *view {
-	v := &view{Viewer: who, campaign: c, look: l, state: game.Begin(), seen: map[string]bool{}, arriving: map[string]bool{}, backdrops: map[string]string{}, learnt: game.Begin(), last: map[string]Stage{}, sent: map[string]Person{}}
+	v := &view{Viewer: who, campaign: c, base: c, look: l, state: game.Begin(), seen: map[string]bool{}, arriving: map[string]bool{}, backdrops: map[string]string{}, learnt: game.Begin(), last: map[string]Stage{}, sent: map[string]Person{}}
 	v.learnNames(c.Known...)
-	mine, _ := c.Character(v.As)
-	v.learnNames(skills(mine, v.As != "")...)
+	v.learnSkills()
 	return v
+}
+
+func (v *view) learnSkills() {
+	mine, _ := v.campaign.Character(v.As)
+	v.learnNames(skills(mine, v.As != "")...)
 }
 
 // take adds the line an event makes for this viewer, if it makes one.
@@ -80,6 +85,9 @@ func (v *view) take(e game.Event) {
 	shown := v.shows(e)
 	if shown || e.Kind == game.Arrival || (e.Kind == game.Aimed && (v.Everyone() || slices.Contains(e.Who, v.As))) {
 		v.learnt.Apply(e)
+	}
+	if e.Kind == game.Grew {
+		v.grows(e, &line)
 	}
 	if shown {
 		v.meet(e)
@@ -126,7 +134,7 @@ func (v *view) begins(e game.Event) {
 // shows says whether an event this viewer knows of makes a line.
 func (v *view) shows(e game.Event) bool {
 	switch e.Kind {
-	case game.Narration, game.Speech, game.Action, game.Attempt, game.Session, game.Hurt, game.Dying, game.Rest:
+	case game.Narration, game.Speech, game.Action, game.Attempt, game.Session, game.Hurt, game.Dying, game.Rest, game.Reached, game.Grew:
 		return true
 	case game.Afflict:
 		return !v.unmet(e.Actor) && (v.Private || slices.ContainsFunc(e.SeenBy, v.campaign.InParty))

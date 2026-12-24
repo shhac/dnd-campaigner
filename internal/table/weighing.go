@@ -14,6 +14,7 @@ import (
 type closingPage struct {
 	who     string
 	changes []recap.Change
+	failed  error
 }
 
 // weigh starts looking back over the session, for each of the party and for
@@ -40,11 +41,7 @@ func (t *Table) weigh(ctx context.Context) <-chan []closingPage {
 			seen.For = t.fullName(id)
 		}
 		looking.Go(func() {
-			changes, err := t.Weigh(ctx, seen)
-			if err != nil && ctx.Err() == nil {
-				t.Status("the session couldn't be looked back on: " + err.Error())
-			}
-			pages[i].changes = changes
+			pages[i].changes, pages[i].failed = t.Weigh(ctx, seen)
 		})
 	}
 	go func() {
@@ -57,6 +54,9 @@ func (t *Table) weigh(ctx context.Context) <-chan []closingPage {
 // lookBack records what was found, each for whoever it's about.
 func (t *Table) lookBack(pages []closingPage) error {
 	for _, p := range pages {
+		if p.failed != nil {
+			t.Status("the session couldn't be looked back on: " + p.failed.Error())
+		}
 		if len(p.changes) == 0 {
 			continue
 		}
