@@ -77,11 +77,12 @@ type Table struct {
 
 	portraits portraits
 
-	// mu guards turn and played: tool calls arrive on another goroutine while the
+	// mu guards turn, played and unseen: tool calls arrive on another goroutine while the
 	// table waits for the model to finish, and people come and go as they like.
 	mu     sync.Mutex
 	turn   *turn
 	played played
+	unseen map[string]stealth
 }
 
 // turn is the one now being taken.
@@ -122,7 +123,7 @@ func New(c Config) *Table {
 	if c.Asking == nil {
 		c.Asking = func(string, bool) {}
 	}
-	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, portraits: newPortraits(), played: newPlayed()}
+	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, unseen: map[string]stealth{}, portraits: newPortraits(), played: newPlayed()}
 }
 
 // Play runs the session until it ends or ctx is cancelled. A cancelled session
@@ -294,9 +295,9 @@ func (t *Table) turnsEach(id string) int {
 
 func (t *Table) asks(id string) (ask, reminder string) {
 	if _, ok := game.InCast(id); ok {
-		return t.clothes(id) + fmt.Sprintf(castBriefing, t.called(id)), castReminder
+		return t.clothes(id) + t.exposed(id) + fmt.Sprintf(castBriefing, t.called(id)), castReminder
 	}
-	return t.clothes(id) + playerBriefing, playerReminder
+	return t.clothes(id) + t.exposed(id) + playerBriefing, playerReminder
 }
 
 // addressed is everyone who heard somebody speak to them, the last one spoken to
@@ -362,6 +363,7 @@ func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*tur
 	if err := t.stir(now.who); err != nil {
 		return now, err
 	}
+	t.begins(now.who)
 	if t.seated(now.who) {
 		t.Status("It's up to whoever is playing " + t.name(now.who))
 	} else {

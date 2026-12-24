@@ -181,8 +181,26 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 	if now.did == maxDid {
 		return "", seat.Refuse("That's plenty for one turn. Let the moment land.")
 	}
-	now.did++
-	return t.record(t.voiced(game.Event{Kind: game.Action, Actor: id, Text: a.Text, Mood: a.Mood, SeenBy: witnesses}), "Done.")
+	e := t.voiced(game.Event{Kind: game.Action, Actor: id, Text: a.Text, Mood: a.Mood, SeenBy: witnesses})
+	answer, err := t.does(e, a.Hidden, "Done.")
+	if err == nil {
+		now.did++
+	}
+	return answer, err
+}
+
+// does records something done, if it can go unnoticed when it's meant to.
+func (t *Table) does(e game.Event, hidden bool, answer string) (string, error) {
+	if !hidden {
+		return t.record(e, answer)
+	}
+	if err := t.hides(e.Actor); err != nil {
+		return "", err
+	}
+	if _, err := t.Log.Record(e); err != nil {
+		return "", err
+	}
+	return answer + t.hid(e.Actor), nil
 }
 
 func (t *Table) try(now *turn, id string, a tryArgs) (string, error) {
@@ -193,9 +211,12 @@ func (t *Table) try(now *turn, id string, a tryArgs) (string, error) {
 	if _, err := character.Sheet.Modifier(a.Skill); err != nil {
 		return "", seat.Refuse("%v", err)
 	}
-	now.tried = true
-	return t.record(game.Event{Kind: game.Attempt, Actor: id, Text: a.Doing, Skill: a.Skill, Mood: a.Mood, SeenBy: t.sees(id, a.Hidden)},
-		"The Game Master will settle it. End your turn here.")
+	e := game.Event{Kind: game.Attempt, Actor: id, Text: a.Doing, Skill: a.Skill, Mood: a.Mood, SeenBy: t.sees(id, a.Hidden)}
+	answer, err := t.does(e, a.Hidden, "The Game Master will settle it. End your turn here.")
+	if err == nil {
+		now.tried = true
+	}
+	return answer, err
 }
 
 // settleConflict rolls on one of a character's own rows. Only they learn of it.

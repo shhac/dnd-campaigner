@@ -75,7 +75,7 @@ Choose somebody when the game starts, or change your mind later: the cog, then *
 When your turn comes, a panel opens once you've read what led up to it:
 
 - **Say** something aloud, or quietly to people you pick, or sing it.
-- **Do** something, openly or unnoticed.
+- **Do** something, openly or unnoticed. Nobody, you or an AI, can keep doing things unnoticed: after two turns of it, you're told how many of your turns must pass first. A new scene, a new place, somebody joining you or a fight lifts that sooner.
 - **Try** something that might fail, and which skill you're trying it with. The Game Master decides how hard it is, and the dice decide the rest, so this ends your turn.
 - **Torn**: roll for one of your character's own conflicts, when you'd rather they decided for themselves.
 - **Wear**: change clothes, if your character has others.
