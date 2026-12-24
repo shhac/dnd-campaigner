@@ -223,3 +223,39 @@ func TestNobodyGoesTwiceWhileAnAttemptIsUnsettled(t *testing.T) {
 		t.Errorf("%v", order)
 	}
 }
+
+func TestAPersonWhoTriesALotDoesNotUseTheSceneUp(t *testing.T) {
+	var table *Table
+	longest, tried := 0, 0
+	fake := newFake(t, func(who string, turn int, told string, use call) error {
+		if who != game.GM || closing(told) {
+			return nil
+		}
+		longest = max(longest, table.rounds)
+		if turn > 1 {
+			use("no_roll", m{"who": "Ossara", "why": "It's easy."})
+		}
+		if turn > 4 {
+			use("end_beat", m{"summary": "Done."})
+			return nil
+		}
+		use("hand_over", handTo("Ossara", "Drakkenne"))
+		return nil
+	})
+	table = ember(t, openLog(t), 1, fake)
+	takenBy(table, "ossara", func(journal bool, use call) {
+		if journal {
+			use("pass", m{})
+			return
+		}
+		tried++
+		use("try", m{"skill": "stealth", "doing": "Ossara slips out.", "hidden": tried < 3})
+	})
+	if err := table.Sit("ossara"); err != nil {
+		t.Fatal(err)
+	}
+	play(t, table)
+	if tried != 4 || longest > 1 {
+		t.Errorf("after %d tries the scene had gone %d rounds", tried, longest)
+	}
+}

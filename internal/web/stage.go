@@ -1,6 +1,7 @@
 package web
 
 import (
+	"maps"
 	"slices"
 
 	"github.com/shhac/dnd-campaigner/internal/game"
@@ -28,14 +29,16 @@ func (v *view) notice(e game.Event, shown bool) {
 	}
 }
 
-// sight is who an event shows to be there, among people outside the party.
+// sight is who an event shows to be there, among people outside the party and
+// those who have only just joined it.
 func (v *view) sight(e game.Event) {
 	v.seen[e.Actor] = true
 	delete(v.arriving, e.Actor)
-	for id := range v.arriving {
-		if c, ok := v.campaign.Character(id); ok && e.Kind == game.Narration && c.Mentioned(e.Text) {
-			delete(v.arriving, id)
-		}
+	if e.Kind == game.Narration {
+		maps.DeleteFunc(v.arriving, func(id string, _ bool) bool {
+			c, ok := v.campaign.Character(id)
+			return ok && c.Mentioned(e.Text)
+		})
 	}
 	if e.Kind != game.Move {
 		return
@@ -45,15 +48,21 @@ func (v *view) sight(e game.Event) {
 	}
 }
 
+// arrives notes that the GM has brought in one of the party, which somebody
+// else learns only by seeing them.
+func (v *view) arrives(e game.Event) {
+	if e.Kind != game.Arrival || e.Actor != game.GM || v.Everyone() {
+		return
+	}
+	for _, id := range e.Who {
+		v.arriving[id] = id != v.As
+	}
+}
+
 // loseSight forgets that someone was seen once they have gone anywhere, noticed
 // or not. If they come back without showing themselves, nobody has told this
 // viewer, whose page mustn't either.
 func (v *view) loseSight(e game.Event) {
-	if e.Kind == game.Arrival && e.Actor == game.GM && !v.Everyone() {
-		for _, id := range e.Who {
-			v.arriving[id] = id != v.As
-		}
-	}
 	if e.Kind != game.Move && e.Kind != game.Enter && e.Kind != game.Exit {
 		return
 	}

@@ -41,7 +41,7 @@ function carryOn() {
   start()
   status()
   light(!now.live.paused && !now.lost && !document.hidden && !(now.live.over && finished()))
-  if (now.live.paused || now.speed === 'wait' || now.lost || finished() || document.hidden || $('.side.open')) return // a panel covers the words
+  if (now.live.paused || now.speed === 'wait' || now.lost || finished() || document.hidden) return
   timer = setTimeout(byItself, dwell(current()))
 }
 
@@ -79,7 +79,7 @@ async function sit(id) {
 // brief shows somebody who their character is, the first time they play them.
 let briefing = ''
 function brief(id) {
-  if (briefing !== id) return
+  if (!id || briefing !== id) return
   briefing = ''
   const met = `met ${now.game.title}: ${member(id)?.name}`
   if (localStorage[met]) return
@@ -124,6 +124,7 @@ function onward() {
 }
 
 function byItself() {
+  if ($('.side.open')) return // it covers the words, and closing it starts the clock again
   turned = performance.now()
   onward()
 }
@@ -268,7 +269,7 @@ function back() {
 // a player and another for somebody watching.
 const carrying = {
   play: begin,
-  sheet: id => { sheet(id); carryOn() },
+  sheet,
   eyes: id => { sessionStorage.playing = id; open(id, false) },
   nudge, sit, rise,
   line: at => jump(+at),

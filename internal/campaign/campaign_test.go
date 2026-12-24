@@ -73,6 +73,7 @@ func TestModifiersComeFromTheSheet(t *testing.T) {
 		{"the-rot-beneath", "tilda-brannock", "Longsword", 4},
 		{"banked-fires", "jory-tallack", "long file", 4},
 		{"banked-fires", "jory-tallack", "Hammer (light)", 2},
+		{"banked-fires", "jory-tallack", "hammer", 2},
 	} {
 		got, err := character(t, c.campaign, c.id).Sheet.Modifier(c.check)
 		if err != nil || got != c.want {
@@ -81,6 +82,11 @@ func TestModifiersComeFromTheSheet(t *testing.T) {
 	}
 	if _, err := character(t, "the-ember-tithe", "ossara").Sheet.Modifier("vibes"); err == nil {
 		t.Error("vibes is not a check")
+	}
+	for _, name := range character(t, "banked-fires", "jory-tallack").Sheet.Everything() {
+		if strings.ContainsAny(name, "*|") {
+			t.Errorf("%q isn't something to try", name)
+		}
 	}
 }
 

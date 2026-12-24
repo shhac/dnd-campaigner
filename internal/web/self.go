@@ -1,7 +1,6 @@
 package web
 
 import (
-	"regexp"
 	"slices"
 	"strings"
 
@@ -56,7 +55,8 @@ func (s *Server) selfOf(id string) *self {
 	slices.Reverse(docs) // who they are matters before what everyone knows
 	for _, d := range docs {
 		if strings.HasSuffix(d.Path, "/sheet.md") {
-			mine.Pages = append(mine.Pages, apart(body(d.Text))...)
+			who, can := campaign.Apart(body(d.Text))
+			mine.Pages = append(mine.Pages, sheet{"Who you are", who}, sheet{"What you can do", can})
 			continue
 		}
 		mine.Pages = append(mine.Pages, sheet{titled(d), body(d.Text)})
@@ -68,40 +68,4 @@ func (s *Server) selfOf(id string) *self {
 func titled(d campaign.Doc) string {
 	heading, _, _ := strings.Cut(strings.TrimPrefix(d.Text, "# "), "\n")
 	return strings.TrimSpace(heading)
-}
-
-// abilities are the parts of a character sheet that are about what somebody can
-// do rather than who they are.
-var abilities = []string{"Ability Scores", "Combat Stats", "Skills", "Languages", "Features & Traits", "Spellcasting", "Equipment"}
-
-var (
-	fullPoints = regexp.MustCompile(`(\*\*Hit Points\*\* \| )\d+/(\d+)`)
-	deathSaves = regexp.MustCompile(`(?m)^\*\*Death Saves\*\*.*\n`)
-)
-
-// apart is a character sheet in two pages, who they are first, because that is
-// what somebody needs to start playing them. What play changes is left out: the
-// page says how they are now.
-func apart(text string) []sheet {
-	var who, can strings.Builder
-	for i, part := range strings.Split("\n"+text, "\n## ") {
-		heading, words, _ := strings.Cut(part, "\n")
-		switch {
-		case i == 0: // which campaign it's for
-		case heading == "Basic Information":
-			for line := range strings.Lines(words) {
-				into := &who
-				if strings.HasPrefix(line, "|") {
-					into = &can
-				}
-				into.WriteString(line)
-			}
-		case slices.Contains(abilities, heading):
-			can.WriteString("\n## " + part + "\n")
-		default:
-			who.WriteString("\n## " + part + "\n")
-		}
-	}
-	skills := deathSaves.ReplaceAllString(fullPoints.ReplaceAllString(can.String(), "${1}${2} at most"), "")
-	return []sheet{{"Who you are", strings.TrimSpace(who.String())}, {"What you can do", strings.TrimSpace(skills)}}
 }

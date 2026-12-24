@@ -60,11 +60,11 @@ func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 		}
 		addressed := t.addressed(did)
 		answered := o.follow(addressed)
-		if slices.ContainsFunc(did, t.unnoticed) {
-			return o.queue, nil
-		}
 		if t.seated(id) && slices.ContainsFunc(did, func(e game.Event) bool { return e.Kind == game.Attempt }) {
 			t.rounds = max(1, t.rounds-1) // a person who tries a lot doesn't use the scene up
+			return o.queue, nil
+		}
+		if slices.ContainsFunc(did, t.unnoticed) {
 			return o.queue, nil
 		}
 		if !answered {
@@ -153,6 +153,27 @@ func (t *Table) goes(ctx context.Context, id, extra string) ([]game.Event, error
 	return t.Log.Events()[before:], nil
 }
 
+// put has somebody hear what the GM asked them, as their turn starts, so that
+// nobody else gets in between a question and its answer. A decision comes with a
+// private roll for how willing they are, which the GM never learns of. People
+// make up their own minds.
+func (t *Table) put(id string) error {
+	next, asked := t.questions[id]
+	if !asked {
+		return nil
+	}
+	delete(t.questions, id)
+	if _, err := t.Log.Record(game.Event{Kind: game.Prompt, Actor: game.GM, Who: []string{id}, Text: next.Prompt, SeenBy: withGM([]string{id})}); err != nil {
+		return err
+	}
+	if !*next.Decision || t.seated(id) {
+		return nil
+	}
+	c, _ := t.Campaign.Character(id)
+	_, err := t.settleConflict(id, c.Sheet.Plan())
+	return err
+}
+
 // leftOut is who has been silent longest while somebody there talks to others,
 // if anybody has been for long enough. A person isn't asked unless it was their
 // turn anyway, because everyone would wait for them, and they can cut in as they
@@ -172,7 +193,11 @@ func (t *Table) leftOut(talking string, o lineup) string {
 
 // ahead puts people at the front of a queue, wherever they were in it.
 func ahead(first, queue []string) []string {
-	return append(slices.Clone(first), slices.DeleteFunc(slices.Clone(queue), func(id string) bool { return slices.Contains(first, id) })...)
+	return append(slices.Clone(first), except(queue, first)...)
+}
+
+func except(ids, these []string) []string {
+	return slices.DeleteFunc(slices.Clone(ids), func(id string) bool { return slices.Contains(these, id) })
 }
 
 // unnoticed is something tried that somebody who's there can't see.

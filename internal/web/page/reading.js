@@ -92,6 +92,8 @@ function beside(order, who, other) {
   return rest
 }
 
+// me is whoever the viewer looks through, once they're about.
+export const me = () => world().people.get(now.game.as)
 // member is one of the party this viewer could look through or play.
 export const member = id => now.live.eyes.find(p => p.id === id)
 export const colour = id => world().people.get(id)?.colour || member(id)?.colour || now.game.style.paper
@@ -124,13 +126,18 @@ function breaks(text, size, most) {
     stops.push(to)
     while (to - from > most) { from = cut(text, from, size); ends.push(from) }
   }
-  // A few words left over go with what comes before them, or share it out.
+  return evened(text, ends, stops, size)
+}
+
+// evened has a few words left over at the end go with what comes before them, or
+// share it out.
+function evened(text, ends, stops, size) {
   if (!ends.length || text.length - ends.at(-1) >= size / 3) return [...ends, text.length]
-  const last = ends.pop(), start = ends.at(-1) || 0
-  if (height(text.slice(start)) <= size * 1.2) return [...ends, text.length]
+  const before = ends.slice(0, -1), last = ends.at(-1), start = before.at(-1) || 0
+  if (height(text.slice(start)) <= size * 1.2) return [...before, text.length]
   const longer = at => Math.max(height(text.slice(start, at)), height(text.slice(at)))
   const even = stops.filter(at => at > start && at < text.length).reduce((a, b) => (longer(b) < longer(a) ? b : a), last)
-  return [...ends, even, text.length]
+  return [...before, even, text.length]
 }
 
 // A small screen has less space above people's heads, and a bubble that is too
@@ -169,7 +176,7 @@ export function words(l, from = 0, to = Infinity) {
   return out
 }
 
-const you = how => (playing() && now.game.as !== current()?.from ? how.replace(world().people.get(now.game.as)?.name || '\0', 'you') : how)
+const you = how => (playing() && now.game.as !== current()?.from ? how.replace(me()?.name || '\0', 'you') : how)
 export const route = l => kind(l).label || you(l.how || '').replace(/^to /, '→ ') + (l.quiet ? ', quietly' : '') + (l.sung ? ' ♪' : '')
 
 // Whoever is thinking is working on what comes next, so it's shown only to

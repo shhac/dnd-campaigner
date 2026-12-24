@@ -2,7 +2,6 @@ package table
 
 import (
 	"fmt"
-	"slices"
 	"strings"
 
 	"github.com/shhac/dnd-campaigner/internal/game"
@@ -54,15 +53,7 @@ func (t *Table) standing(s game.State) []string {
 	if odd := t.oddlyDressed(s.Present()); odd != "" {
 		lines = append(lines, odd)
 	}
-	if len(t.unanswered) > 0 {
-		lines = append(lines, "A conversation has gone back and forth, and is waiting on: "+strings.Join(t.names(t.unanswered), ", ")+". Hand over to them to let it go on, or move the story along.")
-	}
-	if len(t.owed) > 0 {
-		lines = append(lines, "Still to have a turn, after whoever you hand over to: "+strings.Join(t.names(t.owed), ", ")+".")
-		if missed := slices.DeleteFunc(slices.Clone(t.owed), func(id string) bool { _, asked := t.questions[id]; return !asked }); len(missed) > 0 {
-			lines = append(lines, "They never heard what you asked them: "+strings.Join(t.names(missed), ", ")+". Hand over to them yourself if it still matters.")
-		}
-	}
+	lines = append(lines, t.outstanding()...)
 	var quiet []string
 	for _, id := range t.able(s.Present()) {
 		if t.quiet[id] > 1 {
@@ -74,6 +65,28 @@ func (t *Table) standing(s game.State) []string {
 	}
 	for _, a := range s.Pending {
 		lines = append(lines, fmt.Sprintf("Waiting for you to settle: %s, %s", t.name(a.Actor), a.Trying()))
+	}
+	return lines
+}
+
+// outstanding is what the last round left undone when it stopped.
+func (t *Table) outstanding() []string {
+	var lines []string
+	if len(t.unanswered) > 0 {
+		lines = append(lines, "A conversation has gone back and forth, and is waiting on: "+strings.Join(t.names(t.unanswered), ", ")+". Hand over to them to let it go on, or move the story along.")
+	}
+	if len(t.owed) == 0 {
+		return lines
+	}
+	lines = append(lines, "Still to have a turn, after whoever you hand over to: "+strings.Join(t.names(t.owed), ", ")+".")
+	var missed []string
+	for _, id := range t.owed {
+		if _, asked := t.questions[id]; asked {
+			missed = append(missed, t.name(id))
+		}
+	}
+	if len(missed) > 0 {
+		lines = append(lines, "They never heard what you asked them: "+strings.Join(missed, ", ")+". Hand over to them yourself if it still matters.")
 	}
 	return lines
 }

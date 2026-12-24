@@ -43,6 +43,7 @@ func newView(v Viewer, c *campaign.Campaign, l *look) *view {
 func (v *view) take(e game.Event) {
 	v.state.Apply(e)
 	v.loseSight(e)
+	v.arrives(e)
 	if e.Kind == game.Tick {
 		v.learnt.Apply(e)
 	}

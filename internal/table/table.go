@@ -253,8 +253,7 @@ func (t *Table) written() []string {
 // end lets everyone write their private record, then closes the session.
 func (t *Table) end(ctx context.Context) error {
 	present := t.state().Present()
-	written := t.written()
-	for _, id := range append(slices.DeleteFunc(slices.Clone(present), func(id string) bool { return slices.Contains(written, id) }), game.GM) {
+	for _, id := range append(except(present, t.written()), game.GM) {
 		asks, reminder := journalPrompt, "Write it with journal."
 		if id == game.GM {
 			asks, reminder = notePrompt, "Write it with note."
