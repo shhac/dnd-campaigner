@@ -27,10 +27,10 @@ var means = map[string]string{
 func (t *Table) health(id string) string {
 	s := t.state()
 	var lines []string
-	if p, known := s.Points[id]; known && p.Left < p.Of {
+	if p := s.Bodies[id].Points; p != nil && p.Left < p.Of {
 		lines = append(lines, fmt.Sprintf("You have %d of %d hit points left.", p.Left, p.Of))
 	}
-	aware := slices.DeleteFunc(slices.Clone(s.Conditions[id]), func(h game.Held) bool { return !slices.Contains(h.KnownTo, id) })
+	aware := slices.DeleteFunc(slices.Clone(s.Bodies[id].Conditions), func(h game.Held) bool { return !slices.Contains(h.KnownTo, id) })
 	for _, h := range aware {
 		lines = append(lines, "You're "+described(h.Condition)+".")
 	}
@@ -71,13 +71,13 @@ func (t *Table) ailments(s game.State) []string {
 	var lines []string
 	for _, id := range slices.Concat(s.Present(), s.Outsiders()) {
 		var how []string
-		if p, known := s.Points[id]; known && p.Left < p.Of {
+		if p := s.Bodies[id].Points; p != nil && p.Left < p.Of {
 			how = append(how, fmt.Sprintf("%d of %d hit points", p.Left, p.Of))
 		}
 		if s.Down(id) {
-			how = append(how, "out cold, "+faring(s.Saves[id]))
+			how = append(how, "out cold, "+faring(s.Bodies[id].Saves))
 		}
-		for _, h := range s.Conditions[id] {
+		for _, h := range s.Bodies[id].Conditions {
 			text := described(h.Condition)
 			if !slices.Contains(h.KnownTo, id) {
 				text += " (they don't know)"

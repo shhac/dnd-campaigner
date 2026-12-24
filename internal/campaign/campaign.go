@@ -205,8 +205,8 @@ func (c *Campaign) Playing(s game.State) []string {
 // Points is how many hit points somebody has: their sheet's, until play changes
 // them.
 func (m Character) Points(s game.State) game.Points {
-	if p, changed := s.Points[m.ID]; changed {
-		return p
+	if p := s.Bodies[m.ID].Points; p != nil {
+		return *p
 	}
 	return game.Points{Left: m.Sheet.Left, Of: m.Sheet.HitPoints}
 }

@@ -12,7 +12,7 @@ import (
 // conditions are what this viewer knows somebody has.
 func (v *view) conditions(id string) []Condition {
 	var all []Condition
-	for _, h := range v.learnt.Conditions[id] {
+	for _, h := range v.learnt.Bodies[id].Conditions {
 		c := Condition{Name: h.Name}
 		if v.Means(id) {
 			c.Notes, c.Lasts = h.Notes, lasts(h.Condition)

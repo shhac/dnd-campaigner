@@ -79,18 +79,30 @@ type Held struct {
 	KnownTo []string
 }
 
+// Body is what play has done to somebody. Things they own don't belong here,
+// because it's all wiped when they're brought back from the dead.
+type Body struct {
+	Points     *Points // nothing until they're first hurt
+	Saves      Saves   // how they're faring, if they're down
+	Conditions []Held
+}
+
 // hurt takes in what a change of hit points did.
 func (s *State) hurt(e Event) {
-	s.Points[e.Actor] = *e.Points
+	b := s.Bodies[e.Actor]
+	b.Points = e.Points
 	if e.Points.Left > 0 {
-		delete(s.Saves, e.Actor)
+		b.Saves = Saves{}
 	}
+	s.Bodies[e.Actor] = b
 }
 
 // fare takes in how somebody dying is doing. The dead leave the game, though they
 // can be brought back into it.
 func (s *State) fare(id string, saves Saves) {
-	s.Saves[id] = saves
+	b := s.Bodies[id]
+	b.Saves = saves
+	s.Bodies[id] = b
 	if saves.Dead() {
 		delete(s.Places, id)
 		s.Dead = append(s.Dead, id)
@@ -98,20 +110,22 @@ func (s *State) fare(id string, saves Saves) {
 }
 
 func (s *State) condition(e Event) {
-	had := slices.DeleteFunc(slices.Clone(s.Conditions[e.Actor]), func(h Held) bool { return h.Is(e.Condition.Name) })
+	b := s.Bodies[e.Actor]
+	b.Conditions = slices.DeleteFunc(slices.Clone(b.Conditions), func(h Held) bool { return h.Is(e.Condition.Name) })
 	if !e.Closed {
-		had = append(had, Held{Condition: *e.Condition, KnownTo: e.SeenBy})
+		b.Conditions = append(b.Conditions, Held{Condition: *e.Condition, KnownTo: e.SeenBy})
 	}
-	s.Conditions[e.Actor] = had
+	s.Bodies[e.Actor] = b
 }
 
 // tick is one more of somebody's turns gone.
 func (s *State) tick(id string) {
-	held := slices.Clone(s.Conditions[id])
-	for i := range held {
-		held[i].Turns = max(0, held[i].Turns-1)
+	b := s.Bodies[id]
+	b.Conditions = slices.Clone(b.Conditions)
+	for i := range b.Conditions {
+		b.Conditions[i].Turns = max(0, b.Conditions[i].Turns-1)
 	}
-	s.Conditions[id] = held
+	s.Bodies[id] = b
 }
 
 // revive is somebody who died being in the game again.
@@ -120,22 +134,17 @@ func (s *State) revive(id string) {
 		return
 	}
 	s.Dead = slices.DeleteFunc(s.Dead, func(dead string) bool { return dead == id })
-	s.Points[id] = Points{Left: 1, Of: s.Points[id].Of}
-	delete(s.Saves, id)
-	delete(s.Conditions, id)
-}
-
-// mend is time passing, as after a prologue.
-func (s *State) mend() {
-	clear(s.Points)
-	clear(s.Saves)
-	clear(s.Conditions)
+	points := Points{Left: 1}
+	if had := s.Bodies[id].Points; had != nil {
+		points.Of = had.Of
+	}
+	s.Bodies[id] = Body{Points: &points}
 }
 
 // Down is whether somebody has no hit points left.
 func (s State) Down(id string) bool {
-	p, known := s.Points[id]
-	return known && p.Left <= 0
+	p := s.Bodies[id].Points
+	return p != nil && p.Left <= 0
 }
 
 // Senseless is whether somebody perceives nothing of what's around them.
@@ -148,5 +157,5 @@ func (s State) Helpless(id string) bool {
 
 // Has is whether somebody has any of these conditions.
 func (s State) Has(id string, names ...string) bool {
-	return slices.ContainsFunc(s.Conditions[id], func(h Held) bool { return slices.Contains(names, h.Name) })
+	return slices.ContainsFunc(s.Bodies[id].Conditions, func(h Held) bool { return slices.Contains(names, h.Name) })
 }

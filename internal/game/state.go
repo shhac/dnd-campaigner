@@ -25,12 +25,9 @@ type State struct {
 	// night, which falls on every place at once.
 	Settings map[string]Look
 	Light    string
-	// Points are the hit points of everyone who has ever lost any, Saves how those
-	// who are down are faring, and Dead whoever has died.
-	Points     map[string]Points
-	Saves      map[string]Saves
-	Conditions map[string][]Held
-	Dead       []string
+	// Bodies are what play has done to people, and Dead whoever has died.
+	Bodies map[string]Body
+	Dead   []string
 	// Pending are attempts the GM hasn't settled, oldest first.
 	Pending []Event
 }
@@ -63,7 +60,7 @@ type Role struct{ Name, Called, Place string }
 // Begin is a game in which nothing has happened.
 func Begin() State {
 	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{},
-		Points: map[string]Points{}, Saves: map[string]Saves{}, Conditions: map[string][]Held{}}
+		Bodies: map[string]Body{}}
 }
 
 // Replay works out the state after some events.
@@ -140,7 +137,7 @@ func (s *State) prologue(e Event) {
 	if e.Closed {
 		s.Past, s.Light, s.Pending = Told, "", nil
 		clear(s.Cast)
-		s.mend()
+		clear(s.Bodies) // everyone has had time to mend
 		return
 	}
 	s.Past, s.Light = Telling, e.Light

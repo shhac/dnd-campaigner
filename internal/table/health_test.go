@@ -87,7 +87,7 @@ func TestTheTableCountsHitPoints(t *testing.T) {
 			use("heal", m{"who": "Drakkenne", "dice": "1", "from": "a wet cloth", "to": []string{"everyone"}})
 		}
 	}}.play(t)
-	if got := p.state().Points["drakkenne"]; got.Left != 10 || got.Of != 13 {
+	if got := p.state().Bodies["drakkenne"].Points; got.Left != 10 || got.Of != 13 {
 		t.Errorf("Drakkenne has %+v", got)
 	}
 	if got := p.told["Drakkenne"][0]; !strings.Contains(got, "4 hit points gone, from a chair leg. 9 of 13 left.") || !strings.Contains(got, "You have 9 of 13 hit points left.") {
@@ -121,8 +121,8 @@ func TestSomebodyDownTakesNoTurnsAndPerceivesNothing(t *testing.T) {
 			t.Errorf("Ossara took in %q while out cold", e.Text)
 		}
 	}
-	if s := p.state(); s.Down("ossara") || s.Points["ossara"].Left != 2 || s.Saves["ossara"] != (game.Saves{}) {
-		t.Errorf("Ossara wasn't brought round: %+v %+v", s.Points["ossara"], s.Saves["ossara"])
+	if s := p.state(); s.Down("ossara") || s.Bodies["ossara"].Points.Left != 2 || s.Bodies["ossara"].Saves != (game.Saves{}) {
+		t.Errorf("Ossara wasn't brought round: %+v %+v", s.Bodies["ossara"].Points, s.Bodies["ossara"].Saves)
 	}
 }
 
@@ -141,8 +141,8 @@ func TestDeathSaves(t *testing.T) {
 		if got := slices.Contains(s.Dead, "ossara"); got != c.dead || got == slices.Contains(s.Present(), "ossara") {
 			t.Errorf("%s: dead %v, present %v", why, s.Dead, s.Present())
 		}
-		if !c.dead && s.Saves["ossara"].Stable() != c.stable || !s.Down("ossara") != c.standing {
-			t.Errorf("%s: %+v, %+v", why, s.Saves["ossara"], s.Points["ossara"])
+		if !c.dead && s.Bodies["ossara"].Saves.Stable() != c.stable || !s.Down("ossara") != c.standing {
+			t.Errorf("%s: %+v, %+v", why, s.Bodies["ossara"].Saves, s.Bodies["ossara"].Points)
 		}
 	}
 }
@@ -153,7 +153,7 @@ func TestBeingHurtWhileDownIsAFailedSave(t *testing.T) {
 			felled(use)
 		}
 	}}.play(t).state()
-	if got := s.Saves["ossara"]; got != (game.Saves{Passed: 2, Failed: 1}) {
+	if got := s.Bodies["ossara"].Saves; got != (game.Saves{Passed: 2, Failed: 1}) {
 		t.Errorf("%+v", got)
 	}
 }

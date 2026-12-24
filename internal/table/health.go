@@ -106,7 +106,7 @@ func (t *Table) hurt(_ *turn, a hurtArgs) (string, error) {
 	}
 	switch {
 	case before.Left == 0:
-		saves := s.Saves[c.ID]
+		saves := s.Bodies[c.ID].Saves
 		if saves.Stable() {
 			saves = game.Saves{}
 		}
@@ -194,7 +194,7 @@ func (t *Table) condition(_ *turn, a conditionArgs) (string, error) {
 
 // cure ends a condition, for everyone who knew of it.
 func (t *Table) cure(id, name string) (string, error) {
-	held := t.state().Conditions[id]
+	held := t.state().Bodies[id].Conditions
 	i := slices.IndexFunc(held, func(h game.Held) bool { return h.Is(name) })
 	if i < 0 {
 		return "", seat.Refuse("%s isn't %s.", t.name(id), name)
@@ -206,7 +206,7 @@ func (t *Table) cure(id, name string) (string, error) {
 // many, and ends what has run out.
 func (t *Table) wearsOff(id string) error {
 	left := false
-	for _, h := range t.state().Conditions[id] {
+	for _, h := range t.state().Bodies[id].Conditions {
 		if h.Turns == 1 {
 			if _, err := t.cure(id, h.Name); err != nil {
 				return err
@@ -226,8 +226,8 @@ func (t *Table) wearsOff(id string) error {
 func (t *Table) ailing() error {
 	s := t.state()
 	for _, id := range slices.Concat(s.Present(), s.Outsiders()) {
-		if s.Down(id) && !s.Saves[id].Stable() {
-			if err := t.saves(id, s.Saves[id]); err != nil {
+		if s.Down(id) && !s.Bodies[id].Saves.Stable() {
+			if err := t.saves(id, s.Bodies[id].Saves); err != nil {
 				return err
 			}
 		}
@@ -248,7 +248,7 @@ func (t *Table) saves(id string, so game.Saves) error {
 	}
 	switch {
 	case rolled.Total == 20:
-		_, err := t.Log.Record(game.Event{Kind: game.Hurt, Actor: id, Text: "sheer will", Points: &game.Points{Change: 1, Left: 1, Of: t.state().Points[id].Of}, SeenBy: known})
+		_, err := t.Log.Record(game.Event{Kind: game.Hurt, Actor: id, Text: "sheer will", Points: &game.Points{Change: 1, Left: 1, Of: t.state().Bodies[id].Points.Of}, SeenBy: known})
 		return err
 	case rolled.Total == 1:
 		so.Failed += 2
