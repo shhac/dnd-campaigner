@@ -27,11 +27,7 @@ func TestClothesChangedOutOfSightShowWhenTheyMeetAgain(t *testing.T) {
 	}
 	opened := func() (page *web.Server, ossaras openPage, verdakho string) {
 		t.Helper()
-		page, err := web.Start(web.Config{Campaign: load(t, dir), Gallery: gallery, Theme: theme(t), Events: log.Events, Finished: true})
-		if err != nil {
-			t.Fatal(err)
-		}
-		t.Cleanup(func() { page.Close() })
+		page = serve(t, web.Config{Campaign: load(t, dir), Gallery: gallery, Theme: theme(t), Events: log.Events, Finished: true})
 		_, table := look(t, page.URL()+"events")
 		for _, eyes := range table.Live.Eyes {
 			switch eyes.Name {
@@ -121,9 +117,7 @@ func TestPeopleChangeTheirClothes(t *testing.T) {
 	log := openLog(t)
 	table := ember(t, log, 1, fake)
 	table.Gallery = gallery
-	if err := table.Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, table)
 	for i, want := range []string{"Tsveri", "Ossara has nothing like that. They have: usual", "wearing that already"} {
 		if i >= len(refused) || !strings.Contains(refused[i], want) {
 			t.Errorf("mistakes were answered with %q, want %q", refused, want)

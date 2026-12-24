@@ -19,9 +19,7 @@ func closing(told string) bool {
 func TestASessionEndsEvenIfNobodyDoesAnything(t *testing.T) {
 	fake := newFake(t, func(string, int, string, call) error { return nil })
 	log := openLog(t)
-	if err := ember(t, log, 3, fake).Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, ember(t, log, 3, fake))
 	s := game.Replay(log.Events())
 	if s.Open || s.Beats != 3 {
 		t.Errorf("open %v after %d beats", s.Open, s.Beats)
@@ -59,9 +57,7 @@ func TestTheGMMustSettleWhatPlayersTry(t *testing.T) {
 		return nil
 	})
 	log := openLog(t)
-	if err := ember(t, log, 1, fake).Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, ember(t, log, 1, fake))
 	want := []string{"has to settle", "still waiting to hear", "still waiting to hear", "handed over"}
 	for _, w := range want {
 		if !slices.ContainsFunc(refusals, func(r string) bool { return strings.Contains(r, w) }) {
@@ -88,9 +84,7 @@ func TestADecisionComesWithAPrivateRoll(t *testing.T) {
 	log := openLog(t)
 	table := ember(t, log, 1, fake)
 	table.Roll = func(int) int { return 2 }
-	if err := table.Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, table)
 	if !strings.Contains(told, "you rolled 2, so objects") {
 		t.Errorf("Ossara was told: %s", told)
 	}
@@ -111,9 +105,7 @@ func TestBeingSpokenToEarnsAReply(t *testing.T) {
 		use("say", m{"text": "And you, " + other + "?"})
 		return nil
 	})
-	if err := ember(t, openLog(t), 1, fake).Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, ember(t, openLog(t), 1, fake))
 	// Each speaks twice, and then someone else may cut in before the round is over,
 	// however much they still have to say.
 	if want := []string{"Drakkenne", "Lasinne", "Drakkenne", "Lasinne", "Ossara", "Drakkenne"}; !slices.Equal(order[:6], want) {
@@ -144,9 +136,7 @@ func TestABrokenSessionStartsAgainFromTheLog(t *testing.T) {
 		return nil
 	}
 	log := openLog(t)
-	if err := ember(t, log, 1, fake).Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, ember(t, log, 1, fake))
 	if fake.opened["Ossara"] != 2 || fake.opened["Lasinne"] != 2 {
 		t.Errorf("opened %v", fake.opened)
 	}
@@ -175,7 +165,7 @@ func TestASessionThatKeepsBreakingStopsWithTheGameSaved(t *testing.T) {
 
 func TestStoppingAndContinuingIsOneSession(t *testing.T) {
 	ctx, stop := context.WithCancel(t.Context())
-	play := func(who string, _ int, told string, use call) error {
+	stops := func(who string, _ int, told string, use call) error {
 		if who == game.GM && !closing(told) {
 			use("hand_over", handTo("Ossara"))
 			return nil
@@ -185,13 +175,11 @@ func TestStoppingAndContinuingIsOneSession(t *testing.T) {
 		return ctx.Err()
 	}
 	log := openLog(t)
-	if err := ember(t, log, 1, newFake(t, play)).Play(ctx); !errors.Is(err, context.Canceled) {
+	if err := ember(t, log, 1, newFake(t, stops)).Play(ctx); !errors.Is(err, context.Canceled) {
 		t.Fatal(err)
 	}
 	quiet := newFake(t, func(string, int, string, call) error { return nil })
-	if err := ember(t, log, 1, quiet).Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, ember(t, log, 1, quiet))
 	s := game.Replay(log.Events())
 	if s.Sessions != 1 || s.Open {
 		t.Errorf("%d sessions, open %v", s.Sessions, s.Open)
@@ -221,9 +209,7 @@ func TestTheGMsLastSummaryIsKept(t *testing.T) {
 		return nil
 	})
 	log := openLog(t)
-	if err := ember(t, log, 1, fake).Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, ember(t, log, 1, fake))
 	var summaries []string
 	for _, e := range log.Events() {
 		if e.Kind == game.Beat {
@@ -250,9 +236,7 @@ func TestLookingSomethingUpIsNotARecord(t *testing.T) {
 		return nil
 	})
 	log := openLog(t)
-	if err := ember(t, log, 1, fake).Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, ember(t, log, 1, fake))
 	if count(log, game.Journal) != 4 || count(log, game.Note) != 1 {
 		t.Errorf("%d journals and %d notes", count(log, game.Journal), count(log, game.Note))
 	}
@@ -283,9 +267,7 @@ func TestAReplyFollowsWhatItIsAReplyTo(t *testing.T) {
 		return nil
 	})
 	log := openLog(t)
-	if err := ember(t, log, 1, fake).Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, ember(t, log, 1, fake))
 	if got := order(log); got != "ossara ossara lasinne verdakho drakkenne" {
 		t.Errorf("%s", got)
 	}
@@ -313,9 +295,7 @@ func TestWhatNobodyElseSeesIsSettledBeforeTheyGoOn(t *testing.T) {
 			return nil
 		})
 		log := openLog(t)
-		if err := ember(t, log, 1, fake).Play(t.Context()); err != nil {
-			t.Fatal(err)
-		}
+		play(t, ember(t, log, 1, fake))
 		events := log.Events()
 		bang := slices.IndexFunc(events, func(e game.Event) bool { return strings.Contains(e.Text, "bangs") })
 		answer := slices.IndexFunc(events, func(e game.Event) bool { return e.Actor == "drakkenne" })

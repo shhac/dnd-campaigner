@@ -59,9 +59,7 @@ func TestAPrologueIsKnownOnlyToWhoeverWasThere(t *testing.T) {
 	fake, log, dir := newFake(t, night), openLog(t), plantedFiles(t, "banked-fires")
 	table := banked(t, dir, log, fake)
 	// Only the log says who was told what: the script says the same in every scene.
-	if err := table.Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, table)
 	parts := table.Campaign.Prologue.Parts()
 	if got := len(kinds(log, game.Part)); got != len(parts) || len(parts) < 3 {
 		t.Errorf("%d parts were played, of %d", got, len(parts))
@@ -103,11 +101,7 @@ func TestAPrologueIsKnownOnlyToWhoeverWasThere(t *testing.T) {
 	}
 
 	config := web.Config{Campaign: table.Campaign, Theme: theme(t), Events: log.Events, Finished: true}
-	page, err := web.Start(config)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer page.Close()
+	page := serve(t, config)
 	watched, open := look(t, page.URL()+"events")
 	if !strings.Contains(watched, "the-night") || !strings.Contains(watched, "Two weeks later") {
 		t.Error("whoever watches everyone wasn't shown the prologue")
@@ -141,9 +135,7 @@ func TestAPrologueIsLeftOutForSomebodyElsesPlayer(t *testing.T) {
 					use("pass", m{})
 				})
 			}
-			if err := table.Play(t.Context()); err != nil {
-				t.Fatal(err)
-			}
+			play(t, table)
 			if played := len(kinds(log, game.Prologue)) > 0; played != c.played {
 				t.Errorf("the prologue was played: %v", played)
 			}
@@ -175,9 +167,7 @@ func TestAPrologueIsPickedUpWhereItStopped(t *testing.T) {
 	if err := first.Play(ctx); !errors.Is(err, context.Canceled) {
 		t.Fatalf("it didn't stop: %v", err)
 	}
-	if err := banked(t, dir, log, fake).Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, banked(t, dir, log, fake))
 	if n, all := len(kinds(log, game.Part)), len(first.Campaign.Prologue.Parts()); n != all {
 		t.Errorf("%d parts were played, of %d", n, all)
 	}
@@ -191,11 +181,7 @@ func TestAPrologueIsPickedUpWhereItStopped(t *testing.T) {
 
 func TestAGameWaitsToBeToldHowItIsPlayed(t *testing.T) {
 	log, design := openLog(t), load(t, "../../campaigns/banked-fires")
-	page, err := web.Start(web.Config{Campaign: design, Theme: theme(t), Events: log.Events})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer page.Close()
+	page := serve(t, web.Config{Campaign: design, Theme: theme(t), Events: log.Events})
 	table := New(Config{Campaign: design, Log: log, Opener: newFake(t, night), Roll: dice.Fair, TurnLimit: time.Minute, Settings: game.Settings{Beats: 1, Act: 1}})
 	page.Seat(table)
 	told := make(chan error, 1)
@@ -280,9 +266,7 @@ func TestSomebodyInThePrologueKnowsNothingOfWhatComesLater(t *testing.T) {
 	const then, later = "<<file:cast/eero-pellervo/prologue.md>>", "<<file:cast/eero-pellervo.md>>"
 	fake, log, dir := newFake(t, parting), openLog(t), plantedFiles(t, "the-starving-reach")
 	table := banked(t, dir, log, fake)
-	if err := table.Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, table)
 	if entered := kinds(log, game.Enter); slices.ContainsFunc(entered, func(e game.Event) bool { return strings.Contains(e.Name, "Pentti") }) {
 		t.Error("somebody whose page knows what comes later was brought into the prologue")
 	}
@@ -305,11 +289,7 @@ func TestSomebodyInThePrologueKnowsNothingOfWhatComesLater(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	page, err := web.Start(web.Config{Campaign: table.Campaign, Theme: theme(t), Gallery: gallery, Events: log.Events, Finished: true})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer page.Close()
+	page := serve(t, web.Config{Campaign: table.Campaign, Theme: theme(t), Gallery: gallery, Events: log.Events, Finished: true})
 	_, all := look(t, page.URL()+"events")
 	var worn []string
 	for _, l := range all.Lines {

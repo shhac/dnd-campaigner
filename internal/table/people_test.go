@@ -86,9 +86,7 @@ func TestAPersonPlaysByTheSameRules(t *testing.T) {
 	if err := table.Sit("ayantu"); err == nil {
 		t.Error("a person was given somebody who isn't in the game")
 	}
-	if err := table.Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, table)
 	if got := spokenBy(log, "ossara"); !slices.Equal(got, []string{"One.", "Two.", "Three."}) {
 		t.Errorf("Ossara said %q", got)
 	}
@@ -130,9 +128,7 @@ func TestSittingDownTakesOverATurnNothingHasComeOf(t *testing.T) {
 				use("say", m{"text": "Mine."})
 				use("pass", m{})
 			})
-			if err := table.Play(t.Context()); err != nil {
-				t.Fatal(err)
-			}
+			play(t, table)
 			want := []string{"Mine."}
 			if spoke {
 				want = []string{"First.", "Second."} // the person's turn is the next one
@@ -170,9 +166,7 @@ func TestStandingUpGivesTheTurnBack(t *testing.T) {
 			if err := table.Sit("ossara"); err != nil {
 				t.Fatal(err)
 			}
-			if err := table.Play(t.Context()); err != nil {
-				t.Fatal(err)
-			}
+			play(t, table)
 			want := []string{"The model's."}
 			if spoke {
 				want = []string{"Mine."}
@@ -210,9 +204,7 @@ func TestANudgeBringsATurnForward(t *testing.T) {
 	if err := table.Nudge("lasinne", "  "); err == nil {
 		t.Error("an empty nudge was taken")
 	}
-	if err := table.Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, table)
 	if got := order(log); got != "verdakho lasinne drakkenne" {
 		t.Errorf("the order was %s", got)
 	}
@@ -222,11 +214,7 @@ func TestANudgeBringsATurnForward(t *testing.T) {
 // down as them.
 func TestThePagePlaysOnlyWhoeverItLooksThrough(t *testing.T) {
 	log := openLog(t)
-	page, err := web.Start(web.Config{Campaign: straightIn(t), Theme: theme(t), Events: log.Events})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer page.Close()
+	page := serve(t, web.Config{Campaign: straightIn(t), Theme: theme(t), Events: log.Events})
 	fake := newFake(t, around("Ossara"))
 	table := ember(t, log, 1, fake)
 	asked := make(chan bool, 2)

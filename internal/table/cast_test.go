@@ -44,9 +44,7 @@ func TestSomeoneSpokenToAnswersBeforeTheGM(t *testing.T) {
 		return nil
 	})
 	log := openLog(t)
-	if err := ember(t, log, 1, fake).Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, ember(t, log, 1, fake))
 	if got := order(log); got != "ossara ossara cast/currodze ossara" {
 		t.Errorf("%s", got)
 	}
@@ -78,9 +76,7 @@ func TestACueIsAnsweredInsideTheGMsTurn(t *testing.T) {
 		}
 		return nil
 	})
-	if err := ember(t, openLog(t), 1, fake).Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, ember(t, openLog(t), 1, fake))
 	if !strings.Contains(heard, "a man with a sack: “It's my share.”") || !strings.Contains(after, "a man with a sack") {
 		t.Errorf("heard %q, then %q", heard, after)
 	}
@@ -112,9 +108,7 @@ func TestTheGMCantTakeAPartyNameOrMixPeopleUp(t *testing.T) {
 		use("hand_over", handTo("Ossara"))
 		return nil
 	})
-	if err := ember(t, openLog(t), 1, fake).Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, ember(t, openLog(t), 1, fake))
 }
 
 func TestSomeoneWhoKeepsFailingStopsTheTable(t *testing.T) {
@@ -195,9 +189,7 @@ func TestSomeoneCuedInTwoTurnsKeepsTheirSession(t *testing.T) {
 		}
 		return nil
 	})
-	if err := ember(t, openLog(t), 1, fake).Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, ember(t, openLog(t), 1, fake))
 	if fake.turns["the barley man"] < 2 || fake.opened["the barley man"] != 1 {
 		t.Errorf("the barley man had %d turns in %d sessions", fake.turns["the barley man"], fake.opened["the barley man"])
 	}

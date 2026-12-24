@@ -37,9 +37,7 @@ func chatter(t *testing.T, whisper bool, next []string, gm func(turn int, use ca
 		use("say", say)
 		return nil
 	})
-	if err := ember(t, openLog(t), 1, fake).Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, ember(t, openLog(t), 1, fake))
 	return order, told
 }
 
@@ -140,9 +138,7 @@ func TestSomebodyAskedForWhoCannotActDoesNotHoldUpTheGM(t *testing.T) {
 	if err := table.Ask("ossara"); err != nil {
 		t.Fatal(err)
 	}
-	if err := table.Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, table)
 	if slices.Contains(order, "Ossara") {
 		t.Errorf("Ossara played while asleep: %v", order)
 	}

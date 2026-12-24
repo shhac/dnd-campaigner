@@ -32,9 +32,7 @@ func sneaking(t *testing.T, beats, turns int, gm func(turn int, use call)) (answ
 		}
 		return nil
 	})
-	if err := ember(t, openLog(t), beats, fake).Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, ember(t, openLog(t), beats, fake))
 	return answers, briefings
 }
 

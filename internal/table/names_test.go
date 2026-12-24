@@ -45,9 +45,7 @@ func TestAnAmbiguousNameReachesNobody(t *testing.T) {
 	})
 	table := ember(t, openLog(t), 1, fake)
 	table.Campaign = campaign
-	if err := table.Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, table)
 	corwin, marren := fake.given["Corwin"].String(), fake.given["Voss"].String()
 	if strings.Contains(corwin+marren, "SECRET") || strings.Contains(corwin, "FOR-MARREN") {
 		t.Error("an ambiguous name reached somebody")
@@ -97,9 +95,7 @@ func TestANameIsKnownOnlyToThoseToldIt(t *testing.T) {
 	})
 	log := openLog(t)
 	table := ember(t, log, 1, fake)
-	if err := table.Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, table)
 	story := func(who string) string {
 		_, after, _ := strings.Cut(fake.given[who].String(), "puts down a cup")
 		return after
@@ -114,11 +110,7 @@ func TestANameIsKnownOnlyToThoseToldIt(t *testing.T) {
 		t.Error("the GM wasn't told who knows the name")
 	}
 
-	page, err := web.Start(web.Config{Campaign: table.Campaign, Theme: theme(t), Events: log.Events, Finished: true})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer page.Close()
+	page := serve(t, web.Config{Campaign: table.Campaign, Theme: theme(t), Events: log.Events, Finished: true})
 	called := func(as string) string {
 		_, shown := look(t, page.URL()+"events?as="+as)
 		for _, l := range shown.Lines {
@@ -183,9 +175,7 @@ func TestSomeoneWithAPageGivesTheirOwnName(t *testing.T) {
 		return nil
 	})
 	log := openLog(t)
-	if err := ember(t, log, 1, fake).Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, ember(t, log, 1, fake))
 	if _, told := game.Names(log.Events(), "cast/currodze"); told["ossara"] != "Currodze" {
 		t.Errorf("Ossara was told, but knows them as %q", told["ossara"])
 	}

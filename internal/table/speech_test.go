@@ -28,9 +28,7 @@ func TestWordsForNobodySayWhatTheyWereFor(t *testing.T) {
 		return nil
 	})
 	log := openLog(t)
-	if err := ember(t, log, 1, fake).Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, ember(t, log, 1, fake))
 	if !strings.Contains(refused[0], "not both") || !strings.Contains(refused[1], "few words") {
 		t.Errorf("mistakes were answered with %q", refused)
 	}
@@ -38,11 +36,7 @@ func TestWordsForNobodySayWhatTheyWereFor(t *testing.T) {
 		t.Error("the GM wasn't told how it was said")
 	}
 
-	page, err := web.Start(web.Config{Campaign: straightIn(t), Theme: theme(t), Events: log.Events, Finished: true})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer page.Close()
+	page := serve(t, web.Config{Campaign: straightIn(t), Theme: theme(t), Events: log.Events, Finished: true})
 	raw, all := look(t, page.URL()+"events")
 	i := slices.IndexFunc(all.Lines, func(l pageLine) bool { return l.How == "to the mule" })
 	if i < 0 || !strings.Contains(raw, `"sung":true`) {

@@ -149,6 +149,14 @@ func ember(t *testing.T, log *game.Log, beats int, f *fakeOpener) *Table {
 	})
 }
 
+// play is a session that should come to its end without trouble.
+func play(t *testing.T, table *Table) {
+	t.Helper()
+	if err := table.Play(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func count(log *game.Log, kind game.Kind) int {
 	n := 0
 	for _, e := range log.Events() {

@@ -52,6 +52,17 @@ type openPage struct {
 	Lines []pageLine
 }
 
+// serve puts a game on a page until the test is over.
+func serve(t *testing.T, config web.Config) *web.Server {
+	t.Helper()
+	page, err := web.Start(config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { page.Close() })
+	return page
+}
+
 // look opens the page through someone's eyes, and returns every byte of what it
 // was first sent.
 func look(t *testing.T, address string) (string, openPage) {
@@ -113,11 +124,7 @@ func fetch(t *testing.T, address string) string {
 func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 	shown, _ := plantedGame(t)
 	shown.Finished = true
-	page, err := web.Start(shown)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer page.Close()
+	page := serve(t, shown)
 	public, table := look(t, page.URL()+"events")
 	_, revealed := look(t, page.URL()+"events?private=true")
 	seen := map[string]bool{}
@@ -195,11 +202,7 @@ func TestThePageShowsNoMoreDuringPlay(t *testing.T) {
 	all := shown.Events()
 	var happened atomic.Int32
 	shown.Events = func() []game.Event { return all[:happened.Load()] }
-	page, err := web.Start(shown)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer page.Close()
+	page := serve(t, shown)
 	type watcher struct {
 		name  string
 		lines int
@@ -255,11 +258,7 @@ func TestThePageShowsNoMoreDuringPlay(t *testing.T) {
 func TestStoppingWhileTheGameWaits(t *testing.T) {
 	log := openLog(t)
 	design := straightIn(t)
-	page, err := web.Start(web.Config{Campaign: design, Theme: theme(t), Events: log.Events})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer page.Close()
+	page := serve(t, web.Config{Campaign: design, Theme: theme(t), Events: log.Events})
 	ctx, stop := context.WithCancel(t.Context())
 	over := make(chan error, 1)
 	go func() {
@@ -299,11 +298,7 @@ func TestThePageDoesNotGiveAwayWhoIsAround(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	page, err := web.Start(web.Config{Campaign: straightIn(t), Theme: theme(t), Events: log.Events, Finished: true})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer page.Close()
+	page := serve(t, web.Config{Campaign: straightIn(t), Theme: theme(t), Events: log.Events, Finished: true})
 	_, table := look(t, page.URL()+"events")
 	ids := map[string]string{}
 	for _, eyes := range table.Live.Eyes {
@@ -349,11 +344,7 @@ func tell(t *testing.T, page *web.Server, what, body string) int {
 
 func TestTheGameWaitsToBeRead(t *testing.T) {
 	log := openLog(t)
-	page, err := web.Start(web.Config{Campaign: straightIn(t), Theme: theme(t), Events: log.Events})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer page.Close()
+	page := serve(t, web.Config{Campaign: straightIn(t), Theme: theme(t), Events: log.Events})
 	log.Recorded = page.Recorded
 	var turns atomic.Int32
 	table := New(Config{Campaign: straightIn(t), Log: log, Roll: dice.Fair, TurnLimit: time.Minute,
@@ -435,11 +426,7 @@ func TestAPictureShowsAsSoonAsAnyoneSpeaks(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	page, err := web.Start(web.Config{Campaign: load(t, dir), Gallery: gallery, Theme: theme(t), Events: log.Events, Finished: true})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer page.Close()
+	page := serve(t, web.Config{Campaign: load(t, dir), Gallery: gallery, Theme: theme(t), Events: log.Events, Finished: true})
 	_, table := look(t, page.URL()+"events")
 	_, through := look(t, page.URL()+"events?as="+table.Live.Eyes[0].ID)
 	last := through.Lines[len(through.Lines)-1]

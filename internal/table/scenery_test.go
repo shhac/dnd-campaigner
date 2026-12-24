@@ -42,9 +42,7 @@ func TestTheGMChoosesWhatAPlaceLooksLike(t *testing.T) {
 	log := openLog(t)
 	table := ember(t, log, 1, fake)
 	table.Gallery = gallery
-	if err := table.Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, table)
 	if len(refused) != 2 || !strings.Contains(refused[0], "has been drawn in: day, night") || !strings.Contains(refused[1], "Nobody is there. People are at: where the story opens") {
 		t.Errorf("mistakes were answered with %q", refused)
 	}

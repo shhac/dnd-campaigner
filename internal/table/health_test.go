@@ -55,9 +55,7 @@ func (o ordeal) play(t *testing.T) trial {
 		o.rolls = o.rolls[1:]
 		return n
 	})
-	if err := table.Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, table)
 	return got
 }
 

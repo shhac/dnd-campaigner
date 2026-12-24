@@ -102,9 +102,7 @@ func TestAStrangerGetsThePictureOfSomeoneLikeThem(t *testing.T) {
 	log := openLog(t)
 	table := ember(t, log, 1, fake)
 	table.Gallery = gallery
-	if err := table.Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, table)
 	if given := fake.given["Pell"].String(); !strings.Contains(given, "How you look: old human man; tall, stooped; wearing long grey coat") {
 		t.Errorf("nobody told Pell how they look:\n%s", given)
 	}
@@ -112,11 +110,7 @@ func TestAStrangerGetsThePictureOfSomeoneLikeThem(t *testing.T) {
 		t.Errorf("the wrong faces: %v", faces)
 	}
 
-	page, err := web.Start(web.Config{Campaign: table.Campaign, Gallery: gallery, Theme: theme(t), Events: log.Events, Finished: true})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer page.Close()
+	page := serve(t, web.Config{Campaign: table.Campaign, Gallery: gallery, Theme: theme(t), Events: log.Events, Finished: true})
 	sent, all := look(t, page.URL()+"events")
 	if strings.Contains(sent, "extras") {
 		t.Error("the page was told that a picture is a stock one")
@@ -163,9 +157,7 @@ func TestSomeoneWhosePictureIsTurnedDownIsDrawn(t *testing.T) {
 		asked <- looks
 		return "", context.Canceled
 	}
-	if err := table.Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, table)
 	select {
 	case looks := <-asked:
 		if looks.Clothes != "a long grey coat" {
@@ -193,9 +185,7 @@ func TestSomeoneNoPictureSuitsHasNone(t *testing.T) {
 	})
 	table := ember(t, openLog(t), 1, fake)
 	table.Gallery = stocked(t, map[string]map[string]string{"01": {"kind": "human man", "age": "old", "build": "tall, stooped", "clothes": "long grey coat"}})
-	if err := table.Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, table)
 	if face := table.state().Faces["cast/pell"]; face != "" || !strings.Contains(got, "No picture") {
 		t.Errorf("still shown as %q: %s", face, got)
 	}
@@ -239,17 +229,11 @@ func TestAStrangerIsDrawnWhilePlayGoesOn(t *testing.T) {
 		}
 		return nil
 	}
-	if err := table.Play(t.Context()); err != nil {
-		t.Fatal(err)
-	}
+	play(t, table)
 	if faces := table.state().Faces; faces["cast/pell"] != "extras/77" {
 		t.Fatalf("the picture was never put up: %v", faces)
 	}
-	page, err := web.Start(web.Config{Campaign: table.Campaign, Gallery: gallery, Theme: theme(t), Events: log.Events, Finished: true})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer page.Close()
+	page := serve(t, web.Config{Campaign: table.Campaign, Gallery: gallery, Theme: theme(t), Events: log.Events, Finished: true})
 	_, all := look(t, page.URL()+"events")
 	for _, l := range all.Lines {
 		if len(l.Text) > 0 && l.Text[0].T == "Evening." {
