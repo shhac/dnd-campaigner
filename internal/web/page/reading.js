@@ -183,6 +183,8 @@ export function range(l) {
   return [to - text.trimStart().length, from + text.trimEnd().length]
 }
 export const lastPart = l => parts(l).length - 1
+// unread is how many more times they'll press on before they have seen it all.
+export const unread = () => now.lines.slice(shown()).reduce((n, l) => n + parts(l).length, -1 - now.part)
 export const answered = l => (now.part === 0 && l.answers) || null
 export const wordsShown = l => (plain(l).slice(...range(l)) + ' ' + (introduced(l) || answered(l)?.text || '')).trim().split(/\s+/).length
 
@@ -211,7 +213,7 @@ export function words(l, from = 0, to = Infinity) {
 }
 
 const you = how => (playing() && now.game.as !== current()?.from ? how.replace(me()?.name || '\0', 'you') : how)
-export const route = l => kind(l).label || you(l.how || '').replace(/^to /, '→ ') + (l.quiet ? ', quietly' : '') + (l.loud ? ', shouting' : '') + (l.sung ? ' ♪' : '')
+export const route = l => kind(l).label || (you(l.how || '').replace(/^to /, '→ ') + (l.quiet ? ', quietly' : '') + (l.loud ? ', shouting' : '') + (l.sung ? ' ♪' : '')).replace(/^, /, '')
 
 // Whoever is thinking is working on what comes next, so it's shown only to
 // somebody who has caught up.

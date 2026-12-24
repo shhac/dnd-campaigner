@@ -1,7 +1,7 @@
 // Everything around the stage: the party's cards, the state of play, and the
 // two panels that slide in.
 import { $, el } from './dom.js'
-import { about, now, world, colour, kind, shown, finished, words, route, thinker, playing, me, member, signed, range, lastPart } from './reading.js'
+import { about, now, world, colour, kind, shown, finished, words, route, thinker, playing, me, member, signed, range, lastPart, unread } from './reading.js'
 import { dots, face } from './stage.js'
 import { icon, label } from './icons.js'
 import { waiting } from './sound.js'
@@ -77,7 +77,7 @@ function message() {
   if (playing() && me()?.dead) return 'You have died. You can still watch, or play somebody else.'
   if (playing() && me()?.down) return 'You’re out cold. The table rolls to see whether you hold on.'
   if (!lines.length) return 'The table is being set'
-  const left = lines.length - 1 - shown()
+  const left = unread()
   if (live.yours && !now.acting) return `Your turn is next, ${left > 0 ? `after ${left} more to read` : 'once you’ve read this'}.`
   if (now.notice) return now.notice
   if (who === 'gm' && lines.at(-1).kind === 'attempt') return 'The Game Master is deciding how that goes'

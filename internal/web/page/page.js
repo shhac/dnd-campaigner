@@ -1,7 +1,7 @@
 // The page draws what the server sends for one viewer and reports how far they
 // have read. It decides nothing about who may know what.
 import { $ } from './dom.js'
-import { now, world, forget, current, shown, finished, lastPart, isPlate, wordsShown, playing, member } from './reading.js'
+import { now, world, forget, current, shown, finished, caughtUp, lastPart, isPlate, wordsShown, playing, member } from './reading.js'
 import { backdrop, drawPeople, drawThinking, say, thread, alarm } from './stage.js'
 import { dice } from './dice.js'
 import { ahead, where, party, status, story, sheet, choices } from './panels.js'
@@ -21,7 +21,9 @@ const typefaces = {
 }
 const perMinute = { slow: 150, normal: 215, fast: 320, free: 215 }
 
-let source, timer
+let source // the view being opened, or the one on show once it has answered
+let showing // the one whose lines are on the page
+let timer
 const tooSoon = 400 // milliseconds in which a press was meant for the words before
 let turned = -tooSoon // when the page last moved on without being pressed
 let told = 0 // the last line the server has been told is read
@@ -111,12 +113,17 @@ async function raise() {
   tell(answer.ok ? 'You’re next, after whatever has been said already.' : answer.says)
 }
 
+// done is having read all of a line.
+function done(l) {
+  if (l.n > told) post('read', { n: (told = l.n) })
+  now.at = shown() + 1
+}
+
 function onward() {
   if (finished()) return
   const l = current()
   if (now.part < lastPart(l)) { now.part++; return render() }
-  if (l.n > told) post('read', { n: (told = l.n) })
-  now.at++
+  done(l)
   if (finished()) return carryOn() // the last line stays until there is another
   now.part = 0
   render()
@@ -162,14 +169,16 @@ function runFree() {
 // open looks through someone's eyes, or everyone's. Private is left out the
 // first time, when the owner's own choice decides.
 function open(as, secrets) {
-  const before = source, query = new URLSearchParams()
+  const query = new URLSearchParams()
   if (as) query.set('as', as)
   if (secrets !== undefined) query.set('private', secrets)
   if (current()) { query.set('was', now.game.page); query.set('line', current().n) }
+  if (source !== showing) source.close() // it hadn't answered, and isn't wanted now
   const opened = (source = new EventSource('events?' + query))
   let again = false // the browser has lost this view and found it again
   opened.addEventListener('hello', e => {
-    before?.close()
+    if (showing !== opened) showing?.close()
+    showing = opened
     const game = JSON.parse(e.data)
     if (now.game && now.game.run !== game.run) return location.reload() // another game is on at this address
     const back = sessionStorage.playing ?? localStorage.playing // whoever they were playing when the page closed
@@ -188,7 +197,9 @@ function open(as, secrets) {
     render()
   })
   opened.addEventListener('lines', e => {
-    const waiting = finished(), more = JSON.parse(e.data)
+    const more = JSON.parse(e.data), acted = now.acting && caughtUp()
+    if (acted) done(current()) // what comes of their own move is shown at once
+    const waiting = finished()
     now.lines.push(...more)
     if (more.some(l => l.met?.some(p => p.head))) forget() // they may have been on the page undrawn
     now.notice = ''
@@ -207,7 +218,7 @@ function open(as, secrets) {
   opened.addEventListener('live', e => {
     const { paused, past, begun, open: seats } = now.live
     now.live = JSON.parse(e.data)
-    if (past !== now.live.past || begun !== now.live.begun) return open(now.game.as, now.game.private) // their own pages say more now
+    if (opened === source && (past !== now.live.past || begun !== now.live.begun)) return open(now.game.as, now.game.private) // their own pages say more now
     if (seats !== now.live.open) controls()
     if (paused !== now.live.paused) return carryOn()
     where()
