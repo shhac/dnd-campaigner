@@ -62,7 +62,8 @@ func TestThePageKnowsWhenItIsDark(t *testing.T) {
 	for light, want := range map[string]bool{game.Day: false, game.Night: true} {
 		s := open(t, "the-ember-tithe",
 			game.Event{Kind: game.Session, Who: who, SeenBy: withGM(who...)},
-			game.Event{Kind: game.Setting, Actor: game.GM, Place: game.OpeningPlace, Look: "trade-road", Light: light, SeenBy: withGM(who...)},
+			game.Event{Kind: game.Arrival, Who: who, Place: "the road", SeenBy: withGM(who...)},
+			game.Event{Kind: game.Setting, Actor: game.GM, Place: "the road", Look: "trade-road", Light: light, SeenBy: withGM(who...)},
 			game.Event{Kind: game.Narration, Actor: game.GM, Text: "Ash.", SeenBy: withGM(who...)},
 		)
 		p := through(s, "verdakho")
