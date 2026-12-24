@@ -1,0 +1,101 @@
+package table
+
+import (
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/shhac/dnd-campaigner/internal/game"
+)
+
+// parted is a game in which Ossara and Verdakho have gone to the yard, and
+// nobody has anything to say to anybody. It returns the order of turns and what
+// the GM was told by each hand-over.
+func parted(t *testing.T, gm func(turn int, use call)) (order []string) {
+	fake := newFake(t, func(who string, turn int, heard string, use call) error {
+		switch {
+		case closing(heard):
+		case who == game.GM:
+			order = append(order, who)
+			if turn == 1 {
+				use("move", m{"who": []string{"Ossara", "Verdakho"}, "place": "the yard"})
+			}
+			if turn > 4 {
+				use("end_beat", m{"summary": "Done.", "took": 1})
+			}
+			gm(turn, use)
+		default:
+			order = append(order, who)
+			use("act", m{"text": "Nods."})
+		}
+		return nil
+	})
+	play(t, ember(t, openLog(t), 1, fake))
+	return order
+}
+
+func TestEverybodyInOnePlaceGoesBeforeTheGameCutsAway(t *testing.T) {
+	order := parted(t, func(_ int, use call) {
+		use("hand_over", handTo("Drakkenne", "Ossara", "Lasinne", "Verdakho"))
+	})
+	want := []string{
+		game.GM, "Drakkenne", "Lasinne", // two turns aren't enough to leave them after
+		game.GM, "Drakkenne", "Lasinne", "Ossara", "Verdakho", // four are
+	}
+	if len(order) < len(want) || !slices.Equal(order[:len(want)], want) {
+		t.Errorf("%v", order)
+	}
+}
+
+func TestTheGMIsAskedOnceNotToCutAwayTooSoon(t *testing.T) {
+	var answers []string
+	order := parted(t, func(turn int, use call) {
+		switch turn {
+		case 1:
+			use("hand_over", handTo("Drakkenne"))
+		case 2:
+			answers = append(answers, use("hand_over", handTo("Ossara")), use("hand_over", handTo("Ossara")))
+		default:
+			use("hand_over", handTo("Ossara"))
+		}
+	})
+	if len(answers) != 2 || !strings.Contains(answers[0], "too soon to cut away") || !strings.Contains(answers[0], "Drakkenne, Lasinne.") || strings.Contains(answers[1], "too soon") {
+		t.Errorf("the GM was told %q", answers)
+	}
+	if want := []string{game.GM, "Drakkenne", game.GM, "Ossara"}; !slices.Equal(order[:4], want) {
+		t.Errorf("%v", order)
+	}
+}
+
+func TestSomebodyAloneIsLeftSooner(t *testing.T) {
+	table := ember(t, openLog(t), 1, nil)
+	if err := table.arrival(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := table.Log.Record(game.Event{Kind: game.Arrival, Who: []string{"ossara"}, Place: "the yard", SeenBy: []string{game.GM}}); err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		place string
+		turns int
+		want  bool
+	}{
+		{"the yard", 1, true}, {"the yard", minAlone, false},
+		{game.OpeningPlace, minAlone, true}, {game.OpeningPlace, minStay, false},
+		{"nowhere anybody is", 0, false},
+	} {
+		if table.view = (view{c.place, c.turns}); table.lingers() != c.want {
+			t.Errorf("after %d turns at %q, lingering is %v", c.turns, c.place, !c.want)
+		}
+	}
+}
+
+func TestLotsDecideWhoGoesFirst(t *testing.T) {
+	rolls := []int{3, 17, 3, 20}
+	table := &Table{Config: Config{Lots: func(int) int { r := rolls[0]; rolls = rolls[1:]; return r }}}
+	ids := []string{"a", "b", "c", "d"}
+	table.drawLots(ids)
+	if !slices.Equal(ids, []string{"d", "b", "a", "c"}) {
+		t.Errorf("%v", ids)
+	}
+}

@@ -34,25 +34,32 @@ const cutIn = "It's a while since you did anything. If there's something you'd s
 //   - a person tries anything, or there's an attempt to settle and everyone else
 //     has gone, so that nobody is left hanging in mid-air;
 //   - someone who has had all their turns is spoken to again, so that a
-//     conversation goes on only if the GM lets it.
+//     conversation goes on only if the GM lets it;
+//   - the rest are somewhere else, and it's too soon to cut away from here.
+//
+// Everyone in one place goes before anyone in another.
 func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 	if err := t.ailing(); err != nil {
 		return nil, err
 	}
 	o := lineup{queue: t.overlooked(queue), turns: map[string]int{}}
 	t.unanswered = nil
-	for {
+	for played := false; ; played = true {
 		eager := t.able(t.keen(o.turns))
-		o.queue = ahead(eager, t.able(o.queue))
+		o.queue = ahead(eager, t.gathered(t.able(o.queue)))
 		if len(o.queue) == 0 {
 			return nil, nil
 		}
 		if len(t.unanswered) > 0 && len(eager) == 0 && o.queue[0] != o.cutting {
 			return o.queue, nil
 		}
-		if len(t.state().Pending) > 0 && !o.anyoneNew() {
+		if len(t.state().Pending) > 0 && !o.anyoneNew(t.inView) {
 			return o.queue, nil
 		}
+		if played && len(eager) == 0 && !t.inView(o.queue[0]) && t.lingers() {
+			return o.queue, nil
+		}
+		t.turnTo(o.queue[0])
 		id, extra := o.next()
 		did, err := t.goes(ctx, id, extra)
 		if err != nil {
@@ -99,10 +106,10 @@ func (o *lineup) next() (id, extra string) {
 	return id, cutIn
 }
 
-// anyoneNew brings forward whoever hasn't been yet, and says whether there is
-// anybody.
-func (o *lineup) anyoneNew() bool {
-	fresh := slices.DeleteFunc(slices.Clone(o.queue), func(id string) bool { return o.turns[id] > 0 })
+// anyoneNew brings forward whoever is here and hasn't been yet, and says whether
+// there is anybody.
+func (o *lineup) anyoneNew(here func(id string) bool) bool {
+	fresh := slices.DeleteFunc(slices.Clone(o.queue), func(id string) bool { return o.turns[id] > 0 || !here(id) })
 	o.queue = ahead(fresh, o.queue)
 	return len(fresh) > 0
 }
@@ -137,6 +144,7 @@ func (t *Table) overlooked(queue []string) []string {
 // goes gives one person their turn in a round, and returns what came of it.
 func (t *Table) goes(ctx context.Context, id, extra string) ([]game.Event, error) {
 	t.served(id)
+	t.view.turns++
 	t.quiet[id] = 0
 	for _, other := range t.state().Present() {
 		t.silent[other]++

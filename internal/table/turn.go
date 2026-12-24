@@ -19,6 +19,7 @@ type turn struct {
 	said, did int
 	tried     bool
 	handed    []string // characters the GM handed over to
+	warned    bool     // told that it's too soon to cut away
 	failure   error    // a fault of the table's own, such as a full disk
 
 	over   bool            // the model has finished, so a late call is refused

@@ -34,9 +34,12 @@ type Config struct {
 	Settings game.Settings
 	Opener   seat.Opener
 	Roll     dice.Roller
-	GM       seat.Model
-	Player   seat.Model
-	NPC      seat.Model
+	// Lots decides who goes first when the GM hands over to several. Without it,
+	// they go as the GM listed them.
+	Lots   dice.Roller
+	GM     seat.Model
+	Player seat.Model
+	NPC    seat.Model
 	// Own is a model for one person alone, by the name the log gives them.
 	Own map[string]seat.Model
 	// Draw makes a picture of someone nobody has drawn and says which extra it
@@ -77,6 +80,7 @@ type Table struct {
 	// questions are what the GM has asked in handing over, until each one's turn
 	// comes. The GM's next turn does away with any that never did.
 	questions map[string]handOverTurn
+	view      view
 	// silent counts the turns others have had since each character's last.
 	silent map[string]int
 
@@ -219,7 +223,7 @@ func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
 // closeScene ends a scene that has run its length. The last one of a session
 // gets a final word from the GM, so it doesn't stop mid-breath.
 func (t *Table) closeScene(ctx context.Context) error {
-	defer func() { t.rounds = 0 }()
+	defer func() { t.rounds, t.view = 0, view{} }()
 	if t.state().Beats+1 >= t.Settings.Beats {
 		if _, err := t.next(ctx, &turn{who: game.GM}, lastWord, ""); err != nil {
 			return err

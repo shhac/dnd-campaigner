@@ -214,8 +214,10 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			return nil
 		}
 		if who != game.GM {
-			if err := table.Nudge("lasinne", say("nudge-"+initial(who), "L")); err != nil {
-				t.Error(err)
+			if who != "Lasinne" { // or she'd never let anyone else go first
+				if err := table.Nudge("lasinne", say("nudge-"+initial(who), "L")); err != nil {
+					t.Error(err)
+				}
 			}
 			me, company := initial(who), below
 			switch {
@@ -296,10 +298,14 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("condition", m{"who": "Drakkenne", "condition": say("lit", below), "notes": say("lit-notes", "GD"), "to": []string{"Lasinne", "Ossara", "Currodze"}})
 			use("end_beat", m{"summary": say("summary", "G")})
 			use("hand_over", handTo("Verdakho", "Drakkenne", "Lasinne", "Ossara"))
-		case 3:
-			use("arrive", m{"who": "Tsveri", "place": "<<TOWER=GVTM>>"})
-			above = "GVTM"
-			use("hand_over", handTo("Tsveri", "Verdakho", "Drakkenne"))
+		case 3, 4:
+			if turn == 3 {
+				use("arrive", m{"who": "Tsveri", "place": "<<TOWER=GVTM>>"})
+				above = "GVTM"
+			}
+			for range 2 { // it may be too soon to cut away, and then it takes asking twice
+				use("hand_over", handTo("Tsveri", "Verdakho"))
+			}
 		default:
 			use("cue", m{"who": "Currodze", "prompt": say("cue-c", "GC")})
 			use("cue", m{"who": "Mardvex", "prompt": say("cue-m", "GM")})

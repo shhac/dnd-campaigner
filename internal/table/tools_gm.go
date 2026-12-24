@@ -115,7 +115,7 @@ func (t *Table) gmTools() []seat.Tool {
 			seat.Object(seat.Text("summary", "What changed, in a sentence or two. Only you see this."),
 				seat.Number("took", "How many minutes the scene took, besides any you've moved on with pass_time or rest. Talk around a table is 10 or 20.")),
 			gmTool(t, t.endBeat)),
-		seat.NewTool("hand_over", "Give party members the next turn, in order, and end yours. Choose whoever has most at stake, and don't leave anyone out for long.",
+		seat.NewTool("hand_over", "Give party members the next turn, and end yours. Choose whoever has most at stake, and don't leave anyone out for long. The table rolls for who goes first, and each hears whoever went before, so ask each about something of their own, that makes sense whatever the others do.",
 			seat.Object(seat.Each("turns", "One entry for each character who should go next.",
 				seat.Text("who", "The party member."),
 				seat.Text("prompt", "What is in front of them, in a sentence. Only they see this."),
@@ -286,7 +286,7 @@ func (t *Table) endBeat(_ *turn, a struct {
 	if _, err := t.Log.Record(t.taking(game.Event{Kind: game.Beat, Actor: game.GM, Text: a.Summary, SeenBy: []string{game.GM}}, a.Took)); err != nil {
 		return "", err
 	}
-	t.rounds = 0
+	t.rounds, t.view = 0, view{}
 	if t.finished() {
 		return "That was the last scene of the session. End your turn here.", nil
 	}
@@ -328,9 +328,17 @@ func (t *Table) handOver(now *turn, a handOverArgs) (string, error) {
 	if len(ids) == 0 {
 		return "", seat.Refuse("Name at least one party member.")
 	}
+	if !slices.ContainsFunc(ids, t.inView) {
+		if t.lingers() && !now.warned {
+			now.warned = true
+			return "", seat.Refuse("It's too soon to cut away from %q, where hardly anything has happened since we got there. Hand over to someone there: %s. If this really can't wait, hand over again just as you did.", t.view.place, strings.Join(t.names(t.able(t.state().At(t.view.place))), ", "))
+		}
+		t.turnTo(ids[0])
+	}
 	for i, id := range ids {
 		t.questions[id] = a.Turns[i]
 	}
+	t.drawLots(ids)
 	now.handed = ids
 	return "Over to " + strings.Join(t.names(ids), ", ") + ". End your turn here.", nil
 }
