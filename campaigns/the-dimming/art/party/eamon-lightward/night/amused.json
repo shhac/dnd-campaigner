@@ -1,0 +1,27 @@
+{
+  "who": "eamon-lightward",
+  "look": "night",
+  "for": "for bed",
+  "mood": "amused",
+  "stance": "One corner of the mouth lifts against his will and the eyes narrow warmly; he looks down and aside to hide it, chin dipped, shoulders loosened, thumb tapping the harness strap.",
+  "shows": {
+    "kind": "human man",
+    "age": "early thirties",
+    "build": "tall, broad-shouldered",
+    "hair": "dark brown, cropped, sun-gold on top",
+    "skin": "light tan, faintly greenish",
+    "clothes": "a grey short-sleeved training shirt and olive drill trousers with a drawstring",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.524,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/eamon-lightward/appearance.md",
+    "sha256": "76527d5800da775926a1c11a35d3bb5ba3b14824b7eb468315ef77b21669e449"
+  },
+  "approved": true
+}

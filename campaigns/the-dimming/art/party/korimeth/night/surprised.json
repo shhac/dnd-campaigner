@@ -1,0 +1,27 @@
+{
+  "who": "korimeth",
+  "look": "night",
+  "for": "for bed",
+  "mood": "surprised",
+  "stance": "Eyes very wide, both brows high, lips parted in a small round; head pulled back on the long neck, a bright violet flush across the cheeks, the lens forgotten in raised, spread fingers.",
+  "shows": {
+    "kind": "Vel'ashi woman",
+    "age": "young adult",
+    "build": "slender, short",
+    "hair": "her white hair in one tight, short plait",
+    "skin": "blue-grey to violet",
+    "clothes": "a pale blue one-piece sleepsuit with a high collar and six pencil pockets",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.54,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/korimeth/appearance.md",
+    "sha256": "b256ec1d0414f3f8b3d812ef278cd96b91be2ebca22f20a08cd39de1326bf01a"
+  },
+  "approved": true
+}

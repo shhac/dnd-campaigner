@@ -1,0 +1,27 @@
+{
+  "who": "korimeth",
+  "look": "night",
+  "for": "for bed",
+  "mood": "angry",
+  "stance": "Cold rather than loud: chin raised, eyes narrowed to slits, nostrils tight, lips pressed thin; a darker violet floods her cheeks and neck, and she grips the shut journal hard against her.",
+  "shows": {
+    "kind": "Vel'ashi woman",
+    "age": "young adult",
+    "build": "slender, short",
+    "hair": "her white hair in one tight, short plait",
+    "skin": "blue-grey to violet",
+    "clothes": "a pale blue one-piece sleepsuit with a high collar and six pencil pockets",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.526,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/korimeth/appearance.md",
+    "sha256": "b256ec1d0414f3f8b3d812ef278cd96b91be2ebca22f20a08cd39de1326bf01a"
+  },
+  "approved": true
+}
