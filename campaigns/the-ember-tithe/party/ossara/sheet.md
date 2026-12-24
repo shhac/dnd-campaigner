@@ -88,7 +88,7 @@
 - A small pouch of dried lavender (the smell reminds her of the shop)
 
 ### Currency
-A hidden pouch of 28 silver coins she tells no one about. This is not wealth. This is the difference between negotiating from something and negotiating from nothing, and she will not spend it unless survival demands it.
+28 silver marks. They are in a hidden pouch that she tells no one about. This is not wealth. This is the difference between negotiating from something and negotiating from nothing, and she will not spend it unless survival demands it.
 
 ## Personality
 

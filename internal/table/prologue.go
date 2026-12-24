@@ -38,6 +38,9 @@ func (t *Table) prologue(ctx context.Context) error {
 	// start again from the log.
 	t.leave()
 	t.rounds = 0
+	if _, err := t.rested(p.Who, true); err != nil { // every prologue is some time before
+		return err
+	}
 	_, err := t.Log.Record(game.Event{Kind: game.Prologue, Closed: true, Text: p.Then, SeenBy: withGM([]string{p.Who})})
 	return err
 }

@@ -96,7 +96,7 @@
 - A small jar of rendered tallow (for waterproofing, wound-sealing, and cooking)
 
 ### Currency
-No coins. She came to barter. The grain is her currency, and she knows exactly what it's worth in iron nails.
+None. She came to barter. The grain is her currency, and she knows exactly what it's worth in iron nails.
 
 ## Personality
 

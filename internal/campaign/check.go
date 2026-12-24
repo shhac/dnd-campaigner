@@ -28,6 +28,9 @@ func (c *Campaign) Problems() []string {
 		for _, skill := range m.Sheet.unscored {
 			found = append(found, fmt.Sprintf("party/%s/sheet.md lists %s without its total bonus, so it would roll as if untrained", m.ID, skill))
 		}
+		for _, problem := range m.Sheet.problems {
+			found = append(found, fmt.Sprintf("party/%s/sheet.md: %s", m.ID, problem))
+		}
 		if len(c.answering(fold(m.Name))) > 1 {
 			found = append(found, fmt.Sprintf("party/%s is called %s at the table, and so is someone else, so neither could be spoken to by that name", m.ID, m.Name))
 		}

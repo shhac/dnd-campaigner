@@ -26,6 +26,11 @@ const ways = {
     details: ({ checks }) => [choose('skill', 'With', checks.map(c => [c.name, `${c.name} ${signed(c.bonus)}`])), ...spending(), unseen(), face()],
     args: text => ({ skill: draft.skill, doing: text, using: using(), hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
   },
+  give: {
+    name: 'Give', sent: 'It’s out of your hands. Add something more, or you’re done.', tab: () => true, asks: p => `What ${p.name} hands over or pays`, send: () => 'Give it',
+    details: () => [...having(), choose('given', 'To', [...near().map(p => [p.name, p.name]), ['', 'Nobody']]), unseen()],
+    args: text => ({ what: text, to: draft.given || undefined, hidden: draft.hidden || undefined }),
+  },
   torn: {
     name: 'Torn', tab: () => true, send: () => 'Roll for it',
     details: ({ conflicts }) => [choose('over', 'Over', conflicts.map(c => [c, c]))],
@@ -47,7 +52,7 @@ const ways = {
 const moods = ['amused', 'angry', 'worried', 'sad', 'surprised', 'determined', 'hurt']
 
 // What has been written stays until it's sent, whatever happens on the page.
-const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, mood: '', skill: '', over: '', outfit: '', spend: false, using: {} })
+const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, mood: '', skill: '', over: '', given: null, outfit: '', spend: false, using: {} })
 let draft = fresh()
 let nudged = '' // whoever is being nudged, if anybody is
 let folded = false
@@ -72,7 +77,7 @@ export function hand() {
   if (!open) return void (drawn = '')
   box.style.setProperty('--c', whose().colour)
   $('#turn').style.setProperty('--c', whose().colour)
-  const wanted = [nudged, now.live.yours, way(), folded, wearing(), how(), ...have().map(c => c.now), ...world().stage.people].join(' ')
+  const wanted = [nudged, now.live.yours, way(), folded, wearing(), how(), ...have().map(c => c.now), me()?.numbers?.money, ...(me()?.numbers?.things || []).map(t => t.name), ...world().stage.people].join(' ')
   if (wanted === drawn) return
   const first = !drawn
   drawn = wanted
@@ -116,18 +121,19 @@ const how = () => (me() ? [condition(me()), ...counts().filter(c => !c.of && c.n
 const counts = () => me()?.numbers?.counts || []
 const have = () => counts().filter(c => c.use)
 const wearing = () => me()?.look
+const near = () => world().stage.people.filter(id => id !== now.game.as).map(id => world().people.get(id)).filter(Boolean)
 
 // quietly is whoever is near enough to say something to alone.
 function quietly() {
-  const near = world().stage.people.filter(id => id !== now.game.as).map(id => world().people.get(id)).filter(Boolean)
-  draft.to = draft.to.filter(id => near.some(p => p.id === id))
-  draft.whisper &&= near.length > 0
-  if (!near.length) return []
+  const others = near()
+  draft.to = draft.to.filter(id => others.some(p => p.id === id))
+  draft.whisper &&= others.length > 0
+  if (!others.length) return []
   const chip = (data, on, name) => el('button', { className: 'chip', ...data, 'aria-pressed': on }, name)
-  const one = near.length === 1 && near[0]
+  const one = others.length === 1 && others[0]
   return [chip({ 'data-to': '' }, !draft.whisper, 'Aloud'),
     one ? chip({ 'data-to': one.id }, draft.to.length > 0, `Quietly to ${one.name}`) : chip({ 'data-does': 'whisper', 'aria-expanded': draft.whisper }, draft.whisper, draft.whisper ? 'Quietly to' : 'Quietly…'),
-    ...(draft.whisper && !one ? near.map(p => chip({ 'data-to': p.id }, draft.to.includes(p.id), p.name)) : [])]
+    ...(draft.whisper && !one ? others.map(p => chip({ 'data-to': p.id }, draft.to.includes(p.id), p.name)) : [])]
 }
 
 // spending is what this could use up. Each touch uses one more, until there are
@@ -144,6 +150,12 @@ function spending() {
 const using = () => {
   const all = Object.entries(draft.using).map(([what, how_many]) => ({ what, how_many }))
   return all.length ? all : undefined
+}
+
+// having is what they've come by, to pick from, and their money.
+function having() {
+  const { things = [], money } = me()?.numbers || {}
+  return [...things.map(({ name }) => el('button', { className: 'chip', 'data-offer': name }, name)), money ? el('small', { className: 'purse' }, `You have ${money}`) : '']
 }
 
 const unseen = () => toggle('hide', 'unseen', 'Unnoticed', draft.hidden)
@@ -216,9 +228,10 @@ function use(name) {
   build()
 }
 
-function pressed({ dataset: { does: what, way: chosen, to, use: one } }) {
+function pressed({ dataset: { does: what, way: chosen, to, use: one, offer } }) {
   if (chosen) { draft.way = chosen; return hand() }
   if (one) return use(one)
+  if (offer) { const text = box.querySelector('textarea'); text.value = offer; return text.focus() }
   if (to === undefined) return does[what]?.()
   draft.whisper = !!to
   // Only Aloud stops it being quiet, so nothing meant for one person is ever

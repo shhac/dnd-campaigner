@@ -29,7 +29,7 @@ A player only ever sees those files and what happens in front of them. So a shee
 
 | Path | Holds |
 |---|---|
-| `campaign.json` | who is in the party at the start, if not everyone. `cover` is the start screen: `text`, a few sentences on what anyone must know to follow the first scene, and `lines`, one for each character there at the start, as the others would introduce them. `prologue` is below |
+| `campaign.json` | who is in the party at the start, if not everyone. `cover` is the start screen: `text`, a few sentences on what anyone must know to follow the first scene, and `lines`, one for each character there at the start, as the others would introduce them. `money` names the coins if they aren't gp, sp and cp: one group for each sort that can be changed for each other, with what each coin is worth in the smallest, such as `[{"crown": 100, "bit": 10, "penny": 1}]`. `prologue` is below |
 | `common/world.md` | what anyone living there knows |
 | `party/opening.md` | the starting party's situation as play begins |
 | `gm/overview.md` | pitch, factions, threat, shape |

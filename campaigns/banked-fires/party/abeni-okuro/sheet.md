@@ -125,7 +125,7 @@ It all goes through her voice and her breath: a shimmer of hot air that changes 
 - Thirteen unsigned letters from women in the city, sewn into the lining of the coat
 
 ### Currency
-2 gp (crowns), 5 sp (bits)
+2 crowns, 5 bits
 
 ## Personality
 

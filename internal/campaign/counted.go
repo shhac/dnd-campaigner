@@ -1,7 +1,6 @@
 package campaign
 
 import (
-	"errors"
 	"fmt"
 	"regexp"
 	"slices"
@@ -130,9 +129,6 @@ func parseCounts(text string) ([]Counted, error) {
 		if slices.ContainsFunc(all[:i], func(other Counted) bool { return same(other.Name) == same(c.Name) }) {
 			return nil, fmt.Errorf("%s is counted twice", c.Name)
 		}
-	}
-	if strings.Contains(text, "\n### Spell Slots") {
-		return nil, errors.New("list the spell slots in " + runsOut + ", such as \"1st-level spell slots\"")
 	}
 	return all, nil
 }

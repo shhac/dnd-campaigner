@@ -9,6 +9,8 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
 // Sheet is the part of a character sheet the game does arithmetic with. The rest
@@ -25,6 +27,7 @@ type Sheet struct {
 	Counts []Counted
 
 	unscored []string // skills listed without a bonus
+	problems []string // what else the table couldn't make sense of
 }
 
 // Attack is a weapon or a spell they aim, and its bonus to hit.
@@ -223,6 +226,9 @@ func ParseSheet(text string) (Sheet, error) {
 	if s.Counts, err = parseCounts(text); err != nil {
 		return s, err
 	}
+	if strings.Contains(text, "\n### Spell Slots") {
+		s.problems = append(s.problems, "has a table of Spell Slots, which nothing counts. List them in "+runsOut+", such as \"1st-level spell slots\"")
+	}
 	s.Conflicts, err = parseConflicts(section(text, "Inner Conflict"))
 	return s, err
 }
@@ -341,4 +347,16 @@ func (c Conflict) covers() error {
 		return fmt.Errorf("the ranges stop at %d instead of 20", next-1)
 	}
 	return nil
+}
+
+// Began finds something somebody started with on their sheet, by what they'd call
+// it.
+func (m Character) Began(name string) bool {
+	things, _, _ := strings.Cut(section(m.sheet.Text, "Equipment"), "\n### Currency\n")
+	for line := range strings.Lines(things) {
+		if !strings.HasPrefix(line, "#") && game.Within(game.Words(name), game.Words(line)) {
+			return true
+		}
+	}
+	return false
 }

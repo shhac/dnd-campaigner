@@ -146,6 +146,9 @@ func (s *Screen) Event(e game.Event) {
 		s.condition(e)
 	case game.Tally:
 		s.tally(e)
+	case game.Hand:
+		who, how := e.Exchange.How(func(id string) string { return s.people([]string{id}) }, e.Exchange.From == "" || e.Witnessed(e.Exchange.From))
+		s.block(who+s.paint(dim, " · "+how), "", "")
 	case game.Rest:
 		s.block(s.people(e.Who)+s.paint(dim, " · "+game.Resting(len(e.Who), e.Long)), "", "")
 	case game.Prompt:

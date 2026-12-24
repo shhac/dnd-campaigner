@@ -13,5 +13,6 @@
       "silani-shen": "A Vel’ashi diplomat who likes humans, and gets their sayings wrong.",
       "thaneshi": "Vel’ashi. Lives alone in the forest, and sleeps in trees."
     }
-  }
+  },
+  "money": [{"standard credit": 1}, {"trade token": 1}]
 }

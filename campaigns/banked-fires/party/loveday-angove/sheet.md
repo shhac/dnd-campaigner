@@ -98,7 +98,7 @@ Age 27. She.
 - A small book of the Rule, much read
 
 ### Currency
-6 gp (crowns), 4 sp (bits)
+6 crowns, 4 bits
 
 ## Personality
 

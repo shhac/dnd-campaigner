@@ -23,6 +23,8 @@ func (v *view) word(e game.Event, line *Line) {
 		line.caption(v.crowd(e.Who), e.Text)
 	case game.Prologue:
 		line.caption("", e.Text)
+	case game.Hand:
+		line.caption(e.Exchange.How(v.name, e.Exchange.From == "" || e.Witnessed(e.Exchange.From)))
 	case game.Rest:
 		line.caption(v.crowd(e.Who), game.Resting(len(e.Who), e.Long))
 	case game.Session:

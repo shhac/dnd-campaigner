@@ -121,7 +121,7 @@ It's a knack with warmth, and that's all it is: moving it out of here and into t
 - A brass pipe-layer's tally stamped S. CARTHEW, worn nearly smooth
 
 ### Currency
-4 gp (crowns), 9 sp (bits)
+4 crowns, 9 bits
 
 ## Personality
 

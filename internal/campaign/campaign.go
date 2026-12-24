@@ -27,6 +27,7 @@ type Character struct {
 	Sheet    Sheet
 
 	sheet, appearance, notes Doc
+	money                    map[string]int // what they start with
 	answersTo                []string
 }
 
@@ -38,6 +39,7 @@ type Campaign struct {
 	Cast      []Person
 	Prologue  *Prologue // nil if the campaign has none
 	Cover     Cover
+	Money     Money
 
 	docs []Doc
 }
@@ -55,6 +57,7 @@ type settings struct {
 	StartingParty []string  `json:"starting_party"`
 	Prologue      *Prologue `json:"prologue"`
 	Cover         Cover     `json:"cover"`
+	Money         Money     `json:"money"`
 }
 
 // Load reads the whole campaign once, so nothing written to the folder during a
@@ -84,6 +87,16 @@ func Load(dir string) (*Campaign, error) {
 		return nil, err
 	}
 	c.Cover = chosen.Cover
+	if c.Money = chosen.Money; len(c.Money) == 0 {
+		c.Money = ordinary
+	}
+	for i, m := range c.Party {
+		purse, err := c.Money.begins(m.sheet.Text)
+		c.Party[i].money = purse
+		if err != nil {
+			c.Party[i].Sheet.problems = append(m.Sheet.problems, err.Error())
+		}
+	}
 	c.Cast = c.people()
 	return c, nil
 }

@@ -143,6 +143,13 @@ function conditions(p) {
   return how.length ? [el('h3', {}, 'How they are'), el('ul', { className: 'how' }, ...how.map(one))] : []
 }
 
+// belongings is money, and whatever has changed since their sheet was written.
+function belongings({ money, things = [], gone = [] }) {
+  if (!money && !things.length && !gone.length) return []
+  const one = ({ name, notes }) => el('li', {}, el('b', {}, name), notes || '')
+  return [el('h3', {}, 'Belongings'), el('ul', { className: 'how' }, ...[money && { name: money }, ...things, ...gone.map(name => ({ name, notes: 'Gone' }))].filter(Boolean).map(one))]
+}
+
 function numbers(n) {
   if (!n) return []
   const fact = (v, name) => (v ? el('span', {}, el('b', {}, v), name) : '')
@@ -152,6 +159,7 @@ function numbers(n) {
     el('dl', {}, ...['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'].map(a => el('div', {}, el('dt', {}, a), el('dd', {}, signed(n.abilities[a] ?? 0))))),
     n.counts?.length ? el('h3', {}, 'What’s left') : '',
     el('ul', {}, ...(n.counts || []).map(c => el('li', {}, el('span', {}, c.name), el('b', {}, c.of ? `${c.now} of ${c.of}` : c.now)))),
+    ...belongings(n),
     skills.length ? el('h3', {}, 'Good at') : '',
     el('ul', {}, ...skills.map(([k, v]) => el('li', {}, el('span', {}, k), el('b', {}, signed(v))))),
   ]

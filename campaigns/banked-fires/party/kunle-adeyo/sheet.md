@@ -102,7 +102,7 @@ Age 31. He. The first name is said KOON-leh.
 - Playing cards, a little shaved
 
 ### Currency
-3 gp (crowns), 1 sp (bit). He owes thirty-two crowns to a man called Penny Trew
+3 crowns, 1 bit. He owes thirty-two crowns to a man called Penny Trew
 
 ## Personality
 

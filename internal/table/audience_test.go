@@ -284,6 +284,9 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("hurt", m{"who": "Lasinne", "dice": "1", "from": say("hurt-below", below), "to": []string{"Drakkenne", "Ossara", "Currodze"}})
 			use("tally", m{"who": "Drakkenne", "what": "<<fury=GD>>", "change": 2})
 			use("rest", m{"who": []string{"Drakkenne", "Lasinne"}})
+			use("change_hands", m{"what": "<<trinket=GD>>", "into": "Drakkenne", "notes": "<<trinket-notes=GD>>", "to": []string{"Drakkenne"}})
+			use("change_hands", m{"what": "<<jewel=GDLOC>>", "into": "Ossara", "notes": "<<jewel-notes=GO>>", "to": []string{"Drakkenne", "Lasinne", "Currodze"}})
+			use("change_hands", m{"what": "<<jewel=GDLOC>>", "from": "Ossara", "into": "Drakkenne", "notes": "<<theft=GD>>", "to": []string{"Drakkenne"}})
 			use("condition", m{"who": "Drakkenne", "condition": say("ill", "GD"), "notes": say("ill-notes", "GD")})
 			use("condition", m{"who": "Drakkenne", "condition": say("marked", "G"), "notes": say("marked-notes", "G"), "unaware": true})
 			use("condition", m{"who": "Drakkenne", "condition": say("lit", below), "notes": say("lit-notes", "GD"), "to": []string{"Lasinne", "Ossara", "Currodze"}})
@@ -348,6 +351,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Lasinne nudge-V1=L",
 		"Drakkenne hurt2=GD", "Lasinne hurt-below2=GDLOC", "Drakkenne ill-notes2=GD", "Ossara lit2=GDLOC", "gm marked2=G",
 		"Ossara power=GO", "gm power=GO", "Drakkenne fury=GD",
+		"Drakkenne trinket=GD", "Drakkenne trinket-notes=GD", "Lasinne jewel=GDLOC", "Ossara jewel-notes=GO", "Drakkenne theft=GD",
 		"Ossara garb-open=" + everyone, "Verdakho garb-secret=GVTM", "Mardvex garb-secret=GVTM",
 	} {
 		if !seen[want] {

@@ -84,7 +84,6 @@ func TestATableOfCountsHasToMakeSense(t *testing.T) {
 		head + "| Rage | 3 | sunrise |\n":                                    "comes back after",
 		head + "| Rage | 3 | - |\n| rage | 2 | - |\n":                        "counted twice",
 		rises + "| Heat | spell slots, by their level | some |\n":            "takes a number off",
-		"\n### Spell Slots\n| 1st |\n|---|\n| 4 |\n":                         "list the spell slots in",
 		head + "| Rage | 3 | long rest |\n" + rises + "| Heat | x | all |\n": "",
 	} {
 		_, err := parseCounts(text)

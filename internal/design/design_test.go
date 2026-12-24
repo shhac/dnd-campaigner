@@ -179,7 +179,9 @@ func TestACharacterIsReadWithTheirOwnSheetOnly(t *testing.T) {
 // nobody who won't be given it.
 func TestEveryNewPersonHasAReaderOfTheirOwn(t *testing.T) {
 	sheet, _ := os.ReadFile("../../campaigns/the-ember-tithe/party/lasinne/sheet.md")
-	as := func(name string) string { return strings.Replace(string(sheet), "# Lasinne", "# "+name, 1) }
+	as := func(name string) string { // with coins that an inn takes
+		return strings.NewReplacer("# Lasinne", "# "+name, "gold crowns", "gp", "silver marks", "sp").Replace(string(sheet))
+	}
 	f := &fake{t: t}
 	var again, saved string
 	f.play = func(_ string, use use) string {

@@ -96,7 +96,7 @@
 - A blanket she keeps giving away
 
 ### Currency
-3 gp, 8 sp -- almost nothing. She left Kethenvari with seeds, not coin.
+3 gold crowns, 8 silver marks. Almost nothing. She left Kethenvari with seeds, not coin.
 
 ## Personality
 

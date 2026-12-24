@@ -105,6 +105,11 @@ type Numbers struct {
 	Skills    map[string]int `json:"skills"`
 	// Counts are what they use up, and what builds up in them.
 	Counts []Count `json:"counts,omitempty"`
+	// Money and Things are what they have as far as this viewer knows, Things
+	// being what they've come by in play, and Gone what they no longer have.
+	Money  string       `json:"money,omitempty"`
+	Things []game.Thing `json:"things,omitempty"`
+	Gone   []string     `json:"gone,omitempty"`
 }
 
 // Count is how much somebody has of something. Of is nothing for what builds up,

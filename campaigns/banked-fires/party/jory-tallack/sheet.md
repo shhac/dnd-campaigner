@@ -123,7 +123,7 @@ He doesn't call them spells. They're things that happen when he pushes at the wa
 - Half a saffron bun in paper
 
 ### Currency
-2 gp (crowns), 7 sp (bits), 12 cp
+2 crowns, 7 bits, 12 pennies
 
 ## Personality
 

@@ -14,5 +14,6 @@
       "lasinne": "A temple healer. She’ll see to the wound before she asks your name.",
       "ossara": "A cloth merchant’s daughter. Quick with a joke, and quicker with a price."
     }
-  }
+  },
+  "money": [{"gold crown": 10, "silver mark": 1}]
 }

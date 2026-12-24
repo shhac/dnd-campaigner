@@ -82,6 +82,8 @@ func (v *view) shows(e game.Event) bool {
 		return true
 	case game.Afflict:
 		return !v.unmet(e.Actor) && (v.Private || slices.ContainsFunc(e.SeenBy, v.campaign.InParty))
+	case game.Hand:
+		return v.Private || slices.ContainsFunc(e.SeenBy, v.campaign.InParty)
 	case game.Roll:
 		return e.Roll != nil
 	case game.Move:

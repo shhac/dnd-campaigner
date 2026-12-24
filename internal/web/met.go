@@ -160,6 +160,9 @@ func (v *view) person(k known) Person {
 	p.Looks = body(v.campaign.Appearance(k.id).Text)
 	if v.Counts(k.id) {
 		p.Numbers = numbers(c, v.state, v.Secrets())
+		if v.Secrets() {
+			p.Numbers.Money, p.Numbers.Things, p.Numbers.Gone = v.campaign.Money.Wealth(c.Purse(v.learnt)), v.learnt.Things[k.id], v.learnt.Parting[k.id]
+		}
 	}
 	return p
 }

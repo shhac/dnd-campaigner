@@ -120,7 +120,7 @@ It's all one thing to her, the moving of warmth from here to there: frost to sto
 - Her will, in three versions
 
 ### Currency
-45 gp (crowns)
+45 crowns
 
 ## Personality
 

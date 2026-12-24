@@ -170,7 +170,7 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 	}
 	// A page that showed nothing would pass everything above.
 	for _, want := range []string{
-		"Ossara noticed1=GO", "Lasinne O-whisper1=GLO", "Verdakho V-journal1=V", "Verdakho V-hidden1=GV", "Ossara ask-o1=GO", "Lasinne nudge-V1=L", "Ossara power=GO", "Drakkenne fury=GD",
+		"Ossara noticed1=GO", "Lasinne O-whisper1=GLO", "Verdakho V-journal1=V", "Verdakho V-hidden1=GV", "Ossara ask-o1=GO", "Lasinne nudge-V1=L", "Ossara power=GO", "Drakkenne fury=GD", "Drakkenne trinket-notes=GD", "Lasinne jewel=GDLOC", "Ossara jewel-notes=GO", "Drakkenne theft=GD",
 		"Drakkenne C-aloud1=" + everyoneHere, "Verdakho M-aloud1=GVM", "Ossara file:party/lasinne/appearance.md",
 		"Ossara planted-square-day=" + everyoneHere, "Verdakho planted-belfry-night=GVTM", "Tsveri planted-belfry-night=GVTM",
 	} {
@@ -187,7 +187,7 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 	if belfry == "" || answer.StatusCode != http.StatusNotFound {
 		t.Errorf("Ossara's page answered %s for the picture of a place she hasn't been", answer.Status)
 	}
-	for _, private := range []string{"journal", "nudge", "note", "ask-", "brief-", "cue-", "why-", "summary", "power=", "fury=", "file:party/ossara/sheet.md"} {
+	for _, private := range []string{"journal", "nudge", "note", "ask-", "brief-", "cue-", "why-", "summary", "power=", "fury=", "-notes", "theft", "file:party/ossara/sheet.md"} {
 		if strings.Contains(public, private) {
 			t.Errorf("the whole table's page has %s without being asked for it", private)
 		}

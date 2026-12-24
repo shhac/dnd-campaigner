@@ -94,7 +94,7 @@
 - A small book of Valduri legal precedent (pocket-sized, leather-bound, the one luxury he refused to abandon)
 
 ### Currency
-A handful of silver marks and two gold crowns — hidden in a sewn pocket. He knows currency is nearly meaningless under occupation, but the habit of keeping reserves is older than the crisis.
+2 gold crowns, 7 silver marks. They're hidden in a sewn pocket. He knows currency is nearly meaningless under occupation, but the habit of keeping reserves is older than the crisis.
 
 ## Personality
 

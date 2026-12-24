@@ -31,6 +31,12 @@ type State struct {
 	// Counts are what people have used up or that has built up in them, by whose
 	// they are and what they're called. Whatever isn't here is as their sheet says.
 	Counts map[string]map[string]Count
+	// Things are what people have come by in play, Parting what they began with
+	// and no longer have, and Purses their money once it has changed, by its
+	// smallest coin.
+	Things  map[string][]Thing
+	Parting map[string][]string
+	Purses  map[string]map[string]int
 	// Pending are attempts the GM hasn't settled, oldest first.
 	Pending []Event
 }
@@ -63,7 +69,8 @@ type Role struct{ Name, Called, Place string }
 // Begin is a game in which nothing has happened.
 func Begin() State {
 	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{},
-		Bodies: map[string]Body{}, Counts: map[string]map[string]Count{}}
+		Bodies: map[string]Body{}, Counts: map[string]map[string]Count{},
+		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}}
 }
 
 // Replay works out the state after some events.
@@ -104,6 +111,8 @@ func (s *State) Apply(e Event) {
 		s.fare(e.Actor, *e.Saves)
 	case Afflict:
 		s.condition(e)
+	case Hand:
+		s.exchange(*e.Exchange)
 	case Tally:
 		s.tally(e)
 	case Tick:

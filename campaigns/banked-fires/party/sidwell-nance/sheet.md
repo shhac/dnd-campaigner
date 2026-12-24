@@ -116,7 +116,7 @@ Heat into a wound, to close it. Heat into the rod, till it glows. A stillness th
 - Dry biscuit
 
 ### Currency
-9 gp (crowns)
+9 crowns
 
 ## Personality
 
