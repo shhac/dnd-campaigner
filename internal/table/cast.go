@@ -58,7 +58,7 @@ func (t *Table) castGMTools() []seat.Tool {
 				seat.Text("who", "Who."),
 				seat.Text("prompt", "What is in front of them, in a sentence. Only they see this. Say what they notice or feel, not what to say."),
 				seat.Maybe(seat.Flag("won_over", "true if the party has earned or forced the truth out of them, as with a check that went well. Otherwise they may think better of telling a secret."))),
-			t.cue),
+			vetted(t, t.cued, t.cue)),
 		seat.NewTool("exit", "Let someone you brought in go, once they've left the story for now.",
 			seat.Object(seat.Text("who", "Who.")),
 			gmTool(t, t.exit)),

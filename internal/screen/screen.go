@@ -187,6 +187,9 @@ func manner(e game.Event) string {
 	if e.Sung {
 		how = append(how, "singing")
 	}
+	if e.Loud {
+		how = append(how, "shouting")
+	}
 	if e.Toward != "" {
 		how = append(how, "to "+e.Toward)
 	}

@@ -157,6 +157,8 @@ func load(t *testing.T, dir string) *campaign.Campaign {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// What has to be made plain early has tests of its own.
+	c.Early = nil
 	return c
 }
 
