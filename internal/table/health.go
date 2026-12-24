@@ -152,7 +152,7 @@ func (t *Table) patient(a hurtArgs) (campaign.Character, []string, error) {
 	if err != nil {
 		return c, nil, err
 	}
-	return c, withGM(with(c.ID, known[1:])), nil
+	return c, adding(c.ID, known), nil
 }
 
 func (t *Table) condition(_ *turn, a conditionArgs) (string, error) {

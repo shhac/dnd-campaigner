@@ -76,6 +76,9 @@ func perceiving(s game.State, ids []string, doer, without string) []string {
 
 func withGM(ids []string) []string { return append([]string{game.GM}, ids...) }
 
+// adding is an audience that somebody is in for certain. The GM is always first.
+func adding(id string, seen []string) []string { return withGM(with(id, seen[1:])) }
+
 func with(id string, others []string) []string {
 	if slices.Contains(others, id) {
 		return others

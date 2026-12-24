@@ -76,7 +76,7 @@ func (t *Table) give(now *turn, id string, a giveArgs) (string, error) {
 	}
 	seen := t.sees(id, a.Hidden)
 	if to != "" {
-		seen = withGM(with(to, seen[1:]))
+		seen = adding(to, seen)
 	}
 	who, how := x.How(t.name, true)
 	answer, err := t.does(t.voiced(game.Event{Kind: game.Hand, Actor: id, Exchange: &x, SeenBy: seen}), a.Hidden, nil, who+" "+how+"."+t.leaves(x, id))
@@ -114,7 +114,7 @@ func (t *Table) changeHands(_ *turn, a handArgs) (string, error) {
 		x.Notes = notes
 	}
 	if into != "" {
-		known = withGM(with(into, known[1:]))
+		known = adding(into, known)
 	}
 	who, how := x.How(t.name, true)
 	return t.record(game.Event{Kind: game.Hand, Actor: game.GM, Exchange: &x, SeenBy: known}, who+" "+how+"."+t.leaves(x, from)+t.leaves(x, into))

@@ -279,14 +279,7 @@ func (c *choices) inBrowser(cmd *cobra.Command, config table.Config, draw draws,
 	defer closePage()
 	log.Recorded, config.Hold, config.Thinking, config.Asking = page.Recorded, page.Hold, page.Thinking, page.Asking
 	if sorter != nil {
-		reader := &names.Reader{Opener: config.Opener, Model: *sorter}
-		defer reader.Close()
-		listening := names.Listen(ctx, config.Campaign, log, reader.Ask)
-		defer listening.Close()
-		log.Recorded = func(e game.Event) {
-			page.Recorded(e)
-			listening.Hear(e)
-		}
+		defer sortNames(ctx, config, *sorter)()
 	}
 	config.Gallery = page.Gallery // nobody sees a picture in the terminal
 	if draw != nil {
@@ -301,6 +294,22 @@ func (c *choices) inBrowser(cmd *cobra.Command, config table.Config, draw draws,
 	fmt.Println("\nThe session is over. The page stays open until you press Ctrl-C.")
 	<-ctx.Done()
 	return nil
+}
+
+// sortNames has a model find out what the names in a game are, and returns what
+// stops it.
+func sortNames(ctx context.Context, config table.Config, model seat.Model) (stop func()) {
+	reader := &names.Reader{Opener: config.Opener, Model: model}
+	listening := names.Listen(ctx, config.Campaign, config.Log, reader.Ask)
+	shown := config.Log.Recorded
+	config.Log.Recorded = func(e game.Event) {
+		shown(e)
+		listening.Hear(e)
+	}
+	return func() {
+		listening.Close()
+		reader.Close()
+	}
 }
 
 // onPage plays a session, once somebody has said how they want to play if the

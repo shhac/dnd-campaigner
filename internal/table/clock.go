@@ -262,21 +262,3 @@ func (t *Table) time(id string) string {
 	}
 	return told + "\n\n"
 }
-
-// sleeps says why somebody can't sleep a night through yet, if they can't.
-func (t *Table) sleeps(s game.State, id string) error {
-	woke, slept := s.Slept[id]
-	tired := woke + game.DayLong - game.SleepLong
-	if !slept || s.Clock >= tired {
-		return nil
-	}
-	return seat.Refuse("%s slept until %s, and won't sleep a night through again before %s. They can have a short rest.", t.name(id), t.Campaign.Time.Dated(woke), t.Campaign.Time.Dated(tired))
-}
-
-func (t *Table) nobodyDying(ids []string) error {
-	s := t.state()
-	if i := slices.IndexFunc(ids, func(id string) bool { return s.Down(id) && !s.Bodies[id].Saves.Stable() }); i >= 0 {
-		return seat.Refuse("%s is dying, and there's no time to spare. Settle that first.", t.name(ids[i]))
-	}
-	return nil
-}
