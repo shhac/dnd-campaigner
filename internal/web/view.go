@@ -40,6 +40,7 @@ type Line struct {
 	// How says who it was for, in words.
 	How   string `json:"how,omitempty"`
 	Quiet bool   `json:"quiet,omitempty"`
+	Sung  bool   `json:"sung,omitempty"`
 	// Mood is what the face of whoever did it shows.
 	Mood  string   `json:"mood,omitempty"`
 	Aimed []string `json:"aimed,omitempty"`

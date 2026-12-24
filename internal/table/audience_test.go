@@ -224,7 +224,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 				company = above
 			}
 			use("journal", m{"text": say(me+"-journal", me)})
-			use("say", m{"text": say(me+"-aloud", company)})
+			use("say", m{"text": say(me+"-aloud", company), "talking_to": say(me+"-toward", company), "sung": true})
 			use("say", m{"text": say(me+"-whisper", whispered(company, me)), "to": []string{"Lasinne", "Takkele <<name-tried=G" + me + ">>"}})
 			use("act", m{"text": say(me+"-act", company)})
 			use("act", m{"text": say(me+"-hidden", "G"+me), "hidden": true, "mood": "hurt"})

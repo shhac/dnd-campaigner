@@ -66,6 +66,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-
 #say .tag b{flex:none;background:var(--c);color:var(--ink);padding:8px 14px 9px}
 #say .tag span{background:var(--ink);color:var(--paper);padding:8px 14px 9px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
 #say.quiet .body{background:var(--hush);color:var(--paper);font-size:22px;font-style:italic}#say.quiet .tail{background:var(--hush);width:26px}
+#say.sung .body{font-style:italic;line-height:1.5}#say.sung .body .icon{display:inline-block;width:1em;height:1em;vertical-align:-.12em;color:color-mix(in srgb,var(--c),var(--ink) 45%)}
+.sway{display:inline-block;animation:sway 1.9s calc(var(--i,0)*.13s) infinite ease-in-out}
+@keyframes sway{0%,100%{transform:translateY(.09em)}50%{transform:translateY(-.13em) rotate(-1deg)}}
+#say .notes{position:absolute;right:5%;top:-6px;display:flex;gap:9px;color:var(--c);pointer-events:none;filter:drop-shadow(0 2px 0 var(--ink))}
+.notes .icon{width:27px;height:27px;stroke-width:2.6;animation:rise 2.6s infinite ease-out both}.notes .icon:nth-child(2){animation-delay:.8s}.notes .icon:nth-child(3){animation-delay:1.500s}
+@keyframes rise{0%{opacity:0;transform:translateY(8px)}25%{opacity:1}100%{opacity:0;transform:translateY(-52px) rotate(14deg)}}
 #say.action .body,#say.attempt .body,#say.inner .body{background:var(--ink);color:var(--paper);font:italic 21px/1.38 var(--read)}
 #say.action .tail,#say.attempt .tail,#say.inner .tail{background:var(--ink)}
 #say.action,#say.attempt,#say.inner,#say.quiet{filter:drop-shadow(0 5px 0 var(--c))}

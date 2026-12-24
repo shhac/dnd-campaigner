@@ -87,7 +87,7 @@ function entry(l, i) {
   const text = l.roll ? [`${l.roll.what}: ${l.roll.dice.join(', ')}, total ${l.roll.total}`] : words(l)
   const e = el('button', { className: 'entry' + (i === shown() ? ' now' : ''), css: { '--c': colour(l.from) } },
     el('h3', {}, el('b', {}, beat ? '' : l.fromName || ''), ' ' + [beat ? 'The scene ends' : route(l), l.skill].filter(Boolean).join(', ')),
-    el('span', { className: done ? 'did' : '' }, quoted ? '“' : '', ...text, quoted ? '”' : ''))
+    el('span', { className: done ? 'did' : '' }, quoted ? (l.sung ? '♪ ' : '“') : '', ...text, quoted ? (l.sung ? ' ♪' : '”') : ''))
   e.dataset.line = i
   return e
 }

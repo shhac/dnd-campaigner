@@ -20,7 +20,7 @@ func (v *view) word(e game.Event, line *Line) {
 	switch e.Kind {
 	case game.Speech:
 		line.Text = v.spans(strings.Trim(e.Text, "“”\""))
-		line.Quiet = len(e.To) > 0
+		line.Quiet, line.Sung = len(e.To) > 0, e.Sung
 	case game.Roll:
 		line.Roll = &Roll{What: e.RolledFor(), Dice: e.Roll.Dice, Kept: e.Roll.Kept, Modifier: e.Roll.Modifier, Total: e.Roll.Total, Sides: e.Roll.Sides()}
 		line.Text = nil
@@ -62,9 +62,12 @@ func (v *view) word(e game.Event, line *Line) {
 	}
 	if v.everyone() {
 		v.toTable(e, line)
-		return
+	} else {
+		v.toCharacter(e, line)
 	}
-	v.toCharacter(e, line)
+	if e.Toward != "" {
+		line.How = "to " + e.Toward
+	}
 }
 
 func (v *view) from(e game.Event) (id, name string) {
@@ -94,6 +97,8 @@ func (v *view) toTable(e game.Event, line *Line) {
 		line.How = "to " + v.names(others)
 	case line.Quiet:
 		line.How = "to " + strings.Join(e.To, ", ")
+	case e.Kind == game.Speech:
+		line.How = "alone"
 	case e.Actor != game.GM:
 		line.How = "nobody else"
 	}

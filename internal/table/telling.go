@@ -237,6 +237,12 @@ func (t *Table) deed(e game.Event, who string) string {
 }
 
 func (t *Table) speaker(to, who string, e game.Event) string {
+	if e.Sung {
+		who += ", singing"
+	}
+	if e.Toward != "" {
+		return who + ", to " + e.Toward
+	}
 	if len(e.To) == 0 {
 		return who
 	}

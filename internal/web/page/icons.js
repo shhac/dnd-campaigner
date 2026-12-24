@@ -26,6 +26,7 @@ const icons = {
   loud: [...speaker, 'M15.5 9a4.2 4.2 0 0 1 0 6', 'M18 6.500a8 8 0 0 1 0 11'],
   silent: [...speaker, 'M16 9.500l5 5', 'M21 9.500l-5 5'],
   music: notes,
+  note: ['M9.5 18V4c.6 3.200 5.500 3.600 5.500 8', 'M9.500 18a3 2.500 0 1 1-6 0a3 2.500 0 1 1 6 0Z'],
   nomusic: [...notes, 'M3 3l18 18'],
   slow: dial('M11 14.4 7.8 12.6'),
   normal: dial('M12 13.800V10.2'),

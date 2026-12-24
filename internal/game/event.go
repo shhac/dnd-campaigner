@@ -76,7 +76,9 @@ type Event struct {
 	// Told is who had been given a name for the actor by then, and what it was.
 	Told   map[string]string `json:"told,omitempty"`
 	Text   string            `json:"text"`
-	To     []string          `json:"to,omitempty"` // for a whisper: who it was meant for
+	To     []string          `json:"to,omitempty"`     // for a whisper: who it was meant for
+	Toward string            `json:"toward,omitempty"` // for speech: what it was said to, if that can't answer
+	Sung   bool              `json:"sung,omitempty"`   // for speech
 	SeenBy []string          `json:"seen_by"`
 
 	Roll   *dice.Result `json:"roll,omitempty"`

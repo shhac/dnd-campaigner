@@ -25,6 +25,7 @@ func scene() []game.Event {
 		{Kind: game.Speech, Actor: "ossara", Text: "We can pay.", SeenBy: append(all, keeper)},
 		{Kind: game.Action, Actor: "ossara", Text: "Ossara puts a coin on the bar.", SeenBy: append(all, keeper)},
 		{Kind: game.Speech, Actor: "lasinne", Text: "She's afraid.", To: []string{"Ossara"}, SeenBy: []string{gm, "lasinne", "ossara"}},
+		{Kind: game.Speech, Actor: "verdakho", Text: "Easy.", Toward: "the mule", Sung: true, SeenBy: []string{gm, "verdakho"}},
 		{Kind: game.Action, Actor: "verdakho", Text: "Verdakho tries the back door.", SeenBy: []string{gm, "verdakho"}},
 		{Kind: game.Roll, Actor: "verdakho", Text: "stealth, " + roll.String(), Roll: &roll, SeenBy: []string{gm, "verdakho"}},
 		{Kind: game.Move, Actor: gm, Who: []string{"verdakho"}, Place: "the yard", SeenBy: []string{gm, "verdakho"}},
@@ -66,6 +67,9 @@ Ossara → everyone
 
 Lasinne → Ossara · quietly
   “She's afraid.”
+
+Verdakho → alone · singing, to the mule
+  “Easy.”
 
 Verdakho → nobody else
   Verdakho tries the back door.

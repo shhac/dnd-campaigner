@@ -17,7 +17,7 @@ const ways = {
 const moods = ['amused', 'angry', 'worried', 'sad', 'surprised', 'determined', 'hurt']
 
 // What has been written stays until it's sent, whatever happens on the page.
-const fresh = () => ({ way: 'say', to: [], hidden: false, mood: '', skill: '', over: '', outfit: '' })
+const fresh = () => ({ way: 'say', to: [], hidden: false, sung: false, mood: '', skill: '', over: '', outfit: '' })
 let draft = fresh()
 let nudged = '' // whoever is being nudged, if anybody is
 let folded = false
@@ -93,7 +93,7 @@ const wearing = () => world().people.get(now.game.as)?.look
 function details(doing) {
   const { checks, conflicts } = now.game.self || { checks: [], conflicts: [] }
   const signed = n => (n < 0 ? '−' + -n : '+' + n)
-  if (doing === 'say') return [...quietly(), face()]
+  if (doing === 'say') return [...quietly(), singing(), face()]
   if (doing === 'act') return [unseen(), face()]
   if (doing === 'try') return [choose('skill', 'With', checks.map(c => [c.name, `${c.name} ${signed(c.bonus)}`])), unseen(), face()]
   if (doing === 'torn') return [choose('over', 'Over', conflicts.map(c => [c, c]))]
@@ -115,6 +115,13 @@ function quietly() {
   return [chip('', 'Aloud', !draft.to.length), ...near.map(p => chip(p.id, `Quietly to ${p.name}`, draft.to.includes(p.id)))]
 }
 
+function singing() {
+  const b = el('button', { className: 'chip' }, icon('music'), 'Sing it')
+  b.dataset.does = 'sing'
+  b.setAttribute('aria-pressed', draft.sung)
+  return b
+}
+
 function unseen() {
   const b = el('button', { className: 'chip' }, icon('unseen'), 'Unnoticed')
   b.dataset.does = 'hide'
@@ -134,7 +141,7 @@ function move() {
   const text = box.querySelector('textarea')?.value.trim() || '', mood = draft.mood || undefined
   const names = draft.to.map(id => world().people.get(id).name)
   return {
-    say: { text, to: names.length ? names : undefined, mood },
+    say: { text, to: names.length ? names : undefined, sung: draft.sung || undefined, mood },
     act: { text, hidden: draft.hidden || undefined, mood },
     try: { skill: draft.skill, doing: text, hidden: draft.hidden || undefined, mood },
     torn: { over: draft.over },
@@ -149,7 +156,7 @@ async function send() {
   const answer = await (who ? post('seat', { who, do: 'nudge', text: text.value }) : post('move', { tool: doing, with: move() }))
   if (!answer.ok) return refused(answer.says)
   if (text) text.value = ''
-  Object.assign(draft, { mood: '', hidden: false, to: [] })
+  Object.assign(draft, { mood: '', hidden: false, sung: false, to: [] })
   if (who) return drop(`${person(who).name} will lean that way when their turn comes.`)
   build()
   if (doing === 'torn') refused(answer.says)
@@ -192,7 +199,7 @@ function pressed(b) {
     draft.to = to && !draft.to.includes(to) ? [...draft.to, to] : to ? draft.to.filter(id => id !== to) : []
     return build()
   }
-  return { send, done, fold: () => fold(true), drop: () => drop(), hide: () => { draft.hidden = !draft.hidden; build() } }[does]?.()
+  return { send, done, fold: () => fold(true), drop: () => drop(), hide: () => { draft.hidden = !draft.hidden; build() }, sing: () => { draft.sung = !draft.sung; build() } }[does]?.()
 }
 
 let changed = () => {}

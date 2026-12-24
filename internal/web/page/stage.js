@@ -93,9 +93,18 @@ export function drawThinking() {
 
 const caption = l => (l.kind === 'beat' ? 'The scene ends' : [l.fromName, l.how].filter(Boolean).join(' '))
 
+// song has notes at both ends in place of quotation marks.
+function song(l) {
+  const said = words(l, ...range(l))
+  said.filter(w => w.className === 'sway').forEach((w, i) => w.style.setProperty('--i', i))
+  return el('div', { className: 'body' }, icon('note'), ' ', ...said, ' ', icon('music'))
+}
+const rising = () => el('div', { className: 'notes' }, ...['note', 'music', 'note'].map(n => icon(n)))
+
 function bubble(l) {
   if (isPlate(l)) return el('div', { className: 'body' }, caption(l))
   const last = parts(l).length - 1, { quoted } = kind(l)
+  if (l.sung) return song(l)
   return el('div', { className: 'body' }, quoted && now.part === 0 ? '“' : '', ...words(l, ...range(l)), quoted && now.part === last ? '”' : '')
 }
 
@@ -112,11 +121,11 @@ export function say(l) {
   const box = $('#say'), count = parts(l).length, who = figureOf(l.from)
   if (l.roll) return box.replaceChildren()
   const plate = isPlate(l), told = !plate && (kind(l).boxed || !who), how = route(l)
-  box.className = [l.kind, l.quiet ? 'quiet' : '', plate ? 'plate' : told ? 'told' : ''].join(' ')
+  box.className = [l.kind, l.quiet ? 'quiet' : '', l.sung ? 'sung' : '', plate ? 'plate' : told ? 'told' : ''].join(' ')
   box.style.setProperty('--c', colour(l.from))
   box.style.setProperty('--below', under($('#where')) + 'px')
   box.replaceChildren(el('div', { className: now.part ? '' : told || l.quiet ? 'seep' : 'pop' },
-    el('div', { className: 'tag' }, el('b', {}, l.fromName || ''), how ? el('span', {}, how) : ''), bubble(l), el('div', { className: 'tail' }),
+    el('div', { className: 'tag' }, el('b', {}, l.fromName || ''), how ? el('span', {}, how) : ''), bubble(l), l.sung ? rising() : '', el('div', { className: 'tail' }),
     el('div', { className: 'under' }, l.skill ? el('b', {}, icon('try'), el('span', {}, l.skill)) : '', count > 1 ? el('span', {}, `${now.part + 1} of ${count}`) : '')))
   if (!plate && !told) place(box, l, who)
 }

@@ -130,7 +130,7 @@ func (s *Screen) Event(e game.Event) {
 	case game.Narration:
 		s.block(s.route(e, ""), "", e.Text)
 	case game.Speech:
-		s.block(s.route(e, quietly(e)), s.speech(e), "“"+strings.Trim(e.Text, "“”\"")+"”")
+		s.block(s.route(e, manner(e)), s.speech(e), "“"+strings.Trim(e.Text, "“”\"")+"”")
 	case game.Action:
 		s.block(s.route(e, ""), italic, e.Text)
 	case game.Attempt:
@@ -154,11 +154,19 @@ func (s *Screen) Event(e game.Event) {
 
 var labels = map[game.Kind]string{game.Ruling: "ruling", game.Note: "note", game.Journal: "journal", game.Inner: "private roll", game.Nudge: "nudge"}
 
-func quietly(e game.Event) string {
+// manner is how something was said.
+func manner(e game.Event) string {
+	var how []string
 	if len(e.To) > 0 {
-		return "quietly"
+		how = append(how, "quietly")
 	}
-	return ""
+	if e.Sung {
+		how = append(how, "singing")
+	}
+	if e.Toward != "" {
+		how = append(how, "to "+e.Toward)
+	}
+	return strings.Join(how, ", ")
 }
 
 // route is who something came from and who perceived it.
@@ -184,6 +192,9 @@ func (s *Screen) audience(e game.Event) string {
 	party := game.Replay(s.events).Present()
 	if len(others) > 1 && !slices.ContainsFunc(party, func(id string) bool { return !perceived(id) }) {
 		return s.paint(dim, "everyone")
+	}
+	if len(others) == 0 && e.Kind == game.Speech {
+		return s.paint(dim, "alone")
 	}
 	if len(others) == 0 && e.Actor != game.GM {
 		return s.paint(dim, "nobody else")

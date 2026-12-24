@@ -14,8 +14,9 @@ import (
 
 // A turn is a moment at the table, not a chapter.
 const (
-	maxSaid = 3
-	maxDid  = 3
+	maxSaid   = 3
+	maxDid    = 3
+	maxToward = 60
 )
 
 // aside is a stage direction written into speech. A word or two between
@@ -30,6 +31,8 @@ type (
 		To      []string `json:"to"`
 		Mood    string   `json:"mood"`
 		KnownAs string   `json:"known_as"`
+		Toward  string   `json:"talking_to"`
+		Sung    bool     `json:"sung"`
 	}
 	actArgs struct {
 		Text   string `json:"text"`
@@ -98,6 +101,8 @@ func (t *Table) sayTool(id string) seat.Tool {
 	fields := []seat.Field{
 		seat.Text("text", "Only the words spoken, without quotation marks."),
 		seat.Maybe(seat.List("to", "Names, to say it quietly so that only they hear. Leave out to speak normally.")), moodField(),
+		seat.Maybe(seat.Text("talking_to", "Only when these words are for yourself, or for an animal or thing that can't answer: which it is, in a few plain words, such as \"herself\" or \"the old mule\". Use say again for words to anyone or anything else.")),
+		seat.Maybe(seat.Flag("sung", "true if you sing these words.")),
 	}
 	if _, ok := game.InCast(id); ok {
 		fields = append(fields, seat.Maybe(seat.Text("known_as", "Only when these words tell people what to call you: the name you give them, true or not.")))
@@ -141,6 +146,16 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 	if aside.MatchString(a.Text) {
 		return "", seat.Refuse("Put only the words spoken in text. Use act for the rest, or to if it's said quietly.")
 	}
+	if len([]rune(a.Toward)) > maxToward {
+		return "", seat.Refuse("Say who or what you're talking to in a few words.")
+	}
+	if len(a.To) > 0 && a.Toward != "" {
+		return "", seat.Refuse("Use to for people, or talking_to for something that can't answer, but not both.")
+	}
+	heard := t.hears(id, a.To)
+	if err := t.unknown(id, a.Toward, heard); err != nil {
+		return "", err
+	}
 	if now.said == maxSaid {
 		return "", seat.Refuse("That's plenty for one turn. Let someone answer.")
 	}
@@ -149,7 +164,7 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 		return "", err
 	}
 	now.said++
-	return t.record(t.voiced(game.Event{Kind: game.Speech, Actor: id, Name: name, Text: a.Text, To: a.To, Mood: a.Mood, SeenBy: t.hears(id, a.To)}), "Said.")
+	return t.record(t.voiced(game.Event{Kind: game.Speech, Actor: id, Name: name, Text: a.Text, To: a.To, Toward: strings.TrimSpace(a.Toward), Sung: a.Sung, Mood: a.Mood, SeenBy: heard}), "Said.")
 }
 
 func (t *Table) act(now *turn, id string, a actArgs) (string, error) {

@@ -136,6 +136,9 @@ export function range(l) {
 export const lastPart = l => parts(l).length - 1
 export const wordsShown = l => plain(l).slice(...range(l)).split(/\s+/).length
 
+// Every word of a song rises and falls, one after another.
+const sway = text => text.split(/(\s+)/).filter(Boolean).map(w => (w.trim() ? el('span', { className: 'sway' }, w) : w))
+
 export function words(l, from = 0, to = Infinity) {
   const out = []
   let i = 0
@@ -143,6 +146,7 @@ export function words(l, from = 0, to = Infinity) {
     const t = s.t.slice(Math.max(0, from - i), Math.max(0, to - i))
     i += s.t.length
     if (!t) continue
+    if (l.sung && !s.p) { out.push(...sway(t)); continue }
     const inner = s.p ? el('span', { className: 'nm', css: { '--n': colour(s.p) } }, t) : t
     out.push(s.w ? el('em', { className: 'written' }, inner) : inner)
   }
@@ -150,7 +154,7 @@ export function words(l, from = 0, to = Infinity) {
 }
 
 const you = how => (playing() && now.game.as !== current()?.from ? how.replace(world().people.get(now.game.as)?.name || '\0', 'you') : how)
-export const route = l => kind(l).label || you(l.how || '').replace(/^to /, '→ ') + (l.quiet ? ', quietly' : '')
+export const route = l => kind(l).label || you(l.how || '').replace(/^to /, '→ ') + (l.quiet ? ', quietly' : '') + (l.sung ? ' ♪' : '')
 
 // Whoever is thinking is working on what comes next, so it's shown only to
 // somebody who has caught up.

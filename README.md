@@ -72,7 +72,7 @@ Choose somebody when the game starts, or change your mind later: the cog, then *
 
 When your turn comes, a panel opens once you've read what led up to it:
 
-- **Say** something aloud, or quietly to people you pick.
+- **Say** something aloud, or quietly to people you pick, or sing it.
 - **Do** something, openly or unnoticed.
 - **Try** something that might fail, and which skill you're trying it with. The Game Master decides how hard it is, and the dice decide the rest, so this ends your turn.
 - **Torn**: roll for one of your character's own conflicts, when you'd rather they decided for themselves.

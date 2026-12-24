@@ -32,12 +32,12 @@ func theme(t *testing.T) web.Theme {
 }
 
 type pageLine struct {
-	N              int
-	Kind, FromName string
-	Text           []struct{ T string }
-	From, Mood     string
-	Met            []struct{ ID, Name, Look string }
-	Stage          *struct {
+	N                   int
+	Kind, FromName, How string
+	Text                []struct{ T string }
+	From, Mood          string
+	Met                 []struct{ ID, Name, Look string }
+	Stage               *struct {
 		People  []string
 		Picture string
 	}

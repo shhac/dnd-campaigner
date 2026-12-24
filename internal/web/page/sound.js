@@ -76,6 +76,10 @@ const sounds = {
     tone(c, out, at, { from, to: from * 1.3, shape: 'triangle', last: .09, level: .36 })
     tone(c, out, at + .055, { from: from * 1.5, shape: 'triangle', last: .1, level: .21 })
   },
+  song(c, out, at, { fromName }) {
+    const from = pitch(fromName)
+    for (const [i, step] of [0, 4, 7, 5].entries()) tone(c, out, at + i * .17, { from: from * 2 ** (step / 12), shape: 'triangle', last: i === 3 ? .5 : .24, rise: .03, level: .28 })
+  },
   whisper(c, out, at) {
     breath(c, out, at, { from: 2600, to: 4200, last: .22, rise: .06, level: .24 })
     breath(c, out, at + .17, { from: 3800, to: 2300, last: .3, rise: .06, level: .20 })
@@ -116,6 +120,7 @@ export function soundOf(l) {
   const spoken = l.kind === 'speech', done = l.kind === 'action' || l.kind === 'attempt'
   if ((spoken || done) && l.mood === 'hurt') return 'hurt'
   if ((spoken || done) && l.quiet) return 'whisper'
+  if (l.sung) return 'song'
   if (l.kind === 'action') return 'deed'
   return names.includes(l.kind) ? l.kind : ''
 }
