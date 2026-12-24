@@ -123,15 +123,6 @@ func (t *Table) passTool(id string) seat.Tool {
 		during(t, id, playing, func(*turn, noArgs) (string, error) { return "End your turn here.", nil }))
 }
 
-// allows is what every public act has to pass: something to say, and nothing
-// left for the GM to settle first.
-func (n *turn) allows(text string) error {
-	if n.tried {
-		return waiting
-	}
-	return needs(text)
-}
-
 func needs(text string) error {
 	if strings.TrimSpace(text) == "" {
 		return seat.Refuse("There was nothing in it.")

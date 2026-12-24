@@ -1,0 +1,87 @@
+package table
+
+import (
+	"fmt"
+	"strings"
+
+	"github.com/shhac/dnd-campaigner/internal/game"
+)
+
+const (
+	playerBriefing = "It's your turn. What do you do?"
+	playerReminder = "Nobody heard that: only your tools reach the table. Use say, act or try, or pass."
+	castBriefing   = "It's your moment. The people around you know you as %q, unless you've told them a name. What do you do?"
+	castReminder   = "Nobody heard that: only your tools reach anyone. Use say or act, or pass."
+	gmReminder     = "The table is waiting. Text outside your tools reaches nobody. Settle anything still open, then hand_over to someone."
+	endingReminder = "The table is waiting. Text outside your tools reaches nobody. Play this part with narrate."
+	lastWord       = "This is the last scene of the session and it has run its length. Narrate one closing image, then use end_beat."
+	nobodyLeft     = "The last of the party has died, so this is where the story ends. Narrate one closing image, to everyone, and stop there."
+	journalPrompt  = "The session is over. Write one journal entry, as your character would write it tonight, in the past tense: what mattered, what you think of the others now, and what you're keeping to yourself. It is private, and it is what you'll remember next time."
+	notePrompt     = "The session is over. Write one note to yourself for next time: where things stand, threads left open, what the people you play intend, and anything you promised or set up."
+)
+
+// gmBriefing is what the GM needs to run the next moment.
+func (t *Table) gmBriefing(last bool) string {
+	s := t.state()
+	lines := append([]string{"[The table]", fmt.Sprintf("Scene %d of %d this session.", s.Beats+1, t.Settings.Beats)}, t.standing(s)...)
+	switch {
+	case last:
+		lines = append(lines, "This scene has run long. Bring it to a close this turn with end_beat.")
+	case s.Beats+1 >= t.Settings.Beats:
+		lines = append(lines, "This is the last scene of the session. Build it to a resting place, or a question worth coming back for.")
+	}
+	return strings.Join(lines, "\n")
+}
+
+// standing is who is where, and what is waiting on the GM.
+func (t *Table) standing(s game.State) []string {
+	var lines []string
+	if sat := t.sitting(s.Present()); len(sat) > 0 {
+		lines = append(lines, "Played by a person, who is waiting while others talk: "+strings.Join(t.names(sat), ", ")+".")
+	}
+	for _, place := range places(s) {
+		lines = append(lines, fmt.Sprintf("At %q: %s.%s", place, strings.Join(t.names(s.At(place)), ", "), t.scenery(s, place)))
+	}
+	for _, id := range s.Outsiders() {
+		role := s.Cast[id]
+		lines = append(lines, fmt.Sprintf("In play: %s, known as %s, at %q.", role.Name, t.knownAs(id), role.Place))
+		if t.overheard(id, role) {
+			lines = append(lines, fmt.Sprintf("The party has heard the name %s. If they'd know by now that it's %q, use enter again with the name in as.", role.Name, role.Called))
+		}
+	}
+	lines = append(lines, t.ailments(s)...)
+	if odd := t.oddlyDressed(s.Present()); odd != "" {
+		lines = append(lines, odd)
+	}
+	if len(t.unanswered) > 0 {
+		lines = append(lines, "A conversation has gone back and forth, and is waiting on: "+strings.Join(t.names(t.unanswered), ", ")+". Hand over to them to let it go on, or move the story along.")
+	}
+	if len(t.owed) > 0 {
+		lines = append(lines, "Still to have a turn, after whoever you hand over to: "+strings.Join(t.names(t.owed), ", ")+".")
+	}
+	var quiet []string
+	for _, id := range t.able(s.Present()) {
+		if t.quiet[id] > 1 {
+			quiet = append(quiet, t.name(id))
+		}
+	}
+	if len(quiet) > 0 {
+		lines = append(lines, "Quiet for a while: "+strings.Join(quiet, ", ")+".")
+	}
+	for _, a := range s.Pending {
+		lines = append(lines, fmt.Sprintf("Waiting for you to settle: %s, %s", t.name(a.Actor), a.Trying()))
+	}
+	return lines
+}
+
+func (t *Table) asks(id string) (ask, reminder string) {
+	if game.Outside(id) {
+		return t.reminders(id) + fmt.Sprintf(castBriefing, t.called(id)), castReminder
+	}
+	return t.reminders(id) + playerBriefing, playerReminder
+}
+
+// reminders are what somebody is told as their turn starts, whatever has happened.
+func (t *Table) reminders(id string) string {
+	return t.clothes(id) + t.health(id) + t.exposed(id)
+}

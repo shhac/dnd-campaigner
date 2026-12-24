@@ -156,16 +156,6 @@ func (t *Table) pass(id string) {
 	now.cancel()
 }
 
-// spent is whether a person's turn has nothing left in it: the Game Master has
-// something to settle, or the journal is written, or the table has a fault.
-func (n *turn) spent() bool { return n.tried || (n.closing && n.acted) || n.failure != nil }
-
-// finished ends a person's turn. The caller holds mu.
-func (n *turn) finished() {
-	n.over, n.acted = true, true
-	close(n.done)
-}
-
 func (t *Table) seated(id string) bool {
 	t.mu.Lock()
 	defer t.mu.Unlock()

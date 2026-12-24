@@ -6,10 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"slices"
-	"strings"
 
-	"github.com/shhac/dnd-campaigner/internal/campaign"
-	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 )
 
@@ -40,63 +37,6 @@ func (s *Server) Seat(t Seats) { s.pace.change(func() { s.pace.seats = t }) }
 // Asking says whose turn is waiting for a person, or nobody's.
 func (s *Server) Asking(who string, journal bool) {
 	s.pace.change(func() { s.pace.asked, s.pace.journal = who, journal })
-}
-
-// self is what somebody has in front of them to play a character. It is theirs
-// alone, so only a page that looks through their eyes is sent it.
-type self struct {
-	Checks    []check  `json:"checks"`
-	Conflicts []string `json:"conflicts"`
-	Outfits   []outfit `json:"outfits,omitempty"` // their usual one first, if they have more than that
-	Pages     []sheet  `json:"pages"`
-}
-
-type check struct {
-	Name  string `json:"name"`
-	Bonus int    `json:"bonus"`
-}
-
-type outfit struct {
-	Look    string `json:"look"`
-	For     string `json:"for"`
-	Clothes string `json:"clothes"`
-}
-
-type sheet struct {
-	Title string `json:"title"`
-	Text  string `json:"text"`
-}
-
-func (s *Server) selfOf(id string) *self {
-	c, ok := s.Campaign.Character(id)
-	if !ok {
-		return nil
-	}
-	mine := &self{}
-	for _, name := range c.Sheet.Everything() {
-		bonus, _ := c.Sheet.Modifier(name) // every one of these is on the sheet
-		mine.Checks = append(mine.Checks, check{name, bonus})
-	}
-	for _, conflict := range c.Sheet.Conflicts {
-		mine.Conflicts = append(mine.Conflicts, conflict.When)
-	}
-	if owned := s.Gallery.Wardrobe(id); len(owned) > 1 {
-		for _, o := range owned {
-			mine.Outfits = append(mine.Outfits, outfit(o))
-		}
-	}
-	docs := s.Campaign.ForPlayer(id, game.Replay(s.Events()).Past)
-	slices.Reverse(docs) // who they are matters before what everyone knows
-	for _, d := range docs {
-		mine.Pages = append(mine.Pages, sheet{titled(d), body(d.Text)})
-	}
-	return mine
-}
-
-// titled is a page's own heading.
-func titled(d campaign.Doc) string {
-	heading, _, _ := strings.Cut(strings.TrimPrefix(d.Text, "# "), "\n")
-	return strings.TrimSpace(heading)
 }
 
 type beginRequest struct {
@@ -273,22 +213,4 @@ func refuse(w http.ResponseWriter, err error) {
 		return
 	}
 	http.Error(w, "That didn't work. The terminal says why.", http.StatusInternalServerError)
-}
-
-// seen is what's going on, as one page is told it.
-func (s *Server) seen(p *page, now live, t taking) live {
-	now.Thinking = p.thinker(now.Thinking)
-	now.Open = t.seats != nil && !now.Over
-	now.Eyes, now.Past = s.eyes(p), p.past()
-	now.Played = nil
-	for _, id := range t.sat {
-		now.Played = append(now.Played, s.look.handle(id))
-	}
-	if as := p.view.As; as != "" && as == t.asked && slices.Contains(t.sat, as) {
-		now.Yours = "turn"
-		if t.journal {
-			now.Yours = string(game.Journal)
-		}
-	}
-	return now
 }

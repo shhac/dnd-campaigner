@@ -97,3 +97,62 @@ func Spellings(full string) []string {
 }
 
 var articles = []string{"the", "a", "an"}
+
+// Resolve finds the one party member who answers to a name. A name that two of
+// them share finds neither, since guessing could tell one of them a secret meant
+// for the other.
+func (c *Campaign) Resolve(name string) (Character, bool) {
+	found := c.answering(fold(name))
+	if len(found) != 1 {
+		return Character{}, false
+	}
+	return found[0], true
+}
+
+func (c *Campaign) answering(folded string) []Character {
+	var found []Character
+	for _, m := range c.Party {
+		if slices.Contains(m.answersTo, folded) {
+			found = append(found, m)
+		}
+	}
+	return found
+}
+
+// Mentioned reports whether spoken text names this character.
+func (m Character) Mentioned(text string) bool {
+	return slices.ContainsFunc(words(text), func(w string) bool { return slices.Contains(m.answersTo, w) })
+}
+
+// Answers reports whether anyone in the party goes by a name.
+func (c *Campaign) Answers(name string) bool { return len(c.answering(fold(name))) > 0 }
+
+// Goes reports whether a name means someone known by any of these: the whole of
+// one, or a proper name within it.
+func Goes(name string, by ...string) bool { return slices.Contains(forms(by), fold(name)) }
+
+// Named reports whether a text mentions someone known by any of these.
+func Named(text string, by ...string) bool {
+	text = " " + fold(text) + " "
+	return slices.ContainsFunc(forms(by), func(f string) bool { return strings.Contains(text, " "+f+" ") })
+}
+
+func forms(names []string) []string {
+	var all []string
+	for _, name := range names {
+		if fold(name) == "" {
+			continue
+		}
+		all = append(all, fold(name))
+		for _, w := range strings.Fields(name) {
+			proper := unicode.IsUpper([]rune(w)[0]) && !slices.Contains([]string{"the", "a", "an"}, fold(w))
+			if proper && fold(w) != "" {
+				all = append(all, fold(w))
+			}
+		}
+	}
+	return all
+}
+
+// Slug is a name as a file would be called.
+func Slug(name string) string { return strings.ReplaceAll(fold(name), " ", "-") }

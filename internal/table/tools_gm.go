@@ -244,18 +244,6 @@ func (t *Table) move(_ *turn, a moveArgs) (string, error) {
 	return t.record(game.Event{Kind: game.Move, Actor: game.GM, Who: ids, Place: a.Place, Text: text, SeenBy: withGM(ids)}, text+". Narrate what the others see.")
 }
 
-// samePlace is the name already in use for a place, so that a capital letter
-// doesn't leave two people in one room unable to hear each other.
-func (t *Table) samePlace(name string) string {
-	name = strings.TrimSpace(name)
-	for _, known := range occupied(t.state()) {
-		if strings.EqualFold(known, name) {
-			return known
-		}
-	}
-	return name
-}
-
 func (t *Table) arrive(_ *turn, a arriveArgs) (string, error) {
 	s := t.state()
 	if s.Past == game.Telling {

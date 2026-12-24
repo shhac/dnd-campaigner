@@ -1,0 +1,118 @@
+package web
+
+import (
+	"regexp"
+	"slices"
+	"strings"
+	"unicode"
+
+	"github.com/shhac/dnd-campaigner/internal/campaign"
+)
+
+type spelling struct {
+	runes    []rune
+	person   string
+	ordinary bool // also a word of the language, so not trusted to start a sentence
+}
+
+// spell lists the spellings of everyone this viewer can name, longest first. One
+// that two people share is nobody's.
+func (v *view) spell() []spelling {
+	owners := map[string][]string{}
+	for _, k := range v.people {
+		name := k.name
+		if c, ok := v.campaign.Character(k.id); ok {
+			name = c.FullName
+		}
+		for _, s := range campaign.Spellings(name) {
+			owners[s] = append(owners[s], k.id)
+		}
+	}
+	var all []spelling
+	for s, ids := range owners {
+		if len(ids) == 1 {
+			all = append(all, spelling{runes: []rune(straight(s)), person: v.look.handle(ids[0]), ordinary: v.look.words[strings.ToLower(s)]})
+		}
+	}
+	slices.SortFunc(all, func(a, b spelling) int {
+		if len(a.runes) != len(b.runes) {
+			return len(b.runes) - len(a.runes)
+		}
+		return slices.Compare(a.runes, b.runes)
+	})
+	return all
+}
+
+func straight(s string) string { return strings.ReplaceAll(s, "’", "'") }
+
+var written = regexp.MustCompile(`\*+([^*]+)\*+`)
+
+// spans marks out the names and the written parts of a text.
+func (v *view) spans(text string) []Span {
+	var all []Span
+	from := 0
+	for _, m := range written.FindAllStringSubmatchIndex(text, -1) {
+		all = append(all, v.named(text[from:m[0]], false)...)
+		all = append(all, v.named(text[m[2]:m[3]], true)...)
+		from = m[1]
+	}
+	return append(all, v.named(text[from:], false)...)
+}
+
+func (v *view) named(text string, written bool) []Span {
+	runes, plain := []rune(text), []rune(straight(text))
+	var all []Span
+	from := 0
+	for i := 0; i < len(plain); {
+		s, ok := v.spellingAt(plain, i)
+		if !ok {
+			i++
+			continue
+		}
+		if i > from {
+			all = append(all, Span{Text: string(runes[from:i]), Written: written})
+		}
+		i += len(s.runes)
+		all = append(all, Span{Text: string(runes[i-len(s.runes) : i]), Person: s.person, Written: written})
+		from = i
+	}
+	if from < len(runes) {
+		all = append(all, Span{Text: string(runes[from:]), Written: written})
+	}
+	return all
+}
+
+func (v *view) spellingAt(text []rune, i int) (spelling, bool) {
+	if !unicode.IsUpper(text[i]) || (i > 0 && inWord(text[i-1])) {
+		return spelling{}, false
+	}
+	for _, s := range v.spellings {
+		end := i + len(s.runes)
+		if end > len(text) || !slices.Equal(text[i:end], s.runes) || !endsWord(text[end:]) {
+			continue
+		}
+		if s.ordinary && startsSentence(text[:i]) {
+			continue
+		}
+		return s, true
+	}
+	return spelling{}, false
+}
+
+func inWord(r rune) bool { return unicode.IsLetter(r) || unicode.IsDigit(r) || r == '\'' || r == '-' }
+
+// endsWord allows a possessive, and nothing else that would make it another word.
+func endsWord(rest []rune) bool {
+	if len(rest) > 1 && rest[0] == '\'' && rest[1] == 's' {
+		rest = rest[2:]
+	}
+	if len(rest) > 0 && rest[0] == '\'' {
+		rest = rest[1:]
+	}
+	return len(rest) == 0 || !(unicode.IsLetter(rest[0]) || unicode.IsDigit(rest[0]))
+}
+
+func startsSentence(before []rune) bool {
+	s := strings.TrimRight(string(before), " \t\n“\"'‘(")
+	return s == "" || strings.ContainsAny(s[len(s)-1:], ".!?:") || strings.HasSuffix(s, "…")
+}

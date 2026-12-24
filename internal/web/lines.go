@@ -1,0 +1,121 @@
+package web
+
+import (
+	"github.com/shhac/dnd-campaigner/internal/art"
+	"github.com/shhac/dnd-campaigner/internal/game"
+)
+
+// Line is one thing to show. N counts only what this viewer is shown, since a gap
+// would say that something happened elsewhere.
+type Line struct {
+	N    int       `json:"n"`
+	Kind game.Kind `json:"kind"`
+	// From is whoever did it, and FromName what they were called at the time.
+	From     string `json:"from,omitempty"`
+	FromName string `json:"fromName,omitempty"`
+	// How says who it was for, in words.
+	How   string `json:"how,omitempty"`
+	Quiet bool   `json:"quiet,omitempty"`
+	Sung  bool   `json:"sung,omitempty"`
+	// Mood is what the face of whoever did it shows.
+	Mood  string   `json:"mood,omitempty"`
+	Aimed []string `json:"aimed,omitempty"`
+	// Deaf are those on stage who are known not to have perceived it.
+	Deaf []string `json:"deaf,omitempty"`
+	Text []Span   `json:"text,omitempty"`
+	// Answers is what this replies to, if others have spoken since.
+	Answers *Answered `json:"answers,omitempty"`
+	Roll    *Roll     `json:"roll,omitempty"`
+	// Why is what did somebody harm or good, Good which of those it was, and Falls
+	// whether it was too much for them.
+	Why   string `json:"why,omitempty"`
+	Good  bool   `json:"good,omitempty"`
+	Falls bool   `json:"falls,omitempty"`
+	// Skill is what an attempt is tried with.
+	Skill string `json:"skill,omitempty"`
+	// Stage is who can be seen and where, when that has changed.
+	Stage *Stage `json:"stage,omitempty"`
+	// Met are people to draw from now on, or who are now called something else.
+	Met []Person `json:"met,omitempty"`
+
+	seq    int      // where it came from in the log, which the page is never told
+	seenBy []string // nor this
+	raw    string   // nor the words as they were written
+}
+
+// Answered is the part of what somebody said that a line replies to.
+type Answered struct {
+	From     string `json:"from"`
+	FromName string `json:"fromName"`
+	Text     string `json:"text"`
+}
+
+// Roll is a throw of the dice. Whether it was enough is known only to the GM.
+type Roll struct {
+	What     string `json:"what"`
+	Dice     []int  `json:"dice"`
+	Kept     []int  `json:"kept"`
+	Modifier int    `json:"modifier"`
+	Total    int    `json:"total"`
+	Sides    int    `json:"sides"`
+}
+
+// Stage is a place and the people in it.
+type Stage struct {
+	Place  string   `json:"place"`
+	People []string `json:"people"`
+	// Picture is a handle for what the place looks like, if it has been drawn.
+	Picture string `json:"picture,omitempty"`
+	// Night is whether that picture is a dark one.
+	Night bool `json:"night,omitempty"`
+}
+
+// Person is somebody this viewer has met. ID is a handle that means nothing
+// outside this run, because the log's own name for someone can be a name nobody
+// has learnt.
+type Person struct {
+	ID     string `json:"id"`
+	Name   string `json:"name"`
+	Party  bool   `json:"party,omitempty"`
+	Colour string `json:"colour"`
+	Looks  string `json:"looks,omitempty"`
+	// Line says who they are, for somebody choosing whom to play.
+	Line    string   `json:"line,omitempty"`
+	Numbers *Numbers `json:"numbers,omitempty"`
+	// Conditions are what this viewer knows they have.
+	Conditions []Condition `json:"conditions,omitempty"`
+	// Down is whether they have been seen to fall, and Dead to die.
+	Down bool `json:"down,omitempty"`
+	Dead bool `json:"dead,omitempty"`
+	// Head is where the head is in their picture, if they have one.
+	Head *art.Head `json:"head,omitempty"`
+	// Look is what they're wearing, as part of the address of their pictures.
+	Look string `json:"look,omitempty"`
+	// Moods are what else they have been drawn as.
+	Moods []string `json:"moods,omitempty"`
+}
+
+// Numbers are what a character's own player has on their sheet.
+type Numbers struct {
+	Class     string         `json:"class,omitempty"`
+	Level     string         `json:"level"`
+	Armour    string         `json:"armour"`
+	HitPoints game.Points    `json:"hitPoints"`
+	Abilities map[string]int `json:"abilities"`
+	Skills    map[string]int `json:"skills"`
+}
+
+// Condition is something that has hold of somebody.
+type Condition struct {
+	Name  string `json:"name"`
+	Notes string `json:"notes,omitempty"`
+	Lasts string `json:"lasts,omitempty"`
+}
+
+// Span is a stretch of text. One with a person in it is their name, and a
+// written one was set apart with asterisks: an inscription, a letter, a stress.
+type Span struct {
+	Text    string `json:"t"`
+	Person  string `json:"p,omitempty"`
+	Written bool   `json:"w,omitempty"`
+}

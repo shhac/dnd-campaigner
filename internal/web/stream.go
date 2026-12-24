@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"net/http"
 	"reflect"
+	"slices"
 	"strconv"
 	"time"
 
@@ -168,4 +169,22 @@ func (s stream) beat() error {
 		return err
 	}
 	return s.flush.Flush()
+}
+
+// seen is what's going on, as one page is told it.
+func (s *Server) seen(p *page, now live, t taking) live {
+	now.Thinking = p.thinker(now.Thinking)
+	now.Open = t.seats != nil && !now.Over
+	now.Eyes, now.Past = s.eyes(p), p.past()
+	now.Played = nil
+	for _, id := range t.sat {
+		now.Played = append(now.Played, s.look.handle(id))
+	}
+	if as := p.view.As; as != "" && as == t.asked && slices.Contains(t.sat, as) {
+		now.Yours = "turn"
+		if t.journal {
+			now.Yours = string(game.Journal)
+		}
+	}
+	return now
 }

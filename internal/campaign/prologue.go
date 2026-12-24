@@ -5,8 +5,6 @@ import (
 	"path"
 	"slices"
 	"strings"
-
-	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
 // Prologue is a short scene from before the opening. Only one character was
@@ -63,26 +61,4 @@ func (c *Campaign) prologue(p *Prologue) (*Prologue, error) {
 	}
 	p.before, _ = c.doc(path.Join("party", p.Who, "before.md"))
 	return p, nil
-}
-
-// earlier is what one character's player is given about the time before the
-// opening, besides what they have played themselves.
-func (c *Campaign) earlier(id string, past game.Past) []Doc {
-	if c.Prologue == nil || c.Prologue.Who != id || past != game.Untold || c.Prologue.before.Text == "" {
-		return nil
-	}
-	return []Doc{c.Prologue.before}
-}
-
-// inPrologue is whether a character is in the prologue, and it is being played.
-func (c *Campaign) inPrologue(id string, past game.Past) bool {
-	return past == game.Telling && c.Prologue != nil && c.Prologue.Who == id
-}
-
-// ofPrologue is whether a file is one that is handed out only when it applies.
-func (c *Campaign) ofPrologue(file string) bool {
-	if strings.HasPrefix(file, "cast/") && path.Base(file) == prologuePage {
-		return true
-	}
-	return c.Prologue != nil && slices.Contains([]string{prologueFile, c.Prologue.mine.Path, c.Prologue.before.Path}, file)
 }

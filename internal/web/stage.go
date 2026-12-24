@@ -1,0 +1,127 @@
+package web
+
+import (
+	"slices"
+
+	"github.com/shhac/dnd-campaigner/internal/game"
+)
+
+// notice is when this viewer finds out who is around. The log doesn't tell those
+// left behind that someone has gone, so a character notices when the GM next
+// describes something, or when they go somewhere themselves.
+func (v *view) notice(e game.Event, shown bool) {
+	if shown {
+		v.sight(e)
+	}
+	moved := (e.Kind == game.Move || e.Kind == game.Arrival || e.Kind == game.Prologue) && slices.Contains(e.Who, v.As)
+	switch {
+	case v.Everyone():
+		if shown {
+			v.lookAround(v.focus(e))
+		}
+	case moved || e.Kind == game.Session || e.Kind == game.Narration:
+		v.lookAround(v.As)
+	case e.Kind == game.Setting:
+		v.stage.Picture, v.stage.Night = v.backdrop(v.stage.Place) // but not who is there, which they may not have noticed
+	case v.appears(e):
+		v.stage.People = append(slices.Clone(v.stage.People), e.Actor)
+	}
+}
+
+// sight is who an event shows to be there, among people outside the party.
+func (v *view) sight(e game.Event) {
+	v.seen[e.Actor] = true
+	if e.Kind != game.Move {
+		return
+	}
+	for _, id := range e.Who {
+		v.seen[id] = v.knows(id)
+	}
+}
+
+// loseSight forgets that someone was seen once they have gone anywhere, noticed
+// or not. If they come back without showing themselves, nobody has told this
+// viewer, whose page mustn't either.
+func (v *view) loseSight(e game.Event) {
+	if e.Kind != game.Move && e.Kind != game.Enter && e.Kind != game.Exit {
+		return
+	}
+	for _, id := range e.Who {
+		delete(v.seen, id)
+	}
+}
+
+// appears is whether someone who wasn't on stage has just been seen to act.
+func (v *view) appears(e game.Event) bool {
+	return e.Actor != "" && e.Actor != game.GM && !slices.Contains(v.stage.People, e.Actor) && v.placeOf(e.Actor) == v.placeOf(v.As)
+}
+
+// lookAround sets the stage to wherever somebody is.
+func (v *view) lookAround(who string) {
+	place := v.stage.Place
+	if at := v.placeOf(who); at != "" {
+		place = at
+	}
+	picture, night := v.backdrop(place)
+	v.stage = Stage{Place: place, Picture: picture, Night: night, People: slices.DeleteFunc(v.state.Company(place), v.unseen)}
+}
+
+// backdrop is a handle for a place's picture, which this viewer may have from
+// now on, and whether it's a dark one. The handle says nothing itself, because a
+// picture's name could.
+func (v *view) backdrop(place string) (handle string, night bool) {
+	drawn, light, ok := v.look.gallery.Shown(place, v.state.Scenery(place))
+	if !ok {
+		return "", false
+	}
+	file := drawn.File(light)
+	handle = v.look.handle(file)
+	v.backdrops[handle] = file
+	return handle, light == game.Night || light == "dark"
+}
+
+// placeName is what to call a place on the page. The party starts somewhere that
+// play has no name for, but the campaign's picture of it may.
+func (v *view) placeName(place string) string {
+	if place != game.OpeningPlace {
+		return place
+	}
+	opening, _, _ := v.look.gallery.Shown(place, game.Look{})
+	return opening.Name
+}
+
+// focus is whoever's place an event happens in, for someone watching the table.
+func (v *view) focus(e game.Event) string {
+	if e.Actor != "" && e.Actor != game.GM {
+		return e.Actor
+	}
+	for _, id := range append(slices.Clone(e.Who), e.SeenBy...) {
+		if id != game.GM && v.placeOf(id) != "" {
+			return id
+		}
+	}
+	return ""
+}
+
+func (v *view) placeOf(id string) string {
+	place, _ := v.state.Where(id)
+	return place
+}
+
+// thinker is who this viewer can tell is thinking. Anyone out of their sight is
+// the Game Master's business, so it reads as that.
+func (v *view) thinker(id string) string {
+	if id == "" || id == game.GM {
+		return id
+	}
+	if slices.Contains(v.stage.People, id) || (v.campaign.InParty(id) && v.Everyone()) {
+		return v.look.handle(id)
+	}
+	return game.GM
+}
+
+func (v *view) offStage(id string) bool { return !slices.Contains(v.stage.People, id) }
+
+func (v *view) stageWithout(ids []string) []string {
+	return slices.DeleteFunc(slices.Clone(v.stage.People), func(id string) bool { return slices.Contains(ids, id) })
+}

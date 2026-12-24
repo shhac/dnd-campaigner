@@ -63,3 +63,36 @@ func (t *Table) scenery(s game.State, place string) string {
 	}
 	return fmt.Sprintf(" The picture is %s, %s.", p.ID, light)
 }
+
+// occupied is everywhere that anyone is, the party's places first.
+func occupied(s game.State) []string {
+	all := places(s)
+	for _, id := range s.Outsiders() {
+		if place := s.Cast[id].Place; !slices.Contains(all, place) {
+			all = append(all, place)
+		}
+	}
+	return all
+}
+
+func places(s game.State) []string {
+	var all []string
+	for _, id := range s.Present() {
+		if !slices.Contains(all, s.Places[id]) {
+			all = append(all, s.Places[id])
+		}
+	}
+	return all
+}
+
+// samePlace is the name already in use for a place, so that a capital letter
+// doesn't leave two people in one room unable to hear each other.
+func (t *Table) samePlace(name string) string {
+	name = strings.TrimSpace(name)
+	for _, known := range occupied(t.state()) {
+		if strings.EqualFold(known, name) {
+			return known
+		}
+	}
+	return name
+}
