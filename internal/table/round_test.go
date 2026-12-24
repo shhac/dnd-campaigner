@@ -143,3 +143,83 @@ func TestSomebodyAskedForWhoCannotActDoesNotHoldUpTheGM(t *testing.T) {
 		t.Errorf("Ossara played while asleep: %v", order)
 	}
 }
+
+func TestAQuestionIsPutWhenTheTurnToAnswerItComes(t *testing.T) {
+	var table *Table
+	briefed := ""
+	fake := newFake(t, func(who string, turn int, told string, use call) error {
+		switch {
+		case closing(told):
+		case who == game.GM && turn == 1:
+			use("hand_over", m{"turns": []m{
+				{"who": "Drakkenne", "prompt": "Do you drink?", "decision": false},
+				{"who": "Ossara", "prompt": "Do you go?", "decision": true},
+				{"who": "Verdakho", "prompt": "Do you hide?", "decision": false},
+			}})
+		case who == game.GM:
+			briefed = told
+			use("no_roll", m{"who": "Ossara", "why": "Nobody's looking."})
+			use("end_beat", m{"summary": "Done."})
+		case who == "Drakkenne":
+			use("say", m{"text": "Cheers."})
+		}
+		return nil
+	})
+	log := openLog(t)
+	table = ember(t, log, 1, fake)
+	takenBy(table, "ossara", func(journal bool, use call) {
+		if !journal {
+			use("try", m{"skill": "stealth", "doing": "Ossara slips out."})
+			return
+		}
+		use("pass", m{})
+	})
+	if err := table.Sit("ossara"); err != nil {
+		t.Fatal(err)
+	}
+	play(t, table)
+	var got []string
+	for _, e := range log.Events() {
+		switch e.Kind {
+		case game.Prompt, game.Speech, game.Attempt, game.Inner:
+			got = append(got, e.Text)
+		}
+	}
+	// A person's attempt is settled before anybody else goes, and they aren't told
+	// how willing they are.
+	if want := []string{"Do you drink?", "Cheers.", "Do you go?", "Ossara slips out."}; !slices.Equal(got, want) {
+		t.Errorf("%q", got)
+	}
+	if !strings.Contains(briefed, "They never heard what you asked them: Verdakho.") {
+		t.Errorf("the GM was told %q", briefed)
+	}
+}
+
+func TestNobodyGoesTwiceWhileAnAttemptIsUnsettled(t *testing.T) {
+	var order []string
+	fake := newFake(t, func(who string, turn int, told string, use call) error {
+		if closing(told) {
+			return nil
+		}
+		order = append(order, who)
+		switch who {
+		case game.GM:
+			if turn > 1 {
+				use("no_roll", m{"who": "Drakkenne", "why": "It's a step."})
+				use("end_beat", m{"summary": "Done."})
+				return nil
+			}
+			use("hand_over", handTo("Drakkenne", "Lasinne"))
+		case "Drakkenne":
+			use("say", m{"text": "Catch me, Lasinne!"})
+			use("try", m{"skill": "acrobatics", "doing": "Drakkenne jumps."})
+		default:
+			use("say", m{"text": "No, Drakkenne!"})
+		}
+		return nil
+	})
+	play(t, ember(t, openLog(t), 1, fake))
+	if want := []string{game.GM, "Drakkenne", "Lasinne", game.GM}; !slices.Equal(order, want) {
+		t.Errorf("%v", order)
+	}
+}

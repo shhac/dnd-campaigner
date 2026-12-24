@@ -234,7 +234,9 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 				use("try", m{"skill": "stealth", "doing": say(me+"-try", "G"+me), "hidden": true})
 				return nil
 			}
-			use("try", m{"skill": "stealth", "doing": say(me+"-try", company)})
+			if turn > 1 { // nobody goes twice before the GM settles it, and the others are still to go
+				use("try", m{"skill": "stealth", "doing": say(me+"-try", company)})
+			}
 			return nil
 		}
 		for _, name := range []string{"Verdakho", "Drakkenne", "Lasinne", "Ossara", "Tsveri"} {
@@ -284,7 +286,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 		case 3:
 			use("arrive", m{"who": "Tsveri", "place": "<<TOWER=GVTM>>"})
 			above = "GVTM"
-			use("hand_over", handTo("Verdakho", "Tsveri", "Drakkenne"))
+			use("hand_over", handTo("Tsveri", "Verdakho", "Drakkenne"))
 		default:
 			use("cue", m{"who": "Currodze", "prompt": say("cue-c", "GC")})
 			use("cue", m{"who": "Mardvex", "prompt": say("cue-m", "GM")})
@@ -365,7 +367,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 			t.Error("the GM was never told how anyone looked doing something")
 		}
 	}
-	if strings.Contains(fake.given[game.GM].String(), "you rolled") {
+	if regexp.MustCompile(`with a plan, \d`).MatchString(fake.given[game.GM].String()) {
 		t.Error("the GM learnt of a private roll")
 	}
 }

@@ -72,6 +72,9 @@ type Table struct {
 	// owed is who was still to have a turn when a round was cut short, and
 	// unanswered whoever had been spoken to but had gone as often as they could.
 	owed, unanswered []string
+	// questions are what the GM has asked in handing over, until each one's turn
+	// comes. The GM's next turn does away with any that never did.
+	questions map[string]handOverTurn
 	// silent counts the turns others have had since each character's last.
 	silent map[string]int
 
@@ -99,7 +102,7 @@ func New(c Config) *Table {
 	if c.Asking == nil {
 		c.Asking = func(string, bool) {}
 	}
-	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, silent: map[string]int{}, unseen: map[string]stealth{}, portraits: newPortraits(), played: newPlayed()}
+	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, silent: map[string]int{}, questions: map[string]handOverTurn{}, unseen: map[string]stealth{}, portraits: newPortraits(), played: newPlayed()}
 }
 
 // Play runs the session until it ends or ctx is cancelled. A cancelled session
@@ -190,7 +193,9 @@ func (t *Table) arrival() error {
 // gmTurn gives the GM a turn and returns who goes next.
 func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
 	last := t.rounds >= maxRounds
-	done, err := t.next(ctx, &turn{who: game.GM}, t.gmBriefing(last), gmReminder)
+	briefing := t.gmBriefing(last)
+	clear(t.questions)
+	done, err := t.next(ctx, &turn{who: game.GM}, briefing, gmReminder)
 	if err != nil {
 		return nil, err
 	}

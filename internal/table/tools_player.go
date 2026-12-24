@@ -213,6 +213,6 @@ func (t *Table) try(now *turn, id string, a tryArgs) (string, error) {
 // settleConflict rolls on one of a character's own rows. Only they learn of it.
 func (t *Table) settleConflict(id string, row campaign.Conflict) (string, error) {
 	rolled := t.Roll.D20(0, dice.Normal)
-	outcome := fmt.Sprintf("%s: you rolled %d, so %s.", row.When, rolled.Total, row.For(rolled.Total))
+	outcome := fmt.Sprintf("%s, %d: %s.", row.When, rolled.Total, row.For(rolled.Total))
 	return t.record(game.Event{Kind: game.Inner, Actor: id, Text: outcome, Roll: &rolled, SeenBy: []string{id}}, outcome)
 }

@@ -31,6 +31,8 @@ const cutIn = "It's a while since you did anything. If there's something you'd s
 // which is when
 //   - someone tries something the rest can't see, or they'd go on as if nothing
 //     had changed;
+//   - a person tries anything, or there's an attempt to settle and everyone else
+//     has gone, so that nobody is left hanging in mid-air;
 //   - someone who has had all their turns is spoken to again, so that a
 //     conversation goes on only if the GM lets it.
 func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
@@ -48,6 +50,9 @@ func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 		if len(t.unanswered) > 0 && len(eager) == 0 && o.queue[0] != o.cutting {
 			return o.queue, nil
 		}
+		if len(t.state().Pending) > 0 && !o.anyoneNew() {
+			return o.queue, nil
+		}
 		id, extra := o.next()
 		did, err := t.goes(ctx, id, extra)
 		if err != nil {
@@ -56,6 +61,10 @@ func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 		addressed := t.addressed(did)
 		answered := o.follow(addressed)
 		if slices.ContainsFunc(did, t.unnoticed) {
+			return o.queue, nil
+		}
+		if t.seated(id) && slices.ContainsFunc(did, func(e game.Event) bool { return e.Kind == game.Attempt }) {
+			t.rounds = max(1, t.rounds-1) // a person who tries a lot doesn't use the scene up
 			return o.queue, nil
 		}
 		if !answered {
@@ -88,6 +97,14 @@ func (o *lineup) next() (id, extra string) {
 		return id, ""
 	}
 	return id, cutIn
+}
+
+// anyoneNew brings forward whoever hasn't been yet, and says whether there is
+// anybody.
+func (o *lineup) anyoneNew() bool {
+	fresh := slices.DeleteFunc(slices.Clone(o.queue), func(id string) bool { return o.turns[id] > 0 })
+	o.queue = ahead(fresh, o.queue)
+	return len(fresh) > 0
 }
 
 // follow has whoever was spoken to go next, and says whether any of them can.
@@ -125,6 +142,9 @@ func (t *Table) goes(ctx context.Context, id, extra string) ([]game.Event, error
 		t.silent[other]++
 	}
 	t.silent[id] = 0
+	if err := t.put(id); err != nil {
+		return nil, err
+	}
 	before := len(t.Log.Events())
 	asks, reminder := t.asks(id)
 	if _, err := t.next(ctx, &turn{who: id}, extra+asks, reminder); err != nil {

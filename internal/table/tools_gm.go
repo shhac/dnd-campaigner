@@ -322,22 +322,28 @@ func (t *Table) handOver(now *turn, a handOverArgs) (string, error) {
 	if len(ids) == 0 {
 		return "", seat.Refuse("Name at least one party member.")
 	}
+	clear(t.questions)
 	for i, id := range ids {
-		if err := t.askCharacter(id, a.Turns[i]); err != nil {
-			return "", err
-		}
+		t.questions[id] = a.Turns[i]
 	}
 	now.handed = ids
 	return "Over to " + strings.Join(t.names(ids), ", ") + ". End your turn here.", nil
 }
 
-// askCharacter puts the GM's question to one character. A decision comes with a
-// private roll for how willing they are, which the GM never learns of.
-func (t *Table) askCharacter(id string, next handOverTurn) error {
+// put has somebody hear what the GM asked them, as their turn starts, so that
+// nobody else gets in between a question and its answer. A decision comes with a
+// private roll for how willing they are, which the GM never learns of. People
+// make up their own minds.
+func (t *Table) put(id string) error {
+	next, asked := t.questions[id]
+	if !asked {
+		return nil
+	}
+	delete(t.questions, id)
 	if _, err := t.Log.Record(game.Event{Kind: game.Prompt, Actor: game.GM, Who: []string{id}, Text: next.Prompt, SeenBy: withGM([]string{id})}); err != nil {
 		return err
 	}
-	if !*next.Decision {
+	if !*next.Decision || t.seated(id) {
 		return nil
 	}
 	c, _ := t.Campaign.Character(id)

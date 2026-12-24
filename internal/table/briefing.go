@@ -2,6 +2,7 @@ package table
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/shhac/dnd-campaigner/internal/game"
@@ -58,6 +59,9 @@ func (t *Table) standing(s game.State) []string {
 	}
 	if len(t.owed) > 0 {
 		lines = append(lines, "Still to have a turn, after whoever you hand over to: "+strings.Join(t.names(t.owed), ", ")+".")
+		if missed := slices.DeleteFunc(slices.Clone(t.owed), func(id string) bool { _, asked := t.questions[id]; return !asked }); len(missed) > 0 {
+			lines = append(lines, "They never heard what you asked them: "+strings.Join(t.names(missed), ", ")+". Hand over to them yourself if it still matters.")
+		}
 	}
 	var quiet []string
 	for _, id := range t.able(s.Present()) {
