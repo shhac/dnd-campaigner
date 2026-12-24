@@ -56,7 +56,7 @@ During the test **the valve sticks again**. The gauge sits at a comfortable fort
 - *Drag Digory clear*: Athletics DC 13. Loveday's made for it.
 - *Knock the valve free with a hammer*: Sleight of Hand DC 15, and 2d6 steam damage on a miss (CON save DC 12 for half).
 - *Draw the fire*: Dexterity DC 13 with the long rake. It buys one more round.
-- *Jory can simply take the heat out of it.* He lays his hands on it and either spends a 1st-level slot (1 Heat) or does it without one, on a CHA check at DC 12 (3 Heat if it works, and if it doesn't, none, but he's lost the moment). Both are on his sheet. The ticking stops. Frost runs across the copper. Digory's tea freezes. Either way everyone's looking at the boiler, probably. Ask who isn't.
+- *Jory can simply take the heat out of it.* He lays his hands on it and either spends a 1st-level slot (1 Heat) or does it without one, on a CHA check at DC 12 (3 Heat if it works, and if it doesn't, none, but he's lost the moment). Both are on his sheet. The ticking stops. Frost runs across the copper. Digory's tea freezes. If the heat's gone, so is the steam: whatever anybody does to the valve after that, nothing blows and nobody's scalded. Either way everyone's looking at the boiler, probably. Ask who isn't.
 
 If it does burst it's 4d6 fire to anyone within 10 feet (DEX save DC 13 for half). The seam opens, and they're back where they started.
 
@@ -94,7 +94,7 @@ If somebody shows him the crate, he's relieved, has it put on the cart, and asks
 
 1. **The missing page.** He finds it in under a minute. "Ah." Someone needs to say something. Deception against his Insight (+5). He isn't trying to trap anybody. He says that whoever handled the thing may be very ill, and that the Office has a doctor.
 2. **The offer.** If somebody owns up now, he'll take their name, thank them, and leave them till last.
-3. **Everyone's hands.** He tests the whole yard, men as well. It's the first time anyone's heard of that. He seems embarrassed about it. A hand in ice water, to the turn of the glass. It ought to come out white.
+3. **Everyone's hands.** He tests the whole yard, men as well. It's the first time anyone's heard of that, and somebody says so. He seems embarrassed about it. Whoever handled the thing may be ill, he says, and it might be anybody, so it's to be everybody. A hand in ice water, to the turn of the glass. It ought to come out white.
 4. **He asks Kunle to read them**, since there's a dresser present. It's usual. Loveday's comes out white as a plate. So does Hepzibah's, and Digory's, and Kunle's own.
 5. **Jory.** The rags have to come off. Everybody's do. Vosper sees the star in his palm, unless it's been hidden with soot, grease or a fresh graze (Sleight of Hand DC 14). "That's a cold burn, Mr Tallack. I've been told to look for one. When did you pick it up, and where is it now?" He's gentle about it, and very interested. The mark says that Jory opened the crate. Only the basin can say anything worse.
 

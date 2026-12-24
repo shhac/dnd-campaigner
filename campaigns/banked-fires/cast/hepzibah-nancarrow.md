@@ -4,7 +4,7 @@
 
 ## What people see
 
-A square old woman in a leather apron and a man's cap, with forearms like a stoker's and spectacles mended with solder. She's deaf in the left ear when it suits her. She calls everybody by the name of whoever had their job before them.
+A square old woman in a leather apron and a man's cap, with forearms like a stoker's and spectacles mended with solder. She's deaf in the left ear when it suits her. She calls her improver Clem, after the lad who had the job before him.
 
 ## Who you are
 
@@ -29,6 +29,7 @@ Loud, rude and fond. Orders shouted over a machine that isn't running. She insul
 - The rent's thirty-five crowns, due on Friday to Mr Prout, and he won't wait. You haven't got it. Without the forty you'll lose the lease
 - Both your journeymen, Mr Teague and Jem Uren, are in bed with the grippe, so you're using whoever's at breakfast: Jory; Loveday Angove from the fire-watch, who rents your back room; and Kunle Adeyo from the Infirmary, who eats your toast
 - Ebrel Hocking, who sells hats on Cuff Street, is to be tested by the Office on Friday. She's coming this morning to ask for witnesses. If a woman's found unnatural, whoever spoke for her is fined twenty crowns. You think she's as ordinary as a brick
+- You call Jory Clem, after the lad who had his job before him, and you've never got out of the habit. You get everybody else's name right
 - There's a notice on the gate about a crate called Lot 61, and a Prover's to call about it this week
 - The Office does good work with boilers, and you wish it'd stick to them
 

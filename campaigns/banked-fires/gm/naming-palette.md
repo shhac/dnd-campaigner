@@ -7,12 +7,12 @@ Two sounds, one city. Say every name aloud first: these will be read in an audio
 **Feel**: Stubborn, salty, homely, a little comic.
 
 - Surnames beginning Tre-, Pol-, Pen-, Nan-, Tal-, or a short trade name (Angove means smith). Endings -ack, -ick, -oe, -ow, -ah
-- Women: Wenna, Ebrel, Loveday, Nessa, Ysella (iz-ELL-a), Bersaba (BER-sa-ba), Tryphena (try-FEE-na), Annis, Morwen
+- Women: Wenna, Ebrel, Loveday, Nessa, Ysella (iz-ELL-a), Bersaba (BER-sa-ba), Tryphena (try-FEE-na), Merryn, Morwen
 - Men: Jory, Davy, Corentin, Piran, Ruan (ROO-an), Austell, Ambrose
 - The better off the family, the older the first name: Gwenifer, Zenobia, Meliora
 - Places are what they're for or what happened there
 
-Spare names: Jenna Trescowe, Merryn Polglase, Hob Nancekivell
+Spare names: Jenna Trescowe, Hob Nancekivell, Senara Polglase
 
 ## The river families (Yoruba-inspired)
 

@@ -13,7 +13,7 @@ If the pad has older stubs, or he's asked how many there were, there were four, 
 - **Demaris Penna**, laundress, Tallow Steps. Tested and sent home the same day. The laundry had filled her place by then. She takes in darning now, and she isn't civil about it.
 - **Noon Hosken**, who sold hot chestnuts by the Infirmary gate. Nobody ever came. The slip was lost, or somebody lost it. She's delighted to see him, gives him chestnuts, and has no idea.
 - **Zelah Tonkin**, bookbinder's widow, Lag Alley. She heard that she'd been reported, and went down the canal the same night with one bag. Her sister has the rooms now, and blames the landlord.
-- **Yetunde Blewett**, glove-cutter, the Row's far end. She went up on the Cage a month after harvest. Her husband lays two places. He's old Digory's nephew.
+- **Yetunde Blewett**, glove-cutter, the Row's far end. She went up on the Cage a month after harvest. Her husband Jago, a lamplighter, lays two places every morning.
 
 If play has already given them other names or trades, keep those, and use the four answers.
 
