@@ -1,0 +1,27 @@
+{
+  "who": "arulchelvan-maran",
+  "look": "night",
+  "for": "for bed",
+  "mood": "determined",
+  "stance": "Chin level, brows drawn straight, mouth closed and firm with no smile at all; shoulders square to you, free hand resting on the rapier's hilt, eyes steady.",
+  "shows": {
+    "kind": "half-elf man",
+    "age": "about thirty",
+    "build": "slim, graceful",
+    "hair": "black, wavy, swept back, short beard",
+    "skin": "warm medium brown",
+    "clothes": "a white silk waistcloth with a gold border, a peacock shirt and a perfectly pleated shawl",
+    "marks": "gently pointed ears"
+  },
+  "head": {
+    "x": 0.476,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/arulchelvan-maran/appearance.md",
+    "sha256": "3db4f7a32f12a9134c597ef8049d54947467575d9932f72dbf7644e39e02f0e7"
+  },
+  "approved": true
+}

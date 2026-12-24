@@ -1,0 +1,27 @@
+{
+  "who": "fikru",
+  "look": "home",
+  "for": "for a day off",
+  "mood": "amused",
+  "stance": "Huge crooked grin showing small pointed teeth, eyes squeezed into arcs, ears perked straight up; shoulders shaking, the gear held up triumphantly between two fingers.",
+  "shows": {
+    "kind": "goblin man",
+    "age": "mid-thirties",
+    "build": "very small, skinny",
+    "hair": "black tufts, singed, wispy side-whiskers",
+    "skin": "dull grey-olive",
+    "clothes": "a sunflower-yellow shirt, darned braces and a pencil behind one ear",
+    "marks": "very large ears"
+  },
+  "head": {
+    "x": 0.542,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/fikru/appearance.md",
+    "sha256": "596e282d5cad1620d89a4302636ef995b3bda97834e165a8168624636645b9e4"
+  },
+  "approved": true
+}

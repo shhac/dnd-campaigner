@@ -1,0 +1,27 @@
+{
+  "who": "kavitha-nair",
+  "look": "night",
+  "for": "for bed",
+  "mood": "determined",
+  "stance": "Head slightly lowered, gaze straight ahead and unblinking, brows level, lips firmly together; the bow lifted across her body in both hands, shoulders set.",
+  "shows": {
+    "kind": "human woman",
+    "age": "about thirty",
+    "build": "slim, middle height",
+    "hair": "her long black-brown hair in one plain loose plait over her shoulder",
+    "skin": "medium brown",
+    "clothes": "a plain plum padded jacket whose turned-back cuffs show a lining of tiny flowers, and narrow trousers",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.512,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/kavitha-nair/appearance.md",
+    "sha256": "2bd8a63efed17d753ae38b6ae32e551da504905b695f9cf4607a5532f7b061a0"
+  },
+  "approved": true
+}

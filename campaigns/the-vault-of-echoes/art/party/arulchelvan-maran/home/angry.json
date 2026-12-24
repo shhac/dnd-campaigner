@@ -1,0 +1,27 @@
+{
+  "who": "arulchelvan-maran",
+  "look": "home",
+  "for": "for a day off",
+  "mood": "angry",
+  "stance": "The smile stays but goes thin and cold; eyes flat and level under lowered brows, chin down, the open hand closed into a loose fist at his waist, the lute drawn in behind his hip.",
+  "shows": {
+    "kind": "half-elf man",
+    "age": "about thirty",
+    "build": "slim, graceful",
+    "hair": "black, wavy, swept back, short beard",
+    "skin": "warm medium brown",
+    "clothes": "a long peacock-blue cotton kurta with silver buttons",
+    "marks": "gently pointed ears"
+  },
+  "head": {
+    "x": 0.511,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/arulchelvan-maran/appearance.md",
+    "sha256": "3db4f7a32f12a9134c597ef8049d54947467575d9932f72dbf7644e39e02f0e7"
+  },
+  "approved": true
+}

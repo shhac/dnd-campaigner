@@ -1,0 +1,27 @@
+{
+  "who": "dawit-tessem",
+  "look": "night",
+  "for": "for bed",
+  "mood": "surprised",
+  "stance": "Head jerked up, both brows high, eyes wide and showing white, mouth slightly open; shoulders back, the shield arm lifted a hand's breadth from his side, fingers spread over the pommel.",
+  "shows": {
+    "kind": "human man",
+    "age": "mid-thirties",
+    "build": "big, heavy-shouldered",
+    "hair": "black, cropped close, stubble",
+    "skin": "very dark brown",
+    "clothes": "a plain sleeveless russet undershirt, cream drawstring trousers and wrapped knuckles",
+    "marks": "a once-broken nose"
+  },
+  "head": {
+    "x": 0.518,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/dawit-tessem/appearance.md",
+    "sha256": "7ac79ed5c83f485a19a44c47aa6906e84bf09211c96a139ac754a8565747bdd1"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "kavitha-nair",
+  "look": "home",
+  "for": "for a day off",
+  "mood": "worried",
+  "stance": "A crease between the brows, lips slightly parted, eyes slid far to one side toward something behind you; the bow drawn in close against her leg, her right hand gathering the scarf at her throat.",
+  "shows": {
+    "kind": "human woman",
+    "age": "about thirty",
+    "build": "slim, middle height",
+    "hair": "black-brown, one long low plait",
+    "skin": "medium brown",
+    "clothes": "a simple plum cotton sari with a pale lilac border",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.483,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/kavitha-nair/appearance.md",
+    "sha256": "2bd8a63efed17d753ae38b6ae32e551da504905b695f9cf4607a5532f7b061a0"
+  },
+  "approved": true
+}
