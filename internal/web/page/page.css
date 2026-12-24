@@ -166,7 +166,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-
  #keys{min-height:50px;justify-content:space-between;gap:5px}#keys button{flex:1 1 48px}#keys #play{flex-grow:1.4}
  #where{max-width:88vw}#where #crowd{display:none}#where b{font-size:23px}
  .who.deaf{opacity:0}#say .body{font-size:20px;padding:26px 24px 20px}#say .tag{font-size:18px}#say:not(.plate) .body{min-width:min(280px,78vw)}#say.told .body,#say.journal .body{font-size:19px}}
-@media(max-width:860px) and (max-height:720px){:root{--tall:min(27vh,60vw)}}
+@media(max-width:860px) and (max-height:720px){:root{--tall:min(33vh,66vw)}#stage:has(#eyes:not([hidden])){--tall:min(27vh,60vw)}}
+@media(max-width:480px){#where{max-width:96vw;padding-right:26px}#say.action .body,#say.attempt .body,#say.inner .body{font-size:18px}
+ #status{right:12px;padding:5px 10px;font-size:15px}
+ .card .dots{left:21px;bottom:2px;padding:4px 5px;gap:3px}.card .dots i{width:6px;height:6px}.card .dots::after{display:none}}
 /* a phone on its side */
 @media(max-height:500px){:root{--foot:56px;--tall:38vh}
  #where{top:6px;max-width:40vw;padding:6px 26px 7px 34px}#where b{font-size:18px}#where span{font-size:13px}#where #crowd{display:none}

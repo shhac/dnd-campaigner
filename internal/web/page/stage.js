@@ -65,7 +65,7 @@ export async function backdrop() {
 export function drawPeople(l) {
   const { people } = world(), { standing, rest } = cast(l), box = $('#people')
   for (const e of [...box.children]) if (!standing.includes(e.dataset.id) || e.getAttribute('aria-label') !== people.get(e.dataset.id).name) e.remove()
-  const edge = innerWidth < 600 ? 38 : [50, 50, 32, 22, 15][standing.length] ?? 11
+  const edge = innerWidth < 600 ? 28 : [50, 50, 32, 22, 15][standing.length] ?? 11
   standing.forEach((id, i) => {
     let e = figureOf(id)
     if (!e) box.append((e = figure(people.get(id))))
@@ -104,6 +104,7 @@ export function settle() {
   if (who && !l.roll && !isPlate(l) && !kind(l).boxed) place($('#say'), l, who)
 }
 
+const tail = 32
 const under = e => e.offsetTop + e.offsetHeight + Math.min(34, innerHeight * .06)
 
 export function say(l) {
@@ -126,7 +127,8 @@ function place(box, l, who) {
   const centre = aside ? x + (half + innerWidth * .11) * (x > innerWidth * .45 ? -1 : 1) : x
   const left = Math.min(innerWidth - half - 20, Math.max(half + 20, centre))
   const top = left - half < $('#where').offsetWidth ? under($('#where')) : 40
-  const overhead = parseFloat(getComputedStyle(who).bottom) + who.offsetHeight * 1.08 * parseFloat(who.style.getPropertyValue('--h'))
+  const tall = who.offsetHeight * parseFloat(who.style.getPropertyValue('--h'))
+  const overhead = parseFloat(getComputedStyle(who).bottom) + Math.max(tall * 1.08, tall * 1.02 + tail)
   const bottom = aside ? innerHeight * .27 : Math.min(overhead, innerHeight - box.offsetHeight - top)
   box.style.setProperty('--bx', left + 'px')
   box.style.setProperty('--by', bottom + 'px')

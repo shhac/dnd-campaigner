@@ -14,7 +14,7 @@ const top = title => el('header', {}, el('h2', {}, title), label(el('button', { 
 export function where() {
   const { stage: { place }, scene } = world(), { title, scenes, as } = now.game
   $('#spot').textContent = place ? place[0].toUpperCase() + place.slice(1) : title
-  $('#when').textContent = (place ? title : '') + (as || !place ? '' : `, scene ${Math.min(scene, scenes)} of ${scenes}`)
+  $('#when').textContent = (place ? title : '') + (as || !place ? '' : `, scene\u00a0${Math.min(scene, scenes)}\u00a0of\u00a0${scenes}`)
   const eyes = now.game.eyes.find(p => p.id === as), back = $('#eyes')
   back.hidden = !eyes
   if (!eyes) return
