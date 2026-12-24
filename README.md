@@ -86,7 +86,9 @@ Some things run out: spell slots, powers that need a rest, a healer's kit. When 
 
 The table also keeps everybody's money, and remembers who has anything worth remembering. **Give** hands something over, pays for it or leaves it behind, and you can do that unnoticed. The Game Master says when you find, buy or lose something. Whoever is robbed without noticing goes on thinking they have it, until they reach for it. Your sheet shows what you have under **Belongings**.
 
-The table keeps the time of day too. The hour is beside the name of the place, and touching it shows what you know to be coming, and by when. Scenes, journeys and rests move the clock on, the Game Master is told when something falls due, and nobody can sleep a night through twice in one day.
+The table keeps the time of day too. The hour is beside the name of the place, and touching it shows what the place is like and what you know to be coming, and by when. Scenes, journeys and rests move the clock on, the Game Master is told when something falls due, and nobody can sleep a night through twice in one day.
+
+It keeps what each place is like as well. Nobody has a turn somewhere until the Game Master has described it, and everyone there is told the same, whoever comes later included. What only some of them know about a place, such as a loose board, is told to them alone.
 
 If your character has a condition, you can try to make use of it, and the Game Master says whether that's allowed.
 

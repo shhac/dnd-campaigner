@@ -25,6 +25,8 @@ type State struct {
 	// night, which falls on every place at once.
 	Settings map[string]Look
 	Light    string
+	// Sights are what places are like.
+	Sights map[string]Sight
 	// Bodies are what play has done to people, and Dead whoever has died.
 	Bodies map[string]Body
 	Dead   []string
@@ -64,6 +66,13 @@ const (
 	Night = "night"
 )
 
+// Sight is what a place is like to anybody there, and what else some people know
+// about it, by who they are.
+type Sight struct {
+	Open  string
+	Known map[string]string
+}
+
 // Unlike is the look of someone whom none of the extras resemble.
 const Unlike = "none"
 
@@ -73,7 +82,7 @@ type Role struct{ Name, Called, Place string }
 
 // Begin is a game in which nothing has happened.
 func Begin() State {
-	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{},
+	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{}, Sights: map[string]Sight{},
 		Bodies: map[string]Body{}, Counts: map[string]map[string]Count{},
 		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Slept: map[string]int{}}
 }
@@ -144,6 +153,8 @@ func (s *State) Apply(e Event) {
 		}
 	case Setting:
 		s.set(e)
+	case Described:
+		s.describe(e)
 	case Beat:
 		s.Beats++
 	case Attempt:
@@ -185,6 +196,22 @@ func (s *State) set(e Event) {
 		return
 	}
 	s.Settings[e.Place] = Look{Picture: e.Look, Light: e.Light}
+}
+
+func (s *State) describe(e Event) {
+	sight := s.Sights[e.Place]
+	if len(e.Who) == 0 {
+		sight.Open = e.Text
+	}
+	known := maps.Clone(sight.Known)
+	for _, id := range e.Who {
+		if known == nil {
+			known = map[string]string{}
+		}
+		known[id] = e.Text
+	}
+	sight.Known = known
+	s.Sights[e.Place] = sight
 }
 
 // Scenery is the picture chosen for a place, if one was, and the light there. The

@@ -146,6 +146,15 @@ func (v *view) stageWithout(ids []string) []string {
 	return slices.DeleteFunc(slices.Clone(v.stage.People), func(id string) bool { return slices.Contains(ids, id) })
 }
 
+// keepPlace puts on the stage what the place is like.
+func (v *view) keepPlace() {
+	sight := v.state.Sights[v.stage.Place]
+	v.stage.Here, v.stage.Known = sight.Open, sight.Known[v.As]
+	if v.state.Has(v.As, game.Blinded) {
+		v.stage.Here = ""
+	}
+}
+
 // keepTime puts the hour on the stage, and what this viewer knows to be coming.
 // Somebody watching the whole table is told only what one of the party knows,
 // unless they have asked for the private parts.

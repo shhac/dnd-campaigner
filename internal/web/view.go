@@ -78,11 +78,12 @@ func (v *view) take(e game.Event) {
 	v.meetStage()
 	v.seeAlive()
 	line.Met = v.changed()
+	v.keepPlace()
 	v.keepTime()
 	v.learnNames(game.Name{Name: v.placeName(v.stage.Place), Is: game.Place})
 	if v.told == nil || !reflect.DeepEqual(*v.told, v.stage) {
 		now := v.stage
-		v.told, line.Stage = &now, &Stage{Place: v.placeName(now.Place), Picture: now.Picture, Night: now.Night, Hour: now.Hour, Coming: now.Coming, People: v.handles(now.People)}
+		v.told, line.Stage = &now, &Stage{Place: v.placeName(now.Place), Picture: now.Picture, Night: now.Night, Here: now.Here, Known: now.Known, Hour: now.Hour, Coming: now.Coming, People: v.handles(now.People)}
 	}
 	v.word(e, &line)
 	line.Answers = v.answers(e, line)

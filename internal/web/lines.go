@@ -70,6 +70,9 @@ type Stage struct {
 	Picture string `json:"picture,omitempty"`
 	// Night is whether that picture is a dark one.
 	Night bool `json:"night,omitempty"`
+	// Here is what the place is like, and Known what only this viewer knows of it.
+	Here  string `json:"here,omitempty"`
+	Known string `json:"known,omitempty"`
 	// Hour is the time, and Coming what this viewer knows to be due.
 	Hour   string   `json:"hour,omitempty"`
 	Coming []Coming `json:"coming,omitempty"`

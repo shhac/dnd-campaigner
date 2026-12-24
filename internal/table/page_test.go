@@ -170,7 +170,7 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 	}
 	// A page that showed nothing would pass everything above.
 	for _, want := range []string{
-		"Ossara noticed1=GO", "Lasinne O-whisper1=GLO", "Verdakho V-journal1=V", "Verdakho V-hidden1=GV", "Ossara ask-o1=GO", "Lasinne nudge-V1=L", "Ossara power=GO", "Drakkenne fury=GD", "Drakkenne due=GD", "Ossara due-below=GDLOC", "Drakkenne trinket-notes=GD", "Lasinne jewel=GDLOC", "Ossara jewel-notes=GO", "Drakkenne theft=GD",
+		"Ossara noticed1=GO", "Lasinne O-whisper1=GLO", "Verdakho V-journal1=V", "Verdakho V-hidden1=GV", "Ossara ask-o1=GO", "Lasinne nudge-V1=L", "Ossara power=GO", "Ossara loose-stone=GO", "Lasinne square-later=GDLOC", "Drakkenne fury=GD", "Drakkenne due=GD", "Ossara due-below=GDLOC", "Drakkenne trinket-notes=GD", "Lasinne jewel=GDLOC", "Ossara jewel-notes=GO", "Drakkenne theft=GD",
 		"Drakkenne C-aloud1=" + everyoneHere, "Verdakho M-aloud1=GVM", "Ossara file:party/lasinne/appearance.md",
 		"Ossara planted-square-day=" + everyoneHere, "Verdakho planted-belfry-night=GVTM", "Tsveri planted-belfry-night=GVTM",
 	} {

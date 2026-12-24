@@ -199,6 +199,9 @@ func (t *Table) cue(ctx context.Context, a cueArgs) (string, error) {
 		if t.state().Helpless(id) {
 			return "", seat.Refuse("%s can't do anything just now.", t.name(id))
 		}
+		if err := t.described(id); err != nil {
+			return "", err
+		}
 		now.cues++
 		now.nested.Add(1)
 		gm = now

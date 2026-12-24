@@ -40,7 +40,7 @@ func (t *Table) standing(s game.State) []string {
 		lines = append(lines, "Played by a person, who is waiting while others talk: "+strings.Join(t.names(sat), ", ")+".")
 	}
 	for _, place := range places(s) {
-		lines = append(lines, fmt.Sprintf("At %q: %s.%s", place, strings.Join(t.names(s.At(place)), ", "), t.scenery(s, place)))
+		lines = append(lines, fmt.Sprintf("At %q: %s.%s", place, strings.Join(t.names(s.At(place)), ", "), t.sight(s, place)+t.scenery(s, place)))
 	}
 	for _, id := range s.Outsiders() {
 		role := s.Cast[id]
@@ -103,5 +103,5 @@ func (t *Table) asks(id string) (ask, reminder string) {
 
 // reminders are what somebody is told as their turn starts, whatever has happened.
 func (t *Table) reminders(id string) string {
-	return t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id)
+	return t.surroundings(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id)
 }

@@ -10,11 +10,16 @@ import { prose } from './prose.js'
 const short = s => s?.replace(/ \(.*/, '')
 const top = title => el('header', {}, el('h2', {}, title), label(el('button', { className: 'x' }), 'close', 'Close'))
 
+const spot = () => {
+  const { place } = world().stage
+  return place ? place[0].toUpperCase() + place.slice(1) : now.game.title
+}
+
 export function where() {
-  const { place, hour } = world().stage, { title, as } = now.game
-  $('#spot').replaceChildren(place ? place[0].toUpperCase() + place.slice(1) : title, ...(hour ? [' ', el('small', {}, hour)] : []))
-  $('#spot').disabled = !hour
-  $('#spot').title = hour ? 'What’s coming' : ''
+  const { hour, here } = world().stage, { as } = now.game
+  $('#spot').replaceChildren(spot(), ...(hour ? [' ', el('small', {}, hour)] : []))
+  $('#spot').disabled = !hour && !here
+  $('#spot').title = hour || here ? 'Where you are, and what’s coming' : ''
   const eyes = member(as), back = $('#eyes')
   back.hidden = !eyes
   if (!eyes) return
@@ -139,13 +144,15 @@ export function sheet(id) {
   box.scrollTop = 0
 }
 
-// ahead is the time, and what this viewer knows to be coming.
+// ahead is what the place is like, the time, and what this viewer knows to be
+// coming.
 export function ahead() {
-  const { hour, coming = [] } = world().stage, box = $('#sheet')
-  if (!hour) return
+  const { here, known, hour, coming = [] } = world().stage, box = $('#sheet')
+  if (!hour && !here) return
   box.style.removeProperty('--c')
   const one = ({ what, by, late }) => el('li', {}, el('b', {}, what), late ? `It was to be by ${by}` : `By ${by}`)
-  box.replaceChildren(top(hour), el('h3', {}, 'What’s coming'), coming.length ? el('ul', { className: 'how' }, ...coming.map(one)) : el('p', {}, 'Nothing with a time to it that you know of.'))
+  const time = hour ? [el('h3', {}, hour), coming.length ? el('ul', { className: 'how' }, ...coming.map(one)) : el('p', {}, 'Nothing’s coming that you know of.')] : []
+  box.replaceChildren(top(spot()), here ? el('p', {}, here) : '', ...(known ? [el('h3', {}, 'Only you know'), el('p', {}, known)] : []), ...time)
   box.classList.add('open')
   box.scrollTop = 0
 }

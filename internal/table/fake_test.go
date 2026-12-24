@@ -27,6 +27,8 @@ type script func(who string, turn int, told string, use call) error
 type fakeOpener struct {
 	t    *testing.T
 	play script
+	// careful is a GM that is left to describe places without help.
+	careful bool
 
 	mu     sync.Mutex
 	given  map[string]*strings.Builder
@@ -84,17 +86,32 @@ func (s *fakeSeat) Turn(ctx context.Context, text string) (string, error) {
 	s.give(text)
 	s.f.turns[s.who]++
 	return "", s.f.play(s.who, s.f.turns[s.who], text, func(name string, arguments any) string {
-		raw, _ := json.Marshal(arguments)
-		for _, tool := range s.spec.Tools {
-			if tool.Name == name {
-				answer, _ := tool.Answer(ctx, raw)
-				s.give(answer)
-				return answer
-			}
+		answer := s.use(ctx, name, arguments)
+		if s.f.careful || !strings.Contains(answer, undescribed) {
+			return answer
 		}
-		s.f.t.Errorf("%s has no tool called %s", s.who, name)
-		return ""
+		for _, place := range quoted.FindAllStringSubmatch(answer, -1) {
+			s.use(ctx, "describe", m{"place": place[1], "what": "It's a plain sort of place."})
+		}
+		return s.use(ctx, name, arguments)
 	})
+}
+
+const undescribed = "Nobody has been told what it's like at"
+
+var quoted = regexp.MustCompile(`"([^"]+)"`)
+
+func (s *fakeSeat) use(ctx context.Context, name string, arguments any) string {
+	raw, _ := json.Marshal(arguments)
+	for _, tool := range s.spec.Tools {
+		if tool.Name == name {
+			answer, _ := tool.Answer(ctx, raw)
+			s.give(answer)
+			return answer
+		}
+	}
+	s.f.t.Errorf("%s has no tool called %s", s.who, name)
+	return ""
 }
 
 func (s *fakeSeat) Close() {}

@@ -255,6 +255,8 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 		case 1:
 			use("show_place", m{"place": "where the story opens", "picture": "planted-square", "light": "day"})
 			use("dress", m{"who": []string{"Verdakho"}, "outfit": "garb-open"})
+			use("describe", m{"place": "where the story opens", "what": "<<square-first=" + everyone + ">>"})
+			use("describe", m{"place": "where the story opens", "what": "<<loose-stone=GO>>", "known_to": []string{"Ossara"}})
 			use("narrate", m{"text": say("opening", everyone), "to": all})
 			use("narrate", m{"text": say("noticed", "GO"), "to": []string{"Ossara"}})
 			use("narrate", m{"text": say("unaddressed", "")})
@@ -274,12 +276,15 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			split = true
 			use("pass_time", m{"until": "22:00"})
 			use("show_place", m{"place": "<<tower=GVTM>>", "picture": "planted-belfry", "light": "night"})
+			use("describe", m{"place": "<<tower=GVTM>>", "what": "<<bells=GVTM>>"})
+			use("describe", m{"place": "where the story opens", "what": "<<square-later=GDLOC>>"})
 			use("narrate", m{"text": say("nowhere", ""), "to": all})
 			use("narrate", m{"text": say("above", above), "to": []string{"Verdakho"}})
 			use("enter", m{"who": "Mardvex", "as": "the watchman", "place": "<<tower=GVTM>>", "brief": say("brief-m", "GM"),
 				"looks": m{"people": "human", "sex": "man", "age": "old", "build": "bent", "hair": "none", "skin": "grey", "clothes": say("look-m", "GVTM")}})
 			above = "GVM"
 			use("dress", m{"who": []string{"Verdakho"}, "outfit": "garb-secret"})
+			use("describe", m{"place": "<<tower=GVTM>>", "what": "<<ledge=GM>>", "known_to": []string{"the watchman"}})
 			use("cue", m{"who": "the watchman", "prompt": say("cue-m", "GM")})
 			use("cue", m{"who": "Currodze", "prompt": say("cue-c", "GC")})
 			use("roll", m{"dice": "1d6", "for": say("damage", "GV"), "seen_by": []string{"Verdakho"}})
@@ -360,6 +365,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Verdakho M-aloud1=GVM", "Mardvex brief-m2=GM", "Mardvex look-m2=GVTM", "Mardvex T-aloud1=GVTM", "Lasinne C-whisper1=GLC",
 		"Lasinne nudge-V1=L",
 		"Drakkenne hurt2=GD", "Lasinne hurt-below2=GDLOC", "Drakkenne ill-notes2=GD", "Ossara lit2=GDLOC", "gm marked2=G",
+		"Currodze square-first=" + everyone, "Ossara loose-stone=GO", "Tsveri bells=GVTM", "Mardvex bells=GVTM", "Mardvex ledge=GM", "Lasinne square-later=GDLOC", "gm ledge=GM",
 		"Ossara power=GO", "gm power=GO", "Drakkenne fury=GD",
 		"Drakkenne due=GD", "gm due-gm=G", "Ossara due-below=GDLOC",
 		"Drakkenne trinket=GD", "Drakkenne trinket-notes=GD", "Lasinne jewel=GDLOC", "Ossara jewel-notes=GO", "Drakkenne theft=GD",
