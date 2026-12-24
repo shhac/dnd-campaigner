@@ -17,13 +17,17 @@ const everyone = "everyone"
 
 // audience is who perceives something. "Everyone" includes anyone in play who is
 // with the party. It isn't an answer while the party is split, so that nothing
-// carries to another room.
+// carries to another room. Somebody out cold perceives only what is for them
+// alone, such as a dream.
 func (t *Table) audience(to []string) ([]string, error) {
 	if len(to) == 0 {
 		return nil, seat.Refuse("Say who perceives this in to.")
 	}
 	if !slices.ContainsFunc(to, func(name string) bool { return strings.EqualFold(name, everyone) }) {
 		ids, err := t.people(to)
+		if len(ids) > 1 {
+			ids = perceiving(t.state(), ids, "", "")
+		}
 		return withGM(ids), err
 	}
 	s := t.state()

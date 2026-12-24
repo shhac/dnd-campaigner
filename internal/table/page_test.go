@@ -47,7 +47,8 @@ type pageLine struct {
 type openPage struct {
 	Page string
 	Live struct {
-		Eyes []struct{ ID, Name string }
+		Eyes   []struct{ ID, Name string }
+		Played []string
 	}
 	Lines []pageLine
 }

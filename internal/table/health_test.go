@@ -267,3 +267,62 @@ func TestSomebodyOutColdCannotBeCuedOrHoldUpTheGM(t *testing.T) {
 		t.Errorf("Vesh took a turn: %v", p.order)
 	}
 }
+
+func TestSomebodyOutColdIsReachedOnlyByWhatIsForThemAlone(t *testing.T) {
+	p := ordeal{next: []string{"Drakkenne"}, until: 2, rolls: []int{12}, gm: on(1, func(use call) {
+		felled(use)
+		use("narrate", m{"text": "A bell tolls.", "to": []string{"Ossara", "Lasinne"}})
+		use("narrate", m{"text": "You dream of bells.", "to": []string{"Ossara"}})
+		use("arrive", m{"who": "Tsveri", "place": "the inn"})
+	})}.play(t)
+	heard := map[string]bool{}
+	for _, e := range p.log.Events() {
+		heard[e.Text] = e.Witnessed("ossara")
+	}
+	if heard["A bell tolls."] || !heard["You dream of bells."] {
+		t.Errorf("Ossara took in %v", heard)
+	}
+}
+
+func TestNobodyIsToldThatWhatTheyNeverKnewIsOver(t *testing.T) {
+	followed := func(turns int, use call) {
+		given := m{"who": "Drakkenne", "condition": "followed", "notes": "Something walks behind you.", "unaware": true, "until": "dawn"}
+		if turns > 0 {
+			delete(given, "until")
+			given["turns"] = turns
+		}
+		use("condition", given)
+	}
+	p := ordeal{next: []string{"Drakkenne"}, until: 4, gm: func(turn int, use call) {
+		switch turn {
+		case 1:
+			followed(1, use)
+		case 2:
+			followed(0, use)
+			use("condition", m{"who": "Drakkenne", "condition": "followed", "over": true})
+		}
+	}}.play(t)
+	over := 0
+	for _, e := range p.log.Events() {
+		if e.Kind == game.Afflict && e.Closed {
+			over++
+			if e.Witnessed("drakkenne") {
+				t.Error("Drakkenne witnessed the end of something they never knew of")
+			}
+		}
+	}
+	if over != 2 || strings.Contains(strings.Join(p.told["Drakkenne"], ""), "followed") {
+		t.Errorf("%d endings, and Drakkenne was told %q", over, p.told["Drakkenne"])
+	}
+}
+
+func TestHarmStartsTheSavesOfSomebodyStableAgain(t *testing.T) {
+	s := ordeal{next: []string{"Drakkenne"}, until: 5, rolls: []int{10, 11, 12}, gm: func(turn int, use call) {
+		if turn == 1 || turn == 5 {
+			felled(use)
+		}
+	}}.play(t).state()
+	if got := s.Bodies["ossara"].Saves; got != (game.Saves{Failed: 1}) {
+		t.Errorf("%+v", got)
+	}
+}

@@ -74,6 +74,27 @@ func TestACrashMidWriteLosesOnlyThatEvent(t *testing.T) {
 	}
 }
 
+func TestADamagedLogIsRefusedAndLeftAlone(t *testing.T) {
+	const one, two, three = `{"seq":1,"kind":"note","seen_by":["gm"]}`, `{"seq":2,"kind":"note","seen_by":["gm"]}`, `{"seq":3,"kind":"note","seen_by":["gm"]}`
+	for why, lines := range map[string][]string{"garbled": {one, two[:20], three}, "missing": {one, three}} {
+		file := filepath.Join(t.TempDir(), "log.jsonl")
+		was := strings.Join(lines, "\n") + "\n"
+		if err := os.WriteFile(file, []byte(was), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		_, opening := OpenLog(file)
+		_, reading := ReadLog(file)
+		for _, err := range []error{opening, reading} {
+			if err == nil || !strings.Contains(err.Error(), "event 2") {
+				t.Errorf("%s: %v", why, err)
+			}
+		}
+		if now, _ := os.ReadFile(file); string(now) != was {
+			t.Errorf("%s: the file was changed to %q", why, now)
+		}
+	}
+}
+
 func TestAnEventNeedsAnAudience(t *testing.T) {
 	l := open(t, filepath.Join(t.TempDir(), "log.jsonl"))
 	defer l.Close()
@@ -102,6 +123,17 @@ func TestStore(t *testing.T) {
 		if _, err := s.Get(id); err == nil {
 			t.Errorf("%q is not a game", id)
 		}
+	}
+}
+
+func TestWhatAnOlderGameDidNotSaveIsAsUsual(t *testing.T) {
+	s := Store{Dir: t.TempDir()}
+	os.MkdirAll(filepath.Join(s.Dir, "old"), 0o700)
+	os.WriteFile(filepath.Join(s.Dir, "old", "game.json"), []byte(`{"campaign":"x","settings":{"beats":2}}`), 0o600)
+	want := DefaultSettings()
+	want.Beats = 2
+	if g, err := s.Get("old"); err != nil || !reflect.DeepEqual(g.Settings, want) {
+		t.Errorf("%+v, %v, want %+v", g.Settings, err, want)
 	}
 }
 

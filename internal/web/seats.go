@@ -197,12 +197,12 @@ func (s *Server) sitting() []string {
 
 // whose is the party member a handle means.
 func (s *Server) whose(handle string) (string, bool) {
-	present := s.present()
-	i := slices.IndexFunc(present, func(id string) bool { return s.look.handle(id) == handle })
+	party := s.party()
+	i := slices.IndexFunc(party, func(id string) bool { return s.look.handle(id) == handle })
 	if i < 0 {
 		return "", false
 	}
-	return present[i], true
+	return party[i], true
 }
 
 // refuse passes on what the table says to a player. Any other fault is the

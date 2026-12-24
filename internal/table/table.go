@@ -230,10 +230,26 @@ func (t *Table) quietest() []string {
 	return []string{slices.MaxFunc(present, func(a, b string) int { return t.quiet[a] - t.quiet[b] })}
 }
 
+// written is who has already written their journal for a session that was stopped
+// while it was closing. Nobody has a turn between the last scene and that.
+func (t *Table) written() []string {
+	var ids []string
+	for _, e := range slices.Backward(t.Log.Events()) {
+		if e.Kind == game.Beat {
+			return ids
+		}
+		if e.Kind == game.Journal {
+			ids = append(ids, e.Actor)
+		}
+	}
+	return nil
+}
+
 // end lets everyone write their private record, then closes the session.
 func (t *Table) end(ctx context.Context) error {
 	present := t.state().Present()
-	for _, id := range append(present, game.GM) {
+	written := t.written()
+	for _, id := range append(slices.DeleteFunc(slices.Clone(present), func(id string) bool { return slices.Contains(written, id) }), game.GM) {
 		asks, reminder := journalPrompt, "Write it with journal."
 		if id == game.GM {
 			asks, reminder = notePrompt, "Write it with note."

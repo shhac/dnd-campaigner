@@ -210,6 +210,25 @@ func TestANudgeBringsATurnForward(t *testing.T) {
 	}
 }
 
+func TestAskingBringsATurnForward(t *testing.T) {
+	var table *Table
+	fake := newFake(t, func(who string, turn int, told string, use call) error {
+		if who != game.GM && !closing(told) {
+			if err := table.Ask("lasinne"); who == "Verdakho" && err != nil {
+				t.Error(err)
+			}
+			use("say", m{"text": "Hm."})
+		}
+		return around("Verdakho", "Drakkenne")(who, turn, told, use)
+	})
+	log := openLog(t)
+	table = ember(t, log, 1, fake)
+	play(t, table)
+	if got := order(log); !strings.HasPrefix(got, "verdakho lasinne") {
+		t.Errorf("the order was %s", got)
+	}
+}
+
 // A page can only move the character it looks through, once somebody has sat
 // down as them.
 func TestThePagePlaysOnlyWhoeverItLooksThrough(t *testing.T) {
@@ -262,6 +281,9 @@ func TestThePagePlaysOnlyWhoeverItLooksThrough(t *testing.T) {
 	if code := move(ossara, "*quietly to the others* Mine."); code != http.StatusConflict {
 		t.Errorf("a refusal: %d", code)
 	}
+	if _, reopened := look(t, page.URL()+"events?as="+ids["Ossara"]); !slices.Equal(reopened.Live.Played, []string{ids["Ossara"]}) {
+		t.Errorf("a page opened again has %v being played", reopened.Live.Played)
+	}
 	tell(t, page, "move", fmt.Sprintf(`{"page":%q,"tool":"pass"}`, ossara.Page))
 	if !<-asked {
 		t.Error("the last turn wasn't for a journal")
@@ -272,5 +294,14 @@ func TestThePagePlaysOnlyWhoeverItLooksThrough(t *testing.T) {
 	}
 	if got := spokenBy(log, "ossara"); !slices.Equal(got, []string{"Mine."}) {
 		t.Errorf("Ossara said %q", got)
+	}
+	if code := tell(t, page, "seat", strings.Replace(sit, `"sit"`, `"rise"`, 1)); code != http.StatusNoContent {
+		t.Errorf("standing up: %d", code)
+	}
+	if _, reopened := look(t, page.URL()+"events?as="+ids["Ossara"]); len(reopened.Live.Played) > 0 {
+		t.Error("the page still has Ossara being played")
+	}
+	if code := move(ossara, "Still here."); code != http.StatusForbidden {
+		t.Errorf("playing after standing up: %d", code)
 	}
 }

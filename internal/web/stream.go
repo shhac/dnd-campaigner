@@ -42,8 +42,11 @@ func (s *Server) viewer(r *http.Request) (Viewer, bool) {
 	return Viewer{As: id}, ok
 }
 
-func (s *Server) present() []string {
-	return s.Campaign.Playing(game.Replay(s.Events()))
+// party is everybody whose eyes could be looked through. The dead are still
+// among them, because whoever was playing one may go on watching or turn away.
+func (s *Server) party() []string {
+	now := game.Replay(s.Events())
+	return append(slices.Clone(s.Campaign.Playing(now)), now.Dead...)
 }
 
 // eyes are who in the party the person watching can choose to be, as they'd be

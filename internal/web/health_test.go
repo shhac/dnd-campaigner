@@ -1,6 +1,8 @@
 package web
 
 import (
+	"encoding/json"
+	"strings"
 	"testing"
 
 	"github.com/shhac/dnd-campaigner/internal/game"
@@ -65,5 +67,41 @@ func TestThePageCountsAConditionDown(t *testing.T) {
 		if got := lastSeen(s, as, "ossara").Conditions; len(got) != 1 || got[0] != c {
 			t.Errorf("as %q the page had %+v, want %+v", as, got, c)
 		}
+	}
+}
+
+func TestWhatOnlyTheGMKnowsOfSomebodyIsASecret(t *testing.T) {
+	all := []string{"verdakho", "ossara"}
+	const cook = "cast/currodze"
+	s := open(t, "the-ember-tithe",
+		game.Event{Kind: game.Session, Who: all, SeenBy: withGM(all...)},
+		game.Event{Kind: game.Arrival, Who: all, Place: "the inn", SeenBy: withGM(all...)},
+		game.Event{Kind: game.Afflict, Actor: "ossara", Condition: &game.Condition{Name: "followed", Notes: "Something walks behind you.", Until: "dawn"}, SeenBy: withGM()},
+		game.Event{Kind: game.Afflict, Actor: cook, Condition: &game.Condition{Name: "cursed", Notes: "It wakes at night.", Until: "dawn"}, SeenBy: withGM(cook)},
+		game.Event{Kind: game.Narration, Actor: game.GM, Text: "Rain.", SeenBy: withGM(all...)})
+	sent := func(as Viewer) string {
+		raw, err := json.Marshal((&page{view: newView(as, s.Campaign, s.look), all: s.Events}).catchUp())
+		if err != nil {
+			t.Fatal(err)
+		}
+		return string(raw)
+	}
+	for _, as := range []string{"", "verdakho", "ossara"} {
+		if got := sent(Viewer{As: as}); strings.Contains(got, "followed") || strings.Contains(got, "cursed") {
+			t.Errorf("as %q the page had %s", as, got)
+		}
+	}
+	if !strings.Contains(sent(Viewer{Private: true}), "followed") {
+		t.Error("it isn't among the secrets")
+	}
+}
+
+func TestWhoeverPlayedTheDeadCanStillWatch(t *testing.T) {
+	s := open(t, "the-ember-tithe", felled("verdakho", "ossara")...)
+	if id, ok := s.whose(s.look.handle("ossara")); !ok || id != "ossara" {
+		t.Errorf("%q, %v", id, ok)
+	}
+	if _, ok := s.whose("nobody"); ok {
+		t.Error("nobody is somebody")
 	}
 }

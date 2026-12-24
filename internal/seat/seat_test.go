@@ -4,8 +4,11 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"os"
 	"strings"
 	"testing"
+
+	"github.com/shhac/lib-agent-harness/session"
 )
 
 type whisper struct {
@@ -40,6 +43,30 @@ func TestAnswer(t *testing.T) {
 		got, failed := tool.Answer(t.Context(), json.RawMessage(c.raw))
 		if !strings.Contains(got, c.want) || failed != c.failed || strings.Contains(got, "/Users") {
 			t.Errorf("%s answered %q, %v", c.raw, got, failed)
+		}
+	}
+}
+
+func TestASessionIsSealed(t *testing.T) {
+	t.Setenv("CLAUDE_CODE_DISABLE_AUTO_MEMORY", "") // put back afterwards
+	tool := NewTool("say", "", Object(Text("text", "")), func(context.Context, whisper) (string, error) { return "Said.", nil })
+	got, folder, err := Sealed{Dir: t.TempDir()}.options(Spec{Model: Model{"claude", "opus"}, Instructions: "You are Ossara.", Tools: []Tool{tool}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if os.Getenv("CLAUDE_CODE_DISABLE_AUTO_MEMORY") != "1" {
+		t.Error("one character could read what another's session noted down")
+	}
+	if got.Restriction == nil || len(got.Restriction.Tools.Tools) != 1 || got.Restriction.Tools.Tools[0].Name != "say" {
+		t.Fatalf("the session has %+v", got.Restriction)
+	}
+	if strings.Contains(strings.ToLower(folder), "ossara") {
+		t.Errorf("the folder says whose session it is: %s", folder)
+	}
+	for name, want := range map[string]string{"say": "Said.", "Bash": "There is no such tool."} {
+		answer, err := got.Restriction.Tools.Handler.CallTool(t.Context(), session.ToolCall{Name: name, Arguments: json.RawMessage(`{"text":"hi"}`)})
+		if err != nil || answer.Content != want || answer.IsError != (name != "say") {
+			t.Errorf("%s answered %+v, %v", name, answer, err)
 		}
 	}
 }

@@ -113,7 +113,7 @@ func (t *Table) hurt(_ *turn, a hurtArgs) (string, error) {
 		saves.Failed++
 		return c.Name + " was already down, so that's a failed death save.", t.fares(c.ID, saves)
 	case left == 0:
-		return c.Name + " has no hit points left and is out cold. They take in nothing and have no turns. The table rolls their death saves as each round begins, and heal brings them round. Narrate it.", nil
+		return c.Name + " has no hit points left and is out cold. They have no turns, and take in nothing unless you narrate it to them alone, such as a dream. The table rolls their death saves as each round begins, and heal brings them round. Narrate it.", nil
 	}
 	return fmt.Sprintf("%s loses %d and has %d of %d left. Narrate it, without the numbers.", c.Name, lost, left, before.Of), nil
 }

@@ -115,8 +115,10 @@ func TestBeingSpokenToEarnsAReply(t *testing.T) {
 
 func TestABrokenSessionStartsAgainFromTheLog(t *testing.T) {
 	broken := map[string]bool{}
+	var took []string
 	fake := newFake(t, nil)
 	fake.play = func(who string, _ int, told string, use call) error {
+		took = append(took, who)
 		if closing(told) {
 			return nil
 		}
@@ -148,6 +150,9 @@ func TestABrokenSessionStartsAgainFromTheLog(t *testing.T) {
 	}
 	if want := []string{"ossara Counts the money.", "lasinne Lights a lamp."}; !slices.Equal(first, want) {
 		t.Errorf("%v", first)
+	}
+	if i := slices.Index(took, "Lasinne"); took[i+1] != game.GM {
+		t.Errorf("Lasinne had already acted, and was asked again: %v", took[:i+2])
 	}
 }
 
@@ -186,6 +191,40 @@ func TestStoppingAndContinuingIsOneSession(t *testing.T) {
 	}
 	if !strings.Contains(quiet.given["Ossara"].String(), "You: Waits.") {
 		t.Error("Ossara forgot what they did before the stop")
+	}
+}
+
+func TestNobodyWritesTwoJournalsForOneSession(t *testing.T) {
+	ctx, stop := context.WithCancel(t.Context())
+	written := 0
+	writes := func(who string, turn int, told string, use call) error {
+		switch {
+		case closing(told) && who == game.GM:
+			use("note", m{"text": "What happened."})
+		case closing(told):
+			use("journal", m{"text": "Dear diary."})
+			if written++; written == 2 {
+				stop()
+			}
+		default:
+			return around("Ossara")(who, turn, told, use)
+		}
+		return ctx.Err()
+	}
+	log := openLog(t)
+	if err := ember(t, log, 1, newFake(t, writes)).Play(ctx); !errors.Is(err, context.Canceled) {
+		t.Fatal(err)
+	}
+	ctx = t.Context()
+	play(t, ember(t, log, 1, newFake(t, writes)))
+	by := map[string]int{}
+	for _, e := range log.Events() {
+		if e.Kind == game.Journal {
+			by[e.Actor]++
+		}
+	}
+	if len(by) != 4 || written != 4 {
+		t.Errorf("%d journals: %v", written, by)
 	}
 }
 

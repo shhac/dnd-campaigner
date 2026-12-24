@@ -50,7 +50,7 @@ Three dots over someone's head mean they're thinking. When somebody tries someth
 
 When somebody answers a line that others have talked over, their speech bubble quotes it.
 
-The bar under each character is how many hit points they have left. The numbers are for whoever plays them and anyone watching the whole table; everybody else sees that they're hurt. Someone with none left is out cold: they see and hear nothing, and the table rolls their death saves until they're helped, recover or die. People can also have conditions, such as poisoned, or anything the Game Master makes up. Press a character and open their sheet to see what each one means and how long it lasts.
+The bar under each character is how many hit points they have left. The numbers are for whoever plays them and anyone watching the whole table; everybody else sees that they're hurt. Someone with none left is out cold: they see and hear nothing but what is for them alone, such as a dream, and the table rolls their death saves until they're helped, recover or die. People can also have conditions, such as poisoned, or anything the Game Master makes up. Press a character and open their sheet to see what each one means and how long it lasts.
 
 Dice, speech, whispers, comings and goings and the end of a scene each have a sound. Quiet music plays under it all, made up as it goes: each campaign has its own key, pace and instruments, and it grows tense, sad or cheerful with the last few things people said and did. Your browser may keep them off until you've clicked somewhere on the page.
 
