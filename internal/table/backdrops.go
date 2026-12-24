@@ -21,13 +21,6 @@ const (
 // backdrops are the backgrounds being drawn while play goes on without them.
 type backdrops struct {
 	asked map[string]bool // what has been sent for: a place, or a picture and its new light
-	done  chan backdrop
-}
-
-type backdrop struct{ place, picture string }
-
-func newBackdrops() backdrops {
-	return backdrops{asked: map[string]bool{}, done: make(chan backdrop, maxPlaces)}
 }
 
 // furnish has wherever the party is drawn, if the owner wants that and no picture
@@ -59,22 +52,24 @@ func (t *Table) sendFor(key, place string, scene art.Scene) {
 		return
 	}
 	t.backdrops.asked[key] = true
-	t.atADesk(func(ctx context.Context) error {
+	t.atADesk(func(ctx context.Context) func() error {
 		picture, err := t.DrawPlace(ctx, scene)
-		if err == nil {
-			t.backdrops.done <- backdrop{place, picture}
+		return func() error {
+			if err != nil {
+				return t.undrawn(err)
+			}
+			return t.unveil(place, picture)
 		}
-		return err
 	})
 }
 
 // unveil puts up a background that has been finished, for whoever is there.
-func (t *Table) unveil(b backdrop) error {
+func (t *Table) unveil(place, picture string) error {
 	s := t.state()
-	if p, _, shown := t.Gallery.Shown(b.place, s.Scenery(b.place)); shown && p.ID != b.picture {
+	if p, _, shown := t.Gallery.Shown(place, s.Scenery(place)); shown && p.ID != picture {
 		return nil // the GM has chosen another meanwhile
 	}
-	_, err := t.write(game.Event{Kind: game.Setting, Actor: game.GM, Place: b.place, Look: b.picture, SeenBy: withGM(perceiving(s, s.Company(b.place), "", game.Blinded))})
+	_, err := t.write(game.Event{Kind: game.Setting, Actor: game.GM, Place: place, Look: picture, SeenBy: withGM(perceiving(s, s.Company(place), "", game.Blinded))})
 	return err
 }
 

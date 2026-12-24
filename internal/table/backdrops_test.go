@@ -80,7 +80,7 @@ func TestAPlaceIsDrawnWhilePlayGoesOn(t *testing.T) {
 		return "shop-1", gallery.Stock(stock)
 	}
 	table.Hold = func(context.Context) error {
-		for until := time.Now().Add(5 * time.Second); len(table.backdrops.done) < len(table.backdrops.asked)-shownSoFar(log) && time.Now().Before(until); {
+		for until := time.Now().Add(5 * time.Second); len(table.studio.done) < len(table.backdrops.asked)-shownSoFar(log) && time.Now().Before(until); {
 			time.Sleep(time.Millisecond) // reading, while the artist finishes
 		}
 		return nil
@@ -133,7 +133,7 @@ func TestAPictureTheGMChoseMeanwhileStays(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	if err := table.unveil(backdrop{"the shop", "planted-belfry"}); err != nil {
+	if err := table.unveil("the shop", "planted-belfry"); err != nil {
 		t.Fatal(err)
 	}
 	if got := table.state().Scenery("the shop").Picture; got != "planted-attic" {

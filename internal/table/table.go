@@ -110,6 +110,7 @@ type Table struct {
 	portraits portraits
 	backdrops backdrops
 	plates    plates
+	studio    studio
 
 	// mu guards turn, played and unseen: tool calls arrive on another goroutine while the
 	// table waits for the model to finish, and people come and go as they like.
@@ -136,7 +137,7 @@ func New(c Config) *Table {
 	if c.Log != nil { // there is none when seats are only being checked
 		c.Campaign = c.Campaign.Grown(game.Replay(c.Log.Events()))
 	}
-	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, silent: map[string]int{}, questions: map[string]handOverTurn{}, spokenTo: map[string]string{}, unseen: map[string]stealth{}, portraits: newPortraits(), backdrops: newBackdrops(), plates: newPlates(), played: newPlayed()}
+	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, silent: map[string]int{}, questions: map[string]handOverTurn{}, spokenTo: map[string]string{}, unseen: map[string]stealth{}, portraits: portraits{looks: map[string]art.Looks{}}, backdrops: backdrops{asked: map[string]bool{}}, plates: plates{asked: map[int]bool{}}, studio: newStudio(), played: newPlayed()}
 }
 
 // Play runs the session until it ends or ctx is cancelled. A cancelled session

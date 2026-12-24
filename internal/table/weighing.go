@@ -4,7 +4,6 @@ import (
 	"context"
 	"slices"
 	"strings"
-	"sync"
 
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/recap"
@@ -22,17 +21,12 @@ type closingPage struct {
 // person saw, so that nobody learns of a consequence they weren't there for. It
 // takes a minute or two, so it's done while the models write their journals.
 func (t *Table) weigh(ctx context.Context) <-chan []closingPage {
-	done := make(chan []closingPage, 1)
+	var work []func() closingPage
 	session := t.thisSession()
 	if t.Weigh == nil || slices.ContainsFunc(session, func(e game.Event) bool { return e.Kind == game.Changed }) {
-		done <- nil
-		return done
+		return together(work)
 	}
-	who := append(t.state().Present(), watching)
-	pages := make([]closingPage, len(who))
-	var looking sync.WaitGroup
-	for i, id := range who {
-		pages[i].who = id
+	for _, id := range append(t.state().Present(), watching) {
 		seen := recap.Session{Moments: t.moments(id, session)}
 		if !slices.ContainsFunc(seen.Moments, func(m recap.Moment) bool { return m.Choice }) {
 			continue
@@ -40,15 +34,12 @@ func (t *Table) weigh(ctx context.Context) <-chan []closingPage {
 		if id != watching {
 			seen.For = t.fullName(id)
 		}
-		looking.Go(func() {
-			pages[i].changes, pages[i].failed = t.Weigh(ctx, seen)
+		work = append(work, func() closingPage {
+			changes, err := t.Weigh(ctx, seen)
+			return closingPage{who: id, changes: changes, failed: err}
 		})
 	}
-	go func() {
-		looking.Wait()
-		done <- pages
-	}()
-	return done
+	return together(work)
 }
 
 // lookBack records what was found, each for whoever it's about.

@@ -28,19 +28,6 @@ const (
 type plates struct {
 	asked map[int]bool // the events they're of
 	left  int          // how many aren't finished
-	done  chan plate
-}
-
-type plate struct {
-	of       game.Event
-	caption  string
-	picture  string // nothing, if it couldn't be drawn
-	seenBy   []string
-	problems error
-}
-
-func newPlates() plates {
-	return plates{asked: map[int]bool{}, done: make(chan plate, maxMoments)}
 }
 
 type illustrateArgs struct {
@@ -140,7 +127,7 @@ func (t *Table) illustrate(_ *turn, a illustrateArgs) (string, error) {
 	if p, light, shown := t.Gallery.Shown(s.place, s.then.Scenery(s.place)); shown {
 		m.Place = p.File(light)
 	}
-	t.sketch(plate{of: s.of, caption: words, seenBy: withGM(s.seenBy)}, m)
+	t.sketch(m, game.Event{Kind: game.Pictured, Actor: game.GM, Settle: s.of.Seq, Text: words, SeenBy: withGM(s.seenBy)})
 	return "It's being drawn. Carry on: nobody waits for it.", nil
 }
 
@@ -185,26 +172,23 @@ func (t *Table) drawnSoFar() int {
 	return n
 }
 
-func (t *Table) sketch(p plate, m art.Moment) {
-	t.plates.asked[p.of.Seq] = true
+// sketch has a moment drawn at once, without waiting for a desk: its reader may
+// be a minute away from it.
+func (t *Table) sketch(m art.Moment, e game.Event) {
+	t.plates.asked[e.Settle] = true
 	t.plates.left++
 	go func(ctx context.Context) {
-		p.picture, p.problems = t.DrawMoment(ctx, p.of.Seq, m)
-		t.plates.done <- p
-	}(t.life)
-}
-
-// bind puts a finished picture with the moment it's of.
-func (t *Table) bind(p plate) error {
-	t.plates.left--
-	if p.problems != nil {
-		if t.life.Err() == nil {
-			t.Status("a moment couldn't be drawn: " + p.problems.Error())
+		picture, err := t.DrawMoment(ctx, e.Settle, m)
+		t.studio.done <- func() error {
+			t.plates.left--
+			if err != nil {
+				return t.undrawn(err)
+			}
+			e.Look = picture
+			_, err := t.write(e)
+			return err
 		}
-		return nil
-	}
-	_, err := t.write(game.Event{Kind: game.Pictured, Actor: game.GM, Settle: p.of.Seq, Text: p.caption, Look: p.picture, SeenBy: p.seenBy})
-	return err
+	}(t.life)
 }
 
 // dry waits a while for the pictures of a session that is about to close.
@@ -213,8 +197,8 @@ func (t *Table) dry(ctx context.Context) error {
 	for t.plates.left > 0 {
 		t.Status("A picture is being finished")
 		select {
-		case p := <-t.plates.done:
-			if err := t.bind(p); err != nil {
+		case show := <-t.studio.done:
+			if err := show(); err != nil {
 				return err
 			}
 		case <-late:

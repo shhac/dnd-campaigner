@@ -224,7 +224,7 @@ func TestAStrangerIsDrawnWhilePlayGoesOn(t *testing.T) {
 	table := ember(t, log, 1, fake)
 	table.Gallery, table.Draw = gallery, draw
 	table.Hold = func(context.Context) error {
-		for answered && len(table.portraits.done) == 0 && len(table.state().Faces) == 0 {
+		for answered && len(table.studio.done) == 0 && len(table.state().Faces) == 0 {
 			time.Sleep(time.Millisecond) // reading, while the artist finishes
 		}
 		return nil

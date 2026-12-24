@@ -114,16 +114,25 @@ type offer struct {
 // teach starts working out what each of the party could become. That takes about
 // as long as writing a journal, and goes on meanwhile.
 func (t *Table) teach(ctx context.Context) <-chan []offer {
-	who, done := t.unoffered(), make(chan []offer, 1)
-	offers := make([]offer, len(who))
-	var working sync.WaitGroup
-	for i, id := range who {
+	var work []func() offer
+	for _, id := range t.unoffered() {
 		c, _ := t.Campaign.Character(id)
-		working.Go(func() { offers[i] = t.waysFor(ctx, c) })
+		work = append(work, func() offer { return t.waysFor(ctx, c) })
+	}
+	return together(work)
+}
+
+// together does several things at once in the background, and hands back what came
+// of them all, in order.
+func together[T any](work []func() T) <-chan []T {
+	all, done := make([]T, len(work)), make(chan []T, 1)
+	var working sync.WaitGroup
+	for i, do := range work {
+		working.Go(func() { all[i] = do() })
 	}
 	go func() {
 		working.Wait()
-		done <- offers
+		done <- all
 	}()
 	return done
 }
