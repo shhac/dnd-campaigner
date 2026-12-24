@@ -3,7 +3,10 @@
 !.claude/skills/
 
 # Played games: private, and this repo is public
+# They are saved in the user's state folder. These catch a copy left in here.
 playthroughs/
+/games/
+log.jsonl
 
 # Local working files
 CLAUDE.local.md
