@@ -8,7 +8,7 @@ In a steam city that thinks anything which doesn't wear out is wicked, a young e
 
 ## The hook
 
-Jory Tallack has the power that Kerrow calls witchcraft, which only women are supposed to have. A Prover comes about a missing crate, and tests everyone in the yard. Wenna Carthew, a pipe-walker who has it too, is listening under the floor, and before the testing's over she's saved him and been caught (`gm/beats/act-1-beats.md`). In nine days a cable car called the Cage takes everyone in the Office's cells up to the Quiet House, and nobody comes home from there.
+Jory Tallack has the power that Kerrow calls witchcraft, which only women are supposed to have. A Prover comes about a missing crate, and tests everyone in the yard. Wenna Carthew, a pipe-walker who has it too, is listening under the floor, and before the testing's over she has given herself away to save him (`gm/beats/act-1-beats.md`). She's most likely taken for it. In nine days a cable car called the Cage takes everyone in the Office's cells up to the Quiet House, and nobody comes home from there.
 
 ## Factions
 
@@ -27,7 +27,7 @@ The Jubilee Engine will be lit on Founding Night, which is day 70. The Office ha
 
 ## Shape
 
-- **Act 1, The Basin** (days 1 to 9): Wenna's been taken, Ebrel may be next, and Jory ought to have been first. The three at the yard's table have to get somebody out.
+- **Act 1, The Basin** (days 1 to 9): Wenna's been taken, or has got clear at somebody's cost. Ebrel may be next, and Jory ought to have been first. The people at the yard's table have to get somebody out.
 - **Act 2, The Price of Coal** (days 10 to 50): More women in trouble, and some of them stay. Who gains by the hunts, and what the women are wanted for.
 - **Act 3, Founding Night** (days 50 to 70): The truth, all of it, and what to do with it before the Jubilee is lit.
 

@@ -154,6 +154,8 @@ Wenna works for the Mending Rooms, which is a charity that darns stockings for t
 
 A fortnight ago the main under Nancarrow's Yard started running cold at night, just at one spot, under somebody's bed. She's been back four times to listen. Someone up there has just woken, and hasn't a notion what to do about it. There are two women in the house, and one of them's past sixty. So she thinks it's the one in the fire-watch.
 
+This morning the iceman told her that he's got a box to take to Fettle Row for the Office. Nobody buys ice in this weather, except to fill a basin. He didn't know which yard, or when. She'd meant to leave it another week, and now she can't.
+
 ## Knowledge & Secrets
 
 **Knows**:

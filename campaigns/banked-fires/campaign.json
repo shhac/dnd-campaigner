@@ -26,5 +26,17 @@
     {"what": "The Gauge prints a cartoon of the basin, and two stokers are arrested for selling it", "day": 7, "hour": "8:00"},
     {"what": "The Cage takes whoever's in the cells up to the Rim", "day": 9, "hour": "16:30"}
   ]},
+  "early": [
+    {"what": "A woman who fails the test is kept on the hill for life, and nobody may visit her", "scene": 1},
+    {"what": "What a witness can do for a woman on the day, and that each of them is fined twenty crowns if she fails all the same", "scene": 1},
+    {"what": "Mending the steriliser by six pays Friday's rent, and without the rent there's no yard", "scene": 1},
+    {"what": "What Ebrel brought Kunle: a hatband, to thank him for her hand", "scene": 1},
+    {"what": "What the notice on the gate says: a crate called Lot 61 is missing, and a Prover's coming to ask who has had it", "scene": 2},
+    {"what": "The Proving Office tests boilers as well as people, far fewer of them burst now, and Loveday's fire-watch ticket lets her pass this one herself", "scene": 2},
+    {"what": "The Office said that a cleaner at the pump house was a witch and had caused the flood that drowned Davy", "scene": 2},
+    {"what": "Clem is the lad who had Jory's job before him, and Hepzibah has never got out of the habit", "scene": 2},
+    {"what": "Why Wenna knocks today and not any other day", "scene": 3},
+    {"what": "Women draw lines on their faces with burnt cork so that nobody reports them for looking young", "scene": 3}
+  ],
   "places": ["Kerrow", "the Rim", "the Steps", "the Sump", "the Collar", "the Long Water", "the Quiet House", "Fettle Row", "the Row", "Cuff Street", "Nancarrow's Yard", "the Infirmary", "Wheal Constance", "the Proving Office"]
 }

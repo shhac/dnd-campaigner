@@ -12,7 +12,7 @@ Two sounds, one city. Say every name aloud first: these will be read in an audio
 - The better off the family, the older the first name: Gwenifer, Zenobia, Meliora
 - Places are what they're for or what happened there
 
-Spare names: Zelah Tonkin, Noon Hosken, Demaris Penna
+Spare names: Jenna Trescowe, Merryn Polglase, Hob Nancekivell
 
 ## The river families (Yoruba-inspired)
 
@@ -21,7 +21,7 @@ Spare names: Zelah Tonkin, Noon Hosken, Demaris Penna
 - Abeni (ah-BEH-nee), Kunle (KOON-leh), Bisi (BEE-see), Dayo (DAH-yo), Folasade (fo-la-SHA-deh). Families: Adeyo, Okuro, Alade, Ojerinde
 - Third-generation families often mix the two: Digory Alade, Bisi Trembath
 
-Spare names: Tunde Alade, Yetunde Blewett, Ropo Ojerinde, Ronke Hosken
+Spare names: Femi Alade, Ropo Ojerinde, Ronke Hosken
 
 ## Avoid
 

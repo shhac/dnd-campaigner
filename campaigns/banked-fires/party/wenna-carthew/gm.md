@@ -1,6 +1,8 @@
 # Wenna Carthew: GM notes
 
-She joins first. Bring her in with `arrive` when she shows herself on day 1, and she's played from then on, wherever she is. **On day one she saves Jory from the basin and is caught.** That much is settled, whether she comes up through the hatch or stays below and the cold pipe gives her away. Her player decides how, what she says, and what she manages to save (`gm/beats/act-1-beats.md`). Don't tell them so beforehand, and don't deny it if they ask. For the cell, see `gm/mechanics/after-the-rescue.md`.
+She joins first. Bring her in with `arrive` when she shows herself on day 1, and she's played from then on, wherever she is. **On day one she and the frost on that pipe come between Jory and the basin, and the Office has its hands on her.** That much is settled, whether she comes up through the hatch or stays below and the cold pipe gives her away. Her player decides how, what she says, and what she manages to save. Unless somebody finds a real way out of it, at a price, she's taken (`gm/beats/act-1-beats.md`). For the cell, see `gm/mechanics/after-the-rescue.md`. For days 2 to 9 with her at liberty, see *If Wenna isn't taken* in act 1.
+
+**Why she knocks today**: the iceman told her this morning that he's to bring a box to Fettle Row for the Office. Nobody orders ice in a frost like this for anything but a basin. He didn't say which yard, or what time.
 
 **She's 101 and looks thirty-three**, and she's strikingly beautiful: red curls, green eyes, a full figure, a gap in her teeth. Nobody in play knows it but her daughter Keren. Let it slip in small ways: a street that was renamed, a price from fifty years ago. She'll cover, and well.
 
@@ -15,7 +17,7 @@ She joins first. Bring her in with `arrive` when she shows herself on day 1, and
 
 ## Why she wasn't caught before
 
-Nobody checks an age when the hand comes out white. That's over now: see day 6 in the act file.
+Nobody checks an age when the hand comes out white. That's over once she's been found beside a frozen main: see day 6 in the act file.
 
 ## What she thinks of Jory
 

@@ -42,12 +42,12 @@ Lowena Hicks, whom he saw walked down the Row that day, went up on the next Cage
 
 | Day | If nobody acts |
 |---|---|
-| 1 | Vosper tests the yard |
-| 2 | The Board dismisses Wenna and changes the locks on some of the hatches |
+| 1 | Vosper tests the yard. Mr Teague asks for water, and not for his dinner |
+| 2 | The Board dismisses Wenna and changes the locks on some of the hatches. Mr Teague's worse, and his sister comes to the yard to say so |
 | 3 | Old Mr Teague, one of the yard's journeymen, dies of the grippe unless he's been properly nursed |
 | 5 | The rent's due. Ebrel is tested, and fails (act 1 says why) |
 | 7 | The *Gauge* prints a cartoon of the basin. Two stokers are arrested for selling it |
-| 9 | At dusk the Cage takes whoever's in the cells up to the Rim: Wenna, three others, and either Ebrel or the woman who's taken in her place |
+| 9 | At dusk the Cage takes whoever's in the cells up to the Rim: Wenna if she's there, three others, and either Ebrel or the woman who's taken in her place |
 
 ## Threads
 

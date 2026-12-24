@@ -24,11 +24,11 @@ Take these in order, and don't be long about any of them. Ebrel should be throug
 
 1. **The mug.** Every other cup's in the bucket, so Hepzibah has filled a tin one with *D.T.* scratched on the bottom, and put it in front of Jory. It's Davy's. Loveday brought it with her when she moved in, and nobody drinks out of it. Say only that: the letters, the steam, that the talk's stopped. Hand over to Loveday and Jory together. Loveday can see that he looks dreadful, and there's one word that's always made him laugh. Tell her player so, privately. If neither of them says who Davy was, have Kunle asked: he never met him. Somebody watching should come away knowing that he was Jory's brother, that Loveday was going to marry him, that he was funny, and that they've got each other through it.
 2. **The empty place.** To Kunle alone, before the knock: *Somebody's laid a fifth bowl, and it's opposite yours. The pad of slips is in the bag by your foot. The last stub in it has her name on, in your writing.* Then hand over to him. Don't wait to see whether he owns up. It isn't a scene about whether he's found out. It's that we know, and he has to pass her the milk.
-3. **Ebrel Hocking**, in a very good hat. `enter` her with this to do: she's pleased to see every one of them, she wants to know why Jory isn't wearing the cap she gave him, and she's brought Kunle a present for looking after her hand so well. There's hardly a mark. She'd like it said how good he was. Let him answer that before she asks for anything.
+3. **Ebrel Hocking**, in a very good hat. `enter` her with this to do: she's pleased to see every one of them, she wants to know why Jory isn't wearing the cap she gave him, and she's brought Kunle a present for looking after her hand so well. There's hardly a mark. She'd like it said how good he was. Let him answer that before she asks for anything. When the present's opened, say what it is: a hatband, plum-coloured, with a stitch in it like the ones he put in her glove. If he leaves it shut, let somebody else ask.
 4. **What she's come for.** `cue` her to tell them about Friday, and see that it's said plainly, out loud, what becomes of a woman who fails: she goes up the hill to the Quiet House for good, and nobody may visit. It happened to the woman through Ebrel's wall. Then she asks them, one at a time and by name, whether they'll come and stand beside her.
 
 - Loveday's likely line is that an honest test will clear her. Ebrel has seen three honest tests.
-- Whoever speaks for her is fined and watched if it goes badly. Hepzibah says that she'll pay it if it comes to that, and that it had better not. That's the end of the money.
+- Have it said what a witness is for, since it's what she's asking: to say what she's like, to see that the ice is fresh and the glass is fair, and to ask for another day if the hand's doubtful. Whoever speaks for her is fined and watched if it goes badly. Hepzibah says that she'll pay it if it comes to that, and that it had better not. That's the end of the money.
 - If they agree too easily, she asks the harder thing: what they'll do if the hand comes out pink.
 - She shakes hands all round when she goes. Jory's is wrapped in rag, like any forge hand's, and just now it's a little too warm. She looks at it. (Insight DC 12 to see that she noticed something. She takes it for a fever.)
 
@@ -38,7 +38,9 @@ Take these in order, and don't be long about any of them. Ebrel should be throug
 
 **What it's for**: competence, then danger, then Jory's secret under strain.
 
-Work goes well for a while. Let it. Then the pressure test, which Loveday runs, because her fire-watch ticket lets her sign for a boiler this size.
+The first time anybody goes out to the yard, the notice is on the gate, and somebody reads it: the Proving Office, Lot 61, a Prover to call. Old Mr Teague's empty peg is by the workshop door. If it comes up, he was asking for water last night, and wouldn't look at his dinner.
+
+Work goes well for a while. Let it. Then the pressure test. A boiler has to be passed by the Proving Office, and nobody on the Row minds that: one bursts in a year now, and it used to be one a month. Loveday runs this one, because her fire-watch ticket lets her sign for a boiler this size.
 
 | Trying to | Check |
 |---|---|
@@ -72,7 +74,7 @@ If it does burst it's 4d6 fire to anyone within 10 feet (DEX save DC 13 for half
 
 About twenty to four. The others are loading the cart, or washing, or arguing. Jory hears tapping on the pipe under his bunk, or in the coal hole, wherever he's gone to cool off. Shop knock: *one, two, three. One, two, three.* The floor hatch lifts two inches.
 
-Use `arrive` to bring **Wenna Carthew** in, in the same place as Jory, and let her player do the talking. Give her the prompt that the pipe's been running cold and that this must be the one. She's expecting a woman, and has no idea how much time there is.
+Use `arrive` to bring **Wenna Carthew** in, in the same place as Jory, and let her player do the talking. Give her the prompt that the pipe's been running cold, that this must be the one, and that the iceman's bringing a box to this street for the Office today, so it can't wait. Have her say so: whoever's watching will ask why she's come now. She's expecting a woman, and has no idea how much time there is.
 
 She can tell him: he isn't ill. He isn't the only one, though he may be the only *he*. Put your hands on iron. There are people who'll get you out of the city by Thursday if you want. She'll want to know if he's eaten.
 
@@ -104,14 +106,18 @@ Sidwell's standing near enough to know. She looks at Jory's palm, then at Jory, 
 
 **Under the floor.** All this time Wenna's been six feet below. Between one hand and the next, tell her player, and nobody else's, what comes down the ladder: ice going into enamel. Vosper's voice, so polite, saying who'll be done twice. A sandglass turned over. The names, one at a time, and *white*, and *white*. Then "Mr Tallack, if you'd be so good," and nothing more for a long while. Her hand's about level with the steam-cock. Behind her the tunnel's dark and open and goes all the way to Lag Alley. Then hand over to her. Say no more than that.
 
-**What's settled, and what isn't.** Whatever she does, the testing stops there with nothing decided, there's no second basin, and she's taken. Everything else about it is hers: why, how, what she says, what she keeps hidden, and who sees. So don't ask for a roll. If her player asks straight out whether she can get clear tonight, tell them no, and ask what she'd most like to save.
+**What's settled, and what isn't.** Whatever she does, the testing stops there with nothing decided, and the Office has found her beside a frozen main. That's settled, so don't ask for a roll. Everything else about it is hers: why, how, what she says, what she keeps hidden, and who sees. What happens next is that she's taken, and it's what Vosper will do unless he's given a reason that he can write down. See *If somebody won't have it*, below.
 
 - *She comes up.* It's hers to play: the fog, the frost, whatever she sings. Nobody looks at a pink hand with a woman throwing frost about.
 - *She stays where she is*, or starts off down the tunnel. Up in the yard a guard, who's been warming his back against the street main where it comes up the wall, swears and jumps away. It's stone cold, and there's frost running along it. Jory's badly frightened, and so is she, and it's the same pipe. Vosper lifts his head. "What's under the coal hole?" The glass is forgotten. They shift the coal, or they follow the frost along the main and find her at the end of it, with rime on her sleeve. Then ask her player, privately, what her hand was doing on that pipe, and whether she meant it. Nobody else will ever be sure.
 
-Either way Vosper says, quite softly, "Miss Carthew." He's put that hand in ice himself, four springs running, ever since her sister was stilled, and written *white*. Beside him the sergeant's looking at Wenna's hair, and for a moment she isn't standing like a sentry. (Sidwell took the sister up the hill.) Let everyone in the yard understand one thing before she's gone: there was a whole tunnel to leave by, and when the glass was turned she hadn't left. Sidwell holds out her oilskin so that she can get her arms in. Give Wenna the last word, and if it's of any use to her, remind her of Darning Court and the kettle.
+Either way Vosper says, quite softly, "Miss Carthew." He's put that hand in ice himself, four springs running, ever since her sister was stilled, and written *white*. Beside him the sergeant's looking at Wenna's hair, and for a moment she isn't standing like a sentry. (Sidwell took the sister up the hill.) Let everyone in the yard understand one thing before it's over: there was a whole tunnel to leave by, and when the glass was turned she hadn't left. Sidwell holds out her oilskin so that she can get her arms in. Give Wenna the last word, and if it's of any use to her, remind her of Darning Court and the kettle.
 
-**What can be saved.** The yard can help, and so can she. A quick thought or a DC 13 check buys any one of these, and a really good one buys two:
+**If somebody won't have it.** Pleading doesn't move Vosper, and neither does a lie that he can test. But he's honest, and he'll follow a fair trial wherever it goes. If the yard finds one that shows the frost wasn't hers, or gives him a true answer that he likes less than the one he had, let it work. Then see that it's paid for by whoever offered it, in ink, tonight: a name on his page, a guard at the gate, an appointment on Friday, a hand that won't close again. Say what it'll cost before they choose, and let them choose. Vosper promises only what's his to promise, and says so. Nobody above him has promised anything. The act file has the week that follows, under *If Wenna isn't taken*.
+
+If she fights her way out, or runs, she's got away and she's wanted: that's *Both free, loudly* before the week has begun, with her face on a bill by morning.
+
+**What can be saved, if she's taken.** The yard can help, and so can she. A quick thought or a DC 13 check buys any one of these, and a really good one buys two:
 
 | What | What it buys |
 |---|---|

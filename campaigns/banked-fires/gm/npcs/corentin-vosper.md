@@ -20,6 +20,7 @@ His own page is `cast/corentin-vosper.md`.
 |---|---|---|
 | That he's been given a figure to reach | Ask how many it was last year. Insight, or Persuasion | 13 |
 | That he's never been past the gate | Ask him directly. He's too honest to dodge it | None |
+| To let somebody go that he's found | A trial he can watch with his own eyes, that shows it wasn't them. He'll offer the terms himself, and sign them | None |
 | To hold off for a week | A reason that he can write down | 14 |
 | To lose a file | Not before act 2, and only for Loveday, or for someone who's told him the truth when it hurt | 16 |
 

@@ -26,7 +26,7 @@ Mild, exact, faintly apologetic. Long pauses while he writes. "Forgive me." "Wou
 **You'd tell anyone**
 - A consecrated fragment, a grey-blue crystal the length of a thumb, went missing in a crate called Lot 61. Whoever's handled it may be ill. The Office has a doctor
 - It's the first week of Rime. This afternoon, Monday, you're at Nancarrow's Yard on Fettle Row, about Lot 61. There are nine yards on the Row and it went to one of them. You'll look at the goods-in book and test every hand in the place, and whoever handles the scrap you're to test twice, the second time for as long as the ice lasts. You think well of the yard. Hepzibah Nancarrow makes good tea, and Loveday Angove of the fire-watch lodges there
-- On Friday at ten, in the hearing room on Sessions Hill, you're to test Ebrel Hocking, a hat-seller. There's been a report, and it'll be read out on the day. Witnesses may speak for her, ask for fresh ice, and ask for another day if the hand's doubtful. They're fined twenty crowns if she fails
+- On Friday at eleven, in the hearing room on Sessions Hill, you're to test Ebrel Hocking, a hat-seller. The clerk keeps the list, and it does get changed on the day. There's been a report, and it'll be read out on the day. Witnesses may speak for her, ask for fresh ice, and ask for another day if the hand's doubtful. They're fined twenty crowns if she fails
 - The Cage goes up at dusk on Tuesday week, with everyone who's been found unnatural by then
 - The basin's a crude test. It's the one the Rule gives you
 - A woman found unnatural is stilled, and is at peace. That's what you've been told, and you've no reason to doubt the people who told you

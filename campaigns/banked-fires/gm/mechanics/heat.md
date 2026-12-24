@@ -16,6 +16,10 @@ Everyone with the power, whether woken or touched by the glass, has a **Heat** n
 | 4-5 | Flushed, eyes bright in the dark like a cat's, snow melting before it lands | Anyone looking, unless it's hidden: Deception or Sleight of Hand DC 13, once a scene |
 | 6+ | Lamps lean. Metal ticks. Skin hurts | Everyone. Each further spell slot spent needs a CON save, DC 10 + Heat, or a level of exhaustion. Cantrips don't |
 
+**Moving it.** Warmth is never made, only moved. When somebody heats one thing, another goes cold, and when they freeze something, it's they who get hot. A live steam main is the biggest store of it on any street, and it shows: a cold patch, and frost running out from it. They can choose what they take it from if they're calm and touching it. Frightened, they take it from whatever's nearest, people included.
+
+**A big thing**, such as a full quench tank, a street main or a boiler under steam, takes a spell slot of 2nd level, or a 1st-level slot and one more Heat. There's no hiding it afterwards from anyone who was looking.
+
 **The draw.** The warmth has to come from somewhere near. On any casting, name one small thing that goes cold: tea, a candle, someone's breath smoking in a warm room. Anybody who's watching may notice (Perception DC 13). Subtle Spell hides the word and the gesture, and doesn't hide this.
 
 **No warmth, no magic.** In an iced cell or a snowdrift there's nothing to draw on. Cantrips fail, unless there's a mug of tea or a hot brick within reach that hasn't gone cold yet, and one of those is good for one cantrip. A spell can be cast by burning their own warmth instead: 1d6 cold damage for each level of the slot, no Heat gained. That isn't on their sheets: tell the player when she's first put somewhere cold.
@@ -77,5 +81,7 @@ A hand in iced water to the turn of the sandglass. It should come out white. For
 Advantage if they've had their arms in cold water for most of an hour first, or if somebody who's done it spent the evening before teaching them. White passes and pink fails, so warm water only makes it worse. Salt in the ice makes it colder: +2.
 
 **Banking down.** Wenna's own trick, learned over seventy years, twice per rest. For an hour she counts as 3 Heat cooler than she is, to the eye, to the hand and in the basin, and has advantage on the save. So at Heat 4 she tests as if she were at 1. Her true Heat hasn't changed, and it all shows again if she casts or when the hour's up. It fools hands, eyes and ice. It doesn't fool Sidwell's Divine Sense. She can teach it, but it takes months.
+
+**Cold hurts anybody.** An ordinary hand's safe for one turn of the glass, which is what the Rule allows. After two the knuckles go yellow, and somebody who knows about hands can see it: tell them, and stop, and let them decide whether to say so. After three it's a CON save, DC 13, or the smallest fingers go numb. They come back in a week with nursing (Medicine DC 12), and if nobody nurses them they mightn't. People who have the power are never harmed by it.
 
 For someone without the power, it comes out white. If they're feverish, frightened, drunk or out of breath, or if the ice is poor, roll a d20: on 1 to 8 it stays pink. (Ebrel's first hearing has its own rule, in act 1, because that basin's worse than most.)

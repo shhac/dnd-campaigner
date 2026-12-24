@@ -31,7 +31,9 @@ Days 1 to 9, and the morning after. The question is what the people at one break
 - *Four o'clock*: Prover Vosper (use `enter`), two guards and a basin. He wants Lot 61. He tests every hand in the yard, men's too, with rags and gloves off, and asks Kunle to read them. **`enter` won't work for Sidwell Nance**, who has a sheet: describe her, and don't quote her.
 - *The basin*: for Jory, who's new to it, a CON save: DC 15 at Heat 0 or 1, DC 18 at Heat 2 or 3, and impossible at 4 or more. Advantage if he's had his arms in cold water for most of an hour. White is a pass and pink is a fail, so warm water does him no good. Whoever sorts the yard's scrap, which is Jory, is to be done a second time, crate or no crate, for as long as the ice lasts, and nobody with the power could pass that.
 - *The mark*: a white star on somebody's palm says who opened Lot 61, and nothing worse. If Vosper sees it, Jory's to come to Sessions Hill on Friday at eleven and see the Office's doctor.
-- *Under the floor*: Wenna can hear it all through the hatch. Tell her player what she hears, and hand over to her. **Before the testing's finished she's saved Jory, and she's been caught.** It's settled, and it's the only thing in the campaign that is. If she comes up, she's taken. If she stays below, the street main beside her goes stone cold, a guard finds it, and the search finds her. How she does it, what she saves and who sees are hers. Then she's cuffed, and `move`d to the cells.
+- *Under the floor*: Wenna can hear it all through the hatch. Tell her player what she hears, and hand over to her. **Before the testing's finished she's saved Jory, and the Office has found her.** That's settled, and it's the only thing in the campaign that is. If she comes up, they have her. If she stays below, the street main beside her goes stone cold, a guard finds it, and the search finds her. How she does it, what she saves and who sees are hers. Then she's cuffed, and `move`d to the cells, unless the yard finds an honest way to stop it and somebody pays for it. The beats say how.
+
+**Old Mr Teague.** He dies on Wednesday at eight if nobody nurses him, and nobody can choose to if they haven't been told. On Monday somebody mentions that he wanted water and not his dinner. On Tuesday morning his sister, Annis Teague, is at the kitchen door with a jug, asking for broth: Jem's sitting up and asking for bacon, and her brother's gone quiet, and can't get his breath lying down. That's plain enough for Kunle to know what it is. He'll live if somebody who knows how sits with him through Tuesday night (Medicine DC 12, twice), or if anybody with the power will take the fever down, and then he looks a good deal too well.
 
 **Days 2 to 4, the house divided.** What each of them saw is different. Give it room: Loveday's belief, Kunle's guess, Jory's silence. Wenna's message (*Darning Court. Ask for Bersaba. Say the kettle's off.*) is the first thread to pull. On day 3 two guards come back for Lot 61, if nobody's handed it over. They find the crate, and Vosper would like to know who opened it. Two more things, wherever they fit:
 - *Eel Court.* Morwen's chest is bad, and the steam-tent isn't till Thursday. Jory can help (his `gm.md` has how). "Your hands are lovely and warm, my handsome. Like your dad's." It's the first good the thing has done, and he may hate that.
@@ -39,7 +41,7 @@ Days 1 to 9, and the morning after. The question is what the people at one break
 
 **Day 4, Thursday, the carter.** He's back from up the canal, and Vosper's waiting on the wharf with a bun. From then on Vosper knows who signed for Lot 61, whatever the book says. He writes it on a separate sheet, puts the sheet in his own pocket, and says nothing. He'll bring it out when he's been lied to twice, or on the day it would do most good. The same night Thomasine Uren is taken. Her brother Jem, the yard's journeyman, gets out of his sickbed to ask where she is.
 
-**Day 3 onwards, in the cell.** Cut to Wenna once a session. The Office's cells are kept iced by an ice engine, and she's got next to no warmth to work with (`gm/locations/the-proving-house.md`). Vosper brings her tea and a form. He asks who else, civilly, every day. She can hear two other women through the wall, and from day 4 a third, crying: Thomasine Uren.
+**Day 3 onwards, in the cell, if she's there.** Cut to Wenna once a session. The Office's cells are kept iced by an ice engine, and she's got next to no warmth to work with (`gm/locations/the-proving-house.md`). Vosper brings her tea and a form. He asks who else, civilly, every day. She can hear two other women through the wall, and from day 4 a third, crying: Thomasine Uren.
 
 **Day 5, Ebrel's test.** The hearing room on Sessions Hill, at ten, open to the public. Ebrel's summons said eleven. A boy from the Office found her at twenty to ten to say that it was a clerk's mistake, and she's run all the way. The basin has been standing by the stove. Witnesses may speak. Prout, her landlord, is in the front row with his hat on his knees.
 - *Witnesses*: Vosper has to hear them, and he does listen. Nothing they say will move him once a hand's come out plainly pink. If she fails, each of them pays twenty crowns.
@@ -52,7 +54,7 @@ Days 1 to 9, and the morning after. The question is what the people at one break
 - *At eleven*, Jory's appointment, if he was given one. **Dr Josiah Bray** (`enter`) has come down from the Rim in a cloud of violets. He measures the star, draws it, and asks three times whether Jory's been sleeping. "Mother living, Mr Tallack? Capital. I should so like to see her hand." If Monday's test was written down as *spoiled*, he fetches a basin, and Jory makes the save again. White, and he goes home with a tonic. Pink, and see *Jory is held*, below.
 - *Loveday's statement*, whether Jory's there or not. Bray wants a paper from somebody responsible under every roof on the Row, and at Nancarrow's that's the fire-watch officer. Vosper puts the pen in front of her himself. "Just to say you've observed nothing out of the common, Miss Angove. Lamps, frost, that kind of thing." Hand over to her. If she knows, she lies in ink, or refuses in front of Vosper. If she doesn't, she signs gladly, and one day she'll find out who let her. (If she isn't on Sessions Hill, a clerk brings it to the yard by noon.)
 
-**Day 6, the register.** For the form, Wenna's told Vosper that she's thirty-three. Four years ago nobody looked, since her hand came out white. Now there's no such baptism, and his clerk goes back through the books, ten years at a time. On day 8, unless somebody's buried the query, he gets to *Tregear, Wenna*, a hundred and one years ago, and to a marriage with one Samuel Carthew, and thinks he must have made a mistake.
+**Day 6, the register.** For the form, or for the report, Wenna's told Vosper that she's thirty-three. Four years ago nobody looked, since her hand came out white. Now there's no such baptism, and his clerk goes back through the books, ten years at a time. On day 8, unless somebody's buried the query, he gets to *Tregear, Wenna*, a hundred and one years ago, and to a marriage with one Samuel Carthew, and thinks he must have made a mistake.
 - Before that, Vosper calls on her grandmother in Lag Alley, to be polite. **Keren** (see Wenna's `gm.md`) is seventy-three and forgetful, and may say *Mam*. Somebody ought to have got there first, but nobody at the yard knows of her unless Wenna's found a way of telling them.
 - If it comes out, the Office hasn't had one so old in living memory. The Prover-General writes to say that this prisoner's to be on the Cage without fail. It's two lines long.
 
@@ -61,6 +63,38 @@ Days 1 to 9, and the morning after. The question is what the people at one break
 **Day 9, dusk, the Cage.** Wenna, if she's still there. Keziah, Thomasine and Iyabo from the table below. Ebrel if she failed, or Jenifer if she didn't. Two guards, Sidwell, and a clerk with a book. Eleven minutes from Sessions Hill to the gate at the top, through one tunnel, with a passing place in the middle. It's the last good chance, and everyone they trust will tell them so.
 
 **Day 10, the morning after.** (Act 2 is open.) Somebody's at the kitchen table who wasn't there before, or somebody isn't. Bills go up for anyone who got away. Then the question that act 2 starts with: *where do we put them?*
+
+## If Wenna isn't taken
+
+The rescue still has to happen: the Cage goes up on day 9 whoever's in it. What changes is who's asking.
+
+**What she wants of them.** She was to have fetched a net-maker, Thomasine Uren, on Friday. On Thursday night Thomasine's taken instead. Wenna's never lost one between the promise and the day. She knows the tunnels, and she can't go in the front door. They can. She'll ask them, badly, over food. Through Thomasine they hear of the other two in the cells, and Thomasine's brother is in bed upstairs from the yard's own bench.
+
+**What it costs her.** It isn't over for her because nobody cuffed her.
+- *Tonight*: a main that's frosted over is the Board's business. An engineer called Tunde Alade comes to shut it off, cross, with a lamp. He finds what he finds at the bottom of that ladder, and he writes it down too. The houses on it are cold until morning, and they know whose tunnel it was.
+- *Day 2, nine o'clock*: the Board dismisses her for it. They want her keys by noon, and they change the locks on the hatches that the book says she had. If the keys are lost, she owes six crowns.
+- *Day 6*: the register, as above. Vosper isn't being cruel. He's had her hand in ice for four springs, and he's just found her beside a frozen main. He looks her up because he'd be ashamed not to. If it comes to light on day 8, he has to come for her, and he sends a note first to say what time.
+- She can't go to Darning Court while she might be followed, so Bersaba has to come to her.
+
+**What Vosper's page does.** A report goes at the speed of a man carrying it. Nobody above him knows anything until then, and after that they know only what he wrote.
+
+| When | Who knows |
+|---|---|
+| Day 1, evening | Vosper, his guards, his sergeant and whoever was in the yard. One of the guards has a wife |
+| Day 2, morning | It goes up in the clerk's bag on the first cable car. On the Row they've heard that there was frost, and a guard on the gate |
+| Day 2, night | The Prover-General's clerk has read it. Dr Bray's been shown it, and hasn't slept |
+| Day 3, afternoon | An answer comes down, and it's two lines: nothing's to be said, nobody's to be moved, and the doctor will see the case on Friday as arranged. Vosper shows it to them. He thought there'd be more |
+| Day 4 | Bray sends a hamper, with a thermometer in it |
+
+**If it's Jory on that page.** The Rule says *she* all the way through. There's no form for him, and nobody on the Hill wants to be the one to make one up, so they keep to what Vosper signed until Friday at eleven. They'd printed *man or woman* on the card before they sent it out, so somebody expected this, and Vosper's noticed that. He doesn't know who. On Friday, Bray wants him every week. If there's a pink hand, or a page that says the same thing, Bray asks for *Jory is held*, below. Loveday can hold them to anything that Vosper put in writing, and Vosper will say that she's right.
+- *If he's asked where the fragment is*, let him answer or not. If he says that it's inside his hand, Vosper sits down. He has no orders for that. He asks if it hurts. He writes it down, and he's very careful about who he sends that page to. Nobody in act 1 will try to take it out: Bray says that it'd cost the hand, and that he'd sooner have it where it is.
+- *If he won't say*, it's a line in the report that says so. The guards come back on day 3 to look for it, and they're thorough.
+- His Notice is at least 3, and the house's at least 2. It doesn't go down for coughing in chapel, because it isn't a rumour.
+- Ebrel, and everybody else who wasn't there, only knows what somebody tells them, and the Row will have it wrong.
+
+**Vosper's still short.** Nine a month. If he hasn't got Wenna, and Ebrel walks out on Friday, it's Jenifer Prowse and one other whom Prover Gluyas lends him. He knows exactly why he's been lent them.
+
+**The ways out of the act** are the same, with *Wenna* meaning whoever the party went in for.
 
 ## What everyone knows and hasn't said
 
