@@ -75,7 +75,10 @@ export function hand() {
   // what comes of one move doesn't take away the next.
   const before = now.acting
   now.acting = playing() && !!now.live.yours && (before || caughtUp())
-  if (now.acting && !before) now.notice = '' // such as that their turn is coming
+  if (now.acting && !before) {
+    now.notice = '' // such as that their turn is coming
+    Object.assign(draft, reply())
+  }
   const open = !!nudged || now.acting
   if (!nudged && !now.live.yours) folded = false
   box.classList.toggle('open', open && !folded)
@@ -129,7 +132,9 @@ const counts = () => me()?.numbers?.counts || []
 const have = () => counts().filter(c => c.use)
 const wearing = () => me()?.look
 const ways_out = () => world().stage.ways || []
-const near = () => world().stage.people.filter(id => id !== now.game.as).map(id => world().people.get(id)).filter(Boolean)
+// near is always in the same order, so that nobody is where somebody else was when
+// they're reached for.
+const near = () => world().stage.people.filter(id => id !== now.game.as).map(id => world().people.get(id)).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name))
 
 // quietly is whoever is near enough to say something to alone.
 function quietly() {
@@ -142,6 +147,14 @@ function quietly() {
   return [chip({ 'data-to': '' }, !draft.whisper, 'Aloud'),
     one ? chip({ 'data-to': one.id }, draft.to.length > 0, `Quietly to ${one.name}`) : chip({ 'data-does': 'whisper', 'aria-expanded': draft.whisper }, draft.whisper, draft.whisper ? 'Quietly to' : 'Quietly…'),
     ...(draft.whisper && !one ? others.map(p => chip({ 'data-to': p.id }, draft.to.includes(p.id), p.name)) : [])]
+}
+
+// reply has a quiet word answered quietly, unless they choose otherwise. It would
+// be easy to miss that it was one, and tell everybody.
+function reply() {
+  const last = now.lines.findLast(l => l.kind === 'speech' && l.from !== now.game.as)
+  const quiet = last?.quiet && last.aimed?.includes(now.game.as) && near().some(p => p.id === last.from)
+  return quiet ? { whisper: true, to: [last.from] } : { whisper: false, to: [] }
 }
 
 // spending is what this could use up. Each touch uses one more, until there are
@@ -182,7 +195,7 @@ async function send() {
   const answer = await (who ? post('seat', { who, do: 'nudge', text: text.value }) : post('move', { tool: doing, with: ways[doing].args(text?.value.trim() || '') }))
   if (!answer.ok) return refused(answer.says)
   if (text) text.value = ''
-  Object.assign(draft, { mood: '', hidden: false, sung: false, loud: false, whisper: false, to: [], spend: false, using: {} })
+  Object.assign(draft, { mood: '', hidden: false, sung: false, loud: false, spend: false, using: {}, ...reply() })
   if (who) return nudgedAlready(who)
   build()
   tell(doing === 'torn' ? answer.says : ways[doing].sent || '')

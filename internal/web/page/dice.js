@@ -38,6 +38,10 @@ function tumble(box, dice, r) {
   rolling = setInterval(turn, between)
 }
 
+// why is what isn't plain from the dice: that a second one was thrown for luck, or
+// that the Game Master asked for something other than they'd chosen.
+const why = r => [r.mode && `with ${r.mode}`, r.asked && `not ${r.asked}: the Game Master’s choice`].filter(Boolean).join(', ')
+
 const stamp = r => (r.sides === 20 && r.kept?.length === 1 ? { 20: 'Natural 20', 1: 'Natural 1' }[r.kept[0]] : '')
 
 // needed is what the throw had to reach, on a scale of all it could have come to.
@@ -72,7 +76,7 @@ export function dice(l) {
   box.replaceChildren(el('div', { className: 'band' }, el('div', { className: 'bar' }),
     p?.head ? el('div', { className: 'hero' }, el('img', { src: picture(p, moodOf(p)), alt: '', css: { '--hx': p.head.x, '--hy': p.head.top } })) : '',
     el('div', { className: 'out' },
-      el('div', { className: 'what' + (r.what.length > 40 ? ' wordy' : r.what.length > 16 ? ' long' : '') }, r.what),
+      el('div', { className: 'what' + (r.what.length > 40 ? ' wordy' : r.what.length > 16 ? ' long' : '') }, r.what, why(r) ? el('small', {}, why(r)) : ''),
       el('div', { className: 'thrown' }, ...thrown, r.modifier ? el('span', {}, signed(r.modifier)) : ''),
       el('div', { className: 'total' }, String(r.total)), needed(r)),
     el('div', { className: 'tag' }, el('b', {}, l.fromName || ''), to ? el('span', {}, to) : ''),

@@ -93,7 +93,7 @@ export function drawThinking() {
   for (const e of $('#party').children) e.classList.toggle('thinking', e.dataset.id === who && !figureOf(who))
 }
 
-const caption = l => (l.kind === 'beat' ? 'The scene ends' : [l.fromName, l.how].filter(Boolean).join(' '))
+const caption = l => (l.kind === 'beat' ? 'The scene ends' : [l.fromName, l.how].filter(Boolean).join(l.kind === 'time' ? '\n' : ' '))
 const because = l => (l.why ? el('small', {}, l.why) : '')
 
 // alarm darkens the edges of everything for a moment, and is kept for somebody
@@ -121,7 +121,7 @@ function bubble(l) {
   const last = parts(l).length - 1, { quoted } = kind(l)
   if (l.sung) return song(l)
   const to = answered(l), who = introduced(l)
-  const first = who ? el('div', { className: 'reminder', css: { '--w': colour(l.from) } }, el('span', {}, who)) : to ? reminder(to) : ''
+  const first = who ? el('div', { className: 'reminder whole', css: { '--w': colour(l.from) } }, el('span', {}, who)) : to ? reminder(to) : ''
   return el('div', { className: 'body' }, first, quoted && now.part === 0 ? '“' : '', ...words(l, ...range(l)), quoted && now.part === last ? '”' : '')
 }
 
@@ -140,6 +140,7 @@ const under = e => e.offsetTop + e.offsetHeight + Math.min(34, innerHeight * .06
 
 export function say(l) {
   const box = $('#say'), count = parts(l).length, who = figureOf(l.from)
+  $('#people').style.removeProperty('--tall')
   if (l.roll) return box.replaceChildren()
   const plate = isPlate(l), told = !plate && (kind(l).boxed || !who), how = route(l)
   box.className = [l.kind, l.quiet ? 'quiet' : '', l.sung ? 'sung' : '', plate ? 'plate' : told ? 'told' : ''].join(' ')
@@ -151,6 +152,20 @@ export function say(l) {
   if (!plate && !told) place(box, l, who)
 }
 
+const smallest = 110
+// clear is how high up a bubble has to be not to cover the face of whoever is
+// under it. While the form for a turn takes up the page, people stand smaller if
+// they have to.
+function clear(who, highest) {
+  const people = $('#people'), h = parseFloat(who.style.getPropertyValue('--h'))
+  people.style.removeProperty('--tall')
+  const over = () => { const tall = who.offsetHeight * h; return parseFloat(getComputedStyle(who).bottom) + Math.max(tall * 1.08, tall * 1.02 + tail) }
+  const wanted = over()
+  if (wanted <= highest || !$('#stage').style.getPropertyValue('--floor')) return wanted
+  people.style.setProperty('--tall', Math.max(smallest, who.offsetHeight - (wanted - highest) / h) + 'px')
+  return over()
+}
+
 // place puts a bubble over whoever it comes from, clear of what is at the top. A
 // journal goes to one side where there's room, so that its writer's face can be seen.
 function place(box, l, who) {
@@ -158,9 +173,8 @@ function place(box, l, who) {
   const centre = aside ? x + (half + innerWidth * .11) * (x > innerWidth * .45 ? -1 : 1) : x
   const left = Math.min(innerWidth - half - 20, Math.max(half + 20, centre))
   const top = left - half < $('#where').offsetWidth ? under($('#where')) : left + half > innerWidth - 60 ? 70 : 40
-  const tall = who.offsetHeight * parseFloat(who.style.getPropertyValue('--h'))
-  const overhead = parseFloat(getComputedStyle(who).bottom) + Math.max(tall * 1.08, tall * 1.02 + tail)
-  const bottom = aside ? innerHeight * .27 : Math.min(overhead, innerHeight - box.offsetHeight - top)
+  const highest = innerHeight - box.offsetHeight - top
+  const bottom = aside ? innerHeight * .27 : Math.min(clear(who, highest), highest)
   box.style.setProperty('--bx', left + 'px')
   box.style.setProperty('--by', bottom + 'px')
   const point = Math.max(-half + 30, Math.min(half - 80, x - left - 20))

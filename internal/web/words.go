@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/shhac/dnd-campaigner/internal/campaign"
+	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
@@ -29,7 +30,7 @@ func (v *view) word(e game.Event, line *Line) {
 	case game.Prologue:
 		line.caption("", e.Text)
 	case game.Time:
-		line.caption(e.Text, v.campaign.Time.Say(e.Clock))
+		line.caption(v.later(e), v.campaign.Time.Say(e.Clock))
 	case game.Hand:
 		line.caption(e.Exchange.How(v.name, e.Exchange.From == "" || e.Witnessed(e.Exchange.From)))
 	case game.Rest:
@@ -54,6 +55,30 @@ func (v *view) word(e game.Event, line *Line) {
 		line.Text, line.Mood = v.spans(e.Text), e.Mood
 		line.How = v.behind(e)
 	}
+}
+
+// later is how long it is since the hour this viewer last had in front of them.
+// Scenes take time that nobody is told of, so the GM's own count can fall short.
+func (v *view) later(e game.Event) string {
+	if v.hour == 0 || e.Clock <= v.hour {
+		return e.Text
+	}
+	return game.Span(e.Clock-v.hour) + " later"
+}
+
+// asked is what somebody meant to use for an attempt that was settled with
+// something else, if this viewer saw them make it. A saving throw is for what
+// happens to them, so it settles nothing they chose.
+func (v *view) asked(e game.Event) string {
+	i := slices.IndexFunc(v.state.Pending, func(a game.Event) bool { return a.Actor == e.Actor })
+	if i < 0 {
+		return ""
+	}
+	tried := v.state.Pending[i]
+	if strings.HasSuffix(e.RolledFor(), " save") || strings.EqualFold(tried.Skill, e.RolledFor()) || (!v.Everyone() && !tried.Witnessed(v.As)) {
+		return ""
+	}
+	return tried.Skill
 }
 
 // caption is a line about somebody that isn't theirs, so nobody acts in it.
@@ -85,7 +110,10 @@ func (v *view) deed(e game.Event, line *Line) {
 		line.Text = v.spans(game.Unquoted(e.Text))
 		line.Quiet, line.Sung, line.Loud = len(e.To) > 0, e.Sung, e.Loud
 	case game.Roll:
-		line.Roll = &Roll{What: e.RolledFor(), Dice: e.Roll.Dice, Kept: e.Roll.Kept, Modifier: e.Roll.Modifier, Total: e.Roll.Total, Sides: e.Roll.Sides(), Need: e.Need, Untold: e.Untold}
+		line.Roll = &Roll{What: e.RolledFor(), Dice: e.Roll.Dice, Kept: e.Roll.Kept, Modifier: e.Roll.Modifier, Total: e.Roll.Total, Sides: e.Roll.Sides(), Need: e.Need, Untold: e.Untold, Asked: v.asked(e)}
+		if mode := e.Roll.Mode(); mode != dice.Normal {
+			line.Roll.Mode = string(mode)
+		}
 	default:
 		line.Text = v.spans(e.Text)
 	}

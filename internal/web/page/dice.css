@@ -16,6 +16,7 @@
 #dice .what{font:800 calc(var(--band)*.105)/1.02 var(--head);-webkit-text-stroke:5px var(--c);paint-order:stroke fill;overflow-wrap:anywhere}
 #dice .what::first-letter{text-transform:uppercase}
 #dice .what.long{font-size:calc(var(--band)*.085)}
+#dice .what small{display:block;margin-top:.3em;font:700 max(15px,calc(var(--band)*.045))/1.15 var(--head);-webkit-text-stroke-width:4px}
 #dice .what.wordy{font-size:calc(var(--band)*.068)}
 #dice .thrown{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font:800 calc(var(--band)*.13)/1 var(--head)}
 #dice .die{width:var(--die);height:var(--die);flex:none;overflow:visible;fill:var(--ink);font:800 28px var(--head)}

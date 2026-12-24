@@ -61,6 +61,10 @@ type Roll struct {
 	Sides    int    `json:"sides"`
 	Need     int    `json:"need,omitempty"`
 	Untold   bool   `json:"untold,omitempty"`
+	// Mode is advantage or disadvantage, and Asked what they had meant to use, if
+	// the Game Master called for something else.
+	Mode  string `json:"mode,omitempty"`
+	Asked string `json:"asked,omitempty"`
 }
 
 // Stage is a place and the people in it.

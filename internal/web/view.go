@@ -41,6 +41,7 @@ type view struct {
 	leaving string
 	// underway is whether anybody has said or done anything in this scene.
 	underway bool
+	hour     int // on the clock when the last line was made
 }
 
 func newView(who Viewer, c *campaign.Campaign, l *look) *view {
@@ -95,7 +96,7 @@ func (v *view) take(e game.Event) {
 	}
 	v.word(e, &line)
 	line.Answers = v.answers(e, line)
-	line.N = len(v.lines) + 1
+	line.N, v.hour = len(v.lines)+1, v.state.Clock
 	v.lines = append(v.lines, line)
 }
 

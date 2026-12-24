@@ -50,6 +50,18 @@ type Result struct {
 // String shows the working, such as "2d20kh1+3: [4 17] → 20".
 func (r Result) String() string { return fmt.Sprintf("%s: %v → %d", r.Expr, r.Dice, r.Total) }
 
+// Mode is whether it was a roll with advantage or disadvantage.
+func (r Result) Mode() Mode {
+	e, err := parse(r.Expr)
+	switch {
+	case err != nil || e.sides != 20 || e.count != 2 || e.keep != 1:
+		return Normal
+	case e.lowest:
+		return Disadvantage
+	}
+	return Advantage
+}
+
 // Sides is how many sides each die had, or 0 if that can't be told.
 func (r Result) Sides() int {
 	e, err := parse(r.Expr)

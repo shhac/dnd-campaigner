@@ -24,7 +24,7 @@ const kinds = {
   attempt: { room: 230, done: true },
   inner: { room: 230, done: true },
   speech: { room: 175, quoted: true },
-  journal: { done: true, label: 'journal' },
+  journal: { room: 520, page: true, done: true, label: 'journal' },
   kept: { room: 230, done: true, label: 'a secret' },
   nudge: { room: 230, done: true, label: 'a nudge' },
   beat: { boxed: true, plate: true },
@@ -171,9 +171,9 @@ function evened(text, ends, stops, size) {
 const small = matchMedia('(max-width:860px),(max-height:500px)')
 const phone = matchMedia('(max-width:480px)')
 export function parts(l) {
-  const { room = Infinity, boxed } = kind(l)
+  const { room = Infinity, boxed, page } = kind(l)
   if (!small.matches || room === Infinity) return breaks(plain(l), room, room * 1.7)
-  const size = !boxed ? 115 : phone.matches ? 195 : 220
+  const size = page ? 230 : !boxed ? 115 : phone.matches ? 195 : 220
   return breaks(plain(l), size, size * 1.25)
 }
 // range is which letters of a line are being shown, without the gap between

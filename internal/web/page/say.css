@@ -10,6 +10,7 @@
 #say.quiet .tail{background:var(--hush);width:26px}
 #say .reminder{margin:0 0 9px;padding:1px 0 1px 10px;border-left:5px solid var(--w);font-size:.74em;line-height:1.25;opacity:.78}
 #say .reminder span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#say .whole span{-webkit-line-clamp:none}
 #say.sung .body{font-style:italic;line-height:1.5}
 #say.sung .body .icon{display:inline-block;width:1em;height:1em;vertical-align:-.12em;color:color-mix(in srgb,var(--c),var(--ink) 45%)}
 .sway{display:inline-block;animation:sway 1.9s calc(var(--i,0)*.13s) infinite ease-in-out}
