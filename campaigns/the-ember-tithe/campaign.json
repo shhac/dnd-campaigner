@@ -1,3 +1,12 @@
 {
-  "starting_party": ["verdakho", "drakkenne", "lasinne", "ossara"]
+  "starting_party": ["verdakho", "drakkenne", "lasinne", "ossara"],
+  "cover": {
+    "text": "Valduri is a small kingdom that has never had much to do with magic. The Ash Veil Communion comes over the mountains with an army of soldiers and priests. They believe there’s a sickness in the ground, and that fire is the only cure.\n\nThis is about a few of the people who get away. They walk north, with winter coming, to a ruined waystation called Gorundtzal.",
+    "lines": {
+      "verdakho": "A merchant’s clerk. Counts what there is, and plans for what there isn’t.",
+      "drakkenne": "A soldier. When she’s worried about you, she mends the wall.",
+      "lasinne": "A temple healer. She’ll see to the wound before she asks your name.",
+      "ossara": "A cloth merchant’s daughter. Quick with a joke, and quicker with a price."
+    }
+  }
 }

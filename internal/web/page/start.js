@@ -21,12 +21,12 @@ export function start() {
   const mine = playing() ? now.game.as : ''
   box.replaceChildren(el('div', { className: 'page' },
     el('header', {}, el('h1', {}, choosing ? now.game.title : 'How you’re playing'), choosing ? '' : label(el('button', { className: 'x' }), 'close', 'Close')),
-    choosing && now.game.cover ? el('p', { className: 'cover' }, now.game.cover) : '',
+    choosing && now.game.cover ? el('div', { className: 'cover' }, ...now.game.cover.split('\n\n').map(said => el('p', {}, said))) : '',
     choosing ? el('h2', {}, 'How do you want to play?') : '',
-    way('', el('span', { className: 'face' }, icon('everyone')), 'Watch them all', 'The story plays itself, and you see everybody’s side of it.', !choosing && !mine),
+    way('', el('span', { className: 'face' }, icon('everyone')), 'Watch them all', 'You see everybody’s side of the story.', !choosing && !mine),
     ...eyes.map(p => way(p.id, face(p), `Play as ${p.name}`, p.line, p.id === mine, p.colour)),
     el('p', { className: 'no', role: 'alert' }),
-    choosing ? el('p', {}, 'You can change this whenever you like, in the options or by pressing somebody’s picture.') : ''))
+    choosing ? el('p', {}, 'You can change this whenever you like.') : ''))
 }
 
 function way(id, art, name, says, chosen, colour) {

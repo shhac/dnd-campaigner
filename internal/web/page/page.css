@@ -172,14 +172,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-
 .starting :is(#where,#cog,#foot,#status){display:none}
 #start .page{width:min(620px,100%);padding:20px 18px;display:grid;gap:8px}
 #start header{display:flex;justify-content:space-between;align-items:center;gap:12px}#start h1{font:800 44px/1 var(--head);margin:0;text-wrap:balance}#start .x{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;background:var(--paper);color:var(--ink)}
-#start p{margin:0;font:500 16px/1.35 var(--head);opacity:.85}#start .cover{font:19px/1.45 var(--read);opacity:1;margin-bottom:6px;white-space:pre-line}
+#start p{margin:0;font:500 16px/1.35 var(--head);opacity:.85}#start .cover{display:grid;gap:8px;margin-bottom:6px}#start .cover p{font:19px/1.45 var(--read);opacity:1}
 #start h2{font:800 21px/1 var(--head);margin:4px 0 2px}
 #start .way{--c:var(--paper);display:grid;grid-template-columns:62px 1fr;align-items:center;min-height:62px;padding:0;text-align:left;background:var(--ink);border-bottom:4px solid var(--c)}
 #start .way:is(:hover,:focus-visible){background:color-mix(in srgb,var(--c) 26%,var(--ink))}#start .way[aria-pressed=true]{background:var(--c);color:var(--ink)}
 #start .way b{display:block;font:800 21px/1.1 var(--head)}#start .way small{display:block;font:500 16px/1.25 var(--head);margin-top:2px;opacity:.9}#start .way>span:last-child{padding:7px 12px}
 #start .face{align-self:stretch;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 34%,var(--ink));color:var(--c);font:800 30px/1 var(--head)}#start .face.drawn{background:var(--c);overflow:hidden}#start .face i{width:100%;height:100%;min-height:58px;background-size:310%;background-repeat:no-repeat}
 #start .no{border-left:4px solid var(--paper);padding-left:10px;opacity:1}#start .no:empty{display:none}
-@media(max-width:480px){#start .page{padding:14px 12px;gap:6px}#start h1{font-size:34px}#start .cover{font-size:16px;line-height:1.4}#start .way{grid-template-columns:54px 1fr;min-height:54px}#start .way b{font-size:19px}#start .way small{font-size:15px;line-height:1.2}#start .face i{min-height:50px}#start p{font-size:14.5px}}
+@media(max-width:480px){#start .page{padding:10px 12px;gap:5px}#start h1{font-size:34px}#start .cover{gap:5px;margin-bottom:2px}#start p{font-size:14.5px}#start .cover p{font-size:15.5px;line-height:1.33}#start .way{grid-template-columns:50px 1fr;min-height:50px;border-bottom-width:3px}#start .way b{font-size:18px}#start .way small{font-size:14.5px;line-height:1.15;margin-top:1px}#start .way>span:last-child{padding:4px 10px}#start .face i{min-height:47px}}
 
 /* side panels */
 .side{position:absolute;top:0;bottom:0;width:min(450px,100vw);background:var(--ink);z-index:12;padding:0 24px 24px;overflow:auto;visibility:hidden;transition:transform .3s cubic-bezier(.2,.9,.2,1),visibility .3s}
