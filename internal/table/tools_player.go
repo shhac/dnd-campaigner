@@ -65,7 +65,7 @@ func (t *Table) playerTools(id string) []seat.Tool {
 		t.actTool(id, "Do something that can't fail. One or two sentences, third person, present tense."),
 		seat.NewTool("try", "Attempt something that might fail. The Game Master settles how it goes, so end your turn afterwards.",
 			seat.Object(
-				seat.Text("skill", "The skill, ability, saving throw or tool that fits best: "+campaign.Checks()+"."),
+				seat.Text("skill", "The skill, ability, saving throw, tool or attack that fits best: "+campaign.Checks()+"."),
 				seat.Text("doing", "What you are attempting and how, never how it turns out."), hiddenFlag(), moodField()),
 			during(t, id, playing, func(now *turn, a tryArgs) (string, error) { return t.try(now, id, a) })),
 		seat.NewTool("torn", "Roll privately when you honestly can't decide. Nobody else learns that you rolled.",

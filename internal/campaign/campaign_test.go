@@ -70,6 +70,9 @@ func TestModifiersComeFromTheSheet(t *testing.T) {
 		{"the-ember-tithe", "ossara", "charisma saving throw", 5},
 		{"the-vault-of-echoes", "fikru", "Thieves' Tools", 7},
 		{"the-rot-beneath", "corwin-voss", "athletics", -2},
+		{"the-rot-beneath", "tilda-brannock", "Longsword", 4},
+		{"banked-fires", "jory-tallack", "long file", 4},
+		{"banked-fires", "jory-tallack", "Hammer (light)", 2},
 	} {
 		got, err := character(t, c.campaign, c.id).Sheet.Modifier(c.check)
 		if err != nil || got != c.want {

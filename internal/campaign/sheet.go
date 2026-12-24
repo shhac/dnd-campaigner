@@ -17,11 +17,18 @@ type Sheet struct {
 	Abilities map[string]int // modifiers, by STR, DEX and so on
 	Saves     map[string]int
 	Skills    map[string]int // listed bonuses, by lower-case skill
+	Attacks   []Attack
 	Conflicts []Conflict
 	// Left and HitPoints are how many hit points they start with, and at most.
 	Left, HitPoints int
 
 	unscored []string // skills listed without a bonus
+}
+
+// Attack is a weapon or a spell they aim, and its bonus to hit.
+type Attack struct {
+	Name  string
+	Bonus int
 }
 
 // Conflict is one row of the Inner Conflict table: a d20 that settles what a
@@ -67,7 +74,7 @@ var abilityName = map[string]string{
 
 // Checks names every check a sheet can answer, for a tool's description.
 func Checks() string {
-	return strings.Join(slices.Sorted(maps.Keys(skillAbility)), ", ") + ", an ability such as strength, a save such as wisdom save, or a tool on their sheet"
+	return strings.Join(slices.Sorted(maps.Keys(skillAbility)), ", ") + ", an ability such as strength, a save such as wisdom save, or a tool or an attack on their sheet"
 }
 
 // Everything is each check this character can try, those they are good at first.
@@ -75,6 +82,9 @@ func (s Sheet) Everything() []string {
 	listed := maps.Clone(skillAbility)
 	for name := range s.Skills {
 		listed[name] = ""
+	}
+	for _, a := range s.Attacks {
+		listed[strings.ToLower(a.Name)] = ""
 	}
 	bonus := func(name string) int { b, _ := s.Modifier(name); return b }
 	all := slices.SortedFunc(maps.Keys(listed), func(a, b string) int {
@@ -97,6 +107,9 @@ func (s Sheet) Modifier(check string) (int, error) {
 	if ability, ok := skillAbility[name]; ok {
 		return s.Abilities[ability], nil
 	}
+	if a, ok := s.Attack(name); ok {
+		return a.Bonus, nil
+	}
 	for _, ending := range []string{" saving throw", " save"} {
 		if base, ok := strings.CutSuffix(name, ending); ok {
 			if a, ok := ability(base); ok {
@@ -108,6 +121,24 @@ func (s Sheet) Modifier(check string) (int, error) {
 		return s.Abilities[a], nil
 	}
 	return 0, fmt.Errorf("%q isn't a check. Use %s", check, Checks())
+}
+
+// Attack finds one of their attacks by its name, or by what it's called apart
+// from anything in brackets.
+func (s Sheet) Attack(name string) (Attack, bool) {
+	plain := func(name string) string {
+		short, _, _ := strings.Cut(name, " (")
+		return strings.TrimSpace(short)
+	}
+	for _, same := range []func(a Attack) bool{
+		func(a Attack) bool { return strings.EqualFold(a.Name, name) },
+		func(a Attack) bool { return strings.EqualFold(plain(a.Name), plain(name)) },
+	} {
+		if i := slices.IndexFunc(s.Attacks, same); i >= 0 {
+			return s.Attacks[i], true
+		}
+	}
+	return Attack{}, false
 }
 
 func ability(name string) (string, bool) {
@@ -151,6 +182,7 @@ var (
 	signed        = regexp.MustCompile(`[+-]\d+`)
 	savePattern   = regexp.MustCompile(`\b(STR|DEX|CON|INT|WIS|CHA) ([+-]\d+)`)
 	skillPattern  = regexp.MustCompile(`^- ([^(+-][^(+]*?)\s*(?:\([A-Z]{3}\))?\s*([+-]\d+)`)
+	attackPattern = regexp.MustCompile(`^\| ([^|]+?) \| ([+-]\d+) \|`)
 	pointsPattern = regexp.MustCompile(`\*\*Hit Points\*\* \| (\d+)/(\d+)`)
 	cellPattern   = regexp.MustCompile(`^(\d+)(?:-(\d+))?:\s*(.+)$`)
 )
@@ -182,6 +214,12 @@ func ParseSheet(text string) (Sheet, error) {
 	}
 	if s.HitPoints < 1 || s.Left > s.HitPoints {
 		return s, errors.New("the Combat Stats need Hit Points, written like 11/11")
+	}
+	for line := range strings.Lines(section(text, "Combat Stats")) {
+		if m := attackPattern.FindStringSubmatch(line); m != nil {
+			bonus, _ := strconv.Atoi(m[2])
+			s.Attacks = append(s.Attacks, Attack{Name: m[1], Bonus: bonus})
+		}
 	}
 	s.Skills, s.unscored = parseSkills(section(text, "Skills"))
 	conflicts, err := parseConflicts(section(text, "Inner Conflict"))

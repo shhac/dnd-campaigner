@@ -78,7 +78,7 @@ func (t *Table) gmTools() []seat.Tool {
 			seat.Object(
 				seat.Text("who", "The party member rolling."),
 				seat.Text("skill", campaign.Checks()+"."),
-				seat.Number("dc", "What they need. 10 to 12 routine, 13 to 14 hard, 15 or more very hard."),
+				seat.Number("dc", "What they need. 10 to 12 routine, 13 to 14 hard, 15 or more very hard. For an attack, the target's armour class."),
 				seat.Text("why", "What is at stake. Only you see this."),
 				seat.Maybe(seat.OneOf("mode", "Leave out for a normal roll.", string(dice.Normal), string(dice.Advantage), string(dice.Disadvantage))), seenBy),
 			gmTool(t, t.check)),

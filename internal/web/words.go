@@ -46,6 +46,9 @@ func (l *Line) caption(who, how string) { l.From, l.FromName, l.How = "", who, h
 func (v *view) behind(e game.Event) string {
 	switch e.Kind {
 	case game.Prompt:
+		if !strings.Contains(e.Text, "?") {
+			return "to " + v.names(e.Who)
+		}
 		return "asks " + v.names(e.Who)
 	case game.Enter:
 		return "brings in " + e.Name + ", known as “" + e.Voice + "”"

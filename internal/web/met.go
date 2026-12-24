@@ -85,7 +85,7 @@ func (v *view) wears(k known) string {
 // outfit is what someone really has on, as far as it has been drawn.
 func (v *view) outfit(k known) string {
 	wearing := v.state.Wearing[k.id]
-	if v.state.Past == game.Telling {
+	if v.state.Past == game.Telling && wearing == "" {
 		wearing = art.Before
 	}
 	if _, drawn := v.look.gallery.Of(k.face, wearing, art.Neutral); !drawn {
@@ -190,9 +190,15 @@ func (v *view) find(id string) int {
 func (v *view) knows(id string) bool { return v.find(id) >= 0 }
 
 // unmet is somebody outside the party who has never shown themselves, and unseen
-// is one who hasn't since they got where they are.
-func (v *view) unmet(id string) bool  { return !v.campaign.InParty(id) && !v.knows(id) }
-func (v *view) unseen(id string) bool { return !v.campaign.InParty(id) && !v.seen[id] }
+// is one who hasn't since they got where they are. One of the party goes unseen
+// only until their arrival has been described.
+func (v *view) unmet(id string) bool { return !v.campaign.InParty(id) && !v.knows(id) }
+func (v *view) unseen(id string) bool {
+	if v.campaign.InParty(id) {
+		return v.arriving[id]
+	}
+	return !v.seen[id]
+}
 
 // around is who in the party this viewer could choose to be. Somebody looking
 // through a character's eyes is offered only people that character has met, so

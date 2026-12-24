@@ -26,6 +26,7 @@ type view struct {
 	told      *Stage // the stage as the page last had it
 	people    []known
 	seen      map[string]bool // people outside the party who have shown themselves where they are
+	arriving  map[string]bool // those in it whose arrival nobody has described yet
 	spellings []spelling
 	backdrops map[string]string // files, by their handles
 	// learnt is how people are as far as this viewer has been shown, which can lag
@@ -35,7 +36,7 @@ type view struct {
 }
 
 func newView(v Viewer, c *campaign.Campaign, l *look) *view {
-	return &view{Viewer: v, campaign: c, look: l, state: game.Begin(), seen: map[string]bool{}, backdrops: map[string]string{}, learnt: game.Begin(), sent: map[string]Person{}}
+	return &view{Viewer: v, campaign: c, look: l, state: game.Begin(), seen: map[string]bool{}, arriving: map[string]bool{}, backdrops: map[string]string{}, learnt: game.Begin(), sent: map[string]Person{}}
 }
 
 // take adds the line an event makes for this viewer, if it makes one.

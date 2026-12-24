@@ -15,12 +15,11 @@ func (v *view) answers(e game.Event, line Line) *Answered {
 	if e.Kind != game.Speech {
 		return nil
 	}
-	for _, to := range spokenTo(line) {
-		if a := v.waiting(e.Actor, line.From, to); a != nil {
-			return a
-		}
+	to := spokenTo(line)
+	if len(to) == 0 {
+		return nil
 	}
-	return nil
+	return v.waiting(e.Actor, line.From, to[0]) // anybody named later is only mentioned, or gets a word of their own
 }
 
 func spokenTo(line Line) []string {
@@ -49,7 +48,14 @@ func (v *view) waiting(by, from, to string) *Answered {
 			others = true
 			continue
 		}
-		if !slices.Contains(l.seenBy, by) || !slices.Contains(spokenTo(l), from) {
+		if !slices.Contains(l.seenBy, by) {
+			continue
+		}
+		asked := spokenTo(l)
+		if len(asked) == 0 {
+			return nil // it could be this they're answering, and nothing says so
+		}
+		if !slices.Contains(asked, from) {
 			continue
 		}
 		if said := v.point(l, from); others && said != "" {

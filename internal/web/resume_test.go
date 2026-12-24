@@ -262,3 +262,28 @@ func TestAPartyOfAnySizeHasColours(t *testing.T) {
 		}
 	}
 }
+
+func TestAnArrivalIsNotGivenAwayBeforeItIsDescribed(t *testing.T) {
+	arrived := []game.Event{
+		{Kind: game.Session, Who: []string{"ossara"}, SeenBy: withGM("ossara")},
+		{Kind: game.Arrival, Who: []string{"ossara"}, Place: "the inn", SeenBy: withGM("ossara")},
+		{Kind: game.Arrival, Actor: game.GM, Who: []string{"tsveri"}, Place: "the inn", SeenBy: withGM("ossara", "tsveri")},
+		{Kind: game.Narration, Actor: game.GM, Text: "The door creaks.", SeenBy: withGM("ossara", "tsveri")},
+	}
+	for why, c := range map[string]struct {
+		then game.Event
+		here bool
+	}{
+		"nothing more": {game.Event{Kind: game.Narration, Actor: game.GM, Text: "Rain."}, false},
+		"described":    {game.Event{Kind: game.Narration, Actor: game.GM, Text: "Tsveri shakes off the rain."}, true},
+		"they speak":   {game.Event{Kind: game.Speech, Actor: "tsveri", Text: "Evening."}, true},
+	} {
+		c.then.SeenBy = withGM("ossara", "tsveri")
+		s := open(t, "the-ember-tithe", append(slices.Clone(arrived), c.then)...)
+		p := through(s, "ossara")
+		p.catchUp()
+		if here := slices.Contains(p.view.stage.People, "tsveri"); here != c.here || p.view.knows("tsveri") != c.here {
+			t.Errorf("%s: Tsveri on stage is %v, and known is %v", why, here, p.view.knows("tsveri"))
+		}
+	}
+}
