@@ -10,12 +10,12 @@
     "build": "slender, upright",
     "hair": "her dark hair up in a burgundy silk scarf tied like a turban",
     "skin": "light, freckled",
-    "clothes": "a ruffled burgundy silk bed jacket she sewed from a ruined hem, over a plain petticoat",
+    "clothes": "a ruffled nightgown she pieced together from ruined burgundy silk and plain ivory cotton",
     "marks": "gold hoop earrings"
   },
   "head": {
-    "x": 0.52,
-    "top": 0.037
+    "x": 0.525,
+    "top": 0.033
   },
   "made": {
     "by": "gpt-6.3-astra",
