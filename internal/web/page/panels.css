@@ -1,0 +1,34 @@
+/* The panels that slide in. */
+.side{position:absolute;top:0;bottom:0;width:min(450px,100vw);background:var(--ink);z-index:12;padding:0 24px 24px;overflow:auto;visibility:hidden;transition:transform .3s cubic-bezier(.2,.9,.2,1),visibility .3s}
+#log{right:0;transform:translateX(102%);border-left:8px solid var(--ground)}
+#sheet{left:0;transform:translateX(-102%);border-right:8px solid var(--c)}
+.side.side.open,#log.open,#sheet.open{transform:none;visibility:visible}
+.side header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 10px;background:var(--ink)}
+.side h2{font:800 32px/1.05 var(--head);margin:0;overflow-wrap:anywhere}
+.side .x{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;background:var(--paper);color:var(--ink)}
+#log .entry{display:block;width:100%;text-align:left;font:inherit;padding:10px 0 4px;white-space:pre-line}
+#log .entry:hover{background:color-mix(in srgb,var(--paper) 8%,var(--ink))}
+#log h3{font:600 16px/1.2 var(--head);margin:0 0 3px}
+#log h3 b{color:var(--c)}
+#log .did{font-style:italic}
+#log .now{border-left:4px solid var(--c);padding-left:12px}
+#sheet .big{display:flex;flex-wrap:wrap;gap:12px 26px;font:600 16px/1.2 var(--head);margin:16px 0}
+#sheet .big b{display:block;font-size:24px}
+#sheet dl{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:18px 0}
+#sheet dl div{background:color-mix(in srgb,var(--paper) 10%,var(--ink));text-align:center;padding:8px 0}
+#sheet dt{font:600 15px/1 var(--head)}
+#sheet dd{margin:3px 0 0;font:800 23px/1 var(--head)}
+#sheet details{margin-top:18px;border-top:2px solid color-mix(in srgb,var(--paper) 25%,var(--ink))}
+#sheet summary{font:800 21px/1.2 var(--head);padding:14px 0 8px;cursor:pointer}
+#sheet details p{margin:0 0 12px;white-space:normal}
+#sheet .points{list-style:disc;padding-left:20px;font:inherit;margin:0 0 12px}
+#sheet .points li{display:list-item;border:0;text-transform:none;margin-bottom:6px}
+#sheet table{border-collapse:collapse;width:100%;font:500 16px/1.35 var(--head);margin:0 0 12px}
+#sheet td{border:1px solid color-mix(in srgb,var(--paper) 25%,var(--ink));padding:6px 8px;vertical-align:top;overflow-wrap:anywhere}
+#sheet h3{font:800 21px/1 var(--head);margin:22px 0 6px}
+#sheet p{white-space:pre-line;margin:0}
+#sheet .how li{display:block;text-transform:none;line-height:1.35;padding:6px 0}
+#sheet .how b{display:block}
+#sheet .how b::first-letter{text-transform:uppercase}
+#sheet ul{list-style:none;padding:0;margin:0;font:600 17px/1.7 var(--head)}
+#sheet li{display:flex;justify-content:space-between;border-bottom:1px solid color-mix(in srgb,var(--paper) 18%,var(--ink));text-transform:capitalize}

@@ -1,0 +1,51 @@
+/* The dice. */
+#dice{--band:min(44vh,430px);--die:min(calc(var(--band)*.36),calc(24vw/min(var(--n),6)));position:absolute;inset:0;z-index:7;display:none;pointer-events:none}
+#dice.on{display:block}
+#stage:has(#dice.on) #people{opacity:0}
+#people{transition:opacity .2s}
+#say,#dice .band{cursor:pointer;touch-action:manipulation}
+#dice .band{position:absolute;left:-4%;right:-4%;top:24%;height:var(--band);color:var(--ink);transform:rotate(calc(var(--lean)*-.9 - 2deg));pointer-events:auto}
+#dice .bar{position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 40px,color-mix(in srgb,var(--ink) 13%,transparent) 40px 62px) var(--c);border-block:10px solid var(--ink);animation:slash .3s cubic-bezier(.1,.9,.2,1)}
+@keyframes slash{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0)}}
+/* the head may come out over the top edge, but nothing below the bottom one */
+#dice .hero{position:absolute;inset:0;clip-path:inset(-30% 0 10px);animation:lunge .38s cubic-bezier(.1,.9,.2,1)}
+#dice .hero img{position:absolute;left:27%;top:0;height:215%;width:auto;max-width:none;translate:calc(var(--hx)*-100%) calc(var(--hy)*-100% - var(--band)*.07);user-select:none}
+@keyframes lunge{from{transform:translateX(-45%);opacity:0}}
+#dice .out{position:absolute;inset:10px 7% 10px 47%;display:grid;grid-template:auto auto/minmax(0,1fr) auto;align-content:center;align-items:center;column-gap:3vw;row-gap:calc(var(--band)*.04)}
+#dice.faceless .out{left:20%}
+#dice .what{font:800 calc(var(--band)*.105)/1.02 var(--head);overflow-wrap:anywhere}
+#dice .what::first-letter{text-transform:uppercase}
+#dice .what.long{font-size:calc(var(--band)*.085)}
+#dice .what.wordy{font-size:calc(var(--band)*.068)}
+#dice .thrown{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font:800 calc(var(--band)*.13)/1 var(--head)}
+#dice .die{width:var(--die);height:var(--die);flex:none;overflow:visible;fill:var(--ink);font:800 28px var(--head)}
+#dice .die text{fill:var(--paper)}
+#dice .edges{fill:none;stroke:var(--paper);stroke-width:1.6;stroke-linejoin:round;opacity:.75}
+#dice:not(.landed) .die{animation:tumble .27s linear infinite}
+#dice:not(.landed) .die:nth-child(2n){animation-direction:reverse}
+@keyframes tumble{0%{transform:rotate(-16deg)}25%{transform:translateY(-9%) rotate(9deg)}50%{transform:rotate(20deg)}75%{transform:translateY(-6%) rotate(-5deg)}100%{transform:rotate(-16deg)}}
+#dice.landed .die{animation:land .22s cubic-bezier(.2,1.6,.4,1)}
+@keyframes land{from{transform:scale(1.28)}}
+#dice .lost{transition:opacity .25s,scale .25s}
+#dice.landed .lost{opacity:.3;scale:.72}
+#dice .total{grid-area:1/2/3/3;justify-self:end;font:800 min(calc(var(--band)*.74),19vw)/.8 var(--head);letter-spacing:-.03em;padding-right:.05em;-webkit-text-stroke:14px var(--paper);paint-order:stroke fill}
+#dice .total,#dice .stamp{visibility:hidden}
+#dice.landed :is(.total,.stamp){visibility:visible;animation:pop .28s}
+#dice .tag{position:absolute;left:7%;bottom:-13px;max-width:86%;display:flex;font:800 21px/1 var(--head);white-space:nowrap}
+#dice .tag b{flex:none;background:var(--paper);color:var(--ink);padding:9px 15px 10px}
+#dice .tag span{background:var(--ink);color:var(--paper);padding:9px 15px 10px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+#dice .stamp{position:absolute;right:7%;top:-19px;background:var(--ink);color:var(--paper);font:800 27px/1 var(--head);padding:10px 18px 11px}
+@media(max-width:600px) {
+  #dice{--band:min(47vh,340px);--die:min(84px,calc(41vw/min(var(--n),4)))}
+  #dice .band{top:21%}
+  #dice .hero img{left:21%;height:190%}
+  #dice .out{inset:10px 9% 10px 46%;grid-template:auto/minmax(0,1fr);row-gap:12px}
+  #dice.faceless .out{left:12%}
+  #dice .total{grid-area:auto;justify-self:end;font-size:min(calc(var(--band)*.38),30vw);-webkit-text-stroke-width:10px}
+  #dice .what{font-size:26px}
+  #dice .what.long{font-size:21px}
+  #dice .what.wordy{font-size:17px}
+  #dice .thrown{font-size:30px;gap:4px 7px}
+  #dice .tag{font-size:18px}
+  #dice .stamp{font-size:21px}
+}

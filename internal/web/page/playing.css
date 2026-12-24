@@ -1,0 +1,68 @@
+/* Playing somebody, and choosing how to play. */
+#hand{position:absolute;left:50%;translate:-50% 0;bottom:var(--keys,0px);width:min(640px,100vw);max-height:calc(100% - var(--keys,0px));overflow:auto;z-index:10;display:none;gap:9px;background:var(--ink);border-top:6px solid var(--c);padding:10px 14px 14px}
+#hand.open{display:grid}
+#hand header{display:flex;align-items:center;justify-content:space-between}
+#hand h2{font:800 20px/1.1 var(--head);margin:0}
+#hand header button{width:44px;display:grid;place-items:center;padding:0;margin:-4px -6px -4px 0}
+#hand .ways{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
+#hand .ways button{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 4px;font-size:16px;background:color-mix(in srgb,var(--paper) 12%,var(--ink))}
+#hand .ways .icon{width:20px;height:20px}
+@media(max-width:480px) {
+  #hand .ways:has(:nth-child(5)) button{flex-direction:column;gap:2px;font-size:14px;padding:5px 0}
+}
+#hand [aria-pressed=true]{background:var(--c)!important;color:var(--ink)}
+#hand textarea{width:100%;resize:none;font:19px/1.35 var(--read);color:var(--ink);background:var(--paper);border:0;border-radius:0;padding:9px 12px;display:block}
+#hand textarea::placeholder{color:color-mix(in srgb,var(--ink) 66%,var(--paper));opacity:1}
+#hand textarea:focus-visible,#hand select:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+#hand .how{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#hand .how:empty,#hand .no:empty{display:none}
+#hand .chip,#hand label{flex:none;display:flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;font:600 16px/1 var(--head);background:color-mix(in srgb,var(--paper) 12%,var(--ink));white-space:nowrap}
+#hand .chip .icon{width:20px;height:20px}
+#hand select{font:600 16px/1.2 var(--head);color:inherit;background:var(--ink);border:0;border-radius:0;min-height:32px;padding:0 6px;max-width:200px}
+#hand option{text-transform:none}
+#hand .no{margin:0;font:600 16px/1.3 var(--head);border-left:4px solid var(--c);padding-left:10px}
+#hand .go{display:flex;gap:8px}
+#hand .go button{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;background:color-mix(in srgb,var(--paper) 12%,var(--ink))}
+#hand .go .send{background:var(--paper);color:var(--ink);flex:1.4}
+#hand.typing .ways,#hand.typing .how{display:none}
+#hand.typing textarea{height:62px}
+#turn{position:absolute;left:50%;translate:-50% 0;bottom:calc(var(--foot) + 10px);z-index:10;display:flex;align-items:center;gap:10px;padding:0 20px;min-height:50px;background:var(--c);color:var(--ink)}
+#turn[hidden],#keys [hidden]{display:none}
+#keys #raise{background:var(--ink);color:var(--paper)}
+
+/* how to play */
+#start{position:absolute;inset:0;z-index:13;overflow:auto;display:none;background:color-mix(in srgb,var(--ink) 95%,transparent)}
+.starting #start{background:color-mix(in srgb,var(--ink) 86%,transparent)}
+#start.open{display:grid;align-items:safe center;justify-items:center}
+.starting :is(#where,#cog,#foot,#status){display:none}
+#start .page{width:min(620px,100%);padding:20px 18px;display:grid;gap:8px}
+#start header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#start h1{font:800 44px/1 var(--head);margin:0;text-wrap:balance}
+#start .x{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;background:var(--paper);color:var(--ink)}
+#start p{margin:0;font:500 16px/1.35 var(--head);opacity:.85}
+#start .cover{display:grid;gap:8px;margin-bottom:6px}
+#start .cover p{font:19px/1.45 var(--read);opacity:1}
+#start h2{font:800 21px/1 var(--head);margin:4px 0 2px}
+#start .way{--c:var(--paper);display:grid;grid-template-columns:62px 1fr;align-items:center;min-height:62px;padding:0;text-align:left;background:var(--ink);border-bottom:4px solid var(--c)}
+#start .way:is(:hover,:focus-visible){background:color-mix(in srgb,var(--c) 26%,var(--ink))}
+#start .way[aria-pressed=true]{background:var(--c);color:var(--ink)}
+#start .way b{display:block;font:800 21px/1.1 var(--head)}
+#start .way small{display:block;font:500 16px/1.25 var(--head);margin-top:2px;opacity:.9}
+#start .way>span:last-child{padding:7px 12px}
+#start .face{align-self:stretch;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 34%,var(--ink));color:var(--c);font:800 30px/1 var(--head)}
+#start .face.drawn{background:var(--c);overflow:hidden}
+#start .face i{width:100%;height:100%;min-height:58px;background-size:310%;background-repeat:no-repeat}
+#start .no{border-left:4px solid var(--paper);padding-left:10px;opacity:1}
+#start .no:empty{display:none}
+@media(max-width:480px) {
+  #start .page{padding:10px 12px;gap:5px}
+  #start h1{font-size:34px}
+  #start .cover{gap:5px;margin-bottom:2px}
+  #start p{font-size:14.5px}
+  #start .cover p{font-size:15.5px;line-height:1.33}
+  #start .way{grid-template-columns:50px 1fr;min-height:50px;border-bottom-width:3px}
+  #start .way b{font-size:18px}
+  #start .way small{font-size:14.5px;line-height:1.15;margin-top:1px}
+  #start .way>span:last-child{padding:4px 10px}
+  #start .face i{min-height:47px}
+}
