@@ -10,12 +10,12 @@
     "build": "very tall, statuesque, strong",
     "hair": "her long hair loose and combed over one shoulder",
     "skin": "dove grey",
-    "clothes": "a shepherd's huge shaggy felt cloak over a red-orange wool tunic",
+    "clothes": "a shepherd's huge shaggy cream felt robe, fastened to the chin with horn toggles",
     "marks": "long drooping ears"
   },
   "head": {
-    "x": 0.406,
-    "top": 0.046
+    "x": 0.42,
+    "top": 0.042
   },
   "made": {
     "by": "gpt-6.3-astra",
