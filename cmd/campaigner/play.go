@@ -135,11 +135,15 @@ func playCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
+			draw, err := c.drawing(cmd, design, settings)
+			if err != nil {
+				return err
+			}
 			g, err := store().Create(design.ID, settings, time.Now())
 			if err != nil {
 				return err
 			}
-			return c.session(cmd, design, g)
+			return c.session(cmd, design, g, draw)
 		},
 	}
 	c.flags(cmd)
@@ -165,10 +169,14 @@ func continueCommand() *cobra.Command {
 			if g.Settings, err = c.over(cmd, design, g.Settings); err != nil {
 				return err
 			}
+			draw, err := c.drawing(cmd, design, g.Settings)
+			if err != nil {
+				return err
+			}
 			if err := store().Save(g); err != nil {
 				return err
 			}
-			return c.session(cmd, design, g)
+			return c.session(cmd, design, g, draw)
 		},
 	}
 	c.flags(cmd)
@@ -198,7 +206,22 @@ func status(play *screen.Screen) func(string) {
 	return func(s string) { fmt.Fprintf(os.Stderr, "· %s\n", s) }
 }
 
-func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.Game) error {
+type draws func(context.Context, art.Looks) (string, error)
+
+// drawing is found before a game is saved, so that one that can't start isn't
+// left among the saved games. It's nil if nobody is to be drawn.
+func (c *choices) drawing(cmd *cobra.Command, design *campaign.Campaign, settings game.Settings) (draws, error) {
+	if !settings.Draw || !c.view.inBrowser() {
+		return nil, nil
+	}
+	hand, err := drawing(cmd, design)
+	if err != nil {
+		return nil, err
+	}
+	return hand.Draw, nil
+}
+
+func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.Game, draw draws) error {
 	who, err := playedBy(g.Settings)
 	if err != nil {
 		return err
@@ -230,13 +253,6 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 	if !c.view.inBrowser() {
 		return stopped(table.New(config).Play(ctx), g)
 	}
-	if g.Settings.Draw {
-		hand, err := drawing(cmd, design)
-		if err != nil {
-			return err
-		}
-		config.Draw = hand.Draw
-	}
 	page, closePage, err := openPage(cmd, web.Config{Campaign: design, Scenes: g.Settings.Beats, Events: log.Events, Private: c.reveal}, c.view)
 	if err != nil {
 		return err
@@ -246,7 +262,7 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 	// printed here.
 	log.Recorded, config.Hold, config.Thinking, config.Asking = page.Recorded, page.Hold, page.Thinking, page.Asking
 	config.Gallery = page.Gallery // nobody sees a picture in the terminal
-	if draw := config.Draw; draw != nil {
+	if draw != nil {
 		config.Draw = func(ctx context.Context, looks art.Looks) (string, error) {
 			extra, err := draw(ctx, looks)
 			return extra, errors.Join(err, page.Gallery.Stock(stockFolder(design.ID)))
