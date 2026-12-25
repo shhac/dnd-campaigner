@@ -37,10 +37,7 @@ func (v *view) meet(e game.Event) {
 
 // face is whose pictures show someone: their own, or an extra's.
 func (v *view) face(id string) string {
-	if _, drawn := v.look.gallery.Of(id, art.Usual, art.Neutral); drawn {
-		return id
-	}
-	return cmp.Or(v.state.Faces[id], id)
+	return v.look.gallery.Face(id, v.state.Faces[id])
 }
 
 // called is what this viewer knows someone outside the party as, by the end of

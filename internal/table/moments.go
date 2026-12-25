@@ -145,7 +145,7 @@ func (t *Table) plainlyThere(id string, s scene) bool {
 // sitter is how somebody looked at the time.
 func (t *Table) sitter(id string, then game.State) art.Sitter {
 	s := art.Sitter{Name: t.name(id), Looks: t.Campaign.Appearance(id).Text}
-	face, look := cmp.Or(then.Faces[id], id), wearing(then, id)
+	face, look := t.Gallery.Face(id, then.Faces[id]), wearing(then, id)
 	if then.Past == game.Telling && then.Wearing[id] == "" {
 		look = art.Before
 	}

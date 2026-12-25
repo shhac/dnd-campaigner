@@ -126,3 +126,22 @@ func TestNobodyIsAskedForPicturesThatCannotBeDrawn(t *testing.T) {
 		t.Errorf("offered %d", len(tools))
 	}
 }
+
+// Somebody made up in play can be given pictures of their own afterwards. They're
+// then shown by those, even in a game that chose an extra for them.
+func TestSomebodyWithTheirOwnPicturesIsDrawnFromThem(t *testing.T) {
+	gallery, err := art.Load(planted(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	table := ember(t, openLog(t), 1, newFake(t, nil))
+	table.Gallery = gallery
+	own, ok := gallery.Of("verdakho", art.Usual, art.Neutral)
+	if !ok {
+		t.Fatal("nobody is planted with pictures")
+	}
+	got := table.sitter("verdakho", game.State{Faces: map[string]string{"verdakho": "extras/1"}, Wearing: map[string]string{}})
+	if got.Picture != own.File {
+		t.Errorf("drawn from %q", got.Picture)
+	}
+}

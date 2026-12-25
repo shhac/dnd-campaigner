@@ -4,6 +4,7 @@
 package art
 
 import (
+	"cmp"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -156,6 +157,15 @@ func (g Gallery) Of(id, look, mood string) (Picture, bool) {
 	defer g.mu.RUnlock()
 	p, ok := g.pictures[id+"/"+look+"/"+mood]
 	return p, ok
+}
+
+// Face is whose pictures show someone: their own, or else those of the extra
+// who has been chosen for them.
+func (g Gallery) Face(id, chosen string) string {
+	if _, drawn := g.Of(id, Usual, Neutral); drawn {
+		return id
+	}
+	return cmp.Or(chosen, id)
 }
 
 // MoodsOf are the moods someone has been drawn in, for a given look.
