@@ -2,6 +2,7 @@
 import { $, el } from './dom.js'
 import { now, finished } from './reading.js'
 import { icon } from './icons.js'
+import { choose } from './send.js'
 
 let going = false // the game is being changed for something else
 
@@ -26,10 +27,10 @@ async function change(what, waiting) {
   going = true
   $('#ending').replaceChildren(el('p', { role: 'status' }, waiting))
   $('#ending').classList.add('open')
-  const answer = await fetch('menu', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ run: now.game.run, ...what }) }).catch(() => null)
-  if (!answer || answer.ok || answer.status === 410) return location.reload()
+  const { ok, status, says } = await choose(now.game.run, what)
+  if (ok || !status || status === 410) return location.reload()
   going = false
   delete $('#ending').dataset.on
   ending()
-  $('#ending p').textContent = await answer.text()
+  $('#ending p').textContent = says
 }

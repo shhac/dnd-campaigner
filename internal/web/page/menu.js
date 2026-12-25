@@ -6,13 +6,16 @@ import { icon, label } from './icons.js'
 import { dress, portrait } from './dress.js'
 import { sound, mute, wake } from './sound.js'
 import { score } from './music.js'
-import { card, latest, when } from './saves.js'
+import { card, latest } from './saves.js'
+import { choose } from './send.js'
 import { form, chosen } from './form.js'
 
 const house = { // for when no campaign has been chosen
   sky: '#0d1b1f', ground: '#ff7a2a', ink: '#070f12', paper: '#f4e6cf', hush: '#1c3a40', slant: 2, ragged: .3, movement: .4, dots: 0, heading: 'poster', reading: 'serif',
   music: { key: 'D', scale: 'dorian', pace: 52, beats: 4, pad: 'strings', lead: 'harp', air: 'embers' },
 }
+
+const silent = 'The game isn’t answering. It may have been stopped in the terminal.'
 
 let all // everything there is to choose from
 let busy = false
@@ -104,7 +107,7 @@ function say(says) { $('#says').textContent = says }
 
 async function load() {
   const answer = await fetch('menu').catch(() => null)
-  if (!answer) return say('The game isn’t answering. It may have been stopped in the terminal.')
+  if (!answer) return say(silent)
   if (!answer.ok) return refused(await answer.text())
   all = await answer.json()
   all.shelves.sort((a, b) => played(b) - played(a) || a.title.localeCompare(b.title))
@@ -126,13 +129,12 @@ async function ask(what, waiting) {
   busy = true
   document.body.classList.add('busy')
   say(waiting)
-  const answer = await fetch('menu', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ run: '', ...what }) })
-    .then(async r => ({ status: r.status, says: (await r.text()).trim() }), () => ({ says: 'The game isn’t answering. It may have been stopped in the terminal.' }))
+  const { ok, status, says } = await choose('', what)
   busy = false
   document.body.classList.remove('busy')
-  if (answer.status === 410) return location.reload()
-  say(answer.status === 204 ? '' : answer.says)
-  return answer.status === 204
+  if (status === 410) return location.reload()
+  say(ok ? '' : says || silent)
+  return ok
 }
 
 const play = async what => { if (await ask(what, 'Setting the table…')) location.reload() }
