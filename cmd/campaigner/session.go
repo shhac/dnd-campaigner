@@ -69,6 +69,9 @@ func openSession(design *campaign.Campaign, g game.Game, reveal bool) (*session,
 	if who.reader != nil {
 		s.helped(*who.reader)
 	}
+	if g.Settings.Debrief {
+		s.Debrief = func(who, said string) error { return store().KeepDebrief(g.ID, now.Sessions, who, said) }
+	}
 	return s, nil
 }
 

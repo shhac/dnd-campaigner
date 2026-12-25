@@ -193,6 +193,7 @@ Give these to `play` or `continue`. All but `--web` and `--reveal` are saved wit
 | `--beats 4` | how many scenes to play this session |
 | `--fade-to-black=false` | stops cutting away from intimate scenes. On by default |
 | `--act 2` | lets the Game Master read the campaign's secrets up to that act. Starts at 1, and only you can raise it |
+| `--debrief` | once the session ends, asks every model that played what was hard and what it would change, for improving the game. Their answers go in `debrief.md` beside the saved game. **Spoilers** |
 | `--gm`, `--players`, `--npcs` | which model plays the Game Master, the party, and everyone else. `claude:opus`, `claude:opus` and `claude:sonnet` unless you say |
 | `--names` | in the browser, which model tells people from places when somebody says a name that the campaign doesn't explain. `claude:haiku` unless you say; `none` turns it off. It is given only the words the name was said in, and play never waits for it |
 | `--reader` | which model reads what the Game Master is about to tell people, for things they couldn't know, writes what each session opens with and what it says you changed, and says what each class gets with a new level. `claude:sonnet` unless you say. With `none` there's none of that, and a new level brings only what the rules give everybody. It adds a few seconds to some of the Game Master's turns |

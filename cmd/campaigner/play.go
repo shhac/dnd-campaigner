@@ -33,6 +33,7 @@ func (c *choices) flags(cmd *cobra.Command) {
 	f.IntVar(&c.settings.Beats, "beats", d.Beats, "how many scenes the session runs")
 	f.IntVar(&c.settings.Act, "act", d.Act, "the furthest act the Game Master may read")
 	f.BoolVar(&c.settings.Draw, "draw", d.Draw, "in the browser, have Codex draw people and places the Game Master makes up, when no picture suits them, and the biggest moments")
+	f.BoolVar(&c.settings.Debrief, "debrief", d.Debrief, "once the session ends, ask every model that played what was hard and what it would change, and save what they say. It has spoilers in it")
 	f.StringVar(&c.settings.GM, "gm", d.GM, "who plays the Game Master, as engine:model")
 	f.StringVar(&c.settings.Players, "players", d.Players, "who plays the party, as engine:model")
 	f.StringVar(&c.settings.NPCs, "npcs", d.NPCs, "who plays everyone else in the world, as engine:model")
@@ -57,6 +58,9 @@ func (c *choices) over(cmd *cobra.Command, design *campaign.Campaign, saved game
 	}
 	if cmd.Flags().Changed("draw") {
 		saved.Draw = c.settings.Draw
+	}
+	if cmd.Flags().Changed("debrief") {
+		saved.Debrief = c.settings.Debrief
 	}
 	if cmd.Flags().Changed("names") || saved.Names == "" { // or it was saved before there was a choice
 		saved.Names = c.settings.Names

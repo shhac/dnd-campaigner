@@ -73,6 +73,9 @@ type Config struct {
 	// Answer answers what somebody asks about the game, from what they've seen of it.
 	// Without it, the GM is asked.
 	Answer func(context.Context, explain.Question) (explain.Answer, error)
+	// Debrief keeps what a model says it was like to play its part, secrets and all.
+	// Without it, nobody is asked.
+	Debrief func(who, said string) error
 	// TurnLimit is how long one turn may take.
 	TurnLimit time.Duration
 	// Status is told what the table is doing, for the owner to watch.
@@ -371,8 +374,10 @@ func (t *Table) end(ctx context.Context) error {
 	if err := t.settleUp(ctx); err != nil {
 		return err
 	}
-	_, err := t.write(game.Event{Kind: game.Session, Closed: true, SeenBy: withGM(present)})
-	return err
+	if _, err := t.write(game.Event{Kind: game.Session, Closed: true, SeenBy: withGM(present)}); err != nil {
+		return err
+	}
+	return t.debrief(ctx)
 }
 
 // closes has somebody write their private record.

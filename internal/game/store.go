@@ -23,6 +23,8 @@ type Settings struct {
 	Act int `json:"act"`
 	// Draw has people made up during play drawn, when no picture suits them.
 	Draw bool `json:"draw,omitempty"`
+	// Debrief has every model asked what it was like to play, once a session ends.
+	Debrief bool `json:"debrief,omitempty"`
 	// GM, Players and NPCs say which model plays each, as engine:model.
 	GM      string `json:"gm"`
 	Players string `json:"players"`
@@ -142,3 +144,13 @@ func (s Store) Moments(id string) string { return filepath.Join(s.Dir, id, "mome
 
 // LogFile is where a game's events are kept.
 func (s Store) LogFile(id string) string { return filepath.Join(s.Dir, id, "log.jsonl") }
+
+// KeepDebrief adds what one model said it was like to play. It has secrets in it.
+func (s Store) KeepDebrief(id string, session int, who, said string) error {
+	f, err := os.OpenFile(filepath.Join(s.Dir, id, "debrief.md"), os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
+	if err != nil {
+		return err
+	}
+	_, err = fmt.Fprintf(f, "## Session %d: %s\n\n%s\n\n", session, who, said)
+	return errors.Join(err, f.Close())
+}
