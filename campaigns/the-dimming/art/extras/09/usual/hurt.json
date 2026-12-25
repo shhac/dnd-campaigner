@@ -1,0 +1,25 @@
+{
+  "who": "09",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Hat pushed back so you see all of his face, golden eyes swimming, brows puckered upward, long mouth hanging open; gangly arms straight down, the basket drooping from one hand by his shin, other palm turned out.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "very tall, gangling, thin",
+    "hair": "shaggy light brown with gold streaks, scruffy beard",
+    "skin": "tan with a faint olive-green cast",
+    "clothes": "a long sleeveless pale primrose-yellow tunic, wide straw sun hat",
+    "carrying": "a shallow basket of purple roots",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.437,
+    "top": 0.023
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

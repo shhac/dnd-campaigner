@@ -1,0 +1,27 @@
+{
+  "who": "morvethri",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Round face screwed up, one eye shut, teeth clenched, broad body tipped to one side; one hand, still holding the drying cloth, pressed to the small of her back, the clay cup held out low in the other.",
+  "shows": {
+    "kind": "Vel'ashi woman",
+    "age": "late middle age",
+    "build": "broad, round, short",
+    "hair": "dark plum streaked with grey, in a high bun",
+    "skin": "warm amber",
+    "clothes": "layered robes in ochre and rust with a linen apron",
+    "carrying": "a clay cup, a drying cloth, household keys",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.553,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/morvethri.md",
+    "sha256": "b3dd988fff2507f9dc1659907655a57957e6462e8967da49626d30a80e2ef1c0"
+  },
+  "approved": true
+}

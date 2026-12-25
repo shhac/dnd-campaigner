@@ -2,7 +2,7 @@
   "who": "takkele",
   "look": "usual",
   "mood": "hurt",
-  "stance": "Pain she thinks she has earned. Eyes squeezed shut, teeth clenched, brows crumpled, cheeks tight, no sound. Folded forward over the bundle with one arm, the other hand gripping her own bandaged forearm hard, knees together, the blanket pulled in.",
+  "stance": "Looking at you with stretched, streaming eyes, brows folded sharply upward, dry lips parted as if she had feared exactly this; blanket slipping, the herb bundle sunk to hip height in one arm, other hand open below.",
   "shows": {
     "kind": "human woman",
     "age": "early twenties",
@@ -14,12 +14,12 @@
     "marks": "parallel scars in threes on her bandaged forearms"
   },
   "head": {
-    "x": 0.564,
-    "top": 0.054
+    "x": 0.507,
+    "top": 0.034
   },
   "made": {
     "by": "gpt-6.3-astra",
-    "on": "2026-12-23",
+    "on": "2026-12-25",
     "from": "cast/takkele.md",
     "sha256": "fec900a492417a1e09db02bd1cf582da129ca9873304cc4d2638f97cab966b1d"
   },

@@ -1,0 +1,27 @@
+{
+  "who": "marthenne",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Broad face gone soft and surprised, eyes shining on you, brows pushed up, lips loose and unsteady; standing heavy and still, the grain sack sunk to hang from one hand, the crossbow held low and slack in the other.",
+  "shows": {
+    "kind": "human woman",
+    "age": "early thirties",
+    "build": "tall, strong, broad",
+    "hair": "brown, thick, in a loose high knot",
+    "skin": "light, wind-tanned, freckled",
+    "clothes": "red-and-cream checked wool smock, mustard knitted neck-warmer, cracked leather vest, pale canvas work coat",
+    "carrying": "a crossbow, a sack of grain, a sheathed hunting knife",
+    "marks": "a small mole beside her mouth; bright darning on her clothes"
+  },
+  "head": {
+    "x": 0.492,
+    "top": 0.021
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "party/marthenne/appearance.md",
+    "sha256": "1bcd9d5fa2e31c68c620b66befb47193c578b24c2e20be45fb43ba24e381b148"
+  },
+  "approved": true
+}

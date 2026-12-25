@@ -2,7 +2,7 @@
   "who": "sergeant-vance",
   "look": "usual",
   "mood": "injured",
-  "stance": "Face locked against it: eyes shut, lips flattened white, a vein at the temple, head pressed back; left arm folded tight over his ribs with the right hand gripping its elbow.",
+  "stance": "One eye shut and teeth bared, bent over to one side; one hand pressed hard to his ribs, the other arm hanging out from his side with the fingers stiff. His arms aren't folded.",
   "shows": {
     "kind": "human man",
     "age": "42",
@@ -14,12 +14,12 @@
     "marks": "a thin scar from the left eyebrow to the hairline"
   },
   "head": {
-    "x": 0.507,
-    "top": 0.037
+    "x": 0.589,
+    "top": 0.057
   },
   "made": {
     "by": "gpt-6.3-astra",
-    "on": "2026-12-23",
+    "on": "2026-12-25",
     "from": "cast/sergeant-vance.md",
     "sha256": "90caf9e9d64a3cbcc0ad7edfcd8c54c00b6bb012cc46094db617c4d04d5242da"
   },

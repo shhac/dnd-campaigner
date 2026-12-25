@@ -1,0 +1,25 @@
+{
+  "who": "08",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Perfectly still, a long straight look from dry eyes with the lids lifted, brows drawn up only slightly, lips just parted, the cool entirely gone; thumb slipped from the strap, both arms hanging loose.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "long-legged, lean, strong",
+    "hair": "black flat braids in a low knot",
+    "skin": "cool dark brown",
+    "clothes": "belted fox-russet leather hunting coat with a red fox-fur collar, laced boots",
+    "carrying": "a short bow and quiver on her back, a brace of birds at her belt",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.497,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

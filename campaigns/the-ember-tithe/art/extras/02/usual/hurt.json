@@ -1,0 +1,25 @@
+{
+  "who": "02",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Still half at attention, black eyes filling and held on you, joined brows buckled upward, lower lip trembling; the pointed helmet slid down to hang by its rim at one side, other hand open along his seam.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "wiry, long-necked",
+    "hair": "shaved, dark shadow of stubble",
+    "skin": "sallow olive",
+    "clothes": "soldier's uniform of the Communion, burnt-orange tabard over quilted ash-grey sleeves",
+    "carrying": "a pointed iron helmet and a sheathed short sword",
+    "marks": "joined black eyebrows; large ears"
+  },
+  "head": {
+    "x": 0.491,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

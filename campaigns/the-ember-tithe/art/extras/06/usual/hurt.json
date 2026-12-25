@@ -1,0 +1,25 @@
+{
+  "who": "06",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Stooping to look you full in the face, the drooping lid and the wide eye both watery, white brows raised, mouth open in the beard; crook and pipe hanging low in one hand, the other dropped from his ear.",
+  "shows": {
+    "kind": "human man",
+    "age": "old",
+    "build": "tall, stringy",
+    "hair": "long straight white hair, long white beard",
+    "skin": "reddish brown, leathery",
+    "clothes": "long deep indigo felt coat, plaited straw belt, flat round cap, a fleece on one shoulder",
+    "carrying": "a short crook and a wooden pipe",
+    "marks": "one drooping eyelid"
+  },
+  "head": {
+    "x": 0.466,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

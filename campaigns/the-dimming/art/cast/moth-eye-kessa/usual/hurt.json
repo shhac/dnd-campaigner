@@ -1,0 +1,27 @@
+{
+  "who": "moth-eye-kessa",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Huge eyes wide open and glossy, held straight on you despite the glare, white brows peaked, small mouth parted; head drawn a little back inside her hood, tokens hanging in a long loop from limp fingers at her side.",
+  "shows": {
+    "kind": "human woman, dark-adapted",
+    "age": "47",
+    "build": "slim",
+    "hair": "white, in fine braids with glowing blue beads",
+    "skin": "very pale",
+    "clothes": "a long hooded tiered mantle in storm grey, lined deep blue",
+    "carrying": "a string of trade tokens",
+    "marks": "violet pigment markings painted on the face"
+  },
+  "head": {
+    "x": 0.484,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/moth-eye-kessa.md",
+    "sha256": "544e1e3c119874381ad16e1d5dc1ba5ae1e745d4a6574f5b9340ec07e14477c1"
+  },
+  "approved": true
+}

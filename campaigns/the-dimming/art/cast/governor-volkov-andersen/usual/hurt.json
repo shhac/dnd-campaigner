@@ -1,0 +1,27 @@
+{
+  "who": "governor-volkov-andersen",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Heavy brows hoisted in the middle, eyes glassy and steady on you, lower lip loose, ruddy colour faded; standing square and stopped, ledger hanging at his side in one hand, the other broad hand open and empty by his thigh.",
+  "shows": {
+    "kind": "human man",
+    "age": "58",
+    "build": "stocky",
+    "hair": "grey-streaked brown, short",
+    "skin": "ruddy, weathered",
+    "clothes": "a plain wine-red wool jacket and waistcoat, grey shirt",
+    "carrying": "a grey ledger",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.498,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/governor-volkov-andersen.md",
+    "sha256": "b350cf5bcef8994cddd02d315de080b722bd37146d491643b308fcd80a841625"
+  },
+  "approved": true
+}

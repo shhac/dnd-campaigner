@@ -1,0 +1,25 @@
+{
+  "who": "01",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Raw cheeks burning, eyes round, wet and fixed on you, ginger brows pushed up, mouth open like a great boy's; arms hanging long, axe dangling head-down in one hand, firewood trailing low in the other.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "raw-boned, broad, big hands",
+    "hair": "thick curly ginger, ginger stubble",
+    "skin": "fair, wind-reddened",
+    "clothes": "tomato-red hood and shoulder cape, dark grey belted jerkin",
+    "carrying": "a short axe and a bundle of firewood",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.48,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

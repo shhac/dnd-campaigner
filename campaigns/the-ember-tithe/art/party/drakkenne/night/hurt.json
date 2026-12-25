@@ -1,0 +1,27 @@
+{
+  "who": "drakkenne",
+  "look": "night",
+  "for": "for sleeping",
+  "mood": "hurt",
+  "stance": "No tears and no guard: eyes wide on you, inner brows lifted, hard mouth gone slack; sword sunk to her side still in hand, point down, the shield hanging low on the other arm, leaving her wide open.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late twenties",
+    "build": "compact, athletic, strong",
+    "hair": "dark, cropped short and tousled",
+    "skin": "brown, sun-darkened",
+    "clothes": "her green quilted gambeson with the collar and laces undone, over a linen shirt",
+    "marks": "a pale raised scar along her jaw"
+  },
+  "head": {
+    "x": 0.501,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "party/drakkenne/appearance.md",
+    "sha256": "79df3ba678ea0a98431ca42f6d6bee667afdc98aeec04187282bfc0e4b932879"
+  },
+  "approved": true
+}

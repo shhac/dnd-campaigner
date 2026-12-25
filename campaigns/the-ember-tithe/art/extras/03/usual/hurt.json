@@ -1,0 +1,25 @@
+{
+  "who": "03",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "The grin fallen away, warm eyes shining and fixed on you, brows raised high in the middle, lips parted; big shoulders loose and low, the rope coil slipped down to hang from one hand, other palm open.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "tall, deep-chested, loose-limbed",
+    "hair": "black locks tied up on top, short neat beard",
+    "skin": "very dark brown",
+    "clothes": "billowing turquoise shirt, broad cream sash, wide cream canvas trousers",
+    "carrying": "a thick coil of rope over one shoulder",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.557,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

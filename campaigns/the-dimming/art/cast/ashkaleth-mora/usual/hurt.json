@@ -2,7 +2,7 @@
   "who": "ashkaleth-mora",
   "look": "usual",
   "mood": "hurt",
-  "stance": "Breath caught: eyes pinched shut, wrinkles bunched, lips pulled in between her teeth; one hand grips the other wrist through the wide sleeve and she sways slightly to one side.",
+  "stance": "No tears: she holds perfectly upright and looks directly at you, the composure gone from her face, thin brows drawn up in the middle, silver eyes wide and naked, lips just apart; arms straight down, long fingers loose.",
   "shows": {
     "kind": "Vel'ashi woman",
     "age": "elderly",
@@ -14,12 +14,12 @@
     "marks": ""
   },
   "head": {
-    "x": 0.506,
-    "top": 0.035
+    "x": 0.503,
+    "top": 0.032
   },
   "made": {
     "by": "gpt-6.3-astra",
-    "on": "2026-12-23",
+    "on": "2026-12-25",
     "from": "cast/ashkaleth-mora.md",
     "sha256": "60288c033425ddc874569a3e5090c8071f9cf3cdc35f1fe0ee2cde0a8125631f"
   },

@@ -1,0 +1,25 @@
+{
+  "who": "11",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Weathered face gone bare, blue eyes glassy and fixed on you, grey brows hitched up, mouth open on the missing tooth; thumbs out of her belt, long arms hanging straight, hands half open.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "spare, tough, long-armed",
+    "hair": "silver-grey, two long loose plaits",
+    "skin": "fair, tanned brick-brown, lined",
+    "clothes": "long sleeveless overcoat in broad black-and-white stripes, wide flat black hat",
+    "carrying": "a coiled driving whip and a small brass bell",
+    "marks": "a missing top tooth"
+  },
+  "head": {
+    "x": 0.506,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

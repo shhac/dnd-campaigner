@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Head tilted up and quite still, narrow eyes opened wider than usual and glistening on you, brows lifted, mouth slack under the thin moustache; arms uncrossed and hanging, hands turned out by his bowed legs.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "short, solid, bow-legged",
+    "hair": "single black braid, thin black moustache with long ends",
+    "skin": "ruddy golden tan",
+    "clothes": "fringed golden buckskin coat with bone toggles, big round cream fur hat",
+    "carrying": "hare pelts over one shoulder and a coil of snares",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.469,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

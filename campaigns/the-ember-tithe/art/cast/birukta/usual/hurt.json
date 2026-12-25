@@ -1,0 +1,27 @@
+{
+  "who": "birukta",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Tiny face tilted up to yours, ancient eyes brimming, white brows pinched high, mouth sunken and quivering open; the staff held upright a little out to one side in one hand, the other hanging small and open.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late eighties",
+    "build": "tiny, bent",
+    "hair": "pure white, dozens of long thin plaits to the waist",
+    "skin": "deep brown, finely creased",
+    "clothes": "floor-length wrapped mantle of black undyed wool, wide carved wooden collar",
+    "carrying": "a pale twisted staff no taller than she is",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.427,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/birukta.md",
+    "sha256": "00302eacd992c4aebc232d271153152568602338dab3d3534b914f56f0e63db8"
+  },
+  "approved": true
+}

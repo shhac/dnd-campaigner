@@ -1,0 +1,27 @@
+{
+  "who": "verdakho",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Looking up off the page straight at you, brows drawn up in the middle, eyes wet, lips parted with nothing to enter; the ledger sunk open against his thigh in one hand, the pencil held loosely in the other.",
+  "shows": {
+    "kind": "human man",
+    "age": "mid-twenties",
+    "build": "average, lean",
+    "hair": "dark brown-black, untidy, over the ears",
+    "skin": "light",
+    "clothes": "high-collared teal-blue clerk's coat, grey waistcoat, black sleeve-guards; a brown patch on one shoulder",
+    "carrying": "an open ledger and charcoal pencil; a pouch and a sheathed belt knife",
+    "marks": "stubble, a few faint old scratches on one cheek"
+  },
+  "head": {
+    "x": 0.512,
+    "top": 0.029
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "party/verdakho/appearance.md",
+    "sha256": "44853a378091b33f2220f13d72c7970bee1dac5b28fdc51a6c17cf14c7bf127e"
+  },
+  "approved": true
+}

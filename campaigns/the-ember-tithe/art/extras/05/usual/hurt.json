@@ -1,0 +1,25 @@
+{
+  "who": "05",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Round face puckering like a baby's, big tears standing in eyes fixed on you, brows peaked, small goatee trembling under an open mouth; loaf sunk to hip height in one hand, the other fat palm open.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "very stout, short",
+    "hair": "bald crown with a grey fringe, small pointed grey goatee",
+    "skin": "fair, pink, shining",
+    "clothes": "chalk-white double-breasted baker's jacket, tall soft white cap, checked trousers",
+    "carrying": "a round loaf wrapped in a cloth",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.502,
+    "top": 0.031
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

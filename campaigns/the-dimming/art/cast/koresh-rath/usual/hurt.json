@@ -1,0 +1,27 @@
+{
+  "who": "koresh-rath",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Meeting your gaze without blinking, hairless brow ridge raised in the middle, grey-violet eyes shining, patient mouth fallen open a little; the staff held upright and slack at arm's length low by his side, other hand hanging open.",
+  "shows": {
+    "kind": "Vel'ashi man",
+    "age": "middle-aged",
+    "build": "lean, short",
+    "hair": "none",
+    "skin": "muted grey-violet",
+    "clothes": "a long umber tabard-coat edged in deep amber",
+    "carrying": "a weighted staff",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.507,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/koresh-rath.md",
+    "sha256": "afc372144e43cf88443bac2daddd20075f1a65d920fb17049db4679211546f94"
+  },
+  "approved": true
+}

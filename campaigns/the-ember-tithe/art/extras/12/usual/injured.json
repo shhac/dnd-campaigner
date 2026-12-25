@@ -2,7 +2,7 @@
   "who": "12",
   "look": "usual",
   "mood": "injured",
-  "stance": "Sunk down over the stick, eyes shut, mouth trembling open, one hand kneading her swollen knuckles.",
+  "stance": "One eye squeezed shut and teeth gritted, bent sideways over her stick; one hand pressed to the small of her back, the other gripping the stick hard, her cloth bag swinging from that wrist.",
   "shows": {
     "kind": "human woman",
     "age": "old",
@@ -14,12 +14,12 @@
     "marks": "none"
   },
   "head": {
-    "x": 0.585,
-    "top": 0.059
+    "x": 0.558,
+    "top": 0.08
   },
   "made": {
     "by": "gpt-6.3-astra",
-    "on": "2026-12-23"
+    "on": "2026-12-25"
   },
   "approved": true
 }

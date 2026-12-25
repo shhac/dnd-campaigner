@@ -1,0 +1,27 @@
+{
+  "who": "ayantu",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "No tears: she looks deep into you, old eyes glistening, brows just drawn up, the lines round her parted mouth all fallen; both raised hands have sunk to her sides, palms turned forward and empty.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late fifties",
+    "build": "compact, sturdy",
+    "hair": "silver-white, tight coils bound with knotted cloth strips",
+    "skin": "deep brown, weathered",
+    "clothes": "tiered cape of woven grass and bark over leaf-green handwoven cloth, plaited cord belt",
+    "carrying": "nothing",
+    "marks": "faint pale branching lines on the back of one hand; carved wooden collar and bracelets"
+  },
+  "head": {
+    "x": 0.497,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/ayantu.md",
+    "sha256": "4eb82cc002cdf7c8ffd72ccc4f9df132453e9f4c3e493735774a623e19f679fd"
+  },
+  "approved": true
+}

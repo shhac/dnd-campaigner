@@ -1,0 +1,27 @@
+{
+  "who": "currodze",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "A hard woman gone quiet: eyes steady on you with the fight out of them, grey brows raised in the middle, mouth slightly open; shoulders still square, ladle hanging bowl-down by her knee, other hand loose off her hip.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late forties",
+    "build": "big, broad-shouldered",
+    "hair": "cropped, dark with bold grey streaks",
+    "skin": "brown, sun-darkened, lined",
+    "clothes": "dark green double-breasted army greatcoat with brass buttons, floury off-white canvas apron",
+    "carrying": "an iron ladle; storeroom keys and tally sticks on her belt",
+    "marks": "a long old scar on her left forearm"
+  },
+  "head": {
+    "x": 0.521,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/currodze.md",
+    "sha256": "836392aeb8c420c26915cf0b72157926e1ca751d857282728a7faa307025676a"
+  },
+  "approved": true
+}

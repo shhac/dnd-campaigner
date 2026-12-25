@@ -1,0 +1,27 @@
+{
+  "who": "magistrate-chen-okonkwo",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "No tears, only the guard gone: natural eye wide and softened on you, its brow lifted, lips parted and jaw unset; she stands planted, arms straight down, folded gloves dangling from one hand, the other empty.",
+  "shows": {
+    "kind": "human woman, cybernetic",
+    "age": "mid-fifties",
+    "build": "compact, sturdy",
+    "hair": "grey, close-cropped",
+    "skin": "dark brown",
+    "clothes": "a belted black uniform tunic with a plain brass badge",
+    "carrying": "folded black gloves, a holstered sidearm",
+    "marks": "a chrome left eye, circuitry lines on jaw and temple"
+  },
+  "head": {
+    "x": 0.502,
+    "top": 0.025
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/magistrate-chen-okonkwo.md",
+    "sha256": "a0a401eaf565f8f2ad758f554a3e87dd344ff57bfc5dd79641288c05848b156f"
+  },
+  "approved": true
+}

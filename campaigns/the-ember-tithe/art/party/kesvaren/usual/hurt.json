@@ -1,0 +1,27 @@
+{
+  "who": "kesvaren",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Bolt upright from habit, looking directly at you with wet eyes, brows raised at the centre, mouth open on a point he will never make; the raised finger gone, both arms straight down, fingers uncurled.",
+  "shows": {
+    "kind": "human man",
+    "age": "late twenties",
+    "build": "tall, lean, upright",
+    "hair": "dark brown, long, tied back",
+    "skin": "light",
+    "clothes": "long violet velvet court coat with silver embroidery, silver-grey brocade waistcoat, pale cravat; canvas patches at the elbows",
+    "carrying": "a sheathed ceremonial dagger",
+    "marks": "clean-shaven, a plain silver ring"
+  },
+  "head": {
+    "x": 0.499,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "party/kesvaren/appearance.md",
+    "sha256": "9aa5296595604fa288b05cfeca6ec7f915a7cd74a89c30a791389e5cde49e987"
+  },
+  "approved": true
+}

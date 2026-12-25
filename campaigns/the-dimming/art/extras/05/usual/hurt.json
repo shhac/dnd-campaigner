@@ -1,0 +1,25 @@
+{
+  "who": "05",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Square chin wobbling, young eyes flooded and fixed on you, heavy brows shoved up in the middle, mouth open like a scolded boy's; standing rigidly to attention, baton hanging straight down one side, other hand loose.",
+  "shows": {
+    "kind": "Vel'ashi man",
+    "age": "young",
+    "build": "stocky, short",
+    "hair": "white-blond, shaved sides, tied in a stub on top",
+    "skin": "mid-blue with faint darker bands",
+    "clothes": "a boxy caramel-tan quilted jacket edged in deep amber",
+    "carrying": "a short wooden baton, a small lamp at his belt",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.505,
+    "top": 0.03
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "All the sales patter gone: gold eyes swimming above slack cheeks, brows arched pitifully up, painted lips parted; bell sleeves drooping straight down, the little balance hanging from one hand beside her hip, the other palm open.",
+  "shows": {
+    "kind": "Vel'ashi woman",
+    "age": "middle-aged",
+    "build": "plump, wide-hipped, short",
+    "hair": "coppery violet, in two coils over her ears",
+    "skin": "warm mauve",
+    "clothes": "a wide raspberry-pink robe with huge bell sleeves, wooden beads",
+    "carrying": "a small brass hand-balance",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.501,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

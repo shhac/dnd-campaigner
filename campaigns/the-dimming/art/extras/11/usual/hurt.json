@@ -1,0 +1,25 @@
+{
+  "who": "11",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Blue eyes brimming over pink lids, wild eyebrows tilted up like wings, beard parted round an open mouth, gazing at you; cane planted low in one hand, both books slipped down to hang at his side in the other.",
+  "shows": {
+    "kind": "human man",
+    "age": "old",
+    "build": "thin, stooping, long-legged",
+    "hair": "white ring round a bare crown, full square white beard, wild eyebrows",
+    "skin": "fair, pink, age-spotted",
+    "clothes": "a knee-length charcoal knitted coat with a shawl collar, cream waistcoat and neckcloth",
+    "carrying": "a cane and two thick books",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.339,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

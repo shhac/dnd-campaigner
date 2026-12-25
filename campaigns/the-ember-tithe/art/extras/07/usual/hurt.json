@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "All bounce gone, eyes enormous and brimming on you, pale brows crumpled up, freckled lip jutting and unsteady; standing with feet together, brush hanging from one hand at her side, the other limp and open.",
+  "shows": {
+    "kind": "human woman",
+    "age": "young",
+    "build": "small, sturdy, quick",
+    "hair": "straight straw-blonde ponytail",
+    "skin": "light tan, freckled",
+    "clothes": "short raspberry-pink felt jacket with black frogging, charcoal riding breeches, tall boots",
+    "carrying": "a bridle over one shoulder and a grooming brush",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.578,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

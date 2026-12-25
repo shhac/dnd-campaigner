@@ -1,0 +1,25 @@
+{
+  "who": "10",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "A strong face caught open: black eyes glistening and held on you, arched brows drawn up together, full lips unsteady; she stands tall but slack, helmet hanging by its rim from one hand, the other fallen from her belt.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "tall, heavy-boned, powerful",
+    "hair": "thick black with a white streak at one temple, in a long plait over one shoulder",
+    "skin": "warm nut-brown",
+    "clothes": "a long flared cornflower-blue padded coat with dark buckles and shoulder guards",
+    "carrying": "a dark helmet, a truncheon at her belt",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.449,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

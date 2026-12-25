@@ -1,0 +1,27 @@
+{
+  "who": "dr-yuki-okonkwo",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Looking right at you for once, dark eyes filling, brows crumpled upward, lips parted on an apology she can't finish; standing very still, the notepad sunk against her thigh in one hand, the stylus loose in the other.",
+  "shows": {
+    "kind": "human woman, cybernetic",
+    "age": "34",
+    "build": "slender",
+    "hair": "black, close-cropped",
+    "skin": "warm brown",
+    "clothes": "a loose powder-blue laboratory smock over charcoal",
+    "carrying": "a notepad and stylus",
+    "marks": "a data port behind the left ear, thin circuitry on the forearms"
+  },
+  "head": {
+    "x": 0.504,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/dr-yuki-okonkwo.md",
+    "sha256": "ab9bf0a1898f46f8f587e8119604b727a3271a6f85ba3b2c0228a49039d48f29"
+  },
+  "approved": true
+}

@@ -2,7 +2,7 @@
   "who": "morvethri",
   "look": "usual",
   "mood": "hurt",
-  "stance": "Sharp intake: eyes shut, whole round face bunched, lips pulled wide; one hand wrapped in the cloth and held tight against her bosom, cup hand braced on her hip, bent over.",
+  "stance": "Round face fallen, amber cheeks slack, eyes swimming and fixed on you, brows hitched up, mouth trembling open; the cup lowered beside her hip in one hand, the drying cloth trailing from the other, its job forgotten.",
   "shows": {
     "kind": "Vel'ashi woman",
     "age": "late middle age",
@@ -14,12 +14,12 @@
     "marks": ""
   },
   "head": {
-    "x": 0.46,
-    "top": 0.036
+    "x": 0.484,
+    "top": 0.029
   },
   "made": {
     "by": "gpt-6.3-astra",
-    "on": "2026-12-23",
+    "on": "2026-12-25",
     "from": "cast/morvethri.md",
     "sha256": "b3dd988fff2507f9dc1659907655a57957e6462e8967da49626d30a80e2ef1c0"
   },

@@ -1,0 +1,27 @@
+{
+  "who": "nakhevari",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "An officer with his guard gone: eyes resting on yours, unguarded and wet at the rims, brows lifted beneath the ash band, lips parted in the beard; arms unfolded and hanging straight, scarred hands open.",
+  "shows": {
+    "kind": "human man",
+    "age": "early forties",
+    "build": "tall, lean, angular",
+    "hair": "short, dark, grey at the temples; trimmed greying beard",
+    "skin": "olive, sun-weathered",
+    "clothes": "pale ash-grey military coat with diagonal buckles, charcoal mantle and sash, steel collar plate",
+    "carrying": "a sheathed short sword, a crossbow on his back, black gloves in his belt",
+    "marks": "a band of ash across his forehead; old scars on his knuckles and cheek"
+  },
+  "head": {
+    "x": 0.514,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/nakhevari.md",
+    "sha256": "bb05e33e58b4cb0f11367a5e5d13651c6a5c595ef8784207d19242bbf03688d4"
+  },
+  "approved": true
+}

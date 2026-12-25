@@ -1,0 +1,25 @@
+{
+  "who": "08",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "No tears: she goes blank and still, dark eyes fixed on you, inner brows just lifted, lips loosely parted, the cockiness gone; spanner off her shoulder, hanging by her leg, steel hand open and motionless at her side.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "small, wiry, strong-armed",
+    "hair": "glossy black bob, one side shaved",
+    "skin": "light golden",
+    "clothes": "a cropped turquoise work jacket with a big collar, black vest, very wide charcoal trousers",
+    "carrying": "a big spanner",
+    "marks": "a jointed steel left hand"
+  },
+  "head": {
+    "x": 0.542,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

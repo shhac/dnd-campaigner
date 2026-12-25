@@ -1,0 +1,27 @@
+{
+  "who": "ossara",
+  "look": "night",
+  "for": "for sleeping",
+  "mood": "hurt",
+  "stance": "Caught without an answer, eyes brimming and fixed on you, one brow lifted and then both, painted confidence gone from her parted lips; arms fallen straight, coat slipping further, the empty weighing hand open beside her skirt.",
+  "shows": {
+    "kind": "human woman",
+    "age": "mid-twenties",
+    "build": "slender, upright",
+    "hair": "her dark hair up in a burgundy silk scarf tied like a turban",
+    "skin": "light, freckled",
+    "clothes": "a ruffled nightgown she pieced together from ruined burgundy silk and plain ivory cotton",
+    "marks": "gold hoop earrings"
+  },
+  "head": {
+    "x": 0.515,
+    "top": 0.03
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "party/ossara/appearance.md",
+    "sha256": "635cb5472da26fef4a95895f70e57224c57c788aaf0bf592f406c6907ae390f8"
+  },
+  "approved": true
+}

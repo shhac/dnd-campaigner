@@ -1,0 +1,27 @@
+{
+  "who": "drakkenne",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "No tears and no guard: eyes wide on you, inner brows lifted, hard mouth gone slack; sword sunk to her side still in hand, point down, the shield hanging low on the other arm, leaving her wide open.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late twenties",
+    "build": "compact, athletic, strong",
+    "hair": "dark, cropped short and tousled",
+    "skin": "brown, sun-darkened",
+    "clothes": "green quilted army coat under a brown leather cuirass, buckled shoulder pieces and bracers",
+    "carrying": "a battered shortsword and a cracked, mended shield",
+    "marks": "a pale raised scar along her jaw"
+  },
+  "head": {
+    "x": 0.48,
+    "top": 0.029
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "party/drakkenne/appearance.md",
+    "sha256": "79df3ba678ea0a98431ca42f6d6bee667afdc98aeec04187282bfc0e4b932879"
+  },
+  "approved": true
+}
