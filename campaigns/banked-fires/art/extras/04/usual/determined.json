@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "determined",
+  "stance": "Rolling a sleeve higher, chin down, eyes up and fierce, paddle tucked under one arm.",
+  "shows": {
+    "kind": "human woman",
+    "age": "young",
+    "build": "compact, curvy",
+    "hair": "a cloud of dark-brown curls tied up on top",
+    "skin": "golden brown",
+    "clothes": "a hot magenta wrap-over smock, sleeves rolled, over a cream petticoat",
+    "carrying": "a long wooden dye paddle",
+    "marks": "hands and forearms stained pink with dye"
+  },
+  "head": {
+    "x": 0.464,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

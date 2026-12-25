@@ -1,0 +1,25 @@
+{
+  "who": "05",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Jumping, both arms out, cap in the air just above his hair and still held by its strap, hazel eyes like saucers.",
+  "shows": {
+    "kind": "human man",
+    "age": "child",
+    "build": "small, sturdy",
+    "hair": "glossy black, a straight fringe",
+    "skin": "light brown",
+    "clothes": "a deep teal jacket with two rows of brass buttons, a pillbox cap",
+    "carrying": "a canvas satchel and an envelope",
+    "marks": "a missing front tooth"
+  },
+  "head": {
+    "x": 0.486,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

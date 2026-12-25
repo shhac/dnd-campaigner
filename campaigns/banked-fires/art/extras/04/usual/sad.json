@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Sitting-down shoulders, cheek laid on her hands on top of the paddle, eyes down and wet.",
+  "shows": {
+    "kind": "human woman",
+    "age": "young",
+    "build": "compact, curvy",
+    "hair": "a cloud of dark-brown curls tied up on top",
+    "skin": "golden brown",
+    "clothes": "a hot magenta wrap-over smock, sleeves rolled, over a cream petticoat",
+    "carrying": "a long wooden dye paddle",
+    "marks": "hands and forearms stained pink with dye"
+  },
+  "head": {
+    "x": 0.42,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

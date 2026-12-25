@@ -1,0 +1,25 @@
+{
+  "who": "08",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Bent over sideways with eyes shut tight and teeth bared, cap tilted, one hand gripping her side, the other clutching the towel.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "tall, softly rounded",
+    "hair": "smooth black, in a low chignon",
+    "skin": "pale gold",
+    "clothes": "a crisp white pinafore with shoulder frills over a powder-blue dress, a neat starched white cap",
+    "carrying": "a small brown bottle and a towel",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.313,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

@@ -1,0 +1,25 @@
+{
+  "who": "11",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Winding the end of the tape round and round one finger, brows tilted up, peeping sideways.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "short, trim, dapper",
+    "hair": "short black finger waves, a neat moustache",
+    "skin": "warm brown",
+    "clothes": "a fitted violet velvet waistcoat, striped sleeves with garters, a lemon bow tie",
+    "carrying": "tailoring shears, a tape round his neck, a pincushion on his wrist",
+    "marks": "a cleft chin"
+  },
+  "head": {
+    "x": 0.548,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

@@ -1,0 +1,25 @@
+{
+  "who": "03",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Hopping bent on one leg, face screwed up, one hand clutching his raised shin, the other clinging to the upright pole.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "very tall, thin as a rail",
+    "hair": "copper-orange, sticking up in a tuft",
+    "skin": "very fair, freckled",
+    "clothes": "a canary-yellow waxed cape with a hood, a striped muffler",
+    "carrying": "a long lamplighter's pole",
+    "marks": "jug ears"
+  },
+  "head": {
+    "x": 0.72,
+    "top": 0.045
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

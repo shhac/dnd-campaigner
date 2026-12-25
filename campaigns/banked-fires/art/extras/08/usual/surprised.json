@@ -1,0 +1,25 @@
+{
+  "who": "08",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Dark eyes wide, lips an O, towel sliding from her arm, one hand spread in the air.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "tall, softly rounded",
+    "hair": "smooth black, in a low chignon",
+    "skin": "pale gold",
+    "clothes": "a crisp white pinafore with shoulder frills over a powder-blue dress, a neat starched white cap",
+    "carrying": "a small brown bottle and a towel",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.523,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

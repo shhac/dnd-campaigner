@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Pulling one curl straight between pink fingers, eyes flicking aside, teeth in her lip, paddle against her shoulder.",
+  "shows": {
+    "kind": "human woman",
+    "age": "young",
+    "build": "compact, curvy",
+    "hair": "a cloud of dark-brown curls tied up on top",
+    "skin": "golden brown",
+    "clothes": "a hot magenta wrap-over smock, sleeves rolled, over a cream petticoat",
+    "carrying": "a long wooden dye paddle",
+    "marks": "hands and forearms stained pink with dye"
+  },
+  "head": {
+    "x": 0.461,
+    "top": 0.031
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

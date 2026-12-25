@@ -1,0 +1,25 @@
+{
+  "who": "01",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Rocked back, pale brows shot up under the cap, mouth a round hole beneath the moustache, both palms out.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "thick-necked, broad, solid",
+    "hair": "straw-blond, a big walrus moustache",
+    "skin": "fair, wind-reddened",
+    "clothes": "an ash-grey caped greatcoat with a brass dial badge, and a peaked cap",
+    "carrying": "a wooden truncheon, mittens on a cord",
+    "marks": "a broken nose"
+  },
+  "head": {
+    "x": 0.397,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

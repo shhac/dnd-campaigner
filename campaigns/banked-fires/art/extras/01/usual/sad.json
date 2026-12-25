@@ -1,0 +1,25 @@
+{
+  "who": "01",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "Cap held in both hands at his belt, blond head bowed, moustache drooping, eyes on the floor.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "thick-necked, broad, solid",
+    "hair": "straw-blond, a big walrus moustache",
+    "skin": "fair, wind-reddened",
+    "clothes": "an ash-grey caped greatcoat with a brass dial badge, and a peaked cap",
+    "carrying": "a wooden truncheon, mittens on a cord",
+    "marks": "a broken nose"
+  },
+  "head": {
+    "x": 0.487,
+    "top": 0.068
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

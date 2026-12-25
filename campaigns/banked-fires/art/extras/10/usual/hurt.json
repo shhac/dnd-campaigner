@@ -1,0 +1,25 @@
+{
+  "who": "10",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "A huge man made small: grey eyes round and wet on you, bald brow creased up, lips apart; one arm hanging with its hand open, the other hand resting round the shaft of his shovel, which stands upright beside him.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "huge, hugely muscled",
+    "hair": "shaven",
+    "skin": "pale pink, smeared with coal",
+    "clothes": "a sleeveless cream undershirt, a long russet leather apron, smoked goggles on his forehead",
+    "carrying": "a broad coal shovel",
+    "marks": "a cauliflower ear"
+  },
+  "head": {
+    "x": 0.524,
+    "top": 0.029
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

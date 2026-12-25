@@ -1,0 +1,25 @@
+{
+  "who": "02",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "A slow, deep, closed-mouth smile, one brow up, chin dropped, lantern hanging easy at her side.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "lean, long-boned, upright",
+    "hair": "black threaded with silver, in a low knot",
+    "skin": "deep brown",
+    "clothes": "an open ash-grey greatcoat with a brass dial badge, a rust-red waistcoat and scarf",
+    "carrying": "a round tin lantern",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.497,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

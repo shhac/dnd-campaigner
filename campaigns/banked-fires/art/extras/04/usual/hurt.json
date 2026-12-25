@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "The grin gone, black eyes huge and glassy straight at you, brows up, mouth trembling open; both pink arms hanging with palms turned out, the paddle leaning on her shoulder.",
+  "shows": {
+    "kind": "human woman",
+    "age": "young",
+    "build": "compact, curvy",
+    "hair": "a cloud of dark-brown curls tied up on top",
+    "skin": "golden brown",
+    "clothes": "a hot magenta wrap-over smock, sleeves rolled, over a cream petticoat",
+    "carrying": "a long wooden dye paddle",
+    "marks": "hands and forearms stained pink with dye"
+  },
+  "head": {
+    "x": 0.485,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

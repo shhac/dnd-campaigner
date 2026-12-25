@@ -1,0 +1,25 @@
+{
+  "who": "10",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Roaring with eyes shut, bent double over one side, one hand clamped round the opposite upper arm, shovel held against him in the crook of that elbow.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "huge, hugely muscled",
+    "hair": "shaven",
+    "skin": "pale pink, smeared with coal",
+    "clothes": "a sleeveless cream undershirt, a long russet leather apron, smoked goggles on his forehead",
+    "carrying": "a broad coal shovel",
+    "marks": "a cauliflower ear"
+  },
+  "head": {
+    "x": 0.64,
+    "top": 0.041
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

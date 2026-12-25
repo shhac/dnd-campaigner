@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Head thrown back in a shout of laughter, dimples deep, one pink hand slapping the paddle's handle.",
+  "shows": {
+    "kind": "human woman",
+    "age": "young",
+    "build": "compact, curvy",
+    "hair": "a cloud of dark-brown curls tied up on top",
+    "skin": "golden brown",
+    "clothes": "a hot magenta wrap-over smock, sleeves rolled, over a cream petticoat",
+    "carrying": "a long wooden dye paddle",
+    "marks": "hands and forearms stained pink with dye"
+  },
+  "head": {
+    "x": 0.475,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

@@ -1,0 +1,25 @@
+{
+  "who": "09",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Ear trumpet held to her ear with one hand, leaning in to hear, brows bunched, mouth pinched; the closed fan gripped in her other hand against her skirt.",
+  "shows": {
+    "kind": "human woman",
+    "age": "old",
+    "build": "tiny, bird-boned, bolt upright",
+    "hair": "a towering pile of silver-white curls",
+    "skin": "papery fair, powdered, rouged",
+    "clothes": "a grand black silk mourning gown with huge puffed sleeves, ropes of jet beads",
+    "carrying": "a brass ear trumpet and a black feather fan",
+    "marks": "a sharp hooked nose"
+  },
+  "head": {
+    "x": 0.45,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

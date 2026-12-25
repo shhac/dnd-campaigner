@@ -1,0 +1,25 @@
+{
+  "who": "05",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Satchel hugged with both arms, looking up from under his fringe, mouth squeezed small.",
+  "shows": {
+    "kind": "human man",
+    "age": "child",
+    "build": "small, sturdy",
+    "hair": "glossy black, a straight fringe",
+    "skin": "light brown",
+    "clothes": "a deep teal jacket with two rows of brass buttons, a pillbox cap",
+    "carrying": "a canvas satchel and an envelope",
+    "marks": "a missing front tooth"
+  },
+  "head": {
+    "x": 0.512,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

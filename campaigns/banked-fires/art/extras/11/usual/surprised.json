@@ -1,0 +1,25 @@
+{
+  "who": "11",
+  "look": "usual",
+  "mood": "surprised",
+  "stance": "Hands sprung open at shoulder height, shears dangling from one thumb by its loop, moustache arched over an open mouth.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "short, trim, dapper",
+    "hair": "short black finger waves, a neat moustache",
+    "skin": "warm brown",
+    "clothes": "a fitted violet velvet waistcoat, striped sleeves with garters, a lemon bow tie",
+    "carrying": "tailoring shears, a tape round his neck, a pincushion on his wrist",
+    "marks": "a cleft chin"
+  },
+  "head": {
+    "x": 0.513,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

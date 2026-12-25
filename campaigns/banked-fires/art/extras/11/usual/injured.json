@@ -1,0 +1,25 @@
+{
+  "who": "11",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Eyes watering and squeezed shut, teeth clenched, one pricked finger held up straight and gripped at the base by his other hand, the shears tucked under his arm.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "short, trim, dapper",
+    "hair": "short black finger waves, a neat moustache",
+    "skin": "warm brown",
+    "clothes": "a fitted violet velvet waistcoat, striped sleeves with garters, a lemon bow tie",
+    "carrying": "tailoring shears, a tape round his neck, a pincushion on his wrist",
+    "marks": "a cleft chin"
+  },
+  "head": {
+    "x": 0.495,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

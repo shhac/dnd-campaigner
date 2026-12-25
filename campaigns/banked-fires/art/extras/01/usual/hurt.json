@@ -1,0 +1,25 @@
+{
+  "who": "01",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Big arms hanging loose, mittens dangling, blue eyes round and wet on you like a scolded dog's, brows up in the middle, lips parted under the moustache.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "thick-necked, broad, solid",
+    "hair": "straw-blond, a big walrus moustache",
+    "skin": "fair, wind-reddened",
+    "clothes": "an ash-grey caped greatcoat with a brass dial badge, and a peaked cap",
+    "carrying": "a wooden truncheon, mittens on a cord",
+    "marks": "a broken nose"
+  },
+  "head": {
+    "x": 0.471,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

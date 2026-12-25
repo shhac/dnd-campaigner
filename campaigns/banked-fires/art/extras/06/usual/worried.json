@@ -1,0 +1,25 @@
+{
+  "who": "06",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Both hands on the rim of the basket, brows pinched up, looking over her shoulder, mouth tucked in.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "short, very stout",
+    "hair": "black with one broad white streak, in a fat bun",
+    "skin": "olive, red-cheeked",
+    "clothes": "a tangerine-orange crossed shawl, a striped skirt, a hat with wooden cherries",
+    "carrying": "a basket of baked potatoes on a strap",
+    "marks": "a mole on one cheek"
+  },
+  "head": {
+    "x": 0.514,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

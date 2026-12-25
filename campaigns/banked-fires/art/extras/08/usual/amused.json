@@ -1,0 +1,25 @@
+{
+  "who": "08",
+  "look": "usual",
+  "mood": "amused",
+  "stance": "Laughing behind the back of one wrist, dark eyes curved and shining, bottle held safely low.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "tall, softly rounded",
+    "hair": "smooth black, in a low chignon",
+    "skin": "pale gold",
+    "clothes": "a crisp white pinafore with shoulder frills over a powder-blue dress, a neat starched white cap",
+    "carrying": "a small brown bottle and a towel",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.515,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "worried",
+  "stance": "Squinting up at the sky, cap pushed back, rubbing his beard with a knuckle.",
+  "shows": {
+    "kind": "human man",
+    "age": "old",
+    "build": "big-boned, bow-backed, strong",
+    "hair": "bald, with a short snow-white beard",
+    "skin": "very dark brown, deeply creased",
+    "clothes": "a burgundy pea-jacket over a cream roll-neck jersey, a flat black bargeman's cap",
+    "carrying": "a coil of rope and a clay pipe",
+    "marks": "a gold ring in one ear"
+  },
+  "head": {
+    "x": 0.464,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}
