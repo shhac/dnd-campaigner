@@ -1,0 +1,27 @@
+{
+  "who": "vieno-kettunen",
+  "look": "camp",
+  "for": "for a night in the tent",
+  "mood": "injured",
+  "stance": "Eyes shut tight, teeth showing in a wince, face turned into her shoulder; curled small around the notebook, her bare hand pressed to her ribs with the pencil still in it.",
+  "shows": {
+    "kind": "forest gnome woman",
+    "age": "mid-twenties",
+    "build": "very small, slight",
+    "hair": "curly copper-brown, to the jaw, under a cap",
+    "skin": "light tan, freckled",
+    "clothes": "a quilted lilac sleeping sack with sleeves cut in it, belted, and her cream cap",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.199,
+    "top": 0.206
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/vieno-kettunen/appearance.md",
+    "sha256": "d9a2571acc752f6fe9872edb7a23ae134638c0c6fe103f11ca04547c3daaf1ec"
+  },
+  "approved": true
+}

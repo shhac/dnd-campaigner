@@ -14,7 +14,8 @@ let wanted, playing
 // What each mood adds, as [tension, sorrow, warmth].
 const feels = {
   angry: [1, 0, 0],
-  hurt: [1, .5, 0],
+  hurt: [.35, .9, 0],
+  injured: [1, .5, 0],
   worried: [.65, .2, 0],
   determined: [.5, 0, .1],
   surprised: [.55, 0, .1],
@@ -30,7 +31,7 @@ export function feeling(lines, dark = false) {
   for (const l of lines.slice(-30).reverse()) {
     if (l.kind === 'beat' || l.kind === 'session' || weight > 4) break
     if (!['speech', 'action', 'attempt', 'hurt', 'dying'].includes(l.kind)) continue
-    const adds = l.kind === 'hurt' || l.kind === 'dying' ? feels[l.good ? 'amused' : 'hurt'] : feels[l.mood] || [0, 0, 0]
+    const adds = l.kind === 'hurt' || l.kind === 'dying' ? feels[l.good ? 'amused' : 'injured'] : feels[l.mood] || [0, 0, 0]
     for (const i of sum.keys()) sum[i] += adds[i] * share
     weight += share
     share *= .82

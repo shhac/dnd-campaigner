@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Yelping, cheeks bunched up to his eyes, shaking the fingers of one hand in the air, pot hugged under the other arm.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "stout, big-bellied, thick-armed",
+    "hair": "bald, with a big curled greying moustache",
+    "skin": "very dark, ebony",
+    "clothes": "a roomy tomato-red shirt, cream half-apron and neck kerchief",
+    "carrying": "an iron pot and a wooden spoon",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.421,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -107,7 +107,7 @@ func hiddenFlag() seat.Field {
 }
 
 func moodField() seat.Field {
-	return seat.Maybe(seat.OneOf("mood", "What your face shows as you do it, to anyone who can see you. Leave out if it shows nothing much.", art.Moods...))
+	return seat.Maybe(seat.OneOf("mood", "What your face shows as you do it, to anyone who can see you. Being hurt is by what somebody said or did, and being injured is in the body. Leave out if it shows nothing much.", art.Moods...))
 }
 
 func (t *Table) sayTool(id string) seat.Tool {

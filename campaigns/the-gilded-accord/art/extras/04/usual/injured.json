@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Tongs tucked under his arm, shaking burnt fingers beside his face, eyes squeezed shut, teeth clenched, one foot stamping.",
+  "shows": {
+    "kind": "tiefling man",
+    "age": "grown",
+    "build": "stout, round-shouldered",
+    "hair": "black stubby topknot, goatee",
+    "skin": "brick red",
+    "clothes": "loose turquoise short-sleeved shirt, short white cook's apron, white browband",
+    "carrying": "a small iron pan of fritters and wooden tongs",
+    "marks": "thick dark horns curled like a ram's"
+  },
+  "head": {
+    "x": 0.495,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

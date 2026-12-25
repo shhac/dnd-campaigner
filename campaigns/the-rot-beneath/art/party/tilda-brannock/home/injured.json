@@ -1,0 +1,27 @@
+{
+  "who": "tilda-brannock",
+  "look": "home",
+  "for": "for a day off",
+  "mood": "injured",
+  "stance": "Face twisted, one eye closed, breath hissing between clenched teeth; hunched over behind the shield, right hand clutching her left shoulder, refusing to bend at the knee.",
+  "shows": {
+    "kind": "human woman",
+    "age": "mid-twenties",
+    "build": "sturdy and broad-shouldered",
+    "hair": "straw-blonde braid pinned round her head",
+    "skin": "fair and freckled",
+    "clothes": "an ochre wool pullover, rolled at the sleeves, and sturdy brown trousers",
+    "marks": "the middle of her shield is scraped to bare metal"
+  },
+  "head": {
+    "x": 0.512,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/tilda-brannock/appearance.md",
+    "sha256": "ce4a0585a941d5dc9c5380efa1191f3a4883e73430d627afdf92ce137ad4b845"
+  },
+  "approved": true
+}

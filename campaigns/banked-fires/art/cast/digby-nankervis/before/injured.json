@@ -1,0 +1,27 @@
+{
+  "who": "digby-nankervis",
+  "look": "before",
+  "mood": "injured",
+  "stance": "Shivering and wincing, teeth bared, one hand pressed to the small of his back, the other clutching the muffler.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "short, barrel-shaped",
+    "hair": "ginger-grey, whiskers flat on one side",
+    "skin": "pink, veined",
+    "clothes": "a red-striped flannel nightshirt, a long tasselled nightcap and a thick muffler",
+    "carrying": "nothing",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.488,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "cast/digby-nankervis/prologue.md",
+    "sha256": "0847b6ccff6b20045ceb2fd6ce69b7c60a4e8ecb62a72a61195cf9957fe4829c"
+  },
+  "approved": true
+}

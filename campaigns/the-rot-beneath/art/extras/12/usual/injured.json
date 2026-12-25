@@ -1,0 +1,25 @@
+{
+  "who": "12",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Curled over his bundle, face scrunched, one hand clutching his wrist.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "slight, stooped",
+    "hair": "long straight black tail, wispy beard",
+    "skin": "light golden",
+    "clothes": "long pale sand-coloured coat, ink-stained cuffs, brown sash",
+    "carrying": "scrolls, ledgers and a pen",
+    "marks": "ink on his fingers"
+  },
+  "head": {
+    "x": 0.545,
+    "top": 0.055
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -21,6 +21,6 @@ argument-hint: "[campaign] [who or where]"
 
 ## Look at every picture, large
 
-Two arms, both joined to the body, and the right number of fingers. A shield hides the forearm and hand that hold it. Straight things are straight. Nothing floats: a cup is on its saucer and the saucer is in a hand. Then put a person's moods side by side and check that only the face and stance change.
+Two arms, both joined to the body, and the right number of fingers. A shield hides the forearm and hand that hold it. Straight things are straight. Nothing floats: a cup is on its saucer and the saucer is in a hand. Somebody hurt by words touches no part of themselves, so that they never look injured. Then put a person's moods side by side and check that only the face and stance change.
 
 Finish with `go run ./cmd/campaigner check {campaign}` and `go test ./internal/art`, which fails when someone's page has changed since they were drawn. If their looks haven't changed, only the recorded sum needs updating.

@@ -209,5 +209,6 @@ var stances = map[string]string{
 	"sad":        "eyes lowered, mouth soft and turned down, shoulders sunk, hands slack",
 	"surprised":  "eyes wide, brows high, mouth open, drawn back with a hand up",
 	"determined": "level stare, chin up, mouth firm, shoulders squared",
-	"hurt":       "in pain: eyes screwed shut, teeth clenched, bent to one side with a hand pressed to their ribs",
+	"hurt":       "wounded by what somebody has just said or done, not in the body: looking straight at whoever did it, eyes wide and wet, brows drawn up in the middle, lips parted, drawn back a little, arms low and hands open, touching no part of themselves",
+	"injured":    "in pain: eyes screwed shut, teeth clenched, bent to one side with a hand pressed to their ribs",
 }

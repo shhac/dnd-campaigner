@@ -90,7 +90,7 @@ export function world() {
     introduce(l)
     if (l.quiet && l.aimed?.length) known.order = beside(known.order, l.from, l.aimed[0])
     if (deeds.includes(l.kind)) known.moods.set(l.from, l.mood)
-    if (l.kind === 'hurt') known.moods.set(l.from, l.good ? 'neutral' : 'hurt')
+    if (l.kind === 'hurt') known.moods.set(l.from, l.good ? 'neutral' : 'injured')
     if (l.kind === 'beat') known.moods.clear()
   }
   return known
@@ -116,10 +116,13 @@ function drawn(p, from) {
   return later ? { ...p, head: later.head, look: later.look, moods: later.moods } : p
 }
 
+// Not everybody has been drawn both hurt and injured yet.
+const instead = { hurt: 'sad', injured: 'hurt' }
+
 // A mood lasts until somebody says or does something in another.
 export function moodOf(p) {
   const mood = world().moods.get(p.id)
-  return p.moods?.includes(mood) ? mood : 'neutral'
+  return [mood, instead[mood]].find(m => p.moods?.includes(m)) || 'neutral'
 }
 
 // Nobody has a place of their own. People stand as they turned up, and somebody

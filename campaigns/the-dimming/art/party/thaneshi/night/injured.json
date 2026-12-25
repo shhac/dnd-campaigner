@@ -1,0 +1,27 @@
+{
+  "who": "thaneshi",
+  "look": "night",
+  "for": "for bed",
+  "mood": "injured",
+  "stance": "Grimaces with teeth bared and eyes tight shut, head twisted down into one shoulder; curled small around himself, free hand clamped on his thigh, leaning his weight on the upright bow.",
+  "shows": {
+    "kind": "Vel'ashi man",
+    "age": "late middle age",
+    "build": "wiry, short",
+    "hair": "ash-grey, tied back with a cord and a feather",
+    "skin": "blue-grey with brown bark patterning",
+    "clothes": "a hooded russet poncho woven with feathers and bark, and a coil of rope for tying himself to a branch",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.552,
+    "top": 0.075
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/thaneshi/appearance.md",
+    "sha256": "489d82a9aa4a2b793bb6dfaa21c1b9c0fe97173bcd3578663dd5ee9115996f25"
+  },
+  "approved": true
+}

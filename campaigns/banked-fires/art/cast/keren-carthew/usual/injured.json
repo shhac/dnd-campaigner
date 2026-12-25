@@ -1,0 +1,26 @@
+{
+  "who": "keren-carthew",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "in pain: eyes screwed shut, teeth clenched, bent to one side with a hand pressed to their ribs",
+  "shows": {
+    "age": "old",
+    "build": "small and bent",
+    "clothes": "a green wool coat buttoned crooked over a white nightgown, and a black straw hat",
+    "hair": "white, in a thin plait coming down",
+    "kind": "human woman",
+    "marks": "",
+    "skin": "pale, freckled and deeply lined"
+  },
+  "head": {
+    "x": 0.622,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/keren-carthew.md",
+    "sha256": "f599a91c01445f4d1c1b9edc07881d3eee56974421b1ec798f13d291bf0f7c38"
+  },
+  "approved": true
+}

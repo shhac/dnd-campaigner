@@ -1,0 +1,24 @@
+{
+  "who": "1798084879",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "in pain: eyes screwed shut, teeth clenched, bent to one side with a hand pressed to their ribs",
+  "shows": {
+    "age": "middle-aged",
+    "build": "stout and short-legged",
+    "clothes": "a brown overcoat over a striped nightshirt, and a white nightcap",
+    "hair": "grey tufts sticking out from under a nightcap",
+    "kind": "human man",
+    "marks": "",
+    "skin": "ruddy, lined and wind-chapped"
+  },
+  "head": {
+    "x": 0.443,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24"
+  },
+  "approved": true
+}

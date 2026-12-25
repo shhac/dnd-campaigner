@@ -1,0 +1,25 @@
+{
+  "who": "05",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "A strangled grimace held behind closed lips, one gloved hand gripping his knee, bent stiffly.",
+  "shows": {
+    "kind": "human man",
+    "age": "old",
+    "build": "tall, thin, ramrod straight",
+    "hair": "close-cropped white, clean-shaven",
+    "skin": "ebony",
+    "clothes": "black tailcoat with gold buttons, white sash, white gloves",
+    "carrying": "a silver tray",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.543,
+    "top": 0.062
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

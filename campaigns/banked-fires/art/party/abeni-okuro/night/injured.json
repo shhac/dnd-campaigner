@@ -1,0 +1,27 @@
+{
+  "who": "abeni-okuro",
+  "look": "night",
+  "for": "for bed",
+  "mood": "injured",
+  "stance": "Head turned sharply aside, eyes shut tight, teeth showing; one hand clutching her opposite shoulder.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "long-limbed, graceful",
+    "hair": "her long braids loose and swept over one shoulder, gold rings shining",
+    "skin": "deep brown",
+    "clothes": "a floor-length plum silk wrap gown with great gold-embroidered sleeves, tied with a gold sash",
+    "marks": "ink-stained fingertips"
+  },
+  "head": {
+    "x": 0.412,
+    "top": 0.026
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/abeni-okuro/appearance.md",
+    "sha256": "5e5271360c91622fe09631cff60b4cdfe63655815f79dac9cec6e6ccef41ccc3"
+  },
+  "approved": true
+}

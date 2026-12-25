@@ -1,0 +1,27 @@
+{
+  "who": "rivenne",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Hurt and curling up like a hedgehog. Eyes screwed tight, nose wrinkled, teeth clenched, brows crushed. Bent right over to one side, the journal squashed under her arm, one mitten gripping the other hand's fingers against her chest.",
+  "shows": {
+    "kind": "human woman",
+    "age": "about twenty",
+    "build": "slight, hidden in a huge coat",
+    "hair": "dark auburn, messy plaited bun",
+    "skin": "fair, thickly freckled",
+    "clothes": "enormous moss-green felted coat with bulging pockets and patched elbows, grey knitted jumper and fingerless mittens",
+    "carrying": "an open journal and pencil; rolled papers, charcoal and dried mushrooms in her pockets",
+    "marks": "a small plain wooden token on a cord"
+  },
+  "head": {
+    "x": 0.602,
+    "top": 0.041
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/rivenne/appearance.md",
+    "sha256": "9072a869f322f3e6dd32ddb6c954d3adc4792aae224e16aee1d3c860c8a04187"
+  },
+  "approved": true
+}

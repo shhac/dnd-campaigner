@@ -1,0 +1,25 @@
+{
+  "who": "10",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Sagging at the knees, a growl through bared teeth, one eye closed, one hand clamped on the opposite shoulder guard, helmet squeezed to her side.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "tall, heavy-boned, powerful",
+    "hair": "thick black with a white streak at one temple, in a long plait over one shoulder",
+    "skin": "warm nut-brown",
+    "clothes": "a long flared cornflower-blue padded coat with dark buckles and shoulder guards",
+    "carrying": "a dark helmet, a truncheon at her belt",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.53,
+    "top": 0.056
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

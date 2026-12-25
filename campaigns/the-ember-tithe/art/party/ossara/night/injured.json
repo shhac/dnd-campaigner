@@ -1,0 +1,27 @@
+{
+  "who": "ossara",
+  "look": "night",
+  "for": "for sleeping",
+  "mood": "injured",
+  "stance": "Pain, and outrage at it. One eye screwed shut, the other watering, lips peeled back from clenched teeth, brows crushed. Bent forward and sideways, one hand clutching her upper arm through the coat, the other pressed hard to her side below the belt.",
+  "shows": {
+    "kind": "human woman",
+    "age": "mid-twenties",
+    "build": "slender, upright",
+    "hair": "her dark hair up in a burgundy silk scarf tied like a turban",
+    "skin": "light, freckled",
+    "clothes": "a ruffled nightgown she pieced together from ruined burgundy silk and plain ivory cotton",
+    "marks": "gold hoop earrings"
+  },
+  "head": {
+    "x": 0.494,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/ossara/appearance.md",
+    "sha256": "635cb5472da26fef4a95895f70e57224c57c788aaf0bf592f406c6907ae390f8"
+  },
+  "approved": true
+}

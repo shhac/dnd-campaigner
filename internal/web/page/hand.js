@@ -70,7 +70,7 @@ const ways = {
 }
 // Where there's no mouse, Enter is easily touched by accident, and starts a line.
 const keys = matchMedia('(pointer:fine)')
-const moods = ['amused', 'angry', 'worried', 'sad', 'surprised', 'determined', 'hurt']
+const moods = ['amused', 'angry', 'worried', 'sad', 'surprised', 'determined', 'hurt', 'injured']
 
 // What has been written stays until it's sent, whatever happens on the page.
 const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', given: null, outfit: '', spend: false, using: {}, heal: '', whom: '', learnt: '', grow: '', react: '' })

@@ -127,7 +127,7 @@ export function soundOf(l) {
   if (l.roll) return 'dice'
   if (l.kind === 'hurt') return l.falls ? 'fall' : l.good ? 'heal' : 'hurt'
   const spoken = l.kind === 'speech', done = l.kind === 'action' || l.kind === 'attempt'
-  if ((spoken || done) && l.mood === 'hurt') return 'hurt'
+  if ((spoken || done) && l.mood === 'injured') return 'hurt'
   if ((spoken || done) && l.quiet) return 'whisper'
   if (l.sung) return 'song'
   if (l.kind === 'action') return 'deed'

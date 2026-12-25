@@ -1,0 +1,27 @@
+{
+  "who": "tamo-bruveisse",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Face screwed up, one eye closed, teeth clamped, a breath sucked in; curled forward round one arm held against his stomach, the other hand braced on his thigh.",
+  "shows": {
+    "kind": "human man",
+    "age": "forty-four",
+    "build": "compact, muscular",
+    "hair": "black, close-cropped",
+    "skin": "dark brown",
+    "clothes": "boxy short chestnut-brown wool work jacket, iron-red neckcloth, pale canvas trousers",
+    "carrying": "nothing",
+    "marks": "a thin scar on the left cheekbone; a bronze scale-and-chain pin"
+  },
+  "head": {
+    "x": 0.479,
+    "top": 0.078
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/tamo-bruveisse.md",
+    "sha256": "6552cadb12782df5d4a1cd7f36585e23df684990656892d5268912c5ee7819fb"
+  },
+  "approved": true
+}

@@ -1,0 +1,25 @@
+{
+  "who": "11",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Lips pulled off clenched teeth, eyes narrowed to wet slits, leaning on one leg, her free hand pressing the outside of her thigh.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "tall, athletic",
+    "hair": "long thin black braids gathered high, with brass beads",
+    "skin": "ebony",
+    "clothes": "a quilted sand-khaki jacket belted at the waist, wide sand trousers, tall laced boots",
+    "carrying": "a short wooden baton, a brass whistle on a cord",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.53,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "hagos",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Eyes clenched, mouth stretched wide in a grimace that shows all his teeth; he doubles forward over his belly, the cloth fist pressed into his side, the bowl gripped tight.",
+  "shows": {
+    "kind": "halfling man",
+    "age": "forty-four",
+    "build": "very short, stout",
+    "hair": "bald and polished, black moustache",
+    "skin": "copper brown",
+    "clothes": "a bright chilli-red merchant's shirt, a big dark leather apron",
+    "carrying": "a brass bowl and a polishing cloth",
+    "marks": "one gold tooth"
+  },
+  "head": {
+    "x": 0.578,
+    "top": 0.088
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/hagos.md",
+    "sha256": "02d6fdfcf44ed41c3765ee39db0a72445fa97da73d90f5ad364503cafc1f6303"
+  },
+  "approved": true
+}

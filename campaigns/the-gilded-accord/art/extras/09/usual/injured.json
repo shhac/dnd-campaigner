@@ -1,0 +1,25 @@
+{
+  "who": "09",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Pale under the tan, eyes narrowed and wet, two fingers pressed to her temple, the bag hugged against her stomach.",
+  "shows": {
+    "kind": "half-elf woman",
+    "age": "middle-aged",
+    "build": "slender, medium height",
+    "hair": "dark brown threaded with silver, twisted up",
+    "skin": "olive tan",
+    "clothes": "long open petrol-teal over-gown, white high-necked dress, flat teal cap",
+    "carrying": "a leather medicine bag and a small glass bottle",
+    "marks": "gently pointed ears"
+  },
+  "head": {
+    "x": 0.52,
+    "top": 0.042
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

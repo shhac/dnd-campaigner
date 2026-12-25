@@ -1,0 +1,27 @@
+{
+  "who": "digby-nankervis",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Face screwed up, teeth bared, bent forward over his belly with one hand pressed to the small of his back, the notebook crushed in the other.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "short, barrel-shaped",
+    "hair": "ginger-grey, with thick side-whiskers and a moustache",
+    "skin": "pink, veined",
+    "clothes": "a loud brick-pink and cream checked suit and a brown bowler",
+    "carrying": "a small black notebook, a pencil behind his ear",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.685,
+    "top": 0.066
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "cast/digby-nankervis.md",
+    "sha256": "ed4a5be098912bfec45e7eaebef722c201a0cc9781250379d6eb24b5729255f6"
+  },
+  "approved": true
+}

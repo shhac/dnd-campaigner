@@ -1,0 +1,27 @@
+{
+  "who": "arulchelvan-maran",
+  "look": "home",
+  "for": "for a day off",
+  "mood": "injured",
+  "stance": "Eyes squeezed shut, teeth clenched in a grimace, body folding toward his right side where the free hand presses his ribs; the lute dips low but he keeps hold of it.",
+  "shows": {
+    "kind": "half-elf man",
+    "age": "about thirty",
+    "build": "slim, graceful",
+    "hair": "black, wavy, swept back, short beard",
+    "skin": "warm medium brown",
+    "clothes": "a long peacock-blue cotton kurta with silver buttons",
+    "marks": "gently pointed ears"
+  },
+  "head": {
+    "x": 0.577,
+    "top": 0.061
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/arulchelvan-maran/appearance.md",
+    "sha256": "3db4f7a32f12a9134c597ef8049d54947467575d9932f72dbf7644e39e02f0e7"
+  },
+  "approved": true
+}

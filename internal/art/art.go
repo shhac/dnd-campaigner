@@ -26,8 +26,9 @@ const (
 	Neutral = "neutral"
 )
 
-// Moods are how someone can look besides neutral.
-var Moods = []string{"amused", "angry", "worried", "sad", "surprised", "determined", "hurt"}
+// Moods are how someone can look besides neutral. Being hurt is in the feelings,
+// and being injured is in the body.
+var Moods = []string{"amused", "angry", "worried", "sad", "surprised", "determined", "hurt", "injured"}
 
 // Tags describe a picture. They hold only what the party could see for
 // themselves, because choices the players notice are made from them.

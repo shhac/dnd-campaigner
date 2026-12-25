@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Face twisted to one side, teeth bared, long body bent in the middle with both arms wrapped round his ribs.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "tall, lanky",
+    "hair": "short black curls, thin first moustache",
+    "skin": "warm mid-brown",
+    "clothes": "a long straw-yellow padded coat with a dark green collar, a wide-brimmed iron hat",
+    "carrying": "a blanket roll and a short sword",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.691,
+    "top": 0.048
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

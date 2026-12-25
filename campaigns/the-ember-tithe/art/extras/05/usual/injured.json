@@ -1,0 +1,25 @@
+{
+  "who": "05",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Puffing, lips drawn in a tight ring, one eye shut, blowing on the fingers of one hand while the elbow clamps the loaf.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "very stout, short",
+    "hair": "bald crown with a grey fringe, small pointed grey goatee",
+    "skin": "fair, pink, shining",
+    "clothes": "chalk-white double-breasted baker's jacket, tall soft white cap, checked trousers",
+    "carrying": "a round loaf wrapped in a cloth",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.501,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

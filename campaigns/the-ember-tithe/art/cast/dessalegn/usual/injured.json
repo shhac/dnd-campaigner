@@ -1,0 +1,27 @@
+{
+  "who": "dessalegn",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Eyes screwed shut, teeth showing, folded over at the waist, one hand clamped round the other wrist and held tight to his chest.",
+  "shows": {
+    "kind": "human man",
+    "age": "early twenties",
+    "build": "tall, thin, long-limbed",
+    "hair": "soft black cloud held back by a plaited cord",
+    "skin": "warm dark brown",
+    "clothes": "square pale oat-coloured wool poncho with one dark band, bark-wrapped legs, wooden bead collar",
+    "carrying": "a willow basket on his back",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.666,
+    "top": 0.053
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/dessalegn.md",
+    "sha256": "d6a1e88f67c29e0ea8ab24b9f0befe1b5223b1d44acc8df8b29ef3466277555e"
+  },
+  "approved": true
+}

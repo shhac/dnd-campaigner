@@ -1,0 +1,25 @@
+{
+  "who": "06",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Moaning with eyes squeezed shut and head back, one knotted hand kneading her hip through the shawl, the spindle held against her with the other.",
+  "shows": {
+    "kind": "Vel'ashi woman",
+    "age": "old",
+    "build": "tiny, round-backed",
+    "hair": "pearl white, in a thin plait wound round her head",
+    "skin": "ashy lilac-grey, deeply wrinkled",
+    "clothes": "an enormous coral-pink knitted shawl over a long slate skirt",
+    "carrying": "a wooden spindle with cream yarn",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.503,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

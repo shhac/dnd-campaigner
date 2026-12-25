@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Nose scrunched, one eye watering, limping with a hand on her hip bone and a word bitten back.",
+  "shows": {
+    "kind": "human woman",
+    "age": "young",
+    "build": "small, sturdy, quick",
+    "hair": "straight straw-blonde ponytail",
+    "skin": "light tan, freckled",
+    "clothes": "short raspberry-pink felt jacket with black frogging, charcoal riding breeches, tall boots",
+    "carrying": "a bridle over one shoulder and a grooming brush",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.529,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23"
+  },
+  "approved": true
+}

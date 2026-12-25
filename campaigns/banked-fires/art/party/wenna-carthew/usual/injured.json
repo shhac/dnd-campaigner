@@ -1,0 +1,27 @@
+{
+  "who": "wenna-carthew",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Doubled a little forward, eyes squeezed shut, teeth in her lower lip; one hand pressed to her side.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "voluptuous, sturdy",
+    "hair": "dark red, long tumbling curls half out of a net",
+    "skin": "fair, freckled",
+    "clothes": "a belted chestnut oilskin coat lined in mustard, a cream blouse, a hitched skirt",
+    "carrying": "a long steel rod, a hat with a brass lamp, a ring of keys",
+    "marks": "a gap between her front teeth"
+  },
+  "head": {
+    "x": 0.502,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/wenna-carthew/appearance.md",
+    "sha256": "9a329215617482496874a122ae686761444438fbfedaa8b1091c684d536a808b"
+  },
+  "approved": true
+}

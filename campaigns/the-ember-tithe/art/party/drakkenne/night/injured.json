@@ -1,0 +1,27 @@
+{
+  "who": "drakkenne",
+  "look": "night",
+  "for": "for sleeping",
+  "mood": "injured",
+  "stance": "Hit and refusing to show it. One eye shut, teeth bared and gritted, breath hissing, brows twisted. She is folded over her right side with the sword-hand's forearm pressed to her ribs, blade pointing away and down, the shield lowered and braced against her thigh like a crutch.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late twenties",
+    "build": "compact, athletic, strong",
+    "hair": "dark, cropped short and tousled",
+    "skin": "brown, sun-darkened",
+    "clothes": "her green quilted gambeson with the collar and laces undone, over a linen shirt",
+    "marks": "a pale raised scar along her jaw"
+  },
+  "head": {
+    "x": 0.447,
+    "top": 0.047
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/drakkenne/appearance.md",
+    "sha256": "79df3ba678ea0a98431ca42f6d6bee667afdc98aeec04187282bfc0e4b932879"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "abeni-okuro",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Head turned sharply aside, eyes shut tight, teeth showing; one hand clutching her opposite shoulder.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "long-limbed, graceful",
+    "hair": "long fine black braids with gold rings, tied up in a yellow scarf",
+    "skin": "deep brown",
+    "clothes": "a plum tailcoat over a raspberry corset-waistcoat and ivory ruffles",
+    "carrying": "a cane with a brass bird handle",
+    "marks": "ink-stained fingertips"
+  },
+  "head": {
+    "x": 0.544,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "party/abeni-okuro/appearance.md",
+    "sha256": "5e5271360c91622fe09631cff60b4cdfe63655815f79dac9cec6e6ccef41ccc3"
+  },
+  "approved": true
+}

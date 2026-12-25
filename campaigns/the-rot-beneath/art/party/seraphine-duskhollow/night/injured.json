@@ -1,0 +1,27 @@
+{
+  "who": "seraphine-duskhollow",
+  "look": "night",
+  "for": "for bed",
+  "mood": "injured",
+  "stance": "Eyes tightly shut, brows knotted, lips pulled back on clenched teeth; sagging to her left and leaning her weight on the upright shield, mace hand pressed to her side.",
+  "shows": {
+    "kind": "half-elf woman",
+    "age": "looks about thirty",
+    "build": "tall, full-figured",
+    "hair": "her long black hair combed straight back and falling to her waist",
+    "skin": "fair",
+    "clothes": "long, finely pleated white linen, pinned at both shoulders with silver",
+    "marks": "pointed ears; an amulet of a skeletal arm holding scales"
+  },
+  "head": {
+    "x": 0.454,
+    "top": 0.04
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "party/seraphine-duskhollow/appearance.md",
+    "sha256": "3cc055c548fefd31be3bf4b5071dd2dcf42851063565e63d6ef15e2eecb3ed12"
+  },
+  "approved": true
+}

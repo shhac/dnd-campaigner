@@ -1,0 +1,27 @@
+{
+  "who": "eero-pellervo",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Body arched stiffly to one side, eyes squeezed shut, mouth open without a sound; one hand clutching the front of the smock, the other arm rigid at the side with the fingers splayed.",
+  "shows": {
+    "kind": "goliath, young adult",
+    "age": "early twenties",
+    "build": "nearly seven feet tall, lean, gaunt",
+    "hair": "black, loose, to the jaw",
+    "skin": "very dark brown, unusually smooth",
+    "clothes": "a scout's hooded white snow smock over grey wool",
+    "carrying": "snowshoes on the back, a horn whistle",
+    "marks": "thin pale lines of light under the skin at temples, throat and hands; very bright eyes; a black thorn-twig patch"
+  },
+  "head": {
+    "x": 0.574,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/eero-pellervo.md",
+    "sha256": "b82f2a80bf93e0c81d545f282a704c8c62dbd59d25ef86219817d00ad9000acd"
+  },
+  "approved": true
+}

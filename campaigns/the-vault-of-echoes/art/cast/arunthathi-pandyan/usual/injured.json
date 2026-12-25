@@ -1,0 +1,27 @@
+{
+  "who": "arunthathi-pandyan",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Mouth twisted, eyes squeezed shut, head turned aside, one shoulder dropped, her free hand pressed hard to her ribs, the paper roll crushed in the other.",
+  "shows": {
+    "kind": "human woman",
+    "age": "forty-one",
+    "build": "tall, straight-backed",
+    "hair": "glossy black, in a tall sculpted knot",
+    "skin": "warm russet brown",
+    "clothes": "a stiff bronze silk sari edged in dark pine green, a sharp-shouldered bronze blouse, bronze bangles",
+    "carrying": "a short roll of paper tied with cord",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.586,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/arunthathi-pandyan.md",
+    "sha256": "2b10998b0eb7b454ecd335c77ccbbe72ddc35a9f75b544acd2a00d0008a7ebb6"
+  },
+  "approved": true
+}

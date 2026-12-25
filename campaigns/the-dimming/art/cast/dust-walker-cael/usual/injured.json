@@ -1,0 +1,27 @@
+{
+  "who": "dust-walker-cael",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Hisses through clenched teeth, one eye closed, neck cords tight; doubles a little over his belt with a hand pressed to his side over the shirt, the rope arm braced on his own knee.",
+  "shows": {
+    "kind": "human man",
+    "age": "43",
+    "build": "lean, rangy",
+    "hair": "sun-bleached brown, in a braid; short beard",
+    "skin": "deeply tanned",
+    "clothes": "a long faded-teal travel coat with striped native panels",
+    "carrying": "a coil of rope, a water flask",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.53,
+    "top": 0.086
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/dust-walker-cael.md",
+    "sha256": "e502ce258327b7dd313b4a2e124bef804229fa6beb196e032012fccdde1304d9"
+  },
+  "approved": true
+}

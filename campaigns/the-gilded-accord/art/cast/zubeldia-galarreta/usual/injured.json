@@ -1,0 +1,27 @@
+{
+  "who": "zubeldia-galarreta",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Eyes scrunched, whole face puckered, mouth pulled wide in an 'ow'; bent further over the rope with one hand holding her lower back, cap tipped forward.",
+  "shows": {
+    "kind": "hill dwarf woman",
+    "age": "elderly, like a human of seventy",
+    "build": "tiny, plump, hunched",
+    "hair": "grey-streaked chestnut, single braid",
+    "skin": "light golden, wrinkled",
+    "clothes": "huge new mustard-yellow dock coat, blue knitted cap",
+    "carrying": "a coil of new rope",
+    "marks": "thick round spectacles; ink-stained fingers"
+  },
+  "head": {
+    "x": 0.574,
+    "top": 0.074
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-23",
+    "from": "cast/zubeldia-galarreta.md",
+    "sha256": "f1770c8cd15fe6d1561959c95b1709ba0042112cc7af7b2cdd66892894da3d01"
+  },
+  "approved": true
+}

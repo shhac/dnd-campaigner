@@ -30,6 +30,9 @@ func TestEveryPictureInTheRepoIsTaggedAndUpToDate(t *testing.T) {
 			if _, want, _ := strings.Cut(name, "/"); want != strings.Join([]string{p.Who, p.Look, p.Mood}, "/") {
 				t.Errorf("%s is tagged as %s, %s, %s", name, p.Who, p.Look, p.Mood)
 			}
+			if p.Mood != Neutral && !slices.Contains(Moods, p.Mood) {
+				t.Errorf("nobody can look like %s", name)
+			}
 			if p.Head.X <= 0 || p.Head.X >= 1 {
 				t.Errorf("%s doesn't say where the head is", name)
 			}

@@ -1,0 +1,27 @@
+{
+  "who": "ostrakhe",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Teeth gritted hard, eyes screwed shut, neck corded, body bent to one side, both hands gripping his thigh. No wound shown.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "huge, square",
+    "hair": "shaved head, cropped grey beard",
+    "skin": "deep brown, weathered",
+    "clothes": "a sleeveless brick-orange canvas dock coat over a bare-armed cream shirt, a wide black lifting belt",
+    "carrying": "a coil of rope over one shoulder",
+    "marks": "a broken nose; stone dust all down one side"
+  },
+  "head": {
+    "x": 0.668,
+    "top": 0.04
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-24",
+    "from": "gm/prologue.md",
+    "sha256": "d3b40b3e994e0a846254f0c06d7c5c92112847b63982bb08f65171c4d0567b6e"
+  },
+  "approved": true
+}
