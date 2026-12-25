@@ -3,6 +3,10 @@
 #behind{z-index:-1}
 #before{z-index:4}
 #stage.falling :is(#behind,#before){opacity:1}
+[data-falls=rain] #behind{background:rgba(24,36,58,.24)}
+[data-falls=storm] #behind{background:rgba(18,26,46,.46)}
+[data-falls=snow] #behind{background:rgba(60,80,110,.14)}
+[data-falls=blizzard] #behind{background:rgba(70,88,116,.42)}
 .who .body :is(img,svg){transition:filter 3s}
 .who [data-wet=damp] :is(img,svg),.who [data-wet=snowy] :is(img,svg){filter:brightness(.86) saturate(1.1)}
 .who [data-wet=soaked] :is(img,svg){filter:brightness(.68) saturate(1.25) contrast(1.08)}

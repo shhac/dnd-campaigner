@@ -92,6 +92,7 @@ const start = () => { if (!waiting) waiting = requestAnimationFrame(step) }
 export function fall({ falls }) {
   const sky = weather.on ? skies[falls] : undefined
   $('#stage').classList.toggle('falling', !!sky)
+  if (sky) $('#stage').dataset.falls = falls // and still, as it fades
   if (sky && falling?.sky === sky) return
   const area = innerWidth * innerHeight / 1e5
   falling = sky && { sky, drops: Object.fromEntries(Object.keys(layers).map((id, i) => [id, scatter(Math.ceil(sky.many[i] * area))])) }
