@@ -1,0 +1,27 @@
+{
+  "who": "kaleva-seppanen",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Still at attention out of habit, hollow eyes brimming and resting on you, brows lifted in the middle, mouth open in the beard; both arms straight down his seams, hands loose, gone from the pommel.",
+  "shows": {
+    "kind": "human man",
+    "age": "early fifties",
+    "build": "tall, broad-shouldered, gone lean",
+    "hair": "dark streaked with grey, swept back, with a long untrimmed beard",
+    "skin": "pale, chapped",
+    "clothes": "a long dark green officer's greatcoat with a grey shoulder cape, filthy but buttoned",
+    "carrying": "a longsword",
+    "marks": "a black thorn-twig patch on the sleeve"
+  },
+  "head": {
+    "x": 0.503,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/kaleva-seppanen.md",
+    "sha256": "bc52e329975652b7a1a7d7532aab8a68ff55be1fc3e6837452e4e7529010a48e"
+  },
+  "approved": true
+}

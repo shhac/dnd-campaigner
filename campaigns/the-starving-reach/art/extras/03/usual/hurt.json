@@ -1,0 +1,25 @@
+{
+  "who": "03",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Dimples gone, round eyes welling and on you, brows tilted high, full lips parted and quivering; ladle sunk into the folds of her skirt in one hand, the cloth trailing from the other.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "short, round, full-figured",
+    "hair": "tight black curls touched with grey, under a headcloth",
+    "skin": "rich dark brown",
+    "clothes": "a full-skirted coral-pink wool dress and headcloth, a cream bib apron",
+    "carrying": "a wooden ladle and a folded cloth",
+    "marks": "dimples"
+  },
+  "head": {
+    "x": 0.475,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

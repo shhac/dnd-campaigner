@@ -1,0 +1,27 @@
+{
+  "who": "yrjo",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "The measuring look gone: heavy lids raised, eyes glistening on you, long brows drawn up, mouth slightly open; stooped and motionless, brass scale hanging by its chain beside his knee, other hand loose.",
+  "shows": {
+    "kind": "half-elf man",
+    "age": "looks late forties",
+    "build": "tall, narrow, slightly stooped",
+    "hair": "black going silver, tied at the nape, clean-shaven",
+    "skin": "light brown",
+    "clothes": "a knee-length sleeveless plum wool waistcoat over a cream shirt with sleeve bands",
+    "carrying": "a small brass hand-scale",
+    "marks": "pointed ears"
+  },
+  "head": {
+    "x": 0.524,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/yrjo.md",
+    "sha256": "624a2d26856d0b802a941ed4bdb235371c7a6f53a19355003725931e53e37621"
+  },
+  "approved": true
+}

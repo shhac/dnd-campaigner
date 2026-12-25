@@ -1,0 +1,25 @@
+{
+  "who": "02",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Pale old eyes swimming above the moustache and fixed on you, white brows raised into a ridged forehead, lower lip hanging; spade held upright, low to one side, other big hand open.",
+  "shows": {
+    "kind": "human man",
+    "age": "old",
+    "build": "long-boned, lean, bent",
+    "hair": "bald, enormous drooping white moustache",
+    "skin": "fair, ruddy, leathery",
+    "clothes": "a very long knitted pullover in broad black and cream bands",
+    "carrying": "a short-handled peat spade",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.422,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "ruska-pellervo",
+  "look": "camp",
+  "for": "for a night in the tent",
+  "mood": "hurt",
+  "stance": "Nothing to hit: eyes glistening and locked on you, heavy brows buckled upward, mouth open like somebody much younger; huge shoulders slack, greataxe off her shoulder and hanging low in one hand, other empty.",
+  "shows": {
+    "kind": "goliath woman",
+    "age": "mid-twenties",
+    "build": "seven feet tall, massively strong",
+    "hair": "her dark hair piled high exactly as in the reference, with several long twists let down over one shoulder",
+    "skin": "very dark brown",
+    "clothes": "a sleeveless tunic pieced together from old family coats, no two pieces alike",
+    "marks": "a carved bone pendant"
+  },
+  "head": {
+    "x": 0.488,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "party/ruska-pellervo/appearance.md",
+    "sha256": "a1c1e156655b47e40a77f26fc37805f6382576ec1a3d14169035b3a5d6af216b"
+  },
+  "approved": true
+}

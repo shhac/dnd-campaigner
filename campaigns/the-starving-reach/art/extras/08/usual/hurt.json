@@ -1,0 +1,25 @@
+{
+  "who": "08",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Great head lifted to look at you, small eyes shining, craggy brow pushed up in the middle, beard parted; hands slipped from the rope, both enormous arms hanging loose and open.",
+  "shows": {
+    "kind": "goliath man",
+    "age": "middle-aged",
+    "build": "seven and a half feet tall, slab-chested, thick-waisted",
+    "hair": "bald, short square iron-grey beard",
+    "skin": "ash grey, mottled on the brow",
+    "clothes": "a loose, square olive canvas smock with tan leather shoulder pads",
+    "carrying": "a great coil of pale rope across his chest",
+    "marks": "one cauliflower ear"
+  },
+  "head": {
+    "x": 0.497,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

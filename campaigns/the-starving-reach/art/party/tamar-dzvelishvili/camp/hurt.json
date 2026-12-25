@@ -3,7 +3,7 @@
   "look": "camp",
   "for": "for a night in the tent",
   "mood": "hurt",
-  "stance": "Refusing to show it: jaw locked, nostrils flared, eyes narrowed and wet, one ear flicked down; she leans her weight on the staff and holds the shield arm tight against her side.",
+  "stance": "Gazing at you with full, unblinking eyes, fair brows raised slightly, lips just apart, long ears sunk flat beside her cheeks; the staff held upright low at arm's length, the other hand hanging open.",
   "shows": {
     "kind": "firbolg woman",
     "age": "looks in her late thirties",
@@ -14,12 +14,12 @@
     "marks": "long drooping ears"
   },
   "head": {
-    "x": 0.459,
-    "top": 0.035
+    "x": 0.48,
+    "top": 0.038
   },
   "made": {
     "by": "gpt-6.3-astra",
-    "on": "2026-12-24",
+    "on": "2026-12-25",
     "from": "party/tamar-dzvelishvili/appearance.md",
     "sha256": "2dca662469b86ec9470a86673904bcf1201cb684f8c429bea02096d03f19cf64"
   },

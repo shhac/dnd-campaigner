@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Sleepy eyes now wide, wet and on you, soft brows lifted, wide mouth gone loose and open, ears hanging low; root basket sunk beside her knee, the dried root drooping from her other hand.",
+  "shows": {
+    "kind": "firbolg woman",
+    "age": "old",
+    "build": "over seven feet tall, heavy, broad, soft",
+    "hair": "white, in two coils over the ears",
+    "skin": "pale blue-grey, lined",
+    "clothes": "a huge square pale lilac wool poncho with a violet border, a grey dress",
+    "carrying": "a birch-bark basket of dried roots",
+    "marks": "long drooping ears"
+  },
+  "head": {
+    "x": 0.517,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}
