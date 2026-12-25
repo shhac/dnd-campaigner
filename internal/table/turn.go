@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"sync"
 
 	"github.com/shhac/dnd-campaigner/internal/game"
@@ -23,25 +24,16 @@ type turn struct {
 	tried     bool
 	went      bool     // somewhere else
 	lost      bool     // and it hasn't been described yet
-	absent    bool     // they've been warned that whoever they spoke to isn't there
 	freely    bool     // they can tell a secret without being stopped, because the owner or the GM has seen to that
 	torn      bool     // they've rolled on a conflict of their own
-	weighed   []string // secrets they've been made to think about telling, and whom
 	handed    []string // characters the GM handed over to
-	warned    bool     // told that it's too soon to cut away
 	vetted    int      // how often what they were about to tell was stopped
 	stopped   []string // and what it was, which goes through a second time
 	unsaid    bool     // their last words to the party were refused, so nobody has heard them
-	skipping  bool     // and that a person should be asked before a long time goes by
-	reminded  bool     // that something should have been said by now
-	reading   bool     // that somebody may seem different by now
-	swallowed bool     // they've been asked what they were eating or drinking
-	fed       bool     // and told that there's been enough of it
 	thought   bool     // they've thought back over something
-	hasty     bool     // they've been told that somebody hasn't had the chance to answer
 	waits     int      // how many attacks in a row have waited for an answer
 	struck    []string // whom the table has taken harm from for an attack
-	attacked  bool     // they've been told which tool is for attacks
+	warned    []string // what they've been stopped for once, and may now insist on
 	failure   error    // a fault of the table's own, such as a full disk
 
 	over   bool            // the model has finished, so a late call is refused
@@ -230,6 +222,17 @@ func (t *Table) fail(now *turn, err error) {
 	t.mu.Lock()
 	defer t.mu.Unlock()
 	now.failure = errors.Join(now.failure, err)
+}
+
+// once is whether this is the first time in the turn that somebody is stopped for
+// something. The second time it goes through, because it may be just what they mean.
+// Ask it last, once there's something to stop them for.
+func (n *turn) once(what string) bool {
+	if slices.Contains(n.warned, what) {
+		return false
+	}
+	n.warned = append(n.warned, what)
+	return true
 }
 
 // spent is whether a person's turn has nothing left in it: the Game Master has

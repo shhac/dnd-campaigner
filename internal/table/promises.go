@@ -228,9 +228,6 @@ func (t *Table) tellPromise(to string, e game.Event) string {
 // unread asks once, as a scene ends, how anybody who has had a lot to say in it
 // seems by now.
 func (t *Table) unread(now *turn) error {
-	if now.reading {
-		return nil
-	}
 	words := map[string]int{}
 	for _, e := range slices.Backward(t.Log.Events()) {
 		if e.Kind == game.Beat || (e.Kind == game.Session && !e.Closed) {
@@ -249,10 +246,9 @@ func (t *Table) unread(now *turn) error {
 			who = append(who, t.name(id))
 		}
 	}
-	if len(who) == 0 {
+	if len(who) == 0 || !now.once("how somebody seems") {
 		return nil
 	}
-	now.reading = true
 	return seat.Refuse("How does the party find %s by now? If somebody has come to seem warmer or colder, or has never been said to seem anything, use introduce with seems, and to if it isn't the same for all of them. Then end the scene again. If nothing's worth saying, end it again just as you did.", strings.Join(who, ", "))
 }
 

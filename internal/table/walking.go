@@ -147,14 +147,13 @@ func (t *Table) missing(id string, a sayArgs) string {
 // tellAbsent warns somebody, once in a turn, that whoever they're talking to
 // isn't there.
 func (t *Table) tellAbsent(now *turn, id string, a sayArgs) error {
-	if now.absent || a.Toward != "" {
+	if a.Toward != "" {
 		return nil
 	}
 	name := t.missing(id, a)
-	if name == "" {
+	if name == "" || !now.once("talking to somebody who isn't there") {
 		return nil
 	}
-	now.absent = true
 	place, _ := t.state().Where(id)
 	return seat.Refuse("%s isn't here with you, and won't hear that. %s If you're on your way to them, use go first. If you've come to find them, say so with act and end your turn, and the Game Master will bring them. If you didn't mean them to hear, say it again just as you did.", name, walkable(t.state().Sights[place].Ways))
 }

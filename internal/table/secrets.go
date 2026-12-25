@@ -218,8 +218,7 @@ func (t *Table) letSlip(now *turn, id string, a telling, heard []string) ([]stri
 // moving them. What they then do is up to them.
 func (t *Table) weighs(now *turn, id string, k game.Secret, news []string, a telling) error {
 	who := strings.Join(t.namesTo(id, news), ", ")
-	if considered := k.Name + "\n" + who; !slices.Contains(now.weighed, considered) {
-		now.weighed = append(now.weighed, considered)
+	if now.once("telling " + who + " of " + k.Name) {
 		stakes := []string{fmt.Sprintf("Nobody has heard that yet, because it gives away “%s”: %s", k.Name, ended(k.What)), "Why you keep it: " + ended(k.Why)}
 		if k.Above != "" {
 			stakes = append(stakes, "Above all from: "+ended(k.Above))

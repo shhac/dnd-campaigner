@@ -54,13 +54,12 @@ func (t *Table) unheard(now *turn, matters func(id, by string) bool, skips bool)
 	if len(waiting) == 0 {
 		return nil
 	}
-	if now.hasty { // they've been asked, and say there's nothing to answer
+	if !now.once("somebody waiting to answer") { // they say there's nothing to answer
 		for _, id := range waiting {
 			delete(t.spokenTo, id)
 		}
 		return nil
 	}
-	now.hasty = true
 	return seat.Refuse("%s has just been spoken to by %s, and hasn't had the chance to answer. Hand over to them first. If there's nothing to answer, do it again just as you did.", t.name(waiting[0]), t.name(t.spokenTo[waiting[0]]))
 }
 
@@ -77,10 +76,9 @@ func (t *Table) unasked(now *turn, minutes int) error {
 		return seat.Refuse("%s has something to do before that. Hand over to them first.", t.name(people[i]))
 	}
 	i := slices.IndexFunc(people, func(id string) bool { return t.silent[id] > 0 })
-	if i < 0 || minutes < longWait || now.skipping {
+	if i < 0 || minutes < longWait || !now.once("a long time going by") {
 		return nil
 	}
-	now.skipping = true
 	return seat.Refuse("Others have had turns since %s last did, and %s goes by here. Hand over to them first, and ask what they do before it does. If they've already said, do it again just as you did.", t.name(people[i]), game.Span(minutes))
 }
 

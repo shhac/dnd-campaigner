@@ -173,8 +173,7 @@ func (t *Table) having(now *turn, id string, a actArgs) (string, error) {
 		return madeOut(a.Text), nil
 	}
 	if a.Having == "" {
-		if swallows.MatchString(a.Text) && !now.swallowed {
-			now.swallowed = true
+		if swallows.MatchString(a.Text) && now.once("eating without saying what") {
 			return "", seat.Refuse("If they eat or drink something there, say what in having. If they don't, send it again just as it was.")
 		}
 		return "", nil
@@ -227,14 +226,13 @@ func (t *Table) feasting(id string) (n int, tooMany bool) {
 // changeOfSubject stops an AI, once in a turn, from putting food in yet another
 // line. Something that turns on it goes through the second time.
 func (t *Table) changeOfSubject(now *turn, id, text string) error {
-	if now.fed || t.played.seated[id] || !food.MatchString(text) {
+	if t.played.seated[id] || !food.MatchString(text) {
 		return nil
 	}
 	n, tooMany := t.feasting(id)
-	if !tooMany {
+	if !tooMany || !now.once("food again") {
 		return nil
 	}
-	now.fed = true
 	return seat.Refuse("Food and drink were in %d of the last %d things said and done here, and there's nothing new left in them. Leave them out: use something else that's there, or nothing. If this really turns on it, send it again just as it was.", n, feastWindow)
 }
 

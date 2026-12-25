@@ -188,8 +188,7 @@ func (t *Table) pending(id string) int {
 }
 
 func (t *Table) rollFor(now *turn, a rollArgs) (string, error) {
-	if !now.attacked && d20.MatchString(a.Dice) {
-		now.attacked = true
+	if d20.MatchString(a.Dice) && now.once("a d20 that could be an attack") {
 		return "", seat.Refuse("If this is an attack on one of the party, use strike, so that they can do something about it and the table can take the harm from them. If it's something else, send it again just as it was.")
 	}
 	seenBy, err := t.party(a.SeenBy)

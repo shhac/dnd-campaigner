@@ -65,9 +65,8 @@ func (t *Table) unsaidLines() []string {
 // leftUnsaid stops a scene ending, once, with something in it still unsaid.
 func (t *Table) leftUnsaid(now *turn) error {
 	due := t.unsaid(true)
-	if len(due) == 0 || now.reminded {
+	if len(due) == 0 || !now.once("something left unsaid") {
 		return nil
 	}
-	now.reminded = true
 	return seat.Refuse("%s If you can, get it in before the scene closes. Otherwise close it again just as you did, and work it into the next one.", fmt.Sprintf("Whoever is watching still hasn't been told: %s.", strings.Join(due, "; ")))
 }

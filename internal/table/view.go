@@ -76,8 +76,7 @@ func (t *Table) tooSoon(now *turn, ids ...string) error {
 	if slices.ContainsFunc(ids, t.inView) {
 		return nil
 	}
-	if t.lingers() && !now.warned {
-		now.warned = true
+	if t.lingers() && now.once("cutting away") {
 		return seat.Refuse("It's too soon to cut away from %q, where hardly anything has happened since we got there. Hand over to someone there: %s. If this really can't wait, do it again just as you did.", t.view.place, strings.Join(t.names(t.able(t.state().At(t.view.place))), ", "))
 	}
 	t.turnTo(ids[0])
