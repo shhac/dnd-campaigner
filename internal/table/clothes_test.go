@@ -25,7 +25,7 @@ func TestClothesChangedOutOfSightShowWhenTheyMeetAgain(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	opened := func() (page *web.Server, ossaras openPage, verdakho string) {
+	opened := func() (page *web.Solo, ossaras openPage, verdakho string) {
 		t.Helper()
 		page = serve(t, web.Config{Campaign: load(t, dir), Gallery: gallery, Theme: theme(t), Events: log.Events, Finished: true})
 		_, table := look(t, page.URL()+"events")

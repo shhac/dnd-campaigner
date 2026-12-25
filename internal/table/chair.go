@@ -124,8 +124,12 @@ func (t *Table) stand(id string) {
 	c.seat.Close()
 }
 
+// leave closes every seat at once, since one can take a while to settle.
 func (t *Table) leave() {
-	for id := range t.chairs {
-		t.stand(id)
+	var closing sync.WaitGroup
+	for _, c := range t.chairs {
+		closing.Go(c.seat.Close)
 	}
+	closing.Wait()
+	clear(t.chairs)
 }

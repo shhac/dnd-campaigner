@@ -1,30 +1,18 @@
-// Package web shows a game in a browser, to somebody watching the whole table or
-// looking through one character's eyes, and keeps the game from running ahead of
-// them. It answers this computer, and the owner's Tailscale network if shared.
 package web
 
 import (
 	"context"
 	"crypto/rand"
-	"embed"
-	"fmt"
-	"io/fs"
-	"mime"
-	"net"
 	"net/http"
-	"path"
 	"path/filepath"
-	"strings"
-	"sync/atomic"
+	"slices"
+	"sync"
 	"time"
 
 	"github.com/shhac/dnd-campaigner/internal/art"
 	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/game"
 )
-
-//go:embed page door
-var files embed.FS
 
 // Config is a game to show.
 type Config struct {
@@ -39,45 +27,85 @@ type Config struct {
 	Finished bool
 	// Private starts the page with journals, private rolls and the GM's side.
 	Private bool
+	// Left is where it was left last time, if that's known, and Keep notes where it
+	// is now.
+	Left *game.Bookmark
+	Keep func(game.Bookmark)
 }
 
-// Server is the page and everything it can ask for.
+// Server is one game's page, and everything it can ask for.
 type Server struct {
 	Config
-	look  *look
-	pace  *pace
-	token string
-	host  string
-	run   string // tells an open page that this isn't the game it was showing
-	door  atomic.Pointer[door]
-	http  *http.Server
+	look *look
+	pace *pace
+	run  string // tells an open page that this isn't the game it was showing
+	mux  *http.ServeMux
+
+	life context.Context // over when the game is put away
+	end  context.CancelFunc
+	mu   sync.Mutex // guards ended, so that no request starts once it's set
+	// ended is whether the game has been put away, and asking the requests still
+	// being answered.
+	ended   bool
+	asking  sync.WaitGroup
+	keeping sync.Mutex // held while a bookmark is written
 }
 
-// Start serves the page on this computer only, until Close or unless Share.
-func Start(c Config) (*Server, error) {
-	listener, err := net.Listen("tcp", "127.0.0.1:0")
-	if err != nil {
-		return nil, fmt.Errorf("opening the page: %w", err)
-	}
-	already := len(c.Events())
-	if c.Finished {
-		already = 0
-	}
-	s := &Server{Config: c, look: newLook(c.Campaign, c.Theme, c.Gallery), pace: newPace(already), token: rand.Text(), run: rand.Text(), host: listener.Addr().String()}
+// New is a game to show at an address.
+func New(c Config) *Server {
+	s := &Server{Config: c, look: newLook(c.Campaign, c.Theme, c.Gallery), run: rand.Text()}
+	s.pace = newPace(s.readAlready())
 	s.pace.Over = c.Finished
-	s.http = &http.Server{Handler: s.handler(), ReadHeaderTimeout: 10 * time.Second}
-	go s.http.Serve(listener) // it ends when the server is closed
-	return s, nil
+	s.mux = s.routes()
+	s.life, s.end = context.WithCancel(context.Background())
+	return s
 }
 
-// URL is where to open the page. Whoever has it can see the game, so it is
-// different each time.
-func (s *Server) URL() string { return "http://" + s.host + "/" + s.token + "/" }
+// readAlready is the last event that whoever opens the page is done with.
+func (s *Server) readAlready() int {
+	switch all := len(s.Events()); {
+	case s.Finished:
+		return 0
+	case s.Left != nil:
+		return min(s.Left.Read, all)
+	default:
+		return all
+	}
+}
 
-// Address is where on this computer it listens.
-func (s *Server) Address() string { return s.host }
+// End tells open pages that the game has been put away, and waits until none of
+// them is being answered.
+func (s *Server) End() {
+	s.mu.Lock()
+	s.ended = true
+	s.mu.Unlock()
+	s.end()
+	done := make(chan struct{})
+	go func() { s.asking.Wait(); close(done) }()
+	select {
+	case <-done:
+	case <-time.After(maxEnding): // a phone that has gone out of range can hold on for minutes
+	}
+}
 
-func (s *Server) Close() { _ = s.http.Close() }
+const maxEnding = 3 * time.Second
+
+// ServeHTTP implements http.Handler. Nothing a page asked for outlives the game.
+func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	s.mu.Lock()
+	if s.ended {
+		s.mu.Unlock()
+		http.Error(w, "That game has been put away.", http.StatusGone)
+		return
+	}
+	s.asking.Add(1)
+	s.mu.Unlock()
+	defer s.asking.Done()
+	ctx, stop := context.WithCancel(r.Context())
+	defer stop()
+	defer context.AfterFunc(s.life, stop)()
+	s.mux.ServeHTTP(w, r.WithContext(ctx))
+}
 
 // Recorded tells open pages that something has happened. It never waits, since
 // the table calls it in the middle of a turn.
@@ -93,17 +121,23 @@ func (s *Server) Hold(ctx context.Context) error { return s.pace.hold(ctx, len(s
 // the seat they asked for.
 func (s *Server) Choose(ctx context.Context) error { return s.pace.choose(ctx) }
 
+// Unplaced is whether whoever was being looked through when it was left isn't in the
+// game any more, as when it went back to before they came. Nobody else's eyes will do
+// instead until somebody says so.
+func (s *Server) Unplaced() bool {
+	return s.Left != nil && s.Left.As != "" && !slices.Contains(s.party(), s.Left.As)
+}
+
 // Over says that no more is coming. The page stays, so it can be read to the end.
 func (s *Server) Over() {
 	s.pace.change(func() { s.pace.Over, s.pace.Thinking, s.pace.taking = true, "", taking{} })
 }
 
-func (s *Server) handler() http.Handler {
-	assets, _ := fs.Sub(files, "page") // the folder is built in
+// Broke says that something went wrong and stopped the game.
+func (s *Server) Broke() { s.pace.change(func() { s.pace.Broke = true }) }
+
+func (s *Server) routes() *http.ServeMux {
 	mux := http.NewServeMux()
-	mux.Handle("GET /", http.FileServerFS(assets))
-	mux.HandleFunc("GET /fonts/{file}", lettering(assets))
-	mux.HandleFunc("GET /run", s.running)
 	mux.HandleFunc("GET /events", s.events)
 	mux.HandleFunc("GET /art/{page}/{person}/{look}/{mood}", s.picture)
 	mux.HandleFunc("GET /place/{page}/{picture}", s.backdrop)
@@ -114,74 +148,8 @@ func (s *Server) handler() http.Handler {
 	mux.HandleFunc("POST /seat", s.seating)
 	mux.HandleFunc("POST /move", s.moving)
 	mux.HandleFunc("POST /question", s.questioning)
-	return s.guard(mux)
+	return mux
 }
-
-// entrance is the way in at the address a browser asked for, and the origin a
-// page there has. On this computer that is a token nobody could guess, and over
-// Tailscale it is who they are.
-func (s *Server) entrance(host string, inside http.Handler) (way http.Handler, origin string) {
-	if host == s.host {
-		return http.StripPrefix("/"+s.token, inside), "http://" + host
-	}
-	if d := s.door.Load(); d != nil && host == d.host {
-		return d.admit(inside), "https://" + host
-	}
-	return nil, ""
-}
-
-// guard turns away anything but this page. A website open in the same browser can
-// send requests here as the owner, so the address has to be exact, and anything
-// but arriving has to come from the page itself.
-func (s *Server) guard(inside http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		h := w.Header()
-		h.Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
-		h.Set("X-Content-Type-Options", "nosniff")
-		h.Set("Referrer-Policy", "no-referrer")
-		h.Set("Cache-Control", "no-store")
-		h.Set("Cross-Origin-Resource-Policy", "same-origin")
-		way, origin := s.entrance(r.Host, inside)
-		if way == nil {
-			http.Error(w, "This page isn't at that address.", http.StatusForbidden)
-			return
-		}
-		if elsewhere(r) {
-			http.Error(w, "Only the page itself can ask for that.", http.StatusForbidden)
-			return
-		}
-		if r.Method == http.MethodPost {
-			kind, _, _ := mime.ParseMediaType(r.Header.Get("Content-Type"))
-			if r.Header.Get("Origin") != origin || kind != "application/json" {
-				http.Error(w, "Only the page itself can do that.", http.StatusForbidden)
-				return
-			}
-			r.Body = http.MaxBytesReader(w, r.Body, 16<<10)
-		}
-		way.ServeHTTP(w, r)
-	})
-}
-
-// elsewhere is whether a browser says another website's page is asking, other
-// than by a link to here.
-func elsewhere(r *http.Request) bool {
-	site := r.Header.Get("Sec-Fetch-Site")
-	return site != "" && site != "same-origin" && site != "none" && r.Header.Get("Sec-Fetch-Mode") != "navigate"
-}
-
-// lettering is kept by the browser, because it never changes while a game is on.
-func lettering(assets fs.FS) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Cache-Control", "private, max-age=86400")
-		if strings.HasSuffix(r.URL.Path, ".woff2") {
-			w.Header().Set("Content-Type", "font/woff2")
-		}
-		http.ServeFileFS(w, r, assets, path.Join("fonts", r.PathValue("file")))
-	}
-}
-
-// running tells a page that lost the game whether the same one is back.
-func (s *Server) running(w http.ResponseWriter, _ *http.Request) { fmt.Fprint(w, s.run) }
 
 // picture gives a page a picture of somebody its viewer has met, in
 // clothes its viewer has seen.
@@ -268,11 +236,24 @@ func (s *Server) reading(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "There is no such line.", http.StatusBadRequest)
 		return
 	}
+	done := lines[a.N-1].seq
 	s.pace.change(func() {
 		s.pace.lead(p)
-		s.pace.read = max(s.pace.read, lines[a.N-1].seq)
+		s.pace.read = max(s.pace.read, done)
 	})
+	s.keep(p, done)
 	w.WriteHeader(http.StatusNoContent)
+}
+
+// keep notes how far a page has got, with whose eyes it was read through, so that
+// nobody is later shown more than they had been.
+func (s *Server) keep(p *page, done int) {
+	if s.Keep == nil {
+		return
+	}
+	s.keeping.Lock()
+	defer s.keeping.Unlock()
+	s.Keep(game.Bookmark{Read: p.gets(done), As: p.view.As, Playing: slices.Contains(s.sitting(), p.view.As), Private: p.view.Private, At: time.Now()})
 }
 
 // pacing pauses the game, or lets it run without waiting to be read.

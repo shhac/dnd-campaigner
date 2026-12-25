@@ -60,11 +60,11 @@ func (t *Table) tallyUp() {
 		})
 	}
 	t.tallying.busy = true
-	finished := together(work)
-	go func() {
+	finished := together(&t.work, work)
+	t.work.Go(func() {
 		all := <-finished
 		t.tallying.done <- func() error { return t.entered(scene, all) }
-	}()
+	})
 }
 
 // entered records what was found in a scene, and goes on to the next.

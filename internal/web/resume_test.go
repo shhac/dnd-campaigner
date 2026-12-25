@@ -18,7 +18,7 @@ func withGM(ids ...string) []string { return append([]string{game.GM}, ids...) }
 
 // visit opens the page as a browser does, and returns its first message and a
 // way to close it.
-func visit(t *testing.T, s *Server, query string) (hello, func()) {
+func visit(t *testing.T, s *Solo, query string) (hello, func()) {
 	t.Helper()
 	ctx, done := context.WithCancel(t.Context())
 	t.Cleanup(done)
@@ -42,7 +42,7 @@ func visit(t *testing.T, s *Server, query string) (hello, func()) {
 	return hello{}, nil
 }
 
-func post(t *testing.T, s *Server, what, body string) {
+func post(t *testing.T, s *Solo, what, body string) {
 	t.Helper()
 	r, _ := http.NewRequest(http.MethodPost, s.URL()+what, strings.NewReader(body))
 	r.Header.Set("Content-Type", "application/json")
@@ -58,7 +58,7 @@ func post(t *testing.T, s *Server, what, body string) {
 }
 
 // split is a game in which Verdakho and Ossara are apart, and it's Ossara's turn.
-func split(t *testing.T) *Server {
+func split(t *testing.T) *Solo {
 	t.Helper()
 	all := []string{"verdakho", "ossara"}
 	s := open(t, "the-ember-tithe",
@@ -74,7 +74,7 @@ func split(t *testing.T) *Server {
 	return s
 }
 
-func released(s *Server) bool {
+func released(s *Solo) bool {
 	s.pace.mu.Lock()
 	defer s.pace.mu.Unlock()
 	return s.pace.ready()

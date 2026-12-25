@@ -5,27 +5,15 @@ import (
 	"errors"
 	"fmt"
 	"maps"
-	"os"
-	"path/filepath"
+	"slices"
 	"time"
 
 	"github.com/spf13/cobra"
 
-	"github.com/shhac/dnd-campaigner/internal/art"
-	"github.com/shhac/dnd-campaigner/internal/artist"
 	"github.com/shhac/dnd-campaigner/internal/campaign"
-	"github.com/shhac/dnd-campaigner/internal/dice"
-	"github.com/shhac/dnd-campaigner/internal/explain"
 	"github.com/shhac/dnd-campaigner/internal/game"
-	"github.com/shhac/dnd-campaigner/internal/names"
-	"github.com/shhac/dnd-campaigner/internal/overhear"
-	"github.com/shhac/dnd-campaigner/internal/recap"
-	"github.com/shhac/dnd-campaigner/internal/remember"
-	"github.com/shhac/dnd-campaigner/internal/screen"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 	"github.com/shhac/dnd-campaigner/internal/table"
-	"github.com/shhac/dnd-campaigner/internal/tutor"
-	"github.com/shhac/dnd-campaigner/internal/web"
 )
 
 const turnLimit = 6 * time.Minute
@@ -161,15 +149,14 @@ func playCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			draw, err := c.drawing(cmd, design, settings)
-			if err != nil {
-				return err
+			if c.view.inBrowser() {
+				return host(cmd, c.view, c.reveal, func(h *hall) error { return h.begin(design, settings) })
 			}
 			g, err := store().Create(design.ID, settings, time.Now())
 			if err != nil {
 				return err
 			}
-			return c.session(cmd, design, g, draw)
+			return c.inTerminal(cmd, design, g)
 		},
 	}
 	c.flags(cmd)
@@ -181,7 +168,7 @@ func continueCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "continue [GAME]",
 		Short: "Play the next session of a game, or finish one that was stopped",
-		Long:  "Play the next session of a game, or finish one that was stopped. Without a name, it is the newest game. Settings stay as they were unless you change them.",
+		Long:  "Play the next session of a game, or finish one that was stopped. Without a name, it is the one you played last. Settings stay as they were unless you change them.",
 		Args:  cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			g, err := chosen(args)
@@ -195,187 +182,55 @@ func continueCommand() *cobra.Command {
 			if g.Settings, err = c.over(cmd, design, g.Settings); err != nil {
 				return err
 			}
-			draw, err := c.drawing(cmd, design, g.Settings)
-			if err != nil {
-				return err
+			if c.view.inBrowser() {
+				return host(cmd, c.view, c.reveal, func(h *hall) error { return h.put(design, g) })
 			}
-			if err := store().Save(g); err != nil {
-				return err
-			}
-			return c.session(cmd, design, g, draw)
+			return c.inTerminal(cmd, design, g)
 		},
 	}
 	c.flags(cmd)
 	return cmd
 }
 
-// chosen is the game named, or the newest.
+// inTerminal prints a session as it's played.
+func (c *choices) inTerminal(cmd *cobra.Command, design *campaign.Campaign, g game.Game) error {
+	s, err := openSession(design, g, c.reveal)
+	if err != nil {
+		return err
+	}
+	defer s.close()
+	s.Log.Recorded = s.screen.Event
+	if text := design.Cover.Text; text != "" && len(s.Log.Events()) == 0 {
+		s.screen.Cover(text)
+	}
+	err = table.New(s.Config).Play(cmd.Context())
+	if errors.Is(err, context.Canceled) {
+		fmt.Printf("\nStopped. Pick it up again with: campaigner continue %s\n", g.ID)
+		err = nil
+	}
+	return errors.Join(err, s.allRead())
+}
+
+// chosen is the game named, or the one that was played last.
 func chosen(args []string) (game.Game, error) {
 	if len(args) == 1 {
 		return store().Get(args[0])
 	}
 	games, err := store().List()
 	if err != nil {
-		return game.Game{}, fmt.Errorf("name the game you want, because the newest can't be told while one is unreadable: %w", err)
+		return game.Game{}, fmt.Errorf("name the game you want, because the last one can't be told while one is unreadable: %w", err)
 	}
 	if len(games) == 0 {
 		return game.Game{}, errors.New("there are no saved games. Start one with: campaigner play CAMPAIGN")
 	}
-	return games[0], nil
+	return slices.MaxFunc(games, func(a, b game.Game) int { return lastPlayed(a).Compare(lastPlayed(b)) }), nil
 }
 
-// status passes by on a terminal. Anywhere else it's kept apart from the story.
-func status(play *screen.Screen) func(string) {
-	if play.Live {
-		return play.Status
+// lastPlayed is when anything last happened in a game that hasn't been put away.
+func lastPlayed(g game.Game) time.Time {
+	events, _ := game.ReadLog(store().LogFile(g.ID)) // whoever opens it finds out what's wrong
+	if g.Away || len(events) == 0 {
+		return time.Time{}
 	}
-	return func(s string) { fmt.Fprintf(os.Stderr, "· %s\n", s) }
-}
-
-// drawing is found before a game is saved, so that one that can't start isn't
-// left among the saved games. It's nil if nothing is to be drawn.
-func (c *choices) drawing(cmd *cobra.Command, design *campaign.Campaign, settings game.Settings) (*artist.Artist, error) {
-	if !settings.Draw || !c.view.inBrowser() {
-		return nil, nil
-	}
-	hand, err := drawing(cmd, design)
-	if err != nil {
-		return nil, err
-	}
-	return &hand, nil
-}
-
-func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.Game, hand *artist.Artist) error {
-	who, err := playedBy(g.Settings)
-	if err != nil {
-		return err
-	}
-	log, err := game.OpenLog(store().LogFile(g.ID))
-	if err != nil {
-		return err
-	}
-	defer log.Close()
-	folder, err := sessionsFolder()
-	if err != nil {
-		return err
-	}
-	defer os.RemoveAll(folder)
-
-	play := screen.New(os.Stdout, design, screen.For(os.Stdout, c.reveal))
-	for _, e := range log.Events() {
-		play.Meet(e)
-	}
-	log.Recorded = play.Event
-	fmt.Printf("%s\nSaved as %s\n\n", design.Title, g.ID)
-	config := table.Config{
-		Campaign: design, Log: log, Settings: g.Settings,
-		Opener: seat.Sealed{Dir: folder}, Roll: dice.Fair, Lots: dice.Fair,
-		GM: who.gm, Player: who.players, NPC: who.npcs, Own: who.own, TurnLimit: turnLimit,
-		Status: status(play),
-	}
-	if who.reader != nil {
-		config.Overhear = overhear.Reader{Opener: config.Opener, Model: *who.reader}.Read
-		config.Answer = explain.Helper{Opener: config.Opener, Model: *who.reader}.Answer
-		writer := recap.Writer{Opener: config.Opener, Model: *who.reader}
-		config.Recap, config.Weigh = writer.Write, writer.Changes
-		reader := remember.Reader{Opener: config.Opener, Model: *who.reader}
-		config.Tallies, config.Search = reader.Deeds, reader.Search
-		config.Tutor = tutor.Tutor{Opener: config.Opener, Model: *who.reader}.Ways
-	}
-	if c.view.inBrowser() {
-		return stopped(c.inBrowser(cmd, config, store().Moments(g.ID), hand, who.names), g)
-	}
-	if text := design.Cover.Text; text != "" && len(log.Events()) == 0 {
-		play.Cover(text)
-	}
-	return stopped(table.New(config).Play(cmd.Context()), g)
-}
-
-// inBrowser plays on the page, and leaves it open once the session is over. The
-// game runs ahead of whoever is reading, so none of it is printed here.
-func (c *choices) inBrowser(cmd *cobra.Command, config table.Config, moments string, hand *artist.Artist, sorter *seat.Model) error {
-	ctx, log := cmd.Context(), config.Log
-	page, closePage, err := openPage(cmd, web.Config{Campaign: config.Campaign, Events: log.Events, Private: c.reveal, Moments: moments}, c.view)
-	if err != nil {
-		return err
-	}
-	defer closePage()
-	log.Recorded, config.Hold, config.Thinking, config.Asking = page.Recorded, page.Hold, page.Thinking, page.Asking
-	if sorter != nil {
-		defer sortNames(ctx, config, *sorter)()
-	}
-	config.Gallery = page.Gallery // nobody sees a picture in the terminal
-	if hand != nil {
-		draws(&config, *hand)
-		config.DrawMoment = func(ctx context.Context, of int, m art.Moment) (string, error) {
-			name := fmt.Sprintf("%d.webp", of)
-			return name, hand.Moment(ctx, m, filepath.Join(moments, name))
-		}
-	}
-	if err := onPage(ctx, page, config); err != nil {
-		return err
-	}
-	fmt.Println("\nThe session is over. The page stays open until you press Ctrl-C.")
-	<-ctx.Done()
-	return nil
-}
-
-// draws has whoever and wherever nobody has drawn yet drawn during play.
-func draws(config *table.Config, hand artist.Artist) {
-	gallery := config.Gallery
-	config.Draw = func(ctx context.Context, looks art.Looks) (string, error) {
-		extra, err := hand.Draw(ctx, looks)
-		return extra, errors.Join(err, gallery.Stock(hand.Stock))
-	}
-	if hand.Land == "" {
-		return
-	}
-	config.DrawPlace = func(ctx context.Context, scene art.Scene) (string, error) {
-		p, again := gallery.Place(scene.Of)
-		if again {
-			return p.ID, errors.Join(hand.Relight(ctx, p, scene.Light), gallery.Stock(hand.Stock))
-		}
-		id, err := hand.Place(ctx, scene)
-		return id, errors.Join(err, gallery.Stock(hand.Stock))
-	}
-}
-
-// sortNames has a model find out what the names in a game are, and returns what
-// stops it.
-func sortNames(ctx context.Context, config table.Config, model seat.Model) (stop func()) {
-	reader := &names.Reader{Opener: config.Opener, Model: model}
-	listening := names.Listen(ctx, config.Campaign, config.Log, reader.Ask)
-	shown := config.Log.Recorded
-	config.Log.Recorded = func(e game.Event) {
-		shown(e)
-		listening.Hear(e)
-	}
-	return func() {
-		listening.Close()
-		reader.Close()
-	}
-}
-
-// onPage plays a session, once somebody has said how they want to play if the
-// game is new.
-func onPage(ctx context.Context, page *web.Server, config table.Config) error {
-	defer page.Over()
-	at := table.New(config)
-	page.Seat(at)
-	if len(config.Log.Events()) == 0 {
-		config.Status("Waiting to be told, in the browser, how you want to play")
-		if err := page.Choose(ctx); err != nil {
-			return err
-		}
-	}
-	return at.Play(ctx)
-}
-
-// stopped says how to go on after the owner stops a game.
-func stopped(err error, g game.Game) error {
-	if errors.Is(err, context.Canceled) {
-		fmt.Printf("\nStopped. Pick it up again with: campaigner continue %s\n", g.ID)
-		return nil
-	}
-	return err
+	return events[len(events)-1].At
 }

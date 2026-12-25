@@ -87,9 +87,10 @@ Whatever a plan depends on, such as an arrest or an escape, write what follows i
 Before anybody is anyone, they choose whether to watch or whom to play. `cover` in `campaign.json` is what they read:
 
 ```json
-{"cover": {"text": "...", "lines": {"character-folder": "..."}}}
+{"cover": {"pitch": "...", "text": "...", "lines": {"character-folder": "..."}}}
 ```
 
+- `pitch`: one or two short sentences, under the title when they're choosing between campaigns. Say what the place is like and what's wrong, without a secret in it.
 - `text`: two to four plain sentences on what they must know to follow the first scene. Whoever watches is never shown `common/world.md`, so if everything turns on something the whole city takes for granted, such as what mustn't be said aloud, it goes here. No history, and no more than two names.
 - `lines`: leave this out until there are characters. Then, one short sentence for each one there at the start, saying who they are to the others. It's read by people choosing somebody else, so leave out anything the others don't know.
 

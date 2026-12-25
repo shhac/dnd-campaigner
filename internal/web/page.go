@@ -17,6 +17,15 @@ type page struct {
 	mu    sync.Mutex
 	view  *view
 	taken int // how many events the view has had
+	done  int // the furthest event its reader has been done with
+}
+
+// gets notes that the reader is done with an event, and says which is the furthest.
+func (p *page) gets(done int) int {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	p.done = max(p.done, done)
+	return p.done
 }
 
 // catchUp takes in whatever has happened and returns every line so far.

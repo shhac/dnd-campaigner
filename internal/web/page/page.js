@@ -13,14 +13,10 @@ import { music, score, feeling, hush, turnMusic } from './music.js'
 import { post } from './post.js'
 import { hand, nudge, relent, drop, take, question, stopped } from './hand.js'
 import { start, ask, refused } from './start.js'
+import { ending, leave as leaveGame, again as playOn, leaving } from './ending.js'
+import { dress } from './dress.js'
 import { begin as unseen, fetchPictures, due, reveal, picture, late, onShow, leave } from './moment.js'
 
-const typefaces = {
-  poster: '"Barlow Condensed","Arial Narrow",sans-serif',
-  plain: 'Figtree,system-ui,sans-serif',
-  serif: 'Literata,Georgia,serif',
-  typewriter: 'Bitter,Georgia,serif',
-}
 const perMinute = { slow: 150, normal: 215, fast: 320, free: 215 }
 
 let source // the view being opened, or the one on show once it has answered
@@ -43,6 +39,7 @@ function carryOn() {
   drawThinking()
   hand()
   start()
+  ending()
   status()
   light(!now.live.paused && !now.lost && !document.hidden && !(now.live.over && finished()))
   if (now.live.paused || now.speed === 'wait' || now.lost || document.hidden) return
@@ -76,7 +73,7 @@ function tell(says) { now.notice = says; status() }
 async function sit(id) {
   const answer = await post('seat', { who: id, do: 'sit' })
   if (!answer.ok) return tell(answer.says)
-  localStorage.playing = sessionStorage.playing = id
+  remember(id)
   briefing = id
   open(id, false)
 }
@@ -95,7 +92,7 @@ function brief(id) {
 async function rise(id) {
   const answer = await post('seat', { who: id, do: 'rise' })
   if (!answer.ok) return tell(answer.says)
-  localStorage.playing = sessionStorage.playing = ''
+  remember('')
 }
 
 // begin is how they want to play: as somebody, or as nobody, to watch. It can
@@ -107,7 +104,7 @@ async function begin(id) {
   } else if (playing() && id !== now.game.as) await rise(now.game.as)
   ask(false)
   if (id) return sit(id)
-  localStorage.playing = sessionStorage.playing = ''
+  remember('')
   if (now.game.as) open('')
 }
 
@@ -195,11 +192,21 @@ function runFree() {
   if (now.live.free !== free) post('pace', { free })
 }
 
-// open looks through someone's eyes, or everyone's. Private is left out the
-// first time, when the owner's own choice decides.
+// remember is whose eyes this device looks through, for when the page is opened
+// again. It means nothing once another game is on.
+function remember(id) {
+  sessionStorage.eyes = JSON.stringify([now.game.run, id])
+}
+function remembered(run) {
+  const [of, id] = JSON.parse(sessionStorage.eyes || '[]')
+  return of === run ? id : undefined
+}
+
+// open looks through someone's eyes, or everyone's. With neither said, the game
+// goes on as it was left, and the owner's own choice decides about secrets.
 function open(as, secrets) {
   const query = new URLSearchParams()
-  if (as) query.set('as', as)
+  if (as !== undefined) query.set('as', as)
   if (secrets !== undefined) query.set('private', secrets)
   if (current()) { query.set('was', now.game.page); query.set('line', current().n) }
   if (source !== showing) source.close() // it hadn't answered, and isn't wanted now
@@ -210,8 +217,6 @@ function open(as, secrets) {
     showing = opened
     const game = JSON.parse(e.data)
     if (now.game && now.game.run !== game.run) return location.reload() // another game is on at this address
-    const sat = sessionStorage.playing ?? localStorage.playing // whoever they were playing when the page closed
-    if (!now.game && game.live.played?.includes(sat)) { now.game = game; return open(sat, false) }
     now.game = game; now.live = game.live; now.lines = game.lines; now.lost = false
     if (!again) now.at = game.at
     now.at = Math.min(now.at, now.lines.length)
@@ -223,7 +228,9 @@ function open(as, secrets) {
     unseen(back)
     fetchPictures(render)
     $('#people').replaceChildren()
-    dress()
+    dress(now.game.style)
+    document.title = now.game.title
+    controls()
     runFree()
     brief(as)
     render()
@@ -260,13 +267,15 @@ function open(as, secrets) {
     drawThinking()
     hand()
     start()
+    ending()
     status()
   })
+  opened.addEventListener('gone', () => { opened.close(); if (!leaving()) location.reload() })
   opened.onerror = () => {
-    if (opened !== source) return
+    if (opened !== source || leaving()) return
     now.lost = true
     carryOn()
-    if (opened.readyState === EventSource.CLOSED) setTimeout(() => opened === source && find(as), 3000)
+    if (opened.readyState === EventSource.CLOSED) setTimeout(() => opened === source && find(as ?? now.game?.as), 3000)
   }
 }
 
@@ -275,15 +284,8 @@ function open(as, secrets) {
 async function find(as) {
   const [status, run] = await fetch('run').then(async r => [r.status, await r.text()], () => [0, ''])
   if (status === 401 || (status === 200 && run !== now.game?.run)) return location.reload()
-  if (status === 200) return open(as, now.game.private)
+  if (status === 200) return open(as, now.game?.private)
   setTimeout(find, 3000, as)
-}
-
-function dress() {
-  const { style: s, title } = now.game, root = document.documentElement.style
-  for (const [k, v] of Object.entries({ sky: s.sky, ground: s.ground, ink: s.ink, paper: s.paper, hush: s.hush, slant: s.slant, ragged: s.ragged, move: s.movement, dots: s.dots, head: typefaces[s.heading], read: typefaces[s.reading] })) root.setProperty('--' + k, v)
-  document.title = title
-  controls()
 }
 
 // ---- hands ----
@@ -324,7 +326,7 @@ const carrying = {
   picture: n => { picture(+n); carryOn() },
   play: begin,
   sheet,
-  eyes: id => { sessionStorage.playing = id; open(id, false) },
+  eyes: id => { remember(id); open(id, false) },
   nudge, relent, sit, rise,
   line: at => jump(+at),
   page: openBook,
@@ -338,6 +340,9 @@ const named = {
   eyes: b => choices(b.dataset.id, b),
   raise, back, question,
   speak: cutIn,
+  leave: () => { close(); leaveGame() },
+  home: leaveGame,
+  again: playOn,
   spot: ahead,
   secret: () => open('', !now.game.private),
   next: pressOn,
@@ -399,4 +404,4 @@ for (const [id, says] of [['back', 'Back'], ['next', 'Next'], ['story', 'Story s
 document.fonts.addEventListener('loadingdone', () => current() && say(current())) // bubbles are placed by their size
 take(carryOn)
 wake()
-open('')
+fetch('run').then(r => r.text(), () => '').then(run => open(remembered(run)))

@@ -50,6 +50,8 @@ type Campaign struct {
 // Cover is what somebody choosing how to play is shown, before they are anybody.
 // It gives nothing away.
 type Cover struct {
+	// Pitch is one line for somebody choosing between campaigns.
+	Pitch string `json:"pitch"`
 	// Text is what anyone has to know about the world to follow the first scene.
 	Text string `json:"text"`
 	// Lines say who each character is to the others, by their folder's name.

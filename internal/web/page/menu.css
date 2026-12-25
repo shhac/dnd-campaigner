@@ -1,0 +1,117 @@
+/* The menu. A campaign's own screens wear its colours, as its game does. */
+body{overflow:auto}
+#menu{min-height:100dvh;position:relative;isolation:isolate}
+.art{position:fixed;inset:0;z-index:-1;background:var(--ink)}
+.art img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:arrive .8s}
+.name{font:800 clamp(52px,13vw,104px)/.88 var(--head);margin:0;text-wrap:balance;letter-spacing:-.01em;text-shadow:0 2px 22px color-mix(in srgb,var(--ink) 70%,transparent)}
+.icon{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.button,.saved .on{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 18px;font:800 21px/1.1 var(--head);text-align:left;text-decoration:none;color:var(--paper);background:color-mix(in srgb,var(--ink) 88%,transparent);border-bottom:4px solid color-mix(in srgb,var(--paper) 30%,var(--ink));transition:background .15s}
+.button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--paper) 18%,var(--ink))}
+.button.main{background:var(--paper);color:var(--ink);border-color:var(--ground)}
+.button.main:is(:hover,:focus-visible){background:color-mix(in srgb,var(--paper) 88%,var(--ground))}
+.button small,.saved small,.cover small{display:block;font:600 16px/1.3 var(--head);opacity:.85;margin-top:3px}
+.button.main .icon,.button .play{fill:currentColor}
+.button.main b{display:block;font-size:27px}
+a:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+.back,#hear{position:absolute;top:10px;z-index:5;width:48px;height:48px;min-height:0;padding:0;display:grid;place-items:center;border:0;color:var(--paper);background:color-mix(in srgb,var(--ink) 62%,transparent)}
+.back{left:10px}
+.back .icon{fill:currentColor}
+#hear{right:10px}
+#says{position:fixed;left:50%;translate:-50% 0;bottom:16px;z-index:9;margin:0;width:max-content;max-width:calc(100vw - 24px);padding:12px 18px;background:var(--paper);color:var(--ink);font:600 18px/1.3 var(--head);border-bottom:5px solid var(--ground)}
+#says:empty{display:none}
+.busy #menu{opacity:.45;pointer-events:none;transition:opacity .2s}
+
+/* the title */
+.opening .foot{min-height:100dvh;display:grid;align-content:space-between;justify-items:start;gap:10px;padding:max(56px,8vh) 18px 22px;grid-template-rows:1fr}
+.opening .foot>*{width:min(420px,100%)}
+.opening .name{align-self:start;font-size:clamp(68px,20.5vw,150px);width:auto}
+.opening p{background:var(--ink);margin:0;padding:12px 16px;font:600 18px/1.35 var(--head)}
+
+/* the campaigns */
+.campaigns{display:grid;grid-template-rows:auto 1fr;height:100dvh}
+.campaigns header{padding:14px 70px 12px}
+.campaigns h1{font-size:40px;line-height:1.1}
+.campaigns .row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px 20px;scroll-padding:0 18px;scrollbar-width:thin;scrollbar-color:var(--paper) transparent}
+.cover{position:relative;flex:0 0 min(84vw,calc((100dvh - 96px)*.64));scroll-snap-align:center;display:grid;align-content:space-between;padding:20px;overflow:hidden;color:var(--paper);text-decoration:none;background:var(--sky);border-bottom:7px solid var(--ground)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .5s}
+.cover:is(:hover,:focus-visible) img{scale:1.035}
+.cover::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,color-mix(in srgb,var(--ink) 92%,transparent) 62%)}
+.cover .name{position:relative;z-index:1;font-size:clamp(40px,6.5dvh,62px)}
+.cover p{position:relative;z-index:1;margin:0;font:19px/1.35 var(--read)}
+.cover small{margin-top:9px;opacity:1}
+.cover small::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;background:var(--ground);rotate:45deg}
+
+/* one campaign */
+.page{display:grid;gap:12px;align-content:start;width:min(560px,100%);min-height:100dvh;padding:76px 18px 40px}
+.page .name{min-height:min(52vh,430px)}
+.page h2{font:800 26px/1 var(--head);margin:14px 0 0;text-shadow:0 1px 10px var(--ink)}
+.page::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(transparent min(30vh,260px),color-mix(in srgb,var(--ink) 90%,transparent) min(74vh,640px))}
+.about{font:18px/1.5 var(--read)}
+.about p{margin:10px 0 0}
+.party{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.party li{display:grid;grid-template-columns:62px 1fr;min-height:62px;align-items:center;gap:14px;font:500 17px/1.3 var(--head);background:color-mix(in srgb,var(--ink) 82%,transparent);border-bottom:4px solid var(--c)}
+.party b{display:block;font:800 21px/1.15 var(--head)}
+.party li>span:last-child{padding:6px 10px 6px 0}
+.face{align-self:stretch;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 34%,var(--ink));color:var(--c);font:800 30px/1 var(--head)}
+.face.drawn{background:var(--c);overflow:hidden}
+.face i{width:100%;height:100%;min-height:58px;background-size:310%;background-repeat:no-repeat}
+
+.saved{background:color-mix(in srgb,var(--ink) 90%,transparent);border-bottom:4px solid var(--ground)}
+.saved .on{width:100%;border:0;padding:14px;background:none;align-items:center;min-height:76px;position:relative}
+.saved .on>span{flex:1}
+.saved .on>.icon{fill:currentColor;width:30px;height:30px}
+.saved.drawn .on{flex-wrap:wrap;padding:0 14px 14px 0}
+.saved.drawn .on img{flex:0 0 calc(100% + 14px);aspect-ratio:21/9;object-fit:cover}
+.saved.drawn .on>span{padding-left:14px}
+.saved .on:is(:hover,:focus-visible){background:color-mix(in srgb,var(--paper) 10%,transparent)}
+.saved b{display:block;font-size:23px;line-height:1.1}
+.saved q{display:block;margin-top:9px;font:italic 17px/1.4 var(--read);quotes:none;opacity:.92}
+.saved .as{display:inline-flex;align-items:center;gap:7px;margin-top:9px;padding:4px 9px;font:600 16px/1.1 var(--head);background:color-mix(in srgb,var(--c) 26%,var(--ink));border-bottom:3px solid var(--c)}
+.saved .as .icon{width:18px;height:18px}
+details>summary{display:flex;align-items:center;min-height:44px;padding:0 14px;cursor:pointer;font:600 17px/1 var(--head);list-style:none;gap:10px}
+details>summary::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;rotate:-45deg;transition:rotate .15s;margin:0 3px}
+details[open]>summary::before{rotate:45deg;translate:0 -2px}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:3px solid var(--paper);outline-offset:-3px}
+.saved details .button{width:100%;font-size:18px;min-height:52px;border:0;border-top:1px solid color-mix(in srgb,var(--paper) 16%,transparent);background:none}
+.saved details .button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--paper) 12%,transparent)}
+.page>details{background:color-mix(in srgb,var(--ink) 70%,transparent);margin-top:8px}
+
+/* how to play it */
+.settings .page .name{min-height:0;font-size:clamp(44px,10vw,72px)}
+.settings .page::before{background:color-mix(in srgb,var(--ink) 66%,transparent)}
+#how{display:grid;gap:10px}
+#how fieldset{border:0;margin:0;padding:12px 14px;background:color-mix(in srgb,var(--ink) 90%,transparent)}
+#how legend{float:left;width:100%;font:800 21px/1.1 var(--head);padding:0 0 10px}
+.tick small,#how fieldset small{display:block;font:500 16px/1.3 var(--head);opacity:.85;margin-top:3px}
+#how fieldset small{margin-top:9px}
+.lengths{clear:both;display:flex;gap:6px}
+.lengths label{flex:1;position:relative}
+.lengths input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+.lengths span{display:grid;place-items:center;min-height:50px;font:800 22px/1 var(--head);background:color-mix(in srgb,var(--paper) 13%,var(--ink))}
+.lengths input:checked+span{background:var(--paper);color:var(--ink)}
+.lengths input:focus-visible+span{outline:3px solid var(--paper);outline-offset:2px}
+.tick{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:12px 14px;cursor:pointer;background:color-mix(in srgb,var(--ink) 90%,transparent)}
+.tick b{display:block;font:800 21px/1.1 var(--head)}
+.tick input{appearance:none;width:54px;height:30px;margin:0;background:color-mix(in srgb,var(--paper) 22%,var(--ink));cursor:pointer;position:relative;transition:background .15s}
+.tick input::after{content:"";position:absolute;inset:4px auto 4px 4px;width:22px;background:var(--paper);transition:left .15s}
+.tick input:checked{background:var(--ground)}
+.tick input:checked::after{left:28px}
+#how details{background:color-mix(in srgb,var(--ink) 90%,transparent)}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 14px;font:600 18px/1.2 var(--head)}
+.pick select{flex:none;min-height:44px;padding:0 10px;font:600 17px/1 var(--head);color:inherit;background:var(--ink);border:2px solid color-mix(in srgb,var(--paper) 40%,var(--ink));border-radius:0}
+.pick:last-child{padding-bottom:14px}
+
+@media(min-aspect-ratio:1/1) {
+  .opening .foot{padding:9vh 5vw 8vh;align-content:center;grid-template-rows:none;gap:14px}
+  .opening .name{margin-bottom:3vh;font-size:clamp(68px,7vw,150px)}
+  .campaigns header{padding:20px 80px 16px}
+  .campaigns h1{font-size:52px}
+  .campaigns .row{padding:0 5vw 28px;gap:20px;scroll-snap-type:x proximity}
+  .page{margin-left:4vw;width:min(520px,44vw)}
+  .page .name{min-height:0;margin-bottom:10px;font-size:clamp(52px,6.5vw,104px)}
+  .page::before{background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 80%,transparent) 30%,transparent 62%)}
+}
+@media(prefers-reduced-motion:reduce) {
+  *{animation:none!important;transition:none!important}
+}

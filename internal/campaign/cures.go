@@ -49,7 +49,6 @@ var (
 	featurePattern = regexp.MustCompile(`^- \*\*(.+?)\*\*(.*)$`)
 	givesBack      = regexp.MustCompile(`(?i)\b(regain|restor)\w*\s+(\d*d\d+)\s*(?:\+\s*([\w ]*?))?\s*(?:HP|hit points?)\b`)
 	mentionsPoints = regexp.MustCompile(`(?i)\b(?:regain|restor|heal)\w*\s+[^.;]*\b(?:HP|hit points?)\b`)
-	eachRest       = regexp.MustCompile(`(?i)\bonce per\b[^.]*\brest\b`)
 	eachPerson     = regexp.MustCompile(`(?i)\b(?:person|creature)\b[^.]*\bonce per\b[^.]*\brest\b`)
 	hisOwnDice     = regexp.MustCompile(`(?i)number of hit dice`)
 	extraAtRest    = regexp.MustCompile(`(?i)\bregains?\s+(?:an\s+)?extra\s+(\d*d\d+)`)

@@ -29,8 +29,9 @@ type live struct {
 	Free     bool   `json:"free"` // the game doesn't wait for a reader
 	Held     bool   `json:"held"` // the table is waiting for the reader
 	Over     bool   `json:"over"`
-	Open     bool   `json:"open"`     // people can sit down
-	Choosing bool   `json:"choosing"` // the game waits to be told how somebody wants to play
+	Broke    bool   `json:"broke,omitempty"` // it's over because something went wrong
+	Open     bool   `json:"open"`            // people can sit down
+	Choosing bool   `json:"choosing"`        // the game waits to be told how somebody wants to play
 	// Eyes are who in the party this page could look through or play.
 	Eyes []Person `json:"eyes"`
 	// Past changes when the prologue ends, and with it what a player's own pages say.
@@ -50,8 +51,10 @@ type live struct {
 	Nudged map[string]string `json:"nudged,omitempty"`
 }
 
-func newPace(already int) *pace {
-	return &pace{moved: make(chan struct{}), read: already, last: already, previous: already}
+// newPace starts with the reader done with this many events. If there are more, one
+// turn is prepared while they catch up.
+func newPace(read int) *pace {
+	return &pace{moved: make(chan struct{}), read: read, last: read, previous: read}
 }
 
 // change alters the pace and tells everyone waiting on it.

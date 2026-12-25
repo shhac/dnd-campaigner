@@ -85,16 +85,30 @@ func (c *Campaign) CharacterForGM(id string, past game.Past) []Doc {
 
 var actFile = regexp.MustCompile(`(?:^|/)act-(\d+)\b`)
 
+// Acts is how many acts the story has.
+func (c *Campaign) Acts() int {
+	last := 1
+	for _, d := range c.docs {
+		last = max(last, actOf(d.Path))
+	}
+	return last
+}
+
+// actOf is the act that a file is kept back for, or 0.
+func actOf(file string) int {
+	m := actFile.FindStringSubmatch(file)
+	if m == nil {
+		return 0
+	}
+	n, _ := strconv.Atoi(m[1])
+	return n
+}
+
 // GMFiles lists what the Game Master may look up, leaving out any later act.
 func (c *Campaign) GMFiles(act int) []string {
 	var files []string
 	for _, d := range c.docs {
-		if m := actFile.FindStringSubmatch(d.Path); m != nil {
-			if n, _ := strconv.Atoi(m[1]); n > act {
-				continue
-			}
-		}
-		if c.ofPrologue(d.Path) {
+		if actOf(d.Path) > act || c.ofPrologue(d.Path) {
 			continue
 		}
 		files = append(files, d.Path)

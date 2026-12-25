@@ -9,7 +9,7 @@ import (
 )
 
 // lastSeen is somebody as this viewer's page was last told to draw them.
-func lastSeen(s *Server, as, who string) Person {
+func lastSeen(s *Solo, as, who string) Person {
 	last := Person{}
 	for _, l := range through(s, as).catchUp() {
 		for _, p := range l.Met {

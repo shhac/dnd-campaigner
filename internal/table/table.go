@@ -132,6 +132,9 @@ type Table struct {
 	beside   map[string][]string
 	going    []string
 
+	// work is whatever goes on in the background, which is over before the table is.
+	work sync.WaitGroup
+
 	// mu guards turn, played, asides and unseen: tool calls arrive on another goroutine while the
 	// table waits for the model to finish, and people come and go as they like.
 	mu     sync.Mutex
@@ -164,6 +167,9 @@ func New(c Config) *Table {
 // Play runs the session until it ends or ctx is cancelled. A cancelled session
 // can be picked up where it stopped.
 func (t *Table) Play(ctx context.Context) error {
+	ctx, stop := context.WithCancel(ctx)
+	defer t.pack()
+	defer stop()
 	defer t.leave()
 	defer func() { _ = t.letGo("") }() // the session is stopping already, and says why
 	t.life = ctx

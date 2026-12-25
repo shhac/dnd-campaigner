@@ -11,24 +11,24 @@ You need Go and a signed-in [Claude Code](https://claude.com/claude-code). Playi
 ```
 go build -o bin/campaigner ./cmd/campaigner   # again after each update
 
-bin/campaigner play the-ember-tithe --web     # start a game, play its first session and watch it in your browser
-bin/campaigner continue --web                 # play the newest game's next session
+bin/campaigner serve                          # then open the address it prints
 ```
 
-`play` takes a campaign's folder name: `banked-fires`, `the-dimming`, `the-ember-tithe`, `the-gilded-accord`, `the-rot-beneath`, `the-starving-reach` or `the-vault-of-echoes`. [campaigns/](campaigns/README.md) says what each is about.
+That opens on a menu. **Continue** goes back to the game you played last, at the line you'd read up to, and **Campaigns** shows all seven, each with its own screen, its party and your saved games. [campaigns/](campaigns/README.md) says what each is about.
 
 The AIs play everyone, unless you [play a character yourself](#playing-a-character) or nudge one, which you can do in the browser at any point. A scene is 15 to 40 minutes of reading, and a session is four of them unless you say otherwise. You can stop anywhere, or try `--beats 1` first.
 
-**Stop at any time with Ctrl-C.** Everything so far is saved, and `continue` picks up where it stopped. Each `play` starts a separate game, so with several on the go, name the one you want:
+### The menu
 
-```
-bin/campaigner games                                    # list saved games, newest first
-bin/campaigner continue the-ember-tithe-2026-12-23-2
-```
+Each saved game shows where you left it, whose eyes you had, and the last thing you were told, never anything you haven't read. Open **More** under one to:
+
+- **change the settings** before you go on: how many scenes the next session has, which act the story has got to, whether to fade to black, whether to draw new pictures, and which AI plays whom.
+- **go back to the end of an earlier session**, and play on from there differently. That makes a copy, so the game you had is still there.
+- **put it away**, if you're done with it. It goes to the bottom of the campaign's screen, and you can bring it back. Nothing on the page deletes a game.
+
+While you play, **Save and leave** is under the cog. When a session is over you can start the next one or go back to the menu. One game is on at a time, and it uses nothing while you're away from it. **Ctrl-C** in the terminal stops everything at any moment, and that's saved too.
 
 ### In your browser
-
-With `--web`, the program prints an address to open on this computer. Without it, the game is printed in the terminal instead.
 
 A new game starts by asking how you want to play: watch everyone, or be one of the characters there at the start. You can change it whenever you like. Some campaigns open with a short scene that only one character was there for. You're shown it if you're watching or playing them, and it's left out if you're somebody else, who wouldn't know.
 
@@ -126,16 +126,28 @@ You can play more than one character, each in a browser tab of their own, and so
 With `--tailscale`, the game is also at an address that your other devices can open from anywhere, over your private [Tailscale](https://tailscale.com) network. It is never on the public internet.
 
 ```
-bin/campaigner play the-ember-tithe --tailscale
+bin/campaigner serve --tailscale
 ```
 
 This computer needs Tailscale running, with [HTTPS turned on](https://tailscale.com/kb/1153/enabling-https) for your network, and it has to stay awake. On a Mac, put `caffeinate -i` in front of the command.
 
-Devices signed in to Tailscale as you go straight in. Anybody else on your network needs the PIN printed when the game starts, which is new each time. The address stays the same from one game to the next, so it's worth a bookmark. If something else uses port 8443, choose another with `--tailscale-port`.
+Devices signed in to Tailscale as you go straight in. Anybody else on your network needs the PIN printed when the game starts, which is new each time. They can join whichever game is on, but the menu and your saved games are only for you. The address stays the same, so it's worth a bookmark. If something else uses port 8443, choose another with `--tailscale-port`.
 
-`continue` and `show` take `--tailscale` too.
+`play`, `continue` and `show` take `--tailscale` too.
 
 ### In the terminal
+
+You can skip the menu:
+
+```
+bin/campaigner play the-ember-tithe                     # start a game, and print it here
+bin/campaigner play the-ember-tithe --web               # start one in your browser instead
+bin/campaigner games                                    # list saved games, newest first
+bin/campaigner continue                                 # the next session of the game you played last
+bin/campaigner continue the-ember-tithe-2026-12-23-2    # or of the one you name
+```
+
+`play` takes a campaign's folder name.
 
 Each block says who it came from and who noticed. Speech is in quotes and actions are in italics. Each party member has a colour, and everyone outside the party shares another.
 

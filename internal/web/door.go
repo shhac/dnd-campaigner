@@ -40,7 +40,7 @@ type door struct {
 
 // Share lets the page be opened at another address, by the owner or with the PIN
 // it returns. Host is that address as a browser asks for it.
-func (s *Server) Share(host, owner string) (pin string) {
+func (s *Site) Share(host, owner string) (pin string) {
 	n, err := rand.Int(rand.Reader, big.NewInt(1_000_000))
 	if err != nil {
 		panic(err) // this computer has no randomness, so nothing here is safe
@@ -50,10 +50,12 @@ func (s *Server) Share(host, owner string) (pin string) {
 	return d.pin
 }
 
+func (d *door) isOwner(r *http.Request) bool {
+	return d.owner != "" && strings.EqualFold(r.Header.Get(personHeader), d.owner)
+}
+
+// knows is whether somebody has shown the PIN.
 func (d *door) knows(r *http.Request) bool {
-	if d.owner != "" && strings.EqualFold(r.Header.Get(personHeader), d.owner) {
-		return true
-	}
 	pass, err := r.Cookie(passCookie)
 	if err != nil {
 		return false
@@ -64,7 +66,7 @@ func (d *door) knows(r *http.Request) bool {
 }
 
 // admit serves the page to those it knows, and to anybody else a page that asks
-// for the PIN.
+// for the PIN. The PIN is for the game that's on, and not for the owner's others.
 func (d *door) admit(inside http.Handler) http.Handler {
 	assets, _ := fs.Sub(files, "door") // the folder is built in
 	outside := http.NewServeMux()
@@ -75,11 +77,16 @@ func (d *door) admit(inside http.Handler) http.Handler {
 		http.Error(w, "This needs the PIN.", http.StatusUnauthorized)
 	})
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if d.knows(r) {
+		switch {
+		case d.isOwner(r):
+			owned(inside).ServeHTTP(w, r)
+		case !d.knows(r):
+			outside.ServeHTTP(w, r)
+		case d.owner == "": // the owner can't be told from anybody else, and has the PIN
+			owned(inside).ServeHTTP(w, r)
+		default:
 			inside.ServeHTTP(w, r)
-			return
 		}
-		outside.ServeHTTP(w, r)
 	})
 }
 

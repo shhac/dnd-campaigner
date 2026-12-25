@@ -1,4 +1,5 @@
 // The people, and what they say and do.
+import { portrait, initial } from './dress.js'
 import { $, el, draw } from './dom.js'
 import { icon } from './icons.js'
 import { late } from './moment.js'
@@ -11,17 +12,11 @@ const shapes = [
   { h: 1.04, d: 'M100 14c21 0 35 17 35 42 0 21-8 37-18 45 2 11 12 14 32 19 30 7 42 28 44 62l5 118H2l5-118c2-34 14-55 44-62 20-5 30-8 32-19-10-8-18-24-18-45 0-25 14-42 35-42Z' },
 ]
 const pick = id => [...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % shapes.length
-const initial = name => ([...name.replace(/^(the|a|an) /i, '')][0] || '?').toUpperCase()
 export const picture = (p, mood = 'neutral') => `art/${now.game.page}/${p.id}/${p.look}/${mood}`
 export const dots = () => el('span', { className: 'dots' }, el('i'), el('i'), el('i'))
 
 // face is a small square of someone's face.
-export function face(p) {
-  if (!p.head) return el('span', { className: 'face' }, initial(p.name))
-  const zoom = 3.1, x = ((.5 - p.head.x * zoom) / (1 - zoom)) * 100
-  const y = Math.max(0, p.head.top - .03) * 150
-  return el('span', { className: 'face drawn' }, el('i', { css: { 'background-image': `url("${picture(p)}")`, 'background-position': `${x}% ${y}%` } }))
-}
+export const face = p => portrait(p.name, p.head, p.head && picture(p))
 
 function figure(p) {
   const s = p.head ? { h: 1 } : shapes[pick(p.id)]

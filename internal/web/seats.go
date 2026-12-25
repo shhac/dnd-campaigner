@@ -51,8 +51,15 @@ func (t taking) mayRead(p *page, id string) bool {
 	return (p.view.Everyone() && p.view.Private) || p.view.As == id || p.hand == by.hand || p.view.As == by.as
 }
 
-// Seat lets people reading the page take part from now on.
-func (s *Server) Seat(t Seats) { s.pace.change(func() { s.pace.seats = t }) }
+// Seat lets people reading the page take part from now on. Whoever was playing
+// somebody when they left has their seat back.
+func (s *Server) Seat(t Seats) {
+	var sat []string
+	if s.Left != nil && s.Left.Playing && t.Sit(s.Left.As) == nil {
+		sat = []string{s.Left.As}
+	}
+	s.pace.change(func() { s.pace.seats, s.pace.sat = t, sat })
+}
 
 // Asking says whose turn is waiting for a person, or nobody's.
 func (s *Server) Asking(who string, only game.Kind) {

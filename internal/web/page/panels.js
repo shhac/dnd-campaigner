@@ -73,7 +73,7 @@ function message() {
   const { live, lines, lost, speed } = now, who = thinker()
   if (lost) return 'The game isn’t answering. It may have been stopped in the terminal.'
   if (live.paused) return live.over ? '' : 'Paused. The table waits for you.'
-  if (live.over && shown() === lines.length - 1) return 'That’s all of it, for now.'
+  if (live.over && finished()) return now.game.menu ? '' : 'That’s all of it, for now.'
   if (live.choosing) return ''
   if (playing() && me()?.dead) return 'You have died. You can still watch, or play somebody else.'
   if (playing() && me()?.down) return 'You’re out cold. The table rolls to see whether you hold on.'

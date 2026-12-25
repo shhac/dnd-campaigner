@@ -21,7 +21,7 @@ func TestASheetSaysWhoSomebodyIsFirst(t *testing.T) {
 
 // What somebody can do now would tell whoever plays their prologue how it ends.
 func TestAPrologueKeepsLaterAbilitiesBack(t *testing.T) {
-	bolt := func(s *Server) bool {
+	bolt := func(s *Solo) bool {
 		return slices.ContainsFunc(s.selfOf("jory-tallack").Checks, func(c check) bool { return c.Name == "fire bolt" })
 	}
 	if !bolt(open(t, "banked-fires")) {

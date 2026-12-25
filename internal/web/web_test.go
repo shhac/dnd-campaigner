@@ -15,7 +15,7 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
-func open(t *testing.T, id string, events ...game.Event) *Server {
+func open(t *testing.T, id string, events ...game.Event) *Solo {
 	t.Helper()
 	dir := "../../campaigns/" + id
 	c, err := campaign.Load(dir)
@@ -41,7 +41,7 @@ func open(t *testing.T, id string, events ...game.Event) *Server {
 	return s
 }
 
-func through(s *Server, as string) *page {
+func through(s *Solo, as string) *page {
 	return &page{view: newView(Viewer{As: as}, s.Campaign, s.look), all: s.Events}
 }
 
@@ -244,7 +244,7 @@ func TestTheOpeningIsCalledByItsOwnName(t *testing.T) {
 	arrival := game.Event{Kind: game.Arrival, Who: []string{"corwin-voss", "tilda-brannock"}, Place: game.OpeningPlace, SeenBy: []string{"corwin-voss", "tilda-brannock"}}
 	speech := game.Event{Kind: game.Speech, Actor: "corwin-voss", Text: "Evening.", SeenBy: arrival.SeenBy}
 	move := game.Event{Kind: game.Move, Actor: game.GM, Who: arrival.Who, Place: "a doorway", SeenBy: arrival.SeenBy}
-	shown := func(s *Server) (all []string) {
+	shown := func(s *Solo) (all []string) {
 		for _, l := range through(s, "").catchUp() {
 			if l.Stage != nil {
 				all = append(all, l.Stage.Place)

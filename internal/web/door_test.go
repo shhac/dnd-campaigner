@@ -16,7 +16,7 @@ const (
 )
 
 // ask sends a request the way Tailscale passes one on.
-func ask(t *testing.T, s *Server, method, address, body string, headers ...string) (*http.Response, string) {
+func ask(t *testing.T, s *Solo, method, address, body string, headers ...string) (*http.Response, string) {
 	t.Helper()
 	r, err := http.NewRequestWithContext(t.Context(), method, "http://"+s.Address()+address, strings.NewReader(body))
 	if err != nil {
@@ -44,13 +44,13 @@ func ask(t *testing.T, s *Server, method, address, body string, headers ...strin
 	return answer, string(said)
 }
 
-func shared(t *testing.T, as string) (*Server, string) {
+func shared(t *testing.T, as string) (*Solo, string) {
 	t.Helper()
 	s := open(t, "the-dimming", game.Event{Kind: "narration", Text: "The secret is out."})
 	return s, s.Share(away, as)
 }
 
-func knock(t *testing.T, s *Server, pin string, headers ...string) *http.Response {
+func knock(t *testing.T, s *Solo, pin string, headers ...string) *http.Response {
 	t.Helper()
 	answer, _ := ask(t, s, "POST", "/door/pin", `{"pin":"`+pin+`"}`, append([]string{"Content-Type", "application/json", "Origin", "https://" + away}, headers...)...)
 	return answer

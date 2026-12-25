@@ -18,7 +18,8 @@ func newStudio() studio {
 // atADesk draws something once there's room to, and does what that comes back
 // with between turns.
 func (t *Table) atADesk(draw func(context.Context) func() error) {
-	go func(ctx context.Context) {
+	ctx := t.life
+	t.work.Go(func() {
 		select {
 		case t.studio.desks <- struct{}{}:
 		case <-ctx.Done():
@@ -26,7 +27,7 @@ func (t *Table) atADesk(draw func(context.Context) func() error) {
 		}
 		defer func() { <-t.studio.desks }()
 		t.studio.done <- draw(ctx)
-	}(t.life)
+	})
 }
 
 // undrawn tells the owner why there won't be a picture. Play goes on without.
@@ -53,6 +54,19 @@ func (t *Table) hang() error {
 			}
 		default:
 			return nil
+		}
+	}
+}
+
+// pack waits for the background work, which has been told to stop, so that nothing
+// is still using the game once it's put down. A picture that was finished in time
+// is kept.
+func (t *Table) pack() {
+	t.work.Wait()
+	for t.state().Open && len(t.studio.done) > 0 {
+		if err := (<-t.studio.done)(); err != nil {
+			t.Status("a finished picture couldn't be kept: " + err.Error())
+			return
 		}
 	}
 }

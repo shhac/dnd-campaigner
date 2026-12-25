@@ -49,6 +49,23 @@ type Game struct {
 	Campaign string    `json:"campaign"`
 	Created  time.Time `json:"created"`
 	Settings Settings  `json:"settings"`
+	// Away is a game the owner has put out of sight.
+	Away bool `json:"away,omitempty"`
+	// From is the game this one was copied from, at the end of an earlier session.
+	From string `json:"from,omitempty"`
+	// Acts is the furthest act the GM could read in each session. A copy that goes
+	// back to one can't read further than it did then.
+	Acts []int `json:"acts,omitempty"`
+}
+
+// Opens notes how a session is about to be played, counting from 1.
+func (g *Game) Opens(session int) {
+	acts := slices.Clone(g.Acts)
+	for len(acts) < session {
+		acts = append(acts, g.Settings.Act)
+	}
+	acts[session-1] = g.Settings.Act
+	g.Acts = acts
 }
 
 // Store is the private folder saved games live in. It is outside this repository
@@ -75,18 +92,7 @@ func (s Store) Create(campaign string, settings Settings, now time.Time) (Game, 
 }
 
 // Save writes a game's settings.
-func (s Store) Save(g Game) error {
-	data, err := json.MarshalIndent(g, "", "  ")
-	if err != nil {
-		return err
-	}
-	// Written beside and swapped in, so a crash can't leave half a file.
-	file := filepath.Join(s.Dir, g.ID, "game.json")
-	if err := os.WriteFile(file+".new", append(data, '\n'), 0o600); err != nil {
-		return err
-	}
-	return os.Rename(file+".new", file)
-}
+func (s Store) Save(g Game) error { return swapIn(filepath.Join(s.Dir, g.ID, "game.json"), g) }
 
 // Get finds a saved game.
 func (s Store) Get(id string) (Game, error) {

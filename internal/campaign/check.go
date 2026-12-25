@@ -40,6 +40,9 @@ func (c *Campaign) Problems() []string {
 	if p := c.Prologue; p != nil && p.before.Text == "" {
 		found = append(found, "party/"+p.Who+"/before.md is missing or empty, so in a game that leaves the prologue out they wouldn't know what happened")
 	}
+	if c.Cover.Text != "" && c.Cover.Pitch == "" {
+		found = append(found, "campaign.json has no pitch in its cover, for whoever is choosing between campaigns")
+	}
 	for id := range c.Cover.Lines {
 		if !c.InParty(id) {
 			found = append(found, fmt.Sprintf("campaign.json has a line about %q, who isn't in party/", id))

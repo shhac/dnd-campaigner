@@ -177,7 +177,8 @@ func (t *Table) drawnSoFar() int {
 func (t *Table) sketch(m art.Moment, e game.Event) {
 	t.plates.asked[e.Settle] = true
 	t.plates.left++
-	go func(ctx context.Context) {
+	ctx := t.life
+	t.work.Go(func() {
 		picture, err := t.DrawMoment(ctx, e.Settle, m)
 		t.studio.done <- func() error {
 			t.plates.left--
@@ -188,7 +189,7 @@ func (t *Table) sketch(m art.Moment, e game.Event) {
 			_, err := t.write(e)
 			return err
 		}
-	}(t.life)
+	})
 }
 
 // dry waits a while for the pictures of a session that is about to close.

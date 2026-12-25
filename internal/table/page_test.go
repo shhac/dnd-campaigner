@@ -58,7 +58,7 @@ type openPage struct {
 }
 
 // serve puts a game on a page until the test is over.
-func serve(t *testing.T, config web.Config) *web.Server {
+func serve(t *testing.T, config web.Config) *web.Solo {
 	t.Helper()
 	page, err := web.Start(config)
 	if err != nil {
@@ -347,7 +347,7 @@ func TestThePageDoesNotGiveAwayWhoIsAround(t *testing.T) {
 	}
 }
 
-func tell(t *testing.T, page *web.Server, what, body string) int {
+func tell(t *testing.T, page *web.Solo, what, body string) int {
 	t.Helper()
 	r, _ := http.NewRequest(http.MethodPost, page.URL()+what, strings.NewReader(body))
 	r.Header.Set("Content-Type", "application/json")

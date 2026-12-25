@@ -119,21 +119,21 @@ func (t *Table) teach(ctx context.Context) <-chan []offer {
 		c, _ := t.Campaign.Character(id)
 		work = append(work, func() offer { return t.waysFor(ctx, c) })
 	}
-	return together(work)
+	return together(&t.work, work)
 }
 
-// together does several things at once in the background, and hands back what came
-// of them all, in order.
-func together[T any](work []func() T) <-chan []T {
+// together does several things at once in the background, for whoever waits for
+// them, and hands back what came of them all, in order.
+func together[T any](by *sync.WaitGroup, work []func() T) <-chan []T {
 	all, done := make([]T, len(work)), make(chan []T, 1)
 	var working sync.WaitGroup
 	for i, do := range work {
 		working.Go(func() { all[i] = do() })
 	}
-	go func() {
+	by.Go(func() {
 		working.Wait()
 		done <- all
-	}()
+	})
 	return done
 }
 

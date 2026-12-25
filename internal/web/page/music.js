@@ -64,6 +64,7 @@ function tick() {
 }
 
 export function score(how, feel = calm) {
+  if (JSON.stringify(wanted?.how) !== JSON.stringify(how)) stop() // another campaign
   wanted = { how, feel }
   tick()
 }

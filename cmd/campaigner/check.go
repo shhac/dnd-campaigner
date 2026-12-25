@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"path/filepath"
 
 	"github.com/spf13/cobra"
 
@@ -58,8 +59,15 @@ func check(cmd *cobra.Command, id string) (problems []string, summary string) {
 	if _, err := web.ReadTheme(dir); err != nil {
 		problems = append(problems, err.Error())
 	}
-	if _, err := art.Load(dir); err != nil {
+	gallery, err := art.Load(dir)
+	if err != nil {
 		problems = append(problems, err.Error())
+	}
+	_, undrawn := os.Stat(filepath.Join(dir, "art"))
+	for _, shape := range art.Shapes {
+		if undrawn == nil && gallery.Cover[shape] == "" {
+			problems = append(problems, fmt.Sprintf("the menu has no picture for it: art/cover/%s.webp", shape))
+		}
 	}
 	return problems, fmt.Sprintf("characters: %d, there at the start: %d", len(c.Party), len(c.Starting))
 }

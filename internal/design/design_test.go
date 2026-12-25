@@ -104,7 +104,7 @@ func TestACampaignIsSavedOnlyOnceCheckedReadAndAgreed(t *testing.T) {
 		if broken := use("write", m{"file": "campaign.json", "text": "{cover"}); !strings.Contains(broken, "valid JSON") {
 			t.Errorf("broken settings got %q", broken)
 		}
-		use("write", m{"file": "campaign.json", "text": `{"cover": {"text": "It never stops raining."}}`})
+		use("write", m{"file": "campaign.json", "text": `{"cover": {"pitch": "It never stops raining.", "text": "It never stops raining."}}`})
 		first = use("done", m{"summary": "An inn."})
 		second = use("done", m{"summary": "An inn."})
 		return "Goodbye."

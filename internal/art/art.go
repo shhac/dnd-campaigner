@@ -69,7 +69,12 @@ type Gallery struct {
 	pictures map[string]Picture
 	stocked  map[string]Place
 	places   []Place
+	// Cover is what somebody choosing between campaigns sees, by its shape.
+	Cover map[string]string
 }
+
+// Shapes are those a cover is drawn in: for a phone, and for a wide screen.
+var Shapes = []string{"tall", "wide"}
 
 // Load reads the tags of every picture in a campaign's folder.
 func Load(dir string) (Gallery, error) {
@@ -79,9 +84,21 @@ func Load(dir string) (Gallery, error) {
 			return g, err
 		}
 	}
+	g.Cover = cover(filepath.Join(dir, "art", "cover"))
 	var err error
 	g.places, err = loadPlaces(filepath.Join(dir, "art"))
 	return g, errors.Join(err, distinct(g.places))
+}
+
+func cover(dir string) map[string]string {
+	found := map[string]string{}
+	for _, shape := range Shapes {
+		file := filepath.Join(dir, shape+".webp")
+		if _, err := os.Stat(file); err == nil {
+			found[shape] = file
+		}
+	}
+	return found
 }
 
 // Stock adds the extras and places kept on this computer.

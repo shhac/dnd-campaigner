@@ -24,7 +24,7 @@ func (t *Table) weigh(ctx context.Context) <-chan []closingPage {
 	var work []func() closingPage
 	session := t.thisSession()
 	if t.Weigh == nil || slices.ContainsFunc(session, func(e game.Event) bool { return e.Kind == game.Changed }) {
-		return together(work)
+		return together(&t.work, work)
 	}
 	for _, id := range append(t.state().Present(), watching) {
 		seen := recap.Session{Moments: t.moments(id, session)}
@@ -39,7 +39,7 @@ func (t *Table) weigh(ctx context.Context) <-chan []closingPage {
 			return closingPage{who: id, changes: changes, failed: err}
 		})
 	}
-	return together(work)
+	return together(&t.work, work)
 }
 
 // lookBack records what was found, each for whoever it's about.

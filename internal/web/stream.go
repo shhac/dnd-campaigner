@@ -17,26 +17,37 @@ import (
 
 // hello is the first thing an open page is sent.
 type hello struct {
-	Run     string  `json:"run"`
-	Page    string  `json:"page"`
-	Title   string  `json:"title"`
-	Style   Style   `json:"style"`
-	As      string  `json:"as"`
-	Private bool    `json:"private"`
-	Cover   string  `json:"cover"`
-	At      int     `json:"at"` // how many lines come before the one to show
-	Lines   []Line  `json:"lines"`
-	Live    live    `json:"live"`
-	Self    *self   `json:"self,omitempty"`  // for whoever is being looked through
-	Began   []sheet `json:"began,omitempty"` // how things stood as play began, for somebody watching everyone
+	Run     string `json:"run"`
+	Page    string `json:"page"`
+	Title   string `json:"title"`
+	Style   Style  `json:"style"`
+	As      string `json:"as"`
+	Private bool   `json:"private"`
+	Cover   string `json:"cover"`
+	At      int    `json:"at"` // how many lines come before the one to show
+	Lines   []Line `json:"lines"`
+	Live    live   `json:"live"`
+	// Menu is whether this page can leave the game for the menu.
+	Menu  bool    `json:"menu,omitempty"`
+	Self  *self   `json:"self,omitempty"`  // for whoever is being looked through
+	Began []sheet `json:"began,omitempty"` // how things stood as play began, for somebody watching everyone
 }
 
-// viewer is who a request looks as. Someone watching the whole table starts with
-// or without the private parts as the owner asked, and can change it.
+// viewer is who a request looks as. A page that doesn't say is given the eyes the
+// game was last read through, and never everybody's instead. Someone watching the
+// whole table starts with or without the private parts as the owner asked, and can
+// change it.
 func (s *Server) viewer(r *http.Request) (Viewer, bool) {
-	as := r.URL.Query().Get("as")
+	asked := r.URL.Query()
+	if s.Left != nil && !asked.Has("as") && !asked.Has("private") {
+		if slices.Contains(s.party(), s.Left.As) {
+			return Viewer{As: s.Left.As}, true
+		}
+		return Viewer{Private: s.Left.Private || s.Private}, true
+	}
+	as := asked.Get("as")
 	if as == "" {
-		private, err := strconv.ParseBool(r.URL.Query().Get("private"))
+		private, err := strconv.ParseBool(asked.Get("private"))
 		return Viewer{Private: private || (err != nil && s.Private)}, true
 	}
 	id, ok := s.whose(as)
@@ -92,6 +103,9 @@ func (s *Server) events(w http.ResponseWriter, r *http.Request) {
 		p.hand = before.hand
 	}
 	moment := s.moment(r, before)
+	if moment > 0 {
+		s.keep(p, moment)
+	}
 	s.pace.join(p, before, moment)
 	defer s.pace.leave(p)
 
@@ -105,10 +119,15 @@ func (s *Server) events(w http.ResponseWriter, r *http.Request) {
 	}
 	lines := p.catchUp()
 	now = s.seen(p, now, part)
-	if out.send("hello", s.greeting(p, moment, lines, now)) != nil {
+	h := s.greeting(p, moment, lines, now)
+	h.Menu = canLeave(r)
+	if out.send("hello", h) != nil {
 		return
 	}
 	s.follow(r.Context(), out, p, len(lines), now, moved)
+	if s.life.Err() != nil {
+		_ = out.send("gone", nil) // there's something else at this address now
+	}
 }
 
 func (s *Server) greeting(p *page, moment int, lines []Line, now live) hello {
