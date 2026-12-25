@@ -1,7 +1,7 @@
 // Everything around the stage: the party's cards, the state of play, and the
 // two panels that slide in.
 import { $, el } from './dom.js'
-import { about, now, world, shown, finished, thinker, playing, me, member, signed, unread } from './reading.js'
+import { about, now, world, finished, thinker, playing, me, member, signed, unread } from './reading.js'
 import { dots, face } from './stage.js'
 import { icon, label } from './icons.js'
 import { waiting } from './sound.js'

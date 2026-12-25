@@ -195,32 +195,40 @@ func ParseSheet(text string) (Sheet, error) {
 	if s.Counts, err = parseCounts(text); err != nil {
 		return s, err
 	}
-	cures, unclear := parseCures(text, s)
-	s.Cures = cures
-	for _, name := range unclear {
-		s.problems = append(s.problems, fmt.Sprintf("says that %s gives hit points back, but not in a way the table can do for them. Write how many like \"restores 1d6+2 hit points\"", name))
-	}
-	reactions, unclear := parseReactions(text, s)
-	s.Reactions = reactions
-	for _, name := range unclear {
-		s.problems = append(s.problems, fmt.Sprintf("has %s as a reaction, but the table can't tell which die it takes off an attack. Name what it spends just as it is in %s, and give that a die, such as \"d6\", in its own feature", name, runsOut))
-	}
-	for _, a := range s.Attacks {
-		if a.Damage == "" {
-			s.problems = append(s.problems, fmt.Sprintf("doesn't say what %s does in the Damage column, written like \"1d6+2 piercing\", so the table can't tell how much it hurts", a.Name))
-		}
-	}
-	if s.Armour < 1 {
-		s.problems = append(s.problems, "has no Armor Class in the Combat Stats, written like 14, so the table can't tell whether an attack lands")
-	}
-	if strings.Contains(text, "\n### Spell Slots") {
-		s.problems = append(s.problems, "has a table of Spell Slots, which nothing counts. List them in "+runsOut+", such as \"1st-level spell slots\"")
-	}
+	var unmended, unanswered []string
+	s.Cures, unmended = parseCures(text, s)
+	s.Reactions, unanswered = parseReactions(text, s)
+	s.problems = s.shortcomings(text, unmended, unanswered)
 	if s.Secrets, err = parseSecrets(text); err != nil {
 		return s, err
 	}
 	s.Conflicts, err = parseConflicts(section(text, innerConflict))
 	return s, err
+}
+
+// shortcomings is what the table can't make sense of, and so can't do for them. A
+// sheet can still be played with. The unmended are cures that don't say how much
+// they give back, and the unanswered are reactions that don't say what they do.
+func (s Sheet) shortcomings(text string, unmended, unanswered []string) []string {
+	var all []string
+	for _, name := range unmended {
+		all = append(all, fmt.Sprintf("says that %s gives hit points back, but not in a way the table can do for them. Write how many like \"restores 1d6+2 hit points\"", name))
+	}
+	for _, name := range unanswered {
+		all = append(all, fmt.Sprintf("has %s as a reaction, but the table can't tell which die it takes off an attack. Name what it spends just as it is in %s, and give that a die, such as \"d6\", in its own feature", name, runsOut))
+	}
+	for _, a := range s.Attacks {
+		if a.Damage == "" {
+			all = append(all, fmt.Sprintf("doesn't say what %s does in the Damage column, written like \"1d6+2 piercing\", so the table can't tell how much it hurts", a.Name))
+		}
+	}
+	if s.Armour < 1 {
+		all = append(all, "has no Armor Class in the Combat Stats, written like 14, so the table can't tell whether an attack lands")
+	}
+	if strings.Contains(text, "\n### Spell Slots") {
+		all = append(all, "has a table of Spell Slots, which nothing counts. List them in "+runsOut+", such as \"1st-level spell slots\"")
+	}
+	return all
 }
 
 // parseAttacks reads whatever they can hit somebody with. The other rows with a
