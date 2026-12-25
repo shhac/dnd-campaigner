@@ -164,6 +164,9 @@ func (t *Table) condition(_ *turn, a conditionArgs) (string, error) {
 	if err := needs(name); err != nil {
 		return "", err
 	}
+	if game.Bodily(name) {
+		return "", seat.Refuse("The table keeps that by itself, from what they've had. Use eat_drink to say what that was.")
+	}
 	if a.Over {
 		return t.cure(id, name)
 	}
@@ -268,7 +271,7 @@ func (t *Table) fares(id string, so game.Saves) error {
 // hampered is why somebody has disadvantage on a check, if they do.
 func (t *Table) hampered(id, check string) string {
 	s, save := t.state(), strings.Contains(strings.ToLower(check), "sav")
-	for _, name := range []string{game.Poisoned, game.Frightened, game.Exhausted} {
+	for _, name := range []string{game.Poisoned, game.Frightened, game.Exhausted, game.Legless, game.Drunk, game.Famished, game.Parched} {
 		if !save && s.Has(id, name) {
 			return name
 		}

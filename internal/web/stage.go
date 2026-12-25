@@ -9,7 +9,7 @@ import (
 )
 
 // notice is when this viewer finds out who is around. The log doesn't tell those
-// left behind that someone has gone, so a character notices when the GM next
+// left behind when someone has slipped away, so a character notices when the GM next
 // describes something, or when they go somewhere themselves.
 func (v *view) notice(e game.Event, shown bool) {
 	if e.Kind == game.Recap {
@@ -35,6 +35,8 @@ func (v *view) notice(e game.Event, shown bool) {
 		}
 	case moved || e.Kind == game.Session || e.Kind == game.Narration:
 		v.lookAround(v.As)
+	case e.Kind == game.Passing:
+		v.passes(e)
 	case e.Kind == game.Setting || e.Kind == game.Time || e.Kind == game.Rest:
 		v.stage.Picture, v.stage.Night = v.backdrop(v.stage.Place) // but not who is there, which they may not have noticed
 	case v.appears(e):
@@ -92,6 +94,18 @@ func (v *view) arrives(e game.Event) {
 	for _, id := range e.Who {
 		v.arriving[id] = id != v.As
 	}
+}
+
+// passes takes whoever was seen to go off the stage, and puts on whoever came.
+func (v *view) passes(e game.Event) {
+	v.stage.People = v.stageWithout(e.Who)
+	if e.Closed {
+		return
+	}
+	for _, id := range e.Who {
+		v.seen[id] = v.knows(id)
+	}
+	v.stage.People = append(v.stage.People, slices.DeleteFunc(slices.Clone(e.Who), v.unseen)...)
 }
 
 // loseSight forgets that someone was seen once they have gone anywhere, noticed

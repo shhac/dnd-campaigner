@@ -244,8 +244,8 @@ func (t *Table) cue(ctx context.Context, a cueArgs) (string, error) {
 	}
 	var done []string
 	for _, e := range t.Log.Events()[before:] {
-		if e.Witnessed(game.GM) {
-			done = append(done, t.tell(game.GM, e))
+		if told := t.tell(game.GM, e); told != "" && e.Witnessed(game.GM) {
+			done = append(done, told)
 		}
 	}
 	if len(done) == 0 {
@@ -263,6 +263,10 @@ func (t *Table) exit(now *turn, a exitArgs) (string, error) {
 		return "", err
 	}
 	name := t.name(id)
+	place, _ := t.state().Where(id)
+	if err := t.passing([]string{id}, place, true); err != nil {
+		return "", err
+	}
 	if _, err := t.write(game.Event{Kind: game.Exit, Actor: game.GM, Who: []string{id}, Voice: name, SeenBy: []string{game.GM, id}}); err != nil {
 		return "", err
 	}

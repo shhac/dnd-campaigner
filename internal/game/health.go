@@ -32,6 +32,8 @@ type Condition struct {
 	Notes string `json:"notes,omitempty"` // what it means for them
 	Turns int    `json:"turns,omitempty"` // how many more of their turns it lasts, if it's counted
 	Until string `json:"until,omitempty"` // or what ends it, which the GM decides
+	// Kept is whether the table gave them it, and takes it away.
+	Kept bool `json:"kept,omitempty"`
 }
 
 const (
@@ -63,7 +65,7 @@ var other = map[string]string{
 func ConditionName(written string) string {
 	written = strings.Join(strings.Fields(written), " ")
 	name := strings.ToLower(written)
-	if acted[name] {
+	if acted[name] || Bodily(name) {
 		return name
 	}
 	return cmp.Or(other[name], written)

@@ -54,6 +54,7 @@ type State struct {
 	// is 0 until the story opens. Slept is when each last woke from a night's sleep.
 	Clock     int
 	Slept     map[string]int
+	Needs     map[string]Need // what they've had to eat and drink, once it's counted
 	Deadlines []Deadline
 	Promises  []Promise
 	// Wondering is what each was still wondering when they last wrote it down.
@@ -109,7 +110,7 @@ func Begin() State {
 	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{}, Sights: map[string]Sight{}, About: map[string]About{}, Aims: map[string]Aim{},
 		Secrets: map[string][]Secret{}, Told: map[string]map[string][]string{}, Keepings: map[string]Keeping{},
 		Bodies: map[string]Body{}, Counts: map[string]map[string]Count{},
-		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Wondering: map[string][]Question{}, Slept: map[string]int{}, Grown: map[string][]Growth{}, Lessons: map[string][]string{}}
+		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Wondering: map[string][]Question{}, Slept: map[string]int{}, Needs: map[string]Need{}, Grown: map[string][]Growth{}, Lessons: map[string][]string{}}
 }
 
 // Replay works out the state after some events.
@@ -208,6 +209,17 @@ func (s *State) Apply(e Event) {
 		s.drift()
 	case Speech, Action:
 		s.learn(e.Actor, e.Reveals, e.Others())
+		if e.Had != "" {
+			s.had(e.Actor, e.Had)
+		}
+	case Ate:
+		for _, id := range e.Who {
+			s.had(id, e.Had)
+		}
+	case Rest:
+		if e.Long {
+			s.slept(e.Who)
+		}
 	case Learnt:
 		s.learn(e.Owner, e.Reveals, e.Who)
 	case Inner:

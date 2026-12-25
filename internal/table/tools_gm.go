@@ -33,8 +33,9 @@ type (
 		SeenBy []string `json:"seen_by"`
 	}
 	moveArgs struct {
-		Who   []string `json:"who"`
-		Place string   `json:"place"`
+		Who    []string `json:"who"`
+		Place  string   `json:"place"`
+		Unseen bool     `json:"unseen"`
 	}
 	arriveArgs struct {
 		Who   string `json:"who"`
@@ -57,7 +58,7 @@ type (
 func (t *Table) gmTools() []seat.Tool {
 	to := seat.List("to", "Who perceives this: names, or \"everyone\". If it's said quietly, or only some are close enough or sharp enough to catch it, name them.")
 	seenBy := seat.Maybe(seat.List("seen_by", "Other party members who would see the roll. The one rolling always does."))
-	return inOrder(append(slices.Concat(t.castGMTools(), []seat.Tool{t.describeTool(), t.foundOutTool(), t.plainTool(), t.promiseTool(), t.outcomeTool()}, t.footingTools(), t.sceneryTools(), t.dressingTools(), t.healthTools(), t.countingTools(), t.belongingTools(), t.clockTools(), t.momentTools()),
+	return inOrder(append(slices.Concat(t.castGMTools(), []seat.Tool{t.describeTool(), t.foundOutTool(), t.plainTool(), t.promiseTool(), t.outcomeTool()}, t.footingTools(), t.sceneryTools(), t.dressingTools(), t.healthTools(), t.countingTools(), t.belongingTools(), t.clockTools(), []seat.Tool{t.eatTool()}, t.momentTools()),
 		seat.NewTool("narrate", "Describe what the party perceives. People speak for themselves, so don't write their words here: cue them.",
 			seat.Object(seat.Text("text", "Prose for the players. No DCs, no numbers, nothing they couldn't perceive."), to),
 			vetted(t, t.narrated, gmTool(t, func(_ *turn, a narrateArgs) (string, error) {
@@ -73,8 +74,9 @@ func (t *Table) gmTools() []seat.Tool {
 		seat.NewTool("roll", "Roll other dice, such as an enemy's attack. For harm to a party member use hurt, which rolls its own.",
 			seat.Object(seat.Text("dice", "Such as 2d6+3."), seat.Text("for", "What it is for."), seenBy),
 			gmTool(t, t.rollFor)),
-		seat.NewTool("move", "Put people in a different place from the others, or bring them back. People walk to places close by on their own, with go, so use this for anywhere further, for somebody who is taken or led, or to follow what they said they'd do. They hear and see only what happens where they are. Only those who move are told, so narrate what anyone left behind sees.",
-			seat.Object(seat.List("who", "Everyone who moves, in the party or brought in with enter."), seat.Text("place", "A short name for where they are now. Use the same name to bring people together.")),
+		seat.NewTool("move", "Put people in a different place from the others, or bring them back. People walk to places close by on their own, with go, so use this for anywhere further, for somebody who is taken or led, or to follow what they said they'd do. They hear and see only what happens where they are. Those they leave are told that they've gone, though not where, and those they come to that they're there.",
+			seat.Object(seat.List("who", "Everyone who moves, in the party or brought in with enter."), seat.Text("place", "A short name for where they are now. Use the same name to bring people together."),
+				seat.Maybe(seat.Flag("unseen", "true if nobody they leave, or come to, should notice."))),
 			gmTool(t, t.move)),
 		seat.NewTool("arrive", "Bring someone into the party who hasn't been in the game yet. You'll be given their sheet.",
 			seat.Object(append([]seat.Field{seat.Text("who", "Their name."), seat.Text("place", "Where they are.")}, introFields()...)...),
@@ -198,8 +200,28 @@ func (t *Table) move(now *turn, a moveArgs) (string, error) {
 		return "", err
 	}
 	a.Place = t.samePlace(a.Place)
+	left := map[string][]string{}
+	for _, id := range ids {
+		if from, _ := t.state().Where(id); from != a.Place {
+			left[from] = append(left[from], id)
+		}
+	}
 	text := fmt.Sprintf("%s: now at %s", strings.Join(t.names(ids), ", "), a.Place)
-	return t.record(game.Event{Kind: game.Move, Actor: game.GM, Who: ids, Place: a.Place, Text: text, SeenBy: withGM(ids)}, text+". Narrate what the others see.")
+	if _, err := t.write(game.Event{Kind: game.Move, Actor: game.GM, Who: ids, Place: a.Place, Text: text, SeenBy: withGM(ids)}); err != nil {
+		return "", err
+	}
+	if a.Unseen {
+		return text + ". Nobody else noticed.", nil
+	}
+	for from, who := range left {
+		if err := t.passing(who, from, true); err != nil {
+			return "", err
+		}
+		if err := t.passing(who, a.Place, false); err != nil {
+			return "", err
+		}
+	}
+	return text + ". Narrate what the others see.", nil
 }
 
 func (t *Table) arrive(_ *turn, a arriveArgs) (string, error) {

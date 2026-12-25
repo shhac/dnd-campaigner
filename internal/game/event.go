@@ -105,6 +105,8 @@ const (
 	Offered    Kind = "offered"    // what somebody could become, for whoever plays them
 	Grew       Kind = "grew"       // what they became, and why in their own words
 	Pictured   Kind = "pictured"   // a picture of something that happened is finished
+	Passing    Kind = "passing"    // somebody was seen to go or, if they're there now, to come, by those who didn't go with them
+	Ate        Kind = "ate"        // the GM had some people eat or drink, or the table began to count it
 	Tick       Kind = "tick"       // one of the actor's turns has gone, for conditions that are counted
 )
 
@@ -129,6 +131,7 @@ type Event struct {
 	Roll      *dice.Result `json:"roll,omitempty"`
 	Need      int          `json:"need,omitempty"`    // what a roll had to reach, if whoever sees it may know
 	Untold    bool         `json:"untold,omitempty"`  // it had to reach something, but knowing what would give something away
+	Had       string       `json:"had,omitempty"`     // for an action, or people who ate: what they ate or drank
 	Skill     string       `json:"skill,omitempty"`   // for an attempt, or whoever it was tried on: what it is tried with
 	Who       []string     `json:"who,omitempty"`     // for a move, an arrival, an entrance, an exit, a change of clothes, a rest, a session or a prologue
 	Here      string       `json:"here,omitempty"`    // for an introduction: why they're here
@@ -146,7 +149,7 @@ type Event struct {
 	Worked    bool         `json:"worked,omitempty"`    // for somebody it was tried on: the check succeeded
 	Seems     string       `json:"seems,omitempty"`     // for an introduction: how they seem towards whoever is told
 	Wondering []Question   `json:"wondering,omitempty"` // for a journal
-	Closed    bool         `json:"closed,omitempty"`    // for a session, a prologue or a condition: this ended it
+	Closed    bool         `json:"closed,omitempty"`    // for a session, a prologue or a condition: this ended it. For somebody seen to pass: they've gone
 	Points    *Points      `json:"points,omitempty"`    // for a change of hit points
 	Saves     *Saves       `json:"saves,omitempty"`     // for someone dying
 	Condition *Condition   `json:"condition,omitempty"`

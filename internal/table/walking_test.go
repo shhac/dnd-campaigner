@@ -176,3 +176,57 @@ func TestTheGMIsToldWhenNobodyCouldWalkFromAPlace(t *testing.T) {
 		t.Error(told)
 	}
 }
+
+// Somebody the GM moves used to be told of alone, and whoever stayed behind was
+// told that they were still there.
+func TestThoseLeftBehindKnowWhoHasGone(t *testing.T) {
+	for _, unseen := range []bool{false, true} {
+		table := ember(t, openLog(t), 1, nil)
+		if err := table.arrival(); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := table.write(game.Event{Kind: game.Narration, Actor: game.GM, Text: "Two pairs of feet go up the stairs.", SeenBy: withGM([]string{"lasinne", "verdakho", "ossara"})}); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := table.move(&turn{who: game.GM}, moveArgs{Who: []string{"Drakkenne"}, Place: "the loft", Unseen: unseen}); err != nil {
+			t.Fatal(err)
+		}
+		if there := strings.Contains(table.surroundings("lasinne"), "Drakkenne"); there != unseen {
+			t.Errorf("unseen %v: Lasinne was told %q", unseen, table.surroundings("lasinne"))
+		}
+		if _, err := table.move(&turn{who: game.GM}, moveArgs{Who: []string{"Lasinne"}, Place: "the loft", Unseen: unseen}); err != nil {
+			t.Fatal(err)
+		}
+		if there := strings.Contains(table.surroundings("drakkenne"), "Lasinne"); there == unseen {
+			t.Errorf("unseen %v: Drakkenne was told %q", unseen, table.surroundings("drakkenne"))
+		}
+		for _, e := range table.Log.Events() {
+			if told := table.tell("ossara", e); e.Kind == game.Passing && (unseen || strings.Contains(told, "loft") || (e.Witnessed("ossara") && !e.Closed)) {
+				t.Errorf("unseen %v: Ossara was told %q", unseen, told)
+			}
+		}
+	}
+}
+
+func TestNobodyIsToldThatSomebodyTheyNeverSawHasGone(t *testing.T) {
+	table := ember(t, openLog(t), 1, nil)
+	if err := table.arrival(); err != nil {
+		t.Fatal(err)
+	}
+	thief := game.CastID("thief")
+	for _, e := range []game.Event{
+		{Kind: game.Enter, Actor: game.GM, Who: []string{thief}, Name: "Thief", Voice: "the shadow", Place: game.OpeningPlace, SeenBy: withGM([]string{thief})},
+		{Kind: game.Action, Actor: thief, Voice: "the shadow", Text: "A shadow waves.", SeenBy: withGM([]string{thief, "ossara"})},
+	} {
+		if _, err := table.write(e); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := table.passing([]string{thief}, game.OpeningPlace, true); err != nil {
+		t.Fatal(err)
+	}
+	events := table.Log.Events()
+	if last := events[len(events)-1]; last.Kind != game.Passing || !last.Witnessed("ossara") || last.Witnessed("lasinne") {
+		t.Errorf("%s was seen by %v", last.Kind, last.SeenBy)
+	}
+}

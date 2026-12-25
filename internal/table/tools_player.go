@@ -43,6 +43,7 @@ type (
 		Hidden bool      `json:"hidden"`
 		Mood   string    `json:"mood"`
 		Using  []useArgs `json:"using"`
+		Having string    `json:"having"`
 		telling
 	}
 	tryArgs struct {
@@ -137,7 +138,7 @@ func (t *Table) sayTool(id string) seat.Tool {
 
 func (t *Table) actTool(id, about string, more ...seat.Field) seat.Tool {
 	return seat.NewTool("act", about,
-		seat.Object(append([]seat.Field{seat.Text("text", "What your character does, as a full sentence that names them."), hiddenFlag(), moodField()}, more...)...),
+		seat.Object(append([]seat.Field{seat.Text("text", "What your character does, as a full sentence that names them."), hiddenFlag(), moodField(), havingField()}, more...)...),
 		during(t, id, playing, func(now *turn, a actArgs) (string, error) { return t.act(now, id, a) }))
 }
 
@@ -173,6 +174,9 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 		return "", seat.Refuse("Everyone hears a shout. Leave out to, or don't shout.")
 	}
 	if err := t.tellAbsent(now, id, a); err != nil {
+		return "", err
+	}
+	if err := t.changeOfSubject(now, id, a.Text); err != nil {
 		return "", err
 	}
 	heard := t.hears(id, a.To)
@@ -219,6 +223,15 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 	if now.did == maxDid {
 		return "", seat.Refuse("That's plenty for one turn. Let the moment land.")
 	}
+	had, err := t.having(now, id, a)
+	if err != nil {
+		return "", err
+	}
+	if had == "" {
+		if err := t.changeOfSubject(now, id, a.Text); err != nil {
+			return "", err
+		}
+	}
 	spent, err := t.spends(id, a.Using)
 	if err != nil {
 		return "", err
@@ -227,12 +240,17 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	e := t.voiced(game.Event{Kind: game.Action, Reveals: gone, Actor: id, Text: a.Text, Mood: a.Mood, SeenBy: witnesses})
+	e := t.voiced(game.Event{Kind: game.Action, Reveals: gone, Actor: id, Text: a.Text, Mood: a.Mood, Had: had, SeenBy: witnesses})
 	answer, err := t.does(e, a.Hidden, spent, "Done.")
-	if err == nil {
-		now.did++
+	if err != nil {
+		return "", err
 	}
-	return answer, err
+	now.did++
+	if had != "" {
+		how, err := t.digest(id)
+		return answer + how, err
+	}
+	return answer, nil
 }
 
 // does records something done and what it used up, if it can go unnoticed when

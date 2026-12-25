@@ -84,7 +84,7 @@ func walkable(ways []string) string {
 
 // company is who somebody would say is with them. It goes by what they've
 // perceived, so it can be out of date: nobody is told that a companion has
-// slipped away, until the GM next describes something.
+// slipped away unseen, until the GM next describes something.
 func (t *Table) company(id string) []string {
 	s := game.Begin()
 	var with []string
@@ -96,6 +96,12 @@ func (t *Table) company(id string) []string {
 		mine := slices.Contains(e.Who, id) && (e.Kind == game.Move || e.Kind == game.Arrival || e.Kind == game.Prologue)
 		if mine || e.Kind == game.Session || e.Kind == game.Narration {
 			with = s.Beside(id)
+			continue
+		}
+		if e.Kind == game.Passing {
+			if with = except(with, e.Who); !e.Closed {
+				with = append(with, e.Who...)
+			}
 			continue
 		}
 		if e.Actor == "" || e.Actor == game.GM {

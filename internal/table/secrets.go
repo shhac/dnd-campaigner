@@ -384,6 +384,11 @@ func (t *Table) confided(id string) game.State {
 		if e.Kind == game.Narration || e.Kind == game.Session || (slices.Contains(e.Who, id) && (e.Kind == game.Move || e.Kind == game.Arrival)) {
 			company = slices.DeleteFunc(slices.Clone(s.Beside(id)), game.Outside)
 		}
+		if e.Kind == game.Passing {
+			if company = except(company, e.Who); !e.Closed {
+				company = append(company, slices.DeleteFunc(slices.Clone(e.Who), game.Outside)...)
+			}
+		}
 		if e.Actor != id {
 			acting[e.Actor] = true
 		}

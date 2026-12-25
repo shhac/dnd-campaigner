@@ -68,6 +68,7 @@ func (t *Table) standing(s game.State) []string {
 	if worn := t.wornOut(game.GM); len(worn) > 0 {
 		lines = append(lines, "You've used these so often lately that they've stopped meaning anything, so find other words: “"+strings.Join(worn, "”; “")+"”.")
 	}
+	lines = append(lines, t.feastLines()...)
 	lines = append(lines, t.outstanding()...)
 	var quiet []string
 	for _, id := range t.able(s.Present()) {
@@ -115,5 +116,5 @@ func (t *Table) asks(id string) (ask, reminder string) {
 
 // reminders are what somebody is told as their turn starts, whatever has happened.
 func (t *Table) reminders(id string) string {
-	return t.surroundings(id) + t.bearings(id) + t.owes(id) + t.lessons(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id) + t.secretive(id) + t.habits(id)
+	return t.surroundings(id) + t.bearings(id) + t.owes(id) + t.lessons(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id) + t.secretive(id) + t.habits(id) + t.plainFare(id)
 }

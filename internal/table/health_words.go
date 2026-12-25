@@ -21,6 +21,13 @@ var means = map[string]string{
 	game.Restrained:  "you can't move from where you are, and have disadvantage on dexterity saves",
 	game.Stunned:     "you can't do anything",
 	game.Unconscious: "you take in nothing until you come round",
+	game.Hungry:      "you've gone long enough without a meal to notice",
+	game.Famished:    "you've had nothing to eat for a day, and have disadvantage on checks",
+	game.Thirsty:     "your mouth's dry",
+	game.Parched:     "you've had nothing to drink for a day, and have disadvantage on checks",
+	game.Tipsy:       "you're warm, louder than you mean to be and surer of yourself than you should be",
+	game.Drunk:       "you say more than you mean to, your feet aren't quite where you left them, and you have disadvantage on checks",
+	game.Legless:     "you can hardly stand or string words together, and you have disadvantage on checks",
 }
 
 // health tells somebody how they are, as their turn comes, if it's worth saying.

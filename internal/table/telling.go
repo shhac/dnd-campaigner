@@ -29,6 +29,8 @@ func (t *Table) tell(to string, e game.Event) string {
 		return t.deed(e, who) + triedWith(to, e) + looking(e) + hidden(to, e) + " [This might fail. How it goes isn't settled yet.]"
 	case game.Roll:
 		return fmt.Sprintf("[Roll] %s, %s", who, e.Text) + cameOf(e)
+	case game.Passing:
+		return t.tellPassing(to, e)
 	case game.Swayed:
 		return t.tellSwayed(to, e)
 	case game.Introduced, game.Aimed:

@@ -314,3 +314,25 @@ func TestAnArrivalIsNotGivenAwayBeforeItIsDescribed(t *testing.T) {
 		}
 	}
 }
+
+func TestSomebodySeenToGoLeavesTheStage(t *testing.T) {
+	both := []string{"verdakho", "ossara"}
+	events := []game.Event{
+		{Kind: game.Session, Who: both, SeenBy: withGM(both...)},
+		{Kind: game.Arrival, Who: both, Place: "the inn", SeenBy: withGM(both...)},
+		{Kind: game.Narration, Actor: game.GM, Text: "Rain.", SeenBy: withGM(both...)},
+		{Kind: game.Move, Actor: game.GM, Who: both[1:], Place: "the yard", SeenBy: withGM("ossara")},
+		{Kind: game.Passing, Actor: game.GM, Who: both[1:], Closed: true, SeenBy: withGM("verdakho")},
+		{Kind: game.Action, Actor: "verdakho", Text: "Verdakho sits.", SeenBy: withGM("verdakho")},
+		{Kind: game.Move, Actor: game.GM, Who: both[1:], Place: "the inn", SeenBy: withGM("ossara")},
+		{Kind: game.Passing, Actor: game.GM, Who: both[1:], SeenBy: withGM("verdakho")},
+		{Kind: game.Action, Actor: "verdakho", Text: "Verdakho stands.", SeenBy: withGM("verdakho")},
+	}
+	for upTo, want := range map[int]int{3: 2, 6: 1, 9: 2} {
+		p := through(open(t, "the-ember-tithe", events[:upTo]...), "verdakho")
+		p.catchUp()
+		if got := p.view.stage.People; len(got) != want {
+			t.Errorf("after %d events Verdakho sees %v", upTo, got)
+		}
+	}
+}
