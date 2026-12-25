@@ -150,7 +150,6 @@ type Table struct {
 	asides asides
 	unseen map[string]stealth
 	guards map[string]guard
-	harmed []string // whom the last attack harmed, if it did
 }
 
 // New prepares a table.
@@ -272,18 +271,18 @@ func (t *Table) arrival() error {
 // gmTurn gives the GM a turn and returns who goes next.
 func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
 	last := t.rounds >= maxRounds+maxExtra || (t.rounds >= maxRounds && !t.wanted())
-	before, err := t.brace(ctx) // one was coming when the game was stopped
+	before, _, err := t.brace(ctx) // one was coming when the game was stopped
 	if err != nil {
 		return nil, err
 	}
 	briefing := strings.TrimSpace(before + "\n\n" + t.gmBriefing(last))
-	maps.DeleteFunc(t.questions, func(id string, _ question) bool { return !slices.Contains(t.owed, id) })
+	t.keepQuestions(t.owed)
 	done, err := t.exchange(ctx, briefing)
 	if err != nil {
 		return nil, err
 	}
 	if last && t.rounds > 0 && (t.rounds >= maxRounds+maxExtra || !t.wanted()) { // somebody may have spoken to a person in it
-		if err := t.closeScene(ctx); err != nil {
+		if err := t.closeScene(ctx, done.handed); err != nil {
 			return nil, err
 		}
 	}
@@ -295,9 +294,10 @@ func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
 }
 
 // closeScene ends a scene that has run its length. The last one of a session
-// gets a final word from the GM, so it doesn't stop mid-breath.
-func (t *Table) closeScene(ctx context.Context) error {
-	defer t.sceneOver()
+// gets a final word from the GM, so it doesn't stop mid-breath. Whoever the GM has
+// just handed over to goes first in the next.
+func (t *Table) closeScene(ctx context.Context, next []string) error {
+	defer t.sceneOver(next...)
 	if t.state().Beats+1 >= t.Settings.Beats {
 		if _, err := t.next(ctx, &turn{who: game.GM, parting: true}, lastWord, ""); err != nil {
 			return err
@@ -310,13 +310,19 @@ func (t *Table) closeScene(ctx context.Context) error {
 	return err
 }
 
-// sceneOver starts afresh whatever is counted scene by scene.
-func (t *Table) sceneOver() {
+// sceneOver starts afresh whatever is counted scene by scene. Those who go next
+// have still to hear what they were asked.
+func (t *Table) sceneOver(next ...string) {
 	t.rounds, t.view = 0, view{}
 	clear(t.spokenTo)
-	clear(t.questions)
+	t.keepQuestions(next)
 	t.tallying.stuck = false
 	t.tallyUp()
+}
+
+// keepQuestions forgets what everybody but these was asked.
+func (t *Table) keepQuestions(ids []string) {
+	maps.DeleteFunc(t.questions, func(id string, _ question) bool { return !slices.Contains(ids, id) })
 }
 
 func (t *Table) quietest() []string {

@@ -1,6 +1,7 @@
 package table
 
 import (
+	"fmt"
 	"slices"
 	"strings"
 	"testing"
@@ -342,5 +343,27 @@ func TestAQuestionIsPutOnlyOnce(t *testing.T) {
 	}
 	if fake.turns["Verdakho"] < 1 || !strings.Contains(briefed, "Verdakho will hear what you asked when that turn comes: “Do you hide?”") || !strings.Contains(briefed, "whoever you hand over to: Lasinne, Verdakho.") {
 		t.Errorf("Verdakho had %d turns, and the GM was told %q", fake.turns["Verdakho"], briefed)
+	}
+}
+
+func TestAQuestionIsHeardEvenIfItsSceneRunsOut(t *testing.T) {
+	asked := ""
+	fake := newFake(t, func(who string, turn int, told string, use call) error {
+		if who == game.GM && !closing(told) {
+			h := hand("Ossara", false)
+			h["prompt"] = fmt.Sprintf("What about number %d?", turn)
+			use("hand_over", m{"turns": []m{h}})
+			if strings.Contains(told, "This scene has run long") && asked == "" {
+				asked = fmt.Sprintf("number %d?", turn)
+			}
+		}
+		if who == "Ossara" && !closing(told) {
+			use("act", m{"text": "Ossara shrugs."})
+		}
+		return nil
+	})
+	play(t, ember(t, openLog(t), 2, fake))
+	if asked == "" || !strings.Contains(fake.given["Ossara"].String(), asked) {
+		t.Errorf("Ossara never heard %q", asked)
 	}
 }

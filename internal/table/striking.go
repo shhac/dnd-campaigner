@@ -68,8 +68,9 @@ func (t *Table) strike(now *turn, a strikeArgs) (string, error) {
 	}
 	who := t.name(blow.Who[0])
 	if now.parting || t.state().Past == game.Telling || len(t.waitingOn(blow)) == 0 {
-		now.struck = with(blow.Who[0], now.struck)
-		return t.lands(blow)
+		told, harmed, err := t.lands(blow)
+		now.struck = append(harmed, except(now.struck, harmed)...)
+		return told, err
 	}
 	if now.waits >= maxWaits {
 		return "", seat.Refuse("That's a lot of attacks in a row, and somebody could still do something about this one. Narrate what has happened, then hand over, so that they have a turn before the next.")
@@ -159,17 +160,15 @@ func (t *Table) attacker(a strikeArgs, known []string) (id, by string, err error
 // exchange is the GM's turn, and whatever the party does about its attacks. The GM
 // goes on after each that had to wait.
 func (t *Table) exchange(ctx context.Context, briefing string) (*turn, error) {
+	var harmed []string
 	for waits := 0; ; waits++ {
-		now := &turn{who: game.GM, waits: waits}
-		if waits > 0 {
-			now.struck = t.harmed
-		}
+		now := &turn{who: game.GM, waits: waits, struck: harmed}
 		done, err := t.next(ctx, now, briefing, gmReminder)
 		if err != nil || t.state().Blow == nil {
 			return done, err
 		}
-		how, err := t.brace(ctx)
-		if err != nil {
+		var how string
+		if how, harmed, err = t.brace(ctx); err != nil {
 			return done, err
 		}
 		briefing = "[The table] " + how + "\n\nGo on with your turn. Narrate how that went, then hand over."
@@ -177,12 +176,13 @@ func (t *Table) exchange(ctx context.Context, briefing string) (*turn, error) {
 }
 
 // brace asks whoever could do something about an attack that is about to land, one
-// at a time, and then settles it. It returns what the GM is told of that.
-func (t *Table) brace(ctx context.Context) (string, error) {
+// at a time, and then settles it. It returns what the GM is told of that, and whom
+// it harmed.
+func (t *Table) brace(ctx context.Context) (told string, harmed []string, err error) {
 	for {
 		blow := t.state().Blow
 		if blow == nil {
-			return "", nil
+			return "", nil, nil
 		}
 		t.mu.Lock()
 		waiting := t.waitingOn(*blow)
@@ -193,14 +193,15 @@ func (t *Table) brace(ctx context.Context) (string, error) {
 			return t.lands(*blow)
 		}
 		if err := t.braces(ctx, *blow, waiting[0]); err != nil {
-			return "", err
+			return "", nil, err
 		}
 	}
 }
 
 // lands settles an attack, now that everyone has had their chance, and takes
-// whatever harm it does. The caller holds mu.
-func (t *Table) lands(b game.Blow) (string, error) {
+// whatever harm it does. It returns what the GM is told, and whom it harmed. The
+// caller holds mu.
+func (t *Table) lands(b game.Blow) (told string, harmed []string, err error) {
 	after, less := b.Comes()
 	c, _ := t.Campaign.Character(b.Who[0])
 	hits := after.Made()
@@ -211,7 +212,7 @@ func (t *Table) lands(b game.Blow) (string, error) {
 	}
 	lost, rolled, err := t.amount(damage)
 	if err != nil {
-		return "", err
+		return "", nil, err
 	}
 	lost = max(0, lost-less)
 	if b.Strike.Halved {
@@ -230,20 +231,18 @@ func (t *Table) lands(b game.Blow) (string, error) {
 	}
 	thrown := t.voiced(game.Event{Kind: game.Roll, Actor: b.Actor, Who: b.Who, Text: game.RollText(t.aimedAt(b), *after.Roll), Roll: after.Roll, Need: after.Need, Attack: true, Outcome: outcome, Helped: t.hindrance(b), Settle: b.Seq, SeenBy: b.Strike.To})
 	if _, err := t.write(thrown); err != nil {
-		return "", err
+		return "", nil, err
 	}
-	told := fmt.Sprintf("%s (%d, needing %d.)", outcome, after.Roll.Total, after.Need)
-	t.harmed = nil
+	told = fmt.Sprintf("%s (%d, needing %d.)", outcome, after.Roll.Total, after.Need)
 	if !hits || lost == 0 {
-		return told + " Narrate it, without the numbers.", nil
+		return told + " Narrate it, without the numbers.", nil, nil
 	}
-	t.harmed = []string{c.ID}
 	from := b.Text
 	if b.Actor != game.GM {
 		from = t.name(b.Actor)
 	}
 	how, err := t.harm(c, b.Strike.To, from, lost, rolled)
-	return told + " " + how, err
+	return told + " " + how, []string{c.ID}, err
 }
 
 // aimedAt is what an attack's roll was for. Whoever makes it is beside it, if

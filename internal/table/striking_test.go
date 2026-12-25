@@ -486,3 +486,31 @@ func TestAPersonDoesSomethingAboutAnAttack(t *testing.T) {
 		}
 	}
 }
+
+func TestAMissDoesNotStopOtherHarm(t *testing.T) {
+	fire := m{"who": "Drakkenne", "dice": "2", "from": "the fire", "to": []string{"everyone"}}
+	for why, c := range map[string]struct {
+		roll int
+		by   string
+		says string
+	}{
+		"after a miss":                   {2, "", "loses 2"},
+		"after one that lands":           {15, "", "already taken what that attack did"},
+		"after one that somebody turned": {9, "drakkenne", "loses 2"},
+	} {
+		said := ""
+		fight{next: []string{"Drakkenne"}, until: 3, rolls: []int{c.roll, 3}, reactions: map[string]campaign.Reaction{c.by: guarded},
+			brace: func(_, _ string, use call) { use("react", m{"with": guarded.Name}) },
+			gm: func(turn int, told string, use call) {
+				if turn == 1 {
+					use("strike", strike("Drakkenne", nil))
+				}
+				if said == "" || strings.Contains(said, "about to land") {
+					said = use("hurt", fire)
+				}
+			}}.play(t)
+		if !strings.Contains(said, c.says) {
+			t.Errorf("%s: %s", why, said)
+		}
+	}
+}
