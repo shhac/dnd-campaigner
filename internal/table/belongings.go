@@ -159,7 +159,7 @@ func (t *Table) handed(from, to, what string) (game.Exchange, error) {
 		return x, nil
 	}
 	if c, ok := t.Campaign.Character(from); ok && (!c.Began(x.Name) || s.Parted(from, x.Name)) {
-		return x, seat.Refuse("%s has no %s. Use its name from the sheet, or from what they've come by since: %s.", c.Name, x.Name, cmp.Or(t.carrying(s, from), "nothing yet"))
+		return x, seat.Refuse("%s has no %s. Use its name from the sheet, or from what they've come by since: %s. If it's something they'd have had all along that nobody has written down, leave out from.", c.Name, x.Name, cmp.Or(t.carrying(s, from), "nothing yet"))
 	}
 	return x, nil
 }

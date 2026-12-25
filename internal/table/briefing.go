@@ -111,14 +111,10 @@ func (t *Table) outstanding() []string {
 		return lines
 	}
 	lines = append(lines, "Still to have a turn, after whoever you hand over to: "+strings.Join(t.names(t.owed), ", ")+".")
-	var missed []string
 	for _, id := range t.owed {
-		if _, asked := t.questions[id]; asked {
-			missed = append(missed, t.name(id))
+		if q, asked := t.questions[id]; asked {
+			lines = append(lines, fmt.Sprintf("%s will hear what you asked when that turn comes: “%s” If it won't fit any more, hand over to them with something else.", t.name(id), q.Prompt))
 		}
-	}
-	if len(missed) > 0 {
-		lines = append(lines, "They never heard what you asked them: "+strings.Join(missed, ", ")+". Hand over to them yourself if it still matters.")
 	}
 	return lines
 }

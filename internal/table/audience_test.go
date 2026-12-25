@@ -337,8 +337,8 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("describe", m{"place": "where the story opens", "what": "<<square-first=" + everyone + ">>"})
 			use("describe", m{"place": "where the story opens", "what": "<<loose-stone=GO>>", "known_to": []string{"Ossara"}})
 			use("narrate", m{"text": say("opening", everyone), "to": all})
-			use("narrate", m{"text": say("noticed", "GO"), "to": []string{"Ossara"}})
 			use("narrate", m{"text": say("unaddressed", "")})
+			use("narrate", m{"text": say("noticed", "GO"), "to": []string{"Ossara"}})
 			use("cue", m{"who": "Currodze", "prompt": say("too-soon", "")})
 			use("enter", m{"who": "Currodze", "as": "the woman at the crates", "brief": say("brief-c", "GC"), "known_for": "<<woman-known=GVDLO>>", "here_because": "<<woman-here=GVDLO>>"})
 			use("introduce", m{"who": "the woman at the crates", "known_for": "<<woman-more=GO>>", "seems": "<<woman-seems=GO>>", "to": []string{"Ossara"}})
@@ -350,14 +350,14 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("narrate", m{"text": say("with-c", everyone), "to": all})
 			use("narrate", m{"text": say("only-c", "GC"), "to": []string{"the woman at the crates"}})
 			use("hand_over", m{"turns": []m{
-				{"who": "Verdakho", "prompt": say("ask-v", "GV"), "decision": true},
+				{"who": "Verdakho", "prompt": say("ask-v", "GV"), "decision": true, "plan": say("plan-v", "GV")},
 				{"who": "Drakkenne", "prompt": say("ask-d", "GD"), "decision": false},
 				{"who": "Lasinne", "prompt": say("ask-l", "GL"), "decision": false},
-				{"who": "Ossara", "prompt": say("ask-o", "GO"), "decision": true},
+				{"who": "Ossara", "prompt": say("ask-o", "GO"), "decision": true, "plan": "the cellar"},
 			}})
 		case 2:
 			use("answer_player", m{"text": "<<reply=GO>>"})
-			use("move", m{"who": []string{"Verdakho"}, "place": "<<tower=GVTM>>"})
+			use("move", m{"who": []string{"Verdakho"}, "place": "<<tower=GVTM>>", "why": say("sent", "GV")})
 			split = true
 			use("pass_time", m{"until": "22:00"})
 			use("show_place", m{"place": "<<tower=GVTM>>", "picture": "planted-belfry", "light": "night"})
@@ -512,7 +512,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Verdakho M-aloud1=GVM", "Verdakho sway2=GVM", "Mardvex sway2=GVM", "Mardvex sway-untold2=GM", "gm sway-untold2=GM", "Mardvex brief-m2=GM", "Mardvex look-m2=GVTM", "Mardvex T-aloud1=GVTM", "Lasinne C-whisper1=GLC",
 		"Lasinne nudge-V1=L",
 		"Drakkenne hurt2=GD", "Lasinne hurt-below2=GDLOC", "Drakkenne ill-notes2=GD", "Ossara lit2=GDLOC", "gm marked2=G",
-		"Currodze square-first=" + everyone, "Ossara loose-stone=GO", "Tsveri bells=GVTM", "Tsveri roof=GVTM", "Tsveri street=GVTM", "Mardvex bells=GVTM", "Mardvex ledge=GM", "Lasinne square-later=GDLOC", "gm ledge=GM",
+		"Verdakho sent2=GV", "Verdakho plan-v1=GV", "Currodze square-first=" + everyone, "Ossara loose-stone=GO", "Tsveri bells=GVTM", "Tsveri roof=GVTM", "Tsveri street=GVTM", "Mardvex bells=GVTM", "Mardvex ledge=GM", "Lasinne square-later=GDLOC", "gm ledge=GM",
 		"Ossara O-kept1=GO", "gm O-what1=GO", "Ossara O-above1=GO", "Ossara power=GO", "gm power=GO", "gm asked=GO", "gm look=G", "Verdakho lent2=GV", "Drakkenne fury=GD",
 		"Drakkenne due=GD", "gm due-gm=G", "Ossara due-below=GDLOC",
 		"Drakkenne trinket=GD", "Drakkenne trinket-notes=GD", "Lasinne jewel=GDLOC", "Ossara jewel-notes=GO", "Drakkenne theft=GD",

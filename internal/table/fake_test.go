@@ -147,7 +147,11 @@ func (s *fakeSeat) Close() {}
 type m = map[string]any
 
 func hand(who string, decision bool) m {
-	return m{"who": who, "prompt": "What do you do?", "decision": decision}
+	h := m{"who": who, "prompt": "What do you do?", "decision": decision}
+	if decision {
+		h["plan"] = "going in by the cellar"
+	}
+	return h
 }
 
 func handTo(names ...string) m {

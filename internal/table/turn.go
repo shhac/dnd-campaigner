@@ -31,6 +31,7 @@ type turn struct {
 	warned    bool     // told that it's too soon to cut away
 	vetted    int      // how often what they were about to tell was stopped
 	stopped   []string // and what it was, which goes through a second time
+	unsaid    bool     // their last words to the party were refused, so nobody has heard them
 	skipping  bool     // and that a person should be asked before a long time goes by
 	reminded  bool     // that something should have been said by now
 	reading   bool     // that somebody may seem different by now

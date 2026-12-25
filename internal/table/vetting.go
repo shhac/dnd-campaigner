@@ -54,6 +54,33 @@ func vetted[T any](t *Table, telling func(T) []passage, do func(context.Context,
 	}
 }
 
+// narrating notes whether the GM's words got through, for stillUnsaid.
+func narrating(t *Table, do func(context.Context, narrateArgs) (string, error)) func(context.Context, narrateArgs) (string, error) {
+	return func(ctx context.Context, a narrateArgs) (string, error) {
+		t.mu.Lock()
+		now := t.turn
+		t.mu.Unlock()
+		answer, err := do(ctx, a)
+		if now != nil && now.who == game.GM {
+			t.mu.Lock()
+			now.unsaid = err != nil
+			t.mu.Unlock()
+		}
+		return answer, err
+	}
+}
+
+// stillUnsaid stops the GM once from going on when what it last narrated was refused. It
+// often sends both together, and then goes on as if it had been heard. The caller
+// holds mu.
+func (now *turn) stillUnsaid() error {
+	if !now.unsaid {
+		return nil
+	}
+	now.unsaid = false
+	return seat.Refuse("What you last narrated was refused, so nobody has heard it. Put it right and send it again first. If they can do without it, do this again just as you did.")
+}
+
 // vet warns the GM of what these passages would give away. It doesn't hold the
 // table while it waits, so people can come and go.
 func (t *Table) vet(ctx context.Context, all []passage) error {
@@ -148,9 +175,14 @@ func (t *Table) asked(a handOverArgs) []passage {
 	var all []passage
 	for _, next := range a.Turns {
 		to, _ := t.party([]string{next.Who})
-		all = append(all, passage{text: next.Prompt, to: to})
+		all = append(all, passage{text: strings.TrimSpace(next.Prompt + " " + next.Plan), to: to})
 	}
 	return all
+}
+
+func (t *Table) moved(a moveArgs) []passage {
+	ids, _ := t.people(a.Who)
+	return []passage{{text: a.Why, to: ids}}
 }
 
 func (t *Table) presented(a introduceArgs) []passage {

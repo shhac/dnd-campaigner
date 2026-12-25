@@ -228,7 +228,7 @@ func (t *Table) put(id string) error {
 		return nil
 	}
 	c, _ := t.Campaign.Character(id)
-	_, err := t.settleConflict(id, c.Sheet.Plan())
+	_, err := t.settleConflict(id, c.Sheet.Plan(), next.Plan)
 	return err
 }
 

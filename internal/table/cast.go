@@ -211,6 +211,9 @@ func (t *Table) cue(ctx context.Context, a cueArgs) (string, error) {
 		if err := needs(a.Prompt); err != nil {
 			return "", err
 		}
+		if err := now.stillUnsaid(); err != nil {
+			return "", err
+		}
 		if now.cues == maxCues {
 			return "", seat.Refuse("That's plenty from them for now. Hand over, so the party can answer.")
 		}
@@ -225,7 +228,7 @@ func (t *Table) cue(ctx context.Context, a cueArgs) (string, error) {
 		if err := t.oriented(id); err != nil {
 			return "", err
 		}
-		if err := t.unheard(now, fromThem(id)); err != nil {
+		if err := t.unheard(now, fromThem(id), false); err != nil {
 			return "", err
 		}
 		if t.unopened() {
@@ -268,7 +271,7 @@ func (t *Table) exit(now *turn, a exitArgs) (string, error) {
 	if !ok {
 		return "", seat.Refuse("%s isn't in play.", a.Who)
 	}
-	if err := t.unheard(now, fromThem(id)); err != nil {
+	if err := t.unheard(now, fromThem(id), false); err != nil {
 		return "", err
 	}
 	name := t.name(id)

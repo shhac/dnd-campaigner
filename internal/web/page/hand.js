@@ -87,6 +87,7 @@ let folded = false
 let drawn = '' // what is on show, so that it's built only when that changes
 
 const box = $('#hand')
+const words = 'textarea:not(.short)' // what they're writing, and not a detail of it
 const whose = () => member(nudged || now.game.as)
 const way = () => (nudged ? 'nudge' : asking ? 'question' : ways[now.live.yours] ? now.live.yours : draft.way)
 
@@ -116,7 +117,7 @@ export function hand() {
   const first = !drawn
   drawn = wanted
   build()
-  if (first && keys.matches) box.querySelector('textarea')?.focus()
+  if (first && keys.matches) box.querySelector(words)?.focus()
 }
 
 // offer keeps the way in where it always is, and says what it's for when somebody
@@ -144,16 +145,16 @@ function stand() {
 
 function build() {
   const p = whose(), chosen = way(), { title, asks, send, icon: picture = 'send', done = 'I’m done', leave = 'done', tab, details } = ways[chosen]
-  const typing = box.querySelector('textarea:focus'), at = typing && [typing.selectionStart, typing.selectionEnd]
+  const typing = box.querySelector(words + ':focus'), at = typing && [typing.selectionStart, typing.selectionEnd]
   box.replaceChildren(
     el('header', {}, el('h2', {}, title ? title(p) : `Your turn, ${p.name}`), tab ? el('span', { className: 'am' }, how()) : '', nudged || asking ? button('drop', 'close', 'Close') : button('fold', 'fold', 'Put this away for now')),
     tab ? tabs(chosen) : '',
-    asks ? el('textarea', { rows: 2, placeholder: asks(p), maxLength: 2000, value: written.get(purpose()) ?? now.live.nudged?.[nudged] ?? '', enterKeyHint: keys.matches ? 'send' : 'enter', 'aria-label': asks(p) }) : '',
+    asks ? el('textarea', { rows: chosen === 'journal' ? 4 : 2, placeholder: asks(p), maxLength: 2000, value: written.get(purpose()) ?? now.live.nudged?.[nudged] ?? '', enterKeyHint: keys.matches ? 'send' : 'enter', 'aria-label': asks(p) }) : '',
     el('div', { className: 'how ' + chosen }, ...(details?.(now.game.self || { checks: [], conflicts: [] }) || [])),
     el('p', { className: 'no', role: 'alert' }),
     el('div', { className: 'go' }, worded('send', picture, send()), asking && !nudged ? '' : nudged ? (leaning(nudged) ? worded('unsay', 'close', 'Take it back') : '') : worded('done', leave, done)))
   tell(aside(p))
-  const text = typing && box.querySelector('textarea')
+  const text = typing && box.querySelector(words)
   if (!text) return
   text.focus()
   text.setSelectionRange(...at)
@@ -242,7 +243,7 @@ function choose(what, says, options, about = says) {
 }
 
 // lesson is short, and there needn't be one.
-const lesson = () => el('input', { name: 'learnt', maxLength: 180, value: draft.learnt, placeholder: 'What it taught you, if anything', 'aria-label': 'What it taught you, if anything' })
+const lesson = () => el('textarea', { name: 'learnt', className: 'short', rows: 1, maxLength: 180, value: draft.learnt, placeholder: 'What it taught you, if anything', 'aria-label': 'What it taught you, if anything' })
 
 // growing is what comes with a level whatever they choose, and then the choice.
 function growing() {
@@ -289,7 +290,7 @@ async function enquire(text) {
 const signal = says => { now.notice = says; changed() }
 
 async function send() {
-  const doing = way(), who = nudged, sent = purpose(), text = box.querySelector('textarea')
+  const doing = way(), who = nudged, sent = purpose(), text = box.querySelector(words)
   if (text && !text.value.trim() && !ways[doing].may) return text.focus()
   if (doing === 'question') return enquire(text)
   if (doing === 'offered' && !draft.grow) return tell('Pick one of them first.')
@@ -302,7 +303,7 @@ async function send() {
   if (who) return drop(`${member(who).name} will lean that way when it fits. Until their turn comes, you can change it or take it back.`)
   build()
   tell(doing === 'torn' ? answer.says : ways[doing].sent || '')
-  box.querySelector('textarea')?.focus()
+  box.querySelector(words)?.focus()
 }
 
 // A nudge waits for a turn to be told in, and until then it can be changed or
@@ -328,7 +329,7 @@ async function done() {
   const answer = await post('move', { tool: 'pass' })
   if (!answer.ok) return refused(answer.says)
   written.delete(sent)
-  const text = box.querySelector('textarea')
+  const text = box.querySelector(words)
   if (text) text.value = ''
   draft = fresh()
 }
@@ -354,7 +355,7 @@ export function question() {
   drawn = ''
   box.replaceChildren()
   changed()
-  box.querySelector('textarea').focus()
+  box.querySelector(words).focus()
 }
 export const stopped = () => asking
 
@@ -367,7 +368,7 @@ export function nudge(id) {
   drawn = ''
   box.replaceChildren()
   hand()
-  box.querySelector('textarea').focus()
+  box.querySelector(words).focus()
 }
 
 function fold(away) { folded = away; hand() }
@@ -396,7 +397,7 @@ function pressed({ dataset: { does: what, way: chosen, to, use: one, offer, grow
   if (grow) { draft.grow = grow; return build() }
   if (chosen) { draft.way = chosen; return hand() }
   if (one) return use(one)
-  if (offer) { const text = box.querySelector('textarea'); text.value = offer; written.set(purpose(), offer); return text.focus() }
+  if (offer) { const text = box.querySelector(words); text.value = offer; written.set(purpose(), offer); return text.focus() }
   if (to === undefined) return does[what]?.()
   draft.whisper = !!to
   // Only Aloud stops it being quiet, so nothing meant for one person is ever
@@ -417,7 +418,7 @@ export function take(then) {
   box.addEventListener('input', e => {
     if (e.target.name) draft[e.target.name] = e.target.value
     if (e.target.name === 'heal') build() // which asks whom
-    if (e.target.matches('textarea')) written.set(purpose(), e.target.value)
+    if (e.target.matches(words)) written.set(purpose(), e.target.value)
   })
   box.addEventListener('keydown', e => {
     if (e.key === 'Enter' && keys.matches && !e.shiftKey && e.target.matches('textarea,input') && !e.isComposing) { e.preventDefault(); send() }

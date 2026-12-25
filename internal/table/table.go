@@ -7,6 +7,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"slices"
 	"strings"
 	"sync"
@@ -114,7 +115,7 @@ type Table struct {
 	bought []payment
 	edged  map[string]bool
 	// questions are what the GM has asked in handing over, until each one's turn
-	// comes. The GM's next turn does away with any that never did.
+	// comes or the scene is over.
 	questions map[string]question
 	// spokenTo is who last said something to each person who hasn't had a turn
 	// since.
@@ -276,12 +277,12 @@ func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
 		return nil, err
 	}
 	briefing := strings.TrimSpace(before + "\n\n" + t.gmBriefing(last))
-	clear(t.questions)
+	maps.DeleteFunc(t.questions, func(id string, _ question) bool { return !slices.Contains(t.owed, id) })
 	done, err := t.exchange(ctx, briefing)
 	if err != nil {
 		return nil, err
 	}
-	if last && t.rounds > 0 {
+	if last && t.rounds > 0 && (t.rounds >= maxRounds+maxExtra || !t.wanted()) { // somebody may have spoken to a person in it
 		if err := t.closeScene(ctx); err != nil {
 			return nil, err
 		}
@@ -313,6 +314,7 @@ func (t *Table) closeScene(ctx context.Context) error {
 func (t *Table) sceneOver() {
 	t.rounds, t.view = 0, view{}
 	clear(t.spokenTo)
+	clear(t.questions)
 	t.tallying.stuck = false
 	t.tallyUp()
 }

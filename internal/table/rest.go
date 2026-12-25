@@ -37,7 +37,7 @@ func (t *Table) rest(now *turn, a restArgs) (string, error) {
 			return "", err
 		}
 	}
-	if err := t.unheard(now, anyone); err != nil {
+	if err := t.unheard(now, anyone, true); err != nil {
 		return "", err
 	}
 	if err := t.unasked(now, takes); err != nil {

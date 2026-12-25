@@ -153,7 +153,7 @@ func TestAQuestionIsPutWhenTheTurnToAnswerItComes(t *testing.T) {
 		case who == game.GM && turn == 1:
 			use("hand_over", m{"turns": []m{
 				{"who": "Drakkenne", "prompt": "Do you drink?", "decision": false},
-				{"who": "Ossara", "prompt": "Do you go?", "decision": true},
+				{"who": "Ossara", "prompt": "Do you go?", "decision": true, "plan": "going out"},
 				{"who": "Verdakho", "prompt": "Do you hide?", "decision": false},
 			}})
 		case who == game.GM:
@@ -190,7 +190,7 @@ func TestAQuestionIsPutWhenTheTurnToAnswerItComes(t *testing.T) {
 	if want := []string{"Do you drink?", "Cheers.", "Do you go?", "Ossara slips out."}; !slices.Equal(got, want) {
 		t.Errorf("%q", got)
 	}
-	if !strings.Contains(briefed, "They never heard what you asked them: Verdakho.") {
+	if !strings.Contains(briefed, "Verdakho will hear what you asked when that turn comes: “Do you hide?”") {
 		t.Errorf("the GM was told %q", briefed)
 	}
 }
@@ -337,10 +337,10 @@ func TestAQuestionIsPutOnlyOnce(t *testing.T) {
 			asked = append(asked, e.Text)
 		}
 	}
-	if want := []string{"Do you drink?", "Do you go?", "And now?"}; !slices.Equal(asked, want) {
+	if want := []string{"Do you drink?", "Do you go?", "And now?", "Do you hide?"}; !slices.Equal(asked, want) {
 		t.Errorf("%q", asked)
 	}
-	if fake.turns["Verdakho"] < 1 || !strings.Contains(briefed, "They never heard what you asked them: Verdakho.") || !strings.Contains(briefed, "whoever you hand over to: Lasinne, Verdakho.") {
+	if fake.turns["Verdakho"] < 1 || !strings.Contains(briefed, "Verdakho will hear what you asked when that turn comes: “Do you hide?”") || !strings.Contains(briefed, "whoever you hand over to: Lasinne, Verdakho.") {
 		t.Errorf("Verdakho had %d turns, and the GM was told %q", fake.turns["Verdakho"], briefed)
 	}
 }

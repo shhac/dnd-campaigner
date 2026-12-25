@@ -15,7 +15,7 @@ const (
 	// person still has something to do in it.
 	maxExtra = 3
 	// longWait is how many minutes can go by without asking a person what they do.
-	longWait = 60
+	longWait = 30
 )
 
 // anyone is for unheard, when the whole scene is being left behind.
@@ -34,13 +34,23 @@ func splitting(going []string) func(id, by string) bool {
 // unheard stops the GM once in a turn from going on while one of the party has
 // just been spoken to and hasn't had the chance to answer. Only those that
 // matters holds for count. A scene that has run its length closes regardless,
-// unless it's a person who would answer.
-func (t *Table) unheard(now *turn, matters func(id, by string) bool) error {
+// unless it's a person who would answer. Nothing skips over a person like that,
+// however often the GM asks, even if whoever spoke has gone: they can always pass.
+func (t *Table) unheard(now *turn, matters func(id, by string) bool, skips bool) error {
 	s := t.state()
 	waiting := slices.DeleteFunc(t.able(s.Present()), func(id string) bool {
 		by, spoken := t.spokenTo[id]
-		return !spoken || !matters(id, by) || !slices.Contains(s.Beside(id), by) || (t.rounds >= maxRounds && !t.played.seated[id])
+		if !spoken || !matters(id, by) {
+			return true
+		}
+		if t.played.seated[id] {
+			return t.rounds >= maxRounds+maxExtra
+		}
+		return t.rounds >= maxRounds || !slices.Contains(s.Beside(id), by)
 	})
+	if i := slices.IndexFunc(waiting, func(id string) bool { return t.played.seated[id] }); skips && i >= 0 {
+		return seat.Refuse("%s has just been spoken to by %s, and a person plays them, so what they do about it is theirs to say. Hand over to them first.", t.name(waiting[i]), t.name(t.spokenTo[waiting[i]]))
+	}
 	if len(waiting) == 0 {
 		return nil
 	}

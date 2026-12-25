@@ -163,7 +163,7 @@ func (s *Screen) Event(e game.Event) {
 			s.block(s.route(e, ""), italic, e.Text)
 			return
 		}
-		s.block(s.people(e.Who)+s.paint(dim, " · "+game.NowAt(e.Place)), "", "")
+		s.block(s.people(e.Who)+s.paint(dim, " · "+game.NowAt(e.Place)), "", e.Here)
 	case game.Dress:
 		s.block(s.people(e.Who)+s.paint(dim, " · "+e.Text), "", "")
 	case game.Hurt:

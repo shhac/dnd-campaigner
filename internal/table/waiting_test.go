@@ -83,6 +83,43 @@ func TestNobodyIsTakenAwayBeforeTheyCanBeAnswered(t *testing.T) {
 	}), early)
 }
 
+func TestNothingSkipsOverAPersonWhoWasSpokenTo(t *testing.T) {
+	const theirs = "a person plays them"
+	says(t, waits(t, func(t *Table) {
+		seating("ossara")(t)
+		t.spokenTo["ossara"] = "drakkenne"
+	}, func(use call) []string {
+		return []string{use("pass_time", m{"minutes": 5}), use("pass_time", m{"minutes": 5}), use("end_beat", m{"summary": "Done."}), use("move", m{"who": []string{"Ossara"}, "place": "the mill"})}
+	}), theirs, theirs, theirs, theirs)
+	// Not even once whoever spoke to them has gone.
+	says(t, waits(t, func(t *Table) {
+		seating("ossara")(t)
+		t.spokenTo["ossara"] = "somebody-gone"
+	}, func(use call) []string {
+		return []string{use("pass_time", m{"minutes": 5}), use("pass_time", m{"minutes": 5})}
+	}), theirs, theirs)
+}
+
+func TestNothingGoesOnFromWordsThatWereRefused(t *testing.T) {
+	const unsaid = "nobody has heard it"
+	refused := m{"text": "She says \"we must all go home now\" and goes.", "to": []string{"everyone"}}
+	told := m{"text": "She goes home.", "to": []string{"everyone"}}
+	says(t, waits(t, func(*Table) {}, func(use call) []string {
+		return []string{use("narrate", refused), use("end_beat", m{"summary": "Done."}), use("narrate", told), use("end_beat", m{"summary": "Done."})}
+	}), "Someone speaks in that", unsaid, "Told to", "last scene")
+	says(t, waits(t, func(*Table) {}, func(use call) []string {
+		return []string{use("narrate", refused), use("hand_over", handTo("Ossara")), use("hand_over", handTo("Ossara"))}
+	}), "Someone speaks in that", unsaid, "Over to Ossara")
+}
+
+func TestSomebodyMovedIsToldWhy(t *testing.T) {
+	table := ember(t, openLog(t), 1, newFake(t, nil))
+	e := game.Event{Kind: game.Move, Actor: game.GM, Who: []string{"ossara"}, Place: "the mill", Text: "Ossara: now at the mill", Here: "Ossara has gone back for the lamp.", SeenBy: withGM([]string{"ossara"})}
+	if told := table.tell("ossara", e); told != "[Ossara: now at the mill] Ossara has gone back for the lamp." {
+		t.Errorf("Ossara was told %q", told)
+	}
+}
+
 func TestAnOutsiderStaysUntilTheyAreAnswered(t *testing.T) {
 	var table *Table
 	answers := waits(t, func(t *Table) { table = t }, func(use call) []string {

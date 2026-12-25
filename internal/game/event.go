@@ -148,7 +148,7 @@ type Event struct {
 	Options   []Option     `json:"options,omitempty"` // for an attack somebody could answer: how
 	Skill     string       `json:"skill,omitempty"`   // for an attempt, or whoever it was tried on: what it is tried with
 	Who       []string     `json:"who,omitempty"`     // for a move, an arrival, an entrance, an exit, a change of clothes, a rest, a session or a prologue
-	Here      string       `json:"here,omitempty"`    // for an introduction: why they're here
+	Here      string       `json:"here,omitempty"`    // for an introduction: why they're here. For a move by the GM: why they go, if it said
 	Place     string       `json:"place,omitempty"`   // for a move, an arrival, an entrance or a prologue
 	Ways      []string     `json:"ways,omitempty"`    // for a place's description: where somebody there could walk to
 	Earshot   []string     `json:"earshot,omitempty"` // and where a shout from there is heard

@@ -24,7 +24,11 @@ func (v *view) word(e game.Event, line *Line) {
 			v.deed(e, line)
 			return
 		}
-		line.caption(v.crowd(e.Who), game.NowAt(cmp.Or(v.placeName(e.Place), e.Place)))
+		how := game.NowAt(cmp.Or(v.placeName(e.Place), e.Place))
+		if e.Here != "" && v.Secrets() {
+			how += ". " + e.Here
+		}
+		line.caption(v.crowd(e.Who), how)
 	case game.Dress:
 		line.caption(v.crowd(e.Who), e.Text)
 	case game.Prologue:

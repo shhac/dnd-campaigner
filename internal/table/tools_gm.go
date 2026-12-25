@@ -38,6 +38,7 @@ type (
 	moveArgs struct {
 		Who    []string `json:"who"`
 		Place  string   `json:"place"`
+		Why    string   `json:"why"`
 		Unseen bool     `json:"unseen"`
 	}
 	arriveArgs struct {
@@ -55,6 +56,7 @@ type (
 		Who      string `json:"who"`
 		Prompt   string `json:"prompt"`
 		Decision *bool  `json:"decision"`
+		Plan     string `json:"plan"`
 	}
 )
 
@@ -64,12 +66,12 @@ func (t *Table) gmTools() []seat.Tool {
 	return inOrder(append(slices.Concat(t.castGMTools(), []seat.Tool{t.describeTool(), t.foundOutTool(), t.plainTool(), t.promiseTool(), t.outcomeTool()}, t.footingTools(), t.sceneryTools(), t.dressingTools(), t.healthTools(), []seat.Tool{t.strikeTool(), t.foeTool(), t.attackTool(seenBy)}, t.countingTools(), t.belongingTools(), t.clockTools(), []seat.Tool{t.weatherTool(), t.eatTool()}, t.momentTools()),
 		seat.NewTool("narrate", "Describe what the party perceives. People speak for themselves, so don't write their words here: cue them.",
 			seat.Object(seat.Text("text", "Prose for the players. No DCs, no numbers, nothing they couldn't perceive."), to),
-			vetted(t, t.narrated, gmTool(t, func(_ *turn, a narrateArgs) (string, error) {
+			narrating(t, vetted(t, t.narrated, gmTool(t, func(_ *turn, a narrateArgs) (string, error) {
 				if spoken.MatchString(a.Text) {
 					return "", seat.Refuse("Someone speaks in that. Leave their words out and cue them instead. If it's something written, put it in *asterisks*.")
 				}
 				return t.gmSays(game.Event{Kind: game.Narration, Text: a.Text}, a.To)
-			}))),
+			})))),
 		t.checkTool(seenBy),
 		seat.NewTool("no_roll", "Settle what a party member last tried without dice, because it plainly works or plainly can't.",
 			seat.Object(seat.Text("who", "The party member waiting on you."), seat.Text("why", "How it goes and why. Only you see this, so narrate it too.")),
@@ -79,8 +81,9 @@ func (t *Table) gmTools() []seat.Tool {
 			gmTool(t, t.rollFor)),
 		seat.NewTool("move", "Put people in a different place from the others, or bring them back. People walk to places close by on their own, with go, so use this for anywhere further, for somebody who is taken or led, or to follow what they said they'd do. They hear and see only what happens where they are. Those they leave are told that they've gone, though not where, and those they come to that they're there.",
 			seat.Object(seat.List("who", "Everyone who moves, in the party or brought in with enter."), seat.Text("place", "A short name for where they are now. Use the same name to bring people together."),
+				seat.Maybe(seat.Text("why", "Why they go, in a sentence with their name in it, such as \"Ossara has gone back for the lamp.\" Only those who move are told. Leave out if they've just said so themselves.")),
 				seat.Maybe(seat.Flag("unseen", "true if nobody they leave, or come to, should notice."))),
-			gmTool(t, t.move)),
+			vetted(t, t.moved, gmTool(t, t.move))),
 		seat.NewTool("arrive", "Bring someone into the party who hasn't been in the game yet. You'll be given their sheet.",
 			seat.Object(append([]seat.Field{seat.Text("who", "Their name."), seat.Text("place", "Where they are.")}, introFields()...)...),
 			gmTool(t, t.arrive)),
@@ -111,7 +114,8 @@ func (t *Table) gmTools() []seat.Tool {
 			seat.Object(seat.Each("turns", "One entry for each character who should go next.",
 				seat.Text("who", "The party member."),
 				seat.Text("prompt", "What is in front of them, in a sentence. Only they see this."),
-				seat.Flag("decision", "true if they are being asked to agree to, commit to or go along with something."))),
+				seat.Flag("decision", "true if they are being asked to agree to, commit to or go along with something."),
+				seat.Maybe(seat.Text("plan", "With decision: what they'd be going along with, in a few words to them, such as \"going in by the cellar\". Name one thing, since several can be in the air at once.")))),
 			vetted(t, t.asked, gmTool(t, t.handOver))),
 	))
 }
@@ -207,7 +211,7 @@ func (t *Table) move(now *turn, a moveArgs) (string, error) {
 	if len(ids) == 0 || strings.TrimSpace(a.Place) == "" {
 		return "", seat.Refuse("Say who moves, and where to.")
 	}
-	if err := t.unheard(now, splitting(ids)); err != nil {
+	if err := t.unheard(now, splitting(ids), true); err != nil {
 		return "", err
 	}
 	a.Place = t.samePlace(a.Place)
@@ -218,7 +222,7 @@ func (t *Table) move(now *turn, a moveArgs) (string, error) {
 		}
 	}
 	text := fmt.Sprintf("%s: now at %s", strings.Join(t.names(ids), ", "), a.Place)
-	if _, err := t.write(game.Event{Kind: game.Move, Actor: game.GM, Who: ids, Place: a.Place, Text: text, SeenBy: withGM(ids)}); err != nil {
+	if _, err := t.write(game.Event{Kind: game.Move, Actor: game.GM, Who: ids, Place: a.Place, Text: text, Here: strings.TrimSpace(a.Why), SeenBy: withGM(ids)}); err != nil {
 		return "", err
 	}
 	if a.Unseen {
@@ -284,7 +288,10 @@ func (t *Table) endBeat(now *turn, a struct {
 	if err := t.leftUnsaid(now); err != nil {
 		return "", err
 	}
-	if err := t.unheard(now, anyone); err != nil {
+	if err := now.stillUnsaid(); err != nil {
+		return "", err
+	}
+	if err := t.unheard(now, anyone, true); err != nil {
 		return "", err
 	}
 	if err := t.unread(now); err != nil {
@@ -340,10 +347,16 @@ func (t *Table) handOver(now *turn, a handOverArgs) (string, error) {
 		if next.Decision == nil {
 			return "", seat.Refuse("Say whether this is a decision for %s.", c.Name)
 		}
+		if *next.Decision && strings.TrimSpace(next.Plan) == "" {
+			return "", seat.Refuse("Say in plan what %s would be going along with.", c.Name)
+		}
 		ids = append(ids, c.ID)
 	}
 	if len(ids) == 0 {
 		return "", seat.Refuse("Name at least one party member.")
+	}
+	if err := now.stillUnsaid(); err != nil {
+		return "", err
 	}
 	if err := t.unpaid(now); err != nil {
 		return "", err

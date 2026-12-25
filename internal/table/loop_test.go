@@ -85,7 +85,7 @@ func TestADecisionComesWithAPrivateRoll(t *testing.T) {
 	table := ember(t, log, 1, fake)
 	table.Roll = func(int) int { return 2 }
 	play(t, table)
-	if !strings.Contains(told, "Going along with a plan, 2: objects") {
+	if !strings.Contains(told, "Going along with a plan (going in by the cellar), 2: objects") {
 		t.Errorf("Ossara was told: %s", told)
 	}
 }

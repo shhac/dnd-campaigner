@@ -84,7 +84,10 @@ func (t *Table) tell(to string, e game.Event) string {
 		return e.Text
 	case game.Move:
 		if !e.Walked() {
-			return "[" + e.Text + "]"
+			if e.Here == "" || !e.Witnessed(to) { // whoever is watching sees the move, and not why
+				return "[" + e.Text + "]"
+			}
+			return "[" + e.Text + "] " + e.Here
 		}
 		told := t.deed(e, who) + looking(e) + hidden(to, e)
 		if to == game.GM || to == e.Actor {

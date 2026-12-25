@@ -92,7 +92,7 @@ func (t *Table) playerTools(id string) []seat.Tool {
 					return "", seat.Refuse("That isn't on your sheet. Choose from: %s", strings.Join(conflicts, "; "))
 				}
 				now.torn = true
-				return t.settleConflict(id, row)
+				return t.settleConflict(id, row, "")
 			})),
 		t.keepTool(id),
 		t.journalTool(id),
@@ -295,8 +295,14 @@ func (t *Table) try(now *turn, id string, a tryArgs) (string, error) {
 }
 
 // settleConflict rolls on one of a character's own rows. Only they learn of it.
-func (t *Table) settleConflict(id string, row campaign.Conflict) (string, error) {
+// settleConflict rolls on one of somebody's inner conflicts, about something in
+// particular if the GM has asked them.
+func (t *Table) settleConflict(id string, row campaign.Conflict, about string) (string, error) {
 	rolled := t.Roll.D20(0, dice.Normal)
-	outcome := fmt.Sprintf("%s, %d: %s.", row.When, rolled.Total, row.For(rolled.Total))
+	over := row.When
+	if about = strings.TrimSpace(about); about != "" {
+		over += " (" + strings.TrimSuffix(about, ".") + ")"
+	}
+	outcome := fmt.Sprintf("%s, %d: %s.", over, rolled.Total, row.For(rolled.Total))
 	return t.record(game.Event{Kind: game.Inner, Actor: id, Text: outcome, Roll: &rolled, SeenBy: []string{id}}, outcome)
 }
