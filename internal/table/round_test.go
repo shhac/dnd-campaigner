@@ -367,3 +367,42 @@ func TestAQuestionIsHeardEvenIfItsSceneRunsOut(t *testing.T) {
 		t.Errorf("Ossara never heard %q", asked)
 	}
 }
+
+func TestALongSceneThatTheGMEndsIsClosedOnce(t *testing.T) {
+	ended := false
+	fake := newFake(t, func(who string, _ int, told string, use call) error {
+		if who != game.GM || closing(told) {
+			return nil
+		}
+		if strings.Contains(told, "This scene has run long") && !ended {
+			ended = true
+			use("end_beat", m{"summary": "They leave."})
+		}
+		use("hand_over", handTo("Ossara"))
+		return nil
+	})
+	log := openLog(t)
+	play(t, ember(t, log, 2, fake))
+	var scenes []string
+	for _, e := range log.Events() {
+		if e.Kind == game.Beat {
+			scenes = append(scenes, e.Text)
+		}
+	}
+	if len(scenes) != 2 || scenes[0] != "They leave." {
+		t.Errorf("%q", scenes)
+	}
+}
+
+// Whoever still had a turn coming has it in the scene it was for.
+func TestNobodyIsOwedATurnFromAnotherScene(t *testing.T) {
+	table := watched(t)
+	table.owed = []string{"lasinne"}
+	if got := table.owing([]string{"ossara"}); !slices.Equal(got, []string{"ossara", "lasinne"}) {
+		t.Errorf("in the same scene: %v", got)
+	}
+	table.sceneOver()
+	if got := table.owing([]string{"ossara"}); !slices.Equal(got, []string{"ossara"}) {
+		t.Errorf("in the next: %v", got)
+	}
+}

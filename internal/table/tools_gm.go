@@ -210,7 +210,7 @@ func (t *Table) move(now *turn, a moveArgs) (string, error) {
 	if len(ids) == 0 || strings.TrimSpace(a.Place) == "" {
 		return "", seat.Refuse("Say who moves, and where to.")
 	}
-	if err := t.unheard(now, splitting(ids), true); err != nil {
+	if err := t.unheard(now, splitting(ids)); err != nil {
 		return "", err
 	}
 	a.Place = t.samePlace(a.Place)
@@ -290,7 +290,7 @@ func (t *Table) endBeat(now *turn, a struct {
 	if err := now.stillUnsaid(); err != nil {
 		return "", err
 	}
-	if err := t.unheard(now, anyone, true); err != nil {
+	if err := t.unheard(now, allBehind); err != nil {
 		return "", err
 	}
 	if err := t.unread(now); err != nil {

@@ -114,7 +114,7 @@ func (t *Table) passTime(now *turn, a timeArgs) (string, error) {
 	if err := t.nobodyDying(s.Present()); err != nil {
 		return "", err
 	}
-	if err := t.unheard(now, anyone, true); err != nil {
+	if err := t.unheard(now, allBehind); err != nil {
 		return "", err
 	}
 	minutes := a.Minutes

@@ -228,7 +228,7 @@ func (t *Table) cue(ctx context.Context, a cueArgs) (string, error) {
 		if err := t.oriented(id); err != nil {
 			return "", err
 		}
-		if err := t.unheard(now, fromThem(id), false); err != nil {
+		if err := t.unheard(now, fromThem(id)); err != nil {
 			return "", err
 		}
 		if t.unopened() {
@@ -271,7 +271,7 @@ func (t *Table) exit(now *turn, a exitArgs) (string, error) {
 	if !ok {
 		return "", seat.Refuse("%s isn't in play.", a.Who)
 	}
-	if err := t.unheard(now, fromThem(id), false); err != nil {
+	if err := t.unheard(now, fromThem(id)); err != nil {
 		return "", err
 	}
 	name := t.name(id)

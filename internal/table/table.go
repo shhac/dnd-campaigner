@@ -198,7 +198,6 @@ func (t *Table) Play(ctx context.Context) error {
 	}
 	t.tallyUp()
 	for {
-		scene := t.state().Beats
 		next, err := t.gmTurn(ctx)
 		if err != nil {
 			return err
@@ -209,10 +208,7 @@ func (t *Table) Play(ctx context.Context) error {
 		if t.finished() {
 			return t.end(ctx)
 		}
-		if t.state().Beats == scene {
-			next = t.owing(next)
-		}
-		if t.owed, err = t.round(ctx, next); err != nil {
+		if t.owed, err = t.round(ctx, t.owing(next)); err != nil {
 			return err
 		}
 		if len(t.state().Present()) == 0 {
@@ -270,7 +266,7 @@ func (t *Table) arrival() error {
 
 // gmTurn gives the GM a turn and returns who goes next.
 func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
-	last := t.rounds >= maxRounds+maxExtra || (t.rounds >= maxRounds && !t.wanted())
+	last := t.ranLong()
 	before, _, err := t.brace(ctx) // one was coming when the game was stopped
 	if err != nil {
 		return nil, err
@@ -281,7 +277,7 @@ func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	if last && t.rounds > 0 && (t.rounds >= maxRounds+maxExtra || !t.wanted()) { // somebody may have spoken to a person in it
+	if last && t.ranLong() { // unless the GM has ended it, or has somebody speak to a person in it
 		if err := t.closeScene(ctx, done.handed); err != nil {
 			return nil, err
 		}
@@ -313,7 +309,7 @@ func (t *Table) closeScene(ctx context.Context, next []string) error {
 // sceneOver starts afresh whatever is counted scene by scene. Those who go next
 // have still to hear what they were asked.
 func (t *Table) sceneOver(next ...string) {
-	t.rounds, t.view = 0, view{}
+	t.rounds, t.view, t.owed = 0, view{}, nil
 	clear(t.spokenTo)
 	t.keepQuestions(next)
 	t.tallying.stuck = false
