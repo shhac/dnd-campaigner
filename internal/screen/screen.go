@@ -172,6 +172,12 @@ func (s *Screen) Event(e game.Event) {
 		s.block(s.people([]string{e.Actor})+s.paint(dim, " · "+s.faring(e)), "", "")
 	case game.Afflict:
 		s.condition(e)
+	case game.Wounded:
+		who := e.Text
+		if game.Outside(e.Actor) {
+			who = s.people([]string{e.Actor})
+		}
+		s.block(who+s.paint(dim, " · "+game.Looks(e.Outcome)), "", "")
 	case game.Tally:
 		s.tally(e)
 	case game.Time:

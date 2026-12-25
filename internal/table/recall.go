@@ -115,7 +115,7 @@ func (t *Table) remind(ctx context.Context, who string, last []game.Event) remin
 // watching has seen what any of the party has.
 func (t *Table) took(who string, e game.Event) bool {
 	switch e.Kind {
-	case game.Narration, game.Speech, game.Action, game.Attempt, game.Move, game.Time, game.Hand, game.Hurt, game.Dying, game.Rest, game.Prologue, game.Introduced:
+	case game.Narration, game.Speech, game.Action, game.Attempt, game.Move, game.Time, game.Hand, game.Hurt, game.Dying, game.Wounded, game.Rest, game.Prologue, game.Introduced:
 	default:
 		return false
 	}

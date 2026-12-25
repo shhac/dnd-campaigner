@@ -12,6 +12,9 @@ import (
 // conditions are what this viewer knows somebody has.
 func (v *view) conditions(id string) []Condition {
 	var all []Condition
+	if looks := v.learnt.Marks[id]; looks != "" {
+		all = append(all, Condition{Name: looks})
+	}
 	for _, h := range v.learnt.Bodies[id].Conditions {
 		c := Condition{Name: h.Name}
 		if v.Means(id) {
@@ -56,6 +59,20 @@ func (v *view) bodily(e game.Event, line *Line) {
 			line.How = "is no longer " + e.Condition.Name
 		}
 	}
+}
+
+// wounded is how somebody the party is fighting looks now. It's shown as a
+// condition is, since to those who see it that's all it is.
+func (v *view) wounded(e game.Event, line *Line) {
+	line.Kind, line.How = game.Afflict, game.Looks(e.Outcome)
+	if !game.Outside(e.Actor) {
+		line.From, line.FromName = "", capital(e.Text)
+	}
+}
+
+func capital(s string) string {
+	letters := []rune(s)
+	return strings.ToUpper(string(letters[:1])) + string(letters[1:])
 }
 
 func (v *view) points(e game.Event, line *Line) {

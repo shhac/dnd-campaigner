@@ -61,7 +61,7 @@ type (
 func (t *Table) gmTools() []seat.Tool {
 	to := seat.List("to", "Who perceives this: names, or \"everyone\". If it's said quietly, or only some are close enough or sharp enough to catch it, name them.")
 	seenBy := seat.Maybe(seat.List("seen_by", "Other party members who would see the roll. The one rolling always does."))
-	return inOrder(append(slices.Concat(t.castGMTools(), []seat.Tool{t.describeTool(), t.foundOutTool(), t.plainTool(), t.promiseTool(), t.outcomeTool()}, t.footingTools(), t.sceneryTools(), t.dressingTools(), t.healthTools(), []seat.Tool{t.strikeTool()}, t.countingTools(), t.belongingTools(), t.clockTools(), []seat.Tool{t.eatTool()}, t.momentTools()),
+	return inOrder(append(slices.Concat(t.castGMTools(), []seat.Tool{t.describeTool(), t.foundOutTool(), t.plainTool(), t.promiseTool(), t.outcomeTool()}, t.footingTools(), t.sceneryTools(), t.dressingTools(), t.healthTools(), []seat.Tool{t.strikeTool(), t.foeTool(), t.attackTool(seenBy)}, t.countingTools(), t.belongingTools(), t.clockTools(), []seat.Tool{t.eatTool()}, t.momentTools()),
 		seat.NewTool("narrate", "Describe what the party perceives. People speak for themselves, so don't write their words here: cue them.",
 			seat.Object(seat.Text("text", "Prose for the players. No DCs, no numbers, nothing they couldn't perceive."), to),
 			vetted(t, t.narrated, gmTool(t, func(_ *turn, a narrateArgs) (string, error) {
@@ -74,7 +74,7 @@ func (t *Table) gmTools() []seat.Tool {
 		seat.NewTool("no_roll", "Settle what a party member last tried without dice, because it plainly works or plainly can't.",
 			seat.Object(seat.Text("who", "The party member waiting on you."), seat.Text("why", "How it goes and why. Only you see this, so narrate it too.")),
 			gmTool(t, t.noRoll)),
-		seat.NewTool("roll", "Roll dice that no other tool rolls. For an attack on a party member use strike, for any other harm to them hurt, and for anything a party member tries check.",
+		seat.NewTool("roll", "Roll dice that no other tool rolls. For an attack on a party member use strike, for one of theirs attack, for any other harm hurt, and for anything else a party member tries check.",
 			seat.Object(seat.Text("dice", "Such as 2d6+3."), seat.Text("for", "What it is for."), seenBy),
 			gmTool(t, t.rollFor)),
 		seat.NewTool("move", "Put people in a different place from the others, or bring them back. People walk to places close by on their own, with go, so use this for anywhere further, for somebody who is taken or led, or to follow what they said they'd do. They hear and see only what happens where they are. Those they leave are told that they've gone, though not where, and those they come to that they're there.",

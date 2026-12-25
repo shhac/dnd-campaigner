@@ -113,6 +113,8 @@ const (
 	Struck     Kind = "struck"     // an attack on one of the party is about to land, which only the GM is told
 	Braced     Kind = "braced"     // what the actor could do about it, for them alone
 	Reacted    Kind = "reacted"    // what they did about it, by its name on their sheet, or that they let it come
+	Tough      Kind = "tough"      // how much a foe can take, or has left, which only the GM is told
+	Wounded    Kind = "wounded"    // how a foe looks now, to whoever sees it
 	Tick       Kind = "tick"       // one of the actor's turns has gone, for conditions that are counted
 )
 
@@ -155,7 +157,7 @@ type Event struct {
 	Growth    *Growth      `json:"growth,omitempty"`
 	Choices   []Way        `json:"choices,omitempty"`
 	Lesson    string       `json:"lesson,omitempty"`
-	Outcome   string       `json:"outcome,omitempty"`   // what came of a promise or, if whoever sees it may know, of a roll
+	Outcome   string       `json:"outcome,omitempty"`   // what came of a promise or, if whoever sees it may know, of a roll. For a wounded foe: how they look
 	Worked    bool         `json:"worked,omitempty"`    // for somebody it was tried on: the check succeeded
 	Seems     string       `json:"seems,omitempty"`     // for an introduction: how they seem towards whoever is told
 	Wondering []Question   `json:"wondering,omitempty"` // for a journal

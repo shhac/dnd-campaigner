@@ -383,6 +383,12 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("hurt", m{"who": "Lasinne", "dice": "1", "from": say("hurt-below", below), "to": []string{"Drakkenne", "Ossara", "Currodze"}})
 			use("tally", m{"who": "Drakkenne", "what": "<<fury=GD>>", "change": 2})
 			use("rest", m{"who": []string{"Drakkenne", "Lasinne"}})
+			use("foe", m{"who": "<<lurker=G>>", "hit_points": 30, "armour": 5})
+			use("foe", m{"who": "<<brute=GDLO>>", "hit_points": 30, "armour": 5})
+			use("hurt", m{"who": "<<brute=GDLO>>", "dice": "1", "from": "a stone", "to": []string{"Drakkenne", "Lasinne", "Ossara"}})
+			use("attack", m{"who": "Drakkenne", "with": "Shortsword", "against": "<<brute=GDLO>>", "extra": "15", "extra_from": say("backed", "GDLO"), "seen_by": []string{"Lasinne", "Ossara"}})
+			use("foe", m{"who": "the watchman", "hit_points": 30, "armour": 5})
+			use("attack", m{"who": "Verdakho", "with": "Belt Knife", "against": "the watchman", "extra": "15", "extra_from": "a long reach"})
 			use("deadline", m{"what": "<<due=GD>>", "hour": "23:00", "to": []string{"Drakkenne"}})
 			use("deadline", m{"what": "<<due-gm=G>>", "hour": "23:30"})
 			use("deadline", m{"what": "<<due-below=GDLOC>>", "hour": "23:45", "to": []string{"Drakkenne", "Lasinne", "Ossara", "Currodze"}})
@@ -508,7 +514,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Drakkenne due=GD", "gm due-gm=G", "Ossara due-below=GDLOC",
 		"Drakkenne trinket=GD", "Drakkenne trinket-notes=GD", "Lasinne jewel=GDLOC", "Ossara jewel-notes=GO", "Drakkenne theft=GD",
 		"Ossara way-O=O", "Ossara other-O=O", "Ossara gain-O=GO", "Tsveri way-T=T", "Ossara learnt=O",
-		"Ossara knack=GO", "gm knack=GO", "Drakkenne fist=GDLOC", "Lasinne O-react=GDLOC", "Currodze O-react=GDLOC",
+		"Ossara knack=GO", "Lasinne brute=GDLO", "Ossara backed2=GDLO", "gm lurker=G", "gm knack=GO", "Drakkenne fist=GDLOC", "Lasinne O-react=GDLOC", "Currodze O-react=GDLOC",
 		"Ossara garb-open=" + everyone, "Verdakho garb-secret=GVTM", "Mardvex garb-secret=GVTM",
 	} {
 		if !seen[want] {

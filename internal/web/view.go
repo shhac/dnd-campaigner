@@ -146,6 +146,8 @@ func (v *view) shows(e game.Event) bool {
 		return true
 	case game.Afflict:
 		return !v.unmet(e.Actor) && (v.Private || slices.ContainsFunc(e.SeenBy, v.campaign.InParty))
+	case game.Wounded:
+		return slices.ContainsFunc(e.SeenBy, v.campaign.InParty)
 	case game.Aimed:
 		return slices.ContainsFunc(e.Who, func(id string) bool {
 			before := v.learnt.Aims[id].What

@@ -36,10 +36,11 @@ type Sheet struct {
 	problems []string // what else the table couldn't make sense of
 }
 
-// Attack is a weapon or a spell they aim, and its bonus to hit.
+// Attack is a weapon or a spell they aim, its bonus to hit, and what it does.
 type Attack struct {
-	Name  string
-	Bonus int
+	Name   string
+	Bonus  int
+	Damage string
 }
 
 // Conflict is one row of the Inner Conflict table: a d20 that settles what a
@@ -131,8 +132,8 @@ func (s Sheet) Modifier(check string) (int, error) {
 	if ability, ok := skillAbility[name]; ok {
 		return s.Abilities[ability], nil
 	}
-	if bonus, ok := s.attack(name); ok {
-		return bonus, nil
+	if a, ok := s.Attack(name); ok {
+		return a.Bonus, nil
 	}
 	for _, ending := range []string{" saving throw", " save"} {
 		if base, ok := strings.CutSuffix(name, ending); ok {
@@ -147,9 +148,9 @@ func (s Sheet) Modifier(check string) (int, error) {
 	return 0, fmt.Errorf("%q isn't a check. Use %s", check, Checks())
 }
 
-// attack finds the bonus for one of their attacks by its name, or by what it's
-// called apart from anything in brackets.
-func (s Sheet) attack(name string) (int, bool) {
+// Attack finds one of their attacks by its name, or by what it's called apart from
+// anything in brackets.
+func (s Sheet) Attack(name string) (Attack, bool) {
 	plain := func(name string) string {
 		short, _, _ := strings.Cut(name, " (")
 		return strings.TrimSpace(short)
@@ -159,9 +160,9 @@ func (s Sheet) attack(name string) (int, bool) {
 		i = slices.IndexFunc(s.Attacks, func(a Attack) bool { return strings.EqualFold(plain(a.Name), plain(name)) })
 	}
 	if i < 0 {
-		return 0, false
+		return Attack{}, false
 	}
-	return s.Attacks[i].Bonus, true
+	return s.Attacks[i], true
 }
 
 func ability(name string) (string, bool) {
@@ -205,7 +206,7 @@ var (
 	signed        = regexp.MustCompile(`[+-]\d+`)
 	savePattern   = regexp.MustCompile(`\b(STR|DEX|CON|INT|WIS|CHA) ([+-]\d+)`)
 	skillPattern  = regexp.MustCompile(`^- ([^(+-][^(+]*?)\s*(?:\([A-Z]{3}\))?\s*([+-]\d+)`)
-	attackPattern = regexp.MustCompile(`^\| ([^|*]+?) \| ([+-]\d+) \|`)
+	attackPattern = regexp.MustCompile(`^\| ([^|*]+?) \| ([+-]\d+) \|(?: *(\d*d\d+(?:[+-]\d+)?|\d+)\b)?`)
 	armourPattern = regexp.MustCompile(`\*\*Armor Class\*\* \| (\d+)`)
 	pointsPattern = regexp.MustCompile(`\*\*Hit Points\*\* \| (\d+)/(\d+)`)
 	cellPattern   = regexp.MustCompile(`^(\d+)(?:-(\d+))?:\s*(.+)$`)
@@ -259,6 +260,11 @@ func ParseSheet(text string) (Sheet, error) {
 	for _, name := range unclear {
 		s.problems = append(s.problems, fmt.Sprintf("has %s as a reaction, but the table can't tell which die it takes off an attack. Name what it spends just as it is in %s, and give that a die, such as \"d6\", in its own feature", name, runsOut))
 	}
+	for _, a := range s.Attacks {
+		if a.Damage == "" {
+			s.problems = append(s.problems, fmt.Sprintf("doesn't say what %s does in the Damage column, written like \"1d6+2 piercing\", so the table can't tell how much it hurts", a.Name))
+		}
+	}
 	if s.Armour < 1 {
 		s.problems = append(s.problems, "has no Armor Class in the Combat Stats, written like 14, so the table can't tell whether an attack lands")
 	}
@@ -279,7 +285,7 @@ func parseAttacks(combat string) []Attack {
 	for line := range strings.Lines(combat) {
 		if m := attackPattern.FindStringSubmatch(line); m != nil {
 			bonus, _ := strconv.Atoi(m[2])
-			attacks = append(attacks, Attack{Name: m[1], Bonus: bonus})
+			attacks = append(attacks, Attack{Name: m[1], Bonus: bonus, Damage: m[3]})
 		}
 	}
 	return attacks

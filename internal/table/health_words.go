@@ -37,6 +37,9 @@ func (t *Table) health(id string) string {
 	if p := s.Bodies[id].Points; p != nil && !p.Whole() {
 		lines = append(lines, fmt.Sprintf("You have %d of %d hit points left%s.", p.Left, p.Of, spare(*p)))
 	}
+	if looks := s.Foes[id].Points.Shows(); looks != "" && s.Foes[id].Points.Of > 0 {
+		lines = append(lines, "You're "+looks+", from the fight. Let it show in what you do and what you'd risk.")
+	}
 	aware := slices.DeleteFunc(slices.Clone(s.Bodies[id].Conditions), func(h game.Held) bool { return !slices.Contains(h.KnownTo, id) })
 	for _, h := range aware {
 		lines = append(lines, "You're "+described(h.Condition)+".")

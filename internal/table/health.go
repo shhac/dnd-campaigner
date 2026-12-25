@@ -47,10 +47,10 @@ type (
 func (t *Table) healthTools() []seat.Tool {
 	to := seat.List("to", "Who else can tell: names, or \"everyone\". Whoever it happens to always knows. If nobody else could, name only them.")
 	return []seat.Tool{
-		seat.NewTool("hurt", "Take hit points from a party member for anything but an attack, such as a fall, a fire or a spell they had to save against. For an attack use strike. The table rolls, counts, and says when they go down, so don't keep count yourself. Then narrate it.",
-			seat.Object(seat.Text("who", "The party member."), seat.Text("dice", "How much: dice such as 1d6+2, or a number."), seat.Text("from", "What hurts them, in a few words they'd use themselves, such as \"the fall\"."), to),
+		seat.NewTool("hurt", "Take hit points from a party member, or somebody they fight, for anything but an attack, such as a fall, a fire or a spell they had to save against. For an attack on the party use strike, and for one of theirs attack. The table rolls, counts, and says when they go down, so don't keep count yourself. Then narrate it.",
+			seat.Object(seat.Text("who", "The party member, or somebody whose hit points you've set with foe."), seat.Text("dice", "How much: dice such as 1d6+2, or a number."), seat.Text("from", "What hurts them, in a few words they'd use themselves, such as \"the fall\"."), to),
 			gmTool(t, t.hurt)),
-		seat.NewTool("heal", "Give a party member hit points back, for good care, a potion or somebody outside the party's spell. It brings round someone who is down. When a party member heals with something on their own sheet, the table has done it already, and you'll have been told.",
+		seat.NewTool("heal", "Give a party member, or somebody you've set with foe, hit points back, for good care, a potion or somebody outside the party's spell. It brings round someone who is down. When a party member heals with something on their own sheet, the table has done it already, and you'll have been told.",
 			seat.Object(seat.Text("who", "The party member."), seat.Text("dice", "How much: dice such as 1d8+3, a number, or \"all\"."), seat.Text("from", "What helps them, in a few words they'd use themselves."),
 				seat.Maybe(seat.Flag("extra", "true for temporary hit points, which are lent to them on top of their own and go first.")), to),
 			gmTool(t, t.heal)),
@@ -90,6 +90,9 @@ func atLeastOne(n int) error {
 }
 
 func (t *Table) hurt(now *turn, a hurtArgs) (string, error) {
+	if f, ok := t.foe(a.Who); ok {
+		return t.hurtFoe(now, f, a)
+	}
 	c, known, err := t.patient(a)
 	if err != nil {
 		return "", err
@@ -154,6 +157,9 @@ func (t *Table) stands(c campaign.Character, before game.Points, after *game.Poi
 }
 
 func (t *Table) heal(_ *turn, a hurtArgs) (string, error) {
+	if f, ok := t.foe(a.Who); ok {
+		return t.healFoe(f, a)
+	}
 	c, known, err := t.patient(a)
 	if err != nil {
 		return "", err
@@ -183,6 +189,9 @@ func (t *Table) heal(_ *turn, a hurtArgs) (string, error) {
 func (t *Table) patient(a hurtArgs) (campaign.Character, []string, error) {
 	c, err := t.member(a.Who)
 	if err != nil {
+		if !t.Campaign.Answers(a.Who) {
+			err = unset(t, a.Who)
+		}
 		return c, nil, err
 	}
 	if err := needs(a.From); err != nil {

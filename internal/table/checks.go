@@ -55,7 +55,7 @@ func (t *Table) checkTool(seenBy seat.Field) seat.Tool {
 		seat.Object(
 			seat.Text("who", "The party member rolling."),
 			seat.Text("skill", campaign.Checks()+"."),
-			seat.Number("dc", "What they need. 10 to 12 routine, 13 to 14 hard, 15 or more very hard. For an attack, the target's armour class."),
+			seat.Number("dc", "What they need. 10 to 12 routine, 13 to 14 hard, 15 or more very hard."),
 			seat.Text("why", "What is at stake. Only you see this."),
 			seat.Maybe(seat.Text("works", "What anybody there will see come of it if it works, in a few plain words, such as: Vane lets them through. Whichever of the two happens is shown with the dice, so leave out reasons they couldn't know.")),
 			seat.Maybe(seat.Text("fails", "The same if it fails, such as: Vane sends for the captain. Say what they don't get.")),
@@ -71,6 +71,9 @@ func (t *Table) check(_ *turn, a checkArgs) (string, error) {
 	c, err := t.member(a.Who)
 	if err != nil {
 		return "", err
+	}
+	if w, ok := c.Sheet.Attack(a.Skill); ok {
+		return "", seat.Refuse("%s is one of %s's attacks. Use attack, which rolls it and counts the harm it does.", w.Name, c.Name)
 	}
 	modifier, err := c.Sheet.Modifier(a.Skill)
 	if err != nil {
@@ -90,18 +93,10 @@ func (t *Table) check(_ *turn, a checkArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	if err := t.edge(c, a); err != nil {
-		return "", err
-	}
-	more, helped, err := t.lent(a)
+	rolled, helped, why, err := t.throw(c, a, modifier)
 	if err != nil {
 		return "", err
 	}
-	why := t.hampered(c.ID, a.Skill)
-	if why != "" {
-		a.Mode = worse(a.Mode)
-	}
-	rolled := t.Roll.D20(modifier+more, a.Mode)
 	worked := rolled.Total >= a.DC
 	verdict, outcome := "fails", a.Fails
 	if worked {
@@ -120,19 +115,42 @@ func (t *Table) check(_ *turn, a checkArgs) (string, error) {
 		}
 	}
 	ruling := fmt.Sprintf("%s's %s check %s: %d against DC %d. At stake: %s", c.Name, a.Skill, verdict, rolled.Total, a.DC, ended(a.Why))
-	if helped != "" {
-		ruling += " That's with " + helped + "."
-	}
 	if outcome != "" {
 		ruling += " What comes of it: " + ended(outcome)
 	}
-	if why != "" {
-		ruling += " They had disadvantage for being " + why + "."
-	}
+	ruling += because(helped, why)
 	if _, err := t.rule(c.ID, ruling); err != nil {
 		return "", err
 	}
 	return ruling + t.toAnswer(on, crowd), nil
+}
+
+// throw rolls a d20 for somebody with whatever else counts towards it, and says
+// what helped and what hampered them.
+func (t *Table) throw(c campaign.Character, a checkArgs, bonus int) (rolled dice.Result, helped, why string, err error) {
+	if err := t.edge(c, a); err != nil {
+		return rolled, "", "", err
+	}
+	more, helped, err := t.lent(a)
+	if err != nil {
+		return rolled, "", "", err
+	}
+	if why = t.hampered(c.ID, a.Skill); why != "" {
+		a.Mode = worse(a.Mode)
+	}
+	return t.Roll.D20(bonus+more, a.Mode), helped, why, nil
+}
+
+// because is what else counted in a roll, for the GM.
+func because(helped, why string) string {
+	said := ""
+	if helped != "" {
+		said += " That's with " + helped + "."
+	}
+	if why != "" {
+		said += " They had disadvantage for being " + why + "."
+	}
+	return said
 }
 
 // foretells refuses a roll that nobody would know the meaning of.

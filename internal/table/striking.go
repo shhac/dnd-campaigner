@@ -142,6 +142,9 @@ func (t *Table) attacker(a strikeArgs, known []string) (id, by string, err error
 	if a.Unseen {
 		return game.GM, "something you can't see", nil
 	}
+	if f, ok := t.foe(a.By); ok && f.Points.Left == 0 {
+		return "", "", seat.Refuse("%s is down.", capital(t.foeName(f)))
+	}
 	if id, ok := t.inCast(a.By); ok {
 		return id, "", nil
 	}

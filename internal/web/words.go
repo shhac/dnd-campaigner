@@ -64,6 +64,8 @@ func (v *view) word(e game.Event, line *Line) {
 		line.FromName, line.Text = "What now", v.spans(e.Text)
 	case game.Hurt, game.Dying, game.Afflict:
 		v.bodily(e, line)
+	case game.Wounded:
+		v.wounded(e, line)
 	case game.Beat:
 		if v.Private {
 			line.Text = v.spans(e.Text)

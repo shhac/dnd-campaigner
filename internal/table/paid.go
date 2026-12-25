@@ -76,6 +76,8 @@ func (t *Table) settles(e game.Event, who string) bool {
 	switch e.Kind {
 	case game.Hurt, game.Afflict, game.Tally:
 		return true
+	case game.Tough:
+		return e.Points.Change != 0
 	case game.Roll:
 		return e.Actor == who
 	case game.Ruling:

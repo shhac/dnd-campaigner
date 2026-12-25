@@ -76,6 +76,10 @@ type State struct {
 	Pending []Event
 	// Blow is an attack that is about to land, if one is.
 	Blow *Blow
+	// Foes are those the party might fight, by their keys, and Marks how anybody
+	// with a player of their own was last seen to look after a fight.
+	Foes  map[string]Foe
+	Marks map[string]string
 }
 
 // Past is whether a game has had its campaign's prologue.
@@ -119,7 +123,7 @@ func Begin() State {
 	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{}, Sights: map[string]Sight{}, About: map[string]About{}, Aims: map[string]Aim{},
 		Secrets: map[string][]Secret{}, Told: map[string]map[string][]string{}, Keepings: map[string]Keeping{},
 		Bodies: map[string]Body{}, Tended: map[string][]string{}, Counts: map[string]map[string]Count{},
-		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Wondering: map[string][]Question{}, Slept: map[string]int{}, Needs: map[string]Need{}, Grown: map[string][]Growth{}, Lessons: map[string][]string{}, Regards: map[string]map[string][]Regard{}}
+		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Wondering: map[string][]Question{}, Slept: map[string]int{}, Needs: map[string]Need{}, Grown: map[string][]Growth{}, Lessons: map[string][]string{}, Regards: map[string]map[string][]Regard{}, Foes: map[string]Foe{}, Marks: map[string]string{}}
 }
 
 // Replay works out the state after some events.
@@ -143,6 +147,7 @@ func (s *State) Apply(e Event) {
 			return
 		}
 		s.Sessions++
+		s.forget(func(Foe) bool { return true })
 		s.loosen()
 		s.drift()
 		s.Beats = 0
@@ -218,6 +223,7 @@ func (s *State) Apply(e Event) {
 		s.grow(e)
 	case Beat:
 		s.Beats++
+		s.forget(func(f Foe) bool { return f.Points.Left == 0 })
 		s.loosen()
 		s.drift()
 	case Speech, Action:
@@ -245,6 +251,12 @@ func (s *State) Apply(e Event) {
 	case Kept:
 		s.Secrets[e.Actor] = With(s.Secrets[e.Actor], *e.Secret)
 		s.learn(e.Actor, []string{e.Secret.Name}, e.Who)
+	case Tough:
+		s.foe(e)
+	case Wounded:
+		if Outside(e.Actor) {
+			s.Marks[e.Actor] = e.Outcome
+		}
 	case Struck, Braced, Reacted, Roll:
 		s.blow(e)
 	case Attempt:
