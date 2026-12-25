@@ -183,7 +183,7 @@ func TestAJournalKeepsANoteOnlyOnPeopleWhoHaveMet(t *testing.T) {
 	if _, err := table.journal(now, "ossara", journalArgs{}); err == nil {
 		t.Error("an empty journal was taken")
 	}
-	if _, err := table.journal(&turn{who: "ossara", closing: true}, "ossara", journalArgs{People: []regardArgs{{Who: "Drakkenne", Note: "Hm."}}}); err == nil {
+	if _, err := table.journal(&turn{who: "ossara", purpose: toRecord}, "ossara", journalArgs{People: []regardArgs{{Who: "Drakkenne", Note: "Hm."}}}); err == nil {
 		t.Error("a session ended without a journal")
 	}
 }

@@ -143,7 +143,7 @@ func (t *Table) braces(ctx context.Context, b game.Blow, one bracer) error {
 			return err
 		}
 	}
-	if _, err := t.next(ctx, &turn{who: one.id, bracing: true}, bracing(asked), bracingReminder); err != nil {
+	if _, err := t.next(ctx, &turn{who: one.id, purpose: toBrace}, bracing(asked), bracingReminder); err != nil {
 		return err
 	}
 	if err := ctx.Err(); err != nil {
@@ -189,7 +189,7 @@ func (t *Table) reactTool(id string) seat.Tool {
 
 func (t *Table) react(now *turn, id string, a reactArgs) (string, error) {
 	blow := t.state().Blow
-	if !now.bracing || blow == nil || blow.Asked == nil || blow.Asked.Actor != id {
+	if now.purpose != toBrace || blow == nil || blow.Asked == nil || blow.Asked.Actor != id {
 		return "", unasked
 	}
 	c, _ := t.Campaign.Character(id)

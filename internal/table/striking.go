@@ -67,7 +67,7 @@ func (t *Table) strike(now *turn, a strikeArgs) (string, error) {
 		return "", err
 	}
 	who := t.name(blow.Who[0])
-	if now.parting || t.state().Past == game.Telling || len(t.waitingOn(blow)) == 0 {
+	if now.purpose == toPart || t.state().Past == game.Telling || len(t.waitingOn(blow)) == 0 {
 		told, harmed, err := t.lands(blow)
 		now.struck = append(harmed, except(now.struck, harmed)...)
 		return told, err

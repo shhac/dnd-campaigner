@@ -51,10 +51,10 @@ func (t *Table) journalTool(id string) seat.Tool {
 }
 
 func (t *Table) journal(now *turn, id string, a journalArgs) (string, error) {
-	if now.growing {
+	if now.purpose == toGrow {
 		return "", seat.Refuse("You've written that already. Choose with grow.")
 	}
-	if len(a.People) == 0 || (now.closing && !game.Outside(id)) {
+	if len(a.People) == 0 || (now.closing() && !game.Outside(id)) {
 		if err := needs(a.Text); err != nil {
 			return "", err
 		}
@@ -260,7 +260,7 @@ const partingPrompt = "You're leaving the story for now, and may be back. This m
 func (t *Table) parts(ctx context.Context, who []string) error {
 	for _, id := range who {
 		if about := t.dealings(id); len(about) > 0 && t.chairs[id] != nil {
-			now := &turn{who: id, closing: true}
+			now := &turn{who: id, purpose: toRecord}
 			if _, err := t.take(ctx, now, partingPrompt+t.ponder(id, about), ""); err != nil && (ctx.Err() != nil || now.failure != nil) {
 				return err
 			}

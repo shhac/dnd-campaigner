@@ -89,7 +89,7 @@ func (t *Table) vet(ctx context.Context, all []passage) error {
 	}
 	t.mu.Lock()
 	now := t.turn
-	open := now != nil && now.who == game.GM && !now.over && now.closing == slices.ContainsFunc(all, func(p passage) bool { return p.after }) && len(now.handed) == 0 && now.vetted < maxVetted
+	open := now != nil && now.who == game.GM && !now.over && now.closing() == slices.ContainsFunc(all, func(p passage) bool { return p.after }) && len(now.handed) == 0 && now.vetted < maxVetted
 	t.mu.Unlock()
 	if !open {
 		return nil

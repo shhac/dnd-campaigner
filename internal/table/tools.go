@@ -33,10 +33,10 @@ func during[T any](t *Table, who string, kind use, do func(*turn, T) (string, er
 		if now == nil || now.who != who || now.over || now.failure != nil {
 			return "", notYourTurn
 		}
-		if now.closing && (kind == playing || kind == answering) {
+		if now.closing() && (kind == playing || kind == answering) {
 			return "", sessionOver
 		}
-		if now.bracing && kind == playing {
+		if now.purpose == toBrace && kind == playing {
 			return "", noTime
 		}
 		answer, err := do(now, arguments)
@@ -46,7 +46,7 @@ func during[T any](t *Table, who string, kind use, do func(*turn, T) (string, er
 		if err != nil {
 			return "", err
 		}
-		if kind == playing || kind == answering || (now.closing && kind == recording) {
+		if kind == playing || kind == answering || (now.closing() && kind == recording) {
 			now.acted = true
 		}
 		return answer, nil

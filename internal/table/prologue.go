@@ -58,11 +58,11 @@ func (t *Table) wantsPrologue() bool {
 
 func (t *Table) part(ctx context.Context, p *campaign.Prologue, part int) error {
 	last := part == len(p.Parts())-1
-	reminder := gmReminder
+	now, reminder := &turn{who: game.GM}, gmReminder
 	if last {
-		reminder = endingReminder
+		now.purpose, reminder = toEnd, endingReminder
 	}
-	if _, err := t.next(ctx, &turn{who: game.GM, ending: last}, t.partBriefing(p, part, last), reminder); err != nil {
+	if _, err := t.next(ctx, now, t.partBriefing(p, part, last), reminder); err != nil {
 		return err
 	}
 	if !last {

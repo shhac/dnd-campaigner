@@ -254,12 +254,12 @@ func (person) Close() {}
 
 // only is what a turn is for, if it isn't one like any other.
 func (n *turn) only() game.Kind {
-	switch {
-	case n.bracing:
+	switch n.purpose {
+	case toBrace:
 		return game.Struck
-	case n.growing:
+	case toGrow:
 		return game.Offered
-	case n.closing:
+	case toRecord:
 		return game.Journal
 	}
 	return ""

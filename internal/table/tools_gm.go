@@ -325,7 +325,7 @@ func (t *Table) nothingPending() error {
 }
 
 func (t *Table) handOver(now *turn, a handOverArgs) (string, error) {
-	if now.ending {
+	if now.purpose == toEnd {
 		return "", seat.Refuse("This is how it ends, so nobody answers. End your turn here.")
 	}
 	if err := t.nothingPending(); err != nil {

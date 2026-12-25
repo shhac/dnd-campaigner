@@ -67,7 +67,7 @@ func (t *Table) milestoneTool() seat.Tool {
 		vetted(t, t.cameThrough, during(t, game.GM, wondering, func(now *turn, a milestoneArgs) (string, error) {
 			text := strings.TrimSpace(a.CameThrough)
 			switch {
-			case !now.closing:
+			case !now.closing():
 				return "", seat.Refuse("That's for when the session is over.")
 			case t.growing():
 				return "", seat.Refuse("You've said so already. Write your note.")
@@ -185,7 +185,7 @@ func (t *Table) becomes(ctx context.Context, id string) error {
 		return nil
 	}
 	if len(ways) > 1 {
-		if _, err := t.next(ctx, &turn{who: id, closing: true, growing: true}, t.choosing(id, ways), "Choose with grow."); err != nil {
+		if _, err := t.next(ctx, &turn{who: id, purpose: toGrow}, t.choosing(id, ways), "Choose with grow."); err != nil {
 			return err
 		}
 	}
@@ -229,7 +229,7 @@ func (t *Table) growTool(id string) seat.Tool {
 		seat.Object(seat.Text("way", "The name of the one you choose."),
 			seat.Maybe(seat.Text("why", "What in your story led to it, in a sentence, as you'd put it yourself. Nobody else hears it."))),
 		during(t, id, recording, func(now *turn, a growArgs) (string, error) {
-			if !now.growing {
+			if now.purpose != toGrow {
 				return "", seat.Refuse("You aren't going up a level just now.")
 			}
 			ways := t.state().Milestone.Ways[id]

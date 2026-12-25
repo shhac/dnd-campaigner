@@ -10,14 +10,22 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
+// purpose is what a turn is for.
+type purpose int
+
+const (
+	toPlay   purpose = iota // like any other
+	toEnd                   // the last words of a prologue or of the story, which nobody answers
+	toPart                  // the last words of a session, so nothing in it can wait
+	toBrace                 // an attack is about to land, and they can do something about it
+	toRecord                // the session is over, and they write their private record
+	toGrow                  // the same, and they choose how they've grown
+)
+
 // turn is the one now being taken.
 type turn struct {
-	who     string
-	closing bool // the session is over: only private records are open
-	growing bool // and this one is for choosing how they've grown
-	ending  bool // the last words of a prologue, which nobody answers
-	parting bool // the last words of a session, so nothing in it can wait
-	bracing bool // an attack is about to land, and this is for doing something about it
+	who string
+	purpose
 
 	acted     bool
 	said, did int
@@ -72,10 +80,10 @@ func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*tur
 			return now, err
 		}
 	}
-	if now.bracing {
+	if now.purpose == toBrace {
 		return now, t.await(ctx, now, ask, reminder)
 	}
-	if now.who != game.GM && !now.closing {
+	if now.who != game.GM && !now.closing() {
 		if _, err := t.digest(now.who); err != nil {
 			return now, err
 		}
@@ -92,7 +100,7 @@ func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*tur
 	if err := t.await(ctx, now, ask, reminder); err != nil {
 		return now, err
 	}
-	if now.who == game.GM || now.closing {
+	if now.who == game.GM || now.closing() {
 		return now, nil
 	}
 	for _, id := range t.addressed(t.Log.Events()[before:]) {
@@ -121,7 +129,7 @@ func (t *Table) await(ctx context.Context, now *turn, ask, reminder string) erro
 // hand-over from the GM unless there is nothing left to hand over, or an attack has
 // to be answered first.
 func (t *Table) fulfilled(n *turn) bool {
-	if n.who == game.GM && !n.closing && !n.ending {
+	if n.who == game.GM && !n.closing() && n.purpose != toEnd {
 		return len(n.handed) > 0 || t.state().Blow != nil || t.finished() || len(t.able(t.state().Present())) == 0
 	}
 	return n.acted
@@ -224,6 +232,9 @@ func (t *Table) fail(now *turn, err error) {
 	now.failure = errors.Join(now.failure, err)
 }
 
+// closing is whether the session is over, so that only private records are open.
+func (n *turn) closing() bool { return n.purpose == toRecord || n.purpose == toGrow }
+
 // once is whether this is the first time in the turn that somebody is stopped for
 // something. The second time it goes through, because it may be just what they mean.
 // Ask it last, once there's something to stop them for.
@@ -238,7 +249,7 @@ func (n *turn) once(what string) bool {
 // spent is whether a person's turn has nothing left in it: the Game Master has
 // something to settle, or the journal is written, or the table has a fault.
 func (n *turn) spent() bool {
-	return n.tried || n.lost || ((n.closing || n.bracing) && n.acted) || n.failure != nil
+	return n.tried || n.lost || ((n.closing() || n.purpose == toBrace) && n.acted) || n.failure != nil
 }
 
 // finished ends a person's turn. The caller holds mu.

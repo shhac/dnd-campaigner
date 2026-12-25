@@ -216,7 +216,7 @@ func (t *Table) Play(ctx context.Context) error {
 			return err
 		}
 		if len(t.state().Present()) == 0 {
-			if _, err := t.next(ctx, &turn{who: game.GM, ending: true}, nobodyLeft, ""); err != nil {
+			if _, err := t.next(ctx, &turn{who: game.GM, purpose: toEnd}, nobodyLeft, ""); err != nil {
 				return err
 			}
 			return t.end(ctx)
@@ -299,7 +299,7 @@ func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
 func (t *Table) closeScene(ctx context.Context, next []string) error {
 	defer t.sceneOver(next...)
 	if t.state().Beats+1 >= t.Settings.Beats {
-		if _, err := t.next(ctx, &turn{who: game.GM, parting: true}, lastWord, ""); err != nil {
+		if _, err := t.next(ctx, &turn{who: game.GM, purpose: toPart}, lastWord, ""); err != nil {
 			return err
 		}
 	}
@@ -398,6 +398,6 @@ func (t *Table) closes(ctx context.Context, id string) error {
 	} else if about := t.dealings(id); len(about) > 0 {
 		asks += " In the same entry, " + t.ponder(id, about)
 	}
-	_, err := t.next(ctx, &turn{who: id, closing: true}, asks, reminder)
+	_, err := t.next(ctx, &turn{who: id, purpose: toRecord}, asks, reminder)
 	return err
 }
