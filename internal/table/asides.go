@@ -103,7 +103,7 @@ func (t *Table) question(who, asked string, upTo int) explain.Question {
 func (t *Table) shownToAll(upTo int) string {
 	var story []string
 	for _, e := range t.Log.Events()[:upTo] {
-		thrown := e.Kind == game.Roll && slices.ContainsFunc(e.SeenBy, t.Campaign.InParty) // the page shows them the dice
+		thrown := e.Kind == game.Roll && t.Campaign.PartySaw(e) // the page shows them the dice
 		if !thrown && !t.took(watching, e) {
 			continue
 		}
@@ -120,7 +120,7 @@ func (t *Table) onTheirPage(who string, upTo int) []string {
 	events := t.Log.Events()[:upTo]
 	seen := slices.DeleteFunc(slices.Clone(events), func(e game.Event) bool {
 		if who == watching {
-			return !slices.ContainsFunc(e.SeenBy, t.Campaign.InParty)
+			return !t.Campaign.PartySaw(e)
 		}
 		return !e.Witnessed(who)
 	})

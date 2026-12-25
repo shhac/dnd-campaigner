@@ -85,7 +85,7 @@ func (v *view) take(e game.Event) {
 	if e.Kind == game.Due || e.Kind == game.Introduced || e.Kind == game.Promised {
 		v.learnt.Apply(e)
 	}
-	if (e.Kind == game.Noted && v.Secrets()) || (e.Kind == game.Counted && (v.Private || slices.ContainsFunc(e.SeenBy, v.campaign.InParty))) {
+	if (e.Kind == game.Noted && v.Secrets()) || (e.Kind == game.Counted && (v.Private || v.campaign.PartySaw(e))) {
 		v.learnt.Apply(e)
 	}
 	if e.Kind == game.Sorted && v.learnNames(e.Names...) {
@@ -148,26 +148,26 @@ func (v *view) shows(e game.Event) bool {
 	case game.Narration, game.Speech, game.Action, game.Attempt, game.Session, game.Hurt, game.Dying, game.Rest, game.Reached, game.Grew:
 		return true
 	case game.Afflict:
-		return !v.unmet(e.Actor) && (v.Private || slices.ContainsFunc(e.SeenBy, v.campaign.InParty))
+		return !v.unmet(e.Actor) && (v.Private || v.campaign.PartySaw(e))
 	case game.Wounded:
-		return slices.ContainsFunc(e.SeenBy, v.campaign.InParty)
+		return v.campaign.PartySaw(e)
 	case game.Aimed:
 		return slices.ContainsFunc(e.Who, func(id string) bool {
 			before := v.learnt.Aims[id].What
 			return (id == v.As || v.Everyone() && v.open(e.Who, v.state.Beside(id))) && before != e.Text && (before == "" || !v.underway)
 		})
 	case game.Aside:
-		return e.Actor == game.GM && (!v.Everyone() || !slices.ContainsFunc(e.SeenBy, v.campaign.InParty))
+		return e.Actor == game.GM && (!v.Everyone() || !v.campaign.PartySaw(e))
 	case game.Recap, game.Changed: // each has their own, and whoever watches everyone has the one that's nobody's
-		return !v.Everyone() || !slices.ContainsFunc(e.SeenBy, v.campaign.InParty)
+		return !v.Everyone() || !v.campaign.PartySaw(e)
 	case game.Time:
 		return e.Text != ""
 	case game.Hand:
-		return v.Private || slices.ContainsFunc(e.SeenBy, v.campaign.InParty)
+		return v.Private || v.campaign.PartySaw(e)
 	case game.Roll:
 		return e.Roll != nil
 	case game.Move:
-		return v.Secrets() || slices.ContainsFunc(e.SeenBy, v.campaign.InParty)
+		return v.Secrets() || v.campaign.PartySaw(e)
 	case game.Dress:
 		return !slices.ContainsFunc(e.Who, v.unmet)
 	case game.Beat:

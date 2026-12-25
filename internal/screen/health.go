@@ -2,7 +2,6 @@ package screen
 
 import (
 	"fmt"
-	"slices"
 	"strings"
 
 	"github.com/shhac/dnd-campaigner/internal/game"
@@ -44,7 +43,7 @@ func (s *Screen) condition(e game.Event) {
 	if e.Closed {
 		what = "no longer " + what
 	}
-	secret := !slices.ContainsFunc(e.SeenBy, s.campaign.InParty)
+	secret := !s.campaign.PartySaw(e)
 	if secret && !(s.Everyone() && s.Private) {
 		return
 	}

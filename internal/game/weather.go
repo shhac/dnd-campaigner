@@ -91,7 +91,7 @@ func (s *State) weather(e Event) {
 			s.Wet[id] = Wet{How: Wetted}
 		}
 	}
-	for _, id := range slices.Concat(s.Present(), s.Outsiders()) {
+	for _, id := range s.InPlay() {
 		s.expose(id, e)
 	}
 }

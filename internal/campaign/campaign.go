@@ -226,6 +226,10 @@ func (c *Campaign) InParty(id string) bool {
 	return ok
 }
 
+// PartySaw is whether any of the party perceived something, which is what anybody
+// watching the whole table has seen.
+func (c *Campaign) PartySaw(e game.Event) bool { return slices.ContainsFunc(e.SeenBy, c.InParty) }
+
 // Playing is who in the party is in the game, or who will be there when it starts.
 func (c *Campaign) Playing(s game.State) []string {
 	if present := s.Present(); len(present) > 0 {

@@ -170,7 +170,7 @@ func (t *Table) overheard(id string, role game.Role) bool {
 		return false
 	}
 	return slices.ContainsFunc(events, func(e game.Event) bool {
-		return (e.Kind == game.Speech || e.Kind == game.Narration) && campaign.Named(e.Text, role.Name) && slices.ContainsFunc(e.SeenBy, t.Campaign.InParty)
+		return (e.Kind == game.Speech || e.Kind == game.Narration) && campaign.Named(e.Text, role.Name) && t.Campaign.PartySaw(e)
 	})
 }
 

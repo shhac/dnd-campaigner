@@ -79,7 +79,7 @@ func lasts(c game.Condition) string {
 // ailments is what the GM should bear in mind about how people are.
 func (t *Table) ailments(s game.State) []string {
 	var lines []string
-	for _, id := range slices.Concat(s.Present(), s.Outsiders()) {
+	for _, id := range s.InPlay() {
 		var how []string
 		if p := s.Bodies[id].Points; p != nil && !p.Whole() {
 			how = append(how, fmt.Sprintf("%d of %d hit points%s", p.Left, p.Of, spare(*p)))

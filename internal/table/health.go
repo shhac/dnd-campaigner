@@ -268,7 +268,7 @@ func (t *Table) cure(id, name string) (string, error) {
 // lapse ends whatever was to last until about now, once the clock has moved.
 func (t *Table) lapse() error {
 	s := t.state()
-	for _, id := range slices.Concat(s.Present(), s.Outsiders()) {
+	for _, id := range s.InPlay() {
 		for _, h := range s.Bodies[id].Conditions {
 			if h.Ends == 0 || h.Ends > s.Clock {
 				continue
@@ -304,7 +304,7 @@ func (t *Table) wearsOff(id string) error {
 // Someone dying holds on or slips, and time passes for the rest.
 func (t *Table) ailing() error {
 	s := t.state()
-	for _, id := range slices.Concat(s.Present(), s.Outsiders()) {
+	for _, id := range s.InPlay() {
 		if s.Down(id) && !s.Bodies[id].Saves.Stable() {
 			if err := t.saves(id, s.Bodies[id].Saves); err != nil {
 				return err

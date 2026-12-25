@@ -120,7 +120,7 @@ func (t *Table) took(who string, e game.Event) bool {
 		return false
 	}
 	if who == watching {
-		return slices.ContainsFunc(e.SeenBy, t.Campaign.InParty)
+		return t.Campaign.PartySaw(e)
 	}
 	return e.Witnessed(who)
 }
@@ -178,7 +178,7 @@ func (t *Table) outstandingFor(who string) []string {
 // recalls is whether a page of a reminder was this person's.
 func (t *Table) recalls(who string, e game.Event) bool {
 	if who == watching {
-		return !slices.ContainsFunc(e.SeenBy, t.Campaign.InParty)
+		return !t.Campaign.PartySaw(e)
 	}
 	return e.Witnessed(who)
 }

@@ -81,6 +81,19 @@ func perceiving(s game.State, ids []string, doer, without string) []string {
 	})
 }
 
+// onlookers is some people and whoever is where they can see them.
+func onlookers(s game.State, ids []string) []string {
+	seen := slices.Clone(ids)
+	for _, id := range ids {
+		for _, other := range perceiving(s, s.Beside(id), id, game.Blinded) {
+			if !slices.Contains(seen, other) {
+				seen = append(seen, other)
+			}
+		}
+	}
+	return seen
+}
+
 func withGM(ids []string) []string { return append([]string{game.GM}, ids...) }
 
 // adding is an audience that somebody is in for certain. The GM is always first.

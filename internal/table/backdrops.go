@@ -109,7 +109,7 @@ func (t *Table) sorted(s game.State, place, sort string) error {
 	if len([]rune(sort)) > maxSort {
 		return seat.Refuse("Keep sort to a few words, such as: a cramped cobbler's shop.")
 	}
-	for _, id := range slices.Concat(s.Present(), s.Outsiders()) {
+	for _, id := range s.InPlay() {
 		if name := t.fullName(id); len(campaign.Spellings(name)) > 0 && campaign.Named(sort, name) {
 			return seat.Refuse("Leave %s out of sort. It's for any place like this one.", strings.TrimSpace(name))
 		}

@@ -239,7 +239,7 @@ func (t *Table) unread(now *turn) error {
 		switch {
 		case e.Kind == game.Introduced && e.Seems != "":
 			words[e.Who[0]] = -len(t.Log.Events()) // said since
-		case e.Kind == game.Speech && game.Outside(e.Actor) && slices.ContainsFunc(e.SeenBy, t.Campaign.InParty):
+		case e.Kind == game.Speech && game.Outside(e.Actor) && t.Campaign.PartySaw(e):
 			words[e.Actor]++
 		}
 	}

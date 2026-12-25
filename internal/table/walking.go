@@ -84,45 +84,6 @@ func walkable(ways []string) string {
 	return "From here you can walk to: " + strings.Join(ways, "; ") + "."
 }
 
-// company is who somebody would say is with them. It goes by what they've
-// perceived, so it can be out of date: nobody is told that a companion has
-// slipped away unseen, until the GM next describes something.
-func (t *Table) company(id string) []string {
-	s := game.Begin()
-	var with, unaware []string
-	for _, e := range t.Log.Events() {
-		s.Apply(e)
-		if !e.Witnessed(id) {
-			continue
-		}
-		if e.Kind == game.Enter && slices.Contains(e.Who, id) {
-			unaware = e.Unnoticed
-		}
-		unaware = except(unaware, []string{e.Actor})
-		mine := slices.Contains(e.Who, id) && (e.Kind == game.Move || e.Kind == game.Arrival || e.Kind == game.Enter || e.Kind == game.Prologue)
-		if mine || e.Kind == game.Session || e.Kind == game.Narration {
-			with = s.Beside(id)
-			continue
-		}
-		if e.Kind == game.Passing {
-			if with = except(with, e.Who); !e.Closed {
-				with = append(with, e.Who...)
-			}
-			continue
-		}
-		if e.Actor == "" || e.Actor == game.GM {
-			continue
-		}
-		here, _ := s.Where(id)
-		if at, ok := s.Where(e.Actor); ok && at == here {
-			with = append(except(with, []string{e.Actor}), e.Actor)
-		} else if e.Walked() {
-			with = except(with, []string{e.Actor})
-		}
-	}
-	return t.noticed(id, except(with, unaware))
-}
-
 // among is who is with somebody and where they could go, as their turn starts.
 func (t *Table) among(id string, s game.State) string {
 	place, _ := s.Where(id)
@@ -181,17 +142,6 @@ func (t *Table) missing(id string, a sayArgs) string {
 		}
 	}
 	return ""
-}
-
-// acquaintance is everyone somebody has ever seen say or do something.
-func (t *Table) acquaintance(id string) []string {
-	var all []string
-	for _, e := range game.Witnessed(t.Log.Events(), id) {
-		if e.Actor != "" && e.Actor != game.GM && e.Actor != id && !slices.Contains(all, e.Actor) {
-			all = append(all, e.Actor)
-		}
-	}
-	return all
 }
 
 // tellAbsent warns somebody, once in a turn, that whoever they're talking to

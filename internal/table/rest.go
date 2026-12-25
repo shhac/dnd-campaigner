@@ -43,15 +43,7 @@ func (t *Table) rest(now *turn, a restArgs) (string, error) {
 	if err := t.unasked(now, takes); err != nil {
 		return "", err
 	}
-	known := slices.Clone(ids)
-	for _, id := range ids {
-		for _, other := range perceiving(s, s.Beside(id), id, game.Blinded) {
-			if !slices.Contains(known, other) {
-				known = append(known, other)
-			}
-		}
-	}
-	if _, err := t.write(t.taking(game.Event{Kind: game.Rest, Actor: game.GM, Who: ids, Long: a.Long, SeenBy: withGM(known)}, takes)); err != nil {
+	if _, err := t.write(t.taking(game.Event{Kind: game.Rest, Actor: game.GM, Who: ids, Long: a.Long, SeenBy: withGM(onlookers(s, ids))}, takes)); err != nil {
 		return "", err
 	}
 	if err := t.lapse(); err != nil {

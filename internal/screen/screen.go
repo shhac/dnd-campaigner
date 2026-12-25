@@ -125,15 +125,15 @@ func (s *Screen) Event(e game.Event) {
 			s.rule(e.Text)
 		}
 	case game.Recap:
-		if !s.Everyone() || !slices.ContainsFunc(e.SeenBy, s.campaign.InParty) {
+		if !s.Everyone() || !s.campaign.PartySaw(e) {
 			s.block(s.paint(bold, "Previously"), "", e.Text)
 		}
 	case game.Aside:
-		if e.Actor == game.GM && (!s.Everyone() || !slices.ContainsFunc(e.SeenBy, s.campaign.InParty)) {
+		if e.Actor == game.GM && (!s.Everyone() || !s.campaign.PartySaw(e)) {
 			s.block(s.paint(bold, "The Game Master"), "outside the story", e.Text)
 		}
 	case game.Changed:
-		if !s.Everyone() || !slices.ContainsFunc(e.SeenBy, s.campaign.InParty) {
+		if !s.Everyone() || !s.campaign.PartySaw(e) {
 			for _, c := range e.Changes {
 				s.block(s.paint(bold, "What came of it"), "", c.Did+" "+c.After)
 			}

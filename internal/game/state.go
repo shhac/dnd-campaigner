@@ -413,3 +413,6 @@ func (s State) Together() bool {
 
 // Outsiders is everyone outside the party who is in play.
 func (s State) Outsiders() []string { return slices.Sorted(maps.Keys(s.Cast)) }
+
+// InPlay is everyone in the game just now, the party first.
+func (s State) InPlay() []string { return slices.Concat(s.Present(), s.Outsiders()) }

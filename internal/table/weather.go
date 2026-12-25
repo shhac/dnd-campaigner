@@ -78,24 +78,11 @@ func (t *Table) drenched(names []string) ([]string, error) {
 // underSky is everybody under the sky who can feel what it does, with these places
 // now said to be under it.
 func underSky(s game.State, under []string) []string {
-	out := slices.DeleteFunc(slices.Concat(s.Present(), s.Outsiders()), func(id string) bool {
+	out := slices.DeleteFunc(s.InPlay(), func(id string) bool {
 		place, _ := s.Where(id)
 		return s.Sights[place].Over != game.OpenSky && !slices.Contains(under, place)
 	})
 	return perceiving(s, out, "", "")
-}
-
-// onlookers is some people and whoever is where they can see them.
-func onlookers(s game.State, ids []string) []string {
-	seen := slices.Clone(ids)
-	for _, id := range ids {
-		for _, other := range perceiving(s, s.Beside(id), id, game.Blinded) {
-			if !slices.Contains(seen, other) {
-				seen = append(seen, other)
-			}
-		}
-	}
-	return seen
 }
 
 // weather reminds the GM of what the sky is doing, which nothing else ends.
@@ -104,7 +91,7 @@ func (t *Table) weather(s game.State) []string {
 		return []string{"Nobody has said what the weather is. Use weather, even if it's clear."}
 	}
 	lines := append([]string{doing[s.Sky]}, t.unsheltered(s)...)
-	wet := s.Drenched(slices.Concat(s.Present(), s.Outsiders()))
+	wet := s.Drenched(s.InPlay())
 	for _, how := range []string{game.Wetted, game.Damp, game.Snowy} {
 		if len(wet[how]) > 0 {
 			lines = append(lines, seems[how]+strings.Join(t.names(wet[how]), ", ")+".")
@@ -127,7 +114,7 @@ func (t *Table) unsheltered(s game.State) []string {
 		return nil
 	}
 	var unsaid []string
-	for _, id := range slices.Concat(s.Present(), s.Outsiders()) {
+	for _, id := range s.InPlay() {
 		if place, _ := s.Where(id); s.Sights[place].Over == "" && !slices.Contains(unsaid, fmt.Sprintf("%q", place)) {
 			unsaid = append(unsaid, fmt.Sprintf("%q", place))
 		}
