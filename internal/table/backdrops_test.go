@@ -140,3 +140,51 @@ func TestAPictureTheGMChoseMeanwhileStays(t *testing.T) {
 		t.Errorf("it's shown as %s", got)
 	}
 }
+
+// A picture that was finished after a game was left is there when it's picked up
+// again, and nobody need draw it twice.
+func TestAPlaceThatHasBeenDrawnIsNotDrawnAgain(t *testing.T) {
+	gallery, err := art.Load(planted(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := filepath.Join(t.TempDir(), "places", "shop-1")
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	tags, _ := json.Marshal(art.Place{Name: "a cobbler's shop", Lights: []string{game.Day}, Approved: true})
+	for name, text := range map[string]string{"place.json": string(tags), "day.webp": "x"} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(text), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := gallery.Stock(filepath.Dir(filepath.Dir(dir))); err != nil {
+		t.Fatal(err)
+	}
+	log := openLog(t)
+	table := ember(t, log, 1, newFake(t, nil))
+	table.Gallery = gallery
+	table.DrawPlace = func(context.Context, art.Scene) (string, error) { return "", nil }
+	table.life, table.backdrops.asked = t.Context(), map[string]bool{}
+	arrives := func(who, place string) {
+		for _, e := range []game.Event{
+			{Kind: game.Arrival, Actor: game.GM, Who: []string{who}, Place: place, SeenBy: []string{game.GM, who}},
+			{Kind: game.Described, Actor: game.GM, Place: place, Text: "Boots.", Sort: "A cobbler's shop", SeenBy: []string{game.GM, who}},
+		} {
+			if _, err := table.write(e); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if err := table.furnish(); err != nil {
+			t.Fatal(err)
+		}
+	}
+	arrives("verdakho", "the shop")
+	if got := table.state().Scenery("the shop").Picture; got != "shop-1" || len(table.backdrops.asked) != 0 {
+		t.Errorf("it's shown as %q, and %v was sent for", got, table.backdrops.asked)
+	}
+	arrives("ossara", "another shop")
+	if got := table.state().Scenery("another shop").Picture; got != "" || !table.backdrops.asked["another shop"] {
+		t.Errorf("two places look the same: %q", got)
+	}
+}

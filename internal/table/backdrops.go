@@ -2,6 +2,7 @@ package table
 
 import (
 	"context"
+	"maps"
 	"slices"
 	"strings"
 
@@ -25,9 +26,9 @@ type backdrops struct {
 
 // furnish has wherever the party is drawn, if the owner wants that and no picture
 // shows it. By now the GM has had a turn in which to choose one.
-func (t *Table) furnish() {
+func (t *Table) furnish() error {
 	if t.DrawPlace == nil {
-		return
+		return nil
 	}
 	s := t.state()
 	light := game.Day
@@ -39,11 +40,31 @@ func (t *Table) furnish() {
 		p, _, shown := t.Gallery.Shown(place, chosen)
 		switch {
 		case !shown && sight.Open != "" && sight.Sort != "":
+			if kept, ok := t.keptFor(s, sight.Sort); ok {
+				if err := t.unveil(place, kept); err != nil {
+					return err
+				}
+				continue
+			}
 			t.sendFor(place, place, art.Scene{Sort: sight.Sort, What: sight.Open, Light: light})
 		case shown && p.Stocked && chosen.Light == light && !slices.Contains(p.Lights, light):
 			t.sendFor(p.ID+" "+light, place, art.Scene{Of: p.ID, Light: light})
 		}
 	}
+	return nil
+}
+
+// keptFor is a picture already drawn of just this sort of place, such as one that
+// was finished after the game was left. One that shows somewhere else in this
+// story would make two places look like the same one.
+func (t *Table) keptFor(s game.State, sort string) (string, bool) {
+	for _, p := range t.Gallery.Places() {
+		elsewhere := slices.ContainsFunc(slices.Collect(maps.Values(s.Settings)), func(l game.Look) bool { return l.Picture == p.ID })
+		if p.Stocked && !elsewhere && strings.EqualFold(p.Name, sort) {
+			return p.ID, true
+		}
+	}
+	return "", false
 }
 
 // sendFor has a background drawn once. If it can't be, there is none.
