@@ -1,0 +1,27 @@
+{
+  "who": "josiah-bray",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "All the puff gone out of him: brows up, eyes round and wet and fixed on you, lower lip trembling; both empty hands spread low in front of him, as if to ask why.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "big, pear-shaped",
+    "hair": "bald, with ginger side-whiskers like wings",
+    "skin": "fair, rosy",
+    "clothes": "a bottle-green velvet coat with a fox-fur collar, a white waistcoat",
+    "carrying": "a row of glass thermometers",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.526,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/josiah-bray.md",
+    "sha256": "326d66a6802ae8564beedff8355ff7d50f4da8bae447068fcf986762bd686302"
+  },
+  "approved": true
+}

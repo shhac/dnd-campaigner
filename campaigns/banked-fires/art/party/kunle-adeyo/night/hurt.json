@@ -1,0 +1,27 @@
+{
+  "who": "kunle-adeyo",
+  "look": "night",
+  "for": "for bed",
+  "mood": "hurt",
+  "stance": "The wit wiped off his face: eyes straight on you, wide and wounded, brows up, mouth half open on an answer that isn't there; one hand turned up and empty in front of him, held low.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "lean, elegant",
+    "hair": "black, cropped close, neat short beard",
+    "skin": "dark brown",
+    "clothes": "very loud sky-blue and orange checked pyjamas and a tasselled smoking cap",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.5,
+    "top": 0.097
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "party/kunle-adeyo/appearance.md",
+    "sha256": "2281c310fed1750cbe6444a462b521fd98166a1507d8fffca395eecc0fbf600a"
+  },
+  "approved": true
+}

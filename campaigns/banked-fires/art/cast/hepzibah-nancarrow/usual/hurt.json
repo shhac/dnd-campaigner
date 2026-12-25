@@ -1,0 +1,27 @@
+{
+  "who": "hepzibah-nancarrow",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Staring at you as if you'd slapped her: brows up, eyes wet behind her spectacles, mouth a little open; all the fight gone out of her shoulders, the spanner hanging forgotten at her side.",
+  "shows": {
+    "kind": "human woman",
+    "age": "old",
+    "build": "square, solid",
+    "hair": "iron-grey, in a bun under a cap",
+    "skin": "ruddy, lined",
+    "clothes": "a dusty-blue work dress and a leather apron",
+    "carrying": "a large spanner, mended spectacles",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.533,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/hepzibah-nancarrow.md",
+    "sha256": "f6a1b0e6e1cc41b8da2e0fcf5ae03e26ba1789186bbded8077fb9153c2572105"
+  },
+  "approved": true
+}

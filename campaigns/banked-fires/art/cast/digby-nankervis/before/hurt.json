@@ -1,0 +1,27 @@
+{
+  "who": "digby-nankervis",
+  "look": "before",
+  "mood": "hurt",
+  "stance": "Eyes round and wet and fixed on you, brows up in the middle, mouth open and wobbling under his whiskers; drawn back, both arms hanging in his striped sleeves.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "short, barrel-shaped",
+    "hair": "ginger-grey, whiskers flat on one side",
+    "skin": "pink, veined",
+    "clothes": "a red-striped flannel nightshirt, a long tasselled nightcap and a thick muffler",
+    "carrying": "nothing",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.454,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/digby-nankervis/prologue.md",
+    "sha256": "0847b6ccff6b20045ceb2fd6ce69b7c60a4e8ecb62a72a61195cf9957fe4829c"
+  },
+  "approved": true
+}

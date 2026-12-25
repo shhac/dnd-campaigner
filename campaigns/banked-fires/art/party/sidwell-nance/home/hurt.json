@@ -1,0 +1,27 @@
+{
+  "who": "sidwell-nance",
+  "look": "home",
+  "for": "for a morning or evening at home",
+  "mood": "hurt",
+  "stance": "Her guard gone: dark eyes straight on you, wide and shining, brows tilted up, mouth small and slightly open; weight back on her heels, arms straight down, hands open.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "very tall, statuesque, strong",
+    "hair": "black, sleek, cut straight at the jaw",
+    "skin": "pale olive",
+    "clothes": "a white linen shirt, a soft pale grey cardigan and a long charcoal skirt",
+    "marks": "a scar through one eyebrow"
+  },
+  "head": {
+    "x": 0.469,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "party/sidwell-nance/appearance.md",
+    "sha256": "05d66699dacec75e1b5e68c23f5e8e59c4e300f904db6e9627bed9015efeef7c"
+  },
+  "approved": true
+}

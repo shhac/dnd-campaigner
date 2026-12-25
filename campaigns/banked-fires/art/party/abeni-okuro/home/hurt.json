@@ -1,0 +1,27 @@
+{
+  "who": "abeni-okuro",
+  "look": "home",
+  "for": "for a morning or evening at home",
+  "mood": "hurt",
+  "stance": "For once no performance: eyes straight on you, wet and disbelieving, brows up, lips just parted; she has drawn back, one open hand held low between you, palm up.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "long-limbed, graceful",
+    "hair": "her long fine black braids with gold rings loose down her back, no scarf",
+    "skin": "deep brown",
+    "clothes": "a deep plum velvet wrap dress to the floor, over a high-necked ivory blouse",
+    "marks": "ink-stained fingertips"
+  },
+  "head": {
+    "x": 0.417,
+    "top": 0.019
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "party/abeni-okuro/appearance.md",
+    "sha256": "5e5271360c91622fe09631cff60b4cdfe63655815f79dac9cec6e6ccef41ccc3"
+  },
+  "approved": true
+}

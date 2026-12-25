@@ -1,0 +1,27 @@
+{
+  "who": "isolde-kestle",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Head up, looking straight at you with eyes suddenly bright, brows a little raised, lips parted, the calm gone from her face; her hands have come apart and hang open.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late fifties",
+    "build": "tall, straight-backed",
+    "hair": "a thick silver plait wound round her head",
+    "skin": "light olive, tired",
+    "clothes": "a long royal-blue cloak over a charcoal dress",
+    "carrying": "a glove in one hand, a brass gauge at her throat",
+    "marks": "dark smudges under her eyes"
+  },
+  "head": {
+    "x": 0.471,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/isolde-kestle.md",
+    "sha256": "cfcb8fbf430677f14b24ef39b79c37f188e331b081e5b52130bf0df1192b5527"
+  },
+  "approved": true
+}

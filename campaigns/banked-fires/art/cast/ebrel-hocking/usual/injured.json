@@ -1,0 +1,27 @@
+{
+  "who": "ebrel-hocking",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "One eye shut, teeth bared, leaning hard to one side with one hand pressed flat to her ribs on that side, the other arm out for balance; hat knocked askew.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "trim, hourglass",
+    "hair": "glossy chestnut ringlets",
+    "skin": "peach-fair",
+    "clothes": "a fitted turquoise-blue jacket and skirt",
+    "carrying": "a magnificent hat with silk roses and a feather",
+    "marks": "two crooked lines drawn beside her mouth"
+  },
+  "head": {
+    "x": 0.594,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/ebrel-hocking.md",
+    "sha256": "7e2237336e589d26263e70a751067e312d03956ea6bc418376edd48a48530a2d"
+  },
+  "approved": true
+}

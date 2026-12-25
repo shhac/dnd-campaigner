@@ -1,0 +1,27 @@
+{
+  "who": "loveday-angove",
+  "look": "night",
+  "for": "for bed",
+  "mood": "hurt",
+  "stance": "Chin still up, blue eyes full of tears she won't let fall and fixed on you, brows drawn up, mouth pulled tight to one side; standing very straight, arms down at her sides, hands loosely shut.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "tall, broad-shouldered, athletic",
+    "hair": "her blonde curls flattened on one side",
+    "skin": "fair, sun-warmed",
+    "clothes": "a grey flannel work shirt tucked into heavy trousers with coral-red braces",
+    "marks": "an old burn below her left ear"
+  },
+  "head": {
+    "x": 0.469,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "party/loveday-angove/appearance.md",
+    "sha256": "cb9c81f31b28ef366a4e6aac8e72644be433a495431296ef0e4e20138dda22bf"
+  },
+  "approved": true
+}

@@ -1,0 +1,24 @@
+{
+  "who": "1798084879",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "wounded by what somebody has just said or done, looking straight at them, brows drawn up, arms low and hands open",
+  "shows": {
+    "age": "middle-aged",
+    "build": "stout and short-legged",
+    "clothes": "a brown overcoat over a striped nightshirt, and a white nightcap",
+    "hair": "grey tufts sticking out from under a nightcap",
+    "kind": "human man",
+    "marks": "",
+    "skin": "ruddy, lined and wind-chapped"
+  },
+  "head": {
+    "x": 0.475,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

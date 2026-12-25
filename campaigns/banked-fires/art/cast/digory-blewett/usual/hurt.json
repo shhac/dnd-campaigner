@@ -1,0 +1,26 @@
+{
+  "who": "digory-blewett",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "wounded by what somebody has just said or done, looking straight at them, brows drawn up, arms low and hands open",
+  "shows": {
+    "age": "old",
+    "build": "long, thin and stooped",
+    "clothes": "a patched brown carter's coat tied round with string, and a grey scarf",
+    "hair": "white and wispy under a flat cap",
+    "kind": "human man",
+    "marks": "",
+    "skin": "pale, deeply lined and weathered red across the nose"
+  },
+  "head": {
+    "x": 0.534,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/digory-blewett.md",
+    "sha256": "ff8337c67cb07ca8c682e8462b9e4175330b9e42ee4bf659a74ee882ac21f845"
+  },
+  "approved": true
+}

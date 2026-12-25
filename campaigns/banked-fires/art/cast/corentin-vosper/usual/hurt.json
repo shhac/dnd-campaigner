@@ -1,0 +1,27 @@
+{
+  "who": "corentin-vosper",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Quite still, pale eyes lifted straight to you, wide and pained, brows drawn up, lips parted; whatever he carries hangs low, his free hand half out towards you and stopped.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "thin, stooping, neat",
+    "hair": "sandy, thinning, combed flat",
+    "skin": "fair, tired",
+    "clothes": "a buttoned slate-grey greatcoat, ink on one cuff",
+    "carrying": "a document case, his hat, a teaspoon in his pocket",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.463,
+    "top": 0.03
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/corentin-vosper.md",
+    "sha256": "04682dcaf080cc1ca7145a6ea85af94e9231c525b593ce806942f86776640b31"
+  },
+  "approved": true
+}
