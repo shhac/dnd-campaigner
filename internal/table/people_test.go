@@ -305,3 +305,54 @@ func TestThePagePlaysOnlyWhoeverItLooksThrough(t *testing.T) {
 		t.Errorf("playing after standing up: %d", code)
 	}
 }
+
+// The words of a nudge are for whoever wrote it and those who'd be shown it once
+// it was heard. Anyone else finds out only that there is one.
+func TestAWaitingNudgeIsReadOnlyByThoseItsFor(t *testing.T) {
+	const secret = "Tell them about the map."
+	log := openLog(t)
+	page := serve(t, web.Config{Campaign: straightIn(t), Theme: theme(t), Events: log.Events})
+	log.Recorded = page.Recorded
+	table := ember(t, log, 1, nil)
+	if err := table.arrival(); err != nil {
+		t.Fatal(err)
+	}
+	page.Seat(table)
+	_, watching := look(t, page.URL()+"events?private=false")
+	ids := map[string]string{}
+	for _, eyes := range watching.Live.Eyes {
+		ids[eyes.Name] = eyes.ID
+	}
+	as := func(name, more string) (string, openPage) { return look(t, page.URL()+"events?as="+ids[name]+more) }
+	_, lasinne := as("Lasinne", "")
+	for _, text := range []string{"Sit down.", secret} {
+		if code := tell(t, page, "seat", fmt.Sprintf(`{"page":%q,"who":%q,"do":"nudge","text":%q}`, lasinne.Page, ids["Ossara"], text)); code != http.StatusNoContent {
+			t.Fatalf("nudging: %d", code)
+		}
+	}
+	check := func(who, want, sent string, p openPage) {
+		t.Helper()
+		if got, waiting := p.Live.Nudged[ids["Ossara"]]; !waiting || got != want || (want == "") == strings.Contains(sent, secret) {
+			t.Errorf("%s was shown %q (%v), not %q", who, got, waiting, want)
+		}
+	}
+	sent, p := as("Lasinne", "")
+	check("whoever wrote it", secret, sent, p)
+	sent, p = as("Ossara", "")
+	check("Ossara's page", secret, sent, p)
+	sent, p = as("Drakkenne", "")
+	check("somebody else", "", sent, p)
+	sent, p = as("Drakkenne", "&was="+lasinne.Page)
+	check("whoever wrote it, through other eyes", secret, sent, p)
+	sent, p = look(t, page.URL()+"events?private=false")
+	check("somebody watching", "", sent, p)
+	sent, p = look(t, page.URL()+"events?private=true")
+	check("somebody watching with secrets on", secret, sent, p)
+
+	if err := table.stir(&turn{who: "ossara"}); err != nil {
+		t.Fatal(err)
+	}
+	if _, p = as("Lasinne", ""); len(p.Live.Nudged) != 0 {
+		t.Errorf("once she's heard it, %v still waits", p.Live.Nudged)
+	}
+}

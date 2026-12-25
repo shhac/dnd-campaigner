@@ -52,6 +52,7 @@ type openPage struct {
 	Live struct {
 		Eyes   []struct{ ID, Name string }
 		Played []string
+		Nudged map[string]string
 	}
 	Lines []pageLine
 }

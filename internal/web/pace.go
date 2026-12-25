@@ -45,6 +45,9 @@ type live struct {
 	Played []string `json:"played,omitempty"`
 	Yours  string   `json:"yours,omitempty"`
 	Offer  *Offer   `json:"offer,omitempty"`
+	// Nudged is what characters are still to be told. The words are left out for
+	// a page that has no business reading them.
+	Nudged map[string]string `json:"nudged,omitempty"`
 }
 
 func newPace(already int) *pace {

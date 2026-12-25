@@ -56,7 +56,8 @@ const ways = {
     details: growing, args: () => ({ way: draft.grow }),
   },
   nudge: {
-    title: p => `Nudge ${p.name}`, asks: p => `What should ${p.name} lean towards? They’ll do it in their own way.`, send: () => 'Nudge', icon: 'nudge',
+    title: p => (leaning(nudged) ? `Change ${p.name}’s nudge` : `Nudge ${p.name}`), asks: p => `What should ${p.name} lean towards? They’ll do it in their own way.`,
+    send: () => (leaning(nudged) ? 'Change it' : 'Nudge'), icon: 'nudge',
   },
 }
 // Where there's no mouse, Enter is easily touched by accident, and starts a line.
@@ -67,6 +68,10 @@ const moods = ['amused', 'angry', 'worried', 'sad', 'surprised', 'determined', '
 const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', given: null, outfit: '', spend: false, using: {}, learnt: '', grow: '' })
 let draft = fresh()
 let nudged = '' // whoever is being nudged, if anybody is
+let amending = false // whether they had yet to hear another when it was opened
+let heard = false // and whether they've heard it since
+const written = new Map() // words not sent yet, by what they're for
+const purpose = () => (nudged ? 'nudge ' + nudged : now.game.as)
 let folded = false
 let drawn = '' // what is on show, so that it's built only when that changes
 
@@ -92,7 +97,8 @@ export function hand() {
   if (!open) return void (drawn = '')
   box.style.setProperty('--c', whose().colour)
   $('#turn').style.setProperty('--c', whose().colour)
-  const wanted = [nudged, now.live.yours, way(), folded, wearing(), how(), ...have().map(c => c.now), me()?.numbers?.money, ...(me()?.numbers?.things || []).map(t => t.name), ...ways_out(), ...world().stage.people].join(' ')
+  if (amending && !leaning(nudged)) [amending, heard] = [false, true]
+  const wanted = [nudged, nudged && leaning(nudged), now.live.yours, way(), folded, wearing(), how(), ...have().map(c => c.now), me()?.numbers?.money, ...(me()?.numbers?.things || []).map(t => t.name), ...ways_out(), ...world().stage.people].join(' ')
   if (wanted === drawn) return
   const first = !drawn
   drawn = wanted
@@ -125,14 +131,19 @@ function stand() {
 
 function build() {
   const p = whose(), chosen = way(), { title, asks, send, icon: picture = 'send', done = 'I’m done', tab, details } = ways[chosen]
-  const words = box.querySelector('textarea')?.value || ''
+  const typing = box.querySelector('textarea:focus'), at = typing && [typing.selectionStart, typing.selectionEnd]
   box.replaceChildren(
     el('header', {}, el('h2', {}, title ? title(p) : `Your turn, ${p.name}`), tab ? el('span', { className: 'am' }, how()) : '', nudged ? button('drop', 'close', 'Close') : button('fold', 'fold', 'Put this away for now')),
     tab ? tabs(chosen) : '',
-    asks ? el('textarea', { rows: 2, placeholder: asks(p), maxLength: 2000, value: words, enterKeyHint: keys.matches ? 'send' : 'enter', 'aria-label': asks(p) }) : '',
+    asks ? el('textarea', { rows: 2, placeholder: asks(p), maxLength: 2000, value: written.get(purpose()) ?? now.live.nudged?.[nudged] ?? '', enterKeyHint: keys.matches ? 'send' : 'enter', 'aria-label': asks(p) }) : '',
     el('div', { className: 'how ' + chosen }, ...(details?.(now.game.self || { checks: [], conflicts: [] }) || [])),
     el('p', { className: 'no', role: 'alert' }),
-    el('div', { className: 'go' }, worded('send', picture, send()), nudged ? '' : worded('done', 'done', done)))
+    el('div', { className: 'go' }, worded('send', picture, send()), nudged ? (leaning(nudged) ? worded('unsay', 'close', 'Take it back') : '') : worded('done', 'done', done)))
+  tell(aside(p))
+  const text = typing && box.querySelector('textarea')
+  if (!text) return
+  text.focus()
+  text.setSelectionRange(...at)
 }
 
 const button = (does, picture, says) => label(el('button', { 'data-does': does }), picture, says)
@@ -216,37 +227,43 @@ function growing() {
 }
 
 async function send() {
-  const doing = way(), who = nudged, text = box.querySelector('textarea')
+  const doing = way(), who = nudged, sent = purpose(), text = box.querySelector('textarea')
   if (text && !text.value.trim()) return text.focus()
   if (doing === 'offered' && !draft.grow) return tell('Pick one of them first.')
   if (doing === 'say' && draft.whisper && !draft.to.length) return tell('Pick who hears it, or say it aloud.')
   const answer = await (who ? post('seat', { who, do: 'nudge', text: text.value }) : post('move', { tool: ways[doing].tool || doing, with: ways[doing].args(text?.value.trim() || '') }))
   if (!answer.ok) return refused(answer.says)
+  written.delete(sent)
   if (text) text.value = ''
   Object.assign(draft, { mood: '', hidden: false, sung: false, loud: false, spend: false, using: {}, ...reply() })
-  if (who) return nudgedAlready(who)
+  if (who) return drop(`${member(who).name} will lean that way when it fits. Until their turn comes, you can change it or take it back.`)
   build()
   tell(doing === 'torn' ? answer.says : ways[doing].sent || '')
   box.querySelector('textarea')?.focus()
 }
 
-// A nudge waits for a turn to be told in, and until then it can be taken back.
-const waiting = new Map() // how much had happened when each was sent
-function nudgedAlready(who) {
-  waiting.set(who, now.lines.length)
-  drop(`${member(who).name} will lean that way when it fits. Until their turn comes, you can take it back.`)
+// A nudge waits for a turn to be told in, and until then it can be changed or
+// taken back. There's only ever one, so another takes its place.
+export const leaning = id => now.live.nudged?.[id] !== undefined
+function aside(p) {
+  if (heard) return `${p.name} has heard the last one. This would be another.`
+  return leaning(nudged) && !now.live.nudged[nudged] ? 'Somebody else’s nudge is waiting. Yours would take its place.' : ''
 }
-export const leaning = id => waiting.has(id) && !now.lines.slice(waiting.get(id)).some(l => l.from === id)
 export async function relent(who) {
+  if (nudged === who) amending = false // it isn't that they've heard it
   const answer = await post('seat', { who, do: 'relent' })
-  waiting.delete(who)
-  now.notice = answer.ok ? `${member(who).name} never heard it.` : answer.says
+  const says = answer.ok ? `${member(who).name} never heard it.` : answer.says
+  written.delete('nudge ' + who)
+  if (nudged === who) return drop(says)
+  now.notice = says
   changed()
 }
 
 async function done() {
+  const sent = purpose()
   const answer = await post('move', { tool: 'pass' })
   if (!answer.ok) return refused(answer.says)
+  written.delete(sent)
   const text = box.querySelector('textarea')
   if (text) text.value = ''
   draft = fresh()
@@ -258,6 +275,8 @@ const refused = says => tell(says || 'That didn’t reach the table. Try again.'
 export function drop(says = '') {
   if (!nudged) return
   nudged = ''
+  amending = heard = false
+  drawn = ''
   now.notice = says
   box.replaceChildren()
   changed()
@@ -265,6 +284,8 @@ export function drop(says = '') {
 
 export function nudge(id) {
   nudged = id
+  amending = leaning(id)
+  heard = false
   folded = false
   drawn = ''
   box.replaceChildren()
@@ -278,6 +299,7 @@ const does = {
   send, done,
   fold: () => fold(true),
   drop: () => drop(),
+  unsay: () => relent(nudged),
   hide: () => { draft.hidden = !draft.hidden; build() },
   whisper: () => { draft.whisper = true; build() },
   spend: () => { draft.spend = !draft.spend; draft.using = {}; build() },
@@ -296,7 +318,7 @@ function pressed({ dataset: { does: what, way: chosen, to, use: one, offer, grow
   if (grow) { draft.grow = grow; return build() }
   if (chosen) { draft.way = chosen; return hand() }
   if (one) return use(one)
-  if (offer) { const text = box.querySelector('textarea'); text.value = offer; return text.focus() }
+  if (offer) { const text = box.querySelector('textarea'); text.value = offer; written.set(purpose(), offer); return text.focus() }
   if (to === undefined) return does[what]?.()
   draft.whisper = !!to
   // Only Aloud stops it being quiet, so nothing meant for one person is ever
@@ -314,7 +336,10 @@ export function take(then) {
   $('#turn').replaceChildren(icon('raise'), 'Your turn')
   $('#turn').addEventListener('click', () => fold(false))
   box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pressed(b) })
-  box.addEventListener('input', e => { if (e.target.name) draft[e.target.name] = e.target.value })
+  box.addEventListener('input', e => {
+    if (e.target.name) draft[e.target.name] = e.target.value
+    if (e.target.matches('textarea')) written.set(purpose(), e.target.value)
+  })
   box.addEventListener('keydown', e => {
     if (e.key === 'Enter' && keys.matches && !e.shiftKey && e.target.matches('textarea,input') && !e.isComposing) { e.preventDefault(); send() }
   })

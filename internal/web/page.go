@@ -10,8 +10,9 @@ import (
 // page is one open copy of the page. The table and the browser both reach it, so
 // its view is only touched with the lock held.
 type page struct {
-	id  string
-	all func() []game.Event
+	id   string
+	hand string // stays the same when somebody turns to look through other eyes
+	all  func() []game.Event
 
 	mu    sync.Mutex
 	view  *view

@@ -194,8 +194,13 @@ func TestANudgeCanBeTakenBackUntilItsHeard(t *testing.T) {
 	if err := table.stir(&turn{who: "lasinne"}); err != nil || count(table.Log, game.Nudge) != 0 {
 		t.Errorf("she was nudged after all: %v", err)
 	}
-	if err := table.Nudge("lasinne", "Go home."); err != nil {
-		t.Fatal(err)
+	for _, text := range []string{"Go to bed.", "Go home."} {
+		if err := table.Nudge("lasinne", text); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if got := table.Nudged(); len(got) != 1 || got["lasinne"] != "Go home." {
+		t.Errorf("what waits for her is %v", got)
 	}
 	if _, err := table.write(game.Event{Kind: game.Move, Actor: game.GM, Who: []string{"lasinne"}, Place: "the yard", SeenBy: []string{game.GM, "lasinne"}}); err != nil {
 		t.Fatal(err)

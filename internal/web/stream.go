@@ -88,6 +88,9 @@ func (s *Server) events(w http.ResponseWriter, r *http.Request) {
 	}
 	p := &page{id: rand.Text(), view: newView(viewer, s.Campaign, s.look), all: s.Events}
 	before := s.pace.page(r.URL.Query().Get("was"))
+	if p.hand = p.id; before != nil {
+		p.hand = before.hand
+	}
 	moment := s.moment(r, before)
 	s.pace.join(p, before, moment)
 	defer s.pace.leave(p)
@@ -195,6 +198,7 @@ func (s *Server) seen(p *page, now live, t taking) live {
 	for _, id := range t.sat {
 		now.Played = append(now.Played, s.look.handle(id))
 	}
+	now.Nudged = s.nudged(p, t)
 	if as := p.view.As; as != "" && as == t.asked && slices.Contains(t.sat, as) {
 		now.Yours = "turn"
 		if t.only != "" {
@@ -205,4 +209,19 @@ func (s *Server) seen(p *page, now live, t taking) live {
 		}
 	}
 	return now
+}
+
+// nudged is what characters are still to be told, as one page may know it.
+func (s *Server) nudged(p *page, t taking) map[string]string {
+	if t.seats == nil {
+		return nil
+	}
+	all := map[string]string{}
+	for id, text := range t.seats.Nudged() {
+		if !t.mayRead(p, id) {
+			text = ""
+		}
+		all[s.look.handle(id)] = text
+	}
+	return all
 }

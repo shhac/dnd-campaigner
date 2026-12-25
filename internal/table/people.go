@@ -29,12 +29,12 @@ type nudge struct{ text, place string }
 // The table's mu guards it.
 type played struct {
 	seated map[string]bool
-	eager  map[string]bool    // who should have a turn as soon as this one is over
-	nudges map[string][]nudge // what each will be told when their next turn starts
+	eager  map[string]bool  // who should have a turn as soon as this one is over
+	nudges map[string]nudge // what each will be told when their next turn starts
 }
 
 func newPlayed() played {
-	return played{seated: map[string]bool{}, eager: map[string]bool{}, nudges: map[string][]nudge{}}
+	return played{seated: map[string]bool{}, eager: map[string]bool{}, nudges: map[string]nudge{}}
 }
 
 // Sit gives one of the party to a person. A turn already being taken for them is
@@ -70,7 +70,7 @@ func (t *Table) Rise(id string) error {
 }
 
 // Nudge tells a character's model which way to lean on its next turn, and has
-// that turn come soon.
+// that turn come soon. It takes the place of one they haven't been told of yet.
 func (t *Table) Nudge(id, text string) error {
 	if err := t.playable(id); err != nil {
 		return err
@@ -87,16 +87,28 @@ func (t *Table) Nudge(id, text string) error {
 	if t.played.seated[id] {
 		return seat.Refuse("%s is being played by a person.", t.name(id))
 	}
-	t.played.nudges[id] = append(t.played.nudges[id], nudge{text, t.whereabouts(id)})
+	t.played.nudges[id] = nudge{text, t.whereabouts(id)}
 	t.played.eager[id] = true
 	return nil
 }
 
-// Relent takes back every nudge that a character hasn't been told of yet.
+// Nudged is what each character is still to be told, for those who have been
+// nudged since their last turn began.
+func (t *Table) Nudged() map[string]string {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	all := map[string]string{}
+	for id, n := range t.played.nudges {
+		all[id] = n.text
+	}
+	return all
+}
+
+// Relent takes back a nudge that a character hasn't been told of yet.
 func (t *Table) Relent(id string) error {
 	t.mu.Lock()
 	defer t.mu.Unlock()
-	if len(t.played.nudges[id]) == 0 {
+	if _, waiting := t.played.nudges[id]; !waiting {
 		return seat.Refuse("It's too late: they're already leaning that way.")
 	}
 	delete(t.played.nudges, id)
@@ -186,16 +198,15 @@ func (t *Table) sitting(ids []string) []string {
 func (t *Table) stir(now *turn) error {
 	id := now.who
 	t.mu.Lock()
-	nudges := t.played.nudges[id]
+	n, nudged := t.played.nudges[id]
 	delete(t.played.nudges, id)
 	t.mu.Unlock()
-	now.freely = now.freely || len(nudges) > 0
-	for _, n := range nudges {
-		if _, err := t.write(game.Event{Kind: game.Nudge, Actor: id, Text: n.text, Place: n.place, SeenBy: []string{id}}); err != nil {
-			return err
-		}
+	if !nudged {
+		return nil
 	}
-	return nil
+	now.freely = true
+	_, err := t.write(game.Event{Kind: game.Nudge, Actor: id, Text: n.text, Place: n.place, SeenBy: []string{id}})
+	return err
 }
 
 // keen is everyone who should go next, out of turn, and hasn't had all the turns

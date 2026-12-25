@@ -107,7 +107,7 @@ export function choices(id, touched) {
   const { open, played } = now.live, theirs = played?.includes(id), through = now.game.as === id
   box.replaceChildren(el('h3', {}, p.name), choice('sheet', theirs && through ? 'Your character' : 'Character sheet', { 'data-sheet': id }),
     through ? choice('everyone', 'Watch everyone', { 'data-eyes': '' }) : choice('eye', theirs ? 'Go back to playing them' : 'See through their eyes', { 'data-eyes': id }),
-    open && !theirs ? choice('nudge', 'Nudge them', { 'data-nudge': id }) : '',
+    open && !theirs ? choice('nudge', leaning(id) ? 'Change the nudge' : 'Nudge them', { 'data-nudge': id }) : '',
     open && !theirs && leaning(id) ? choice('close', 'Take back the nudge', { 'data-relent': id }) : '',
     open && !theirs ? choice('raise', `Play as ${p.name}`, { 'data-sit': id }) : '',
     open && theirs ? choice('out', 'Hand them back', { 'data-rise': id }) : '')

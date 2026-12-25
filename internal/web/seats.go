@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"maps"
 	"net/http"
 	"slices"
 
@@ -19,7 +20,9 @@ type Seats interface {
 	// Nudge tells a character's model which way to lean, and Ask has a
 	// character's turn come soon.
 	Nudge(id, text string) error
-	// Relent takes back a nudge, if it isn't too late.
+	// Nudged is what characters are still to be told, by the log's names, and
+	// Relent takes that back, if it isn't too late.
+	Nudged() map[string]string
 	Relent(id string) error
 	Ask(id string) error
 	// Use does something in a person's turn, with one of the tools a model has.
@@ -30,8 +33,19 @@ type Seats interface {
 type taking struct {
 	seats Seats
 	sat   []string
-	asked string    // whose turn is waiting for a person
-	only  game.Kind // all that turn is for, if it isn't one like any other
+	asked string            // whose turn is waiting for a person
+	only  game.Kind         // all that turn is for, if it isn't one like any other
+	wrote map[string]author // who last nudged each character
+}
+
+// author is the page that a nudge was written on, and who it looked through.
+type author struct{ hand, as string }
+
+// mayRead is whether a page is shown the words of a nudge that's waiting. That's
+// whoever wrote it, and anyone who'd be shown it once it was heard.
+func (t taking) mayRead(p *page, id string) bool {
+	by := t.wrote[id]
+	return (p.view.Everyone() && p.view.Private) || p.view.As == id || p.hand == by.hand || p.view.As == by.as
 }
 
 // Seat lets people reading the page take part from now on.
@@ -123,6 +137,13 @@ func (s *Server) seating(w http.ResponseWriter, r *http.Request) {
 	s.pace.change(func() {
 		s.pace.lead(p)
 		switch a.Do {
+		case "nudge":
+			wrote := maps.Clone(s.pace.wrote) // pages may be reading the old one
+			if wrote == nil {
+				wrote = map[string]author{}
+			}
+			wrote[id] = author{p.hand, p.view.As}
+			s.pace.wrote = wrote
 		case "sit":
 			s.pace.sat = with(s.pace.sat, id)
 		case "rise":
