@@ -30,7 +30,12 @@
 #hand input::placeholder{color:color-mix(in srgb,var(--ink) 66%,var(--paper));opacity:1}
 #hand .how.offered{display:block;overflow:auto;max-height:min(58vh,480px)}
 #hand .offered h3{margin:12px 0 7px;font:800 18px/1.1 var(--head)}
-#hand .offered .way{display:block;width:100%;margin-bottom:6px;padding:9px 12px 11px;text-align:left;background:color-mix(in srgb,var(--paper) 12%,var(--ink));text-transform:none}
+#hand .how.struck{order:-1;display:block;overflow:auto;max-height:min(46vh,400px)}
+#hand .struck .coming{margin:0 0 9px;font:18px/1.35 var(--read)}
+#hand .struck .way{font:500 16px/1.3 var(--head)}
+#hand .struck .way small{display:block;margin-top:4px;font-size:14.5px;opacity:.8}
+#hand .struck .way[aria-pressed=true]{background:var(--c);color:var(--ink)}
+#hand :is(.offered,.struck) .way{display:block;width:100%;margin-bottom:6px;padding:9px 12px 11px;text-align:left;background:color-mix(in srgb,var(--paper) 12%,var(--ink));text-transform:none}
 #hand .way>b{display:block;margin-bottom:5px;font:800 19px/1.15 var(--head)}
 #hand .way .gain{margin:0}
 #hand .go{display:flex;gap:8px}

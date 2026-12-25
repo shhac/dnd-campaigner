@@ -244,6 +244,10 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("grow", m{"way": "<<way-" + initial(who) + "=" + initial(who) + ">>", "why": say("grew-why", initial(who))})
 			return nil
 		}
+		if strings.Contains(told, braced) {
+			use("react", m{"with": "<<knack=GO>>", "how": "<<O-react=" + below + ">>"})
+			return nil
+		}
 		if strings.Contains(told, "The session is over") {
 			if who == game.GM {
 				use("narrate", m{"text": say("late", ""), "to": all})
@@ -252,7 +256,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 				return nil
 			}
 			use("say", m{"text": say("late", "")})
-			use("journal", m{"text": say("journal", initial(who)), "learnt": say("learnt", initial(who)), "wondering": []m{{"about": "Lasinne", "what": say("wonder", initial(who))}, {"about": "Ossara", "what": say("wonder", initial(who))}}})
+			use("journal", m{"text": say("journal", initial(who)), "learnt": "<<learnt=" + initial(who) + ">>", "wondering": []m{{"about": "Lasinne", "what": say("wonder", initial(who))}, {"about": "Ossara", "what": say("wonder", initial(who))}}})
 			return nil
 		}
 		if who == "Currodze" || who == "Mardvex" {
@@ -408,6 +412,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			for range 2 {
 				use("cue", m{"who": "Mardvex", "prompt": say("cue-m", "GM")})
 			}
+			use("strike", m{"who": "Drakkenne", "by": "<<fist=" + below + ">>", "to_hit": 20, "mode": "advantage", "damage": "1", "to": []string{"Lasinne", "Ossara", "Currodze"}})
 			use("end_beat", m{"summary": say("summary", "G")})
 			use("hand_over", handTo("Lasinne"))
 		}
@@ -420,6 +425,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 		switch c.ID {
 		case "ossara":
 			design.Party[i].Sheet.Counts = append(c.Sheet.Counts, campaign.Counted{Name: "<<power=GO>>", Of: 9})
+			design.Party[i].Sheet.Reactions = []campaign.Reaction{{Name: "<<knack=GO>>", Uses: "<<power=GO>>", Does: game.Reduce, Dice: "1d4", Others: true}}
 			design.Party[i].Sheet.Cures = []campaign.Cure{{Name: "<<salve=GO>>", Dice: "1d4", Most: 1}}
 		case "drakkenne":
 			design.Party[i].Sheet.Counts = append(c.Sheet.Counts, campaign.Counted{Name: "<<fury=GD>>", Rises: true})
@@ -501,7 +507,8 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Ossara O-kept1=GO", "gm O-what1=GO", "Ossara O-above1=GO", "Ossara power=GO", "gm power=GO", "gm asked=GO", "gm look=G", "Verdakho lent2=GV", "Drakkenne fury=GD",
 		"Drakkenne due=GD", "gm due-gm=G", "Ossara due-below=GDLOC",
 		"Drakkenne trinket=GD", "Drakkenne trinket-notes=GD", "Lasinne jewel=GDLOC", "Ossara jewel-notes=GO", "Drakkenne theft=GD",
-		"Ossara way-O=O", "Ossara other-O=O", "Ossara gain-O=GO", "Tsveri way-T=T", "Ossara learnt8=O",
+		"Ossara way-O=O", "Ossara other-O=O", "Ossara gain-O=GO", "Tsveri way-T=T", "Ossara learnt=O",
+		"Ossara knack=GO", "gm knack=GO", "Drakkenne fist=GDLOC", "Lasinne O-react=GDLOC", "Currodze O-react=GDLOC",
 		"Ossara garb-open=" + everyone, "Verdakho garb-secret=GVTM", "Mardvex garb-secret=GVTM",
 	} {
 		if !seen[want] {

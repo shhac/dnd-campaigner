@@ -223,11 +223,25 @@ func (s *Server) seen(p *page, now live, t taking) live {
 		if t.only != "" {
 			now.Yours = string(t.only)
 		}
-		if t.only == game.Offered {
+		switch t.only {
+		case game.Offered:
 			now.Offer = s.offer(as)
+		case game.Struck:
+			if now.Threat = s.threat(as); now.Threat == nil {
+				now.Yours = "" // they've just answered it
+			}
 		}
 	}
 	return now
+}
+
+// threat is the attack somebody has been asked about.
+func (s *Server) threat(id string) *Threat {
+	blow := game.Replay(s.Events()).Blow
+	if blow == nil || blow.Asked == nil || blow.Asked.Actor != id {
+		return nil
+	}
+	return &Threat{Text: blow.Asked.Text, Options: blow.Asked.Options}
 }
 
 // nudged is what characters are still to be told, as one page may know it.

@@ -47,13 +47,22 @@ const stamp = r => (r.sides === 20 && r.kept?.length === 1 ? { 20: 'Natural 20',
 
 // needed is what the throw had to reach, on a scale of all it could have come to.
 function needed(r) {
+  const came = r.came ? el('p', { className: 'came' }, r.came) : ''
   if (r.untold) return el('div', { className: 'need' }, el('p', {}, 'Needs ???'))
-  if (!r.need) return ''
+  if (!r.need) return came && el('div', { className: 'need' }, came)
   const by = r.total - r.need
   const most = Math.max((r.sides || 20) + Math.max(r.modifier, 0), r.need, r.total)
-  const verdict = by === 0 ? 'Only just!' : by > 0 ? `Made it by ${by}` : `Missed by ${-by}`
-  return el('div', { className: 'need ' + (by < 0 ? 'missed' : 'made'), css: { '--need': r.need / most, '--total': Math.max(r.total, 0) / most } },
-    el('p', {}, `Needs ${r.need}`, el('b', {}, verdict)), el('div', { className: 'scale' }), r.came ? el('p', { className: 'came' }, r.came) : '')
+  return el('div', { className: 'need ' + (r.made ? 'made' : 'missed'), css: { '--need': r.need / most, '--total': Math.max(r.total, 0) / most } },
+    el('p', {}, `Needs ${r.need}`, el('b', {}, verdict(r, by))), el('div', { className: 'scale' }), came)
+}
+
+// verdict is how close it was. An attack with a 20 on the die hits whatever it
+// needed, and one with a 1 never does.
+function verdict({ made, attack }, by) {
+  if (by === 0 && made) return attack ? 'Only just hits' : 'Only just!'
+  if (!made !== by < 0) return made ? 'Hits anyway' : 'Misses anyway'
+  if (attack) return made ? `Hits by ${by}` : `Misses by ${-by}`
+  return made ? `Made it by ${by}` : `Missed by ${-by}`
 }
 
 export function dice(l) {

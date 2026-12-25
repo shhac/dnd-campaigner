@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 	"sync"
 	"time"
 
@@ -135,13 +136,15 @@ type Table struct {
 	// work is whatever goes on in the background, which is over before the table is.
 	work sync.WaitGroup
 
-	// mu guards turn, played, asides and unseen: tool calls arrive on another goroutine while the
+	// mu guards turn, played, asides, unseen and guards: tool calls arrive on another goroutine while the
 	// table waits for the model to finish, and people come and go as they like.
 	mu     sync.Mutex
 	turn   *turn
 	played played
 	asides asides
 	unseen map[string]stealth
+	guards map[string]guard
+	harmed []string // whom the last attack harmed, if it did
 }
 
 // New prepares a table.
@@ -161,7 +164,7 @@ func New(c Config) *Table {
 	if c.Log != nil { // there is none when seats are only being checked
 		c.Campaign = c.Campaign.Grown(game.Replay(c.Log.Events()))
 	}
-	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, edged: map[string]bool{}, silent: map[string]int{}, questions: map[string]handOverTurn{}, spokenTo: map[string]string{}, unseen: map[string]stealth{}, portraits: portraits{looks: map[string]art.Looks{}}, backdrops: backdrops{asked: map[string]bool{}}, plates: plates{asked: map[int]bool{}}, studio: newStudio(), tallying: tallying{done: make(chan func() error, 1)}, prompted: map[string]prompted{}, beside: map[string][]string{}, played: newPlayed()}
+	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, edged: map[string]bool{}, silent: map[string]int{}, questions: map[string]handOverTurn{}, spokenTo: map[string]string{}, unseen: map[string]stealth{}, guards: map[string]guard{}, portraits: portraits{looks: map[string]art.Looks{}}, backdrops: backdrops{asked: map[string]bool{}}, plates: plates{asked: map[int]bool{}}, studio: newStudio(), tallying: tallying{done: make(chan func() error, 1)}, prompted: map[string]prompted{}, beside: map[string][]string{}, played: newPlayed()}
 }
 
 // Play runs the session until it ends or ctx is cancelled. A cancelled session
@@ -263,9 +266,13 @@ func (t *Table) arrival() error {
 // gmTurn gives the GM a turn and returns who goes next.
 func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
 	last := t.rounds >= maxRounds+maxExtra || (t.rounds >= maxRounds && !t.wanted())
-	briefing := t.gmBriefing(last)
+	before, err := t.brace(ctx) // one was coming when the game was stopped
+	if err != nil {
+		return nil, err
+	}
+	briefing := strings.TrimSpace(before + "\n\n" + t.gmBriefing(last))
 	clear(t.questions)
-	done, err := t.next(ctx, &turn{who: game.GM}, briefing, gmReminder)
+	done, err := t.exchange(ctx, briefing)
 	if err != nil {
 		return nil, err
 	}
@@ -286,7 +293,7 @@ func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
 func (t *Table) closeScene(ctx context.Context) error {
 	defer t.sceneOver()
 	if t.state().Beats+1 >= t.Settings.Beats {
-		if _, err := t.next(ctx, &turn{who: game.GM}, lastWord, ""); err != nil {
+		if _, err := t.next(ctx, &turn{who: game.GM, parting: true}, lastWord, ""); err != nil {
 			return err
 		}
 	}

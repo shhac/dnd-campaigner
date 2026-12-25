@@ -77,7 +77,7 @@ Age 29. She looks twenty-six or so, and she's beautiful, which she knows, and en
 - **Running hot**: Each spell of 1st level or higher leaves her hotter by the spell's level. At 2 it can be felt, at 4 it can be seen, and at 6 each further spell slot needs a CON save (DC 10 + her heat) or costs her a level of exhaustion. Cantrips are free, up to three in a scene. The fourth adds 1, and so does each one after it. A short rest takes off 2, a long rest all of it. Ten minutes with her hands on cold water or iron takes off 2
 - **The draw**: Warm things near her go cold when she casts. On stage the footlights dip, and people think it's an effect
 - **Bardic Inspiration**: d6, 3 per long rest
-- **Cutting Words**: As a reaction, when somebody she can see within 60 ft, who can hear her, makes an attack roll, an ability check or a damage roll, spend an Inspiration die and take the number off it. It doesn't work on saving throws, or on anyone who can't be charmed
+- **Cutting Words**: As a reaction, when somebody she can see within 60 ft, who can hear her, makes an attack roll, an ability check or a damage roll, spend a Bardic Inspiration die and take the number off it. It doesn't work on saving throws, or on anyone who can't be charmed
 - **Song of Rest**: If she sings during a short rest, each friend who hears it and spends Hit Dice to heal regains an extra d6 HP
 - **Jack of All Trades**: +1 on checks she isn't proficient in (counted in her initiative)
 

@@ -129,7 +129,10 @@ func (v *view) deed(e game.Event, line *Line) {
 		line.Text = v.spans(game.Unquoted(e.Text))
 		line.Quiet, line.Sung, line.Loud = len(e.To) > 0, e.Sung, e.Loud
 	case game.Roll:
-		line.Roll = &Roll{What: e.RolledFor(), Dice: e.Roll.Dice, Kept: e.Roll.Kept, Modifier: e.Roll.Modifier, Total: e.Roll.Total, Sides: e.Roll.Sides(), Need: e.Need, Untold: e.Untold, Came: e.Outcome, Helped: e.Helped, Asked: v.asked(e)}
+		line.Roll = &Roll{What: e.RolledFor(), Dice: e.Roll.Dice, Kept: e.Roll.Kept, Modifier: e.Roll.Modifier, Total: e.Roll.Total, Sides: e.Roll.Sides(), Need: e.Need, Untold: e.Untold, Came: e.Outcome, Made: e.Made(), Attack: e.Attack, Helped: e.Helped, Asked: v.asked(e)}
+		if len(e.Who) > 0 && !v.Counts(e.Who[0]) { // how hard somebody is to hit is theirs to know
+			line.Roll.Need = 0
+		}
 		if mode := e.Roll.Mode(); mode != dice.Normal {
 			line.Roll.Mode = string(mode)
 		}

@@ -42,6 +42,7 @@ func (t *Table) begins(id string) {
 	u := t.lately(id)
 	u.turns++
 	t.unseen[id] = u
+	delete(t.guards, id)
 }
 
 // lately is what somebody has done unseen since things last changed for them. The

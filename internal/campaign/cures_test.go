@@ -8,7 +8,7 @@ import (
 
 func sheetOf(t *testing.T, features, counts, spells string) Character {
 	t.Helper()
-	text := "# Somebody\n\n## Basic Information\n| **Level** | 3 |\n\n## Ability Scores\n| +0 | +1 | +2 | +0 | +3 | -1 |\n\n## Combat Stats\n| **Hit Points** | 9/9 |\n| **Hit Dice** | 3d8 |\nSTR +0, DEX +1, CON +2, INT +0, WIS +3, CHA -1\n\n## Features & Traits\n" + features + "\n\n## Spellcasting\n" + spells + "\n\n## What Runs Out\n| What | How many | Comes back after a |\n|---|---|---|\n" + counts + "\n"
+	text := "# Somebody\n\n## Basic Information\n| **Level** | 3 |\n\n## Ability Scores\n| +0 | +1 | +2 | +0 | +3 | -1 |\n\n## Combat Stats\n| **Hit Points** | 9/9 |\n| **Armor Class** | 11 |\n| **Hit Dice** | 3d8 |\nSTR +0, DEX +1, CON +2, INT +0, WIS +3, CHA -1\n\n## Features & Traits\n" + features + "\n\n## Spellcasting\n" + spells + "\n\n## What Runs Out\n| What | How many | Comes back after a |\n|---|---|---|\n" + counts + "\n"
 	s, err := ParseSheet(text)
 	if err != nil {
 		t.Fatal(err)

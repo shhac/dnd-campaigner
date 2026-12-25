@@ -292,7 +292,7 @@ func (s *Screen) roll(e game.Event) {
 	}
 	what := e.RolledFor()
 	text := fmt.Sprintf("⚄ %s: %s rolled %v, total ", what, e.Roll.Expr, e.Roll.Dice)
-	s.block(s.route(e, ""), "", s.paint(dim, text)+s.paint(bold, fmt.Sprint(e.Roll.Total))+s.paint(dim, needed(e))+came(e))
+	s.block(s.route(e, ""), "", s.paint(dim, text)+s.paint(bold, fmt.Sprint(e.Roll.Total))+s.paint(dim, s.needed(e))+came(e))
 }
 
 // came is what came of a roll, on a line of its own.
@@ -303,8 +303,10 @@ func came(e game.Event) string {
 	return "\n" + e.Outcome
 }
 
-func needed(e game.Event) string {
+func (s *Screen) needed(e game.Event) string {
 	switch {
+	case len(e.Who) > 0 && !s.Counts(e.Who[0]): // how hard somebody is to hit is theirs to know
+		return ""
 	case e.Untold:
 		return ", needing ???"
 	case e.Need > 0:

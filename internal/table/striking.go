@@ -1,0 +1,264 @@
+package table
+
+import (
+	"context"
+	"fmt"
+	"strconv"
+	"strings"
+
+	"github.com/shhac/dnd-campaigner/internal/dice"
+	"github.com/shhac/dnd-campaigner/internal/game"
+	"github.com/shhac/dnd-campaigner/internal/seat"
+)
+
+// This file has attacks on the party. The table rolls one, and if it's about to
+// land asks whoever could do something about it, before it takes any hit points.
+// They're asked after the GM's turn has ended, because its time is limited and a
+// person's isn't. Then the GM goes on.
+
+const (
+	// maxWaits is how many of the GM's attacks in a row can wait for an answer,
+	// before somebody has a turn of their own.
+	maxWaits  = 2
+	maxStrike = 60
+
+	coming = seat.Refusal("An attack is about to land, and somebody could do something about it. End your turn here. You'll have another as soon as it's settled.")
+)
+
+type strikeArgs struct {
+	Who    string    `json:"who"`
+	By     string    `json:"by"`
+	Hit    int       `json:"to_hit"`
+	Damage string    `json:"damage"`
+	Mode   dice.Mode `json:"mode"`
+	Armour int       `json:"armour"`
+	Halved bool      `json:"halved"`
+	Unseen bool      `json:"unseen"`
+	To     []string  `json:"to"`
+}
+
+func (t *Table) strikeTool() seat.Tool {
+	return seat.NewTool("strike", "Have somebody or something attack a party member. The table rolls it against their armour class and, if it lands, takes the hit points. If anyone can do something about it first, the table asks them. Use it once for each attack, before narrating it, because you don't know how it goes.",
+		seat.Object(
+			seat.Text("who", "The party member who is attacked."),
+			seat.Text("by", "What attacks them: somebody you've brought in, by name, or a few words that those who see it would use, such as \"the dog's teeth\"."),
+			seat.Number("to_hit", "Its bonus to hit, such as 4. Untrained is 2, a soldier 3 or 4, something fearsome 5 to 7."),
+			seat.Text("damage", "What it does if it lands: dice such as 1d6+2, or a number."),
+			seat.Maybe(seat.OneOf("mode", "Leave out for a normal roll.", string(dice.Normal), string(dice.Advantage), string(dice.Disadvantage))),
+			seat.Maybe(seat.Number("armour", "Their armour class, only if it isn't what their sheet says first: with their coat off, or a spell on them.")),
+			seat.Maybe(seat.Flag("halved", "true if they take only half of this kind of harm just now.")),
+			seat.Maybe(seat.Flag("unseen", "true if they can't see what attacks them.")),
+			seat.List("to", "Who else can tell: names, or \"everyone\". Whoever is attacked always knows. If nobody else could, name only them.")),
+		vetted(t, t.struckBy, gmTool(t, t.strike)))
+}
+
+// struckBy is what an attack tells the party, before it's made.
+func (t *Table) struckBy(a strikeArgs) []passage {
+	known, err := t.audience(a.To)
+	if err != nil || a.Unseen {
+		return nil
+	}
+	return []passage{{text: a.By, to: known}}
+}
+
+func (t *Table) strike(now *turn, a strikeArgs) (string, error) {
+	blow, err := t.swing(now, a)
+	if err != nil {
+		return "", err
+	}
+	who := t.name(blow.Who[0])
+	if now.parting || t.state().Past == game.Telling || len(t.waitingOn(blow)) == 0 {
+		now.struck = with(blow.Who[0], now.struck)
+		return t.lands(blow)
+	}
+	if now.waits >= maxWaits {
+		return "", seat.Refuse("That's a lot of attacks in a row, and somebody could still do something about this one. Narrate what has happened, then hand over, so that they have a turn before the next.")
+	}
+	return t.record(blow.Event, "It's about to land on "+who+", and somebody could do something about it. End your turn here. You'll have another as soon as it's settled.")
+}
+
+// swing rolls an attack, or says why it can't be made.
+func (t *Table) swing(now *turn, a strikeArgs) (game.Blow, error) {
+	c, err := t.member(a.Who)
+	if err != nil {
+		return game.Blow{}, err
+	}
+	a.By = strings.TrimSuffix(strings.TrimSpace(a.By), ".")
+	if err := needs(a.By); err != nil {
+		return game.Blow{}, err
+	}
+	known, err := t.audience(a.To)
+	if err != nil {
+		return game.Blow{}, err
+	}
+	known = adding(c.ID, known)
+	switch {
+	case len([]rune(a.By)) > maxStrike:
+		return game.Blow{}, seat.Refuse("Say what attacks them in a few words.")
+	case a.Hit < -5 || a.Hit > 20:
+		return game.Blow{}, seat.Refuse("A bonus to hit runs from -5 to 20.")
+	case a.Armour != 0 && (a.Armour < 5 || a.Armour > 30):
+		return game.Blow{}, seat.Refuse("An armour class runs from 5 to 30. Leave armour out if it's what their sheet says.")
+	}
+	if err := harmful(a.Damage); err != nil {
+		return game.Blow{}, err
+	}
+	if err := t.tooSoon(now, c.ID); err != nil {
+		return game.Blow{}, err
+	}
+	if err := t.oriented(c.ID); err != nil {
+		return game.Blow{}, err
+	}
+	if t.unopened() {
+		return game.Blow{}, seat.Refuse("This scene hasn't opened yet. Use narrate first, so that whoever is watching knows where this is and what's going on.")
+	}
+	attacker, by, err := t.attacker(a, known)
+	if err != nil {
+		return game.Blow{}, err
+	}
+	armour := c.Sheet.Armour
+	if a.Armour != 0 {
+		armour = a.Armour
+	}
+	rolled := t.Roll.D20(a.Hit, a.Mode)
+	return game.Blow{Event: game.Event{Kind: game.Struck, Actor: attacker, Who: []string{c.ID}, Text: by, Roll: &rolled, Need: armour + t.guards[c.ID].raised, Attack: true,
+		Strike: &game.Strike{Damage: a.Damage, Halved: a.Halved, Unseen: a.Unseen, To: known}, SeenBy: []string{game.GM}}}, nil
+}
+
+// harmful refuses an amount that can't be rolled, before anything has been.
+func harmful(text string) error {
+	if n, err := strconv.Atoi(strings.TrimSpace(text)); err == nil {
+		return atLeastOne(n)
+	}
+	if err := dice.Check(text); err != nil {
+		return seat.Refuse("%v", err)
+	}
+	return nil
+}
+
+// attacker is who an attack comes from, and what those who see it would call that.
+// Somebody the GM has brought in goes by whatever each of them knows.
+func (t *Table) attacker(a strikeArgs, known []string) (id, by string, err error) {
+	if a.Unseen {
+		return game.GM, "something you can't see", nil
+	}
+	if id, ok := t.inCast(a.By); ok {
+		return id, "", nil
+	}
+	for id, role := range t.state().Cast {
+		if t.lost(id, a.By, known) {
+			return "", "", seat.Refuse("Not everyone who sees this knows that name. Put %q in by.", role.Called)
+		}
+	}
+	return game.GM, a.By, nil
+}
+
+// exchange is the GM's turn, and whatever the party does about its attacks. The GM
+// goes on after each that had to wait.
+func (t *Table) exchange(ctx context.Context, briefing string) (*turn, error) {
+	for waits := 0; ; waits++ {
+		now := &turn{who: game.GM, waits: waits}
+		if waits > 0 {
+			now.struck = t.harmed
+		}
+		done, err := t.next(ctx, now, briefing, gmReminder)
+		if err != nil || t.state().Blow == nil {
+			return done, err
+		}
+		how, err := t.brace(ctx)
+		if err != nil {
+			return done, err
+		}
+		briefing = "[The table] " + how + "\n\nGo on with your turn. Narrate how that went, then hand over."
+	}
+}
+
+// brace asks whoever could do something about an attack that is about to land, one
+// at a time, and then settles it. It returns what the GM is told of that.
+func (t *Table) brace(ctx context.Context) (string, error) {
+	for {
+		blow := t.state().Blow
+		if blow == nil {
+			return "", nil
+		}
+		t.mu.Lock()
+		waiting := t.waitingOn(*blow)
+		t.mu.Unlock()
+		if len(waiting) == 0 {
+			t.mu.Lock()
+			defer t.mu.Unlock()
+			return t.lands(*blow)
+		}
+		if err := t.braces(ctx, *blow, waiting[0]); err != nil {
+			return "", err
+		}
+	}
+}
+
+// lands settles an attack, now that everyone has had their chance, and takes
+// whatever harm it does. The caller holds mu.
+func (t *Table) lands(b game.Blow) (string, error) {
+	after, less := b.Comes()
+	c, _ := t.Campaign.Character(b.Who[0])
+	hits := after.Made()
+	damage := b.Strike.Damage
+	natural, _ := after.Roll.Natural()
+	if natural == 20 {
+		damage = dice.Twice(damage)
+	}
+	lost, rolled, err := t.amount(damage)
+	if err != nil {
+		return "", err
+	}
+	lost = max(0, lost-less)
+	if b.Strike.Halved {
+		lost /= 2
+	}
+	outcome := "It catches " + c.Name + "."
+	switch {
+	case !hits && b.Made():
+		outcome = "It would have caught " + c.Name + ", and doesn't."
+	case !hits:
+		outcome = "It misses " + c.Name + "."
+	case lost == 0:
+		outcome = "It catches " + c.Name + ", and does no harm."
+	case natural == 20:
+		outcome = "It catches " + c.Name + " as badly as it could."
+	}
+	thrown := t.voiced(game.Event{Kind: game.Roll, Actor: b.Actor, Who: b.Who, Text: game.RollText(t.aimedAt(b), *after.Roll), Roll: after.Roll, Need: after.Need, Attack: true, Outcome: outcome, Helped: t.hindrance(b), Settle: b.Seq, SeenBy: b.Strike.To})
+	if _, err := t.write(thrown); err != nil {
+		return "", err
+	}
+	told := fmt.Sprintf("%s (%d, needing %d.)", outcome, after.Roll.Total, after.Need)
+	t.harmed = nil
+	if !hits || lost == 0 {
+		return told + " Narrate it, without the numbers.", nil
+	}
+	t.harmed = []string{c.ID}
+	from := b.Text
+	if b.Actor != game.GM {
+		from = t.name(b.Actor)
+	}
+	how, err := t.harm(c, b.Strike.To, from, lost, rolled)
+	return told + " " + how, err
+}
+
+// aimedAt is what an attack's roll was for. Whoever makes it is beside it, if
+// they're somebody.
+func (t *Table) aimedAt(b game.Blow) string {
+	if b.Actor != game.GM {
+		return "Attack on " + t.name(b.Who[0])
+	}
+	return capital(b.Text) + ", at " + t.name(b.Who[0])
+}
+
+// hindrance is what came off an attack, and thanks to whom, but not what they did.
+func (t *Table) hindrance(b game.Blow) string {
+	var all []string
+	for _, a := range b.Answers {
+		if a.Effect == game.Lower {
+			all = append(all, fmt.Sprintf("%d less, thanks to %s", a.Roll.Total, t.name(a.Actor)))
+		}
+	}
+	return strings.Join(all, ", ")
+}

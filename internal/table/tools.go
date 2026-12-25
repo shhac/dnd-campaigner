@@ -9,6 +9,7 @@ import (
 
 const (
 	notYourTurn = seat.Refusal("It isn't your turn any more. Stop here.")
+	noTime      = seat.Refusal("There's no time for that. Use react, or pass and let it land.")
 	sessionOver = seat.Refusal("The session is over. Only your private record is still open.")
 )
 
@@ -18,6 +19,7 @@ type use int
 const (
 	playing   use = iota // moves the game on: closed once the session is over
 	wondering            // tells only the one who asked, and never counts as a turn
+	answering            // like playing, and also open to somebody who is about to be hit
 	recording            // a private record, which is what the last turn is for
 )
 
@@ -31,8 +33,11 @@ func during[T any](t *Table, who string, kind use, do func(*turn, T) (string, er
 		if now == nil || now.who != who || now.over || now.failure != nil {
 			return "", notYourTurn
 		}
-		if now.closing && kind == playing {
+		if now.closing && (kind == playing || kind == answering) {
 			return "", sessionOver
+		}
+		if now.bracing && kind == playing {
+			return "", noTime
 		}
 		answer, err := do(now, arguments)
 		if err != nil && !seat.Refused(err) {
@@ -41,7 +46,7 @@ func during[T any](t *Table, who string, kind use, do func(*turn, T) (string, er
 		if err != nil {
 			return "", err
 		}
-		if kind == playing || (now.closing && kind == recording) {
+		if kind == playing || kind == answering || (now.closing && kind == recording) {
 			now.acted = true
 		}
 		return answer, nil

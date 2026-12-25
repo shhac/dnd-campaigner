@@ -110,6 +110,9 @@ const (
 	Ate        Kind = "ate"        // the GM had some people eat or drink, or the table began to count it
 	Noted      Kind = "noted"      // what somebody makes of somebody else, in a note of their own
 	Counted    Kind = "counted"    // somebody did something worth counting, for those who saw it, or a scene has been gone through
+	Struck     Kind = "struck"     // an attack on one of the party is about to land, which only the GM is told
+	Braced     Kind = "braced"     // what the actor could do about it, for them alone
+	Reacted    Kind = "reacted"    // what they did about it, by its name on their sheet, or that they let it come
 	Tick       Kind = "tick"       // one of the actor's turns has gone, for conditions that are counted
 )
 
@@ -135,6 +138,10 @@ type Event struct {
 	Need      int          `json:"need,omitempty"`    // what a roll had to reach, if whoever sees it may know
 	Untold    bool         `json:"untold,omitempty"`  // it had to reach something, but knowing what would give something away
 	Had       string       `json:"had,omitempty"`     // for an action, or people who ate: what they ate or drank
+	Attack    bool         `json:"attack,omitempty"`  // for a roll: it's an attack, on Who if that's one of the party
+	Strike    *Strike      `json:"strike,omitempty"`  // and what it does if it lands
+	Effect    Effect       `json:"effect,omitempty"`  // for a reaction: what it does to the attack. Need is how much more that has to reach, and Roll the new roll or what comes off
+	Options   []Option     `json:"options,omitempty"` // for an attack somebody could answer: how
 	Skill     string       `json:"skill,omitempty"`   // for an attempt, or whoever it was tried on: what it is tried with
 	Who       []string     `json:"who,omitempty"`     // for a move, an arrival, an entrance, an exit, a change of clothes, a rest, a session or a prologue
 	Here      string       `json:"here,omitempty"`    // for an introduction: why they're here
@@ -143,7 +150,7 @@ type Event struct {
 	Earshot   []string     `json:"earshot,omitempty"` // and where a shout from there is heard
 	Sort      string       `json:"sort,omitempty"`    // and what sort of place it is, naming nobody
 	Name      string       `json:"name,omitempty"`    // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
-	Settle    int          `json:"settle,omitempty"`  // for a ruling: the attempt it answers. For a promise: where it was said. For what came of one: the promise. For something counted: where it happened
+	Settle    int          `json:"settle,omitempty"`  // for a ruling: the attempt it answers. For a promise: where it was said. For what came of one: the promise. For something counted: where it happened. For a reaction, or an attack's roll: the attack
 	Changes   []Change     `json:"changes,omitempty"`
 	Growth    *Growth      `json:"growth,omitempty"`
 	Choices   []Way        `json:"choices,omitempty"`

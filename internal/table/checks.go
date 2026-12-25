@@ -243,7 +243,10 @@ func cameOf(e game.Event) string {
 	if e.Outcome == "" {
 		return ""
 	}
-	if e.Roll.Total >= e.Need {
+	if e.Attack {
+		return " [" + ended(e.Outcome) + "]"
+	}
+	if e.Made() {
 		return " [It works: " + ended(e.Outcome) + "]"
 	}
 	return " [It fails: " + ended(e.Outcome) + "]"

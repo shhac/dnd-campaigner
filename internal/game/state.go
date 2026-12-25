@@ -74,6 +74,8 @@ type State struct {
 	lastMilestone int
 	// Pending are attempts the GM hasn't settled, oldest first.
 	Pending []Event
+	// Blow is an attack that is about to land, if one is.
+	Blow *Blow
 }
 
 // Past is whether a game has had its campaign's prologue.
@@ -135,7 +137,7 @@ func (s *State) Apply(e Event) {
 	switch e.Kind {
 	case Session:
 		s.Open = !e.Closed
-		s.Pending = nil
+		s.Pending, s.Blow = nil, nil
 		if e.Closed {
 			s.Closed++
 			return
@@ -243,6 +245,8 @@ func (s *State) Apply(e Event) {
 	case Kept:
 		s.Secrets[e.Actor] = With(s.Secrets[e.Actor], *e.Secret)
 		s.learn(e.Actor, []string{e.Secret.Name}, e.Who)
+	case Struck, Braced, Reacted, Roll:
+		s.blow(e)
 	case Attempt:
 		s.Pending = append(s.Pending, e)
 	case Ruling:

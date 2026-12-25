@@ -47,7 +47,7 @@ type (
 func (t *Table) healthTools() []seat.Tool {
 	to := seat.List("to", "Who else can tell: names, or \"everyone\". Whoever it happens to always knows. If nobody else could, name only them.")
 	return []seat.Tool{
-		seat.NewTool("hurt", "Take hit points from a party member. The table rolls, counts, and says when they go down, so don't keep count yourself. Then narrate it.",
+		seat.NewTool("hurt", "Take hit points from a party member for anything but an attack, such as a fall, a fire or a spell they had to save against. For an attack use strike. The table rolls, counts, and says when they go down, so don't keep count yourself. Then narrate it.",
 			seat.Object(seat.Text("who", "The party member."), seat.Text("dice", "How much: dice such as 1d6+2, or a number."), seat.Text("from", "What hurts them, in a few words they'd use themselves, such as \"the fall\"."), to),
 			gmTool(t, t.hurt)),
 		seat.NewTool("heal", "Give a party member hit points back, for good care, a potion or somebody outside the party's spell. It brings round someone who is down. When a party member heals with something on their own sheet, the table has done it already, and you'll have been told.",
@@ -89,15 +89,24 @@ func atLeastOne(n int) error {
 	return nil
 }
 
-func (t *Table) hurt(_ *turn, a hurtArgs) (string, error) {
+func (t *Table) hurt(now *turn, a hurtArgs) (string, error) {
 	c, known, err := t.patient(a)
 	if err != nil {
 		return "", err
+	}
+	if slices.Contains(now.struck, c.ID) {
+		now.struck = except(now.struck, []string{c.ID})
+		return "", seat.Refuse("The table has already taken what that attack did from %s. If this is something else, or more on top, send it again.", c.Name)
 	}
 	lost, rolled, err := t.amount(a.Dice)
 	if err != nil {
 		return "", err
 	}
+	return t.harm(c, known, a.From, lost, rolled)
+}
+
+// harm takes hit points from one of the party.
+func (t *Table) harm(c campaign.Character, known []string, from string, lost int, rolled *dice.Result) (string, error) {
 	s := t.state()
 	before := c.Points(s)
 	if s.Past == game.Telling {
@@ -108,7 +117,7 @@ func (t *Table) hurt(_ *turn, a hurtArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	if _, err := t.write(game.Event{Kind: game.Hurt, Actor: c.ID, Text: a.From, Roll: rolled, Points: &after, SeenBy: known}); err != nil {
+	if _, err := t.write(game.Event{Kind: game.Hurt, Actor: c.ID, Text: from, Roll: rolled, Points: &after, SeenBy: known}); err != nil {
 		return "", err
 	}
 	switch {

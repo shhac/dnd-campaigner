@@ -64,6 +64,7 @@
   #dice .what.wordy{font-size:17px}
   #dice .thrown{font-size:30px;gap:4px 7px}
   #dice .need{font-size:16px;margin-left:-14%}
+  #dice.faceless .need{margin-left:-9%}
   #dice .out:has(.scale) .total{font-size:min(calc(var(--band)*.3),24vw)}
   #dice .out:has(.scale){row-gap:8px}
   /* room for what came of it, above the name at the bottom */

@@ -27,6 +27,10 @@ type Sheet struct {
 	// Counts is what they use up, what builds up in them, and their hit dice.
 	Counts []Counted
 	Cures  []Cure
+	// Reactions are what they can do just as an attack lands, and Armour is what
+	// one has to reach.
+	Reactions []Reaction
+	Armour    int
 
 	unscored []string // skills listed without a bonus
 	problems []string // what else the table couldn't make sense of
@@ -202,6 +206,7 @@ var (
 	savePattern   = regexp.MustCompile(`\b(STR|DEX|CON|INT|WIS|CHA) ([+-]\d+)`)
 	skillPattern  = regexp.MustCompile(`^- ([^(+-][^(+]*?)\s*(?:\([A-Z]{3}\))?\s*([+-]\d+)`)
 	attackPattern = regexp.MustCompile(`^\| ([^|*]+?) \| ([+-]\d+) \|`)
+	armourPattern = regexp.MustCompile(`\*\*Armor Class\*\* \| (\d+)`)
 	pointsPattern = regexp.MustCompile(`\*\*Hit Points\*\* \| (\d+)/(\d+)`)
 	cellPattern   = regexp.MustCompile(`^(\d+)(?:-(\d+))?:\s*(.+)$`)
 )
@@ -235,6 +240,9 @@ func ParseSheet(text string) (Sheet, error) {
 	if s.HitPoints < 1 || s.Left > s.HitPoints {
 		return s, errors.New("the Combat Stats need Hit Points, written like 11/11")
 	}
+	if m := armourPattern.FindStringSubmatch(combat); m != nil {
+		s.Armour, _ = strconv.Atoi(m[1])
+	}
 	s.Attacks = parseAttacks(combat)
 	s.Skills, s.unscored = parseSkills(section(text, "Skills"))
 	var err error
@@ -245,6 +253,14 @@ func ParseSheet(text string) (Sheet, error) {
 	s.Cures = cures
 	for _, name := range unclear {
 		s.problems = append(s.problems, fmt.Sprintf("says that %s gives hit points back, but not in a way the table can do for them. Write how many like \"restores 1d6+2 hit points\"", name))
+	}
+	reactions, unclear := parseReactions(text, s)
+	s.Reactions = reactions
+	for _, name := range unclear {
+		s.problems = append(s.problems, fmt.Sprintf("has %s as a reaction, but the table can't tell which die it takes off an attack. Name what it spends just as it is in %s, and give that a die, such as \"d6\", in its own feature", name, runsOut))
+	}
+	if s.Armour < 1 {
+		s.problems = append(s.problems, "has no Armor Class in the Combat Stats, written like 14, so the table can't tell whether an attack lands")
 	}
 	if strings.Contains(text, "\n### Spell Slots") {
 		s.problems = append(s.problems, "has a table of Spell Slots, which nothing counts. List them in "+runsOut+", such as \"1st-level spell slots\"")

@@ -41,11 +41,13 @@ type live struct {
 	// Level goes up with whoever this page looks through, and their own pages with it.
 	Level int `json:"level,omitempty"`
 	// Played are the characters that people are playing, and Yours is what the
-	// one this page looks through has to do now: a turn, their journal, or
-	// choosing how they've grown, from what's in Offer.
+	// one this page looks through has to do now: a turn, their journal, something
+	// about the attack in Threat, or choosing how they've grown, from what's in
+	// Offer.
 	Played []string `json:"played,omitempty"`
 	Yours  string   `json:"yours,omitempty"`
 	Offer  *Offer   `json:"offer,omitempty"`
+	Threat *Threat  `json:"threat,omitempty"`
 	// Nudged is what characters are still to be told. The words are left out for
 	// a page that has no business reading them.
 	Nudged map[string]string `json:"nudged,omitempty"`

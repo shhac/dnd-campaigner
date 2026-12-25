@@ -52,3 +52,38 @@ func TestFairCoversTheDie(t *testing.T) {
 		t.Errorf("saw %d faces", len(seen))
 	}
 }
+
+func TestAnAttackThatIsHindered(t *testing.T) {
+	next := func(all ...int) Roller {
+		return func(int) int { n := all[0]; all = all[1:]; return n }
+	}
+	for why, c := range map[string]struct {
+		mode  Mode
+		dice  []int
+		total int
+		after Mode
+	}{
+		"a second one is thrown, and it's worse":   {Normal, []int{15, 4}, 7, Disadvantage},
+		"a second one is thrown, and it's better":  {Normal, []int{4, 15}, 7, Disadvantage},
+		"an advantage is lost, and with it a 19":   {Advantage, []int{3, 19}, 6, Normal},
+		"an advantage is lost, and it was no help": {Advantage, []int{19, 3}, 22, Normal},
+	} {
+		r := next(c.dice...)
+		got := r.Hinder(r.D20(3, c.mode))
+		if got.Total != c.total || got.Mode() != c.after || got.Modifier != 3 {
+			t.Errorf("%s: %+v", why, got)
+		}
+	}
+	less := next(12).D20(3, Normal).Plus(-5)
+	if less.Total != 10 || less.Expr != "1d20-2" {
+		t.Errorf("five less: %+v", less)
+	}
+	for text, want := range map[string]string{"1d6+2": "2d6+2", "d8": "2d8", "4d6kh3": "8d6kh6", "4": "4"} {
+		if got := Twice(text); got != want {
+			t.Errorf("%s twice is %s, want %s", text, got, want)
+		}
+	}
+	if Most("1d10+2") != 12 || Most("4d6kh3") != 18 {
+		t.Error("the most a roll can come to")
+	}
+}

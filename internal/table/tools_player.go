@@ -97,6 +97,7 @@ func (t *Table) playerTools(id string) []seat.Tool {
 		t.keepTool(id),
 		t.journalTool(id),
 		t.growTool(id),
+		t.reactTool(id),
 		t.passTool(id),
 	)
 }
@@ -134,7 +135,7 @@ func (t *Table) actTool(id, about string, more ...seat.Field) seat.Tool {
 
 func (t *Table) passTool(id string) seat.Tool {
 	return seat.NewTool("pass", "Let the moment go by.", seat.Object(),
-		during(t, id, playing, func(*turn, noArgs) (string, error) { return "End your turn here.", nil }))
+		during(t, id, answering, func(*turn, noArgs) (string, error) { return "End your turn here.", nil }))
 }
 
 func needs(text string) error {

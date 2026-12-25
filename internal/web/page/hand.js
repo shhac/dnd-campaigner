@@ -55,6 +55,10 @@ const ways = {
     title: p => `${p.name} reaches level ${now.live.offer.all.level}`, tool: 'grow', send: () => 'Become this', done: 'You pick',
     details: growing, args: () => ({ way: draft.grow }),
   },
+  struck: {
+    title: p => `Quick, ${p.name}!`, tool: 'react', asks: p => `How ${p.name} does it, if you want to say`, may: true, icon: 'done', send: () => 'Do it', done: 'Let it land', leave: 'close',
+    details: threat, args: how => ({ with: draft.react, how: how || undefined }),
+  },
   nudge: {
     title: p => (leaning(nudged) ? `Change ${p.name}’s nudge` : `Nudge ${p.name}`), asks: p => `What should ${p.name} lean towards? They’ll do it in their own way.`,
     send: () => (leaning(nudged) ? 'Change it' : 'Nudge'), icon: 'nudge',
@@ -69,7 +73,7 @@ const keys = matchMedia('(pointer:fine)')
 const moods = ['amused', 'angry', 'worried', 'sad', 'surprised', 'determined', 'hurt']
 
 // What has been written stays until it's sent, whatever happens on the page.
-const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', given: null, outfit: '', spend: false, using: {}, heal: '', whom: '', learnt: '', grow: '' })
+const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', given: null, outfit: '', spend: false, using: {}, heal: '', whom: '', learnt: '', grow: '', react: '' })
 let draft = fresh()
 let nudged = '' // whoever is being nudged, if anybody is
 let amending = false // whether they had yet to hear another when it was opened
@@ -107,7 +111,7 @@ export function hand() {
   box.style.setProperty('--c', colour)
   $('#turn').style.setProperty('--c', colour)
   if (amending && !leaning(nudged)) [amending, heard] = [false, true]
-  const wanted = [asking, pondering, answers.length, nudged, nudged && leaning(nudged), now.live.yours, way(), folded, wearing(), how(), ...have().map(c => c.now), me()?.numbers?.money, ...(me()?.numbers?.things || []).map(t => t.name), ...ways_out(), ...world().stage.people].join(' ')
+  const wanted = [now.live.threat?.text, asking, pondering, answers.length, nudged, nudged && leaning(nudged), now.live.yours, way(), folded, wearing(), how(), ...have().map(c => c.now), me()?.numbers?.money, ...(me()?.numbers?.things || []).map(t => t.name), ...ways_out(), ...world().stage.people].join(' ')
   if (wanted === drawn) return
   const first = !drawn
   drawn = wanted
@@ -139,7 +143,7 @@ function stand() {
 }
 
 function build() {
-  const p = whose(), chosen = way(), { title, asks, send, icon: picture = 'send', done = 'I’m done', tab, details } = ways[chosen]
+  const p = whose(), chosen = way(), { title, asks, send, icon: picture = 'send', done = 'I’m done', leave = 'done', tab, details } = ways[chosen]
   const typing = box.querySelector('textarea:focus'), at = typing && [typing.selectionStart, typing.selectionEnd]
   box.replaceChildren(
     el('header', {}, el('h2', {}, title ? title(p) : `Your turn, ${p.name}`), tab ? el('span', { className: 'am' }, how()) : '', nudged || asking ? button('drop', 'close', 'Close') : button('fold', 'fold', 'Put this away for now')),
@@ -147,7 +151,7 @@ function build() {
     asks ? el('textarea', { rows: 2, placeholder: asks(p), maxLength: 2000, value: written.get(purpose()) ?? now.live.nudged?.[nudged] ?? '', enterKeyHint: keys.matches ? 'send' : 'enter', 'aria-label': asks(p) }) : '',
     el('div', { className: 'how ' + chosen }, ...(details?.(now.game.self || { checks: [], conflicts: [] }) || [])),
     el('p', { className: 'no', role: 'alert' }),
-    el('div', { className: 'go' }, worded('send', picture, send()), asking && !nudged ? '' : nudged ? (leaning(nudged) ? worded('unsay', 'close', 'Take it back') : '') : worded('done', 'done', done)))
+    el('div', { className: 'go' }, worded('send', picture, send()), asking && !nudged ? '' : nudged ? (leaning(nudged) ? worded('unsay', 'close', 'Take it back') : '') : worded('done', leave, done)))
   tell(aside(p))
   const text = typing && box.querySelector('textarea')
   if (!text) return
@@ -247,6 +251,14 @@ function growing() {
   return [...become(all, 3), el('h3', {}, 'And choose one:'), ...open.map(way)]
 }
 
+// threat is what's coming, and what could be done about it.
+function threat() {
+  const { text, options } = now.live.threat
+  if (!options.some(o => o.name === draft.react)) draft.react = options[0].name
+  const way = o => el('button', { className: 'way', 'data-react': o.name, 'aria-pressed': draft.react === o.name }, el('b', {}, o.name), el('span', {}, `It ${o.says}.`), o.cost ? el('small', {}, o.cost) : '')
+  return [el('p', { className: 'coming' }, text), ...options.map(way)]
+}
+
 // asked is what they've asked while looking through these eyes, the latest last.
 function asked() {
   const mine = answers.filter(a => a.as === now.game.as).slice(-3)
@@ -278,7 +290,7 @@ const signal = says => { now.notice = says; changed() }
 
 async function send() {
   const doing = way(), who = nudged, sent = purpose(), text = box.querySelector('textarea')
-  if (text && !text.value.trim()) return text.focus()
+  if (text && !text.value.trim() && !ways[doing].may) return text.focus()
   if (doing === 'question') return enquire(text)
   if (doing === 'offered' && !draft.grow) return tell('Pick one of them first.')
   if (doing === 'say' && draft.whisper && !draft.to.length) return tell('Pick who hears it, or say it aloud.')
@@ -379,7 +391,8 @@ function use(name) {
   build()
 }
 
-function pressed({ dataset: { does: what, way: chosen, to, use: one, offer, grow } }) {
+function pressed({ dataset: { does: what, way: chosen, to, use: one, offer, grow, react } }) {
+  if (react) { draft.react = react; return build() }
   if (grow) { draft.grow = grow; return build() }
   if (chosen) { draft.way = chosen; return hand() }
   if (one) return use(one)

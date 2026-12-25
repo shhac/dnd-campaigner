@@ -80,6 +80,12 @@ type Offer struct {
 	Ways []Grown `json:"ways"`
 }
 
+// Threat is an attack about to land, and what they could do about it.
+type Threat struct {
+	Text    string        `json:"text"`
+	Options []game.Option `json:"options"`
+}
+
 // Answered is the part of what somebody said that a line replies to.
 type Answered struct {
 	From     string `json:"from"`
@@ -97,8 +103,11 @@ type Roll struct {
 	Sides    int    `json:"sides"`
 	Need     int    `json:"need,omitempty"`
 	Untold   bool   `json:"untold,omitempty"`
-	// Came is what came of it.
+	// Came is what came of it, and Made whether it reached what it had to.
 	Came string `json:"came,omitempty"`
+	Made bool   `json:"made,omitempty"`
+	// Attack is whether it's to hit somebody.
+	Attack bool `json:"attack,omitempty"`
 	// Mode is advantage or disadvantage, and Asked what they had meant to use, if
 	// the Game Master called for something else.
 	Mode  string `json:"mode,omitempty"`

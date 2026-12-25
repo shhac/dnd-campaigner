@@ -80,6 +80,7 @@ function message() {
   if (!lines.length) return 'The table is being set'
   const left = unread()
   if (live.yours === 'offered' && !now.acting) return 'You’ve gone up a level. Read on to choose how.'
+  if (live.yours === 'struck' && !now.acting) return 'An attack is coming. Read on to do something about it.'
   if (live.yours && !now.acting) return `Your turn is next, ${left > 0 ? `after ${left} more to read` : 'once you’ve read this'}.`
   if (now.notice) return now.notice
   if (who === 'gm' && lines.at(-1).kind === 'attempt') return 'The Game Master is deciding how that goes'

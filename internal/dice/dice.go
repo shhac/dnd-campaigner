@@ -89,6 +89,68 @@ func (r Roller) Roll(text string) (Result, error) {
 	return r.roll(e), nil
 }
 
+// Natural is what a single d20 showed, and whether that is what was thrown.
+func (r Result) Natural() (int, bool) {
+	if r.Sides() != 20 || len(r.Kept) != 1 {
+		return 0, false
+	}
+	return r.Kept[0], true
+}
+
+// Plus is the same throw with something more added to it.
+func (r Result) Plus(n int) Result {
+	r.Modifier += n
+	r.Total += n
+	if e, err := parse(r.Expr); err == nil {
+		e.modifier = r.Modifier
+		r.Expr = e.String()
+	}
+	return r
+}
+
+// Hinder puts a d20 that has been thrown at a disadvantage: a second one is thrown
+// and the lower counts, or if there were two because of an advantage, only the
+// first does.
+func (r Roller) Hinder(was Result) Result {
+	e := expression{count: 1, sides: 20, modifier: was.Modifier}
+	thrown := was.Dice[:1]
+	if was.Mode() == Normal {
+		e.count, e.keep, e.lowest = 2, 1, true
+		thrown = []int{was.Dice[0], r(20)}
+	}
+	return e.of(thrown)
+}
+
+// Check says what is wrong with a roll, if anything is.
+func Check(text string) error {
+	_, err := parse(text)
+	return err
+}
+
+// Twice is the same roll with twice the dice, but nothing more added to them. A
+// plain number stays as it is.
+func Twice(text string) string {
+	e, err := parse(text)
+	if err != nil {
+		return text
+	}
+	e.count, e.keep = min(2*e.count, maxDice), 2*e.keep
+	return e.String()
+}
+
+// Most is as much as a roll can come to.
+func Most(text string) int {
+	e, err := parse(text)
+	if err != nil {
+		return 0
+	}
+	n := e.count
+	if e.keep > 0 {
+		n = e.keep
+	}
+	return n*e.sides + e.modifier
+}
+
 type expression struct {
 	count, sides int
 	keep         int  // how many dice count, or 0 for all of them
@@ -144,6 +206,11 @@ func (r Roller) roll(e expression) Result {
 	for i := range rolled {
 		rolled[i] = r(e.sides)
 	}
+	return e.of(rolled)
+}
+
+// of is what the roll comes to with these dice.
+func (e expression) of(rolled []int) Result {
 	kept := e.kept(rolled)
 	total := e.modifier
 	for _, d := range kept {

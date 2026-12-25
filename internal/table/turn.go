@@ -15,6 +15,8 @@ type turn struct {
 	closing bool // the session is over: only private records are open
 	growing bool // and this one is for choosing how they've grown
 	ending  bool // the last words of a prologue, which nobody answers
+	parting bool // the last words of a session, so nothing in it can wait
+	bracing bool // an attack is about to land, and this is for doing something about it
 
 	acted     bool
 	said, did int
@@ -37,6 +39,9 @@ type turn struct {
 	pondered  bool     // they've been asked for their notes on people before they go
 	thought   bool     // they've thought back over something
 	hasty     bool     // they've been told that somebody hasn't had the chance to answer
+	waits     int      // how many attacks in a row have waited for an answer
+	struck    []string // whom the table has taken harm from for an attack
+	attacked  bool     // they've been told which tool is for attacks
 	failure   error    // a fault of the table's own, such as a full disk
 
 	over   bool            // the model has finished, so a late call is refused
@@ -73,6 +78,9 @@ func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*tur
 			return now, err
 		}
 	}
+	if now.bracing {
+		return now, t.await(ctx, now, ask, reminder)
+	}
 	if now.who != game.GM && !now.closing {
 		if _, err := t.digest(now.who); err != nil {
 			return now, err
@@ -87,18 +95,8 @@ func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*tur
 	t.begins(now.who)
 	delete(t.spokenTo, now.who)
 	before := len(t.Log.Events())
-	if t.seated(now.who) {
-		t.Status("It's up to whoever is playing " + t.name(now.who))
-	} else {
-		t.Status(t.name(now.who) + " is thinking")
-	}
-	if err := t.ask(ctx, now, ask); err != nil {
+	if err := t.await(ctx, now, ask, reminder); err != nil {
 		return now, err
-	}
-	if reminder != "" && !t.fulfilled(now) {
-		if err := t.ask(ctx, now, reminder); err != nil {
-			return now, err
-		}
 	}
 	if now.who == game.GM || now.closing {
 		return now, nil
@@ -109,11 +107,28 @@ func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*tur
 	return now, t.wearsOff(now.who)
 }
 
+// await asks whoever's turn it is, and again if nothing comes of it.
+func (t *Table) await(ctx context.Context, now *turn, ask, reminder string) error {
+	if t.seated(now.who) {
+		t.Status("It's up to whoever is playing " + t.name(now.who))
+	} else {
+		t.Status(t.name(now.who) + " is thinking")
+	}
+	if err := t.ask(ctx, now, ask); err != nil {
+		return err
+	}
+	if reminder == "" || t.fulfilled(now) {
+		return nil
+	}
+	return t.ask(ctx, now, reminder)
+}
+
 // fulfilled is whether a turn did what it was for: any act from a player, and a
-// hand-over from the GM unless there is nothing left to hand over.
+// hand-over from the GM unless there is nothing left to hand over, or an attack has
+// to be answered first.
 func (t *Table) fulfilled(n *turn) bool {
 	if n.who == game.GM && !n.closing && !n.ending {
-		return len(n.handed) > 0 || t.finished() || len(t.able(t.state().Present())) == 0
+		return len(n.handed) > 0 || t.state().Blow != nil || t.finished() || len(t.able(t.state().Present())) == 0
 	}
 	return n.acted
 }
@@ -217,7 +232,9 @@ func (t *Table) fail(now *turn, err error) {
 
 // spent is whether a person's turn has nothing left in it: the Game Master has
 // something to settle, or the journal is written, or the table has a fault.
-func (n *turn) spent() bool { return n.tried || n.lost || (n.closing && n.acted) || n.failure != nil }
+func (n *turn) spent() bool {
+	return n.tried || n.lost || ((n.closing || n.bracing) && n.acted) || n.failure != nil
+}
 
 // finished ends a person's turn. The caller holds mu.
 func (n *turn) finished() {

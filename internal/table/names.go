@@ -130,16 +130,23 @@ func (t *Table) given(id, text, knownAs string) (string, error) {
 
 // unknown refuses words that would tell a witness a name they haven't learnt.
 func (t *Table) unknown(id, text string, witnesses []string) error {
+	if !t.lost(id, text, witnesses) {
+		return nil
+	}
+	return seat.Refuse("Not everyone here knows your name. Call yourself %q, or tell them your name aloud with say.", t.state().Cast[id].Called)
+}
+
+// lost is whether these words have the name of somebody outside the party in them,
+// and one of these people doesn't know whose it is.
+func (t *Table) lost(id, text string, witnesses []string) bool {
 	role, ok := t.state().Cast[id]
 	if !ok || !campaign.Named(text, role.Name) || campaign.Named(role.Called, role.Name) {
-		return nil
+		return false
 	}
 	_, told := game.Names(t.Log.Events(), id)
-	stranger := func(who string) bool { return who != game.GM && who != id && !campaign.Named(told[who], role.Name) }
-	if !slices.ContainsFunc(witnesses, stranger) {
-		return nil
-	}
-	return seat.Refuse("Not everyone here knows your name. Call yourself %q, or tell them your name aloud with say.", role.Called)
+	return slices.ContainsFunc(witnesses, func(who string) bool {
+		return who != game.GM && who != id && !campaign.Named(told[who], role.Name)
+	})
 }
 
 // knownAs is what each person knows someone outside the party as. It is for the

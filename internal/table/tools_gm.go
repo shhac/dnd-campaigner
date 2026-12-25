@@ -16,6 +16,9 @@ import (
 // Fewer are usually a name or a turn of phrase.
 var spoken = regexp.MustCompile(`["“][^"“”]*\S\s+\S+\s+\S[^"“”]*["”]`)
 
+// d20 is a roll that decides something, such as an attack.
+var d20 = regexp.MustCompile(`(?i)\b\d*d20\b`)
+
 const handedOver = seat.Refusal("You've handed over. End your turn here and let them play.")
 
 type (
@@ -58,7 +61,7 @@ type (
 func (t *Table) gmTools() []seat.Tool {
 	to := seat.List("to", "Who perceives this: names, or \"everyone\". If it's said quietly, or only some are close enough or sharp enough to catch it, name them.")
 	seenBy := seat.Maybe(seat.List("seen_by", "Other party members who would see the roll. The one rolling always does."))
-	return inOrder(append(slices.Concat(t.castGMTools(), []seat.Tool{t.describeTool(), t.foundOutTool(), t.plainTool(), t.promiseTool(), t.outcomeTool()}, t.footingTools(), t.sceneryTools(), t.dressingTools(), t.healthTools(), t.countingTools(), t.belongingTools(), t.clockTools(), []seat.Tool{t.eatTool()}, t.momentTools()),
+	return inOrder(append(slices.Concat(t.castGMTools(), []seat.Tool{t.describeTool(), t.foundOutTool(), t.plainTool(), t.promiseTool(), t.outcomeTool()}, t.footingTools(), t.sceneryTools(), t.dressingTools(), t.healthTools(), []seat.Tool{t.strikeTool()}, t.countingTools(), t.belongingTools(), t.clockTools(), []seat.Tool{t.eatTool()}, t.momentTools()),
 		seat.NewTool("narrate", "Describe what the party perceives. People speak for themselves, so don't write their words here: cue them.",
 			seat.Object(seat.Text("text", "Prose for the players. No DCs, no numbers, nothing they couldn't perceive."), to),
 			vetted(t, t.narrated, gmTool(t, func(_ *turn, a narrateArgs) (string, error) {
@@ -71,7 +74,7 @@ func (t *Table) gmTools() []seat.Tool {
 		seat.NewTool("no_roll", "Settle what a party member last tried without dice, because it plainly works or plainly can't.",
 			seat.Object(seat.Text("who", "The party member waiting on you."), seat.Text("why", "How it goes and why. Only you see this, so narrate it too.")),
 			gmTool(t, t.noRoll)),
-		seat.NewTool("roll", "Roll other dice, such as an enemy's attack. For harm to a party member use hurt, which rolls its own.",
+		seat.NewTool("roll", "Roll dice that no other tool rolls. For an attack on a party member use strike, for any other harm to them hurt, and for anything a party member tries check.",
 			seat.Object(seat.Text("dice", "Such as 2d6+3."), seat.Text("for", "What it is for."), seenBy),
 			gmTool(t, t.rollFor)),
 		seat.NewTool("move", "Put people in a different place from the others, or bring them back. People walk to places close by on their own, with go, so use this for anywhere further, for somebody who is taken or led, or to follow what they said they'd do. They hear and see only what happens where they are. Those they leave are told that they've gone, though not where, and those they come to that they're there.",
@@ -122,6 +125,9 @@ func gmTool[T any](t *Table, do func(*turn, T) (string, error)) func(context.Con
 		}
 		if t.finished() {
 			return "", seat.Refuse("That was the last scene. End your turn here.")
+		}
+		if t.state().Blow != nil {
+			return "", coming
 		}
 		return do(now, a)
 	})
@@ -177,7 +183,11 @@ func (t *Table) pending(id string) int {
 	return 0
 }
 
-func (t *Table) rollFor(_ *turn, a rollArgs) (string, error) {
+func (t *Table) rollFor(now *turn, a rollArgs) (string, error) {
+	if !now.attacked && d20.MatchString(a.Dice) {
+		now.attacked = true
+		return "", seat.Refuse("If this is an attack on one of the party, use strike, so that they can do something about it and the table can take the harm from them. If it's something else, send it again just as it was.")
+	}
 	seenBy, err := t.party(a.SeenBy)
 	if err != nil {
 		return "", err
