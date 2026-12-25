@@ -514,3 +514,73 @@ func TestAMissDoesNotStopOtherHarm(t *testing.T) {
 		}
 	}
 }
+
+// Nobody has told the party his name, and only whoever is with him can see him.
+func TestSomebodyTheyMeetAttacksUnderWhatTheyCallHim(t *testing.T) {
+	var said []string
+	p := fight{reactions: map[string]campaign.Reaction{"drakkenne": guarded}, rolls: []int{9, 3, 9, 3}, next: []string{"Lasinne"}, until: 3,
+		brace: func(_, told string, use call) {
+			if !strings.Contains(told, "About to hit you: the watchman.") {
+				t.Errorf("Drakkenne was told %q", told)
+			}
+			use("pass", m{})
+		},
+		gm: func(turn int, _ string, use call) {
+			switch turn {
+			case 1:
+				use("enter", m{"who": "Mardvex", "as": "the watchman", "brief": "You mean them harm.", "known_for": "keeping the gate", "here_because": "it's his gate"})
+				use("move", m{"who": []string{"Ossara"}, "place": "the mill"})
+				said = append(said, use("strike", strike("Drakkenne", m{"by": "Mardvex", "to": []string{"Lasinne"}})))
+			case 2:
+				said = append(said, use("strike", strike("Lasinne", m{"by": "the watchman", "to": []string{"Drakkenne"}})))
+			}
+		}}.play(t)
+	if len(said) != 2 || !strings.Contains(said[0], "about to land on Drakkenne") || !strings.Contains(said[1], "It catches Lasinne.") {
+		t.Fatalf("%q", said)
+	}
+	rolls, hurt := p.thrown()
+	if len(rolls) != 2 || len(hurt) != 2 {
+		t.Fatalf("%+v, %v", rolls, hurt)
+	}
+	for _, e := range rolls {
+		if e.Actor != game.CastID("mardvex") || e.Witnessed("ossara") || !e.Witnessed("lasinne") || !e.Witnessed("drakkenne") {
+			t.Errorf("an attack by %s was seen by %v", e.Actor, e.SeenBy)
+		}
+	}
+	for who, told := range p.told {
+		all := strings.Join(told, "\n")
+		if who == game.GM || who == "Mardvex" {
+			continue
+		}
+		if strings.Contains(all, "Mardvex") {
+			t.Errorf("%s was told his name", who)
+		}
+		if who == "Ossara" && strings.Contains(all, "Attack on") {
+			t.Errorf("Ossara wasn't there: %q", all)
+		}
+	}
+}
+
+func TestNobodyGoesDownBeforeTheStoryBegins(t *testing.T) {
+	for telling, left := range map[bool]int{true: 1, false: 0} {
+		table := ember(t, openLog(t), 1, newFake(t, nil))
+		if err := table.begin(); err != nil {
+			t.Fatal(err)
+		}
+		if err := table.arrival(); err != nil {
+			t.Fatal(err)
+		}
+		if telling {
+			if _, err := table.write(game.Event{Kind: game.Prologue, Who: []string{"drakkenne"}, SeenBy: withGM([]string{"drakkenne"})}); err != nil {
+				t.Fatal(err)
+			}
+		}
+		c, _ := table.Campaign.Character("drakkenne")
+		if _, err := table.harm(c, withGM([]string{c.ID}), "the fall", 99, nil); err != nil {
+			t.Fatal(err)
+		}
+		if got := c.Points(table.state()).Left; got != left {
+			t.Errorf("in a prologue %v: they have %d left", telling, got)
+		}
+	}
+}

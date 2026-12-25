@@ -251,3 +251,19 @@ func TestPicturesOnTheMenuAreOnlyThoseItShows(t *testing.T) {
 		}
 	}
 }
+
+// With nobody signed in to Tailscale here, the owner can't be told from anybody
+// else, so the PIN has to be enough.
+func TestThePINOpensTheMenuWhenTheComputerHasNoOwner(t *testing.T) {
+	_, s := withMenu(t)
+	pass := knock(t, s, s.Share(away, "")).Cookies()
+	if len(pass) == 0 {
+		t.Fatal("the PIN lets nobody in")
+	}
+	if answer, _ := ask(t, s, "GET", "/menu", "", "Cookie", pass[0].String()); answer.StatusCode != http.StatusOK {
+		t.Errorf("the PIN gets %s for the menu", answer.Status)
+	}
+	if answer, _ := ask(t, s, "GET", "/menu", "", personHeader, owner); answer.StatusCode == http.StatusOK {
+		t.Error("somebody with no PIN has the menu")
+	}
+}

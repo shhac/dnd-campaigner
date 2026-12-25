@@ -336,3 +336,78 @@ func TestSomebodySeenToGoLeavesTheStage(t *testing.T) {
 		}
 	}
 }
+
+// table is a table that answers questions, and does nothing else.
+type table struct {
+	who  string
+	upTo int
+}
+
+func (*table) Sit(string) error           { return nil }
+func (*table) Rise(string) error          { return nil }
+func (*table) Nudge(string, string) error { return nil }
+func (*table) Nudged() map[string]string  { return nil }
+func (*table) Relent(string) error        { return nil }
+func (*table) Ask(string) error           { return nil }
+func (*table) Use(context.Context, string, string, json.RawMessage) (string, error) {
+	return "", nil
+}
+
+func (t *table) AskGM(_ context.Context, who, _ string, upTo int) (string, error) {
+	t.who, t.upTo = who, upTo
+	return "Because.", nil
+}
+
+// Their page has been sent the wind, and they have only read of the rain.
+func TestAQuestionIsAnsweredFromWhatHasBeenRead(t *testing.T) {
+	s := split(t)
+	asks := func(opened string, n int) int {
+		r, _ := http.NewRequest(http.MethodPost, s.URL()+"question", strings.NewReader(fmt.Sprintf(`{"page":%q,"text":"Why?","n":%d}`, opened, n)))
+		r.Header.Set("Content-Type", "application/json")
+		r.Header.Set("Origin", "http://"+s.host)
+		answer, err := http.DefaultClient.Do(r)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer answer.Body.Close()
+		return answer.StatusCode
+	}
+	h, done := visit(t, s, "as="+s.look.handle("ossara"))
+	defer done()
+	if got := asks(h.Page, 1); got != http.StatusConflict {
+		t.Errorf("a question with nobody to answer it got %d", got)
+	}
+	seats := &table{}
+	s.Seat(seats)
+	rain := 1 + slices.IndexFunc(h.Lines, func(l Line) bool { return l.Kind == game.Narration })
+	if got := asks(h.Page, rain); got != http.StatusOK || seats.who != "ossara" || seats.upTo != 3 {
+		t.Errorf("got %d, answered for %q from the first %d events", got, seats.who, seats.upTo)
+	}
+	for n, want := range map[int]int{0: http.StatusBadRequest, len(h.Lines) + 1: http.StatusBadRequest} {
+		if got := asks(h.Page, n); got != want {
+			t.Errorf("line %d got %d", n, got)
+		}
+	}
+	if got := asks("no such page", 1); got != http.StatusGone {
+		t.Errorf("a page that isn't open got %d", got)
+	}
+}
+
+func TestWhereSomebodyGotToIsKept(t *testing.T) {
+	s := split(t)
+	var kept []game.Bookmark
+	s.Keep = func(b game.Bookmark) { kept = append(kept, b) }
+	s.pace.change(func() { s.pace.sat = []string{"ossara"} })
+	h, done := visit(t, s, "as="+s.look.handle("ossara"))
+	defer done()
+	for _, n := range []int{3, 2} { // looking back isn't going back
+		post(t, s, "read", fmt.Sprintf(`{"page":%q,"n":%d}`, h.Page, n))
+	}
+	if len(kept) != 2 {
+		t.Fatalf("%+v", kept)
+	}
+	last := kept[1]
+	if last.Read != kept[0].Read || last.Read < 3 || last.As != "ossara" || !last.Playing || last.Private || last.At.IsZero() {
+		t.Errorf("%+v, and then %+v", kept[0], last)
+	}
+}
