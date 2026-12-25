@@ -171,15 +171,6 @@ func (t *Table) narrated(a narrateArgs) []passage {
 	return []passage{{text: a.Text, to: to}}
 }
 
-func (t *Table) asked(a handOverArgs) []passage {
-	var all []passage
-	for _, next := range a.Turns {
-		to, _ := t.party([]string{next.Who})
-		all = append(all, passage{text: strings.TrimSpace(next.Prompt + " " + next.Plan), to: to})
-	}
-	return all
-}
-
 func (t *Table) moved(a moveArgs) []passage {
 	ids, _ := t.people(a.Who)
 	return []passage{{text: a.Why, to: ids}}

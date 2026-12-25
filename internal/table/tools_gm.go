@@ -7,7 +7,6 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 )
@@ -18,8 +17,6 @@ var spoken = regexp.MustCompile(`["“][^"“”]*\S\s+\S+\s+\S[^"“”]*["”]
 
 // d20 is a roll that decides something, such as an attack.
 var d20 = regexp.MustCompile(`(?i)\b\d*d20\b`)
-
-const handedOver = seat.Refusal("You've handed over. End your turn here and let them play.")
 
 type (
 	narrateArgs struct {
@@ -48,15 +45,6 @@ type (
 	}
 	readArgs struct {
 		File string `json:"file"`
-	}
-	handOverArgs struct {
-		Turns []handOverTurn `json:"turns"`
-	}
-	handOverTurn struct {
-		Who      string `json:"who"`
-		Prompt   string `json:"prompt"`
-		Decision *bool  `json:"decision"`
-		Plan     string `json:"plan"`
 	}
 )
 
@@ -110,13 +98,7 @@ func (t *Table) gmTools() []seat.Tool {
 			seat.Object(seat.Text("summary", "What changed, in a sentence or two. Only you see this."),
 				seat.Number("took", "How many minutes the scene took, besides any you've moved on with pass_time or rest. Talk around a table is 10 or 20.")),
 			gmTool(t, t.endBeat)),
-		seat.NewTool("hand_over", "Give party members the next turn, and end yours. Choose whoever has most at stake, and don't leave anyone out for long. The table rolls for who goes first, and each hears whoever went before, so ask each about something of their own, that makes sense whatever the others do.",
-			seat.Object(seat.Each("turns", "One entry for each character who should go next.",
-				seat.Text("who", "The party member."),
-				seat.Text("prompt", "What is in front of them, in a sentence. Only they see this."),
-				seat.Flag("decision", "true if they are being asked to agree to, commit to or go along with something."),
-				seat.Maybe(seat.Text("plan", "With decision: what they'd be going along with, in a few words to them, such as \"going in by the cellar\". Name one thing, since several can be in the air at once.")))),
-			vetted(t, t.asked, gmTool(t, t.handOver))),
+		t.handOverTool(),
 	))
 }
 
@@ -150,14 +132,6 @@ func (t *Table) gmSays(e game.Event, to []string) (string, error) {
 		return fmt.Sprintf("%s will have this when play gets to them. It's at %q now.", strings.Join(t.names(seenBy[1:]), ", "), t.view.place), nil
 	}
 	return t.record(e, "Told to "+strings.Join(t.names(seenBy[1:]), ", ")+".")
-}
-
-// worse is a roll made at a disadvantage, which an advantage cancels.
-func worse(m dice.Mode) dice.Mode {
-	if m == dice.Advantage {
-		return dice.Normal
-	}
-	return dice.Disadvantage
 }
 
 func (t *Table) noRoll(_ *turn, a noRollArgs) (string, error) {
@@ -265,6 +239,14 @@ func (t *Table) arrive(_ *turn, a arriveArgs) (string, error) {
 	return c.Name + " is in the game. Narrate their arrival.\n\n" + strings.Join(sheets, "\n\n"), nil
 }
 
+func (t *Table) nothingPending() error {
+	pending := t.state().Pending
+	if len(pending) == 0 {
+		return nil
+	}
+	return seat.Refuse("%s is still waiting to hear how this went: %s. Use check, or no_roll if it needs no dice, then narrate it.", t.name(pending[0].Actor), pending[0].Text)
+}
+
 func (t *Table) endBeat(now *turn, a struct {
 	Summary string `json:"summary"`
 	Took    int    `json:"took"`
@@ -314,65 +296,4 @@ func (t *Table) endBeat(now *turn, a struct {
 		return "That was the last scene of the session. End your turn here.", nil
 	}
 	return "Closed." + t.passed(before) + " Set the next scene, then hand over.", nil
-}
-
-func (t *Table) nothingPending() error {
-	pending := t.state().Pending
-	if len(pending) == 0 {
-		return nil
-	}
-	return seat.Refuse("%s is still waiting to hear how this went: %s. Use check, or no_roll if it needs no dice, then narrate it.", t.name(pending[0].Actor), pending[0].Text)
-}
-
-func (t *Table) handOver(now *turn, a handOverArgs) (string, error) {
-	if now.purpose == toEnd {
-		return "", seat.Refuse("This is how it ends, so nobody answers. End your turn here.")
-	}
-	if err := t.nothingPending(); err != nil {
-		return "", err
-	}
-	var ids []string
-	for _, next := range a.Turns {
-		c, err := t.member(next.Who)
-		if err != nil {
-			return "", err
-		}
-		if slices.Contains(ids, c.ID) {
-			return "", seat.Refuse("%s is there twice.", c.Name)
-		}
-		if t.state().Helpless(c.ID) {
-			return "", seat.Refuse("%s can't do anything just now, so hand over to someone who can.", c.Name)
-		}
-		if next.Decision == nil {
-			return "", seat.Refuse("Say whether this is a decision for %s.", c.Name)
-		}
-		if *next.Decision && strings.TrimSpace(next.Plan) == "" {
-			return "", seat.Refuse("Say in plan what %s would be going along with.", c.Name)
-		}
-		ids = append(ids, c.ID)
-	}
-	if len(ids) == 0 {
-		return "", seat.Refuse("Name at least one party member.")
-	}
-	if err := now.stillUnsaid(); err != nil {
-		return "", err
-	}
-	if err := t.unpaid(now); err != nil {
-		return "", err
-	}
-	if err := t.unreplied(); err != nil {
-		return "", err
-	}
-	if err := t.tooSoon(now, ids...); err != nil {
-		return "", err
-	}
-	if err := t.oriented(ids...); err != nil {
-		return "", err
-	}
-	for i, id := range ids {
-		t.questions[id] = question{a.Turns[i], len(t.Log.Events())}
-	}
-	t.drawLots(ids)
-	now.handed = ids
-	return "Over to " + strings.Join(t.names(ids), ", ") + ". End your turn here.", nil
 }

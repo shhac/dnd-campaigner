@@ -8,28 +8,6 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
-// means is what the table's own conditions do, for somebody who has one.
-var means = map[string]string{
-	game.Asleep:      "you take in nothing until you wake",
-	game.Blinded:     "you can't see what anyone does",
-	game.Deafened:    "you can't hear what anyone says",
-	game.Exhausted:   "you have disadvantage on checks",
-	game.Frightened:  "you have disadvantage on checks, and can't bring yourself to go nearer to what scares you",
-	game.Paralysed:   "you can't move or speak",
-	game.Petrified:   "you can't move or speak",
-	game.Poisoned:    "you have disadvantage on checks",
-	game.Restrained:  "you can't move from where you are, and have disadvantage on dexterity saves",
-	game.Stunned:     "you can't do anything",
-	game.Unconscious: "you take in nothing until you come round",
-	game.Hungry:      "you've gone long enough without a meal to notice",
-	game.Famished:    "you've had nothing to eat for a day, and have disadvantage on checks",
-	game.Thirsty:     "your mouth's dry",
-	game.Parched:     "you've had nothing to drink for a day, and have disadvantage on checks",
-	game.Tipsy:       "you're warm, louder than you mean to be and surer of yourself than you should be",
-	game.Drunk:       "you say more than you mean to, your feet aren't quite where you left them, and you have disadvantage on checks",
-	game.Legless:     "you can hardly stand or string words together, and you have disadvantage on checks",
-}
-
 // health tells somebody how they are, as their turn comes, if it's worth saying.
 func (t *Table) health(id string) string {
 	s := t.state()
@@ -51,29 +29,6 @@ func (t *Table) health(id string) string {
 		return ""
 	}
 	return strings.Join(lines, "\n") + "\n\n"
-}
-
-func described(c game.Condition) string {
-	text := c.Name + lasts(c)
-	if notes := strings.TrimRight(strings.TrimSpace(c.Notes), "."); notes != "" {
-		return text + ": " + notes
-	}
-	if means[c.Name] != "" {
-		return text + ": " + means[c.Name]
-	}
-	return text
-}
-
-func lasts(c game.Condition) string {
-	switch {
-	case c.Until != "":
-		return ", until " + strings.TrimPrefix(strings.TrimSuffix(c.Until, "."), "until ")
-	case c.Turns == 1:
-		return ", for 1 more turn"
-	case c.Turns > 1:
-		return fmt.Sprintf(", for %d more turns", c.Turns)
-	}
-	return ""
 }
 
 // ailments is what the GM should bear in mind about how people are.
@@ -135,17 +90,6 @@ func (t *Table) tellHurt(to, who string, e game.Event) string {
 		what = hitPoints(p.Change) + " lent on top, which go first"
 	}
 	return fmt.Sprintf("[%s: %s, from %s. %s left.]", who, what, e.Text, p)
-}
-
-func (t *Table) tellCondition(to, who string, e game.Event) string {
-	c := *e.Condition
-	if e.Closed {
-		return "[" + be(who) + " no longer " + c.Name + "]"
-	}
-	if !(game.Eyes{As: to}).Means(e.Actor) {
-		return "[" + be(who) + " " + c.Name + "]"
-	}
-	return "[" + be(who) + " " + described(c) + "]"
 }
 
 func tellDying(who string, so game.Saves) string {

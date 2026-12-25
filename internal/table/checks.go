@@ -154,6 +154,14 @@ func (t *Table) throw(c campaign.Character, what string, bonus int, o odds, hamp
 	return t.Roll.D20(bonus+more, o.Mode), helped, nil
 }
 
+// worse is a roll made at a disadvantage, which an advantage cancels.
+func worse(m dice.Mode) dice.Mode {
+	if m == dice.Advantage {
+		return dice.Normal
+	}
+	return dice.Disadvantage
+}
+
 // because is what else counted in a roll, for the GM.
 func because(helped, why string) string {
 	said := ""

@@ -383,14 +383,17 @@ func TestALongSceneThatTheGMEndsIsClosedOnce(t *testing.T) {
 	})
 	log := openLog(t)
 	play(t, ember(t, log, 2, fake))
-	var scenes []string
-	for _, e := range log.Events() {
+	var ends []int
+	for i, e := range log.Events() {
 		if e.Kind == game.Beat {
-			scenes = append(scenes, e.Text)
+			ends = append(ends, i)
 		}
 	}
-	if len(scenes) != 2 || scenes[0] != "They leave." {
-		t.Errorf("%q", scenes)
+	if len(ends) != 2 || log.Events()[ends[0]].Text != "They leave." {
+		t.Fatalf("scenes ended at %v", ends)
+	}
+	if !slices.ContainsFunc(log.Events()[ends[0]:ends[1]], func(e game.Event) bool { return e.Kind == game.Prompt }) {
+		t.Error("the next scene ended before anybody had a turn in it")
 	}
 }
 
