@@ -79,13 +79,14 @@ func doctorCommand() *cobra.Command {
 		Short: "Prove that sessions on this machine are sealed, without using a model",
 		Long: `Start each kind of seat the way a game does, and check that it's offered only the game's tools. For Claude, the first request is also caught on this machine and read, so nothing is sent to a model.
 
-It can't see what Claude Code adds once you're signed in, which is your account's email address. Every seat is told it, and there is no documented way to leave it out. It says nothing about the game.`,
+It can't see what Claude Code adds once you're signed in, which is your account's email address. Every seat is told it, and there is no documented way to leave it out, so a game refuses anything a model says with that address in it. This warns you if it can't find the address to look for. You can still play.`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			design, err := playable(cmd)
 			if err != nil {
 				return err
 			}
+			claude := false
 			for _, name := range models {
 				model, err := seat.ParseModel(name)
 				if err != nil {
@@ -94,12 +95,25 @@ It can't see what Claude Code adds once you're signed in, which is your account'
 				if err := prove(cmd, design, model); err != nil {
 					return fmt.Errorf("%s: %w", model, err)
 				}
+				claude = claude || model.Engine == "claude"
+			}
+			if claude {
+				fmt.Fprintln(cmd.OutOrStdout(), guarded(seat.Blind(cmd.Context())))
 			}
 			return nil
 		},
 	}
 	cmd.Flags().StringSliceVar(&models, "model", []string{"claude:opus", "claude:sonnet"}, "the models to check, as engine:model")
 	return cmd
+}
+
+// guarded says whether a game can keep your email address out of itself. If it
+// can't, that's worth knowing and no reason to stop.
+func guarded(why string) string {
+	if why == "" {
+		return "claude: your email address was found, so a game refuses anything a model says with it in"
+	}
+	return "Warning: your email address couldn't be found (" + why + "). You can still play, but if a model wrote it into a game, nothing would stop it."
 }
 
 // playable is any campaign with a character in it.

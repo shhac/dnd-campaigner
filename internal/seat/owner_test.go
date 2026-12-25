@@ -3,9 +3,11 @@ package seat
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"strings"
 	"testing"
 
+	harness "github.com/shhac/lib-agent-harness"
 	"github.com/shhac/lib-agent-harness/session"
 )
 
@@ -46,5 +48,24 @@ func TestTheOwnersAddressIsLeftOutOfWhatAModelWrites(t *testing.T) {
 	hidden.known("sam@post.example")
 	if got := hidden.without(said); got != "I was given "+leftOut+", which I didn't need." {
 		t.Errorf("%q", got)
+	}
+}
+
+func TestAnAddressThatCannotBeFoundOnlyWarns(t *testing.T) {
+	for _, c := range []struct {
+		email string
+		err   error
+		blind bool
+	}{
+		{email: "sam@post.example"},
+		{email: "sam@post.example", err: errors.New("it couldn't say what is left")}, // which matters to nobody here
+		{blind: true},
+		{email: "Sam Pell", blind: true},
+		{email: "sam\xff@post.example", blind: true},
+		{err: errors.New("it isn't installed"), blind: true},
+	} {
+		if why := blind(harness.AccountSnapshot{Email: c.email}, c.err); (why != "") != c.blind || strings.Contains(why, "am") {
+			t.Errorf("%q, %v: %q", c.email, c.err, why)
+		}
 	}
 }

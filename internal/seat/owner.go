@@ -27,7 +27,11 @@ func (o *owner) known(email string) {
 	spoken := func(part string) string {
 		return strings.ReplaceAll(regexp.QuoteMeta(part), `\.`, `(?:\s*\.\s*|\s+dot\s+)`)
 	}
-	o.address.Store(regexp.MustCompile(`(?i)` + spoken(name) + `(?:\s*@\s*|\s+at\s+)` + spoken(domain)))
+	address, err := regexp.Compile(`(?i)` + spoken(name) + `(?:\s*@\s*|\s+at\s+)` + spoken(domain))
+	if err != nil {
+		return // whatever it is, it isn't an address, and no reason to stop a game
+	}
+	o.address.Store(address)
 }
 
 // named is whether the address is anywhere in what a tool was called with. It's
