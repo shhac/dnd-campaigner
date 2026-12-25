@@ -15,6 +15,7 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/artist"
 	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/dice"
+	"github.com/shhac/dnd-campaigner/internal/explain"
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/names"
 	"github.com/shhac/dnd-campaigner/internal/overhear"
@@ -274,6 +275,7 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 	}
 	if who.reader != nil {
 		config.Overhear = overhear.Reader{Opener: config.Opener, Model: *who.reader}.Read
+		config.Answer = explain.Helper{Opener: config.Opener, Model: *who.reader}.Answer
 		writer := recap.Writer{Opener: config.Opener, Model: *who.reader}
 		config.Recap, config.Weigh = writer.Write, writer.Changes
 		reader := remember.Reader{Opener: config.Opener, Model: *who.reader}

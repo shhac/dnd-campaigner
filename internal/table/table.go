@@ -14,6 +14,7 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/art"
 	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/dice"
+	"github.com/shhac/dnd-campaigner/internal/explain"
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/overhear"
 	"github.com/shhac/dnd-campaigner/internal/recap"
@@ -68,6 +69,9 @@ type Config struct {
 	// lines that somebody is trying to remember. Without them, nobody does.
 	Tallies func(context.Context, remember.Scene) ([]remember.Deed, error)
 	Search  func(ctx context.Context, question string, lines []remember.Line) ([]int, error)
+	// Answer answers what somebody asks about the game, from what they've seen of it.
+	// Without it, the GM is asked.
+	Answer func(context.Context, explain.Question) (explain.Answer, error)
 	// TurnLimit is how long one turn may take.
 	TurnLimit time.Duration
 	// Status is told what the table is doing, for the owner to watch.
@@ -128,11 +132,12 @@ type Table struct {
 	beside   map[string][]string
 	going    []string
 
-	// mu guards turn, played and unseen: tool calls arrive on another goroutine while the
+	// mu guards turn, played, asides and unseen: tool calls arrive on another goroutine while the
 	// table waits for the model to finish, and people come and go as they like.
 	mu     sync.Mutex
 	turn   *turn
 	played played
+	asides asides
 	unseen map[string]stealth
 }
 

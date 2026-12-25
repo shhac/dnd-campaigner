@@ -25,6 +25,9 @@ type Seats interface {
 	Nudged() map[string]string
 	Relent(id string) error
 	Ask(id string) error
+	// AskGM answers a question about the game, for somebody looking through a
+	// character or through nobody, who has been shown this many of its events.
+	AskGM(ctx context.Context, who, question string, upTo int) (string, error)
 	// Use does something in a person's turn, with one of the tools a model has.
 	Use(ctx context.Context, id, tool string, arguments json.RawMessage) (string, error)
 }
@@ -158,6 +161,37 @@ func with(sat []string, id string) []string {
 		return sat
 	}
 	return append(slices.Clone(sat), id)
+}
+
+type questionRequest struct {
+	Page string `json:"page"`
+	Text string `json:"text"`
+	N    int    `json:"n"` // the line they had got to
+}
+
+// questioning is somebody asking about the game. They're answered from what they
+// have read, however much further their page has been sent.
+func (s *Server) questioning(w http.ResponseWriter, r *http.Request) {
+	var a questionRequest
+	if !s.asks(w, r, &a) {
+		return
+	}
+	seats, p, ok := s.playable(w, a.Page)
+	if !ok {
+		return
+	}
+	lines := p.catchUp()
+	if a.N < 1 || a.N > len(lines) {
+		http.Error(w, "There is no such line.", http.StatusBadRequest)
+		return
+	}
+	answer, err := seats.AskGM(r.Context(), p.view.As, a.Text, lines[a.N-1].seq)
+	if err != nil {
+		refuse(w, err)
+		return
+	}
+	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	_, _ = w.Write([]byte(answer))
 }
 
 type moveRequest struct {

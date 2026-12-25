@@ -49,4 +49,6 @@
 #choices.open{visibility:visible}
 #choices h3{font:800 19px/1 var(--head);margin:0 10px 6px}
 #choices button{display:flex;align-items:center;gap:12px;padding:0 10px;min-height:48px;text-align:left;font-weight:600}
+#choices small{display:block;font:500 14px/1.2 var(--head);opacity:.75;margin-top:2px}
+#choices .face{flex:none;display:grid;place-items:center;width:34px;height:34px;margin:0 -5px;background:color-mix(in srgb,var(--c) 34%,var(--ink));color:var(--c);font:800 20px/1 var(--head)}
 #choices button:hover{background:color-mix(in srgb,var(--paper) 10%,var(--ink))}

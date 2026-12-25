@@ -99,6 +99,7 @@ const (
 	Due        Kind = "due"        // something will happen by a time, or is dealt with
 	Hand       Kind = "hand"       // a thing or some money changed hands
 	Rest       Kind = "rest"       // people had a rest
+	Aside      Kind = "aside"      // outside the story: the GM is asked something, or answers whoever asked
 	Recap      Kind = "recap"      // one of the party, or whoever is watching, was reminded of the last session
 	Changed    Kind = "changed"    // what some choices in this session changed, for one of the party or whoever is watching
 	Reached    Kind = "milestone"  // what the party came through, for which they all go up a level

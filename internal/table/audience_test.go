@@ -16,6 +16,7 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/art"
 	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/dice"
+	"github.com/shhac/dnd-campaigner/internal/explain"
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/remember"
 	"github.com/shhac/dnd-campaigner/internal/web"
@@ -214,6 +215,12 @@ func counted(_ context.Context, s remember.Scene) ([]remember.Deed, error) {
 	return deeds, nil
 }
 
+// echoed answers with everything it was given to answer from, and passes on
+// something for the GM alone.
+func echoed(_ context.Context, q explain.Question) (explain.Answer, error) {
+	return explain.Answer{Text: q.Seen + strings.Join(q.Now, " "), Look: "<<look=G>>"}, nil
+}
+
 // anything remembers all of it.
 func anything(_ context.Context, _ string, lines []remember.Line) ([]int, error) {
 	var all []int
@@ -299,6 +306,11 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			if who == "Ossara" {
 				use("act", m{"text": "Ossara waits.", "using": uses("<<power=GO>>"), "healing": []m{{"with": "<<salve=GO>>", "who": "Lasinne"}}})
 			}
+			if who == "Ossara" && turn == 1 {
+				if _, err := table.AskGM(t.Context(), "ossara", "<<asked=GO>>", 10); err != nil {
+					t.Error(err)
+				}
+			}
 			if who == "Ossara" { // the last to go, because the GM settles what's hidden before anyone else does
 				use("try", m{"skill": "stealth", "doing": say(me+"-try", "G"+me), "hidden": true, "healing": []m{{"with": "<<salve=GO>>", "who": "Drakkenne"}}})
 				return nil
@@ -340,6 +352,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 				{"who": "Ossara", "prompt": say("ask-o", "GO"), "decision": true},
 			}})
 		case 2:
+			use("answer_player", m{"text": "<<reply=GO>>"})
 			use("move", m{"who": []string{"Verdakho"}, "place": "<<tower=GVTM>>"})
 			split = true
 			use("pass_time", m{"until": "22:00"})
@@ -423,7 +436,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 	}
 	for range 2 { // the second session starts from the log alone
 		table = New(Config{Campaign: design, Gallery: gallery, Log: log, Opener: fake, Roll: dice.Fair, TurnLimit: time.Minute,
-			Settings: game.Settings{Beats: 2, Act: 1}, Recap: parrot, Weigh: echo, Tutor: marked, Tallies: counted, Search: anything, DrawMoment: draw})
+			Settings: game.Settings{Beats: 2, Act: 1}, Recap: parrot, Weigh: echo, Tutor: marked, Tallies: counted, Search: anything, DrawMoment: draw, Answer: echoed})
 		play(t, table)
 	}
 	return web.Config{Campaign: design, Gallery: gallery, Theme: theme(t), Events: log.Events, Moments: moments}, fake
@@ -485,7 +498,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Lasinne nudge-V1=L",
 		"Drakkenne hurt2=GD", "Lasinne hurt-below2=GDLOC", "Drakkenne ill-notes2=GD", "Ossara lit2=GDLOC", "gm marked2=G",
 		"Currodze square-first=" + everyone, "Ossara loose-stone=GO", "Tsveri bells=GVTM", "Tsveri roof=GVTM", "Tsveri street=GVTM", "Mardvex bells=GVTM", "Mardvex ledge=GM", "Lasinne square-later=GDLOC", "gm ledge=GM",
-		"Ossara O-kept1=GO", "gm O-what1=GO", "Ossara O-above1=GO", "Ossara power=GO", "gm power=GO", "Verdakho lent2=GV", "Drakkenne fury=GD",
+		"Ossara O-kept1=GO", "gm O-what1=GO", "Ossara O-above1=GO", "Ossara power=GO", "gm power=GO", "gm asked=GO", "gm look=G", "Verdakho lent2=GV", "Drakkenne fury=GD",
 		"Drakkenne due=GD", "gm due-gm=G", "Ossara due-below=GDLOC",
 		"Drakkenne trinket=GD", "Drakkenne trinket-notes=GD", "Lasinne jewel=GDLOC", "Ossara jewel-notes=GO", "Drakkenne theft=GD",
 		"Ossara way-O=O", "Ossara other-O=O", "Ossara gain-O=GO", "Tsveri way-T=T", "Ossara learnt8=O",

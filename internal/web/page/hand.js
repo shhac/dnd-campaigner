@@ -4,7 +4,7 @@ import { $, el } from './dom.js'
 import { settle, become } from './stage.js'
 import { condition } from './panels.js'
 import { post } from './post.js'
-import { now, world, caughtUp, playing, calledOn, me, member, signed } from './reading.js'
+import { now, world, current, caughtUp, playing, calledOn, me, member, signed } from './reading.js'
 import { icon, label } from './icons.js'
 
 // Each way of doing something: what it's called, what to write, what else can be
@@ -59,6 +59,10 @@ const ways = {
     title: p => (leaning(nudged) ? `Change ${p.name}’s nudge` : `Nudge ${p.name}`), asks: p => `What should ${p.name} lean towards? They’ll do it in their own way.`,
     send: () => (leaning(nudged) ? 'Change it' : 'Nudge'), icon: 'nudge',
   },
+  question: {
+    title: () => 'Ask the Game Master', asks: () => 'What do you want to know? The story waits, and nobody in it hears.',
+    details: asked, send: () => 'Ask',
+  },
 }
 // Where there's no mouse, Enter is easily touched by accident, and starts a line.
 const keys = matchMedia('(pointer:fine)')
@@ -70,14 +74,17 @@ let draft = fresh()
 let nudged = '' // whoever is being nudged, if anybody is
 let amending = false // whether they had yet to hear another when it was opened
 let heard = false // and whether they've heard it since
+let asking = false // whether they've stopped to ask about the game
+let pondering = '' // a question that hasn't been answered yet
+const answers = [] // what they've asked, and through whose eyes
 const written = new Map() // words not sent yet, by what they're for
-const purpose = () => (nudged ? 'nudge ' + nudged : now.game.as)
+const purpose = () => (nudged ? 'nudge ' + nudged : asking ? 'question' : now.game.as)
 let folded = false
 let drawn = '' // what is on show, so that it's built only when that changes
 
 const box = $('#hand')
 const whose = () => member(nudged || now.game.as)
-const way = () => (nudged ? 'nudge' : ways[now.live.yours] ? now.live.yours : draft.way)
+const way = () => (nudged ? 'nudge' : asking ? 'question' : ways[now.live.yours] ? now.live.yours : draft.way)
 
 // hand shows whatever there is to do just now.
 export function hand() {
@@ -89,16 +96,18 @@ export function hand() {
     now.notice = '' // such as that their turn is coming
     Object.assign(draft, reply())
   }
-  const open = !!nudged || now.acting
+  const open = !!nudged || asking || now.acting
   if (!nudged && !now.live.yours) folded = false
-  box.classList.toggle('open', open && !folded)
-  $('#turn').hidden = !(open && folded)
+  const away = folded && !nudged && !asking
+  box.classList.toggle('open', open && !away)
+  $('#turn').hidden = !(open && away)
   offer()
   if (!open) return void (drawn = '')
-  box.style.setProperty('--c', whose().colour)
-  $('#turn').style.setProperty('--c', whose().colour)
+  const colour = whose()?.colour || 'var(--paper)'
+  box.style.setProperty('--c', colour)
+  $('#turn').style.setProperty('--c', colour)
   if (amending && !leaning(nudged)) [amending, heard] = [false, true]
-  const wanted = [nudged, nudged && leaning(nudged), now.live.yours, way(), folded, wearing(), how(), ...have().map(c => c.now), me()?.numbers?.money, ...(me()?.numbers?.things || []).map(t => t.name), ...ways_out(), ...world().stage.people].join(' ')
+  const wanted = [asking, pondering, answers.length, nudged, nudged && leaning(nudged), now.live.yours, way(), folded, wearing(), how(), ...have().map(c => c.now), me()?.numbers?.money, ...(me()?.numbers?.things || []).map(t => t.name), ...ways_out(), ...world().stage.people].join(' ')
   if (wanted === drawn) return
   const first = !drawn
   drawn = wanted
@@ -110,12 +119,12 @@ export function hand() {
 // has just said their name.
 function offer() {
   const b = $('#raise'), { yours } = now.live
-  b.hidden = !playing()
+  b.hidden = !now.live.open || !current()
   if (b.hidden) return
   if (yours) now.asked = false
-  b.classList.toggle('offer', !yours && !now.asked && calledOn())
-  b.style.setProperty('--c', member(now.game.as).colour)
-  b.setAttribute('aria-pressed', !yours && now.asked)
+  b.classList.toggle('offer', playing() && !yours && !now.asked && calledOn())
+  b.style.setProperty('--c', member(now.game.as)?.colour || 'var(--paper)')
+  b.setAttribute('aria-pressed', playing() && !yours && now.asked)
 }
 
 // stand keeps everybody on top of whatever is at the foot of the page.
@@ -133,12 +142,12 @@ function build() {
   const p = whose(), chosen = way(), { title, asks, send, icon: picture = 'send', done = 'I’m done', tab, details } = ways[chosen]
   const typing = box.querySelector('textarea:focus'), at = typing && [typing.selectionStart, typing.selectionEnd]
   box.replaceChildren(
-    el('header', {}, el('h2', {}, title ? title(p) : `Your turn, ${p.name}`), tab ? el('span', { className: 'am' }, how()) : '', nudged ? button('drop', 'close', 'Close') : button('fold', 'fold', 'Put this away for now')),
+    el('header', {}, el('h2', {}, title ? title(p) : `Your turn, ${p.name}`), tab ? el('span', { className: 'am' }, how()) : '', nudged || asking ? button('drop', 'close', 'Close') : button('fold', 'fold', 'Put this away for now')),
     tab ? tabs(chosen) : '',
     asks ? el('textarea', { rows: 2, placeholder: asks(p), maxLength: 2000, value: written.get(purpose()) ?? now.live.nudged?.[nudged] ?? '', enterKeyHint: keys.matches ? 'send' : 'enter', 'aria-label': asks(p) }) : '',
     el('div', { className: 'how ' + chosen }, ...(details?.(now.game.self || { checks: [], conflicts: [] }) || [])),
     el('p', { className: 'no', role: 'alert' }),
-    el('div', { className: 'go' }, worded('send', picture, send()), nudged ? (leaning(nudged) ? worded('unsay', 'close', 'Take it back') : '') : worded('done', 'done', done)))
+    el('div', { className: 'go' }, worded('send', picture, send()), asking && !nudged ? '' : nudged ? (leaning(nudged) ? worded('unsay', 'close', 'Take it back') : '') : worded('done', 'done', done)))
   tell(aside(p))
   const text = typing && box.querySelector('textarea')
   if (!text) return
@@ -238,9 +247,39 @@ function growing() {
   return [...become(all, 3), el('h3', {}, 'And choose one:'), ...open.map(way)]
 }
 
+// asked is what they've asked while looking through these eyes, the latest last.
+function asked() {
+  const mine = answers.filter(a => a.as === now.game.as).slice(-3)
+  const pair = (q, a) => [el('dt', {}, q), el('dd', {}, a)]
+  if (!mine.length && !pondering) return []
+  return [el('dl', {}, ...mine.flatMap(({ q, a }) => pair(q, a)), ...(pondering ? pair(pondering, 'Looking back over it…') : []))]
+}
+
+// enquire asks about the game as far as they've read, which can be some way
+// behind it.
+async function enquire(text) {
+  if (pondering) return
+  const as = now.game.as, q = text.value.trim()
+  pondering = q
+  written.delete('question')
+  text.value = ''
+  hand()
+  const answer = await post('question', { text: q, n: current().n })
+  pondering = ''
+  if (answer.ok) answers.push({ as, q, a: answer.says })
+  else written.set('question', q)
+  if (!asking) return answer.ok && signal('The Game Master has answered you.')
+  drawn = ''
+  hand()
+  if (!answer.ok) refused(answer.says)
+  box.querySelector('dl')?.scrollTo(0, 1e6)
+}
+const signal = says => { now.notice = says; changed() }
+
 async function send() {
   const doing = way(), who = nudged, sent = purpose(), text = box.querySelector('textarea')
   if (text && !text.value.trim()) return text.focus()
+  if (doing === 'question') return enquire(text)
   if (doing === 'offered' && !draft.grow) return tell('Pick one of them first.')
   if (doing === 'say' && draft.whisper && !draft.to.length) return tell('Pick who hears it, or say it aloud.')
   const answer = await (who ? post('seat', { who, do: 'nudge', text: text.value }) : post('move', { tool: ways[doing].tool || doing, with: ways[doing].args(text?.value.trim() || '') }))
@@ -258,6 +297,7 @@ async function send() {
 // taken back. There's only ever one, so another takes its place.
 export const leaning = id => now.live.nudged?.[id] !== undefined
 function aside(p) {
+  if (asking && !nudged) return ''
   if (heard) return `${p.name} has heard the last one. This would be another.`
   return leaning(nudged) && !now.live.nudged[nudged] ? 'Somebody else’s nudge is waiting. Yours would take its place.' : ''
 }
@@ -285,8 +325,9 @@ const tell = says => { box.querySelector('.no').textContent = says }
 const refused = says => tell(says || 'That didn’t reach the table. Try again.')
 
 export function drop(says = '') {
-  if (!nudged) return
+  if (!nudged && !asking) return
   nudged = ''
+  asking = false
   amending = heard = false
   drawn = ''
   now.notice = says
@@ -294,7 +335,19 @@ export function drop(says = '') {
   changed()
 }
 
+// question opens the way to ask about the game, and the story waits meanwhile.
+export function question() {
+  nudged = ''
+  asking = true
+  drawn = ''
+  box.replaceChildren()
+  changed()
+  box.querySelector('textarea').focus()
+}
+export const stopped = () => asking
+
 export function nudge(id) {
+  asking = false
   nudged = id
   amending = leaning(id)
   heard = false
@@ -344,7 +397,7 @@ let changed = () => {}
 // take sets this up, and is told what to do when there's news.
 export function take(then) {
   changed = then
-  label($('#raise'), 'raise', 'Speak next')
+  label($('#raise'), 'raise', 'Put up your hand')
   $('#turn').replaceChildren(icon('raise'), 'Your turn')
   $('#turn').addEventListener('click', () => fold(false))
   box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pressed(b) })

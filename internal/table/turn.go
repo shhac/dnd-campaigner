@@ -78,6 +78,9 @@ func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*tur
 			return now, err
 		}
 	}
+	if err := t.hearAsides(now.who); err != nil {
+		return now, err
+	}
 	if err := t.stir(now); err != nil {
 		return now, err
 	}

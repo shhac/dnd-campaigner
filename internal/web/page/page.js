@@ -4,14 +4,14 @@ import { $ } from './dom.js'
 import { now, world, forget, current, shown, finished, caughtUp, lastPart, isPlate, wordsShown, playing, member } from './reading.js'
 import { backdrop, drawPeople, drawThinking, say, thread, alarm } from './stage.js'
 import { dice } from './dice.js'
-import { ahead, where, party, status, sheet, choices } from './panels.js'
+import { ahead, where, party, status, sheet, choices, raising } from './panels.js'
 import { book, openBook, reread, unfold } from './book.js'
 import { label } from './icons.js'
 import { controls, menu, toggle } from './options.js'
 import { sound, play, mute, turn, wake } from './sound.js'
 import { music, score, feeling, hush, turnMusic } from './music.js'
 import { post } from './post.js'
-import { hand, nudge, relent, drop, take } from './hand.js'
+import { hand, nudge, relent, drop, take, question, stopped } from './hand.js'
 import { start, ask, refused } from './start.js'
 import { begin as unseen, fetchPictures, due, reveal, picture, late, onShow, leave } from './moment.js'
 
@@ -111,7 +111,15 @@ async function begin(id) {
   if (now.game.as) open('')
 }
 
-async function raise() {
+// raise is a hand going up: to go next as whoever they play, or to stop and ask
+// about the game. With nobody to speak as, or their turn already here, only the
+// second makes sense.
+function raise(b) {
+  if (playing() && !now.live.yours) return raising(b)
+  question()
+}
+
+async function cutIn() {
   const answer = await post('seat', { who: now.game.as, do: 'ask' })
   now.asked = answer.ok
   hand()
@@ -144,7 +152,7 @@ function putAway() {
 }
 
 function byItself() {
-  if ($('.side.open')) return // it covers the words, and closing it starts the clock again
+  if ($('.side.open') || stopped()) return // it covers the words, and closing it starts the clock again
   turned = performance.now()
   onward()
 }
@@ -328,7 +336,8 @@ const carrying = {
 const named = {
   how: () => { toggle(false); ask(true) },
   eyes: b => choices(b.dataset.id, b),
-  raise, back,
+  raise, back, question,
+  speak: cutIn,
   spot: ahead,
   secret: () => open('', !now.game.private),
   next: pressOn,
@@ -356,7 +365,7 @@ document.addEventListener('click', e => {
   if (onShow()) return pressOn()
   const b = e.target.closest('button'), on = pressedOn(e)
   if (!e.target.closest('#options,#cog')) toggle(false)
-  if (!e.target.closest('#choices,.card,.who,#eyes')) $('#choices').classList.remove('open')
+  if (!e.target.closest('#choices,.card,.who,#eyes,#raise')) $('#choices').classList.remove('open')
   if (e.detail) e.target.closest('button,input')?.blur() // or space would press it again
   if (on && now.game) return pressOn()
   if (!b || !now.game || b.closest('#hand,#turn')) return // hand.js has those

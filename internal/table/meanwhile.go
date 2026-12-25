@@ -35,7 +35,7 @@ func overdue(e, h game.Event) bool {
 	switch e.Kind {
 	case game.Beat, game.Session, game.Prologue:
 		return true
-	case game.Described, game.Introduced, game.Promised, game.Setting, game.Aimed, game.Face, game.Sorted, game.Pictured, game.Passing, game.Ate, game.Noted, game.Counted:
+	case game.Described, game.Introduced, game.Promised, game.Setting, game.Aimed, game.Face, game.Sorted, game.Pictured, game.Passing, game.Ate, game.Noted, game.Counted, game.Aside:
 		return false // these only say how things stand, whenever they're shown
 	}
 	return slices.ContainsFunc(h.SeenBy, func(id string) bool { return id != game.GM && e.Witnessed(id) })

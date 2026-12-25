@@ -17,6 +17,7 @@ export const now = {
 // How each kind of line is told. Room is how many letters go in one part.
 const kinds = {
   recap: { room: 300, boxed: true },
+  aside: { room: 300, boxed: true },
   changed: { boxed: true },
   milestone: { room: 300, boxed: true },
   grew: { boxed: true, plate: true },

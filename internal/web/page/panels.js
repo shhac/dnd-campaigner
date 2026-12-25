@@ -111,6 +111,23 @@ export function choices(id, touched) {
     open && !theirs && leaning(id) ? choice('close', 'Take back the nudge', { 'data-relent': id }) : '',
     open && !theirs ? choice('raise', `Play as ${p.name}`, { 'data-sit': id }) : '',
     open && theirs ? choice('out', 'Hand them back', { 'data-rise': id }) : '')
+  beside(box, touched)
+}
+
+// raising is what somebody who has put their hand up wants.
+export function raising(touched) {
+  const box = $('#choices'), p = member(now.game.as), again = box.classList.contains('open') && box.dataset.of === 'raise'
+  box.classList.toggle('open', !again)
+  if (again) return
+  box.dataset.of = 'raise'
+  box.style.setProperty('--c', p.colour)
+  box.replaceChildren(el('h3', {}, 'You’d like to…'),
+    el('button', { id: 'speak' }, face(p), el('span', {}, `Speak next, as ${p.name}`)),
+    el('button', { id: 'question' }, icon('question'), el('span', {}, 'Ask the Game Master', el('small', {}, 'Outside the story'))))
+  beside(box, touched)
+}
+
+function beside(box, touched) {
   const at = touched.getBoundingClientRect(), above = Math.max(8, Math.min(at.top, innerHeight * .8) - box.offsetHeight - 8)
   box.style.setProperty('left', Math.max(8, Math.min(at.left, innerWidth - box.offsetWidth - 8)) + 'px')
   box.style.setProperty('top', above + 'px')

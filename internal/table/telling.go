@@ -55,6 +55,15 @@ func (t *Table) tell(to string, e game.Event) string {
 		return "[" + strings.TrimSpace(who+": a secret to keep") + "] " + e.Text + " " + ended(e.Secret.Why)
 	case game.Learnt:
 		return fmt.Sprintf("[%s found out “%s”]", strings.Join(t.names(e.Who), ", "), e.Reveals[0])
+	case game.Aside:
+		if to != game.GM || e.Actor == game.GM {
+			return ""
+		}
+		asker := "somebody watching"
+		if e.Actor != watching {
+			asker = "whoever is looking through " + t.name(e.Actor)
+		}
+		return "[Outside the story, " + asker + " asks: " + e.Text + "]"
 	case game.Nudge:
 		return "[Which way you're leaning] " + e.Text + t.since(e)
 	case game.Noted:

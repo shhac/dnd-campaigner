@@ -151,6 +151,8 @@ func (v *view) shows(e game.Event) bool {
 			before := v.learnt.Aims[id].What
 			return (id == v.As || v.Everyone() && v.open(e.Who, v.state.Beside(id))) && before != e.Text && (before == "" || !v.underway)
 		})
+	case game.Aside:
+		return e.Actor == game.GM && (!v.Everyone() || !slices.ContainsFunc(e.SeenBy, v.campaign.InParty))
 	case game.Recap, game.Changed: // each has their own, and whoever watches everyone has the one that's nobody's
 		return !v.Everyone() || !slices.ContainsFunc(e.SeenBy, v.campaign.InParty)
 	case game.Time:

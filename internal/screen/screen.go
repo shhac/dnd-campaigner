@@ -128,6 +128,10 @@ func (s *Screen) Event(e game.Event) {
 		if !s.Everyone() || !slices.ContainsFunc(e.SeenBy, s.campaign.InParty) {
 			s.block(s.paint(bold, "Previously"), "", e.Text)
 		}
+	case game.Aside:
+		if e.Actor == game.GM && (!s.Everyone() || !slices.ContainsFunc(e.SeenBy, s.campaign.InParty)) {
+			s.block(s.paint(bold, "The Game Master"), "outside the story", e.Text)
+		}
 	case game.Changed:
 		if !s.Everyone() || !slices.ContainsFunc(e.SeenBy, s.campaign.InParty) {
 			for _, c := range e.Changes {

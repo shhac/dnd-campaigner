@@ -113,6 +113,7 @@ func (s *Server) handler() http.Handler {
 	mux.HandleFunc("POST /begin", s.beginning)
 	mux.HandleFunc("POST /seat", s.seating)
 	mux.HandleFunc("POST /move", s.moving)
+	mux.HandleFunc("POST /question", s.questioning)
 	return s.guard(mux)
 }
 

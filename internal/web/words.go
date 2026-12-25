@@ -32,6 +32,9 @@ func (v *view) word(e game.Event, line *Line) {
 	case game.Recap:
 		line.caption("Previously", "")
 		line.Text = v.spans(e.Text)
+	case game.Aside:
+		line.caption("The Game Master", "outside the story")
+		line.Text = v.spans(e.Text)
 	case game.Changed:
 		line.caption("What you changed", "")
 		if v.Everyone() {
