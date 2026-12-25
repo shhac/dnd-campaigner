@@ -52,10 +52,10 @@ func TestAPromiseIsKeptBesideThoseItIsBetween(t *testing.T) {
 		game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{"cast/pell"}, Name: "Pell", Voice: "the lamplighter", Place: road, SeenBy: withGM()},
 		game.Event{Kind: game.Speech, Actor: "lasinne", Text: "Ho there.", SeenBy: withGM(all...)},
 		game.Event{Kind: game.Speech, Actor: "cast/pell", Voice: "the lamplighter", Text: "I'll wait up.", SeenBy: withGM(append(pair, "cast/pell")...)},
-		game.Event{Kind: game.Promised, Actor: game.GM, Who: []string{"cast/pell"}, To: []string{"ossara"}, Text: "I'll wait up.", Settle: 5, SeenBy: withGM(append(pair, "cast/pell")...)},
+		game.Event{Kind: game.Promised, Actor: game.GM, Who: []string{"cast/pell"}, To: []string{"ossara"}, Text: "I'll wait up.", Of: 5, SeenBy: withGM(append(pair, "cast/pell")...)},
 		game.Event{Kind: game.Introduced, Actor: game.GM, Who: []string{"cast/pell"}, Text: "the lamplighter", Seems: "Kindly. They held the door.", SeenBy: withGM("ossara")},
 		game.Event{Kind: game.Narration, Actor: game.GM, Text: "Dusk.", SeenBy: withGM(all...)},
-		game.Event{Kind: game.Promised, Actor: game.GM, Who: []string{"cast/pell"}, To: []string{"ossara"}, Text: "I'll wait up.", Settle: 6, Outcome: game.PromiseBroken, SeenBy: withGM("ossara")},
+		game.Event{Kind: game.Promised, Actor: game.GM, Who: []string{"cast/pell"}, To: []string{"ossara"}, Text: "I'll wait up.", Of: 6, Outcome: game.PromiseBroken, SeenBy: withGM("ossara")},
 		game.Event{Kind: game.Journal, Actor: "ossara", Text: "Hm.", Wondering: []game.Question{{About: "cast/pell", What: "Why wait?"}}, SeenBy: []string{"ossara"}},
 		game.Event{Kind: game.Session, Closed: true, SeenBy: withGM(all...)},
 	)

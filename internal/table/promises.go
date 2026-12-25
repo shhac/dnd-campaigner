@@ -139,7 +139,7 @@ func quotes(text, words string) bool {
 }
 
 func (t *Table) vow(said game.Event, words string, to []string) error {
-	_, err := t.write(game.Event{Kind: game.Promised, Actor: game.GM, Who: []string{said.Actor}, To: to, Text: game.Unquoted(strings.TrimSpace(words)), Settle: said.Seq, SeenBy: said.SeenBy})
+	_, err := t.write(game.Event{Kind: game.Promised, Actor: game.GM, Who: []string{said.Actor}, To: to, Text: game.Unquoted(strings.TrimSpace(words)), Of: said.Seq, SeenBy: said.SeenBy})
 	return err
 }
 
@@ -182,7 +182,7 @@ func (t *Table) outcome(_ *turn, a outcomeArgs) (string, error) {
 	if len(ids) == 0 {
 		return "", seat.Refuse("None of them knew of the promise. If nobody who did can tell what came of it, leave it until they can.")
 	}
-	return t.record(game.Event{Kind: game.Promised, Actor: game.GM, Who: []string{p.From}, To: p.To, Text: p.Words, Settle: p.Seq, Outcome: a.How, SeenBy: withGM(ids)}, "They'll remember.")
+	return t.record(game.Event{Kind: game.Promised, Actor: game.GM, Who: []string{p.From}, To: p.To, Text: p.Words, Of: p.Seq, Outcome: a.How, SeenBy: withGM(ids)}, "They'll remember.")
 }
 
 // promises reminds the GM of every one that nothing has come of yet.

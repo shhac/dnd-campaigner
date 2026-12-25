@@ -37,7 +37,7 @@ func TestStateSurvivesReopening(t *testing.T) {
 	record(t, l, Event{Kind: Move, Who: []string{"bo"}, Place: "the cellar", SeenBy: all})
 	first := record(t, l, Event{Kind: Attempt, Actor: "bo", Text: "picks the lock", SeenBy: []string{GM, "bo"}})
 	record(t, l, Event{Kind: Attempt, Actor: "ann", Text: "listens", SeenBy: []string{GM, "ann"}})
-	record(t, l, Event{Kind: Ruling, Settle: first.Seq, SeenBy: []string{GM}})
+	record(t, l, Event{Kind: Ruling, Of: first.Seq, SeenBy: []string{GM}})
 	record(t, l, Event{Kind: Beat, SeenBy: []string{GM}})
 	before := Replay(l.Events())
 	if _, err := OpenLog(file); err == nil {

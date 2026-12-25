@@ -294,9 +294,8 @@ func (t *Table) try(now *turn, id string, a tryArgs) (string, error) {
 	return answer, err
 }
 
-// settleConflict rolls on one of a character's own rows. Only they learn of it.
 // settleConflict rolls on one of somebody's inner conflicts, about something in
-// particular if the GM has asked them.
+// particular if the GM has asked them. Only they learn of it.
 func (t *Table) settleConflict(id string, row campaign.Conflict, about string) (string, error) {
 	rolled := t.Roll.D20(0, dice.Normal)
 	over := row.When

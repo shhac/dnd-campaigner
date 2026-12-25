@@ -30,7 +30,7 @@ func (t *Table) pays(e game.Event, paid price) {
 // expected to have every sheet by heart.
 func (t *Table) sheetSays(to string, e game.Event) string {
 	c, ok := t.Campaign.Character(e.Actor)
-	if to != game.GM || !ok || e.Settle > 0 { // a reaction, which the table sees to
+	if to != game.GM || !ok || e.Of > 0 { // a reaction, which the table sees to
 		return ""
 	}
 	said := ""
@@ -81,7 +81,7 @@ func (t *Table) settles(e game.Event, who string) bool {
 	case game.Roll:
 		return e.Actor == who
 	case game.Ruling:
-		return e.Settle > 0 && t.Log.Events()[e.Settle-1].Actor == who
+		return e.Of > 0 && t.Log.Events()[e.Of-1].Actor == who
 	}
 	return false
 }

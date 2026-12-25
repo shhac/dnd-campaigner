@@ -38,11 +38,10 @@ func lasts(c game.Condition) string {
 // seeAlive is this viewer finding somebody they thought dead standing there,
 // having been brought back out of their sight.
 func (v *view) seeAlive() {
-	back := slices.DeleteFunc(slices.Clone(v.learnt.Dead), func(id string) bool {
-		return slices.Contains(v.state.Dead, id) || !slices.Contains(v.stage.People, id)
-	})
-	if len(back) > 0 {
-		v.learnt.Apply(game.Event{Kind: game.Arrival, Who: back})
+	for _, id := range slices.Clone(v.learnt.Dead) {
+		if !slices.Contains(v.state.Dead, id) && slices.Contains(v.stage.People, id) {
+			v.learnt.Revive(id)
+		}
 	}
 }
 

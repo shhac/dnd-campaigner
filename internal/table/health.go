@@ -104,7 +104,7 @@ func (t *Table) harm(c campaign.Character, known []string, from string, lost int
 	case after.Left == 0:
 		return c.Name + " has no hit points left and is out cold. They have no turns, and take in nothing unless you narrate it to them alone, such as a dream. The table rolls their death saves as each round begins, and heal brings them round. Narrate it.", nil
 	}
-	return fmt.Sprintf("%s loses %d and has %s left. %sNarrate it, without the numbers.", c.Name, -after.Change, after, stood), nil
+	return fmt.Sprintf("%s loses %d and has %s left. %s", c.Name, -after.Change, after, stood) + strings.TrimSpace(narrateIt), nil
 }
 
 // stands has whatever keeps somebody on their feet do so, if they have it left,
@@ -152,7 +152,7 @@ func (t *Table) heal(_ *turn, a hurtArgs) (string, error) {
 		return "", seat.Refuse("%s has %d extra hit points already, and they don't add up.", c.Name, before.Extra)
 	}
 	return t.record(game.Event{Kind: game.Hurt, Actor: c.ID, Text: a.From, Roll: rolled, Points: &after, SeenBy: known},
-		fmt.Sprintf("%s has %s. Narrate it, without the numbers.", c.Name, after))
+		fmt.Sprintf("%s has %s.", c.Name, after)+narrateIt)
 }
 
 // patient is whose hit points change, and who knows.

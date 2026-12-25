@@ -6,8 +6,6 @@ import (
 	"regexp"
 	"slices"
 	"strings"
-
-	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
 // This file tells people which phrases they've worn out. A model can't hear its
@@ -32,7 +30,7 @@ func (t *Table) wornOut(id string) []string {
 	in := map[string]int{}
 	lines := 0
 	for _, e := range slices.Backward(t.Log.Events()) {
-		if e.Actor != id || !slices.Contains([]game.Kind{game.Narration, game.Speech, game.Action, game.Attempt}, e.Kind) {
+		if e.Actor != id || !e.Played() {
 			continue
 		}
 		for phrase := range t.phrases(e.Text) {

@@ -148,7 +148,7 @@ func (t *Table) noRoll(_ *turn, a noRollArgs) (string, error) {
 // rule records the GM's side of a result, and answers whatever that character
 // was waiting on.
 func (t *Table) rule(id, ruling string) (string, error) {
-	return t.record(game.Event{Kind: game.Ruling, Actor: game.GM, Text: ruling, Settle: t.pending(id), SeenBy: []string{game.GM}}, ruling)
+	return t.record(game.Event{Kind: game.Ruling, Actor: game.GM, Text: ruling, Of: t.pending(id), SeenBy: []string{game.GM}}, ruling)
 }
 
 // pending is the event number of a character's oldest unsettled attempt.

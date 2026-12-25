@@ -31,9 +31,9 @@ func played(t *testing.T) (Store, Game) {
 	defer l.Close()
 	all := []string{GM, "ossara"}
 	for _, e := range []Event{
-		{Kind: Session, Who: []string{"ossara"}}, {Kind: Narration, Text: "one"}, {Kind: Pictured, Settle: 2, Look: "2.webp"},
+		{Kind: Session, Who: []string{"ossara"}}, {Kind: Narration, Text: "one"}, {Kind: Pictured, Of: 2, Look: "2.webp"},
 		{Kind: Session, Closed: true}, {Kind: Sorted},
-		{Kind: Session, Who: []string{"ossara"}}, {Kind: Pictured, Settle: 6, Look: "6.webp"}, {Kind: Session, Closed: true},
+		{Kind: Session, Who: []string{"ossara"}}, {Kind: Pictured, Of: 6, Look: "6.webp"}, {Kind: Session, Closed: true},
 		{Kind: Session, Who: []string{"ossara"}}, {Kind: Narration, Text: "three"},
 	} {
 		e.SeenBy = all

@@ -84,3 +84,12 @@ func TestSortingNeverHoldsUpAGame(t *testing.T) {
 		t.Error("something was recorded after it stopped")
 	}
 }
+
+func TestOnlyTheStoryIsSearchedForNames(t *testing.T) {
+	s := &Sorter{heard: make(chan game.Event, 2)}
+	s.Hear(game.Event{Kind: game.Journal, Text: "I met Wren."})
+	s.Hear(game.Event{Kind: game.Action, Text: "She waves to Wren."})
+	if len(s.heard) != 1 || (<-s.heard).Kind != game.Action {
+		t.Error("a journal was searched")
+	}
+}

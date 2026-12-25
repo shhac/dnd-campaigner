@@ -199,40 +199,46 @@ func (t *Table) placeFor(asked string, before game.Role, s game.State) (string, 
 	return places(s)[0], nil
 }
 
+// cueable is whom the GM means to cue, or why they can't be cued just now.
+func (t *Table) cueable(now *turn, a cueArgs) (string, error) {
+	id, ok := t.inCast(a.Who)
+	if !ok {
+		return "", seat.Refuse("%s isn't in play. Bring them in with enter first.", a.Who)
+	}
+	if err := needs(a.Prompt); err != nil {
+		return "", err
+	}
+	if err := now.stillUnsaid(); err != nil {
+		return "", err
+	}
+	if now.cues == maxCues {
+		return "", seat.Refuse("That's plenty from them for now. Hand over, so the party can answer.")
+	}
+	if t.state().Helpless(id) {
+		return "", seat.Refuse("%s can't do anything just now.", t.name(id))
+	}
+	if !t.withinHearing(id) {
+		if err := t.tooSoon(now, id); err != nil {
+			return "", err
+		}
+	}
+	if err := t.oriented(id); err != nil {
+		return "", err
+	}
+	if err := t.unheard(now, fromThem(id)); err != nil {
+		return "", err
+	}
+	return id, t.unopened()
+}
+
 // cue gives someone outside the party a turn inside the GM's own, so that what
 // they do can be answered in the same breath.
 func (t *Table) cue(ctx context.Context, a cueArgs) (string, error) {
 	var gm *turn
 	id, err := gmTool(t, func(now *turn, a cueArgs) (string, error) {
-		id, ok := t.inCast(a.Who)
-		if !ok {
-			return "", seat.Refuse("%s isn't in play. Bring them in with enter first.", a.Who)
-		}
-		if err := needs(a.Prompt); err != nil {
+		id, err := t.cueable(now, a)
+		if err != nil {
 			return "", err
-		}
-		if err := now.stillUnsaid(); err != nil {
-			return "", err
-		}
-		if now.cues == maxCues {
-			return "", seat.Refuse("That's plenty from them for now. Hand over, so the party can answer.")
-		}
-		if t.state().Helpless(id) {
-			return "", seat.Refuse("%s can't do anything just now.", t.name(id))
-		}
-		if !t.withinHearing(id) {
-			if err := t.tooSoon(now, id); err != nil {
-				return "", err
-			}
-		}
-		if err := t.oriented(id); err != nil {
-			return "", err
-		}
-		if err := t.unheard(now, fromThem(id)); err != nil {
-			return "", err
-		}
-		if t.unopened() {
-			return "", seat.Refuse("This scene hasn't opened yet. Use narrate first, so that whoever is watching knows where this is and what's going on.")
 		}
 		now.cues++
 		now.nested.Add(1)

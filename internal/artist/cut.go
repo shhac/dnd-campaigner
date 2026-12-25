@@ -50,6 +50,12 @@ func write(file string, encode func(io.Writer) error) error {
 	return errors.Join(encode(f), f.Close())
 }
 
+func asWebP(file string, im image.Image, quality int) error {
+	return write(file, func(w io.Writer) error {
+		return webp.Encode(w, im, webp.Options{Quality: quality, Method: webp.DefaultMethod})
+	})
+}
+
 // usable says whether a drawing can be cut out: upright, on plain green, with a
 // person in it.
 func usable(file string) error {
@@ -184,9 +190,7 @@ func cutOne(from, to string, width int, scale float64) (art.Head, error) {
 	if err != nil {
 		return art.Head{}, err
 	}
-	return head(out), write(to, func(w io.Writer) error {
-		return webp.Encode(w, out, webp.Options{Quality: quality, Method: webp.DefaultMethod})
-	})
+	return head(out), asWebP(to, out, quality)
 }
 
 // place stands a figure in the middle of the bottom edge.
@@ -250,7 +254,5 @@ func reference(from, to string) error {
 	if err != nil {
 		return err
 	}
-	return write(to, func(w io.Writer) error {
-		return webp.Encode(w, im, webp.Options{Quality: 90, Method: webp.DefaultMethod})
-	})
+	return asWebP(to, im, 90)
 }

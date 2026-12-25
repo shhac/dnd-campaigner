@@ -17,8 +17,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/gen2brain/webp"
-
 	"github.com/shhac/dnd-campaigner/internal/art"
 	"github.com/shhac/dnd-campaigner/internal/game"
 )
@@ -116,9 +114,7 @@ func widescreen(from, to string) error {
 	high := min(b.Dy(), b.Dx()*9/16)
 	out := image.NewRGBA(image.Rect(0, 0, b.Dx(), high))
 	draw.Draw(out, out.Bounds(), im, image.Pt(0, (b.Dy()-high)/2), draw.Src)
-	return write(to, func(w io.Writer) error {
-		return webp.Encode(w, out, webp.Options{Quality: landQuality, Method: webp.DefaultMethod})
-	})
+	return asWebP(to, out, landQuality)
 }
 
 const landEnding = `Weather: nothing falling. No rain, snowflakes or drops in the air, even if the words above mention them, because the page draws those itself. Wet ground and settled snow are fine.

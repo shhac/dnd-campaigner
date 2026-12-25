@@ -26,7 +26,7 @@ func TestThingsAreCountedBetweenPeopleWhoeverBeganThem(t *testing.T) {
 		{Who: []string{"lasinne"}, To: []string{"ossara"}, Text: "lied to"},
 		{Who: []string{"lasinne"}, Text: "sang"},
 		{Who: []string{"ossara"}, To: []string{"verdakho"}, Text: "kissed", Together: true},
-		{Closed: true, Settle: 40},
+		{Closed: true, Of: 40},
 	} {
 		e.Seq, e.Kind = i+1, Counted
 		s.Apply(e)

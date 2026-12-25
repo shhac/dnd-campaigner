@@ -170,8 +170,8 @@ func (s *State) tick(id string) {
 	s.Bodies[id] = b
 }
 
-// revive is somebody who died being in the game again.
-func (s *State) revive(id string) {
+// Revive is somebody who died being in the game again.
+func (s *State) Revive(id string) {
 	if !slices.Contains(s.Dead, id) {
 		return
 	}

@@ -66,12 +66,7 @@ func (t *Table) sceneOf(words string) (scene, bool) {
 		if i < from {
 			break
 		}
-		switch e.Kind {
-		case game.Narration, game.Speech, game.Action, game.Attempt:
-		default:
-			continue
-		}
-		if !quotes(e.Text, words) {
+		if !e.Played() || !quotes(e.Text, words) {
 			continue
 		}
 		s := scene{of: e, before: events[:i+1], then: game.Replay(events[:i+1])}
@@ -127,7 +122,7 @@ func (t *Table) illustrate(_ *turn, a illustrateArgs) (string, error) {
 	if p, light, shown := t.Gallery.Shown(s.place, s.then.Scenery(s.place)); shown {
 		m.Place = p.File(light)
 	}
-	t.sketch(m, game.Event{Kind: game.Pictured, Actor: game.GM, Settle: s.of.Seq, Text: words, SeenBy: withGM(s.seenBy)})
+	t.sketch(m, game.Event{Kind: game.Pictured, Actor: game.GM, Of: s.of.Seq, Text: words, SeenBy: withGM(s.seenBy)})
 	return "It's being drawn. Carry on: nobody waits for it.", nil
 }
 
@@ -165,7 +160,7 @@ func (t *Table) sitter(id string, then game.State) art.Sitter {
 func (t *Table) drawnSoFar() int {
 	n := len(t.plates.asked)
 	for _, e := range t.thisSession() {
-		if e.Kind == game.Pictured && !t.plates.asked[e.Settle] {
+		if e.Kind == game.Pictured && !t.plates.asked[e.Of] {
 			n++
 		}
 	}
@@ -175,11 +170,11 @@ func (t *Table) drawnSoFar() int {
 // sketch has a moment drawn at once, without waiting for a desk: its reader may
 // be a minute away from it.
 func (t *Table) sketch(m art.Moment, e game.Event) {
-	t.plates.asked[e.Settle] = true
+	t.plates.asked[e.Of] = true
 	t.plates.left++
 	ctx := t.life
 	t.work.Go(func() {
-		picture, err := t.DrawMoment(ctx, e.Settle, m)
+		picture, err := t.DrawMoment(ctx, e.Of, m)
 		t.studio.done <- func() error {
 			t.plates.left--
 			if err != nil {

@@ -165,17 +165,18 @@ func (t *Table) oriented(ids ...string) error {
 	return seat.Refuse("%s\nThen do this again.", strings.Join(missing, "\n"))
 }
 
-// unopened is whether a scene has begun and nobody has been told how it opens.
-func (t *Table) unopened() bool {
+// unopened refuses to have anything happen in a scene that has begun without
+// anybody being told how it opens.
+func (t *Table) unopened() error {
 	for _, e := range slices.Backward(t.Log.Events()) {
 		switch e.Kind {
 		case game.Narration:
-			return false
+			return nil
 		case game.Beat:
-			return true
+			return seat.Refusal("This scene hasn't opened yet. Use narrate first, so that whoever is watching knows where this is and what's going on.")
 		}
 	}
-	return false
+	return nil
 }
 
 func (t *Table) aimless(ids []string) string {
@@ -259,17 +260,17 @@ func (t *Table) tellFooting(to string, e game.Event) string {
 		}
 		return fmt.Sprintf("[What %s would be trying to do] %s", strings.Join(t.names(e.Who), ", "), e.Text)
 	}
-	return fmt.Sprintf("[Who %s is] %s", t.called(e.Who[0]), introduction(e))
+	return fmt.Sprintf("[Who %s is] %s", t.called(e.Who[0]), introduction(game.About{Known: e.Text, Here: e.Here, Seems: e.Seems}))
 }
 
 // introduction is all that somebody was told of another in one go.
-func introduction(e game.Event) string {
-	parts := []string{e.Text}
-	if e.Here != "" {
-		parts = append(parts, "Here because: "+e.Here)
+func introduction(a game.About) string {
+	parts := []string{a.Known}
+	if a.Here != "" {
+		parts = append(parts, "Here because: "+a.Here)
 	}
-	if e.Seems != "" {
-		parts = append(parts, "How they seem to you: "+e.Seems)
+	if a.Seems != "" {
+		parts = append(parts, "How they seem to you: "+a.Seems)
 	}
 	return strings.Join(slices.DeleteFunc(parts, func(s string) bool { return s == "" }), ". ")
 }

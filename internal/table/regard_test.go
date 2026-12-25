@@ -240,7 +240,7 @@ func TestWhatHappensIsCountedByWhoeverSawIt(t *testing.T) {
 
 func TestOneThingToldInTwoPartsIsCountedOnce(t *testing.T) {
 	kissed := func(line int, by string, to ...string) game.Event {
-		return game.Event{Kind: game.Counted, Who: []string{by}, To: []string{"ossara"}, Text: "kissed", Settle: line, SeenBy: withGM(to)}
+		return game.Event{Kind: game.Counted, Who: []string{by}, To: []string{"ossara"}, Text: "kissed", Of: line, SeenBy: withGM(to)}
 	}
 	whole := kissed(10, "drakkenne", four...)
 	for name, c := range map[string]struct {

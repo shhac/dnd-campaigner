@@ -109,11 +109,17 @@ func (s *State) expose(id string, e Event) {
 	if !already || (s.Sights[place].Over == "" && s.Falling()) { // nobody has said that they're out of it
 		return
 	}
+	s.dry(id, wet, e.Played() && e.Witnessed(id))
+}
+
+// dry has somebody who's out of it a little drier. It takes them as long as
+// drying says, in lines they've seen since or in time gone by.
+func (s *State) dry(id string, wet Wet, line bool) {
 	if !wet.drying {
 		s.Wet[id] = Wet{How: wet.How, Out: s.Clock, drying: true}
 		return
 	}
-	if e.Witnessed(id) && slices.Contains([]Kind{Speech, Action, Attempt, Narration}, e.Kind) {
+	if line {
 		wet.Lines++
 	}
 	s.Wet[id] = wet

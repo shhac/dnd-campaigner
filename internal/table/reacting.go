@@ -137,7 +137,7 @@ func would(r campaign.Reaction) string {
 }
 
 func (t *Table) braces(ctx context.Context, b game.Blow, one bracer) error {
-	asked := game.Event{Kind: game.Braced, Actor: one.id, Settle: b.Seq, Text: t.looming(b, one.id), Options: one.options, SeenBy: []string{game.GM, one.id}}
+	asked := game.Event{Kind: game.Braced, Actor: one.id, Of: b.Seq, Text: t.looming(b, one.id), Options: one.options, SeenBy: []string{game.GM, one.id}}
 	if b.Asked == nil || b.Asked.Actor != one.id {
 		if _, err := t.write(asked); err != nil {
 			return err
@@ -152,7 +152,7 @@ func (t *Table) braces(ctx context.Context, b game.Blow, one bracer) error {
 	if now := t.state().Blow; now == nil || now.Answered(one.id) {
 		return nil
 	}
-	_, err := t.write(game.Event{Kind: game.Reacted, Actor: one.id, Settle: b.Seq, SeenBy: []string{game.GM, one.id}})
+	_, err := t.write(game.Event{Kind: game.Reacted, Actor: one.id, Of: b.Seq, SeenBy: []string{game.GM, one.id}})
 	return err
 }
 
@@ -209,7 +209,7 @@ func (t *Table) react(now *turn, id string, a reactArgs) (string, error) {
 	if !ok {
 		return "", seat.Refuse("You have none of that left.")
 	}
-	e := game.Event{Kind: game.Reacted, Actor: id, Name: r.Name, Effect: r.Does, Settle: blow.Seq, SeenBy: []string{game.GM, id}}
+	e := game.Event{Kind: game.Reacted, Actor: id, Name: r.Name, Effect: r.Does, Of: blow.Seq, SeenBy: []string{game.GM, id}}
 	switch r.Does {
 	case game.Raise:
 		e.Need = r.Plus
@@ -228,7 +228,7 @@ func (t *Table) react(now *turn, id string, a reactArgs) (string, error) {
 	}
 	if !free {
 		counts.change(what, -1)
-		if _, err := t.write(game.Event{Kind: game.Tally, Actor: id, Counts: counts.changed, Settle: blow.Seq, SeenBy: []string{game.GM, id}}); err != nil {
+		if _, err := t.write(game.Event{Kind: game.Tally, Actor: id, Counts: counts.changed, Of: blow.Seq, SeenBy: []string{game.GM, id}}); err != nil {
 			return "", err
 		}
 	}

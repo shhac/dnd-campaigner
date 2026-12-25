@@ -26,13 +26,13 @@ func (p Promise) Between(id string) bool { return p.From == id || slices.Contain
 
 func (s *State) promise(e Event) {
 	if e.Outcome == "" {
-		s.Promises = append(s.Promises, Promise{Seq: e.Seq, Said: e.Settle, From: e.Who[0], To: e.To, Words: e.Text, Heard: e.SeenBy})
+		s.Promises = append(s.Promises, Promise{Seq: e.Seq, Said: e.Of, From: e.Who[0], To: e.To, Words: e.Text, Heard: e.SeenBy})
 		return
 	}
 	// Those who made a copy of the state before this still have it as it was.
 	s.Promises = slices.Clone(s.Promises)
 	for i := range s.Promises {
-		if s.Promises[i].Seq == e.Settle {
+		if s.Promises[i].Seq == e.Of {
 			s.Promises[i].How = e.Outcome
 		}
 	}

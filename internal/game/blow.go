@@ -87,7 +87,7 @@ func (s *State) blow(e Event) {
 		b := *s.Blow
 		b.Asked, b.Answers = nil, append(slices.Clone(b.Answers), e)
 		s.Blow = &b
-	case e.Settle == s.Blow.Seq:
+	case e.Of == s.Blow.Seq:
 		s.Blow = nil
 	}
 }

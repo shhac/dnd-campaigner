@@ -49,9 +49,7 @@ func (s *Sorter) Close() {
 
 // Hear takes in an event. It never waits.
 func (s *Sorter) Hear(e game.Event) {
-	switch e.Kind {
-	case game.Speech, game.Narration, game.Action, game.Attempt:
-	default:
+	if !e.Played() {
 		return
 	}
 	select {

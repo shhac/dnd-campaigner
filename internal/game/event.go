@@ -139,29 +139,29 @@ type Event struct {
 	SeenBy []string          `json:"seen_by"`
 
 	Roll      *dice.Result `json:"roll,omitempty"`
-	Need      int          `json:"need,omitempty"`    // what a roll had to reach, if whoever sees it may know
-	Untold    bool         `json:"untold,omitempty"`  // it had to reach something, but knowing what would give something away
-	Had       string       `json:"had,omitempty"`     // for an action, or people who ate: what they ate or drank
-	Attack    bool         `json:"attack,omitempty"`  // for a roll: it's an attack, on Who if that's one of the party
-	Strike    *Strike      `json:"strike,omitempty"`  // and what it does if it lands
-	Effect    Effect       `json:"effect,omitempty"`  // for a reaction: what it does to the attack. Need is how much more that has to reach, and Roll the new roll or what comes off
-	Options   []Option     `json:"options,omitempty"` // for an attack somebody could answer: how
-	Skill     string       `json:"skill,omitempty"`   // for an attempt, or whoever it was tried on: what it is tried with
-	Who       []string     `json:"who,omitempty"`     // for a move, an arrival, an entrance, an exit, a change of clothes, a rest, a session or a prologue
-	Here      string       `json:"here,omitempty"`    // for an introduction: why they're here. For a move by the GM: why they go, if it said
-	Place     string       `json:"place,omitempty"`   // for a move, an arrival, an entrance or a prologue
-	Ways      []string     `json:"ways,omitempty"`    // for a place's description: where somebody there could walk to
-	Earshot   []string     `json:"earshot,omitempty"` // and where a shout from there is heard
-	Sort      string       `json:"sort,omitempty"`    // and what sort of place it is, naming nobody
-	Over      string       `json:"over,omitempty"`    // and what's over it: Sky or Roof, if that was said
-	Air       string       `json:"air,omitempty"`     // and what's in the air there besides the weather
-	Sky       string       `json:"sky,omitempty"`     // for the weather
-	Name      string       `json:"name,omitempty"`    // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
-	Settle    int          `json:"settle,omitempty"`  // for a ruling: the attempt it answers. For a promise: where it was said. For what came of one: the promise. For something counted: where it happened. For a reaction, or an attack's roll: the attack
-	Changes   []Change     `json:"changes,omitempty"`
-	Growth    *Growth      `json:"growth,omitempty"`
-	Choices   []Way        `json:"choices,omitempty"`
-	Lesson    string       `json:"lesson,omitempty"`
+	Need      int          `json:"need,omitempty"`      // what a roll had to reach, if whoever sees it may know
+	Untold    bool         `json:"untold,omitempty"`    // it had to reach something, but knowing what would give something away
+	Had       string       `json:"had,omitempty"`       // for an action, or people who ate: what they ate or drank
+	Attack    bool         `json:"attack,omitempty"`    // for a roll: it's an attack, on Who if that's one of the party
+	Strike    *Strike      `json:"strike,omitempty"`    // and what it does if it lands
+	Effect    Effect       `json:"effect,omitempty"`    // for a reaction: what it does to the attack. Need is how much more that has to reach, and Roll the new roll or what comes off
+	Options   []Option     `json:"options,omitempty"`   // for an attack somebody could answer: how
+	Skill     string       `json:"skill,omitempty"`     // for an attempt, or whoever it was tried on: what it is tried with
+	Who       []string     `json:"who,omitempty"`       // for a move, an arrival, an entrance, an exit, a change of clothes, a rest, a session or a prologue
+	Here      string       `json:"here,omitempty"`      // for an introduction: why they're here. For a move by the GM: why they go, if it said
+	Place     string       `json:"place,omitempty"`     // for a move, an arrival, an entrance or a prologue
+	Ways      []string     `json:"ways,omitempty"`      // for a place's description: where somebody there could walk to
+	Earshot   []string     `json:"earshot,omitempty"`   // and where a shout from there is heard
+	Sort      string       `json:"sort,omitempty"`      // and what sort of place it is, naming nobody
+	Over      string       `json:"over,omitempty"`      // and what's over it: Sky or Roof, if that was said
+	Air       string       `json:"air,omitempty"`       // and what's in the air there besides the weather
+	Sky       string       `json:"sky,omitempty"`       // for the weather
+	Name      string       `json:"name,omitempty"`      // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
+	Of        int          `json:"settle,omitempty"`    // the event that this one is about. For a ruling: the attempt it answers. For a promise: where it was said. For what came of one: the promise. For something counted, or a picture: where it happened. For a reaction and what it used up, or an attack's roll: the attack
+	Changes   []Change     `json:"changes,omitempty"`   // what some choices changed
+	Growth    *Growth      `json:"growth,omitempty"`    // for a level offered or reached: what comes with it
+	Choices   []Way        `json:"choices,omitempty"`   // for a level offered: what they can choose between
+	Lesson    string       `json:"lesson,omitempty"`    // for a journal: what they say it taught them
 	Outcome   string       `json:"outcome,omitempty"`   // what came of a promise or, if whoever sees it may know, of a roll. For a wounded foe: how they look
 	Worked    bool         `json:"worked,omitempty"`    // for somebody it was tried on: the check succeeded
 	Unnoticed []string     `json:"unnoticed,omitempty"` // for an entrance: who is there without their having noticed
@@ -199,6 +199,12 @@ type Change struct {
 
 // Witnessed reports whether someone knows of the event.
 func (e Event) Witnessed(by string) bool { return slices.Contains(e.SeenBy, by) }
+
+// Played is whether somebody said or did something, or the GM described it: the
+// story itself, and not what the table keeps of it.
+func (e Event) Played() bool {
+	return slices.Contains([]Kind{Narration, Speech, Action, Attempt}, e.Kind)
+}
 
 // Walked is whether somebody went somewhere by themselves, in words of their own,
 // and not because the GM put them there.

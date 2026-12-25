@@ -6,12 +6,9 @@ import (
 	"fmt"
 	"image"
 	"image/draw"
-	"io"
 	"os"
 	"path/filepath"
 	"strings"
-
-	"github.com/gen2brain/webp"
 
 	"github.com/shhac/dnd-campaigner/internal/art"
 )
@@ -103,7 +100,5 @@ func bookPlate(from, to string) error {
 	w, h := min(b.Dx(), b.Dy()*plateWide/plateHigh), min(b.Dy(), b.Dx()*plateHigh/plateWide)
 	out := image.NewRGBA(image.Rect(0, 0, w, h))
 	draw.Draw(out, out.Bounds(), im, image.Pt((b.Dx()-w)/2, (b.Dy()-h)/2), draw.Src)
-	return write(to, func(w io.Writer) error {
-		return webp.Encode(w, out, webp.Options{Quality: momentQuality, Method: webp.DefaultMethod})
-	})
+	return asWebP(to, out, momentQuality)
 }

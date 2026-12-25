@@ -9,7 +9,7 @@ import (
 // illustrate puts a picture with the line it's of, which this viewer may have read
 // long ago.
 func (v *view) illustrate(e game.Event) {
-	n := v.lineOf(e.Settle)
+	n := v.lineOf(e.Of)
 	if n == 0 {
 		return
 	}

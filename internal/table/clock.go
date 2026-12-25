@@ -182,15 +182,17 @@ func (t *Table) deadline(_ *turn, a deadlineArgs) (string, error) {
 	if have {
 		d.What, d.Due = old.What, old.Due
 	}
-	switch {
-	case a.Over && !have:
-		return "", seat.Refuse("There's nothing coming called that.%s", listed(t.coming(s)))
-	case a.Over:
+	if a.Over {
+		if !have {
+			return "", seat.Refuse("There's nothing coming called that.%s", listed(t.coming(s)))
+		}
 		d.Over = true
 		return t.record(game.Event{Kind: game.Due, Actor: game.GM, Deadline: &d, SeenBy: old.Known}, "Struck.")
-	case a.Hour == "" && !have:
+	}
+	if a.Hour == "" && !have {
 		return "", seat.Refuse("Say when, such as 18:30, in hour.")
-	case a.Hour != "":
+	}
+	if a.Hour != "" {
 		due, err := t.when(a.Hour, a.Day)
 		if err != nil {
 			return "", err

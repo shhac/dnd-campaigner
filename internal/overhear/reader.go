@@ -57,12 +57,8 @@ func (r Reader) Read(ctx context.Context, lately []string, to, passage string) (
 			slip, found = Slip{Who: a.Who, Words: a.Words}, !a.Fine && a.Words != "" && strings.Contains(plain(passage), plain(a.Words))
 			return "Thank you. That's all.", nil
 		})
-	open, err := r.Opener.Open(ctx, seat.Spec{Model: r.Model, Instructions: task, Context: func() (string, error) { return "", nil }, Tools: []seat.Tool{tool}})
-	if err != nil {
-		return Slip{}, false
-	}
-	defer open.Close()
-	if _, err := open.Turn(ctx, "<lately>\n"+strings.Join(lately, "\n")+"\n</lately>\n\nAbout to be told: "+to+"\n<passage>\n"+passage+"\n</passage>"); err != nil {
+	about := "<lately>\n" + strings.Join(lately, "\n") + "\n</lately>\n\nAbout to be told: " + to + "\n<passage>\n" + passage + "\n</passage>"
+	if err := seat.Once(ctx, r.Opener, r.Model, task, about, tool); err != nil {
 		return Slip{}, false
 	}
 	return slip, found

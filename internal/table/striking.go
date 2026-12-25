@@ -110,8 +110,8 @@ func (t *Table) swing(now *turn, a strikeArgs) (game.Blow, error) {
 	if err := t.oriented(c.ID); err != nil {
 		return game.Blow{}, err
 	}
-	if t.unopened() {
-		return game.Blow{}, seat.Refuse("This scene hasn't opened yet. Use narrate first, so that whoever is watching knows where this is and what's going on.")
+	if err := t.unopened(); err != nil {
+		return game.Blow{}, err
 	}
 	attacker, by, err := t.attacker(a, known)
 	if err != nil {
@@ -204,7 +204,6 @@ func (t *Table) brace(ctx context.Context) (told string, harmed []string, err er
 func (t *Table) lands(b game.Blow) (told string, harmed []string, err error) {
 	after, less := b.Comes()
 	c, _ := t.Campaign.Character(b.Who[0])
-	hits := after.Made()
 	damage := b.Strike.Damage
 	natural, _ := after.Roll.Natural()
 	if natural == 20 {
@@ -218,24 +217,14 @@ func (t *Table) lands(b game.Blow) (told string, harmed []string, err error) {
 	if b.Strike.Halved {
 		lost /= 2
 	}
-	outcome := "It catches " + c.Name + "."
-	switch {
-	case !hits && b.Made():
-		outcome = "It would have caught " + c.Name + ", and doesn't."
-	case !hits:
-		outcome = "It misses " + c.Name + "."
-	case lost == 0:
-		outcome = "It catches " + c.Name + ", and does no harm."
-	case natural == 20:
-		outcome = "It catches " + c.Name + " as badly as it could."
-	}
-	thrown := t.voiced(game.Event{Kind: game.Roll, Actor: b.Actor, Who: b.Who, Text: game.RollText(t.aimedAt(b), *after.Roll), Roll: after.Roll, Need: after.Need, Attack: true, Outcome: outcome, Helped: t.hindrance(b), Settle: b.Seq, SeenBy: b.Strike.To})
+	outcome := landing(c.Name, b, after, lost)
+	thrown := t.voiced(game.Event{Kind: game.Roll, Actor: b.Actor, Who: b.Who, Text: game.RollText(t.aimedAt(b), *after.Roll), Roll: after.Roll, Need: after.Need, Attack: true, Outcome: outcome, Helped: t.hindrance(b), Of: b.Seq, SeenBy: b.Strike.To})
 	if _, err := t.write(thrown); err != nil {
 		return "", nil, err
 	}
 	told = fmt.Sprintf("%s (%d, needing %d.)", outcome, after.Roll.Total, after.Need)
-	if !hits || lost == 0 {
-		return told + " Narrate it, without the numbers.", nil, nil
+	if !after.Made() || lost == 0 {
+		return told + narrateIt, nil, nil
 	}
 	from := b.Text
 	if b.Actor != game.GM {
@@ -243,6 +232,22 @@ func (t *Table) lands(b game.Blow) (told string, harmed []string, err error) {
 	}
 	how, err := t.harm(c, b.Strike.To, from, lost, rolled)
 	return told + " " + how, []string{c.ID}, err
+}
+
+// landing is how an attack went for somebody, once what came off it is counted.
+func landing(name string, b game.Blow, after game.Event, lost int) string {
+	natural, _ := after.Roll.Natural()
+	switch {
+	case !after.Made() && b.Made():
+		return "It would have caught " + name + ", and doesn't."
+	case !after.Made():
+		return "It misses " + name + "."
+	case lost == 0:
+		return "It catches " + name + ", and does no harm."
+	case natural == 20:
+		return "It catches " + name + " as badly as it could."
+	}
+	return "It catches " + name + "."
 }
 
 // aimedAt is what an attack's roll was for. Whoever makes it is beside it, if

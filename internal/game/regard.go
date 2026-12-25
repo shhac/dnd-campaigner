@@ -39,7 +39,7 @@ func (s *State) regard(e Event) {
 
 func (s *State) deed(e Event) {
 	if e.Closed {
-		s.Counted = e.Settle
+		s.Counted = e.Of
 		return
 	}
 	s.Deeds = append(slices.Clone(s.Deeds), Deed{By: e.Who[0], To: e.To, What: e.Text, Together: e.Together, When: e.When})

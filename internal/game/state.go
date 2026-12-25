@@ -143,7 +143,7 @@ func (s *State) Apply(e Event) {
 		for _, id := range e.Who {
 			s.put(id, e.Place)
 			if e.Kind == Arrival {
-				s.revive(id)
+				s.Revive(id)
 			}
 		}
 	case Hurt:
@@ -246,7 +246,7 @@ func (s *State) Apply(e Event) {
 	case Attempt:
 		s.Pending = append(s.Pending, e)
 	case Ruling:
-		s.Pending = slices.DeleteFunc(s.Pending, func(a Event) bool { return a.Seq == e.Settle })
+		s.Pending = slices.DeleteFunc(s.Pending, func(a Event) bool { return a.Seq == e.Of })
 	}
 }
 

@@ -88,7 +88,7 @@ func (t *Table) entered(scene []game.Event, all []reading) error {
 			for _, name := range d.To {
 				to = append(to, f.people[name])
 			}
-			deeds = append(deeds, game.Event{Kind: game.Counted, Actor: game.GM, Who: []string{f.people[d.By]}, To: to, Text: d.What, Together: d.Together, Settle: d.Line, When: when[d.Line], SeenBy: scene[i].SeenBy})
+			deeds = append(deeds, game.Event{Kind: game.Counted, Actor: game.GM, Who: []string{f.people[d.By]}, To: to, Text: d.What, Together: d.Together, Of: d.Line, When: when[d.Line], SeenBy: scene[i].SeenBy})
 		}
 	}
 	for _, e := range deeds {
@@ -99,7 +99,7 @@ func (t *Table) entered(scene []game.Event, all []reading) error {
 			return err
 		}
 	}
-	if _, err := t.write(game.Event{Kind: game.Counted, Actor: game.GM, Closed: true, Settle: scene[len(scene)-1].Seq, SeenBy: withGM(nil)}); err != nil {
+	if _, err := t.write(game.Event{Kind: game.Counted, Actor: game.GM, Closed: true, Of: scene[len(scene)-1].Seq, SeenBy: withGM(nil)}); err != nil {
 		return err
 	}
 	t.tallyUp()
@@ -109,7 +109,7 @@ func (t *Table) entered(scene []game.Event, all []reading) error {
 // retold is whether one thing that was counted is another over again, found by
 // more people a few lines away. Part of a kiss may be whispered.
 func retold(e, o game.Event) bool {
-	near := max(e.Settle-o.Settle, o.Settle-e.Settle) <= maxRetelling
+	near := max(e.Of-o.Of, o.Of-e.Of) <= maxRetelling
 	return near && len(o.SeenBy) > len(e.SeenBy) && everyoneSaw(o, e.SeenBy) &&
 		e.Text == o.Text && e.Who[0] == o.Who[0] && slices.Equal(slices.Sorted(slices.Values(e.To)), slices.Sorted(slices.Values(o.To)))
 }
@@ -124,7 +124,7 @@ func (t *Table) uncounted() []game.Event {
 
 // happens is whether something could be counted, or remembered.
 func happens(e game.Event) bool {
-	return slices.Contains([]game.Kind{game.Narration, game.Speech, game.Action, game.Attempt}, e.Kind) || e.Walked()
+	return e.Played() || e.Walked()
 }
 
 // groups is every set of people who saw something that nobody else did. Each has

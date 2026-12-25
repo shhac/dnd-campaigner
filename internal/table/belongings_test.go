@@ -108,3 +108,27 @@ func TestWhoeverIsRobbedFindsOutWhenTheyReachForIt(t *testing.T) {
 		}
 	}
 }
+
+func TestSomebodyRobbedCanStillSpendWhatTheyHaveLeft(t *testing.T) {
+	var answers []string
+	log, _ := spending{until: 3, does: func(turn int, use call) {
+		if turn == 1 {
+			use("say", m{"text": "Well."})
+			return
+		}
+		if len(answers) == 0 {
+			answers = append(answers, use("give", m{"what": "2 silver marks", "to": "Lasinne"}), use("give", m{"what": "flint and steel", "to": "Lasinne"}))
+		}
+	}, gm: on(2, func(use call) {
+		use("change_hands", m{"what": "20 silver marks", "from": "Ossara", "into": "Lasinne", "to": []string{"Lasinne"}})
+	})}.play(t)
+	if len(answers) != 2 || strings.Contains(strings.Join(answers, " "), "gone") {
+		t.Errorf("Ossara was told %q", answers)
+	}
+	if left := money(t, log, "ossara"); left != 28-20-2 {
+		t.Errorf("Ossara has %d marks", left)
+	}
+	if _, has := now(log).Holds("lasinne", "flint and steel"); !has {
+		t.Error("Lasinne wasn't given what Ossara has had all along")
+	}
+}

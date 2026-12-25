@@ -171,30 +171,38 @@ func (t *Table) misses(id, what string) error {
 	if !ok {
 		return nil
 	}
-	real, thought := t.state(), t.known(id)
-	x := game.Exchange{From: id, Missed: true}
-	if sum, ok := t.Campaign.Money.Read(what); ok {
-		left := c.Purse(real)[sum.Coin]
-		if left >= sum.Many || left == c.Purse(thought)[sum.Coin] {
-			return nil
-		}
-		x.Name, x.Coin, x.Left = "money", sum.Coin, map[string]int{id: left}
-	} else {
-		x.Name = game.Bare(what)
-		if had, ok := thought.Holds(id, x.Name); ok {
-			x.Name = had.Name
-		} else if !c.Began(x.Name) || thought.Parted(id, x.Name) {
-			return nil
-		}
-		if _, has := real.Holds(id, x.Name); has || (c.Began(x.Name) && !real.Parted(id, x.Name)) {
-			return nil
-		}
+	x, gone := t.missesThing(c, game.Bare(what))
+	if sum, money := t.Campaign.Money.Read(what); money {
+		x, gone = t.missesMoney(c, sum)
+	}
+	if !gone {
+		return nil
 	}
 	if _, err := t.write(game.Event{Kind: game.Hand, Actor: id, Exchange: &x, SeenBy: withGM([]string{id})}); err != nil {
 		return err
 	}
 	who, how := x.How(t.name, true)
 	return seat.Refuse("%s %s.%s Nobody else knows yet.", who, how, t.leaves(x, id))
+}
+
+// missesMoney is whether somebody has less of a coin than they think, and too
+// little for this.
+func (t *Table) missesMoney(c campaign.Character, sum campaign.Sum) (game.Exchange, bool) {
+	left := c.Purse(t.state())[sum.Coin]
+	gone := left < sum.Many && left != c.Purse(t.known(c.ID))[sum.Coin]
+	return game.Exchange{From: c.ID, Missed: true, Thing: game.Thing{Name: "money"}, Coin: sum.Coin, Left: map[string]int{c.ID: left}}, gone
+}
+
+// missesThing is whether somebody thinks they have a thing, and hasn't.
+func (t *Table) missesThing(c campaign.Character, name string) (game.Exchange, bool) {
+	real, thought := t.state(), t.known(c.ID)
+	if had, ok := thought.Holds(c.ID, name); ok {
+		name = had.Name
+	} else if !c.Began(name) || thought.Parted(c.ID, name) {
+		return game.Exchange{}, false
+	}
+	_, has := real.Holds(c.ID, name)
+	return game.Exchange{From: c.ID, Missed: true, Thing: game.Thing{Name: name}}, !has && (!c.Began(name) || real.Parted(c.ID, name))
 }
 
 func (t *Table) paid(x game.Exchange, sum campaign.Sum) (game.Exchange, error) {

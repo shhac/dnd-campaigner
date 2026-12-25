@@ -210,7 +210,7 @@ func madeOut(text string) string {
 func (t *Table) feasting(id string) (n int, tooMany bool) {
 	seen := 0
 	for _, e := range slices.Backward(t.Log.Events()) {
-		if !e.Witnessed(id) || !slices.Contains([]game.Kind{game.Narration, game.Speech, game.Action, game.Attempt}, e.Kind) {
+		if !e.Witnessed(id) || !e.Played() {
 			continue
 		}
 		if food.MatchString(e.Text) {
