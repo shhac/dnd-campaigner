@@ -1,0 +1,25 @@
+{
+  "who": "02",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Tiny bent body motionless, old eyes brimming and lifted to yours, wrinkled brow folded upward, mouth quivering over the gap; basket hanging low in one hand, the offered flatbread drooping in the other.",
+  "shows": {
+    "kind": "human woman",
+    "age": "old",
+    "build": "tiny, wiry, bent",
+    "hair": "white, in many fine tight braids, under a shawl",
+    "skin": "deep brown, wrinkled",
+    "clothes": "a long full petrol blue-teal cotton dress, a white cotton shawl over her head",
+    "carrying": "a shallow woven basket of flatbreads",
+    "marks": "a missing tooth"
+  },
+  "head": {
+    "x": 0.545,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "arulchelvan-maran",
+  "look": "night",
+  "for": "for bed",
+  "mood": "hurt",
+  "stance": "Performance gone: looking at you with wet eyes, inner brows raised high, lips parted with no line ready; standing flat, the lute hanging by its neck beside his leg, the open hand sunk and empty.",
+  "shows": {
+    "kind": "half-elf man",
+    "age": "about thirty",
+    "build": "slim, graceful",
+    "hair": "black, wavy, swept back, short beard",
+    "skin": "warm medium brown",
+    "clothes": "a white silk waistcloth with a broad gold border, and a light peacock shirt",
+    "marks": "gently pointed ears"
+  },
+  "head": {
+    "x": 0.491,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "party/arulchelvan-maran/appearance.md",
+    "sha256": "3db4f7a32f12a9134c597ef8049d54947467575d9932f72dbf7644e39e02f0e7"
+  },
+  "approved": true
+}

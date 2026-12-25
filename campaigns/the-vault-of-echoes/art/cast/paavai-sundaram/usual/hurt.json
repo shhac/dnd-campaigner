@@ -2,7 +2,7 @@
   "who": "paavai-sundaram",
   "look": "usual",
   "mood": "hurt",
-  "stance": "Eyes shut tight behind the spectacles, face crumpled, a gasp through parted teeth; bent forward over the folio, her free hand clutching her upper arm.",
+  "stance": "Eyes flooding behind the wire spectacles and fixed on you, brows raised in the middle, mouth open with no precise word in it; folio sunk against her thigh in one inky hand, the other fallen open.",
   "shows": {
     "kind": "human woman",
     "age": "thirty-four",
@@ -14,12 +14,12 @@
     "marks": "ink-stained fingers, wire-framed spectacles"
   },
   "head": {
-    "x": 0.526,
-    "top": 0.058
+    "x": 0.513,
+    "top": 0.032
   },
   "made": {
     "by": "gpt-6.3-astra",
-    "on": "2026-12-23",
+    "on": "2026-12-25",
     "from": "cast/paavai-sundaram.md",
     "sha256": "23e4bb4e9e7b1eb8183ad27a77150c28f8c0db83cd248c56d835281dc84857b9"
   },

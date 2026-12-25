@@ -1,0 +1,25 @@
+{
+  "who": "05",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Enormous eyes flooding and fixed up at you, ears sunk out sideways, bunched brows pushed high, small mouth open; lamp hanging from one thin hand by her knee, screwdriver loose in the other.",
+  "shows": {
+    "kind": "goblin woman",
+    "age": "middle-aged",
+    "build": "very small, thin",
+    "hair": "black streaked with grey, in a high loose heap",
+    "skin": "dull grey-olive",
+    "clothes": "a bright violet wrapped working dress to the knee, dark grey leggings, brass magnifying glasses in her hair",
+    "carrying": "a small brass oil lamp and a screwdriver",
+    "marks": "very large ears"
+  },
+  "head": {
+    "x": 0.476,
+    "top": 0.039
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

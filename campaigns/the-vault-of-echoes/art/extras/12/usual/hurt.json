@@ -1,0 +1,25 @@
+{
+  "who": "12",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Gawping at you with round wet eyes, heavy brows shoved up under the curls, mouth open below the wisp of moustache; the bolts sagging low in one long arm, stained free hand dangling open.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "lanky, long-necked",
+    "hair": "a heavy mop of curly black, wisp of a moustache",
+    "skin": "medium warm brown",
+    "clothes": "a too-short deep ochre shirt, faded grey trousers, a stained grey waist apron",
+    "carrying": "three rolled bolts of cream cloth",
+    "marks": "sticking-out ears; fingers stained brown-orange"
+  },
+  "head": {
+    "x": 0.472,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

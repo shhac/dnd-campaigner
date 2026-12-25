@@ -1,0 +1,27 @@
+{
+  "who": "senthil-arunachalam",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Head still tilted to listen, kind eyes welling and on you, brows lifted gently, mouth open in hurt surprise; cup and saucer sunk level beside his hip in one hand, the other hanging empty.",
+  "shows": {
+    "kind": "human man",
+    "age": "fifty-six",
+    "build": "medium height, medium build",
+    "hair": "brown streaked with grey, combed to the side",
+    "skin": "light-medium brown",
+    "clothes": "a loose milky-tea brown office jacket, a white wrapped veshti",
+    "carrying": "a brass cup of tea on a saucer",
+    "marks": ""
+  },
+  "head": {
+    "x": 0.619,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/senthil-arunachalam.md",
+    "sha256": "1f40dddbadba4c66752677c1bb0570d90908fc0e77431c81910fe98b5ed58c25"
+  },
+  "approved": true
+}

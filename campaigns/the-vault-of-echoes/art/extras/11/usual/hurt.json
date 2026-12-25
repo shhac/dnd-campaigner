@@ -1,0 +1,25 @@
+{
+  "who": "11",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Stock still, eyes bright with unshed water and straight on you, brows pinched up in the middle, full lips just open; baton hanging down in one hand, the other empty, shoulders dropped.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "tall, athletic",
+    "hair": "long thin black braids gathered high, with brass beads",
+    "skin": "ebony",
+    "clothes": "a quilted sand-khaki jacket belted at the waist, wide sand trousers, tall laced boots",
+    "carrying": "a short wooden baton, a brass whistle on a cord",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.473,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

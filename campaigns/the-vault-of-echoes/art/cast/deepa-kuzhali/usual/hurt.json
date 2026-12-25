@@ -1,0 +1,27 @@
+{
+  "who": "deepa-kuzhali",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Stopped mid-count, direct eyes now swimming and fixed on you, brows drawn up sharply, lips pressed then slipping apart; straight back stiff, the counting hand dropped open by her hip, the other loose.",
+  "shows": {
+    "kind": "half-elf woman",
+    "age": "twenty-nine",
+    "build": "slender, wiry",
+    "hair": "dark, cut short",
+    "skin": "light brown",
+    "clothes": "a faded rose-pink working sari hitched over grey trousers, a charcoal blouse",
+    "carrying": "a flat canvas satchel",
+    "marks": "a patch of old, uneven scarring on the left forearm"
+  },
+  "head": {
+    "x": 0.496,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/deepa-kuzhali.md",
+    "sha256": "f7fbc98c4842adf5c86d8028c502dc7f21d3182c11fee892b87ff30e5c39d547"
+  },
+  "approved": true
+}

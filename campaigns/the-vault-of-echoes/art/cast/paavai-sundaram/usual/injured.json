@@ -1,0 +1,27 @@
+{
+  "who": "paavai-sundaram",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "One eye squeezed shut behind the spectacles, teeth bared, bent over to one side; one inky hand pressed to her side just above the hip, the leather folio still held out low in the other.",
+  "shows": {
+    "kind": "human woman",
+    "age": "thirty-four",
+    "build": "compact, short",
+    "hair": "dark, severe tight bun",
+    "skin": "light brown, sallow",
+    "clothes": "a crisp dove-grey sari uniform with a broad gold border, a high-necked grey blouse",
+    "carrying": "a closed leather folio tied with tape",
+    "marks": "ink-stained fingers, wire-framed spectacles"
+  },
+  "head": {
+    "x": 0.65,
+    "top": 0.057
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/paavai-sundaram.md",
+    "sha256": "23e4bb4e9e7b1eb8183ad27a77150c28f8c0db83cd248c56d835281dc84857b9"
+  },
+  "approved": true
+}

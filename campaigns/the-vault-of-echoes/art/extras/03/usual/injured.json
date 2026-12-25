@@ -2,7 +2,7 @@
   "who": "03",
   "look": "usual",
   "mood": "injured",
-  "stance": "Doubled over at the sash, eyes bulging, lips pursed in a silent whistle, forearm across his stomach, scrolls squashed against it.",
+  "stance": "Eyes screwed shut and teeth bared in plain pain, head thrown to one side, bent over sideways; one hand pressed hard to his ribs, the other crushing his rolled papers against his thigh.",
   "shows": {
     "kind": "human man",
     "age": "grown",
@@ -14,12 +14,12 @@
     "marks": "a cleft chin"
   },
   "head": {
-    "x": 0.725,
-    "top": 0.13
+    "x": 0.628,
+    "top": 0.035
   },
   "made": {
     "by": "gpt-6.3-astra",
-    "on": "2026-12-23"
+    "on": "2026-12-25"
   },
   "approved": true
 }

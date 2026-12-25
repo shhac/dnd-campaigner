@@ -1,0 +1,25 @@
+{
+  "who": "09",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Round face fallen, dimples gone, big eyes brimming on you, brows puckered upward, plump lips parted; the clay pot lowered beside her thigh in one hand, the ladle hanging from the other.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "large, full-figured",
+    "hair": "greying black curls under a tall headwrap",
+    "skin": "rich warm brown",
+    "clothes": "a loose pale-peach cotton dress and tall matching headwrap, a short unbleached apron",
+    "carrying": "a wooden ladle and a small black clay pot",
+    "marks": "dimples"
+  },
+  "head": {
+    "x": 0.419,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

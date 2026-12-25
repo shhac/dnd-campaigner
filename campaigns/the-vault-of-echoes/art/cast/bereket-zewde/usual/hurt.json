@@ -1,0 +1,27 @@
+{
+  "who": "bereket-zewde",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Meeting your eyes with his own full, lines of his face pulled upward, mouth open in the cropped beard as if winded by it; leaning back, both work-hard arms hanging straight, palms half turned to you.",
+  "shows": {
+    "kind": "human man",
+    "age": "forty-two",
+    "build": "wiry, hard-worked",
+    "hair": "short, black, receding, close-cropped beard",
+    "skin": "dark brown",
+    "clothes": "a mason's lime-dusted white cotton, a knotted white shawl, a clay-orange belt",
+    "carrying": "a trowel and a plumb line",
+    "marks": "three overlapping copper-coloured debt-marks on the left forearm, two faded and one glowing faintly"
+  },
+  "head": {
+    "x": 0.489,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/bereket-zewde.md",
+    "sha256": "6a6dc2b70808d85212e5049da2323da3a7156cd9a1277ed177674e39e5c5a484"
+  },
+  "approved": true
+}

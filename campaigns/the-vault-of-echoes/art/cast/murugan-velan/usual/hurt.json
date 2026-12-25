@@ -1,0 +1,27 @@
+{
+  "who": "murugan-velan",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "At attention still, but his eyes are wet and searching yours, iron brows drawn up, mouth unsteady in the beard; the staff held upright low to one side, the other hand hanging open.",
+  "shows": {
+    "kind": "human man",
+    "age": "forty-eight",
+    "build": "broad-shouldered, soldierly",
+    "hair": "iron grey, close-cropped, trimmed beard",
+    "skin": "dark brown",
+    "clothes": "a long, spotless deep-blue uniform coat with silver embroidery and a silver-grey sash",
+    "carrying": "a polished ironwood staff inlaid with pale crystal",
+    "marks": "silver embroidery that glows faintly"
+  },
+  "head": {
+    "x": 0.505,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/murugan-velan.md",
+    "sha256": "ac83109bf9788fa5d3c49a942682a9c9d3313bdafc4c145ae4739f6f4c6717d9"
+  },
+  "approved": true
+}

@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Cool and dry-eyed, she looks straight at you with the heavy lids raised, brows drawn up only a little, lips barely apart; account book lowered to her side in one hand, the other hanging open.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "slim, long-limbed",
+    "hair": "black flat cornrows meeting in a small bun",
+    "skin": "dark cool brown",
+    "clothes": "a long, close-fitting, high-necked black coat-dress with small ivory buttons and a narrow ivory sash",
+    "carrying": "a thin ivory account book",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.507,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

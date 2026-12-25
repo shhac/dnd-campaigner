@@ -1,0 +1,25 @@
+{
+  "who": "10",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Drooping lids raised to show wet old eyes fixed on you, thin brows lifted, long upper lip unsteady over an open mouth; rolled umbrella hanging from one hand, small book low in the other.",
+  "shows": {
+    "kind": "human man",
+    "age": "old",
+    "build": "tall, frail, stooped",
+    "hair": "white under a flat round brown cap, square white beard along the jaw",
+    "skin": "light wheat brown",
+    "clothes": "a deep chocolate-brown wool shawl wrapped from neck to knee, a white veshti",
+    "carrying": "a rolled black umbrella and a small book",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.593,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}
