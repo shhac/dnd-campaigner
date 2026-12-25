@@ -29,22 +29,15 @@ type (
 		Armour int    `json:"armour"`
 	}
 	attackArgs struct {
-		Who       string    `json:"who"`
-		With      string    `json:"with"`
-		Against   string    `json:"against"`
-		Mode      dice.Mode `json:"mode"`
-		Extra     string    `json:"extra"`
-		ExtraFrom string    `json:"extra_from"`
-		Damage    string    `json:"damage"`
-		More      string    `json:"more"`
-		SeenBy    []string  `json:"seen_by"`
+		Who     string   `json:"who"`
+		With    string   `json:"with"`
+		Against string   `json:"against"`
+		Damage  string   `json:"damage"`
+		More    string   `json:"more"`
+		SeenBy  []string `json:"seen_by"`
+		odds
 	}
 )
-
-// rolls is an attack as the check it's rolled like.
-func (a attackArgs) rolls(w campaign.Attack) checkArgs {
-	return checkArgs{Who: a.Who, Skill: w.Name, Mode: a.Mode, Extra: a.Extra, ExtraFrom: a.ExtraFrom, SeenBy: a.SeenBy}
-}
 
 func (t *Table) foeTool() seat.Tool {
 	return seat.NewTool("foe", "Say how much somebody or something can take, once, before the party first attacks it. The table counts its hit points from then on. The party is never told them, only how it looks: hurt, barely standing or down.",
@@ -76,7 +69,7 @@ func (t *Table) aimedWith(a attackArgs) []passage {
 		return nil
 	}
 	others, _ := t.party(a.SeenBy)
-	to := withGM(t.canTell(c.ID, a.rolls(campaign.Attack{}), others))
+	to := withGM(t.canTell(c.ID, true, others))
 	return []passage{{text: a.Against, to: to}, {text: a.ExtraFrom, to: to}}
 }
 
@@ -155,16 +148,16 @@ func (t *Table) attack(now *turn, a attackArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	check := a.rolls(w)
 	others, err := t.party(a.SeenBy)
 	if err != nil {
 		return "", err
 	}
-	rolled, helped, why, err := t.throw(c, check, w.Bonus)
+	why := t.weakened(c.ID)
+	rolled, helped, err := t.throw(c, w.Name, w.Bonus, a.odds, why)
 	if err != nil {
 		return "", err
 	}
-	known := withGM(t.canTell(c.ID, check, others))
+	known := withGM(t.canTell(c.ID, true, others))
 	thrown := game.Event{Kind: game.Roll, Actor: c.ID, Text: game.RollText(w.Name, rolled), Roll: &rolled, Need: f.Armour, Attack: true, Outcome: "It misses.", Helped: helped, SeenBy: known}
 	natural, _ := rolled.Natural()
 	hits, best := thrown.Made(), natural == 20

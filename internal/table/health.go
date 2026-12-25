@@ -346,14 +346,24 @@ func (t *Table) fares(id string, so game.Saves) error {
 
 // hampered is why somebody has disadvantage on a check, if they do.
 func (t *Table) hampered(id, check string) string {
-	s, save := t.state(), strings.Contains(strings.ToLower(check), "sav")
+	check = strings.ToLower(check)
+	if !strings.Contains(check, " sav") {
+		return t.weakened(id)
+	}
+	if strings.HasPrefix(check, "dex") && t.state().Has(id, game.Restrained) {
+		return game.Restrained
+	}
+	return ""
+}
+
+// weakened is why somebody has disadvantage on whatever they try, attacks included,
+// but not on saving throws.
+func (t *Table) weakened(id string) string {
+	s := t.state()
 	for _, name := range []string{game.Poisoned, game.Frightened, game.Exhausted, game.Legless, game.Drunk, game.Famished, game.Parched} {
-		if !save && s.Has(id, name) {
+		if s.Has(id, name) {
 			return name
 		}
-	}
-	if save && strings.HasPrefix(strings.ToLower(check), "dex") && s.Has(id, game.Restrained) {
-		return game.Restrained
 	}
 	return ""
 }

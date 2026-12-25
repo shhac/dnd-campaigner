@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/web"
 )
@@ -188,5 +189,27 @@ func TestThePageShowsHowAFoeLooks(t *testing.T) {
 				t.Errorf("%q: %s should be sent: %v", name, want, sees)
 			}
 		}
+	}
+}
+
+// What's wrong with somebody tells on an attack whatever it's called, even if that
+// sounds like a saving throw.
+func TestAnAttackIsHamperedWhateverItsName(t *testing.T) {
+	said := ""
+	p := fight{next: []string{"Drakkenne"}, until: 2, rolls: []int{19, 2}, gm: onThe(1, func(use call) {
+		use("foe", dog(12))
+		use("condition", m{"who": "Drakkenne", "condition": game.Poisoned})
+		said = use("attack", swing(m{"with": "Savage Bite"}))
+	})}
+	log := openLog(t)
+	table := p.table(t, log, &trial{log: log, told: map[string][]string{}})
+	for i, c := range table.Campaign.Party {
+		if c.ID == "drakkenne" {
+			table.Campaign.Party[i].Sheet.Attacks = append(slices.Clone(c.Sheet.Attacks), campaign.Attack{Name: "Savage Bite", Bonus: 5, Damage: "1d4"})
+		}
+	}
+	play(t, table)
+	if !strings.Contains(said, "disadvantage for being poisoned") || !strings.Contains(said, "It misses.") {
+		t.Errorf("the GM was told %q", said)
 	}
 }

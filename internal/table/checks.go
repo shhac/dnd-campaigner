@@ -16,23 +16,33 @@ import (
 const maxOutcome = 90
 
 type checkArgs struct {
-	Who    string    `json:"who"`
-	Skill  string    `json:"skill"`
-	DC     int       `json:"dc"`
-	Why    string    `json:"why"`
-	Works  string    `json:"works"`
-	Fails  string    `json:"fails"`
-	On     []string  `json:"on"`
-	Mode   dice.Mode `json:"mode"`
-	SeenBy []string  `json:"seen_by"`
-	Untold bool      `json:"untold"`
+	Who    string   `json:"who"`
+	Skill  string   `json:"skill"`
+	DC     int      `json:"dc"`
+	Why    string   `json:"why"`
+	Works  string   `json:"works"`
+	Fails  string   `json:"fails"`
+	On     []string `json:"on"`
+	SeenBy []string `json:"seen_by"`
+	Untold bool     `json:"untold"`
+	odds
+}
 
-	Extra     string `json:"extra"`
-	ExtraFrom string `json:"extra_from"`
+// odds is whatever tells on a roll besides the bonus on somebody's sheet.
+type odds struct {
+	Mode      dice.Mode `json:"mode"`
+	Extra     string    `json:"extra"`
+	ExtraFrom string    `json:"extra_from"`
 }
 
 // quiet is whether whoever rolls mustn't be told how it went.
 func (a checkArgs) quiet() bool { return a.Untold || campaign.Uncertain(a.Skill) }
+
+// plain is whether whoever saw it tried can tell how it went. They may have
+// believed a lie themselves.
+func (a checkArgs) plain() bool {
+	return !a.quiet() && !strings.EqualFold(strings.TrimSpace(a.Skill), "deception")
+}
 
 func (a checkArgs) sways() bool {
 	_, ok := swaying[strings.ToLower(strings.TrimSpace(a.Skill))]
@@ -93,7 +103,8 @@ func (t *Table) check(_ *turn, a checkArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	rolled, helped, why, err := t.throw(c, a, modifier)
+	why := t.hampered(c.ID, a.Skill)
+	rolled, helped, err := t.throw(c, a.Skill, modifier, a.odds, why)
 	if err != nil {
 		return "", err
 	}
@@ -102,7 +113,7 @@ func (t *Table) check(_ *turn, a checkArgs) (string, error) {
 	if worked {
 		verdict, outcome = "succeeds", a.Works
 	}
-	thrown := game.Event{Kind: game.Roll, Actor: c.ID, Text: game.RollText(a.Skill, rolled), Roll: &rolled, Need: a.DC, Outcome: outcome, Helped: helped, SeenBy: withGM(t.canTell(c.ID, a, others))}
+	thrown := game.Event{Kind: game.Roll, Actor: c.ID, Text: game.RollText(a.Skill, rolled), Roll: &rolled, Need: a.DC, Outcome: outcome, Helped: helped, SeenBy: withGM(t.canTell(c.ID, a.plain(), others))}
 	if a.quiet() {
 		thrown.Need, thrown.Outcome, thrown.Untold = 0, "", true
 	}
@@ -125,20 +136,22 @@ func (t *Table) check(_ *turn, a checkArgs) (string, error) {
 	return ruling + t.toAnswer(on, crowd), nil
 }
 
-// throw rolls a d20 for somebody with whatever else counts towards it, and says
-// what helped and what hampered them.
-func (t *Table) throw(c campaign.Character, a checkArgs, bonus int) (rolled dice.Result, helped, why string, err error) {
-	if err := t.edge(c, a); err != nil {
-		return rolled, "", "", err
+// throw rolls a d20 for a check or an attack of somebody's, with whatever else
+// counts towards it, and says what helped. They may be hampered by something.
+func (t *Table) throw(c campaign.Character, what string, bonus int, o odds, hampered string) (rolled dice.Result, helped string, err error) {
+	if o.Mode == "" {
+		if err := t.edge(c, what); err != nil {
+			return rolled, "", err
+		}
 	}
-	more, helped, err := t.lent(a)
+	more, helped, err := t.lent(o)
 	if err != nil {
-		return rolled, "", "", err
+		return rolled, "", err
 	}
-	if why = t.hampered(c.ID, a.Skill); why != "" {
-		a.Mode = worse(a.Mode)
+	if hampered != "" {
+		o.Mode = worse(o.Mode)
 	}
-	return t.Roll.D20(bonus+more, a.Mode), helped, why, nil
+	return t.Roll.D20(bonus+more, o.Mode), helped, nil
 }
 
 // because is what else counted in a roll, for the GM.
@@ -202,11 +215,11 @@ func (t *Table) toAnswer(on, crowd []string) string {
 	return said
 }
 
-// canTell is who in the party sees how a roll went. Whoever saw it tried can
-// tell, unless it was a lie, which they may have believed themselves.
-func (t *Table) canTell(id string, a checkArgs, others []string) []string {
+// canTell is who in the party sees how a roll went. If it's plain to see, that's
+// whoever saw it tried as well.
+func (t *Table) canTell(id string, plain bool, others []string) []string {
 	known := with(id, others)
-	if a.quiet() || strings.EqualFold(strings.TrimSpace(a.Skill), "deception") {
+	if !plain {
 		return known
 	}
 	s := t.state()
@@ -231,7 +244,7 @@ func (t *Table) foretold(a checkArgs) []passage {
 		return nil
 	}
 	others, _ := t.party(a.SeenBy)
-	to := withGM(t.canTell(c.ID, a, others))
+	to := withGM(t.canTell(c.ID, a.plain(), others))
 	return []passage{{text: a.Works, to: to}, {text: a.Fails, to: to}, {text: a.ExtraFrom, to: to}}
 }
 
@@ -272,12 +285,9 @@ func cameOf(e game.Event) string {
 
 // edge reminds the GM, once for each, of an advantage on somebody's sheet that
 // this roll could have.
-func (t *Table) edge(c campaign.Character, a checkArgs) error {
-	if a.Mode != "" {
-		return nil
-	}
+func (t *Table) edge(c campaign.Character, what string) error {
 	var says []string
-	for _, line := range c.Edges(a.Skill) {
+	for _, line := range c.Edges(what) {
 		if key := c.ID + " " + line; !t.edged[key] {
 			t.edged[key] = true
 			says = append(says, "“"+line+"”")
@@ -289,13 +299,13 @@ func (t *Table) edge(c campaign.Character, a checkArgs) error {
 	return seat.Refuse("%s's sheet has something to say about this: %s. If that holds here, send it again with advantage as the mode. If it doesn't, send it again just as it was.", c.Name, strings.Join(says, " "))
 }
 
-// lent rolls whatever else counts towards a check, and says what it came to.
-func (t *Table) lent(a checkArgs) (int, string, error) {
-	text := strings.TrimSpace(a.Extra)
+// lent rolls whatever else counts towards a roll, and says what it came to.
+func (t *Table) lent(o odds) (int, string, error) {
+	text := strings.TrimSpace(o.Extra)
 	if text == "" {
 		return 0, "", nil
 	}
-	from := strings.TrimSuffix(strings.TrimSpace(a.ExtraFrom), ".")
+	from := strings.TrimSuffix(strings.TrimSpace(o.ExtraFrom), ".")
 	if from == "" || len([]rune(from)) > maxOutcome {
 		return 0, "", seat.Refuse("Say in extra_from what the extra dice come from, in a few words.")
 	}
