@@ -212,65 +212,20 @@ function open(as, secrets) {
   if (current()) { query.set('was', now.game.page); query.set('line', current().n) }
   if (source !== showing) source.close() // it hadn't answered, and isn't wanted now
   const opened = (source = new EventSource('events?' + query))
+  const on = (event, then) => opened.addEventListener(event, e => then(JSON.parse(e.data)))
   let again = false // the browser has lost this view and found it again
-  opened.addEventListener('hello', e => {
+  on('hello', game => {
     if (showing !== opened) showing?.close()
     showing = opened
-    const game = JSON.parse(e.data)
     if (now.game && now.game.run !== game.run) return location.reload() // another game is on at this address
-    now.game = game; now.live = game.live; now.lines = game.lines; now.lost = false
-    if (!again) now.at = game.at
-    now.at = Math.min(now.at, now.lines.length)
-    const back = again
-    if (!again) now.part = finished() && current() ? lastPart(current()) : 0
+    greeted(game, again)
     again = true
-    told = 0
-    forget()
-    unseen(back)
-    fetchPictures(render)
-    $('#people').replaceChildren()
-    dress(now.game.style)
-    document.title = now.game.title
-    controls()
-    runFree()
     brief(as)
     render()
   })
-  opened.addEventListener('lines', e => {
-    const more = JSON.parse(e.data), acted = now.acting && caughtUp()
-    if (acted) done(current()) // what comes of their own move is shown at once
-    const waiting = finished()
-    now.lines.push(...more)
-    if (more.some(l => l.met?.some(p => p.head))) forget() // they may have been on the page undrawn
-    now.notice = ''
-    fetchPictures(render)
-    if (!waiting) { drawThinking(); return status() }
-    now.part = 0
-    turned = performance.now()
-    render()
-    play(current())
-  })
-  // What some names are names of can take a moment to find out.
-  opened.addEventListener('again', e => {
-    const again = JSON.parse(e.data)
-    const before = current()?.text
-    for (const { n, text, picture } of again) Object.assign(now.lines[n - 1], { text, picture })
-    fetchPictures(render)
-    if (before?.length !== current()?.text?.length) render()
-  })
-  opened.addEventListener('live', e => {
-    const { paused, past, begun, level, open: seats } = now.live
-    now.live = JSON.parse(e.data)
-    if (opened === source && (past !== now.live.past || begun !== now.live.begun || level !== now.live.level)) return open(now.game.as, now.game.private) // their own pages say more now
-    if (seats !== now.live.open) controls()
-    if (paused !== now.live.paused) return carryOn()
-    where()
-    drawThinking()
-    hand()
-    start()
-    ending()
-    status()
-  })
+  on('lines', heard)
+  on('again', renamed)
+  on('live', live => changed(live, opened === source))
   opened.addEventListener('gone', () => { opened.close(); if (!leaving()) location.reload() })
   opened.onerror = () => {
     if (opened !== source || leaving()) return
@@ -278,6 +233,64 @@ function open(as, secrets) {
     carryOn()
     if (opened.readyState === EventSource.CLOSED) setTimeout(() => opened === source && find(as ?? now.game?.as), 3000)
   }
+}
+
+// greeted takes in a whole view: the game as these eyes have seen it so far. One
+// that was lost and found again carries on from where the reader is.
+function greeted(game, again) {
+  now.game = game; now.live = game.live; now.lines = game.lines; now.lost = false
+  if (!again) now.at = game.at
+  now.at = Math.min(now.at, now.lines.length)
+  if (!again) now.part = finished() && current() ? lastPart(current()) : 0
+  told = 0
+  forget()
+  unseen(again)
+  fetchPictures(render)
+  $('#people').replaceChildren()
+  dress(now.game.style)
+  document.title = now.game.title
+  controls()
+  runFree()
+}
+
+// heard takes in what has just happened.
+function heard(more) {
+  const acted = now.acting && caughtUp()
+  if (acted) done(current()) // what comes of their own move is shown at once
+  const waiting = finished()
+  now.lines.push(...more)
+  if (more.some(l => l.met?.some(p => p.head))) forget() // they may have been on the page undrawn
+  now.notice = ''
+  fetchPictures(render)
+  if (!waiting) { drawThinking(); return status() }
+  now.part = 0
+  turned = performance.now()
+  render()
+  play(current())
+}
+
+// renamed takes in lines again, because what some names are names of can take a
+// moment to find out.
+function renamed(lines) {
+  const before = current()?.text
+  for (const { n, text, picture } of lines) Object.assign(now.lines[n - 1], { text, picture })
+  fetchPictures(render)
+  if (before?.length !== current()?.text?.length) render()
+}
+
+// changed takes in how things stand at the table, which isn't part of the story.
+function changed(live, wanted) {
+  const { paused, past, begun, level, open: seats } = now.live
+  now.live = live
+  if (wanted && (past !== live.past || begun !== live.begun || level !== live.level)) return open(now.game.as, now.game.private) // their own pages say more now
+  if (seats !== live.open) controls()
+  if (paused !== live.paused) return carryOn()
+  where()
+  drawThinking()
+  hand()
+  start()
+  ending()
+  status()
 }
 
 // find looks for a game that the browser has given up on, as it does when a
@@ -377,7 +390,7 @@ document.addEventListener('click', e => {
   if (!e.target.closest('#choices,.card,.who,#eyes,#raise')) $('#choices').classList.remove('open')
   if (e.detail) e.target.closest('button,input')?.blur() // or space would press it again
   if (on && now.game) return pressOn()
-  if (!b || !now.game || b.closest('#hand,#turn')) return // hand.js has those
+  if (!b || !now.game || b.closest('#hand,#turn') || !b.isConnected) return // hand.js has those, and may have drawn it again by now
   if (b.closest('#choices')) $('#choices').classList.remove('open')
   pressed(b)
 })
