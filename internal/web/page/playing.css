@@ -14,6 +14,7 @@
 }
 #hand [aria-pressed=true]{background:var(--c)!important;color:var(--ink)}
 #hand textarea{width:100%;resize:none;font:19px/1.35 var(--read);color:var(--ink);background:var(--paper);border:0;border-radius:0;padding:9px 12px;display:block;field-sizing:content;min-height:69px;max-height:min(30vh,200px)}
+#hand textarea.journal{min-height:122px}
 #hand textarea.short{min-height:44px;font-size:17px}
 #hand textarea::placeholder{color:color-mix(in srgb,var(--ink) 66%,var(--paper));opacity:1}
 #hand textarea:focus-visible,#hand input:focus-visible,#hand select:focus-visible{outline:3px solid var(--c);outline-offset:2px}

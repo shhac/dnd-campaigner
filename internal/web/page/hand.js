@@ -149,7 +149,7 @@ function build() {
   box.replaceChildren(
     el('header', {}, el('h2', {}, title ? title(p) : `Your turn, ${p.name}`), tab ? el('span', { className: 'am' }, how()) : '', nudged || asking ? button('drop', 'close', 'Close') : button('fold', 'fold', 'Put this away for now')),
     tab ? tabs(chosen) : '',
-    asks ? el('textarea', { rows: chosen === 'journal' ? 4 : 2, placeholder: asks(p), maxLength: 2000, value: written.get(purpose()) ?? now.live.nudged?.[nudged] ?? '', enterKeyHint: keys.matches ? 'send' : 'enter', 'aria-label': asks(p) }) : '',
+    asks ? el('textarea', { rows: 2, className: chosen, placeholder: asks(p), maxLength: 2000, value: written.get(purpose()) ?? now.live.nudged?.[nudged] ?? '', enterKeyHint: keys.matches ? 'send' : 'enter', 'aria-label': asks(p) }) : '',
     el('div', { className: 'how ' + chosen }, ...(details?.(now.game.self || { checks: [], conflicts: [] }) || [])),
     el('p', { className: 'no', role: 'alert' }),
     el('div', { className: 'go' }, worded('send', picture, send()), asking && !nudged ? '' : nudged ? (leaning(nudged) ? worded('unsay', 'close', 'Take it back') : '') : worded('done', leave, done)))
