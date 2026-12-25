@@ -72,7 +72,7 @@ func (v *view) take(e game.Event) {
 	v.leave()
 	v.loseSight(e)
 	v.arrives(e)
-	if e.Kind == game.Tick {
+	if e.Kind == game.Tick { // only the GM is told, but whoever knows of a condition sees how long it has left
 		v.learnt.Apply(e)
 	}
 	if !v.Everyone() && !e.Witnessed(v.As) {
@@ -82,18 +82,12 @@ func (v *view) take(e game.Event) {
 		v.illustrate(e)
 		return
 	}
-	if e.Kind == game.Due || e.Kind == game.Introduced || e.Kind == game.Promised {
-		v.learnt.Apply(e)
-	}
-	if (e.Kind == game.Noted && v.Secrets()) || (e.Kind == game.Counted && (v.Private || v.campaign.PartySaw(e))) {
-		v.learnt.Apply(e)
-	}
 	if e.Kind == game.Sorted && v.learnNames(e.Names...) {
 		v.remark()
 	}
 	line := Line{Kind: e.Kind, Skill: e.Skill, seq: e.Seq, seenBy: e.SeenBy, raw: e.Text}
 	shown := v.shows(e)
-	if shown || e.Kind == game.Arrival || (e.Kind == game.Aimed && (v.Everyone() || slices.Contains(e.Who, v.As))) {
+	if shown || v.learns(e) {
 		v.learnt.Apply(e)
 	}
 	if e.Kind == game.Grew {
@@ -140,6 +134,22 @@ func (v *view) begins(e game.Event) {
 	case game.Speech, game.Action, game.Attempt:
 		v.underway = true
 	}
+}
+
+// learns says whether an event this viewer knows of tells them something about how
+// people are, even if it makes no line.
+func (v *view) learns(e game.Event) bool {
+	switch e.Kind {
+	case game.Arrival, game.Due, game.Introduced, game.Promised:
+		return true
+	case game.Aimed:
+		return v.Everyone() || slices.Contains(e.Who, v.As)
+	case game.Noted:
+		return v.Secrets()
+	case game.Counted:
+		return v.Private || v.campaign.PartySaw(e)
+	}
+	return false
 }
 
 // shows says whether an event this viewer knows of makes a line.
