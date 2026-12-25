@@ -1,0 +1,14 @@
+{
+  "name": "a poor lodging of two rooms, with a peeling door",
+  "called": [],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "Two small, poor rooms in an old house, with more brick than plaster. A fat copper steam pipe with a kettle on its ledge, a small table with two chairs under a plain sash window, a green door with its paint peeling, and a bed behind a long pale curtain. A broad bare floor in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

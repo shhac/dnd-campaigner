@@ -32,7 +32,7 @@ He owes her nothing, by her lights, and she'll bristle if he acts like a debtor.
 
 ## Ways in
 
-- **Keren Carthew**, 73, two rooms in Lag Alley, passes for her grandmother. She's failing, and forgets which of them is meant to be the old one. Bring her in with `enter` and this brief: *You're Keren, 73. Wenna's your mother, though she looks thirty-three, and all your life you've had to call her something else. Outdoors she's your granddaughter. You forget things now. Sometimes you say Mam when you shouldn't. You've not got it yourself, and you've minded that, and been glad of it. You're frightened of dying while she's away. You'd like to be called by the right name at your own funeral.*
+- **Keren Carthew**, 73, two rooms in Lag Alley, passes for her grandmother. She's failing, and forgets which of them is meant to be the old one. Bring her in with `enter`. She has a page of her own in `cast/`
 - **The sun-picture** in the lobby of the Board's Hall (`gm/locations/the-rim.md`).
 - **Kunle's grandmother's cookshop.** Wenna ate there when it was a barrow, and the old lady was her friend for forty years. She promised to keep an eye on him, and he doesn't know. If he thinks back, there was a stranger with red hair at the sink, the day of the funeral.
 - Nessa's ribbon. Anybody who's been inside the Quiet House and might have seen her.

@@ -1,0 +1,18 @@
+{
+  "name": "the loft",
+  "called": [
+    "Jory's loft",
+    "the loft over the forge",
+    "an attic bedroom with a workbench"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A low attic under heavy carved beams. An iron bed with a patchwork quilt and a trunk to one side, a long workbench with brass parts and small tools to the other, under a big sloping window over snowy roofs. A stairhead with a rail far back, and lit rooms below. A broad floor of worn boards in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

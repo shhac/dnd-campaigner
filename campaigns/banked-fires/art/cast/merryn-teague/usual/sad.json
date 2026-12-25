@@ -1,0 +1,26 @@
+{
+  "who": "merryn-teague",
+  "look": "usual",
+  "mood": "sad",
+  "stance": "eyes lowered, mouth soft and turned down, shoulders sunk, hands slack",
+  "shows": {
+    "age": "middle-aged",
+    "build": "small and wiry",
+    "clothes": "a brown wool dress with the sleeves rolled, and a darned blue apron",
+    "hair": "grey, pinned up under a cap",
+    "kind": "human woman",
+    "marks": "",
+    "skin": "pale and lined, with dark smudges under the eyes"
+  },
+  "head": {
+    "x": 0.505,
+    "top": 0.043
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/merryn-teague.md",
+    "sha256": "357efa9cf82e9ce3dfa44e12af32345f1b4c3cf2e4d6cf6fb9de2eaaf3f76375"
+  },
+  "approved": true
+}

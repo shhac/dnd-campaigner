@@ -1,0 +1,16 @@
+{
+  "name": "a sickroom in a lodging house",
+  "called": [
+    "a poor, tidy bedroom"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A plain, tidy bedroom with green walls painted with pale lilies. An iron bed made up in white at one side, with a chair and a jug on a small cupboard beside it; an empty grate; a tall window over snowy roofs; a door open on a landing and another room. A broad board floor in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

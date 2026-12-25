@@ -1,0 +1,14 @@
+{
+  "name": "a poor lodging of two rooms, with a green curtain",
+  "called": [],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "Two small, poor, tidy rooms in an old house, with plaster gone from the brick. A thick iron steam pipe along one wall with a kettle on it, a table with two chairs and a jug of twigs under an arched window, and a bed in the next room behind a green curtain. A broad board floor in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}
