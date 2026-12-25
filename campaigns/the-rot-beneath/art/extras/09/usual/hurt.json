@@ -1,0 +1,25 @@
+{
+  "who": "09",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Warm eyes full and resting on yours, brows gently raised and creased, mouth a little open; standing quietly, the clay jar lowered to her hip in one hand, the bandages trailing from the other.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "medium height, solid",
+    "hair": "very long black plait streaked with grey",
+    "skin": "warm brown",
+    "clothes": "white linen robe, broad sunflower-yellow stole",
+    "carrying": "a clay jar and a bundle of bandages",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.527,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

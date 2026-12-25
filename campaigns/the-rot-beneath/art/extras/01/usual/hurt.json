@@ -2,7 +2,7 @@
   "who": "01",
   "look": "usual",
   "mood": "hurt",
-  "stance": "Mouth open without sound, eyes shut tight, both hands pressed to the sides of his head.",
+  "stance": "The patient smile dropped, pale eyes wet, unblinking and on you, brows lifted in the middle, lips parted; stoop-shouldered and motionless, hands unfolded, long arms hanging with palms half turned out.",
   "shows": {
     "kind": "human man",
     "age": "middle-aged",
@@ -14,12 +14,12 @@
     "marks": "none"
   },
   "head": {
-    "x": 0.485,
+    "x": 0.493,
     "top": 0.036
   },
   "made": {
     "by": "gpt-6.3-astra",
-    "on": "2026-12-23"
+    "on": "2026-12-25"
   },
   "approved": true
 }

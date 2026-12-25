@@ -1,0 +1,25 @@
+{
+  "who": "08",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Stopped mid-dash, standing flat-footed, big eyes filling and on you, brows pinched high, lips parted over the gap; folded letter drooping at her side in one hand, other hand open, satchel slack.",
+  "shows": {
+    "kind": "human woman",
+    "age": "young",
+    "build": "slim, quick, long-legged",
+    "hair": "short black twists, tied up",
+    "skin": "dark umber",
+    "clothes": "short bright magenta jacket with mismatched buttons, black shirt",
+    "carrying": "a letter satchel and a folded paper",
+    "marks": "a gap between her front teeth"
+  },
+  "head": {
+    "x": 0.461,
+    "top": 0.021
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

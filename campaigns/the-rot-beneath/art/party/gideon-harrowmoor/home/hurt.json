@@ -1,0 +1,27 @@
+{
+  "who": "gideon-harrowmoor",
+  "look": "home",
+  "for": "for a day off",
+  "mood": "hurt",
+  "stance": "The boredom stripped away: amber eyes glistening and fixed on you, brows drawn up, lips parted behind the beard; upright but slack, crossbow hanging low in one hand, the other fallen open, tail limp on the ground.",
+  "shows": {
+    "kind": "tiefling man",
+    "age": "late thirties",
+    "build": "tall and lean",
+    "hair": "long and black, tied back; short black beard",
+    "skin": "copper-brown",
+    "clothes": "a charcoal shirt and a plum waistcoat, with ink on his fingers",
+    "marks": "ridged black horns, a tail, a tarnished silver ring"
+  },
+  "head": {
+    "x": 0.587,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "party/gideon-harrowmoor/appearance.md",
+    "sha256": "5b66f1b9230ec42b43f95634034f6842795b32fc4a2357df544523a1e897050f"
+  },
+  "approved": true
+}

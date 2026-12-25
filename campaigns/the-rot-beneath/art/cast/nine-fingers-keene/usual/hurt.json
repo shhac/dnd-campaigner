@@ -1,0 +1,27 @@
+{
+  "who": "nine-fingers-keene",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Nothing but the face gives: dark eyes steady on you, newly shining, brows barely drawn up, lips just apart, the smile gone; planted as before, both arms hanging loose by her coat, the left hand still only a thumb, the right one open.",
+  "shows": {
+    "kind": "human woman",
+    "age": "late forties",
+    "build": "short and compact, a little soft",
+    "hair": "long black locs streaked grey, knotted back",
+    "skin": "dark brown, weathered",
+    "clothes": "long open forest-green coat, dark brocade waistcoat, cream shirt",
+    "carrying": "nothing",
+    "marks": "her left hand has only a thumb, the four fingers long gone"
+  },
+  "head": {
+    "x": 0.518,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/nine-fingers-keene.md",
+    "sha256": "02a12d75fd995fbff64006d1caa029fdb05a7a4d1d02a963e1e5d9203be3d56e"
+  },
+  "approved": true
+}

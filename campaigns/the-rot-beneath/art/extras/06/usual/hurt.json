@@ -1,0 +1,25 @@
+{
+  "who": "06",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Round face puckered, eyes huge and spilling, brows up in the middle, small mouth open and wobbling up at you; the tray sagging low in one hand, the offered pie sunk by her side in the other.",
+  "shows": {
+    "kind": "halfling woman",
+    "age": "grown",
+    "build": "very short, plump",
+    "hair": "curly chestnut, under a headscarf",
+    "skin": "rosy tan",
+    "clothes": "apricot-orange headscarf and apron, white blouse",
+    "carrying": "a tray of pies",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.487,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

@@ -1,0 +1,25 @@
+{
+  "who": "11",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "Teeth clenched behind rouged lips, one eye squeezed shut, bent sideways at the waist; one hand pressed to the small of her back, the feather fan still held out low in the other.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "tall, full-figured",
+    "hair": "silver-black, piled high with pearls",
+    "skin": "rich brown",
+    "clothes": "peacock-turquoise silk gown, puffed sleeves, standing lace collar, pearls",
+    "carrying": "a feather fan",
+    "marks": "a beauty spot by her mouth"
+  },
+  "head": {
+    "x": 0.574,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

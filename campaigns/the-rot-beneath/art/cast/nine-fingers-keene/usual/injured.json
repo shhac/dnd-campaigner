@@ -2,7 +2,7 @@
   "who": "nine-fingers-keene",
   "look": "usual",
   "mood": "injured",
-  "stance": "Eyes pinched to slits, jaw locked, a hard breath through flared nostrils, refusing to cry out; right hand gripping her left forearm, shoulders curled in.",
+  "stance": "Teeth bared and one eye screwed shut, bent hard over to one side; her whole right hand pressed flat to her ribs under the coat, her left hand out of sight deep in her coat pocket.",
   "shows": {
     "kind": "human woman",
     "age": "late forties",
@@ -14,12 +14,12 @@
     "marks": "her left hand has only a thumb, the four fingers long gone"
   },
   "head": {
-    "x": 0.51,
-    "top": 0.035
+    "x": 0.361,
+    "top": 0.04
   },
   "made": {
     "by": "gpt-6.3-astra",
-    "on": "2026-12-23",
+    "on": "2026-12-25",
     "from": "cast/nine-fingers-keene.md",
     "sha256": "02a12d75fd995fbff64006d1caa029fdb05a7a4d1d02a963e1e5d9203be3d56e"
   },

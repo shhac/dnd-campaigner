@@ -2,7 +2,7 @@
   "who": "11",
   "look": "usual",
   "mood": "hurt",
-  "stance": "Swaying, eyes shut, the back of one glove to her forehead, mouth tight with pain.",
+  "stance": "Chin still raised, but painted eyes brimming and on you, arched brows drawn together and up, rouged lips parted; the fan sunk folding at her side in one hand, the other fallen open against her skirt.",
   "shows": {
     "kind": "human woman",
     "age": "middle-aged",
@@ -14,12 +14,12 @@
     "marks": "a beauty spot by her mouth"
   },
   "head": {
-    "x": 0.593,
-    "top": 0.041
+    "x": 0.548,
+    "top": 0.028
   },
   "made": {
     "by": "gpt-6.3-astra",
-    "on": "2026-12-23"
+    "on": "2026-12-25"
   },
   "approved": true
 }

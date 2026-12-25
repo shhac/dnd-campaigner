@@ -1,0 +1,25 @@
+{
+  "who": "05",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Ramrod straight and silent, old eyes glistening and fixed directly on you, white brows raised a fraction, lips just parted; silver tray lowered flat against his thigh, other white glove hanging open.",
+  "shows": {
+    "kind": "human man",
+    "age": "old",
+    "build": "tall, thin, ramrod straight",
+    "hair": "close-cropped white, clean-shaven",
+    "skin": "ebony",
+    "clothes": "black tailcoat with gold buttons, white sash, white gloves",
+    "carrying": "a silver tray",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.495,
+    "top": 0.028
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Kind old face bewildered, eyes swimming and lifted to yours, thin brows tilted, lips quivering open; the wooden bowl sunk to hip height in one arm, spoon drooping forgotten from the other hand.",
+  "shows": {
+    "kind": "human woman",
+    "age": "old",
+    "build": "soft, round-shouldered",
+    "hair": "fluffy white, under a cap",
+    "skin": "fair, pink, lined",
+    "clothes": "pale duck-egg blue dress, white bib apron and cap, grey shawl",
+    "carrying": "a wooden bowl and spoon",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.539,
+    "top": 0.036
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

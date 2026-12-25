@@ -1,0 +1,27 @@
+{
+  "who": "tomlin-greer",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Unshaded eyes red, streaming and straight on you, brows twisted upward, cracked lips parted and shaking; standing hunched but open, both thin arms hanging loose, scraped hands turned out.",
+  "shows": {
+    "kind": "human man",
+    "age": "late twenties",
+    "build": "strong frame gone thin",
+    "hair": "matted dark brown, stubble",
+    "skin": "light brown, pale and clammy",
+    "clothes": "filthy navy knitted jersey, torn at one elbow, leather loading pad on one shoulder",
+    "carrying": "nothing",
+    "marks": "deep shadows under his eyes; scraped knuckles"
+  },
+  "head": {
+    "x": 0.497,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/tomlin-greer.md",
+    "sha256": "0fdb28158e27cb49a9a77ef08b616366a8da649946742a1463a01229aca11941"
+  },
+  "approved": true
+}

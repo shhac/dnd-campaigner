@@ -1,0 +1,25 @@
+{
+  "who": "03",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Still standing straight, but freckled face crumpling, red-rimmed eyes fixed on you, sandy brows up, mouth unsteady; arms down, the iron helmet hanging by its rim from one hand, other hand loose.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "medium height, trim",
+    "hair": "short sandy-red",
+    "skin": "fair, freckled",
+    "clothes": "faded brick-red tabard edged in black over a padded cream jacket",
+    "carrying": "a plain iron helmet and a short sword",
+    "marks": "a nose broken once"
+  },
+  "head": {
+    "x": 0.458,
+    "top": 0.03
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

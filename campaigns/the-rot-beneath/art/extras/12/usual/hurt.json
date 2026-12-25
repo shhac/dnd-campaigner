@@ -1,0 +1,25 @@
+{
+  "who": "12",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Peering over slipped spectacles with flooding eyes, thin brows tented, mouth open beneath the wispy moustache; scrolls and ledgers sagging to his hips in one arm, pen hanging from inky fingers.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "slight, stooped",
+    "hair": "long straight black tail, wispy beard",
+    "skin": "light golden",
+    "clothes": "long pale sand-coloured coat, ink-stained cuffs, brown sash",
+    "carrying": "scrolls, ledgers and a pen",
+    "marks": "ink on his fingers"
+  },
+  "head": {
+    "x": 0.528,
+    "top": 0.04
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

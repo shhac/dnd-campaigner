@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Small eyes shining beneath a heavy brow now raised, fixed on you, mouth open in the copper beard; short thick arms hanging, hammer head-down by his boot in one hand, other hand unclenched.",
+  "shows": {
+    "kind": "dwarf man",
+    "age": "middle-aged",
+    "build": "short, very broad, thick-armed",
+    "hair": "bald crown, copper-red beard in two braids",
+    "skin": "weathered bronze",
+    "clothes": "indigo shirt, long dark leather apron, brass eyeglass on his forehead",
+    "carrying": "a small hammer",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.518,
+    "top": 0.035
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

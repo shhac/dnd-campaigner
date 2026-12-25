@@ -1,0 +1,25 @@
+{
+  "who": "01",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "One eye shut and teeth bared, the stooped frame bent sharply to one side; one hand pressed hard to his hip through the grey coat, the other arm held out low, fingers stiff.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "tall, narrow, stoop-shouldered",
+    "hair": "lank mouse-brown fringe, clean-shaven",
+    "skin": "sallow",
+    "clothes": "long plain ash-grey hooded coat",
+    "carrying": "nothing",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.355,
+    "top": 0.064
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

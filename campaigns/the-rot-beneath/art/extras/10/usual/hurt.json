@@ -1,0 +1,25 @@
+{
+  "who": "10",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "An enormous man gone small-faced: little eyes wet and fixed on you, heavy brow rucked upward, tusked mouth hanging open; arms unfolded and dangling, huge hands half open, shoulders drooping.",
+  "shows": {
+    "kind": "half-orc man",
+    "age": "grown",
+    "build": "enormous, thick-necked",
+    "hair": "black topknot, shaved sides",
+    "skin": "grey-green",
+    "clothes": "sleeveless bone-white shirt, black leather waistcoat, wide studded belt, iron bracers",
+    "carrying": "nothing",
+    "marks": "a flattened nose; two short tusks"
+  },
+  "head": {
+    "x": 0.5,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}
