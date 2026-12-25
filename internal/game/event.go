@@ -66,6 +66,7 @@ const (
 	Attempt    Kind = "attempt" // an action whose outcome the GM must settle
 	Roll       Kind = "roll"
 	Ruling     Kind = "ruling"  // why a roll was made, its DC and how it went
+	Swayed     Kind = "swayed"  // how a check went, for whoever outside the party it was tried on
 	Prompt     Kind = "prompt"  // the GM asking one character what they do
 	Inner      Kind = "inner"   // a private roll, or a choice to tell a secret and why
 	Journal    Kind = "journal" // a character's private record
@@ -128,7 +129,7 @@ type Event struct {
 	Roll      *dice.Result `json:"roll,omitempty"`
 	Need      int          `json:"need,omitempty"`    // what a roll had to reach, if whoever sees it may know
 	Untold    bool         `json:"untold,omitempty"`  // it had to reach something, but knowing what would give something away
-	Skill     string       `json:"skill,omitempty"`   // for an attempt: what it is tried with
+	Skill     string       `json:"skill,omitempty"`   // for an attempt, or whoever it was tried on: what it is tried with
 	Who       []string     `json:"who,omitempty"`     // for a move, an arrival, an entrance, an exit, a change of clothes, a rest, a session or a prologue
 	Here      string       `json:"here,omitempty"`    // for an introduction: why they're here
 	Place     string       `json:"place,omitempty"`   // for a move, an arrival, an entrance or a prologue
@@ -141,7 +142,8 @@ type Event struct {
 	Growth    *Growth      `json:"growth,omitempty"`
 	Choices   []Way        `json:"choices,omitempty"`
 	Lesson    string       `json:"lesson,omitempty"`
-	Outcome   string       `json:"outcome,omitempty"`   // for what came of a promise
+	Outcome   string       `json:"outcome,omitempty"`   // what came of a promise or, if whoever sees it may know, of a roll
+	Worked    bool         `json:"worked,omitempty"`    // for somebody it was tried on: the check succeeded
 	Seems     string       `json:"seems,omitempty"`     // for an introduction: how they seem towards whoever is told
 	Wondering []Question   `json:"wondering,omitempty"` // for a journal
 	Closed    bool         `json:"closed,omitempty"`    // for a session, a prologue or a condition: this ended it

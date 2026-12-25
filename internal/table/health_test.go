@@ -230,7 +230,7 @@ func TestConditionsWeighOnChecks(t *testing.T) {
 	} {
 		p := ordeal{next: []string{"Drakkenne"}, until: 2, gm: on(1, func(use call) {
 			use("condition", m{"who": "Drakkenne", "condition": c.condition, "until": "dawn"})
-			check := m{"who": "Drakkenne", "skill": c.check, "dc": 10, "why": "it matters"}
+			check := m{"who": "Drakkenne", "skill": c.check, "dc": 10, "why": "it matters", "works": "It works.", "fails": "It doesn't."}
 			if c.mode != "" {
 				check["mode"] = c.mode
 			}

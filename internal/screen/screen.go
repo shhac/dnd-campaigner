@@ -286,7 +286,15 @@ func (s *Screen) roll(e game.Event) {
 	}
 	what := e.RolledFor()
 	text := fmt.Sprintf("⚄ %s: %s rolled %v, total ", what, e.Roll.Expr, e.Roll.Dice)
-	s.block(s.route(e, ""), "", s.paint(dim, text)+s.paint(bold, fmt.Sprint(e.Roll.Total))+s.paint(dim, needed(e)))
+	s.block(s.route(e, ""), "", s.paint(dim, text)+s.paint(bold, fmt.Sprint(e.Roll.Total))+s.paint(dim, needed(e))+came(e))
+}
+
+// came is what came of a roll, on a line of its own.
+func came(e game.Event) string {
+	if e.Outcome == "" {
+		return ""
+	}
+	return "\n" + e.Outcome
 }
 
 func needed(e game.Event) string {

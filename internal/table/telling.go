@@ -26,9 +26,11 @@ func (t *Table) tell(to string, e game.Event) string {
 	case game.Action:
 		return t.deed(e, who) + looking(e) + hidden(to, e) + givingAway(to, e)
 	case game.Attempt:
-		return fmt.Sprintf("%s (%s)", t.deed(e, who), e.Skill) + looking(e) + hidden(to, e) + " [This might fail. How it goes isn't settled yet.]"
+		return t.deed(e, who) + triedWith(to, e) + looking(e) + hidden(to, e) + " [This might fail. How it goes isn't settled yet.]"
 	case game.Roll:
-		return fmt.Sprintf("[Roll] %s, %s", who, e.Text)
+		return fmt.Sprintf("[Roll] %s, %s", who, e.Text) + cameOf(e)
+	case game.Swayed:
+		return t.tellSwayed(to, e)
 	case game.Introduced, game.Aimed:
 		return t.tellFooting(to, e)
 	case game.Promised:
@@ -99,6 +101,15 @@ func (t *Table) tell(to string, e game.Event) string {
 		}
 	}
 	return "" // sessions and arrivals are shown by what they change
+}
+
+// triedWith is the skill something is tried with. Whoever is being lied to isn't
+// told that it's a lie.
+func triedWith(to string, e game.Event) string {
+	if strings.EqualFold(e.Skill, "deception") && to != game.GM && to != e.Actor {
+		return ""
+	}
+	return " (" + e.Skill + ")"
 }
 
 // since reminds somebody that they've gone elsewhere since they were nudged.

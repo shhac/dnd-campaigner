@@ -51,7 +51,7 @@ function carryOn() {
 }
 
 function dwell(l) {
-  if (l.roll) return 3800
+  if (l.roll) return 3800 + (l.roll.came ? 1000 + (l.roll.came.split(' ').length / perMinute[now.speed]) * 60000 : 0)
   if (isPlate(l)) return (l.why || l.falls ? 3200 : 2200) + (late(l) ? 3000 : 0)
   if (playing() && l.from === now.game.as) return 1200 // they wrote it themselves
   return 1100 + (wordsShown(l) / perMinute[now.speed]) * 60000

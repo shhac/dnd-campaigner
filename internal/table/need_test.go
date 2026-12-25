@@ -21,7 +21,7 @@ func TestARollSaysWhatWasNeededUnlessThatGivesSomethingAway(t *testing.T) {
 			{"skill": " Perception", "dc": 14},
 			{"skill": "history", "dc": 15, "untold": true},
 		} {
-			c["who"], c["why"] = "Drakkenne", "Something."
+			c["who"], c["why"], c["works"], c["fails"] = "Drakkenne", "Something.", "She clears it.", "She hangs from the ledge."
 			use("check", c)
 		}
 		use("roll", m{"dice": "2d6", "for": "a falling beam", "seen_by": []string{"Drakkenne"}})
@@ -37,13 +37,21 @@ func TestARollSaysWhatWasNeededUnlessThatGivesSomethingAway(t *testing.T) {
 	want := []struct {
 		need   int
 		untold bool
-	}{{13, false}, {0, true}, {0, true}, {0, false}}
+		shown  bool // what came of it
+	}{{13, false, true}, {0, true, false}, {0, true, false}, {0, false, false}}
 	if len(got) != len(want) {
 		t.Fatalf("%d rolls", len(got))
 	}
 	for i, e := range got {
 		if e.Need != want[i].need || e.Untold != want[i].untold {
 			t.Errorf("%q needed %d, untold %v", e.Text, e.Need, e.Untold)
+		}
+		came := map[bool]string{true: "She clears it.", false: "She hangs from the ledge."}[e.Roll.Total >= 13]
+		if !want[i].shown {
+			came = ""
+		}
+		if e.Outcome != came {
+			t.Errorf("%q showed %q, not %q", e.Text, e.Outcome, came)
 		}
 	}
 }

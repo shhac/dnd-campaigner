@@ -48,7 +48,7 @@ func TestTheGMMustSettleWhatPlayersTry(t *testing.T) {
 		if who == game.GM {
 			if turn == 2 {
 				refusals = append(refusals, use("hand_over", handTo("Ossara")), use("end_beat", m{"summary": "Done."}))
-				use("check", m{"who": "Lasinne", "skill": "medicine", "dc": 12, "why": "blood"})
+				use("check", m{"who": "Lasinne", "skill": "medicine", "dc": 12, "why": "blood", "works": "It holds.", "fails": "It bleeds on."})
 			}
 			use("end_beat", m{"summary": "Done."})
 			use("hand_over", handTo("Lasinne"))

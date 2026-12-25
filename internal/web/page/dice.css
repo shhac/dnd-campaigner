@@ -35,6 +35,9 @@
 /* What they needed, on a plate of its own so that it can be read over anybody. */
 #dice .need{grid-column:1/-1;padding:.5em .65em .6em;background:var(--ink);color:var(--paper);font:800 calc(var(--band)*.07)/1 var(--head)}
 #dice .need p{display:flex;justify-content:space-between;gap:10px;margin:0;white-space:nowrap}
+/* what came of it, kept its room from the start so that nothing jumps when it lands */
+#dice .need .came{display:block;margin-top:.55em;white-space:normal;font-weight:600;line-height:1.2;visibility:hidden}
+#dice.landed .came{visibility:visible;animation:pop .28s .45s both}
 #dice .need:not(:has(.scale)){justify-self:start}
 #dice .need b{visibility:hidden;color:var(--c)}
 #dice .missed b{color:inherit}
@@ -63,6 +66,11 @@
   #dice .need{font-size:16px;margin-left:-14%}
   #dice .out:has(.scale) .total{font-size:min(calc(var(--band)*.3),24vw)}
   #dice .out:has(.scale){row-gap:8px}
+  /* room for what came of it, above the name at the bottom */
+  #dice .out:has(.came){grid-template:auto auto/minmax(0,1fr) auto;column-gap:6px;padding-bottom:20px}
+  #dice .out:has(.came) .total{grid-area:1/2/3/3;font-size:min(calc(var(--band)*.24),19vw)}
+  #dice .out:has(.came) .die{width:min(var(--die),58px);height:min(var(--die),58px)}
+  #dice .out:has(.came) .thrown{font-size:24px;gap:4px 5px}
   #dice .tag{font-size:18px}
   #dice .stamp{font-size:21px}
 }

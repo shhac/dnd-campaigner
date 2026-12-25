@@ -265,7 +265,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			return nil
 		}
 		for _, name := range []string{"Verdakho", "Drakkenne", "Lasinne", "Ossara", "Tsveri"} {
-			use("check", m{"who": name, "skill": "stealth", "dc": 12, "why": say("why-"+initial(name), "G")})
+			use("check", m{"who": name, "skill": "stealth", "dc": 12, "why": say("why-"+initial(name), "G"), "works": say("works-"+initial(name), "G"), "fails": say("fails-"+initial(name), "G")})
 		}
 		use("note", m{"text": say("gm-note", "G")})
 		use("read", m{"file": "ayantu.md"})
@@ -312,6 +312,8 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			for range 2 { // as above, it takes asking twice
 				use("cue", m{"who": "the watchman", "prompt": say("cue-m", "GM")})
 			}
+			use("check", m{"who": "Verdakho", "skill": "persuasion", "dc": 30, "why": say("why-sway", "G"), "works": say("sway-lost", "G"), "fails": say("sway", "GVM"), "on": []string{"the watchman"}})
+			use("check", m{"who": "Verdakho", "skill": "persuasion", "dc": 30, "why": say("why-sway", "G"), "works": say("sway-lost", "G"), "fails": say("sway-untold", "GM"), "untold": true, "on": []string{"the watchman"}})
 			use("cue", m{"who": "Currodze", "prompt": say("cue-c", "GC")})
 			use("roll", m{"dice": "1d6", "for": say("damage", "GV"), "seen_by": []string{"Verdakho"}})
 			use("hurt", m{"who": "Drakkenne", "dice": "1", "from": say("hurt", "GD"), "to": []string{"Drakkenne"}})
@@ -416,7 +418,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Ossara noticed1=GO", "Lasinne O-whisper1=GLO", "Verdakho V-journal1=V",
 		"gm V-hidden1=GV", "Drakkenne O-aloud1=" + everyone, "Verdakho T-aloud1=GVTM",
 		"Currodze file:cast/currodze.md", "Currodze O-aloud1=" + everyone, "Drakkenne C-aloud1=" + everyone, "gm C-hidden1=GC",
-		"Verdakho M-aloud1=GVM", "Mardvex brief-m2=GM", "Mardvex look-m2=GVTM", "Mardvex T-aloud1=GVTM", "Lasinne C-whisper1=GLC",
+		"Verdakho M-aloud1=GVM", "Verdakho sway2=GVM", "Mardvex sway2=GVM", "Mardvex sway-untold2=GM", "gm sway-untold2=GM", "Mardvex brief-m2=GM", "Mardvex look-m2=GVTM", "Mardvex T-aloud1=GVTM", "Lasinne C-whisper1=GLC",
 		"Lasinne nudge-V1=L",
 		"Drakkenne hurt2=GD", "Lasinne hurt-below2=GDLOC", "Drakkenne ill-notes2=GD", "Ossara lit2=GDLOC", "gm marked2=G",
 		"Currodze square-first=" + everyone, "Ossara loose-stone=GO", "Tsveri bells=GVTM", "Tsveri roof=GVTM", "Tsveri street=GVTM", "Mardvex bells=GVTM", "Mardvex ledge=GM", "Lasinne square-later=GDLOC", "gm ledge=GM",

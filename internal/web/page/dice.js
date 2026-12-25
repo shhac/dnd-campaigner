@@ -52,7 +52,7 @@ function needed(r) {
   const most = Math.max((r.sides || 20) + Math.max(r.modifier, 0), r.need, r.total)
   const verdict = by === 0 ? 'Only just!' : by > 0 ? `Made it by ${by}` : `Missed by ${-by}`
   return el('div', { className: 'need ' + (by < 0 ? 'missed' : 'made'), css: { '--need': r.need / most, '--total': Math.max(r.total, 0) / most } },
-    el('p', {}, `Needs ${r.need}`, el('b', {}, verdict)), el('div', { className: 'scale' }))
+    el('p', {}, `Needs ${r.need}`, el('b', {}, verdict)), el('div', { className: 'scale' }), r.came ? el('p', { className: 'came' }, r.came) : '')
 }
 
 export function dice(l) {
