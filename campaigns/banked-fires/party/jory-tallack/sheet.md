@@ -150,7 +150,7 @@ Two weeks ago last Friday a crate of scrap came in, rods and valve chests and cl
 
 The rest of the crate's still in the yard, where he left it that night. He's been through it twice and it's only scrap. Hepzibah knows that some came in and hasn't asked. On Saturday a notice went up on the gate, asking after it.
 
-Since that night his old smallpox scars have faded. On the Tuesday after, he burnt his forearm to the blister in front of Kunle, and by Wednesday there was nothing there. He bandaged it for a week, said that it was healing slowly, and has kept his sleeves down since. Half the Row has the grippe, and he hasn't so much as sneezed. When he's upset the lamps lean. He knows what the Chapel calls this in a woman. Everybody knows that men don't get it. He thinks that something evil has touched him, and he says his prayers twice a night now.
+Since that night his old smallpox scars have faded. On the Tuesday after, he burnt his forearm to the blister in front of Kunle, and by Wednesday there was nothing there. He bandaged it for a week, said that it was healing slowly, and has kept his sleeves down since. Half the Row has the grippe, and he hasn't so much as sneezed. When he's upset the lamps lean. He knows what the Chapel calls this in a woman. Everybody knows that men don't get it, and that a witch is a woman, so there isn't even a word for what he is. He thinks that something evil has touched him, and he says his prayers twice a night now.
 
 ## Knowledge & Secrets
 

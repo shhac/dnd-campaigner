@@ -2,6 +2,14 @@
 
 How the power works at the table, what it costs, and who sees. It sits on top of ordinary classes and spells.
 
+## What people call it
+
+A **witch** is a woman, and "a smooth one" is the polite way to say it. Kerrow has no word for a man with the power, because nobody has heard of one. Don't call Jory a witch, and don't use *wizard*, *warlock* or *sorcerer* for anybody: those aren't things here. When it comes out, people reach for something, and what they reach for says who they are:
+
+- **An abomination**, from the Chapel, the Office and anybody who's frightened of it. A witch is a flaw in the making. A man with it is something that was never meant to be made.
+- **Kindled**, from people who mean him no harm: "He's kindled", "a kindled man". Somebody has to say it first, so let it be a person who's fond of him, or who has the power herself. After that it can catch on.
+- **Nothing at all**, from most people, at first: "like her", "what he's got", "that way".
+
 ## Heat
 
 Everyone with the power, whether woken or touched by the glass, has a **Heat** number. Keep it in a note.

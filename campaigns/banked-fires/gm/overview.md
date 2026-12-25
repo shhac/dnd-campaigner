@@ -46,7 +46,7 @@ Keep a count of the days, and say the date aloud at the start of a scene.
 
 ## Boundaries
 
-- Everyone in this world is human, and a few of the women are witches. There are no other peoples, no monsters, and nobody with anything else in their blood. When a stat block or a spell suggests otherwise, use its numbers and describe a person, a machine or the weather.
+- Everyone in this world is human, and a few of the women are witches. A witch is always a woman, so Jory isn't one, and nobody calls him that: `gm/mechanics/heat.md` has what they call him instead. There are no other peoples, no monsters, and nobody with anything else in their blood. When a stat block or a spell suggests otherwise, use its numbers and describe a person, a machine or the weather.
 - Everyone who's romanced, admired for their looks, or accused of witchcraft is an adult, and says and does adult things. In women the power never wakes before about twenty-five. `gm/mechanics/heat.md` says how a woken woman looks, and there's a single exception, whom act 3 names and explains. The glass can change a grown man younger than that, as it did Jory at twenty-three. Don't put children in any of those scenes. Where a child would be natural in a street or a sickbed, keep them safe and in the background.
 - Testing and imprisonment can be frightening without being lingered over. No torture on the page, and nothing leering from the Office: its horror is that it's courteous.
 - Romance is feeling, talk, and time spent. It's never a reward for a rescue.

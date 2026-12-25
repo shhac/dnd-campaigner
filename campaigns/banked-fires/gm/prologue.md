@@ -6,7 +6,7 @@ The Friday two weeks and a bit before play begins, in the workshop at Nancarrow'
 
 - Keep each part short: two or three paragraphs of narration, none longer than sixty words. It's his scene.
 - What the crystal is stays a mystery. So does why it chose him. Don't hint that there's an answer.
-- Don't say *witch* about him, and don't let anybody else. He can think of it for himself.
+- Don't say *witch* about him, and don't let anybody else. A witch is a woman, and there's no word for him.
 - His sheet and his notes are who he'll be in two weeks. Tonight he's an ordinary young man who's never had so much as a warm hand, and he has none of the things that his sheet says he can do.
 - Nobody comes in. Hepzibah's in bed across the yard with her back, both journeymen have gone home, and Loveday's on watch till six at the end of the Row.
 - Show the workshop at night with `show_place` first, if it isn't what's showing.
