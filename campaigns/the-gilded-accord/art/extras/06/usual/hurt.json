@@ -1,0 +1,25 @@
+{
+  "who": "06",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Freckled face scarlet, blue eyes overflowing and glaring no longer, just fixed on you, ginger brows up, dimpled chin quivering; arms straight down, the candles swinging by their wicks beside her knee.",
+  "shows": {
+    "kind": "dwarf woman",
+    "age": "grown",
+    "build": "short, sturdy, strong",
+    "hair": "fiery ginger, plaits in a crown round her head",
+    "skin": "fair, freckled, flushed",
+    "clothes": "full pale primrose-yellow smock, sleeves tied up, wide leather belt",
+    "carrying": "a bunch of white candles",
+    "marks": "a dimpled chin"
+  },
+  "head": {
+    "x": 0.505,
+    "top": 0.029
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

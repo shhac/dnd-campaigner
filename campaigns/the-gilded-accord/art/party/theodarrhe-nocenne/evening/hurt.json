@@ -1,0 +1,27 @@
+{
+  "who": "theodarrhe-nocenne",
+  "look": "evening",
+  "for": "for an evening out",
+  "mood": "hurt",
+  "stance": "Spectacles down, so the gold eyes are bare and on you, wet and wide, uneven brows lifted, mouth small and apart; cloak fallen open, both arms low, the spectacles dangling from one slack hand.",
+  "shows": {
+    "kind": "tiefling, androgynous",
+    "age": "mid-twenties",
+    "build": "slight, lithe",
+    "hair": "straight black, jaw length",
+    "skin": "dusky lilac",
+    "clothes": "a long plum velvet coat with a high black collar and black gloves",
+    "marks": "short swept-back dark horns"
+  },
+  "head": {
+    "x": 0.524,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "party/theodarrhe-nocenne/appearance.md",
+    "sha256": "db518dceb3b4542bea3d03408d041c471b8874dc38771aa6abf024e6230116ef"
+  },
+  "approved": true
+}

@@ -2,7 +2,7 @@
   "who": "orrenne-thoraudenne",
   "look": "usual",
   "mood": "hurt",
-  "stance": "Jaw locked and eyes tight shut, refusing to make a sound; one gloved hand spread hard over her breastbone, body bowed over the case.",
+  "stance": "Dry-eyed and utterly still, looking straight at you with the heavy lids lifted, a small upward crease of the brows, lips barely parted; document case lowered to her side in one glove, the other fallen open.",
   "shows": {
     "kind": "human woman",
     "age": "early sixties",
@@ -14,12 +14,12 @@
     "marks": "a plain gold signet ring worn over the glove"
   },
   "head": {
-    "x": 0.483,
-    "top": 0.072
+    "x": 0.491,
+    "top": 0.035
   },
   "made": {
     "by": "gpt-6.3-astra",
-    "on": "2026-12-23",
+    "on": "2026-12-25",
     "from": "cast/orrenne-thoraudenne.md",
     "sha256": "719b32b2937f319462d31b88934f3a34008b1490eed03960c6f23d5dade48362"
   },

@@ -1,0 +1,27 @@
+{
+  "who": "gatto-theveresse",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Quietly stricken, eyes steady on you and shining, forehead creased upward, mouth loose at the corners and parted; the hat hanging by its brim beside his leg, the other scarred hand open and still.",
+  "shows": {
+    "kind": "human man",
+    "age": "fifty-eight",
+    "build": "lean, sinewy",
+    "hair": "grey, close-cropped",
+    "skin": "tanned, weathered",
+    "clothes": "plain grey-olive merchant's coat and waistcoat",
+    "carrying": "a soft felt hat",
+    "marks": "large hands with scarred knuckles"
+  },
+  "head": {
+    "x": 0.489,
+    "top": 0.029
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/gatto-theveresse.md",
+    "sha256": "7ac0eacc8d203391e2dc5c94b7c7ec9d39e204631dc794962761a6fa0af61fe5"
+  },
+  "approved": true
+}

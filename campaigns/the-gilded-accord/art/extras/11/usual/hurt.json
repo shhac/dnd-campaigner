@@ -1,0 +1,25 @@
+{
+  "who": "11",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Broad shoulders gone loose, dark eyes shining and straight on you, heavy brows rucked upward, lips parted in the pied beard; bag slid off to hang from one hand by his shin, other hand open.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "long-armed, thick-shouldered",
+    "hair": "shaved head, short black beard with a white patch",
+    "skin": "very dark brown",
+    "clothes": "big toffee-brown and white checked shirt, wide white canvas trousers, black neckerchief",
+    "carrying": "a canvas kit-bag on one shoulder",
+    "marks": "a gold hoop in one ear; rope tattoos round his forearms"
+  },
+  "head": {
+    "x": 0.605,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

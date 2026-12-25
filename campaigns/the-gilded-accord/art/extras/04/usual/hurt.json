@@ -1,0 +1,25 @@
+{
+  "who": "04",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Yellow eyes wide, round and wet on you, brows lifted beneath the browband, grin gone to a slack parted mouth; fritter pan lowered level by his knee in one hand, tongs hanging from the other.",
+  "shows": {
+    "kind": "tiefling man",
+    "age": "grown",
+    "build": "stout, round-shouldered",
+    "hair": "black stubby topknot, goatee",
+    "skin": "brick red",
+    "clothes": "loose turquoise short-sleeved shirt, short white cook's apron, white browband",
+    "carrying": "a small iron pan of fritters and wooden tongs",
+    "marks": "thick dark horns curled like a ram's"
+  },
+  "head": {
+    "x": 0.496,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

@@ -1,0 +1,27 @@
+{
+  "who": "erramon-goienetxea",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Freckled face flushing, big eyes swimming and fixed on you, brows shoved up, lower lip wobbling; neck craned forward, the folios slumped to hang in the crook of one long arm, other hand dangling.",
+  "shows": {
+    "kind": "human man",
+    "age": "early twenties",
+    "build": "very tall, thin, gangly",
+    "hair": "dark auburn, standing up at the crown",
+    "skin": "pale, thickly freckled",
+    "clothes": "long copper waistcoat over billowing white shirtsleeves, charcoal sleeve guards",
+    "carrying": "a stack of large folios",
+    "marks": "large ears; ink on his cuffs"
+  },
+  "head": {
+    "x": 0.532,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/erramon-goienetxea.md",
+    "sha256": "74bd51356f6f1ec9cd88192b315783e65d352246cc88dcd05cce01ad3521f4fa"
+  },
+  "approved": true
+}

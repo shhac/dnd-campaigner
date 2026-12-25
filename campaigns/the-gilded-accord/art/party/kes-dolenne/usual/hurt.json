@@ -1,0 +1,27 @@
+{
+  "who": "kes-dolenne",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Silenced mid-speech, eyes wide, wet and fixed on you, brows bunched upward under his curls, mouth still open; standing upright and stalled, both strong arms dropped wide of his sides, palms open towards you.",
+  "shows": {
+    "kind": "human man",
+    "age": "early twenties",
+    "build": "wiry, strong forearms",
+    "hair": "loose sun-lightened brown curls",
+    "skin": "tawny brown",
+    "clothes": "loose bright red shirt with rolled sleeves, short open patched leather jerkin",
+    "carrying": "a plain shortsword, two daggers",
+    "marks": "a bronze orator's pendant; callused hands"
+  },
+  "head": {
+    "x": 0.496,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "party/kes-dolenne/appearance.md",
+    "sha256": "159c48f619f314b7eb2684d4c8fe9c3873606e2799ce4b422c28982fc78e750c"
+  },
+  "approved": true
+}

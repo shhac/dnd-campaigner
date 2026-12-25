@@ -1,0 +1,27 @@
+{
+  "who": "orrenne-thoraudenne",
+  "look": "usual",
+  "mood": "injured",
+  "stance": "One eye shut, teeth clenched and showing, long body bent to one side; one gloved hand pressed hard into her hip, the other still gripping the document case out low for balance.",
+  "shows": {
+    "kind": "human woman",
+    "age": "early sixties",
+    "build": "tall, spare, long-necked",
+    "hair": "nearly white, cropped very close",
+    "skin": "deep brown, finely lined",
+    "clothes": "floor-length deep violet coat-gown, deep blue cuffs stitched in gold, thin black gloves",
+    "carrying": "a narrow closed black document case",
+    "marks": "a plain gold signet ring worn over the glove"
+  },
+  "head": {
+    "x": 0.451,
+    "top": 0.04
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/orrenne-thoraudenne.md",
+    "sha256": "719b32b2937f319462d31b88934f3a34008b1490eed03960c6f23d5dade48362"
+  },
+  "approved": true
+}

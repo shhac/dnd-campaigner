@@ -1,0 +1,27 @@
+{
+  "who": "bruno-talmesse",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Round face fallen, eyes brimming and fixed on you, spectacles still up on his forehead, white brows tented, mouth open under the moustache; account book hanging against his thigh in one hand, other palm open.",
+  "shows": {
+    "kind": "human man",
+    "age": "early seventies",
+    "build": "short, big-bellied",
+    "hair": "bald on top, white tufts over the ears, thick white moustache",
+    "skin": "light brown, pink across the nose",
+    "clothes": "burgundy waistcoat over rolled white shirtsleeves, long white apron",
+    "carrying": "a thick account book, a quill behind one ear",
+    "marks": "small round spectacles pushed up on his forehead"
+  },
+  "head": {
+    "x": 0.506,
+    "top": 0.044
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/bruno-talmesse.md",
+    "sha256": "9c6cffc256898807bd174001baae50590b7d417a5c0a3015b5f6832343d4a1a1"
+  },
+  "approved": true
+}

@@ -1,0 +1,25 @@
+{
+  "who": "08",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Trained to look ahead, he looks straight at you instead, pale eyes pink and brimming, white brows up, lips parted; the silver tray tipped flat against his thigh in one glove, letter held limply in the other.",
+  "shows": {
+    "kind": "human man",
+    "age": "young",
+    "build": "tall, slim, long-legged",
+    "hair": "white-blond, tied with a black ribbon",
+    "skin": "very fair, pink-cheeked",
+    "clothes": "pale lavender livery coat with silver buttons, white stockings, white gloves",
+    "carrying": "a small silver tray with a folded letter",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.509,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

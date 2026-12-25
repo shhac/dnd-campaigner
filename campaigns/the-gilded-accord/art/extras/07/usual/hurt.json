@@ -1,0 +1,25 @@
+{
+  "who": "07",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Heavy eyes welling and held on you, brows arched pitifully beneath the great wig, full lower lip drooping; cane planted wide in one hand, lace handkerchief hanging forgotten from the other, belly slumped.",
+  "shows": {
+    "kind": "human man",
+    "age": "middle-aged",
+    "build": "very tall, portly",
+    "hair": "huge curled white wig, pointed grey beard",
+    "skin": "ebony",
+    "clothes": "apricot silk full-skirted coat, long cream waistcoat, white lace",
+    "carrying": "a gold-topped cane and a lace handkerchief",
+    "marks": "none"
+  },
+  "head": {
+    "x": 0.498,
+    "top": 0.044
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

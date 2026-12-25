@@ -1,0 +1,25 @@
+{
+  "who": "12",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Looking down at you from her height, lashes wet, brows raised high and together, full lips parted to show the gap; the cloth bolts sagging in one lowered arm, a loose end trailing from her other hand.",
+  "shows": {
+    "kind": "human woman",
+    "age": "grown",
+    "build": "tall, statuesque, full-hipped",
+    "hair": "hidden under a tall headwrap",
+    "skin": "rich dark brown",
+    "clothes": "bold black-and-white zigzag wrapped dress and tall matching headwrap",
+    "carrying": "three short bolts of cream cloth",
+    "marks": "a gap between her front teeth; big brass earrings"
+  },
+  "head": {
+    "x": 0.495,
+    "top": 0.034
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

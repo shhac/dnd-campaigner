@@ -1,0 +1,25 @@
+{
+  "who": "02",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Big red face crumpling without a sound, blue eyes brimming and on you, sandy brows peaked, mouth open on the missing tooth; fish basket hanging low from one powerful arm, other hand open against her skirt.",
+  "shows": {
+    "kind": "human woman",
+    "age": "middle-aged",
+    "build": "big, broad, powerful arms",
+    "hair": "sandy, in a thick bun",
+    "skin": "ruddy fair, red cheeks",
+    "clothes": "bold blue-and-white striped dress with full skirt, white kerchief, broad straw hat",
+    "carrying": "a basket of fish",
+    "marks": "one tooth missing"
+  },
+  "head": {
+    "x": 0.468,
+    "top": 0.033
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

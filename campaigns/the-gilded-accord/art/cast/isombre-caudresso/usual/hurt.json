@@ -2,7 +2,7 @@
   "who": "isombre-caudresso",
   "look": "usual",
   "mood": "hurt",
-  "stance": "Eyes pressed shut behind the spectacles, cheeks drawn, lips stretched thin; bowed to one side, the pen hand held against his chest, sheets trembling low in the other.",
+  "stance": "Looking over his spectacles with old eyes full, white brows tilted up, lips parted on a thought that has left him; arms hanging long, loose sheets trailing from one hand, the quill from the other.",
   "shows": {
     "kind": "human man",
     "age": "seventy-one",
@@ -14,12 +14,12 @@
     "marks": "ink-stained fingers; small round spectacles"
   },
   "head": {
-    "x": 0.401,
+    "x": 0.439,
     "top": 0.039
   },
   "made": {
     "by": "gpt-6.3-astra",
-    "on": "2026-12-23",
+    "on": "2026-12-25",
     "from": "cast/isombre-caudresso.md",
     "sha256": "a58ba3dad6acf0e57ef2cc2df6fddec9920123e7e879253c3adec266deeb0fce"
   },

@@ -1,0 +1,25 @@
+{
+  "who": "01",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Looking at you from under the helmet rim, eyes big and watery, brows pushed up, cleft chin trembling below parted lips; raised hand fallen to his side, open, the lantern hanging low in the other.",
+  "shows": {
+    "kind": "human man",
+    "age": "grown",
+    "build": "solid, square-shouldered",
+    "hair": "short brown, under a helmet, stubble",
+    "skin": "light tan",
+    "clothes": "guard's coat halved in stone grey and copper, white crossbelt, round steel helmet",
+    "carrying": "a small lantern and a sheathed short sword",
+    "marks": "a cleft chin"
+  },
+  "head": {
+    "x": 0.486,
+    "top": 0.04
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

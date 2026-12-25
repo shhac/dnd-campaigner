@@ -1,0 +1,25 @@
+{
+  "who": "10",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Ancient face tipped up out of the shawl, black eyes wet and fixed on you, sparse brows lifted, toothless mouth trembling open; stick held low in one hand, little basket sagging from the other.",
+  "shows": {
+    "kind": "human woman",
+    "age": "old",
+    "build": "very small, bent",
+    "hair": "thin grey, parted in the middle, under a shawl",
+    "skin": "dark olive, deeply wrinkled",
+    "clothes": "blush-pink fringed shawl over her head and shoulders, pale grey dress",
+    "carrying": "a short walking stick and a small covered basket",
+    "marks": "a hooked nose; no teeth"
+  },
+  "head": {
+    "x": 0.616,
+    "top": 0.032
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25"
+  },
+  "approved": true
+}

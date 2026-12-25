@@ -1,0 +1,27 @@
+{
+  "who": "arro-themelisse",
+  "look": "usual",
+  "mood": "hurt",
+  "stance": "Small and motionless, red-rimmed eyes overflowing and raised to yours, white brows peaked, thin lips trembling apart; the cloth hanging unfolded beside his coat in one hand, the iron key loose in the other.",
+  "shows": {
+    "kind": "human man",
+    "age": "sixty-three",
+    "build": "small, slight",
+    "hair": "thinning white, combed flat",
+    "skin": "pale, papery",
+    "clothes": "charcoal skirted coat with a double row of brass buttons, white neckcloth",
+    "carrying": "a folded polishing cloth, an iron door key",
+    "marks": "red-rimmed eyes"
+  },
+  "head": {
+    "x": 0.564,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-25",
+    "from": "cast/arro-themelisse.md",
+    "sha256": "0a5d603816edc7ebef300cdb69558789c22a421bae88c7b3966a4d153a440474"
+  },
+  "approved": true
+}
