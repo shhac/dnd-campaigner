@@ -63,7 +63,7 @@ func (t *Table) unasked(now *turn, minutes int) error {
 		return nil
 	}
 	people := slices.DeleteFunc(t.able(t.state().Present()), func(id string) bool { return !t.played.seated[id] })
-	if i := slices.IndexFunc(people, func(id string) bool { return t.played.eager[id] }); i >= 0 {
+	if i := slices.IndexFunc(people, func(id string) bool { return slices.Contains(t.played.eager, id) }); i >= 0 {
 		return seat.Refuse("%s has something to do before that. Hand over to them first.", t.name(people[i]))
 	}
 	i := slices.IndexFunc(people, func(id string) bool { return t.silent[id] > 0 })
@@ -82,6 +82,6 @@ func (t *Table) wanted() bool {
 	defer t.mu.Unlock()
 	return slices.ContainsFunc(able, func(id string) bool {
 		_, spoken := t.spokenTo[id]
-		return t.played.seated[id] && (spoken || t.played.eager[id])
+		return t.played.seated[id] && (spoken || slices.Contains(t.played.eager, id))
 	})
 }

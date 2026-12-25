@@ -66,3 +66,41 @@ func (v *view) wondering(about string) []Wonder {
 	}
 	return all
 }
+
+// regards are the notes on somebody that this viewer may read.
+func (v *view) regards(about string) []Note {
+	var all []Note
+	for _, id := range slices.Sorted(maps.Keys(v.learnt.Regards)) {
+		written := v.learnt.Regards[id][about]
+		if len(written) == 0 {
+			continue
+		}
+		var words []string
+		for _, r := range slices.Backward(written) {
+			words = append(words, r.Words)
+		}
+		n := Note{Text: words[0], Before: words[1:]}
+		if v.Everyone() {
+			n.By = v.nameOf(id)
+		}
+		all = append(all, n)
+	}
+	return all
+}
+
+// deeds are how often somebody has done things, as far as this viewer has seen.
+func (v *view) deeds(of string) []string {
+	if of == v.As {
+		return nil
+	}
+	var all []string
+	for _, tally := range v.learnt.Between(v.As, of) {
+		all = append(all, tally.Says(func(id string) string {
+			if id == v.As {
+				return "you"
+			}
+			return v.nameOf(id)
+		}))
+	}
+	return all
+}

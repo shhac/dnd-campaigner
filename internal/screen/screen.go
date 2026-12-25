@@ -191,6 +191,8 @@ func (s *Screen) Event(e game.Event) {
 		s.private(s.name(game.GM), "lets "+s.called[e.Who[0]]+" go", "")
 	case game.Inner:
 		s.private(s.name(e.Actor), game.Privately(e), e.Text)
+	case game.Noted:
+		s.private(s.name(e.Actor)+s.arrow()+s.people(e.Who), "makes of them", e.Text)
 	case game.Ruling, game.Note, game.Journal, game.Nudge, game.Kept:
 		s.private(s.name(e.Actor), labels[e.Kind], e.Text)
 	}

@@ -26,7 +26,7 @@ func waits(t *testing.T, setUp func(*Table), calls func(use call) []string) []st
 		setUp(table)
 		answers = calls(use)
 		clear(table.played.seated)
-		clear(table.played.eager)
+		table.played.eager = nil
 		use("hand_over", handTo("Drakkenne"))
 		return nil
 	})
@@ -51,7 +51,7 @@ func TestNothingGoesOnWhileAPersonHasAskedForATurn(t *testing.T) {
 	const wants = "Ossara has something to do"
 	says(t, waits(t, func(t *Table) {
 		seating("ossara")(t)
-		t.played.eager["ossara"] = true
+		t.played.hurry("ossara")
 	}, func(use call) []string {
 		return []string{use("end_beat", m{"summary": "Done."}), use("end_beat", m{"summary": "Done."}), use("pass_time", m{"minutes": 5}), use("rest", m{"who": []string{"Drakkenne"}})}
 	}), wants, wants, wants, wants)

@@ -19,6 +19,7 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/names"
 	"github.com/shhac/dnd-campaigner/internal/overhear"
 	"github.com/shhac/dnd-campaigner/internal/recap"
+	"github.com/shhac/dnd-campaigner/internal/remember"
 	"github.com/shhac/dnd-campaigner/internal/screen"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 	"github.com/shhac/dnd-campaigner/internal/table"
@@ -275,6 +276,8 @@ func (c *choices) session(cmd *cobra.Command, design *campaign.Campaign, g game.
 		config.Overhear = overhear.Reader{Opener: config.Opener, Model: *who.reader}.Read
 		writer := recap.Writer{Opener: config.Opener, Model: *who.reader}
 		config.Recap, config.Weigh = writer.Write, writer.Changes
+		reader := remember.Reader{Opener: config.Opener, Model: *who.reader}
+		config.Tallies, config.Search = reader.Deeds, reader.Search
 		config.Tutor = tutor.Tutor{Opener: config.Opener, Model: *who.reader}.Ways
 	}
 	if c.view.inBrowser() {

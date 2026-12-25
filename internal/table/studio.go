@@ -37,13 +37,18 @@ func (t *Table) undrawn(err error) error {
 	return nil
 }
 
-// hang shows the pictures finished since the last turn. It happens between
+// hang shows the pictures finished since the last turn, and records what has been
+// counted. It happens between
 // turns, so that nothing changes while somebody is speaking.
 func (t *Table) hang() error {
 	for {
 		select {
 		case show := <-t.studio.done:
 			if err := show(); err != nil {
+				return err
+			}
+		case enter := <-t.tallying.done:
+			if err := enter(); err != nil {
 				return err
 			}
 		default:

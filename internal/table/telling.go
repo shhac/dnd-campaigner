@@ -57,7 +57,17 @@ func (t *Table) tell(to string, e game.Event) string {
 		return fmt.Sprintf("[%s found out “%s”]", strings.Join(t.names(e.Who), ", "), e.Reveals[0])
 	case game.Nudge:
 		return "[Which way you're leaning] " + e.Text + t.since(e)
+	case game.Noted:
+		if to != game.GM {
+			return "" // they're shown it when they meet
+		}
+		return "[What " + who + " makes of " + strings.Join(t.names(e.Who), ", ") + ": " + e.Text + "]"
+	case game.Counted:
+		return t.tellCounted(to, e)
 	case game.Journal, game.Note, game.Beat:
+		if e.Kind == game.Journal && to != e.Actor {
+			return "[" + who + " wants to remember: " + e.Text + "]"
+		}
 		return e.Text
 	case game.Move:
 		if !e.Walked() {

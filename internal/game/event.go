@@ -107,6 +107,8 @@ const (
 	Pictured   Kind = "pictured"   // a picture of something that happened is finished
 	Passing    Kind = "passing"    // somebody was seen to go or, if they're there now, to come, by those who didn't go with them
 	Ate        Kind = "ate"        // the GM had some people eat or drink, or the table began to count it
+	Noted      Kind = "noted"      // what somebody makes of somebody else, in a note of their own
+	Counted    Kind = "counted"    // somebody did something worth counting, for those who saw it, or a scene has been gone through
 	Tick       Kind = "tick"       // one of the actor's turns has gone, for conditions that are counted
 )
 
@@ -140,7 +142,7 @@ type Event struct {
 	Earshot   []string     `json:"earshot,omitempty"` // and where a shout from there is heard
 	Sort      string       `json:"sort,omitempty"`    // and what sort of place it is, naming nobody
 	Name      string       `json:"name,omitempty"`    // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
-	Settle    int          `json:"settle,omitempty"`  // for a ruling: the attempt it answers. For a promise: where it was said. For what came of one: the promise
+	Settle    int          `json:"settle,omitempty"`  // for a ruling: the attempt it answers. For a promise: where it was said. For what came of one: the promise. For something counted: where it happened
 	Changes   []Change     `json:"changes,omitempty"`
 	Growth    *Growth      `json:"growth,omitempty"`
 	Choices   []Way        `json:"choices,omitempty"`
@@ -149,6 +151,8 @@ type Event struct {
 	Worked    bool         `json:"worked,omitempty"`    // for somebody it was tried on: the check succeeded
 	Seems     string       `json:"seems,omitempty"`     // for an introduction: how they seem towards whoever is told
 	Wondering []Question   `json:"wondering,omitempty"` // for a journal
+	Together  bool         `json:"together,omitempty"`  // for something counted: they did it with each other
+	When      int          `json:"when,omitempty"`      // and what the time was
 	Closed    bool         `json:"closed,omitempty"`    // for a session, a prologue or a condition: this ended it. For somebody seen to pass: they've gone
 	Points    *Points      `json:"points,omitempty"`    // for a change of hit points
 	Saves     *Saves       `json:"saves,omitempty"`     // for someone dying

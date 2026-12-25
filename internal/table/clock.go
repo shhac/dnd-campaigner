@@ -212,7 +212,10 @@ func (t *Table) deadline(_ *turn, a deadlineArgs) (string, error) {
 	return t.record(game.Event{Kind: game.Due, Actor: game.GM, Deadline: &d, SeenBy: known}, fmt.Sprintf("%s: %s, in %s.", d.What, t.Campaign.Time.Dated(d.Due), game.Span(d.Due-s.Clock)))
 }
 
-func capital(s string) string { return strings.ToUpper(s[:1]) + s[1:] }
+func capital(s string) string {
+	letters := []rune(s)
+	return strings.ToUpper(string(letters[:1])) + string(letters[1:])
+}
 
 func listed(lines []string) string {
 	if len(lines) == 0 {

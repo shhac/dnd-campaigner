@@ -87,7 +87,7 @@ func (t *Table) keepTool(id string) seat.Tool {
 	return seat.NewTool("keep", "Note a secret that you've come by since the story began: something of your own, or something you've been trusted with. It's also how you add to one you already have, by its name. Nobody else is told.",
 		seat.Object(
 			seat.Text("name", "A few words you'd think of it by."),
-			seat.Maybe(seat.Text("what", "The secret itself, in a sentence or two. Needed for a new one.")),
+			seat.Maybe(seat.Text("what", "The secret itself, in a sentence or two. Needed for a new one. For one you already have, only what's new: it's added to the rest.")),
 			seat.Maybe(seat.Text("learnt", "How you came to know it.")),
 			seat.Maybe(seat.Text("why", "Why you're keeping it. Needed for a new one.")),
 			seat.Maybe(seat.Text("above_all", "Who mustn't know most of all, by name, and why.")),

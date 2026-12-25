@@ -32,7 +32,8 @@ func With(all []Secret, s Secret) []Secret {
 	}
 	was, now := all[i], s
 	now.Name = was.Name
-	for _, f := range []struct{ now, was *string }{{&now.What, &was.What}, {&now.Learnt, &was.Learnt}, {&now.Why, &was.Why}, {&now.Above, &was.Above}, {&now.Knows, &was.Knows}, {&now.Would, &was.Would}} {
+	now.What = added(was.What, s.What)
+	for _, f := range []struct{ now, was *string }{{&now.Learnt, &was.Learnt}, {&now.Why, &was.Why}, {&now.Above, &was.Above}, {&now.Knows, &was.Knows}, {&now.Would, &was.Would}} {
 		if *f.now == "" {
 			*f.now = *f.was
 		}
@@ -40,6 +41,19 @@ func With(all []Secret, s Secret) []Secret {
 	changed := slices.Clone(all)
 	changed[i] = now
 	return changed
+}
+
+// added is a secret with more to it. Somebody who adds to one writes only what's
+// new, and what they knew already has to stay.
+func added(was, more string) string {
+	was, more = strings.TrimSpace(was), strings.TrimSpace(more)
+	if was == "" || strings.Contains(more, was) {
+		return more
+	}
+	if strings.Contains(was, more) {
+		return was
+	}
+	return was + " " + more
 }
 
 // SameSecret is whether two names are of one secret.

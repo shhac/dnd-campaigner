@@ -158,7 +158,10 @@ type Person struct {
 	Seems     string    `json:"seems,omitempty"`
 	Promises  []Promise `json:"promises,omitempty"`
 	Wondering []Wonder  `json:"wondering,omitempty"`
-	Numbers   *Numbers  `json:"numbers,omitempty"`
+	// Notes are what others make of them, and Deeds what they've done and how often.
+	Notes   []Note   `json:"notes,omitempty"`
+	Deeds   []string `json:"deeds,omitempty"`
+	Numbers *Numbers `json:"numbers,omitempty"`
 	// Conditions are what this viewer knows they have.
 	Conditions []Condition `json:"conditions,omitempty"`
 	// Down is whether they have been seen to fall, and Dead to die.
@@ -180,6 +183,14 @@ type Promise struct {
 	To    []string `json:"to"`
 	Words string   `json:"words"`
 	How   string   `json:"how,omitempty"`
+}
+
+// Note is what somebody makes of somebody, and what they made of them before, the
+// latest first. By is whose it is, for a viewer who can read everybody's.
+type Note struct {
+	By     string   `json:"by,omitempty"`
+	Text   string   `json:"text"`
+	Before []string `json:"before,omitempty"`
 }
 
 // Wonder is a question somebody hasn't had answered. By is whose, for a viewer

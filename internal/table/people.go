@@ -3,7 +3,6 @@ package table
 import (
 	"context"
 	"encoding/json"
-	"maps"
 	"slices"
 	"strings"
 
@@ -29,12 +28,19 @@ type nudge struct{ text, place string }
 // The table's mu guards it.
 type played struct {
 	seated map[string]bool
-	eager  map[string]bool  // who should have a turn as soon as this one is over
+	eager  []string         // who should have a turn as soon as this one is over, in the order they were asked for
 	nudges map[string]nudge // what each will be told when their next turn starts
 }
 
 func newPlayed() played {
-	return played{seated: map[string]bool{}, eager: map[string]bool{}, nudges: map[string]nudge{}}
+	return played{seated: map[string]bool{}, nudges: map[string]nudge{}}
+}
+
+// hurry has somebody go soon, after whoever is to already.
+func (p *played) hurry(id string) {
+	if !slices.Contains(p.eager, id) {
+		p.eager = append(p.eager, id)
+	}
 }
 
 // Sit gives one of the party to a person. A turn already being taken for them is
@@ -88,7 +94,7 @@ func (t *Table) Nudge(id, text string) error {
 		return seat.Refuse("%s is being played by a person.", t.name(id))
 	}
 	t.played.nudges[id] = nudge{text, t.whereabouts(id)}
-	t.played.eager[id] = true
+	t.played.hurry(id)
 	return nil
 }
 
@@ -112,7 +118,7 @@ func (t *Table) Relent(id string) error {
 		return seat.Refuse("It's too late: they're already leaning that way.")
 	}
 	delete(t.played.nudges, id)
-	delete(t.played.eager, id)
+	t.played.eager = except(t.played.eager, []string{id})
 	return nil
 }
 
@@ -125,7 +131,7 @@ func (t *Table) Ask(id string) error {
 	t.mu.Lock()
 	defer t.mu.Unlock()
 	if !t.playing(id) {
-		t.played.eager[id] = true
+		t.played.hurry(id)
 	}
 	return nil
 }
@@ -214,13 +220,13 @@ func (t *Table) stir(now *turn) error {
 func (t *Table) keen(turns map[string]int) []string {
 	t.mu.Lock()
 	defer t.mu.Unlock()
-	return slices.DeleteFunc(slices.Sorted(maps.Keys(t.played.eager)), func(id string) bool { return turns[id] >= maxTurnsEach })
+	return slices.DeleteFunc(slices.Clone(t.played.eager), func(id string) bool { return turns[id] >= maxTurnsEach })
 }
 
 func (t *Table) served(id string) {
 	t.mu.Lock()
 	defer t.mu.Unlock()
-	delete(t.played.eager, id)
+	t.played.eager = except(t.played.eager, []string{id})
 }
 
 // person is the seat of a character somebody plays themselves. They have the

@@ -83,6 +83,9 @@ func (v *view) take(e game.Event) {
 	if e.Kind == game.Due || e.Kind == game.Introduced || e.Kind == game.Promised {
 		v.learnt.Apply(e)
 	}
+	if (e.Kind == game.Noted && v.Secrets()) || (e.Kind == game.Counted && (v.Private || slices.ContainsFunc(e.SeenBy, v.campaign.InParty))) {
+		v.learnt.Apply(e)
+	}
 	if e.Kind == game.Sorted && v.learnNames(e.Names...) {
 		v.remark()
 	}

@@ -66,12 +66,13 @@ func (t *Table) castGMTools() []seat.Tool {
 }
 
 func (t *Table) castTools(id string) []seat.Tool {
-	return []seat.Tool{
+	return append(t.thinkTools(id),
 		t.sayTool(id),
 		t.goTool(id),
 		t.actTool(id, "Do something. One or two sentences, third person, present tense. If it might fail, describe only the attempt, and the Game Master says how it goes.", tellingFields(id)...),
+		t.journalTool(id),
 		t.passTool(id),
-	}
+	)
 }
 
 func (t *Table) enter(_ *turn, a enterArgs) (string, error) {
@@ -270,6 +271,6 @@ func (t *Table) exit(now *turn, a exitArgs) (string, error) {
 	if _, err := t.write(game.Event{Kind: game.Exit, Actor: game.GM, Who: []string{id}, Voice: name, SeenBy: []string{game.GM, id}}); err != nil {
 		return "", err
 	}
-	t.stand(id)
+	t.going = append(t.going, id)
 	return name + " is out of play. They will remember this if you bring them back.", nil
 }

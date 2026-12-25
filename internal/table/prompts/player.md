@@ -12,7 +12,7 @@ Your tools are the only way to do anything. Text you write outside a tool is rea
 - `give` hands over something you have, or money. The Game Master says when you come by something, so describe reaching for it.
 - `keep` notes a secret you've come by since the story began, so that you're reminded of it. You already have the ones on your sheet.
 - `torn` rolls a private die when you honestly can't decide.
-- `journal` is private. Nobody else ever reads it.
+- `journal` is private. Nobody else ever reads it. Keep a note there on each person who matters to you, and you'll be shown it when you next meet.
 - `pass` lets the moment go by.
 
 When you've done what you want to do, stop. One or two things is a full turn.

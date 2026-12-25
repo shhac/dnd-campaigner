@@ -34,6 +34,8 @@ type turn struct {
 	reading   bool     // that somebody may seem different by now
 	swallowed bool     // they've been asked what they were eating or drinking
 	fed       bool     // and told that there's been enough of it
+	pondered  bool     // they've been asked for their notes on people before they go
+	thought   bool     // they've thought back over something
 	hasty     bool     // they've been told that somebody hasn't had the chance to answer
 	failure   error    // a fault of the table's own, such as a full disk
 

@@ -17,6 +17,7 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
+	"github.com/shhac/dnd-campaigner/internal/remember"
 	"github.com/shhac/dnd-campaigner/internal/web"
 )
 
@@ -187,6 +188,41 @@ func marked(_ context.Context, c campaign.Character, next game.Growth) ([]game.W
 	return []game.Way{{Name: "<<other-" + me + "=" + me + ">>", Growth: next}, {Name: "<<way-" + me + "=" + me + ">>", Growth: next}}, nil
 }
 
+// counted finds something to count in every line, and calls it by whoever may know
+// of everything it was given to count from.
+func counted(_ context.Context, s remember.Scene) ([]remember.Deed, error) {
+	may := "GVDLOTCM"
+	all := strings.Join(s.Words, " ")
+	for _, l := range s.Lines {
+		all += l.Text
+	}
+	for _, found := range marker.FindAllStringSubmatch(all, -1) {
+		_, initials, _ := strings.Cut(found[1], "=")
+		may = strings.Map(func(r rune) rune {
+			if strings.ContainsRune(initials, r) {
+				return r
+			}
+			return -1
+		}, may)
+	}
+	var deeds []remember.Deed
+	for _, l := range s.Lines {
+		if l.N > 0 {
+			deeds = append(deeds, remember.Deed{Line: l.N, By: s.People[0], What: "<<deed=" + may + ">>"})
+		}
+	}
+	return deeds, nil
+}
+
+// anything remembers all of it.
+func anything(_ context.Context, _ string, lines []remember.Line) ([]int, error) {
+	var all []int
+	for _, l := range lines {
+		all = append(all, l.N)
+	}
+	return all, nil
+}
+
 // plantedGame plays two sessions in which everything anyone does carries a marker
 // saying who may know of it.
 func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
@@ -224,6 +260,8 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("say", m{"text": say(me+"-whisper", whispered(company, me)), "to": []string{"Lasinne"}, "promising": say(me+"-whisper", whispered(company, me))})
 			use("act", m{"text": say(me+"-act", company), "gives_away": say(me+"-gives", "G"+me)})
 			use("act", m{"text": say(me+"-hidden", "G"+me), "hidden": true, "mood": "hurt"})
+			use("journal", m{"text": say(me+"-record", "G"+me), "people": []m{{"who": map[string]string{"C": "Lasinne", "M": "Verdakho"}[me], "note": say(me+"-regard", "G"+me)}}})
+			use("think_back", m{"of": "What has happened?"})
 			use("act", m{"text": who + " waves. " + say(me+"-named", "")})
 			return nil
 		}
@@ -241,6 +279,12 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 				company = above
 			}
 			use("journal", m{"text": say(me+"-journal", me)})
+			about := map[string]string{"Lasinne": "Ossara", "Tsveri": "Verdakho"}[who]
+			if about == "" {
+				about = "Lasinne"
+			}
+			use("journal", m{"people": []m{{"who": about, "note": say(me+"-regard", me)}}})
+			use("think_back", m{"of": "What has happened?"})
 			use("say", m{"text": say(me+"-aloud", company), "talking_to": say(me+"-toward", company), "sung": true})
 			use("say", m{"text": say(me+"-whisper", whispered(company, me)), "to": []string{"Lasinne", "Takkele <<name-tried=G" + me + ">>"}})
 			use("act", m{"text": say(me+"-act", company)})
@@ -376,7 +420,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 	}
 	for range 2 { // the second session starts from the log alone
 		table = New(Config{Campaign: design, Gallery: gallery, Log: log, Opener: fake, Roll: dice.Fair, TurnLimit: time.Minute,
-			Settings: game.Settings{Beats: 2, Act: 1}, Recap: parrot, Weigh: echo, Tutor: marked, DrawMoment: draw})
+			Settings: game.Settings{Beats: 2, Act: 1}, Recap: parrot, Weigh: echo, Tutor: marked, Tallies: counted, Search: anything, DrawMoment: draw})
 		play(t, table)
 	}
 	return web.Config{Campaign: design, Gallery: gallery, Theme: theme(t), Events: log.Events, Moments: moments}, fake
@@ -416,7 +460,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Tsveri file:party/verdakho/appearance.md", "Verdakho file:party/tsveri/appearance.md",
 		"gm file:party/tsveri/gm.md", "gm file:gm/npcs/ayantu.md", "gm file:gm/story-arcs/act-1.md",
 		"Ossara noticed1=GO", "Lasinne O-whisper1=GLO", "Verdakho V-journal1=V",
-		"gm V-hidden1=GV", "Drakkenne O-aloud1=" + everyone, "Verdakho T-aloud1=GVTM",
+		"gm V-hidden1=GV", "Verdakho V-regard1=V", "Currodze C-regard1=GC", "gm C-regard1=GC", "gm M-record1=GM", "Ossara deed=GVDLOC", "Drakkenne deed=GDLOC", "Verdakho deed=GVM", "Drakkenne O-aloud1=" + everyone, "Verdakho T-aloud1=GVTM",
 		"Currodze file:cast/currodze.md", "Currodze O-aloud1=" + everyone, "Drakkenne C-aloud1=" + everyone, "gm C-hidden1=GC",
 		"Verdakho M-aloud1=GVM", "Verdakho sway2=GVM", "Mardvex sway2=GVM", "Mardvex sway-untold2=GM", "gm sway-untold2=GM", "Mardvex brief-m2=GM", "Mardvex look-m2=GVTM", "Mardvex T-aloud1=GVTM", "Lasinne C-whisper1=GLC",
 		"Lasinne nudge-V1=L",

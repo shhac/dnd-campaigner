@@ -50,6 +50,9 @@ func (t *Table) walk(now *turn, id string, a goArgs) (string, error) {
 	if i < 0 {
 		return "", seat.Refuse("%s To go anywhere else, say with act that you set off, and end your turn: the Game Master will take you there.", walkable(ways))
 	}
+	if err := t.beforeGoing(now, id); err != nil {
+		return "", err
+	}
 	place := t.samePlace(ways[i])
 	seenBy := t.sees(id, a.Hidden)
 	if !a.Hidden {
@@ -72,7 +75,7 @@ func (t *Table) walk(now *turn, id string, a goArgs) (string, error) {
 		now.lost = true
 		return string(undescribed), nil
 	}
-	return strings.TrimSpace(t.surroundings(id) + answer), nil
+	return strings.TrimSpace(t.surroundings(id) + t.recollect(id) + answer), nil
 }
 
 func walkable(ways []string) string {
@@ -93,7 +96,7 @@ func (t *Table) company(id string) []string {
 		if !e.Witnessed(id) {
 			continue
 		}
-		mine := slices.Contains(e.Who, id) && (e.Kind == game.Move || e.Kind == game.Arrival || e.Kind == game.Prologue)
+		mine := slices.Contains(e.Who, id) && (e.Kind == game.Move || e.Kind == game.Arrival || e.Kind == game.Enter || e.Kind == game.Prologue)
 		if mine || e.Kind == game.Session || e.Kind == game.Narration {
 			with = s.Beside(id)
 			continue

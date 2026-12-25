@@ -43,8 +43,8 @@ func (t *Table) context(id string, docs []campaign.Doc, events []game.Event) str
 	for _, e := range game.Witnessed(events, id) {
 		line := t.tell(id, e)
 		switch {
-		case line == "":
-		case e.Kind == game.Journal || e.Kind == game.Note || e.Kind == game.Beat || (e.Kind == game.Enter && id != game.GM):
+		case line == "", e.Kind == game.Counted: // it's with what they have on people
+		case (e.Kind == game.Journal && e.Actor == id) || e.Kind == game.Note || e.Kind == game.Beat || (e.Kind == game.Enter && id != game.GM):
 			records = append(records, line)
 		default:
 			story = append(story, line)
@@ -52,6 +52,9 @@ func (t *Table) context(id string, docs []campaign.Doc, events []game.Event) str
 	}
 	if len(records) > 0 {
 		parts = append(parts, "<your-own-record>\n"+strings.Join(records, "\n\n")+"\n</your-own-record>")
+	}
+	if people := t.acquainted(id, events); people != "" && id != game.GM {
+		parts = append(parts, "<what-you-have-on-people>\n"+people+"\n</what-you-have-on-people>")
 	}
 	if len(story) > 0 {
 		parts = append(parts, "<the-story-so-far>\n"+recent(story)+"\n</the-story-so-far>")

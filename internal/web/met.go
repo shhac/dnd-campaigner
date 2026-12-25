@@ -147,7 +147,7 @@ func (v *view) colour(k known) string {
 }
 
 func (v *view) person(k known) Person {
-	p := Person{ID: v.look.handle(k.id), Name: k.name, Party: k.party, Colour: k.colour, Known: v.learnt.About[k.id].Known, Here: v.learnt.About[k.id].Here, Seems: v.learnt.About[k.id].Seems, Promises: v.promises(k.id), Wondering: v.wondering(k.id)}
+	p := Person{ID: v.look.handle(k.id), Name: k.name, Party: k.party, Colour: k.colour, Known: v.learnt.About[k.id].Known, Here: v.learnt.About[k.id].Here, Seems: v.learnt.About[k.id].Seems, Promises: v.promises(k.id), Wondering: v.wondering(k.id), Notes: v.regards(k.id), Deeds: v.deeds(k.id)}
 	if drawn, ok := v.look.gallery.Of(k.face, k.look, art.Neutral); ok {
 		p.Look, p.Head = k.look, &drawn.Head
 		p.Moods = v.look.gallery.MoodsOf(k.face, k.look)

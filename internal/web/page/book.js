@@ -89,6 +89,8 @@ function known(p) {
     p.here ? el('p', {}, sentence(p.here)) : '',
     p.seems ? el('p', {}, sentence(p.seems)) : '',
     ...conditions(p),
+    ...notes(p),
+    ...deeds(p),
     ...[...groups].flatMap(([says, all]) => [el('h3', {}, says), ...all.map(v => promise(v))]),
     ...asks(p),
     settled.length ? el('details', {}, el('summary', {}, `Settled promises (${settled.length})`), ...settled.map(v => promise(v, `${between(v)}. ${sentence(v.how)}`))) : '',
@@ -102,6 +104,21 @@ const mine = name => !!now.game.as && name === me()?.name
 function between({ from, to }) {
   const others = to.map(name => (mine(name) ? 'you' : name)).join(' and ')
   return mine(from) ? (to.length > 1 || !to.length ? `You promised ${others}` : 'You promised') : `${from} promised ${others}`
+}
+
+// notes are what the reader's character makes of them, or what everybody does.
+function notes({ notes = [] }) {
+  if (!notes.length) return []
+  const one = n => [el('p', {}, n.by ? el('b', {}, n.by + ': ') : '', n.text),
+    n.before ? el('details', {}, el('summary', {}, `Before that (${n.before.length})`), ...n.before.map(was => el('p', {}, was))) : '']
+  return [el('h3', {}, now.game.as ? 'What you make of them' : 'What others make of them'), ...notes.flatMap(one)]
+}
+
+// deeds are how often things have happened, with the rarer ones folded away.
+function deeds({ deeds: all = [] }) {
+  if (!all.length) return []
+  const line = d => el('p', {}, sentence(d)), rest = all.slice(6)
+  return [el('h3', {}, 'So far'), ...all.slice(0, 6).map(line), rest.length ? el('details', {}, el('summary', {}, `And ${rest.length} more`), ...rest.map(line)) : '']
 }
 
 function asks({ wondering = [] }) {

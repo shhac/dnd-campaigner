@@ -17,6 +17,7 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/overhear"
 	"github.com/shhac/dnd-campaigner/internal/recap"
+	"github.com/shhac/dnd-campaigner/internal/remember"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 )
 
@@ -63,6 +64,10 @@ type Config struct {
 	// Tutor says what somebody could become as they go up a level. Without it, they
 	// have only what the rules give everybody.
 	Tutor func(context.Context, campaign.Character, game.Growth) ([]game.Way, error)
+	// Tallies finds what's worth counting in what some people saw, and Search the
+	// lines that somebody is trying to remember. Without them, nobody does.
+	Tallies func(context.Context, remember.Scene) ([]remember.Deed, error)
+	Search  func(ctx context.Context, question string, lines []remember.Line) ([]int, error)
 	// TurnLimit is how long one turn may take.
 	TurnLimit time.Duration
 	// Status is told what the table is doing, for the owner to watch.
@@ -111,6 +116,13 @@ type Table struct {
 	backdrops backdrops
 	plates    plates
 	studio    studio
+	tallying  tallying
+
+	// prompted is when each was last asked for notes on people, and beside who they
+	// were last told is with them. going are those outside the party on their way out.
+	prompted map[string]prompted
+	beside   map[string][]string
+	going    []string
 
 	// mu guards turn, played and unseen: tool calls arrive on another goroutine while the
 	// table waits for the model to finish, and people come and go as they like.
@@ -137,7 +149,7 @@ func New(c Config) *Table {
 	if c.Log != nil { // there is none when seats are only being checked
 		c.Campaign = c.Campaign.Grown(game.Replay(c.Log.Events()))
 	}
-	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, silent: map[string]int{}, questions: map[string]handOverTurn{}, spokenTo: map[string]string{}, unseen: map[string]stealth{}, portraits: portraits{looks: map[string]art.Looks{}}, backdrops: backdrops{asked: map[string]bool{}}, plates: plates{asked: map[int]bool{}}, studio: newStudio(), played: newPlayed()}
+	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, silent: map[string]int{}, questions: map[string]handOverTurn{}, spokenTo: map[string]string{}, unseen: map[string]stealth{}, portraits: portraits{looks: map[string]art.Looks{}}, backdrops: backdrops{asked: map[string]bool{}}, plates: plates{asked: map[int]bool{}}, studio: newStudio(), tallying: tallying{done: make(chan func() error, 1)}, prompted: map[string]prompted{}, beside: map[string][]string{}, played: newPlayed()}
 }
 
 // Play runs the session until it ends or ctx is cancelled. A cancelled session
@@ -161,10 +173,14 @@ func (t *Table) Play(ctx context.Context) error {
 	if err := t.gather(ctx); err != nil {
 		return err
 	}
+	t.tallyUp()
 	for {
 		scene := t.state().Beats
 		next, err := t.gmTurn(ctx)
 		if err != nil {
+			return err
+		}
+		if err := t.partings(ctx); err != nil {
 			return err
 		}
 		if t.finished() {
@@ -270,6 +286,8 @@ func (t *Table) closeScene(ctx context.Context) error {
 func (t *Table) sceneOver() {
 	t.rounds, t.view = 0, view{}
 	clear(t.spokenTo)
+	t.tallying.stuck = false
+	t.tallyUp()
 }
 
 func (t *Table) quietest() []string {
@@ -306,6 +324,9 @@ func (t *Table) end(ctx context.Context) error {
 		return err
 	}
 	offers := t.teach(ctx)
+	if err := t.parts(ctx, t.state().Outsiders()); err != nil {
+		return err
+	}
 	for _, id := range except(still, people) {
 		if err := t.closes(ctx, id); err != nil {
 			return err
@@ -325,6 +346,9 @@ func (t *Table) end(ctx context.Context) error {
 	if err := t.dry(ctx); err != nil {
 		return err
 	}
+	if err := t.settleUp(ctx); err != nil {
+		return err
+	}
 	_, err := t.write(game.Event{Kind: game.Session, Closed: true, SeenBy: withGM(present)})
 	return err
 }
@@ -334,6 +358,8 @@ func (t *Table) closes(ctx context.Context, id string) error {
 	asks, reminder := journalPrompt, "Write it with journal."
 	if id == game.GM {
 		asks, reminder = notePrompt+t.onMilestones(), "Write it with note."
+	} else if about := t.dealings(id); len(about) > 0 {
+		asks += " In the same entry, " + t.ponder(id, about)
 	}
 	_, err := t.next(ctx, &turn{who: id, closing: true}, asks, reminder)
 	return err

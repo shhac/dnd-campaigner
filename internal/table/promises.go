@@ -44,6 +44,7 @@ type (
 	}
 	journalArgs struct {
 		Text      string       `json:"text"`
+		People    []regardArgs `json:"people"`
 		Learnt    string       `json:"learnt"`
 		Wondering []wonderArgs `json:"wondering"`
 	}
@@ -290,5 +291,5 @@ func (t *Table) whoever(name string) (string, bool) {
 // hasMet is whether somebody has ever seen another do anything, or been told who
 // they are.
 func (t *Table) hasMet(id, other string, known game.State) bool {
-	return known.About[other].Known != "" || slices.ContainsFunc(t.Log.Events(), func(e game.Event) bool { return e.Actor == other && e.Witnessed(id) })
+	return known.About[other].Known != "" || slices.Contains(t.company(id), other) || slices.ContainsFunc(t.Log.Events(), func(e game.Event) bool { return e.Actor == other && e.Witnessed(id) })
 }

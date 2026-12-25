@@ -59,6 +59,11 @@ type State struct {
 	Promises  []Promise
 	// Wondering is what each was still wondering when they last wrote it down.
 	Wondering map[string][]Question
+	// Regards are the notes that each has written on others, oldest first. Deeds are
+	// what has been counted, up to and including event Counted.
+	Regards map[string]map[string][]Regard
+	Deeds   []Deed
+	Counted int
 	// Grown is every level that somebody has gone up in play, oldest first, and
 	// Lessons what they say they've learnt. Milestone is the latest one.
 	Grown         map[string][]Growth
@@ -110,7 +115,7 @@ func Begin() State {
 	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{}, Sights: map[string]Sight{}, About: map[string]About{}, Aims: map[string]Aim{},
 		Secrets: map[string][]Secret{}, Told: map[string]map[string][]string{}, Keepings: map[string]Keeping{},
 		Bodies: map[string]Body{}, Counts: map[string]map[string]Count{},
-		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Wondering: map[string][]Question{}, Slept: map[string]int{}, Needs: map[string]Need{}, Grown: map[string][]Growth{}, Lessons: map[string][]string{}}
+		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Wondering: map[string][]Question{}, Slept: map[string]int{}, Needs: map[string]Need{}, Grown: map[string][]Growth{}, Lessons: map[string][]string{}, Regards: map[string]map[string][]Regard{}}
 }
 
 // Replay works out the state after some events.
@@ -197,6 +202,10 @@ func (s *State) Apply(e Event) {
 		if e.Lesson != "" {
 			s.Lessons[e.Actor] = append(slices.Clone(s.Lessons[e.Actor]), e.Lesson)
 		}
+	case Noted:
+		s.regard(e)
+	case Counted:
+		s.deed(e)
 	case Reached:
 		s.milestone(e)
 	case Offered:
