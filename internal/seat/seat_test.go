@@ -50,7 +50,7 @@ func TestAnswer(t *testing.T) {
 func TestASessionIsSealed(t *testing.T) {
 	t.Setenv("CLAUDE_CODE_DISABLE_AUTO_MEMORY", "") // put back afterwards
 	tool := NewTool("say", "", Object(Text("text", "")), func(context.Context, whisper) (string, error) { return "Said.", nil })
-	got, folder, err := Sealed{Dir: t.TempDir()}.options(Spec{Model: Model{"claude", "opus"}, Instructions: "You are Ossara.", Tools: []Tool{tool}})
+	got, folder, err := Sealed{Dir: t.TempDir()}.options(Spec{Model: Model{"claude", "opus"}, Instructions: "You are Ossara.", Tools: []Tool{tool}}, &owner{})
 	if err != nil {
 		t.Fatal(err)
 	}

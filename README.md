@@ -224,7 +224,7 @@ The Game Master sees every sheet and page, but never a character's journal or no
 Characters guard what they know from each other, too. Each secret on a sheet says how they learnt it, why they keep it, who above all mustn't know and what might bring it out. Asked about one, they'll usually deny it, dodge or lie. Telling is their own choice, but before anybody hears it the table stops them, shows them what they stand to lose and who'd hear, and asks what's moving them. For people outside the party a private roll decides instead, unless the party has won them over. The table remembers who has been told. If you play the character, or nudge them into telling, nothing stops you.
 
 - `go test ./...` plays a game with a secret planted in every private place, and fails if one reaches the wrong session, or the page of someone looking through the wrong eyes.
-- `bin/campaigner doctor` checks that real sessions on your machine get only the game's tools. Claude Code also tells each session your account's email address, which can't be turned off.
+- `bin/campaigner doctor` checks that real sessions on your machine get only the game's tools. Claude Code also tells each session your account's email address, which can't be turned off, so the game refuses anything a model says with that address in it.
 
 ## The plan
 

@@ -36,7 +36,8 @@ type Sealed struct {
 
 // Open implements Opener. The session lives until it is closed or ctx ends.
 func (o Sealed) Open(ctx context.Context, spec Spec) (Seat, error) {
-	options, folder, err := o.options(spec)
+	hidden := &owner{}
+	options, folder, err := o.options(spec, hidden)
 	if err != nil {
 		return nil, err
 	}
@@ -44,10 +45,11 @@ func (o Sealed) Open(ctx context.Context, spec Spec) (Seat, error) {
 	if err != nil {
 		return nil, errors.Join(fmt.Errorf("opening a %s session: %w", spec.Model, err), os.RemoveAll(folder))
 	}
-	return &sealed{life: ctx, session: s, folder: folder}, nil
+	hidden.known(s.Telemetry().Account.Email)
+	return &sealed{life: ctx, session: s, folder: folder, owner: hidden}, nil
 }
 
-func (o Sealed) options(spec Spec) (session.Options, string, error) {
+func (o Sealed) options(spec Spec, hidden *owner) (session.Options, string, error) {
 	// Claude Code keeps notes between conversations, and every seat signs in as
 	// the same person, so one character could read what another wrote. A session
 	// can't set this for itself, but it inherits it from this program.
@@ -82,7 +84,7 @@ func (o Sealed) options(spec Spec) (session.Options, string, error) {
 		// are gone before anything signed in is started.
 		Restriction: &session.Restriction{Tools: session.ToolHost{
 			Server: toolServer, Dir: places["tools"], Bridge: bridge,
-			Tools: definitions(spec.Tools), Handler: answering(spec.Tools),
+			Tools: definitions(spec.Tools), Handler: answering(spec.Tools, hidden),
 		}},
 	}, folder, nil
 }
@@ -106,7 +108,7 @@ func definitions(tools []Tool) []session.ToolDefinition {
 	return all
 }
 
-func answering(tools []Tool) session.ToolHandler {
+func answering(tools []Tool, hidden *owner) session.ToolHandler {
 	byName := map[string]Tool{}
 	for _, t := range tools {
 		byName[t.Name] = t
@@ -115,6 +117,9 @@ func answering(tools []Tool) session.ToolHandler {
 		tool, ok := byName[c.Name]
 		if !ok {
 			return session.ToolResult{Content: "There is no such tool.", IsError: true}, nil
+		}
+		if hidden.named(c.Arguments) {
+			return session.ToolResult{Content: unmentionable.Error(), IsError: true}, nil
 		}
 		text, failed := tool.Answer(ctx, c.Arguments)
 		return session.ToolResult{Content: text, IsError: failed}, nil
@@ -125,6 +130,7 @@ type sealed struct {
 	life    context.Context
 	session *session.Session
 	folder  string
+	owner   *owner
 }
 
 // Turn implements Seat. The turn belongs to the session's life rather than to
@@ -152,7 +158,7 @@ func (s *sealed) Turn(ctx context.Context, text string) (string, error) {
 	if result.Status != "completed" {
 		return "", fmt.Errorf("the turn ended as %q", result.Status)
 	}
-	return result.Text, nil
+	return s.owner.without(result.Text), nil
 }
 
 // interrupt stops a turn and waits until none of its tool calls can still land.
