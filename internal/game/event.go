@@ -115,6 +115,8 @@ const (
 	Reacted    Kind = "reacted"    // what they did about it, by its name on their sheet, or that they let it come
 	Tough      Kind = "tough"      // how much a foe can take, or has left, which only the GM is told
 	Wounded    Kind = "wounded"    // how a foe looks now, to whoever sees it
+	Weather    Kind = "weather"    // what the sky is doing now, everywhere that's open to it
+	Soaked     Kind = "soaked"     // people got wet through by something besides the weather
 	Tick       Kind = "tick"       // one of the actor's turns has gone, for conditions that are counted
 )
 
@@ -151,6 +153,9 @@ type Event struct {
 	Ways      []string     `json:"ways,omitempty"`    // for a place's description: where somebody there could walk to
 	Earshot   []string     `json:"earshot,omitempty"` // and where a shout from there is heard
 	Sort      string       `json:"sort,omitempty"`    // and what sort of place it is, naming nobody
+	Over      string       `json:"over,omitempty"`    // and what's over it: Sky or Roof, if that was said
+	Air       string       `json:"air,omitempty"`     // and what's in the air there besides the weather
+	Sky       string       `json:"sky,omitempty"`     // for the weather
 	Name      string       `json:"name,omitempty"`    // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
 	Settle    int          `json:"settle,omitempty"`  // for a ruling: the attempt it answers. For a promise: where it was said. For what came of one: the promise. For something counted: where it happened. For a reaction, or an attack's roll: the attack
 	Changes   []Change     `json:"changes,omitempty"`

@@ -1,0 +1,21 @@
+/* What falls on everybody, and what it leaves on them. */
+#behind,#before{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.5s}
+#behind{z-index:-1}
+#before{z-index:4}
+#stage.falling :is(#behind,#before){opacity:1}
+.who .body :is(img,svg){transition:filter 3s}
+.who [data-wet=damp] :is(img,svg),.who [data-wet=snowy] :is(img,svg){filter:brightness(.86) saturate(1.1)}
+.who [data-wet=soaked] :is(img,svg){filter:brightness(.68) saturate(1.25) contrast(1.08)}
+.wet{position:absolute;bottom:0;left:50%;height:100%;aspect-ratio:1000/1140;translate:-50% 0;pointer-events:none}
+.wet i{position:absolute;inset:0;opacity:0;transition:opacity 3s;overflow:hidden;mask:var(--shape) 0 0/100% 100% no-repeat}
+.wet .drips::before{content:"";position:absolute;inset:-34% 0 0;animation:drip 1.9s linear infinite;background:
+  radial-gradient(ellipse 1.3px 9px,rgba(226,242,255,.85) 60%,transparent) 8% 0/23% 25.5%,
+  radial-gradient(ellipse 1.1px 7px,rgba(226,242,255,.7) 60%,transparent) 3% 12%/17% 25.5%}
+[data-wet=soaked] .drips{opacity:.9}
+[data-wet=damp] .drips{opacity:.35}
+@keyframes drip{to{transform:translateY(25.5%)}}
+.wet .settled{filter:drop-shadow(0 1px 1px rgba(40,70,110,.55))}
+.wet .settled::before{content:"";position:absolute;inset:0;background:linear-gradient(#fff,#eef4fb 50%,transparent 80%);mask:var(--shape) 0 0/100% 100% no-repeat,var(--shape) 0 0/100% 100% no-repeat;mask-position:0 0,0 var(--deep);mask-composite:subtract}
+.wet .settled{--deep:calc(var(--tall)*.022);mask:none}
+[data-wet=snowy] .settled{opacity:.97}
+@media(prefers-reduced-motion:reduce){.wet .drips::before{animation:none}}

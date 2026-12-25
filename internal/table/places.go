@@ -23,6 +23,8 @@ type describeArgs struct {
 	Ways  []string `json:"ways"`
 	Near  []string `json:"earshot"`
 	Sort  string   `json:"sort"`
+	Over  string   `json:"over"`
+	Air   string   `json:"air"`
 }
 
 func (t *Table) describeTool() seat.Tool {
@@ -34,6 +36,8 @@ func (t *Table) describeTool() seat.Tool {
 		seat.Object(append([]seat.Field{
 			seat.Text("place", "The place, by the name it has in play."),
 			seat.Text("what", "What anybody there can plainly see, in two or three sentences: whether it's indoors, how big, the ways in and out, and what's in it that could be used or matters. Nothing hidden. It takes the place of what you said before."),
+			seat.Maybe(seat.OneOf("over", "What's over their heads. Under the sky, whatever falls from it falls on them.", game.OpenSky, game.Roof)),
+			seat.Maybe(seat.OneOf("air", "What fills the air there besides the weather, if anything does. Dripping and spray leave people damp.", game.Airs...)),
 			seat.Maybe(seat.List("ways", "Every place that anybody here could simply walk to in a minute or two, by name, such as: the yard; the loft. People get about by these on their own, so think of everywhere they'd go. Leave out what's barred, locked, guarded or hidden, and say it again without a way that gets closed.")),
 			seat.Maybe(seat.List("earshot", "Every other place where a shout from here would be heard, such as through a gate or a thin wall.")),
 			seat.Maybe(seat.List("known_to", "Leave out for what anybody can see. For something only some people know about the place, such as a loose board, name them, and put only that in what.")),
@@ -58,6 +62,10 @@ func (t *Table) describe(_ *turn, a describeArgs) (string, error) {
 		e.Sort = strings.TrimSpace(a.Sort)
 		if err := t.sorted(s, place, e.Sort); err != nil {
 			return "", err
+		}
+		e.Over, e.Air = a.Over, a.Air
+		if s.Falling() && e.Over == "" && s.Sights[place].Over == "" {
+			return "", seat.Refuse("%s Say in over whether they're under the sky there or a roof.", doing[s.Sky])
 		}
 		e.Ways, e.Earshot = t.nearby(place, a.Ways), t.nearby(place, a.Near)
 		e.SeenBy = withGM(perceiving(s, company, "", game.Blinded))
@@ -114,7 +122,7 @@ func (t *Table) surroundings(id string) string {
 	if sight.Open != "" && !s.Has(id, game.Blinded) {
 		told += " " + sight.Open
 	}
-	told += t.among(id, s)
+	told += t.among(id, s) + t.weathered(id, s)
 	if known := sight.Known[id]; known != "" {
 		told += " Only you know this about it, unless you've told somebody: " + known
 	}
@@ -127,7 +135,7 @@ func (t *Table) sight(s game.State, place string) string {
 	if sight.Open == "" {
 		return " Nobody has been told what it's like. Use describe."
 	}
-	told := " What's there: " + sight.Open
+	told := " What's there: " + sight.Open + overhead(s, place)
 	if len(sight.Ways) > 0 {
 		told += " People can walk to: " + strings.Join(sight.Ways, "; ") + "."
 	} else {

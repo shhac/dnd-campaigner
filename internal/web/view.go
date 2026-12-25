@@ -41,6 +41,8 @@ type view struct {
 	// leaving is somebody who has just been seen to walk away, and is gone by the
 	// next line.
 	leaving string
+	// sky is the weather when this viewer was last out in it.
+	sky string
 	// underway is whether anybody has said or done anything in this scene.
 	underway bool
 	hour     int // on the clock when the last line was made
@@ -113,11 +115,12 @@ func (v *view) take(e game.Event) {
 		v.keepPlace()
 		v.keepTime()
 		v.keepAims()
+		v.keepWeather()
 	}
 	v.learnNames(game.Name{Name: v.placeName(v.stage.Place), Is: game.Place})
 	if v.told == nil || !reflect.DeepEqual(*v.told, v.stage) {
 		now := v.stage
-		v.told, line.Stage = &now, &Stage{Place: v.placeName(now.Place), Picture: now.Picture, Night: now.Night, Here: now.Here, Known: now.Known, Hour: now.Hour, Coming: now.Coming, Aims: now.Aims, Ways: now.Ways, Earshot: now.Earshot, People: v.handles(now.People)}
+		v.told, line.Stage = &now, &Stage{Place: v.placeName(now.Place), Picture: now.Picture, Night: now.Night, Here: now.Here, Known: now.Known, Hour: now.Hour, Coming: now.Coming, Aims: now.Aims, Ways: now.Ways, Earshot: now.Earshot, Falls: now.Falls, Outside: now.Outside, Wet: v.wet(now.Wet), People: v.handles(now.People)}
 	}
 	if !v.recalling {
 		v.last[v.stage.Place] = v.stage

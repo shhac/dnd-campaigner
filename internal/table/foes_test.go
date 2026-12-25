@@ -1,6 +1,7 @@
 package table
 
 import (
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
@@ -179,7 +180,7 @@ func TestThePageShowsHowAFoeLooks(t *testing.T) {
 	}
 	for name, sees := range map[string]bool{"": true, "Drakkenne": true, "Lasinne": true, "Ossara": false} {
 		sent, _ := look(t, page.URL()+"events?as="+ids[name])
-		if strings.Contains(sent, "37") {
+		if regexp.MustCompile(`\b37\b`).MatchString(sent) {
 			t.Errorf("%q is sent a number", name)
 		}
 		for _, want := range []string{`"fromName":"The black dog","how":"is hurt"`, `"fromName":"the woman at the crates","how":"is hurt"`, `"conditions":[{"name":"hurt"}]`} {

@@ -52,6 +52,9 @@ type State struct {
 	Things  map[string][]Thing
 	Parting map[string][]string
 	Purses  map[string]map[string]int
+	// Sky is what the weather is, and Wet whoever that or anything else has left wet.
+	Sky string
+	Wet map[string]Wet
 	// Clock is the time, in minutes from the start of the day before the first. It
 	// is 0 until the story opens. Slept is when each last woke from a night's sleep.
 	Clock     int
@@ -106,6 +109,9 @@ type Sight struct {
 	Open  string
 	Sort  string
 	Known map[string]string
+	// Over is Sky or Roof once that has been said, and Air what's in the air there
+	// besides the weather.
+	Over, Air string
 	// Ways are the places somebody could walk to from here, and Earshot those
 	// where a shout is heard. Both hold in either direction.
 	Ways, Earshot []string
@@ -123,7 +129,7 @@ func Begin() State {
 	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{}, Sights: map[string]Sight{}, About: map[string]About{}, Aims: map[string]Aim{},
 		Secrets: map[string][]Secret{}, Told: map[string]map[string][]string{}, Keepings: map[string]Keeping{},
 		Bodies: map[string]Body{}, Tended: map[string][]string{}, Counts: map[string]map[string]Count{},
-		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Wondering: map[string][]Question{}, Slept: map[string]int{}, Needs: map[string]Need{}, Grown: map[string][]Growth{}, Lessons: map[string][]string{}, Regards: map[string]map[string][]Regard{}, Foes: map[string]Foe{}, Marks: map[string]string{}}
+		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Wondering: map[string][]Question{}, Slept: map[string]int{}, Needs: map[string]Need{}, Grown: map[string][]Growth{}, Lessons: map[string][]string{}, Regards: map[string]map[string][]Regard{}, Foes: map[string]Foe{}, Marks: map[string]string{}, Wet: map[string]Wet{}}
 }
 
 // Replay works out the state after some events.
@@ -137,6 +143,7 @@ func Replay(events []Event) State {
 
 // Apply takes in the next event.
 func (s *State) Apply(e Event) {
+	defer s.weather(e)
 	s.tell(e)
 	switch e.Kind {
 	case Session:
@@ -193,6 +200,7 @@ func (s *State) Apply(e Event) {
 	case Exit:
 		for _, id := range e.Who {
 			delete(s.Cast, id)
+			delete(s.Wet, id)
 		}
 	case Setting:
 		s.set(e)
@@ -270,7 +278,8 @@ func (s *State) Apply(e Event) {
 // ends, because the story goes on another day.
 func (s *State) prologue(e Event) {
 	if e.Closed {
-		s.Past, s.Light, s.Pending = Told, "", nil
+		s.Past, s.Light, s.Sky, s.Pending = Told, "", "", nil
+		clear(s.Wet)
 		clear(s.Cast)
 		clear(s.Bodies) // everyone has had time to mend
 		clear(s.Tended)
@@ -305,6 +314,7 @@ func (s *State) describe(e Event) {
 	sight := s.Sights[e.Place]
 	if len(e.Who) == 0 {
 		sight.Open, sight.Sort, sight.Ways, sight.Earshot = e.Text, cmp.Or(e.Sort, sight.Sort), e.Ways, e.Earshot
+		sight.Over, sight.Air = cmp.Or(e.Over, sight.Over), e.Air
 	}
 	known := maps.Clone(sight.Known)
 	for _, id := range e.Who {

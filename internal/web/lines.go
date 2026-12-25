@@ -136,6 +136,12 @@ type Stage struct {
 	// anywhere else would hear them shout.
 	Ways    []string `json:"ways,omitempty"`
 	Earshot bool     `json:"earshot,omitempty"`
+	// Falls is what comes down on whoever is here, or fills the air, and Outside
+	// what this viewer has been out in and can still hear from in here. Wet is how
+	// wet people are.
+	Falls   string            `json:"falls,omitempty"`
+	Outside string            `json:"outside,omitempty"`
+	Wet     map[string]string `json:"wet,omitempty"`
 }
 
 // Aim is what some people are trying to do. Who is empty if that's everyone.

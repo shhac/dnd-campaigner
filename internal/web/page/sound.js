@@ -8,7 +8,7 @@ let desk, playing
 
 // ---- what they're made of ----
 
-const hiss = c => (levels.hiss ??= fill(c, 2, () => 1))
+export const hiss = c => (levels.hiss ??= fill(c, 2, () => 1))
 const room = c => (levels.room ??= fill(c, 1.1, at => (1 - at) ** 3))
 
 function fill(c, seconds, shape) {

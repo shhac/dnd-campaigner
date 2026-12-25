@@ -207,6 +207,35 @@ func (v *view) keepPlace() {
 	}
 }
 
+// keepWeather puts on the stage what's falling here, and how wet it has left the
+// people in it. Somebody indoors knows only of weather they've been out in.
+func (v *view) keepWeather() {
+	s, over := v.state, v.state.Sights[v.stage.Place].Over
+	v.stage.Falls, v.stage.Outside, v.stage.Wet = s.Falls(v.stage.Place), "", nil
+	if over == game.OpenSky {
+		v.sky = s.Sky
+	}
+	if over == game.Roof && s.Falling() && v.sky == s.Sky {
+		v.stage.Outside = s.Sky
+	}
+	for _, id := range v.stage.People {
+		if wet, ok := s.Wet[id]; ok {
+			if v.stage.Wet == nil {
+				v.stage.Wet = map[string]string{}
+			}
+			v.stage.Wet[id] = wet.How
+		}
+	}
+}
+
+func (v *view) wet(people map[string]string) map[string]string {
+	shown := make(map[string]string, len(people))
+	for id, how := range people {
+		shown[v.look.handle(id)] = how
+	}
+	return shown
+}
+
 // keepTime puts the hour on the stage, and what this viewer knows to be coming.
 // Somebody watching the whole table is told only what one of the party knows,
 // unless they have asked for the private parts.

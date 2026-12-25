@@ -361,7 +361,8 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			split = true
 			use("pass_time", m{"until": "22:00"})
 			use("show_place", m{"place": "<<tower=GVTM>>", "picture": "planted-belfry", "light": "night"})
-			use("describe", m{"place": "<<tower=GVTM>>", "what": "<<bells=GVTM>>", "ways": []string{"<<roof=GVTM>>"}, "earshot": []string{"<<street=GVTM>>"}})
+			use("describe", m{"place": "<<tower=GVTM>>", "what": "<<bells=GVTM>>", "ways": []string{"<<roof=GVTM>>"}, "earshot": []string{"<<street=GVTM>>"}, "over": "roof"})
+			use("weather", m{"sky": "storm", "under": []string{"where the story opens"}, "soaked": []string{"Verdakho"}})
 			use("describe", m{"place": "where the story opens", "what": "<<square-later=GDLOC>>"})
 			use("narrate", m{"text": say("nowhere", ""), "to": all})
 			use("narrate", m{"text": say("above", above), "to": []string{"Verdakho"}})
@@ -524,6 +525,17 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 	for who, given := range fake.given {
 		if who != game.GM && strings.Contains(given.String(), " DC ") {
 			t.Errorf("%s was told a DC", who)
+		}
+	}
+	// A storm is on whoever's in the square. Those in the tower see only that
+	// Verdakho, who is with them, has been wet through.
+	for who, given := range fake.given {
+		out, dripping := strings.Contains(given.String(), "It's pouring"), regexp.MustCompile(`Wet through: [^.]*Verdakho`).MatchString(given.String())
+		if want := who == game.GM || allowed(who, "x=GDLOC"); out != want {
+			t.Errorf("%s being told of the storm: %v", who, out)
+		}
+		if dripping && !allowed(who, "x=GTM") || !dripping && who == "Mardvex" {
+			t.Errorf("%s being told that Verdakho is wet: %v", who, dripping)
 		}
 	}
 	for who, given := range fake.given {

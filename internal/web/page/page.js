@@ -4,6 +4,7 @@ import { $ } from './dom.js'
 import { now, world, forget, current, shown, finished, caughtUp, lastPart, isPlate, wordsShown, playing, member } from './reading.js'
 import { backdrop, drawPeople, drawThinking, say, thread, alarm } from './stage.js'
 import { dice } from './dice.js'
+import { fall, patter, show, weather } from './weather.js'
 import { ahead, where, party, status, sheet, choices, raising } from './panels.js'
 import { book, openBook, reread, unfold } from './book.js'
 import { label } from './icons.js'
@@ -28,7 +29,7 @@ let told = 0 // the last line the server has been told is read
 
 function render() {
   const l = current()
-  if (l) { where(); backdrop(); drawPeople(l); say(l); alarm(l); thread(l); dice(l); party(l); book(); accompany() }
+  if (l) { where(); backdrop(); outside(); drawPeople(l); say(l); alarm(l); thread(l); dice(l); party(l); book(); accompany() }
   carryOn()
 }
 
@@ -298,6 +299,8 @@ function close() {
   if (now.game) carryOn()
 }
 
+const outside = () => { fall(world().stage); patter(world().stage) }
+
 // accompany keeps the music to the line being read.
 const accompany = () => score(now.game.style.music, feeling(now.lines.slice(0, shown() + 1), world().stage.night))
 
@@ -350,6 +353,7 @@ const named = {
   cog: () => toggle(),
   mute: () => silence(sound.on),
   music: () => { hush(music.on); controls() },
+  weather: () => { show(!weather.on); controls(); if (current()) { drawPeople(current()); outside() } },
   play: () => pause(!now.live.paused),
   story: () => { $('#log').classList.contains('open') ? $('#log').classList.remove('open') : openBook(); carryOn() },
 }

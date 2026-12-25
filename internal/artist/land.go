@@ -121,7 +121,8 @@ func widescreen(from, to string) error {
 	})
 }
 
-const landEnding = `Text (verbatim): none
+const landEnding = `Weather: nothing falling. No rain, snowflakes or drops in the air, even if the words above mention them, because the page draws those itself. Wet ground and settled snow are fine.
+Text (verbatim): none
 Avoid: people, animals, faces, text, signs with letters, readable symbols, logos.
 ` + ending
 

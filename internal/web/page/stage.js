@@ -2,6 +2,7 @@
 import { portrait, initial } from './dress.js'
 import { $, el, draw } from './dom.js'
 import { icon } from './icons.js'
+import { soak } from './weather.js'
 import { late } from './moment.js'
 import { now, world, current, colour, moodOf, kind, isPlate, pairs, risen, parts, range, words, route, thinker, answered, introduced } from './reading.js'
 
@@ -70,6 +71,7 @@ export function drawPeople(l) {
     if (!e) box.append((e = figure(people.get(id))))
     const p = people.get(id), src = p.head && picture(p, moodOf(p)), img = e.querySelector('img')
     if (src && img.getAttribute('src') !== src) img.src = src
+    soak(e, src, world().stage.wet?.[id])
     const x = standing.length === 1 ? 50 : edge + ((100 - 2 * edge) * i) / (standing.length - 1)
     e.style.setProperty('--x', x + '%')
     e.className = 'who'

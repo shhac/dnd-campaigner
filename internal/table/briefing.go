@@ -56,6 +56,7 @@ func (t *Table) standing(s game.State) []string {
 	lines = append(lines, t.aims(s)...)
 	lines = append(lines, t.promises(s)...)
 	lines = append(lines, t.hour(s)...)
+	lines = append(lines, t.weather(s)...)
 	lines = append(lines, t.ailments(s)...)
 	lines = append(lines, t.foes(s)...)
 	lines = append(lines, t.shortages(s)...)
