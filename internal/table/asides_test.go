@@ -165,3 +165,43 @@ func TestWhatTheyAskedBeforeIsRemembered(t *testing.T) {
 		t.Errorf("%d, %d, %d, %d", a, b, c, d)
 	}
 }
+
+// Somebody can be on the page before the story has said a word about them.
+func TestSomebodyNewIsKnownToWhoeverAnswers(t *testing.T) {
+	log := openLog(t)
+	table := ember(t, log, 1, nil)
+	var given explain.Question
+	table.Answer = func(_ context.Context, q explain.Question) (explain.Answer, error) {
+		given = q
+		return explain.Answer{Text: "There."}, nil
+	}
+	if err := table.arrival(); err != nil {
+		t.Fatal(err)
+	}
+	line := func(who, name string) string {
+		if _, err := table.AskGM(t.Context(), who, "Who's that?", len(log.Events())); err != nil {
+			t.Fatal(err)
+		}
+		i := slices.IndexFunc(given.Now, func(l string) bool { return strings.HasPrefix(l, name) })
+		if i < 0 {
+			return ""
+		}
+		return given.Now[i]
+	}
+	for _, who := range []string{watching, "drakkenne"} {
+		if got := line(who, "Ossara"); !strings.Contains(got, justCome) {
+			t.Errorf("%q: %q in %q", who, got, given.Now)
+		}
+	}
+	if got := line("ossara", "Ossara"); got != "" {
+		t.Errorf("she's told about herself: %q", got)
+	}
+	table.write(game.Event{Kind: game.Introduced, Actor: game.GM, Who: []string{"ossara"}, Text: "a trader", SeenBy: []string{game.GM, "drakkenne"}})
+	table.write(game.Event{Kind: game.Speech, Actor: "ossara", Text: "Morning.", SeenBy: []string{game.GM, "ossara", "drakkenne"}})
+	if got := line("drakkenne", "Ossara"); !strings.Contains(got, "a trader") || strings.Contains(got, justCome) {
+		t.Errorf("once they've met: %q", got)
+	}
+	if got := line("lasinne", "Ossara"); strings.Contains(got, "a trader") || !strings.Contains(got, justCome) {
+		t.Errorf("to somebody who hasn't met her: %q", got)
+	}
+}

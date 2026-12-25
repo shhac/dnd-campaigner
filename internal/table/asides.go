@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/explain"
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/seat"
@@ -86,6 +87,7 @@ func (t *Table) question(who, asked string, upTo int) explain.Question {
 	} else {
 		q.For, q.Seen, q.Now = t.fullName(who), t.playerContext(who, upTo), t.stoodThen(who, upTo)
 	}
+	q.Now = append(q.Now, t.onTheirPage(who, upTo)...)
 	t.mu.Lock()
 	defer t.mu.Unlock()
 	for _, a := range t.asides.answered {
@@ -110,6 +112,45 @@ func (t *Table) shownToAll(upTo int) string {
 		}
 	}
 	return "<the-story-so-far>\n" + recent(story) + "\n</the-story-so-far>"
+}
+
+// onTheirPage is the rest of the party as the page shows them by then, which can be
+// before the story has said a word about somebody.
+func (t *Table) onTheirPage(who string, upTo int) []string {
+	events := t.Log.Events()[:upTo]
+	seen := slices.DeleteFunc(slices.Clone(events), func(e game.Event) bool {
+		if who == watching {
+			return !slices.ContainsFunc(e.SeenBy, t.Campaign.InParty)
+		}
+		return !e.Witnessed(who)
+	})
+	about := game.Replay(seen).About
+	var lines []string
+	for _, id := range game.Replay(events).Present() {
+		if id == who {
+			continue
+		}
+		c, _ := t.Campaign.Character(id)
+		line := c.FullName + " is one of the party, and on their page."
+		if says := t.Campaign.Cover.Lines[id]; says != "" {
+			line += " " + says
+		}
+		if known := about[id].Known; known != "" {
+			line += " Known for: " + ended(known)
+		}
+		if !slices.ContainsFunc(seen, func(e game.Event) bool { return t.tellsOf(e, c) }) {
+			line += " " + justCome
+		}
+		lines = append(lines, line)
+	}
+	return lines
+}
+
+const justCome = "They've only just come into it, and the story hasn't shown yet who they are."
+
+// tellsOf is whether something has somebody in it, or their name.
+func (t *Table) tellsOf(e game.Event, c campaign.Character) bool {
+	return t.took(watching, e) && (e.Actor == c.ID || campaign.Named(e.Text, c.Name))
 }
 
 // stoodThen is how somebody was, by their own numbers, when they had seen this much.
