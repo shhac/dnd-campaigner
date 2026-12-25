@@ -395,6 +395,8 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("deadline", m{"what": "<<due-below=GDLOC>>", "hour": "23:45", "to": []string{"Drakkenne", "Lasinne", "Ossara", "Currodze"}})
 			use("change_hands", m{"what": "<<trinket=GD>>", "into": "Drakkenne", "notes": "<<trinket-notes=GD>>", "to": []string{"Drakkenne"}})
 			use("change_hands", m{"what": "<<jewel=GDLOC>>", "into": "Ossara", "notes": "<<jewel-notes=GO>>", "to": []string{"Drakkenne", "Lasinne", "Currodze"}})
+			use("change_hands", m{"what": "<<token=GDLOC>>", "into": "Lasinne", "to": []string{"everyone"}})
+			use("condition", m{"who": "Verdakho", "condition": say("windswept", "GVM"), "notes": say("windswept-notes", "GVM"), "to": []string{"everyone"}})
 			use("change_hands", m{"what": "<<jewel=GDLOC>>", "from": "Ossara", "into": "Drakkenne", "notes": "<<theft=GD>>", "to": []string{"Drakkenne"}})
 			use("condition", m{"who": "Drakkenne", "condition": say("ill", "GD"), "notes": say("ill-notes", "GD")})
 			use("condition", m{"who": "Drakkenne", "condition": say("marked", "G"), "notes": say("marked-notes", "G"), "unaware": true})

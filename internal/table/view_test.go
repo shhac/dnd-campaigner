@@ -68,6 +68,31 @@ func TestTheGMIsAskedOnceNotToCutAwayTooSoon(t *testing.T) {
 	}
 }
 
+func TestHearingFromSomebodyWithinEarshotIsntCuttingAway(t *testing.T) {
+	for _, near := range []bool{true, false} {
+		sight := game.Event{Kind: game.Described, Actor: game.GM, Place: game.OpeningPlace, Text: "A square.", SeenBy: withGM(four)}
+		if near {
+			sight.Earshot = []string{"the gallery"}
+		}
+		who := game.CastID("the watchman")
+		table := opened(t, sight, game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{who}, Name: "Voss", Voice: "the watchman", Place: "the gallery", SeenBy: []string{game.GM, who}})
+		table.view = view{place: game.OpeningPlace, turns: 1}
+		if table.withinHearing(who) != near {
+			t.Errorf("with a shout heard there: %v, within hearing: %v", near, !near)
+		}
+	}
+}
+
+func TestTheGMIsToldWhenASceneIsRunningOut(t *testing.T) {
+	table := opened(t)
+	for rounds, want := range map[int]string{0: "", maxRounds - fewLeft - 1: "", maxRounds - 2: "about 2 more turns", maxRounds - 1: "about one more turn"} {
+		table.rounds = rounds
+		if told := table.gmBriefing(false); strings.Contains(told, "room for") != (want != "") || !strings.Contains(told, want) {
+			t.Errorf("after %d rounds, told %q", rounds, told)
+		}
+	}
+}
+
 func TestSomebodyAloneIsLeftSooner(t *testing.T) {
 	table := ember(t, openLog(t), 1, nil)
 	if err := table.arrival(); err != nil {

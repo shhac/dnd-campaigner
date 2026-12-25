@@ -2,7 +2,9 @@ package table
 
 import (
 	"context"
+	"fmt"
 	"slices"
+	"strings"
 
 	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/game"
@@ -163,6 +165,7 @@ func (t *Table) goes(ctx context.Context, id, extra string) ([]game.Event, error
 		t.silent[other]++
 	}
 	t.silent[id] = 0
+	extra += t.overtaken(id)
 	if err := t.put(id); err != nil {
 		return nil, err
 	}
@@ -181,6 +184,31 @@ func (t *Table) goes(ctx context.Context, id, extra string) ([]game.Event, error
 // astray is whether somebody has walked into a place that isn't described yet.
 func (t *Table) astray(id string, did []game.Event) bool {
 	return slices.ContainsFunc(did, game.Event.Walked) && t.blank([]string{id}) != ""
+}
+
+// question is what the GM asked somebody, and how much had happened by then.
+type question struct {
+	handOverTurn
+	after int
+}
+
+// overtaken warns somebody that people have come or gone since the GM thought of
+// what they're being asked, so that it may not fit any more.
+func (t *Table) overtaken(id string) string {
+	asked, ok := t.questions[id]
+	if !ok {
+		return ""
+	}
+	var moved []string
+	for _, e := range t.Log.Events()[asked.after:] {
+		if e.Witnessed(id) && e.Walked() && e.Actor != id {
+			moved = append(except(moved, []string{e.Actor}), e.Actor)
+		}
+	}
+	if len(moved) == 0 {
+		return ""
+	}
+	return fmt.Sprintf("The Game Master asked you that before you saw %s come or go. Where it doesn't fit, go by what's in front of you now.\n\n", strings.Join(t.namesTo(id, moved), ", "))
 }
 
 // put has somebody hear what the GM asked them, as their turn starts, so that

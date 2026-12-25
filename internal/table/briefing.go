@@ -8,6 +8,9 @@ import (
 )
 
 const (
+	// fewLeft is how many rounds a scene has left when the GM starts being told.
+	fewLeft = 3
+
 	playerBriefing = "It's your turn. What do you do?"
 	playerReminder = "Nobody heard that: only your tools reach the table. Use say, act or try, or pass."
 	castBriefing   = "It's your moment. The people around you know you as %q, unless you've told them a name. What do you do?"
@@ -24,13 +27,24 @@ const (
 func (t *Table) gmBriefing(last bool) string {
 	s := t.state()
 	lines := append([]string{"[The table]", fmt.Sprintf("Scene %d of %d this session.", s.Beats+1, t.Settings.Beats)}, t.standing(s)...)
+	left := maxRounds - t.rounds
 	switch {
 	case last:
 		lines = append(lines, "This scene has run long. Bring it to a close this turn with end_beat.")
 	case s.Beats+1 >= t.Settings.Beats:
 		lines = append(lines, "This is the last scene of the session. Build it to a resting place, or a question worth coming back for. Settle anybody who's elsewhere before you get there, so that nothing is told after the moment it stops on.")
 	}
+	if !last && left <= fewLeft {
+		lines = append(lines, fmt.Sprintf("There's room for about %s in this scene. Anybody of the party who still has something to do or answer in it should have their turn before then.", turnsLeft(left)))
+	}
 	return strings.Join(lines, "\n")
+}
+
+func turnsLeft(n int) string {
+	if n <= 1 {
+		return "one more turn of yours"
+	}
+	return fmt.Sprintf("%d more turns of yours", n)
 }
 
 // standing is who is where, and what is waiting on the GM.

@@ -226,10 +226,19 @@ func (t *Table) strangersAmong(ids []string) []string {
 
 // aims reminds the GM what everyone has been told they're trying to do.
 func (t *Table) aims(s game.State) []string {
-	var lines []string
+	var aims []string
+	whose := map[string][]string{}
 	for _, id := range s.Present() {
-		if a := s.Aims[id]; a.What != "" {
-			lines = append(lines, fmt.Sprintf("What %s has been told they're trying to do: %s", t.name(id), a.What))
+		if a := s.Aims[id].What; a != "" {
+			aims = append(aims, a)
+			whose[a] = append(whose[a], t.name(id))
+		}
+	}
+	var lines []string
+	for _, a := range slices.Compact(aims) {
+		if who := whose[a]; len(who) > 0 {
+			lines = append(lines, fmt.Sprintf("What %s has been told they're trying to do: %s", strings.Join(who, ", "), a))
+			delete(whose, a)
 		}
 	}
 	return lines

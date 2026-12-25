@@ -3,6 +3,7 @@ package table
 import (
 	"fmt"
 	"maps"
+	"regexp"
 	"slices"
 	"strings"
 
@@ -107,6 +108,16 @@ func (t *Table) blank(ids []string) string {
 	return fmt.Sprintf("Nobody has been told what it's like at %s, so each of them would picture it differently. Use describe.", strings.Join(blank, " or "))
 }
 
+var placedBy = regexp.MustCompile(`(?i)^(?:in|on|at|by|inside|outside|under|beneath|below|above|behind|beside|near|aboard|between|among) `)
+
+// standingAt is a place's name after "you're", since some say where they are.
+func standingAt(place string) string {
+	if placedBy.MatchString(place) {
+		return place
+	}
+	return "at " + place
+}
+
 // surroundings is where somebody is, as their turn starts.
 func (t *Table) surroundings(id string) string {
 	s := t.state()
@@ -114,7 +125,7 @@ func (t *Table) surroundings(id string) string {
 	if !ok {
 		return ""
 	}
-	told := "You're at " + place + "."
+	told := "You're " + standingAt(place) + "."
 	if place == game.OpeningPlace {
 		told = "You're still where the story opened."
 	}

@@ -197,7 +197,7 @@ func (t *Table) patient(a hurtArgs) (campaign.Character, []string, error) {
 	if err := needs(a.From); err != nil {
 		return c, nil, err
 	}
-	known, err := t.audience(a.To)
+	known, err := t.audienceOf(c.ID, a.To)
 	if err != nil {
 		return c, nil, err
 	}
@@ -243,7 +243,7 @@ func (t *Table) condition(_ *turn, a conditionArgs) (string, error) {
 	}
 	known := []string{game.GM}
 	if len(a.To) > 0 {
-		if known, err = t.audience(a.To); err != nil {
+		if known, err = t.audienceOf(id, a.To); err != nil {
 			return "", err
 		}
 	}

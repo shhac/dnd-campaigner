@@ -70,6 +70,9 @@ func (t *Table) open(ctx context.Context, id string) (*chair, error) {
 // spec is all that one seat is ever given, beyond the events it is told of.
 func (t *Table) spec(c *chair) seat.Spec {
 	data := promptData{Title: t.Campaign.Title, Name: t.fullName(c.id), FadeToBlack: t.Settings.FadeToBlack}
+	if who, ok := t.Campaign.Character(c.id); ok {
+		data.Uses, data.Heals = len(spendable(who)) > 0, len(who.Sheet.Cures) > 0
+	}
 	if c.id == game.GM {
 		return seat.Spec{Model: t.GM, Instructions: prompt("gm.md", data), Tools: t.gmTools(),
 			Context: func() (string, error) { return t.gmContext(c.told), nil }}
@@ -121,6 +124,7 @@ func (t *Table) stand(id string) {
 		return
 	}
 	delete(t.chairs, id)
+	delete(t.guarding, id)
 	c.seat.Close()
 }
 
@@ -132,4 +136,5 @@ func (t *Table) leave() {
 	}
 	closing.Wait()
 	clear(t.chairs)
+	clear(t.guarding)
 }

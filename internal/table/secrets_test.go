@@ -196,3 +196,23 @@ func TestAnOwnerIsOnlyToldWhatTheySawFoundOut(t *testing.T) {
 		}
 	}
 }
+
+func TestSecretsAreToldInFullOnlyWhenSomethingHasChanged(t *testing.T) {
+	table := opened(t)
+	keeps := func(name string) game.Event {
+		return game.Event{Kind: game.Kept, Actor: "ossara", Secret: &game.Secret{Name: name, What: "She burnt it.", Why: "They'd never forgive her."}, SeenBy: []string{game.GM, "ossara"}}
+	}
+	happen(t, table, keeps("The map"))
+	full, again := table.secretive("ossara"), table.secretive("ossara")
+	if !strings.Contains(full, "never forgive her") || strings.Contains(again, "never forgive her") || !strings.Contains(again, "“The map”") {
+		t.Errorf("told %q, then %q", full, again)
+	}
+	happen(t, table, keeps("The key"))
+	if told := table.secretive("ossara"); !strings.Contains(told, "never forgive her") {
+		t.Errorf("with a new one, told %q", told)
+	}
+	table.leave()
+	if told := table.secretive("ossara"); !strings.Contains(told, "never forgive her") {
+		t.Errorf("a new conversation was told %q", told)
+	}
+}

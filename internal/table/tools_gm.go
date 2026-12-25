@@ -358,7 +358,7 @@ func (t *Table) handOver(now *turn, a handOverArgs) (string, error) {
 		return "", err
 	}
 	for i, id := range ids {
-		t.questions[id] = a.Turns[i]
+		t.questions[id] = question{a.Turns[i], len(t.Log.Events())}
 	}
 	t.drawLots(ids)
 	now.handed = ids

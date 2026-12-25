@@ -82,7 +82,7 @@ func TestSomebodyWhoGoesToAnotherIsHeardThereAndNotWhereTheyWere(t *testing.T) {
 
 func TestSomebodySlippingAwayIsSeenByNobody(t *testing.T) {
 	log, told := yard(t, map[string]func(call){"Drakkenne": func(use call) {
-		use("go", m{"place": "the yard", "how": "Drakkenne melts into the arch.", "hidden": true})
+		use("go", m{"place": "the yard", "how": "Drakkenne melts into the arch.", "hidden": true, "unnoticed_there": true})
 	}})
 	if e := find(t, log, "melts"); len(e.SeenBy) != 2 {
 		t.Errorf("seen by %v", e.SeenBy)
@@ -90,6 +90,64 @@ func TestSomebodySlippingAwayIsSeenByNobody(t *testing.T) {
 	for _, heard := range told["Ossara"] {
 		if strings.Contains(heard, "Here with you: Drakkenne") {
 			t.Errorf("Ossara was told %q", heard)
+		}
+	}
+}
+
+func TestSomebodyWhoSlipsAwayToAFriendIsSeenByTheFriend(t *testing.T) {
+	log, told := yard(t, map[string]func(call){"Drakkenne": func(use call) {
+		use("go", m{"place": "the yard", "how": "Drakkenne melts into the arch.", "hidden": true})
+	}})
+	if e := find(t, log, "melts"); !e.Witnessed("ossara") || e.Witnessed("lasinne") || e.Witnessed("verdakho") {
+		t.Errorf("seen by %v", e.SeenBy)
+	}
+	if last := told["Ossara"]; len(last) == 0 || !strings.Contains(last[0], "Here with you: Drakkenne") {
+		t.Errorf("Ossara was told %q", last)
+	}
+	for _, heard := range told["Lasinne"] {
+		if strings.Contains(heard, "melts") {
+			t.Errorf("Lasinne was told %q", heard)
+		}
+	}
+}
+
+func TestAQuestionThatPeopleHaveOvertakenSaysSo(t *testing.T) {
+	table := opened(t, game.Event{Kind: game.Move, Actor: game.GM, Who: []string{"ossara"}, Place: "the yard", SeenBy: withGM([]string{"ossara"})})
+	table.questions["ossara"] = question{after: len(table.Log.Events())}
+	if told := table.overtaken("ossara"); told != "" {
+		t.Errorf("warned of nothing: %q", told)
+	}
+	leaves := func(who string, seen ...string) game.Event {
+		return game.Event{Kind: game.Move, Actor: who, Who: []string{who}, Place: "the yard", Text: "Off.", SeenBy: withGM(seen)}
+	}
+	happen(t, table, leaves("lasinne", "lasinne"))
+	if told := table.overtaken("ossara"); told != "" {
+		t.Errorf("told of somebody unseen: %q", told)
+	}
+	happen(t, table, leaves("drakkenne", "drakkenne", "ossara"))
+	if told := table.overtaken("ossara"); !strings.Contains(told, "Drakkenne") || strings.Contains(told, "Lasinne") {
+		t.Errorf("told %q", told)
+	}
+}
+
+func TestSomebodyIsntToldOfWhoTheyHaventNoticed(t *testing.T) {
+	who := game.CastID("the watcher")
+	table := opened(t, game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{who}, Name: "Pell", Voice: "a figure in grey", Place: game.OpeningPlace, Unnoticed: []string{"drakkenne"}, SeenBy: []string{game.GM, who}})
+	looks := game.Event{Kind: game.Narration, Actor: game.GM, Text: "Rain.", SeenBy: withGM([]string{who})}
+	happen(t, table, looks)
+	if told := table.surroundings(who); strings.Contains(told, "Drakkenne") || !strings.Contains(told, "Lasinne") {
+		t.Errorf("told %q", told)
+	}
+	happen(t, table, game.Event{Kind: game.Speech, Actor: "drakkenne", Text: "Evening.", SeenBy: withGM([]string{"drakkenne", who})}, looks)
+	if told := table.surroundings(who); !strings.Contains(told, "Drakkenne") {
+		t.Errorf("once she had spoken, told %q", told)
+	}
+}
+
+func TestPlacesReadNaturally(t *testing.T) {
+	for place, want := range map[string]string{"the yard": "at the yard", "inside the warehouse": "inside the warehouse", "Under the bridge": "Under the bridge", "Inverley": "at Inverley", "the inn": "at the inn"} {
+		if got := standingAt(place); got != want {
+			t.Errorf("%q reads %q", place, got)
 		}
 	}
 }

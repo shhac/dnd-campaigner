@@ -19,7 +19,11 @@ const everyone = "everyone"
 // with the party. It isn't an answer while the party is split, so that nothing
 // carries to another room. Somebody out cold perceives only what is for them
 // alone, such as a dream.
-func (t *Table) audience(to []string) ([]string, error) {
+func (t *Table) audience(to []string) ([]string, error) { return t.audienceOf("", to) }
+
+// audienceOf is that for something that happens to one person, if it's to one of
+// the party. When the party is split up, everyone is everyone with them.
+func (t *Table) audienceOf(whom string, to []string) ([]string, error) {
 	if len(to) == 0 {
 		return nil, seat.Refuse("Say who perceives this in to.")
 	}
@@ -33,6 +37,9 @@ func (t *Table) audience(to []string) ([]string, error) {
 	s := t.state()
 	if len(s.Present()) == 0 {
 		return withGM(nil), nil // everybody is dead, and only those watching hear how it ends
+	}
+	if t.Campaign.InParty(whom) {
+		return withGM(perceiving(s, s.Beside(whom), "", "")), nil
 	}
 	if !s.Together() {
 		return nil, seat.Refuse("The party is split up, so name who perceives this.")

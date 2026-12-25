@@ -78,21 +78,19 @@ func TestPeopleAreAskedForNotesWhenThereIsSomethingToSay(t *testing.T) {
 	}
 }
 
-func TestSomebodyIsStoppedOnceOnTheirWayOut(t *testing.T) {
+func TestSomebodyIsNeverStoppedFromGoingForTheirNotes(t *testing.T) {
 	table := opened(t, talk("drakkenne", manyDealings, four...)...)
-	now := &turn{who: "ossara"}
-	if err := table.beforeGoing(now, "ossara"); err == nil || !strings.Contains(err.Error(), "Drakkenne") {
-		t.Errorf("Ossara was told %v", err)
+	if _, err := table.write(game.Event{Kind: game.Described, Actor: game.GM, Place: game.OpeningPlace, Text: "A square.", Ways: []string{"the yard"}, SeenBy: withGM(four)}); err != nil {
+		t.Fatal(err)
 	}
-	if err := table.beforeGoing(now, "ossara"); err != nil {
-		t.Errorf("stopped again: %v", err)
+	if answer, err := table.walk(&turn{who: "ossara"}, "ossara", goArgs{Place: "the yard", How: "Ossara runs for the yard."}); err != nil {
+		t.Errorf("Ossara was stopped: %q, %v", answer, err)
 	}
-	if err := table.beforeGoing(&turn{who: "drakkenne"}, "drakkenne"); err != nil {
-		t.Errorf("stopped with nothing to say: %v", err)
+	if told := table.pondering("ossara"); !strings.Contains(told, "Drakkenne") {
+		t.Errorf("as her next turn started she was told %q", told)
 	}
-	table.played.seated["lasinne"] = true
-	if err := table.beforeGoing(&turn{who: "lasinne"}, "lasinne"); err != nil {
-		t.Errorf("a person was stopped: %v", err)
+	if told := table.pondering("ossara"); told != "" {
+		t.Errorf("asked twice: %q", told)
 	}
 }
 

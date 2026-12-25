@@ -24,10 +24,11 @@ const (
 
 type (
 	enterArgs struct {
-		Who   string `json:"who"`
-		As    string `json:"as"`
-		Brief string `json:"brief"`
-		Place string `json:"place"`
+		Who     string   `json:"who"`
+		As      string   `json:"as"`
+		Brief   string   `json:"brief"`
+		Place   string   `json:"place"`
+		Unaware []string `json:"hasnt_noticed"`
 		introArgs
 		looksArgs
 	}
@@ -48,6 +49,7 @@ func (t *Table) castGMTools() []seat.Tool {
 		seat.Maybe(seat.Text("as", "What the party would call them now. Use a description until they've learnt the name.")),
 		seat.Maybe(seat.Text("brief", "What they know, want, hide and sound like, spoken to them as \"you\". This, what everyone knows, and their own page in cast/ if they have one, is all they have. Required for someone without a page.")),
 		seat.Maybe(seat.Text("place", "Where they are. Leave out if they are with the party.")),
+		seat.Maybe(seat.List("hasnt_noticed", "Anyone of the party who is there without this person having noticed. Leave out if there's nobody.")),
 	}
 	return []seat.Tool{
 		seat.NewTool("enter", "Bring someone outside the party into play, with a player of their own who speaks and acts for them. Use it again to tell them more, or when the party learns what to call them.",
@@ -84,6 +86,10 @@ func (t *Table) enter(_ *turn, a enterArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	unnoticed, err := t.people(a.Unaware)
+	if err != nil {
+		return "", err
+	}
 	if err := t.introducible(n.id, n.as, a.introArgs); err != nil {
 		return "", err
 	}
@@ -94,7 +100,7 @@ func (t *Table) enter(_ *turn, a enterArgs) (string, error) {
 	if looks.self != "" {
 		n.brief = strings.TrimSpace(n.brief + "\n\nHow you look: " + looks.self + ".")
 	}
-	if _, err := t.write(game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{n.id}, Name: n.name, Voice: n.as, Place: place, Look: looks.look, Text: n.brief, SeenBy: []string{game.GM, n.id}}); err != nil {
+	if _, err := t.write(game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{n.id}, Name: n.name, Voice: n.as, Place: place, Look: looks.look, Text: n.brief, Unnoticed: unnoticed, SeenBy: []string{game.GM, n.id}}); err != nil {
 		return "", err
 	}
 	if err := t.introduced(n.id, a.introArgs, t.introducedTo(n.id, nil)); err != nil {
@@ -211,8 +217,10 @@ func (t *Table) cue(ctx context.Context, a cueArgs) (string, error) {
 		if t.state().Helpless(id) {
 			return "", seat.Refuse("%s can't do anything just now.", t.name(id))
 		}
-		if err := t.tooSoon(now, id); err != nil {
-			return "", err
+		if !t.withinHearing(id) {
+			if err := t.tooSoon(now, id); err != nil {
+				return "", err
+			}
 		}
 		if err := t.oriented(id); err != nil {
 			return "", err

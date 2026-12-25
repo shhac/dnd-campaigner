@@ -84,6 +84,13 @@ func (t *Table) tooSoon(now *turn, ids ...string) error {
 	return nil
 }
 
+// withinHearing is whether a shout carries between somebody and where play is, so
+// that hearing from them isn't cutting away.
+func (t *Table) withinHearing(id string) bool {
+	s, there := t.state(), t.whereabouts(id)
+	return slices.Contains(s.Sights[t.view.place].Earshot, there) || slices.Contains(s.Sights[there].Earshot, t.view.place)
+}
+
 // drawLots decides who goes first out of several, with a roll that nobody is
 // told of. A person who has been listening for long enough goes before any of
 // them. The caller holds mu.

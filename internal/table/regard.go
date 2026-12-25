@@ -130,7 +130,7 @@ func (t *Table) dealings(id string) []string {
 }
 
 // occasion is whom somebody should write about as their turn starts. That's when
-// a scene has ended or they've been taken elsewhere since they last did, or when
+// a scene has ended or they've gone elsewhere since they last did, or when
 // one of them has gone.
 func (t *Table) occasion(id string) []string {
 	since := t.prompted[id].at
@@ -142,7 +142,7 @@ func (t *Table) occasion(id string) []string {
 			since = max(since, e.Seq)
 			all, gone = false, nil
 		case e.Seq <= since:
-		case e.Kind == game.Beat, e.Kind == game.Move && !e.Walked() && slices.Contains(e.Who, id):
+		case e.Kind == game.Beat, e.Kind == game.Move && slices.Contains(e.Who, id):
 			all = true
 		case e.Witnessed(id) && ((e.Kind == game.Passing && e.Closed) || (e.Walked() && e.Actor != id)):
 			gone = append(gone, e.Who...)
@@ -184,19 +184,6 @@ func (t *Table) pondering(id string) string {
 		return ""
 	}
 	return "Before anything else, " + t.ponder(id, who) + " Then take your turn.\n\n"
-}
-
-// beforeGoing stops somebody once on their way out, while it's fresh.
-func (t *Table) beforeGoing(now *turn, id string) error {
-	if now.pondered || t.played.seated[id] {
-		return nil
-	}
-	now.pondered = true
-	who := t.dealings(id)
-	if len(who) == 0 {
-		return nil
-	}
-	return seat.Refuse("Before you go, %s Then go, just as you were about to.", t.ponder(id, who))
 }
 
 // recollect is what somebody has noted of whoever has joined them, or whom

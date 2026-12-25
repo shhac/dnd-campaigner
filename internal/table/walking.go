@@ -21,6 +21,7 @@ type goArgs struct {
 	Place  string `json:"place"`
 	How    string `json:"how"`
 	Hidden bool   `json:"hidden"`
+	Unmet  bool   `json:"unnoticed_there"`
 	Mood   string `json:"mood"`
 }
 
@@ -29,7 +30,8 @@ func (t *Table) goTool(id string) seat.Tool {
 		seat.Object(
 			seat.Text("place", "Where, by one of the names you were given as your turn started."),
 			seat.Text("how", "How you go, as a full sentence that names your character, third person, present tense. Those you leave and those you come to both see it."),
-			hiddenFlag(), moodField()),
+			seat.Maybe(seat.Flag("hidden", "true if nobody you leave should notice you go. Those you come to still see you.")),
+			seat.Maybe(seat.Flag("unnoticed_there", "true if nobody where you're going should notice you come.")), moodField()),
 		during(t, id, playing, func(now *turn, a goArgs) (string, error) { return t.walk(now, id, a) }))
 }
 
@@ -50,12 +52,9 @@ func (t *Table) walk(now *turn, id string, a goArgs) (string, error) {
 	if i < 0 {
 		return "", seat.Refuse("%s To go anywhere else, say with act that you set off, and end your turn: the Game Master will take you there.", walkable(ways))
 	}
-	if err := t.beforeGoing(now, id); err != nil {
-		return "", err
-	}
 	place := t.samePlace(ways[i])
 	seenBy := t.sees(id, a.Hidden)
-	if !a.Hidden {
+	if !a.Unmet {
 		for _, other := range perceiving(s, s.Company(place), id, game.Blinded) {
 			if !slices.Contains(seenBy, other) {
 				seenBy = append(seenBy, other)
@@ -66,7 +65,7 @@ func (t *Table) walk(now *turn, id string, a goArgs) (string, error) {
 		return "", err
 	}
 	e := t.voiced(game.Event{Kind: game.Move, Actor: id, Who: []string{id}, Place: place, Text: a.How, Mood: a.Mood, SeenBy: seenBy})
-	answer, err := t.does(e, a.Hidden, price{}, "")
+	answer, err := t.does(e, a.Hidden || a.Unmet, price{}, "")
 	if err != nil {
 		return "", err
 	}
@@ -90,12 +89,16 @@ func walkable(ways []string) string {
 // slipped away unseen, until the GM next describes something.
 func (t *Table) company(id string) []string {
 	s := game.Begin()
-	var with []string
+	var with, unaware []string
 	for _, e := range t.Log.Events() {
 		s.Apply(e)
 		if !e.Witnessed(id) {
 			continue
 		}
+		if e.Kind == game.Enter && slices.Contains(e.Who, id) {
+			unaware = e.Unnoticed
+		}
+		unaware = except(unaware, []string{e.Actor})
 		mine := slices.Contains(e.Who, id) && (e.Kind == game.Move || e.Kind == game.Arrival || e.Kind == game.Enter || e.Kind == game.Prologue)
 		if mine || e.Kind == game.Session || e.Kind == game.Narration {
 			with = s.Beside(id)
@@ -117,7 +120,7 @@ func (t *Table) company(id string) []string {
 			with = except(with, []string{e.Actor})
 		}
 	}
-	return t.noticed(id, with)
+	return t.noticed(id, except(with, unaware))
 }
 
 // among is who is with somebody and where they could go, as their turn starts.

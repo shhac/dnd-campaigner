@@ -102,7 +102,11 @@ func (t *Table) changeHands(_ *turn, a handArgs) (string, error) {
 	case len([]rune(notes)) > maxNotes:
 		return "", seat.Refuse("Keep the notes to a sentence or two.")
 	}
-	known, err := t.audience(a.To)
+	whom := into
+	if !t.Campaign.InParty(whom) {
+		whom = from
+	}
+	known, err := t.audienceOf(whom, a.To)
 	if err != nil {
 		return "", err
 	}

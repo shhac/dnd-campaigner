@@ -115,7 +115,7 @@ type Table struct {
 	edged  map[string]bool
 	// questions are what the GM has asked in handing over, until each one's turn
 	// comes. The GM's next turn does away with any that never did.
-	questions map[string]handOverTurn
+	questions map[string]question
 	// spokenTo is who last said something to each person who hasn't had a turn
 	// since.
 	spokenTo map[string]string
@@ -135,6 +135,8 @@ type Table struct {
 	prompted map[string]prompted
 	beside   map[string][]string
 	going    []string
+	// guarding is what each conversation was last told in full of their own secrets.
+	guarding map[string]string
 
 	// work is whatever goes on in the background, which is over before the table is.
 	work sync.WaitGroup
@@ -167,7 +169,7 @@ func New(c Config) *Table {
 	if c.Log != nil { // there is none when seats are only being checked
 		c.Campaign = c.Campaign.Grown(game.Replay(c.Log.Events()))
 	}
-	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, edged: map[string]bool{}, silent: map[string]int{}, questions: map[string]handOverTurn{}, spokenTo: map[string]string{}, unseen: map[string]stealth{}, guards: map[string]guard{}, portraits: portraits{looks: map[string]art.Looks{}}, backdrops: backdrops{asked: map[string]bool{}}, plates: plates{asked: map[int]bool{}}, studio: newStudio(), tallying: tallying{done: make(chan func() error, 1)}, prompted: map[string]prompted{}, beside: map[string][]string{}, played: newPlayed()}
+	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, edged: map[string]bool{}, silent: map[string]int{}, questions: map[string]question{}, spokenTo: map[string]string{}, unseen: map[string]stealth{}, guards: map[string]guard{}, portraits: portraits{looks: map[string]art.Looks{}}, backdrops: backdrops{asked: map[string]bool{}}, plates: plates{asked: map[int]bool{}}, studio: newStudio(), tallying: tallying{done: make(chan func() error, 1)}, prompted: map[string]prompted{}, beside: map[string][]string{}, guarding: map[string]string{}, played: newPlayed()}
 }
 
 // Play runs the session until it ends or ctx is cancelled. A cancelled session

@@ -293,7 +293,9 @@ func (t *Table) secretive(id string) string {
 	}
 	s, told := t.state(), t.confided(id)
 	lines := []string{"What you're keeping to yourself. Nobody has to be told any of it. If a stranger gets near one, you put them off, lie, or say something smaller. With a friend, it depends on the secret and what's at stake. If anything you say or do would give one away, name it in reveals:"}
+	var names []string
 	for _, k := range all {
+		names = append(names, "“"+k.Name+"”")
 		line := "- “" + k.Name + "”."
 		if slices.ContainsFunc(s.Secrets[id], func(mine game.Secret) bool { return game.SameSecret(mine.Name, k.Name) }) {
 			line += " " + ended(k.What) + " " + ended(k.Why)
@@ -308,7 +310,12 @@ func (t *Table) secretive(id string) string {
 		}
 		lines = append(lines, line)
 	}
-	return strings.Join(lines, "\n") + "\n\n"
+	full := strings.Join(lines, "\n") + "\n\n"
+	if t.guarding[id] == full {
+		return "What you're keeping to yourself is as you were last told: " + strings.Join(names, "; ") + ". If anything you say or do would give one away, name it in reveals.\n\n"
+	}
+	t.guarding[id] = full
+	return full
 }
 
 func ended(text string) string {

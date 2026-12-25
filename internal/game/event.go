@@ -164,6 +164,7 @@ type Event struct {
 	Lesson    string       `json:"lesson,omitempty"`
 	Outcome   string       `json:"outcome,omitempty"`   // what came of a promise or, if whoever sees it may know, of a roll. For a wounded foe: how they look
 	Worked    bool         `json:"worked,omitempty"`    // for somebody it was tried on: the check succeeded
+	Unnoticed []string     `json:"unnoticed,omitempty"` // for an entrance: who is there without their having noticed
 	Seems     string       `json:"seems,omitempty"`     // for an introduction: how they seem towards whoever is told
 	Wondering []Question   `json:"wondering,omitempty"` // for a journal
 	Together  bool         `json:"together,omitempty"`  // for something counted: they did it with each other
