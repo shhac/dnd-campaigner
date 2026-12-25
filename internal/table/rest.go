@@ -54,9 +54,13 @@ func (t *Table) rest(now *turn, a restArgs) (string, error) {
 	if _, err := t.write(t.taking(game.Event{Kind: game.Rest, Actor: game.GM, Who: ids, Long: a.Long, SeenBy: withGM(known)}, takes)); err != nil {
 		return "", err
 	}
+	if err := t.lapse(); err != nil {
+		return "", err
+	}
 	lines := []string{"Rested." + t.passed(s.Clock)}
+	soothed := t.soothed(ids, a.Long)
 	for _, id := range ids {
-		how, err := t.rested(id, a.Long)
+		how, err := t.rested(id, a.Long, soothed)
 		if err != nil {
 			return "", err
 		}
@@ -66,7 +70,7 @@ func (t *Table) rest(now *turn, a restArgs) (string, error) {
 }
 
 // rested is what a rest does for one character, in words for the GM.
-func (t *Table) rested(id string, long bool) (string, error) {
+func (t *Table) rested(id string, long bool, soothed string) (string, error) {
 	for _, h := range t.state().Bodies[id].Conditions {
 		if h.Turns > 0 || h.Is(game.Asleep) || (long && h.Is(game.Exhausted)) {
 			if _, err := t.cure(id, h.Name); err != nil {
@@ -74,7 +78,7 @@ func (t *Table) rested(id string, long bool) (string, error) {
 			}
 		}
 	}
-	mended, err := t.mends(id, long)
+	mended, err := t.mends(id, long, soothed)
 	if err != nil {
 		return "", err
 	}
@@ -100,7 +104,7 @@ func (t *Table) rested(id string, long bool) (string, error) {
 
 // mends gives back hit points: all of them after a night, and otherwise as much
 // as their hit dice give, spent one at a time while they need them.
-func (t *Table) mends(id string, long bool) (int, error) {
+func (t *Table) mends(id string, long bool, soothed string) (int, error) {
 	c, _ := t.Campaign.Character(id)
 	s := t.state()
 	before := c.Points(s)
@@ -117,6 +121,13 @@ func (t *Table) mends(id string, long bool) (int, error) {
 			left = min(before.Of, left+max(1, t.Roll(what.Sides)+c.Sheet.Abilities["CON"]))
 			counts.change(what, -1)
 		}
+		if len(counts.changed) > 0 && soothed != "" {
+			more, err := t.Roll.Roll(soothed)
+			if err != nil {
+				return 0, err
+			}
+			left = min(before.Of, left+more.Total)
+		}
 		if _, err := t.counted(id, counts.changed); err != nil {
 			return 0, err
 		}
@@ -128,6 +139,18 @@ func (t *Table) mends(id string, long bool) (int, error) {
 	after := game.Points{Change: mended, Left: left, Of: before.Of}
 	_, err := t.write(game.Event{Kind: game.Hurt, Actor: id, Text: "a rest", Points: &after, SeenBy: []string{game.GM, id}})
 	return mended, err
+}
+
+// soothed is the dice that somebody resting with these people gives everybody who
+// needs their hit dice, such as with a song, if anybody does.
+func (t *Table) soothed(ids []string, long bool) string {
+	for _, id := range ids {
+		c, _ := t.Campaign.Character(id)
+		if dice := c.Soothes(); dice != "" && !long {
+			return dice
+		}
+	}
+	return ""
 }
 
 // sleeps says why somebody can't sleep a night through yet, if they can't.

@@ -26,6 +26,9 @@ type checkArgs struct {
 	Mode   dice.Mode `json:"mode"`
 	SeenBy []string  `json:"seen_by"`
 	Untold bool      `json:"untold"`
+
+	Extra     string `json:"extra"`
+	ExtraFrom string `json:"extra_from"`
 }
 
 // quiet is whether whoever rolls mustn't be told how it went.
@@ -58,6 +61,8 @@ func (t *Table) checkTool(seenBy seat.Field) seat.Tool {
 			seat.Maybe(seat.Text("fails", "The same if it fails, such as: Vane sends for the captain. Say what they don't get.")),
 			seat.Maybe(seat.List("on", "For persuasion, intimidation or deception: whoever it's tried on. They're told how it went, so that they answer to match.")),
 			seat.Maybe(seat.OneOf("mode", "Leave out for a normal roll.", string(dice.Normal), string(dice.Advantage), string(dice.Disadvantage))),
+			seat.Maybe(seat.Text("extra", "Dice that count towards it as well, such as 1d8 for a friend's inspiration, or -1d6 for something that hinders them.")),
+			seat.Maybe(seat.Text("extra_from", "With extra: what it comes from, in a few words that anybody who sees the roll may know, such as: Vane's word in their ear.")),
 			seat.Maybe(seat.Flag("untold", "true if seeing how it went would tell them something they couldn't know, such as that there was anything to find. Otherwise it's shown with the roll.")), seenBy),
 		vetted(t, t.foretold, gmTool(t, t.check)))
 }
@@ -85,17 +90,24 @@ func (t *Table) check(_ *turn, a checkArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	if err := t.edge(c, a); err != nil {
+		return "", err
+	}
+	more, helped, err := t.lent(a)
+	if err != nil {
+		return "", err
+	}
 	why := t.hampered(c.ID, a.Skill)
 	if why != "" {
 		a.Mode = worse(a.Mode)
 	}
-	rolled := t.Roll.D20(modifier, a.Mode)
+	rolled := t.Roll.D20(modifier+more, a.Mode)
 	worked := rolled.Total >= a.DC
 	verdict, outcome := "fails", a.Fails
 	if worked {
 		verdict, outcome = "succeeds", a.Works
 	}
-	thrown := game.Event{Kind: game.Roll, Actor: c.ID, Text: game.RollText(a.Skill, rolled), Roll: &rolled, Need: a.DC, Outcome: outcome, SeenBy: withGM(t.canTell(c.ID, a, others))}
+	thrown := game.Event{Kind: game.Roll, Actor: c.ID, Text: game.RollText(a.Skill, rolled), Roll: &rolled, Need: a.DC, Outcome: outcome, Helped: helped, SeenBy: withGM(t.canTell(c.ID, a, others))}
 	if a.quiet() {
 		thrown.Need, thrown.Outcome, thrown.Untold = 0, "", true
 	}
@@ -108,6 +120,9 @@ func (t *Table) check(_ *turn, a checkArgs) (string, error) {
 		}
 	}
 	ruling := fmt.Sprintf("%s's %s check %s: %d against DC %d. At stake: %s", c.Name, a.Skill, verdict, rolled.Total, a.DC, ended(a.Why))
+	if helped != "" {
+		ruling += " That's with " + helped + "."
+	}
 	if outcome != "" {
 		ruling += " What comes of it: " + ended(outcome)
 	}
@@ -199,7 +214,7 @@ func (t *Table) foretold(a checkArgs) []passage {
 	}
 	others, _ := t.party(a.SeenBy)
 	to := withGM(t.canTell(c.ID, a, others))
-	return []passage{{text: a.Works, to: to}, {text: a.Fails, to: to}}
+	return []passage{{text: a.Works, to: to}, {text: a.Fails, to: to}, {text: a.ExtraFrom, to: to}}
 }
 
 // tellSwayed puts how a check went to somebody it was tried on, who would
@@ -232,4 +247,52 @@ func cameOf(e game.Event) string {
 		return " [It works: " + ended(e.Outcome) + "]"
 	}
 	return " [It fails: " + ended(e.Outcome) + "]"
+}
+
+// edge reminds the GM, once for each, of an advantage on somebody's sheet that
+// this roll could have.
+func (t *Table) edge(c campaign.Character, a checkArgs) error {
+	if a.Mode != "" {
+		return nil
+	}
+	var says []string
+	for _, line := range c.Edges(a.Skill) {
+		if key := c.ID + " " + line; !t.edged[key] {
+			t.edged[key] = true
+			says = append(says, "“"+line+"”")
+		}
+	}
+	if len(says) == 0 {
+		return nil
+	}
+	return seat.Refuse("%s's sheet has something to say about this: %s. If that holds here, send it again with advantage as the mode. If it doesn't, send it again just as it was.", c.Name, strings.Join(says, " "))
+}
+
+// lent rolls whatever else counts towards a check, and says what it came to.
+func (t *Table) lent(a checkArgs) (int, string, error) {
+	text := strings.TrimSpace(a.Extra)
+	if text == "" {
+		return 0, "", nil
+	}
+	from := strings.TrimSuffix(strings.TrimSpace(a.ExtraFrom), ".")
+	if from == "" || len([]rune(from)) > maxOutcome {
+		return 0, "", seat.Refuse("Say in extra_from what the extra dice come from, in a few words.")
+	}
+	plain, against := strings.CutPrefix(text, "-")
+	n, _, err := t.amount(strings.TrimPrefix(plain, "+"))
+	if err != nil {
+		return 0, "", err
+	}
+	if against {
+		n = -n
+	}
+	return n, fmt.Sprintf("%+d from %s", n, from), nil
+}
+
+// helped is what else counted towards a roll.
+func helped(e game.Event) string {
+	if e.Helped == "" {
+		return ""
+	}
+	return " (with " + e.Helped + ")"
 }

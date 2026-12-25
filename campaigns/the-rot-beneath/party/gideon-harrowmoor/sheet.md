@@ -94,6 +94,7 @@
 |---|---|---|
 | 1st-level spell slots | 1 | short rest |
 | Form of Dread | 1 | long rest |
+| Hellish Rebuke | 1 | long rest |
 
 ## Equipment
 

@@ -46,26 +46,41 @@ func usingField(uses []string) []seat.Field {
 		seat.OneOf("what", "Which.", uses...), seat.Maybe(seat.Number("how_many", "Leave out for one."))))}
 }
 
-// spends works out what a character is left with after using things up, or says
-// why they can't.
-func (t *Table) spends(id string, using []useArgs) ([]game.Count, error) {
-	if len(using) == 0 {
-		return nil, nil
+// price is what a deed takes from whoever does it, and what that does by itself.
+type price struct {
+	counts []game.Count
+	bought []string // what they used that the table can't carry out
+	mends  []mending
+}
+
+// prices works out what a character is left with after using things up and
+// healing people, or says why they can't.
+func (t *Table) prices(id string, using []useArgs, healing []healArgs) (price, error) {
+	if len(using) == 0 && len(healing) == 0 {
+		return price{}, nil
 	}
 	c, _ := t.Campaign.Character(id)
+	var p price
 	counts := ledger{character: c, state: t.state()}
 	for _, u := range using {
 		what, ok := c.Sheet.Find(u.What)
 		if !ok || !what.Usable() {
-			return nil, seat.Refuse("You have no %s to use. You can use: %s.", u.What, strings.Join(c.Sheet.Uses(), ", "))
+			return p, seat.Refuse("You have no %s to use. You can use: %s.", u.What, strings.Join(spendable(c), ", "))
+		}
+		if _, heals := c.Sheet.Cured(what.Name); heals {
+			return p, seat.Refuse("Put %s in healing instead, with who it's for, so that it does them some good.", what.Name)
 		}
 		many := max(1, u.HowMany)
 		if now := counts.of(what).Now; now < many {
-			return nil, seat.Refuse("%s", tooFew(what, now))
+			return p, seat.Refuse("%s", tooFew(what, now))
 		}
 		counts.change(what, -many)
+		p.bought = append(p.bought, what.Name)
 	}
-	return counts.changed, nil
+	var err error
+	p.mends, err = t.heals(id, healing, &counts)
+	p.counts = counts.changed
+	return p, err
 }
 
 func tooFew(what campaign.Counted, now int) string {

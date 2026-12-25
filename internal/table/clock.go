@@ -136,10 +136,13 @@ func (t *Table) passTime(now *turn, a timeArgs) (string, error) {
 	if _, err := t.write(later); err != nil {
 		return "", err
 	}
+	if err := t.lapse(); err != nil {
+		return "", err
+	}
 	answer := later.Text + "."
 	if minutes >= game.DayLong { // nobody goes a day without sleep off stage
 		for _, id := range s.Present() {
-			how, err := t.rested(id, true)
+			how, err := t.rested(id, true, "")
 			if err != nil {
 				return "", err
 			}

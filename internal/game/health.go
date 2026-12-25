@@ -2,6 +2,7 @@ package game
 
 import (
 	"cmp"
+	"fmt"
 	"slices"
 	"strings"
 )
@@ -11,6 +12,41 @@ type Points struct {
 	Change int `json:"change"`
 	Left   int `json:"left"`
 	Of     int `json:"of"`
+	// Extra are lent to them on top, and go before their own do. Lent is whether
+	// this change was the lending.
+	Extra int  `json:"extra,omitempty"`
+	Lent  bool `json:"lent,omitempty"`
+}
+
+// Lose is what somebody has after being hurt.
+func (p Points) Lose(n int) Points {
+	off := min(p.Extra, n)
+	left := max(0, p.Left-(n-off))
+	return Points{Change: left - p.Left - off, Left: left, Of: p.Of, Extra: p.Extra - off}
+}
+
+// Gain is what somebody has after getting some of their own back.
+func (p Points) Gain(n int) Points {
+	left := min(p.Of, p.Left+n)
+	return Points{Change: left - p.Left, Left: left, Of: p.Of, Extra: p.Extra}
+}
+
+// Lend is what somebody has with this many on top. They don't add up: whichever
+// is more counts.
+func (p Points) Lend(n int) Points {
+	extra := max(p.Extra, n)
+	return Points{Change: extra - p.Extra, Left: p.Left, Of: p.Of, Extra: extra, Lent: true}
+}
+
+// Whole is whether they have all their own, and nothing more to say.
+func (p Points) Whole() bool { return p.Left >= p.Of && p.Extra == 0 }
+
+// String is how many they have, such as "9 of 12, and 4 extra".
+func (p Points) String() string {
+	if p.Extra > 0 {
+		return fmt.Sprintf("%d of %d, and %d extra", p.Left, p.Of, p.Extra)
+	}
+	return fmt.Sprintf("%d of %d", p.Left, p.Of)
 }
 
 // Saves is how somebody dying has fared: three passes and they're out of danger,
@@ -32,6 +68,7 @@ type Condition struct {
 	Notes string `json:"notes,omitempty"` // what it means for them
 	Turns int    `json:"turns,omitempty"` // how many more of their turns it lasts, if it's counted
 	Until string `json:"until,omitempty"` // or what ends it, which the GM decides
+	Ends  int    `json:"ends,omitempty"`  // or when, by the clock, which the table does
 	// Kept is whether the table gave them it, and takes it away.
 	Kept bool `json:"kept,omitempty"`
 }
@@ -97,6 +134,9 @@ func (s *State) hurt(e Event) {
 		b.Saves = Saves{}
 	}
 	s.Bodies[e.Actor] = b
+	if e.Cure != "" {
+		s.Tended[e.Actor] = append(slices.Clone(s.Tended[e.Actor]), e.Cure)
+	}
 }
 
 // fare takes in how somebody dying is doing. The dead leave the game, though they

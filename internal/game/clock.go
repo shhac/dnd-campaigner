@@ -62,6 +62,9 @@ func (s *State) tell(e Event) {
 	if e.Clock == 0 {
 		return
 	}
+	if e.Clock-s.Clock >= DayLong { // nobody goes a day without sleep
+		clear(s.Tended)
+	}
 	s.Clock, s.Light = e.Clock, e.Light
 	if e.Kind != Rest || !e.Long {
 		return

@@ -66,6 +66,8 @@ func (v *view) points(e game.Event, line *Line) {
 		line.How = "goes down"
 	case !v.Counts(e.Actor):
 		line.How = map[bool]string{true: "is doing better", false: "is hurt"}[line.Good]
+	case p.Lent:
+		line.How = fmt.Sprintf("gets %s on top", points(p.Change))
 	case line.Good:
 		line.How = fmt.Sprintf("gets %s back", points(p.Change))
 	default:

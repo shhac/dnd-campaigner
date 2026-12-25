@@ -155,6 +155,8 @@ type Event struct {
 	When      int          `json:"when,omitempty"`      // and what the time was
 	Closed    bool         `json:"closed,omitempty"`    // for a session, a prologue or a condition: this ended it. For somebody seen to pass: they've gone
 	Points    *Points      `json:"points,omitempty"`    // for a change of hit points
+	Cure      string       `json:"cure,omitempty"`      // and what gave them back, as it's called on the sheet of whoever used it. Only the table needs it
+	Helped    string       `json:"helped,omitempty"`    // for a roll: what else counted towards it, such as "5 from a friend's word"
 	Saves     *Saves       `json:"saves,omitempty"`     // for someone dying
 	Condition *Condition   `json:"condition,omitempty"`
 	Clock     int          `json:"clock,omitempty"` // what the time is after this, if this takes any

@@ -41,6 +41,8 @@ type State struct {
 	// Bodies are what play has done to people, and Dead whoever has died.
 	Bodies map[string]Body
 	Dead   []string
+	// Tended is what each has been healed with since they last rested.
+	Tended map[string][]string
 	// Counts are what people have used up or that has built up in them, by whose
 	// they are and what they're called. Whatever isn't here is as their sheet says.
 	Counts map[string]map[string]Count
@@ -114,7 +116,7 @@ type Role struct{ Name, Called, Place string }
 func Begin() State {
 	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{}, Sights: map[string]Sight{}, About: map[string]About{}, Aims: map[string]Aim{},
 		Secrets: map[string][]Secret{}, Told: map[string]map[string][]string{}, Keepings: map[string]Keeping{},
-		Bodies: map[string]Body{}, Counts: map[string]map[string]Count{},
+		Bodies: map[string]Body{}, Tended: map[string][]string{}, Counts: map[string]map[string]Count{},
 		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Wondering: map[string][]Question{}, Slept: map[string]int{}, Needs: map[string]Need{}, Grown: map[string][]Growth{}, Lessons: map[string][]string{}, Regards: map[string]map[string][]Regard{}}
 }
 
@@ -226,6 +228,9 @@ func (s *State) Apply(e Event) {
 			s.had(id, e.Had)
 		}
 	case Rest:
+		for _, id := range e.Who {
+			delete(s.Tended, id)
+		}
 		if e.Long {
 			s.slept(e.Who)
 		}
@@ -252,6 +257,7 @@ func (s *State) prologue(e Event) {
 		s.Past, s.Light, s.Pending = Told, "", nil
 		clear(s.Cast)
 		clear(s.Bodies) // everyone has had time to mend
+		clear(s.Tended)
 		return
 	}
 	s.Past, s.Light = Telling, e.Light

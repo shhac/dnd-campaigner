@@ -103,6 +103,8 @@ type Roll struct {
 	// the Game Master called for something else.
 	Mode  string `json:"mode,omitempty"`
 	Asked string `json:"asked,omitempty"`
+	// Helped is what else counted towards it. The modifier has it in already.
+	Helped string `json:"helped,omitempty"`
 }
 
 // Stage is a place and the people in it.

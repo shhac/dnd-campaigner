@@ -18,13 +18,13 @@ const ways = {
   },
   act: {
     name: 'Do', sent: 'Done. Add something more, or you’re done.', tab: () => true, asks: p => `What ${p.name} does, such as: ${p.name} sits down.`, send: () => 'Do it',
-    details: () => [...spending(), unseen(), face()],
-    args: text => ({ text, using: using(), hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
+    details: () => [...spending(), ...healing(), unseen(), face()],
+    args: text => ({ text, using: using(), healing: healed(), hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
   },
   try: {
     name: 'Try', tab: () => true, asks: p => `What ${p.name} attempts, but not how it goes. Then your turn is over.`, send: () => 'Try it',
-    details: ({ checks }) => [choose('skill', 'With', checks.map(c => [c.name, `${c.name} ${signed(c.bonus)}`])), ...spending(), unseen(), face()],
-    args: text => ({ skill: draft.skill, doing: text, using: using(), hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
+    details: ({ checks }) => [choose('skill', 'With', checks.map(c => [c.name, `${c.name} ${signed(c.bonus)}`])), ...spending(), ...healing(), unseen(), face()],
+    args: text => ({ skill: draft.skill, doing: text, using: using(), healing: healed(), hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
   },
   go: {
     name: 'Go', sent: 'You’re there. Do what you came to do, or you’re done.', tab: () => ways_out().length > 0, asks: p => `How ${p.name} goes, such as: ${p.name} runs across the yard.`, send: () => 'Go',
@@ -65,7 +65,7 @@ const keys = matchMedia('(pointer:fine)')
 const moods = ['amused', 'angry', 'worried', 'sad', 'surprised', 'determined', 'hurt']
 
 // What has been written stays until it's sent, whatever happens on the page.
-const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', given: null, outfit: '', spend: false, using: {}, learnt: '', grow: '' })
+const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', given: null, outfit: '', spend: false, using: {}, heal: '', whom: '', learnt: '', grow: '' })
 let draft = fresh()
 let nudged = '' // whoever is being nudged, if anybody is
 let amending = false // whether they had yet to hear another when it was opened
@@ -201,6 +201,18 @@ const using = () => {
   return all.length ? all : undefined
 }
 
+// healing is what they could mend somebody with. The table does the rest: it takes
+// what that costs, rolls, and gives the hit points back.
+function healing() {
+  const cures = now.game.self?.cures || []
+  if (!cures.length) return []
+  const left = c => { const n = counts().find(o => o.name === c.uses); return n ? ` (${n.now} left)` : '' }
+  const chosen = cures.find(c => c.name === draft.heal)
+  return [choose('heal', 'Heal with', [['', 'Nothing'], ...cures.map(c => [c.name, c.name + left(c)])]),
+    ...(chosen && !chosen.self ? [choose('whom', 'Who', [...near(), me()].map(p => [p.name, p.id === now.game.as ? 'Yourself' : p.name]))] : [])]
+}
+const healed = () => (draft.heal ? [{ with: draft.heal, who: now.game.self.cures.find(c => c.name === draft.heal).self ? me().name : draft.whom }] : undefined)
+
 // having is what they've come by, to pick from, and their money.
 function having() {
   const { things = [], money } = me()?.numbers || {}
@@ -235,7 +247,7 @@ async function send() {
   if (!answer.ok) return refused(answer.says)
   written.delete(sent)
   if (text) text.value = ''
-  Object.assign(draft, { mood: '', hidden: false, sung: false, loud: false, spend: false, using: {}, ...reply() })
+  Object.assign(draft, { mood: '', hidden: false, sung: false, loud: false, spend: false, using: {}, heal: '', ...reply() })
   if (who) return drop(`${member(who).name} will lean that way when it fits. Until their turn comes, you can change it or take it back.`)
   build()
   tell(doing === 'torn' ? answer.says : ways[doing].sent || '')
@@ -338,6 +350,7 @@ export function take(then) {
   box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pressed(b) })
   box.addEventListener('input', e => {
     if (e.target.name) draft[e.target.name] = e.target.value
+    if (e.target.name === 'heal') build() // which asks whom
     if (e.target.matches('textarea')) written.set(purpose(), e.target.value)
   })
   box.addEventListener('keydown', e => {

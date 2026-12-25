@@ -158,7 +158,7 @@ func TestBeingHurtWhileDownIsAFailedSave(t *testing.T) {
 
 func TestTheGameEndsWhenEverybodyIsDead(t *testing.T) {
 	p := ordeal{next: []string{"Drakkenne"}, until: 99, rolls: []int{1, 1, 1, 1, 1, 1, 1, 1}, gm: on(1, func(use call) {
-		for _, name := range []string{"Drakkenne", "Lasinne", "Ossara", "Verdakho"} {
+		for _, name := range []string{"Drakkenne", "Lasinne", "Ossara", "Verdakho", "Verdakho"} { // whose sheet keeps them up once
 			use("hurt", m{"who": name, "dice": "99", "from": "the roof", "to": []string{"everyone"}})
 		}
 	})}.play(t)

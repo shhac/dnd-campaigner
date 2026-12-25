@@ -44,6 +44,8 @@ type (
 		Mood   string    `json:"mood"`
 		Using  []useArgs `json:"using"`
 		Having string    `json:"having"`
+
+		Healing []healArgs `json:"healing"`
 		telling
 	}
 	tryArgs struct {
@@ -52,6 +54,8 @@ type (
 		Hidden bool      `json:"hidden"`
 		Mood   string    `json:"mood"`
 		Using  []useArgs `json:"using"`
+
+		Healing []healArgs `json:"healing"`
 	}
 	tornArgs struct {
 		Over string `json:"over"`
@@ -68,7 +72,7 @@ func (t *Table) playerTools(id string) []seat.Tool {
 	for _, c := range character.Sheet.Conflicts {
 		conflicts = append(conflicts, c.When)
 	}
-	uses := usingField(character.Sheet.Uses())
+	uses := append(usingField(spendable(character)), healingField(character)...)
 	more := append(slices.Clone(uses), tellingFields(id)...)
 	return append(append(t.wardrobe(id), t.thinkTools(id)...),
 		t.sayTool(id),
@@ -218,7 +222,7 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 			return "", err
 		}
 	}
-	spent, err := t.spends(id, a.Using)
+	paid, err := t.prices(id, a.Using, a.Healing)
 	if err != nil {
 		return "", err
 	}
@@ -227,7 +231,7 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 		return "", err
 	}
 	e := t.voiced(game.Event{Kind: game.Action, Reveals: gone, Actor: id, Text: a.Text, Mood: a.Mood, Had: had, SeenBy: witnesses})
-	answer, err := t.does(e, a.Hidden, spent, "Done.")
+	answer, err := t.does(e, a.Hidden, paid, "Done.")
 	if err != nil {
 		return "", err
 	}
@@ -239,15 +243,15 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 	return answer, nil
 }
 
-// does records something done and what it used up, if it can go unnoticed when
-// it's meant to.
-func (t *Table) does(e game.Event, hidden bool, spent []game.Count, answer string) (string, error) {
+// does records something done, what it used up and what that did, if it can go
+// unnoticed when it's meant to.
+func (t *Table) does(e game.Event, hidden bool, paid price, answer string) (string, error) {
 	if hidden {
 		if err := t.hides(e.Actor); err != nil {
 			return "", err
 		}
 	}
-	counted, err := t.counted(e.Actor, spent)
+	counted, err := t.counted(e.Actor, paid.counts)
 	if err != nil {
 		return "", err
 	}
@@ -257,6 +261,12 @@ func (t *Table) does(e game.Event, hidden bool, spent []game.Count, answer strin
 	if counted != "" {
 		answer += " " + counted
 	}
+	t.pays(e, paid)
+	mended, err := t.mend(e.Actor, paid.mends, hidden)
+	if err != nil {
+		return "", err
+	}
+	answer += mended
 	if hidden {
 		answer += t.hid(e.Actor)
 	}
@@ -271,12 +281,12 @@ func (t *Table) try(now *turn, id string, a tryArgs) (string, error) {
 	if _, err := character.Sheet.Modifier(a.Skill); err != nil {
 		return "", seat.Refuse("%v", err)
 	}
-	spent, err := t.spends(id, a.Using)
+	paid, err := t.prices(id, a.Using, a.Healing)
 	if err != nil {
 		return "", err
 	}
 	e := game.Event{Kind: game.Attempt, Actor: id, Text: a.Doing, Skill: a.Skill, Mood: a.Mood, SeenBy: t.sees(id, a.Hidden)}
-	answer, err := t.does(e, a.Hidden, spent, "The Game Master will settle it. End your turn here.")
+	answer, err := t.does(e, a.Hidden, paid, "The Game Master will settle it. End your turn here.")
 	if err == nil {
 		now.tried = true
 	}

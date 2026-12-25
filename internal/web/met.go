@@ -176,7 +176,8 @@ func numbers(c campaign.Character, s game.State, private bool) *Numbers {
 		n.Class, n.Skills = c.Fact("Class"), c.Sheet.Skills
 		for _, what := range c.Sheet.Counts {
 			now := c.Count(s, what)
-			n.Counts = append(n.Counts, Count{Name: now.Name, Now: now.Now, Of: now.Of, Use: what.Usable()})
+			_, heals := c.Sheet.Cured(what.Name) // which has a way of its own to be used
+			n.Counts = append(n.Counts, Count{Name: now.Name, Now: now.Now, Of: now.Of, Use: what.Usable() && !heals})
 		}
 	}
 	return n

@@ -101,6 +101,10 @@ type Table struct {
 	// owed is who was still to have a turn when a round was cut short, and
 	// unanswered whoever had been spoken to but had gone as often as they could.
 	owed, unanswered []string
+	// bought is what people have used that the table can't carry out, until the GM has
+	// had a turn to. edged are the advantages on a sheet it has been reminded of.
+	bought []payment
+	edged  map[string]bool
 	// questions are what the GM has asked in handing over, until each one's turn
 	// comes. The GM's next turn does away with any that never did.
 	questions map[string]handOverTurn
@@ -149,7 +153,7 @@ func New(c Config) *Table {
 	if c.Log != nil { // there is none when seats are only being checked
 		c.Campaign = c.Campaign.Grown(game.Replay(c.Log.Events()))
 	}
-	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, silent: map[string]int{}, questions: map[string]handOverTurn{}, spokenTo: map[string]string{}, unseen: map[string]stealth{}, portraits: portraits{looks: map[string]art.Looks{}}, backdrops: backdrops{asked: map[string]bool{}}, plates: plates{asked: map[int]bool{}}, studio: newStudio(), tallying: tallying{done: make(chan func() error, 1)}, prompted: map[string]prompted{}, beside: map[string][]string{}, played: newPlayed()}
+	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, edged: map[string]bool{}, silent: map[string]int{}, questions: map[string]handOverTurn{}, spokenTo: map[string]string{}, unseen: map[string]stealth{}, portraits: portraits{looks: map[string]art.Looks{}}, backdrops: backdrops{asked: map[string]bool{}}, plates: plates{asked: map[int]bool{}}, studio: newStudio(), tallying: tallying{done: make(chan func() error, 1)}, prompted: map[string]prompted{}, beside: map[string][]string{}, played: newPlayed()}
 }
 
 // Play runs the session until it ends or ctx is cancelled. A cancelled session

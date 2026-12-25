@@ -25,16 +25,18 @@ const (
 
 type (
 	hurtArgs struct {
-		Who  string   `json:"who"`
-		Dice string   `json:"dice"`
-		From string   `json:"from"`
-		To   []string `json:"to"`
+		Who   string   `json:"who"`
+		Dice  string   `json:"dice"`
+		From  string   `json:"from"`
+		To    []string `json:"to"`
+		Extra bool     `json:"extra"`
 	}
 	conditionArgs struct {
 		Who     string   `json:"who"`
 		Name    string   `json:"condition"`
 		Notes   string   `json:"notes"`
 		Turns   int      `json:"turns"`
+		Minutes int      `json:"minutes"`
 		Until   string   `json:"until"`
 		Unaware bool     `json:"unaware"`
 		Over    bool     `json:"over"`
@@ -48,8 +50,9 @@ func (t *Table) healthTools() []seat.Tool {
 		seat.NewTool("hurt", "Take hit points from a party member. The table rolls, counts, and says when they go down, so don't keep count yourself. Then narrate it.",
 			seat.Object(seat.Text("who", "The party member."), seat.Text("dice", "How much: dice such as 1d6+2, or a number."), seat.Text("from", "What hurts them, in a few words they'd use themselves, such as \"the fall\"."), to),
 			gmTool(t, t.hurt)),
-		seat.NewTool("heal", "Give a party member hit points back, for a spell, a rest or good care. It brings round someone who is down.",
-			seat.Object(seat.Text("who", "The party member."), seat.Text("dice", "How much: dice such as 1d8+3, a number, or \"all\"."), seat.Text("from", "What helps them, in a few words they'd use themselves."), to),
+		seat.NewTool("heal", "Give a party member hit points back, for good care, a potion or somebody outside the party's spell. It brings round someone who is down. When a party member heals with something on their own sheet, the table has done it already, and you'll have been told.",
+			seat.Object(seat.Text("who", "The party member."), seat.Text("dice", "How much: dice such as 1d8+3, a number, or \"all\"."), seat.Text("from", "What helps them, in a few words they'd use themselves."),
+				seat.Maybe(seat.Flag("extra", "true for temporary hit points, which are lent to them on top of their own and go first.")), to),
 			gmTool(t, t.heal)),
 		seat.NewTool("condition", "Give someone a condition, change one they have, or end it. It can be anything, good or bad: poisoned, blessed, or one of your own. The table acts by itself on "+strings.Join(slices.Sorted(maps.Keys(means)), ", ")+". For any other, you decide what it lets them do or stops them doing.",
 			seat.Object(
@@ -57,6 +60,7 @@ func (t *Table) healthTools() []seat.Tool {
 				seat.Text("condition", "What it's called, in a word or two that follow \"they are\"."),
 				seat.Maybe(seat.Text("notes", "What it means for them and what they could do with it, spoken to them as \"you\". Needed for any condition of your own.")),
 				seat.Maybe(seat.Number("turns", "How many of their own turns it lasts. The table counts them and ends it.")),
+				seat.Maybe(seat.Number("minutes", "Or how many minutes it lasts, such as 60 for an hour. The table ends it when the clock gets there.")),
 				seat.Maybe(seat.Text("until", "Or what ends it, such as \"until dawn\". You end it, with over.")),
 				seat.Maybe(seat.Flag("unaware", "true if they have it without knowing.")),
 				seat.Maybe(seat.Flag("over", "true to end it.")),
@@ -96,11 +100,14 @@ func (t *Table) hurt(_ *turn, a hurtArgs) (string, error) {
 	}
 	s := t.state()
 	before := c.Points(s)
-	left := max(0, before.Left-lost)
 	if s.Past == game.Telling {
-		left = max(1, left) // they live, or there'd be no story
+		lost = min(lost, before.Extra+before.Left-1) // they live, or there'd be no story
 	}
-	after := game.Points{Change: left - before.Left, Left: left, Of: before.Of}
+	after := before.Lose(lost)
+	stood, err := t.stands(c, before, &after)
+	if err != nil {
+		return "", err
+	}
 	if _, err := t.write(game.Event{Kind: game.Hurt, Actor: c.ID, Text: a.From, Roll: rolled, Points: &after, SeenBy: known}); err != nil {
 		return "", err
 	}
@@ -112,10 +119,29 @@ func (t *Table) hurt(_ *turn, a hurtArgs) (string, error) {
 		}
 		saves.Failed++
 		return c.Name + " was already down, so that's a failed death save.", t.fares(c.ID, saves)
-	case left == 0:
+	case after.Left == 0:
 		return c.Name + " has no hit points left and is out cold. They have no turns, and take in nothing unless you narrate it to them alone, such as a dream. The table rolls their death saves as each round begins, and heal brings them round. Narrate it.", nil
 	}
-	return fmt.Sprintf("%s loses %d and has %d of %d left. Narrate it, without the numbers.", c.Name, lost, left, before.Of), nil
+	return fmt.Sprintf("%s loses %d and has %s left. %sNarrate it, without the numbers.", c.Name, -after.Change, after, stood), nil
+}
+
+// stands has whatever keeps somebody on their feet do so, if they have it left,
+// when they'd have gone down.
+func (t *Table) stands(c campaign.Character, before game.Points, after *game.Points) (string, error) {
+	if after.Left > 0 || before.Left == 0 {
+		return "", nil
+	}
+	what, ok := c.Stands()
+	if !ok || c.Count(t.state(), what).Now < 1 {
+		return "", nil
+	}
+	counts := ledger{character: c, state: t.state()}
+	counts.change(what, -1)
+	if _, err := t.counted(c.ID, counts.changed); err != nil {
+		return "", err
+	}
+	after.Left, after.Change = 1, after.Change+1
+	return fmt.Sprintf("That would have put them down, but for this on their sheet, which is now used: “%s”. ", c.Says(what.Name)), nil
 }
 
 func (t *Table) heal(_ *turn, a hurtArgs) (string, error) {
@@ -124,7 +150,7 @@ func (t *Table) heal(_ *turn, a hurtArgs) (string, error) {
 		return "", err
 	}
 	before := c.Points(t.state())
-	if before.Left >= before.Of {
+	if before.Left >= before.Of && !a.Extra {
 		return "", seat.Refuse("%s isn't hurt.", c.Name)
 	}
 	gained, rolled := before.Of, (*dice.Result)(nil)
@@ -133,10 +159,15 @@ func (t *Table) heal(_ *turn, a hurtArgs) (string, error) {
 			return "", err
 		}
 	}
-	left := min(before.Of, before.Left+gained)
-	after := game.Points{Change: left - before.Left, Left: left, Of: before.Of}
+	after := before.Gain(gained)
+	if a.Extra {
+		after = before.Lend(gained)
+	}
+	if after.Change == 0 {
+		return "", seat.Refuse("%s has %d extra hit points already, and they don't add up.", c.Name, before.Extra)
+	}
 	return t.record(game.Event{Kind: game.Hurt, Actor: c.ID, Text: a.From, Roll: rolled, Points: &after, SeenBy: known},
-		fmt.Sprintf("%s has %d of %d. Narrate it, without the numbers.", c.Name, left, before.Of))
+		fmt.Sprintf("%s has %s. Narrate it, without the numbers.", c.Name, after))
 }
 
 // patient is whose hit points change, and who knows.
@@ -180,6 +211,17 @@ func (t *Table) condition(_ *turn, a conditionArgs) (string, error) {
 		return "", seat.Refuse("It can last from 1 to %d turns. For longer, use until.", maxLasts)
 	case a.Turns > 0 && until != "":
 		return "", seat.Refuse("Use turns or until, but not both.")
+	case a.Minutes < 0 || a.Minutes > 0 && (a.Turns > 0 || until != ""):
+		return "", seat.Refuse("Use only one of turns, minutes and until.")
+	}
+	ends := 0
+	if a.Minutes > 0 {
+		now := t.state().Clock
+		if now == 0 {
+			return "", seat.Refuse("Nobody keeps the time in this scene. Use turns or until.")
+		}
+		ends = now + a.Minutes
+		until = t.Campaign.Time.Say(ends)
 	}
 	known := []string{game.GM}
 	if len(a.To) > 0 {
@@ -191,7 +233,7 @@ func (t *Table) condition(_ *turn, a conditionArgs) (string, error) {
 	if !a.Unaware {
 		others = with(id, others)
 	}
-	held := game.Condition{Name: name, Notes: notes, Turns: a.Turns, Until: until}
+	held := game.Condition{Name: name, Notes: notes, Turns: a.Turns, Until: until, Ends: ends}
 	return t.record(game.Event{Kind: game.Afflict, Actor: id, Condition: &held, SeenBy: withGM(others)}, t.name(id)+" is "+name+lasts(held)+".")
 }
 
@@ -203,6 +245,22 @@ func (t *Table) cure(id, name string) (string, error) {
 		return "", seat.Refuse("%s isn't %s.", t.name(id), name)
 	}
 	return t.record(game.Event{Kind: game.Afflict, Actor: id, Condition: &game.Condition{Name: name}, Closed: true, SeenBy: held[i].KnownTo}, t.name(id)+" isn't "+name+" any more.")
+}
+
+// lapse ends whatever was to last until about now, once the clock has moved.
+func (t *Table) lapse() error {
+	s := t.state()
+	for _, id := range slices.Concat(s.Present(), s.Outsiders()) {
+		for _, h := range s.Bodies[id].Conditions {
+			if h.Ends == 0 || h.Ends > s.Clock {
+				continue
+			}
+			if _, err := t.cure(id, h.Name); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
 }
 
 // wearsOff counts one of somebody's turns against whatever they have for so

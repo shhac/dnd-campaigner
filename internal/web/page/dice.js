@@ -38,9 +38,10 @@ function tumble(box, dice, r) {
   rolling = setInterval(turn, between)
 }
 
-// why is what isn't plain from the dice: that a second one was thrown for luck, or
+// why is what isn't plain from the dice: that a second one was thrown for luck,
+// that something else counted towards it, or
 // that the Game Master asked for something other than they'd chosen.
-const why = r => [r.mode && `with ${r.mode}`, r.asked && `not ${r.asked}: the Game Master’s choice`].filter(Boolean).join(', ')
+const why = r => [r.mode && `with ${r.mode}`, r.helped, r.asked && `not ${r.asked}: the Game Master’s choice`].filter(Boolean).join(', ')
 
 const stamp = r => (r.sides === 20 && r.kept?.length === 1 ? { 20: 'Natural 20', 1: 'Natural 1' }[r.kept[0]] : '')
 

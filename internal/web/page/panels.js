@@ -57,7 +57,7 @@ function present(p, l) {
   if (n) e.style.setProperty('--hp', `${(100 * n.hitPoints.left) / n.hitPoints.of}%`)
   return e
 }
-const points = n => `${n.hitPoints.left}/${n.hitPoints.of}`
+const points = ({ hitPoints: h }) => `${h.left}/${h.of}${h.extra ? `+${h.extra}` : ''}`
 
 const ails = p => [...(p.dead ? [{ name: 'dead' }] : p.down ? [{ name: 'out cold' }] : []), ...(p.conditions || [])]
 // condition is how somebody is in a few words, with their hit points if this

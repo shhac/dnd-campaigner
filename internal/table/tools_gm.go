@@ -264,6 +264,9 @@ func (t *Table) endBeat(now *turn, a struct {
 	if err := t.nothingPending(); err != nil {
 		return "", err
 	}
+	if err := t.unpaid(now); err != nil {
+		return "", err
+	}
 	if err := t.leftUnsaid(now); err != nil {
 		return "", err
 	}
@@ -281,6 +284,9 @@ func (t *Table) endBeat(now *turn, a struct {
 	}
 	before := t.state().Clock
 	if _, err := t.write(t.taking(game.Event{Kind: game.Beat, Actor: game.GM, Text: a.Summary, SeenBy: []string{game.GM}}, a.Took)); err != nil {
+		return "", err
+	}
+	if err := t.lapse(); err != nil {
 		return "", err
 	}
 	t.sceneOver()
@@ -324,6 +330,9 @@ func (t *Table) handOver(now *turn, a handOverArgs) (string, error) {
 	}
 	if len(ids) == 0 {
 		return "", seat.Refuse("Name at least one party member.")
+	}
+	if err := t.unpaid(now); err != nil {
+		return "", err
 	}
 	if err := t.tooSoon(now, ids...); err != nil {
 		return "", err

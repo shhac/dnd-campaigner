@@ -20,7 +20,7 @@ func spender(t *testing.T, table *Table, id string, counts ...campaign.Counted) 
 var (
 	slots = campaign.Counted{Name: "1st-level spell slots", Of: 2, Back: campaign.Long, Slot: 1}
 	big   = campaign.Counted{Name: "2nd-level spell slots", Of: 1, Back: campaign.Long, Slot: 2}
-	wind  = campaign.Counted{Name: "Second Wind", Of: 1, Back: campaign.Short}
+	wind  = campaign.Counted{Name: "Action Surge", Of: 1, Back: campaign.Short}
 	heat  = campaign.Counted{Name: "Heat", Rises: true, WithSlots: true, Eases: 2}
 	dice6 = campaign.Counted{Name: "Hit Dice", Of: 2, Back: campaign.Long, Sides: 6}
 )
@@ -52,16 +52,24 @@ func (o spending) play(t *testing.T) (*game.Log, map[string][]string) {
 		}
 		if turn >= o.until {
 			use("no_roll", m{"who": "Ossara", "why": "Fine."})
-			use("end_beat", m{"summary": "Done."})
+			again(use, "end_beat", m{"summary": "Done."})
 			return nil
 		}
-		use("hand_over", handTo("Ossara"))
+		again(use, "hand_over", handTo("Ossara"))
 		return nil
 	}))
 	table.Roll = func(int) int { return 4 }
 	spender(t, table, "ossara", slots, big, wind, heat, dice6)
 	play(t, table)
 	return log, told
+}
+
+// again is the GM doing something it may be stopped once from doing, to be asked
+// whether what people used has been carried out.
+func again(use call, tool string, with m) {
+	if got := use(tool, with); strings.Contains(got, "send this again") {
+		use(tool, with)
+	}
 }
 
 func has(log *game.Log, name string) (int, bool) {
@@ -85,10 +93,10 @@ func TestWhatIsUsedUpIsGone(t *testing.T) {
 		}
 		act := func(using []m) string { return use("act", m{"text": "Ossara lifts a hand.", "using": using}) }
 		answers = append(answers, act(append(uses("1st-level spell slots"), uses("2nd-level spell slots")...)), act(uses("1st-level spell slots", 2)),
-			act(uses("Heat")), act(uses("Hit Dice")), act(uses("1st-level spell slots")), act(uses("1st-level spell slots")), act(uses("Second Wind")))
+			act(uses("Heat")), act(uses("Hit Dice")), act(uses("1st-level spell slots")), act(uses("1st-level spell slots")), act(uses("Action Surge")))
 	}}.play(t)
 	for i, want := range []string{"1st-level spell slots, 1 of 2 left; Heat goes up to 3; 2nd-level spell slots, 0 of 1 left", "only 1 left", "You have no Heat to use", "You have no Hit Dice to use",
-		"0 of 2 left; Heat goes up to 4", "none left of 1st-level spell slots. It takes a night's sleep", "Second Wind, 0 of 1 left"} {
+		"0 of 2 left; Heat goes up to 4", "none left of 1st-level spell slots. It takes a night's sleep", "Action Surge, 0 of 1 left"} {
 		if !strings.Contains(answers[i], want) {
 			t.Errorf("answer %d was %q, want %q", i+1, answers[i], want)
 		}
@@ -96,7 +104,7 @@ func TestWhatIsUsedUpIsGone(t *testing.T) {
 	if deeds := count(log, game.Action); deeds != 3 {
 		t.Errorf("%d deeds were done, and those refused shouldn't be", deeds)
 	}
-	if got := told[game.GM][1]; !strings.Contains(got, "What Ossara has: 1st-level spell slots, 0 of 2 left; 2nd-level spell slots, 0 of 1 left; Second Wind, 0 of 1 left; Heat at 4.") {
+	if got := told[game.GM][1]; !strings.Contains(got, "What Ossara has: 1st-level spell slots, 0 of 2 left; 2nd-level spell slots, 0 of 1 left; Action Surge, 0 of 1 left; Heat at 4.") {
 		t.Errorf("the GM was told %q", got)
 	}
 	if got := told["Ossara"][1]; !strings.Contains(got, "What you've used, or that has built up: 1st-level spell slots, 0 of 2 left") {
@@ -119,7 +127,7 @@ func TestTheGameMasterCanCountToo(t *testing.T) {
 		for _, c := range []struct {
 			what   string
 			change int
-		}{{"2nd level slot", -1}, {"second wind", -2}, {"second wind", 1}, {"heat", 3}, {"heat", -1}, {"heat", -9}, {"rage", -1}, {"2nd-level spell slots", 1}, {"heat", 0}} {
+		}{{"2nd level slot", -1}, {"action surge", -2}, {"action surge", 1}, {"heat", 3}, {"heat", -1}, {"heat", -9}, {"rage", -1}, {"2nd-level spell slots", 1}, {"heat", 0}} {
 			answers = append(answers, use("tally", m{"who": "Ossara", "what": c.what, "change": c.change}))
 		}
 	})}.play(t)
@@ -137,7 +145,7 @@ func TestRests(t *testing.T) {
 	var short, long string
 	log, _ := spending{until: 4, does: func(turn int, use call) {
 		if turn == 1 {
-			use("act", m{"text": "Ossara lifts a hand.", "using": append(uses("1st-level spell slots", 2), append(uses("Second Wind"), uses("2nd-level spell slots")...)...)})
+			use("act", m{"text": "Ossara lifts a hand.", "using": append(uses("1st-level spell slots", 2), append(uses("Action Surge"), uses("2nd-level spell slots")...)...)})
 		}
 	}, gm: func(turn int, use call) {
 		switch turn {
@@ -151,7 +159,7 @@ func TestRests(t *testing.T) {
 			long = use("rest", m{"who": []string{"Ossara", "Drakkenne"}, "long": true})
 		}
 	}}.play(t)
-	for _, want := range []string{"Heat falls to 2", "Second Wind, 1 of 1 left", "still exhausted", "still cursed"} {
+	for _, want := range []string{"Heat falls to 2", "Action Surge, 1 of 1 left", "still exhausted", "still cursed"} {
 		if !strings.Contains(short, want) {
 			t.Errorf("a short rest said %q, want %q", short, want)
 		}

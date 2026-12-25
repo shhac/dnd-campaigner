@@ -297,10 +297,10 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			}
 			use("torn", m{"over": "Going along with a plan"})
 			if who == "Ossara" {
-				use("act", m{"text": "Ossara waits.", "using": uses("<<power=GO>>")})
+				use("act", m{"text": "Ossara waits.", "using": uses("<<power=GO>>"), "healing": []m{{"with": "<<salve=GO>>", "who": "Lasinne"}}})
 			}
 			if who == "Ossara" { // the last to go, because the GM settles what's hidden before anyone else does
-				use("try", m{"skill": "stealth", "doing": say(me+"-try", "G"+me), "hidden": true})
+				use("try", m{"skill": "stealth", "doing": say(me+"-try", "G"+me), "hidden": true, "healing": []m{{"with": "<<salve=GO>>", "who": "Drakkenne"}}})
 				return nil
 			}
 			if turn > 1 { // nobody goes twice before the GM settles it, and the others are still to go
@@ -329,6 +329,8 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("aim", m{"what": "<<aim-all=GVDLO>>"})
 			use("aim", m{"what": "<<aim-d=GD>>", "who": []string{"Drakkenne"}})
 			use("cue", m{"who": "Currodze", "prompt": say("cue-c", "GC")})
+			use("hurt", m{"who": "Lasinne", "dice": "1", "from": say("sting", everyone), "to": all})
+			use("hurt", m{"who": "Drakkenne", "dice": "1", "from": say("sting", everyone), "to": all})
 			use("narrate", m{"text": say("with-c", everyone), "to": all})
 			use("narrate", m{"text": say("only-c", "GC"), "to": []string{"the woman at the crates"}})
 			use("hand_over", m{"turns": []m{
@@ -356,7 +358,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			for range 2 { // as above, it takes asking twice
 				use("cue", m{"who": "the watchman", "prompt": say("cue-m", "GM")})
 			}
-			use("check", m{"who": "Verdakho", "skill": "persuasion", "dc": 30, "why": say("why-sway", "G"), "works": say("sway-lost", "G"), "fails": say("sway", "GVM"), "on": []string{"the watchman"}})
+			use("check", m{"who": "Verdakho", "skill": "persuasion", "dc": 30, "why": say("why-sway", "G"), "works": say("sway-lost", "G"), "fails": say("sway", "GVM"), "extra": "1d4", "extra_from": say("lent", "GV"), "on": []string{"the watchman"}})
 			use("check", m{"who": "Verdakho", "skill": "persuasion", "dc": 30, "why": say("why-sway", "G"), "works": say("sway-lost", "G"), "fails": say("sway-untold", "GM"), "untold": true, "on": []string{"the watchman"}})
 			use("cue", m{"who": "Currodze", "prompt": say("cue-c", "GC")})
 			use("roll", m{"dice": "1d6", "for": say("damage", "GV"), "seen_by": []string{"Verdakho"}})
@@ -405,6 +407,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 		switch c.ID {
 		case "ossara":
 			design.Party[i].Sheet.Counts = append(c.Sheet.Counts, campaign.Counted{Name: "<<power=GO>>", Of: 9})
+			design.Party[i].Sheet.Cures = []campaign.Cure{{Name: "<<salve=GO>>", Dice: "1d4", Most: 1}}
 		case "drakkenne":
 			design.Party[i].Sheet.Counts = append(c.Sheet.Counts, campaign.Counted{Name: "<<fury=GD>>", Rises: true})
 		}
@@ -445,6 +448,22 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 			}
 		}
 	}
+	openly, unnoticed := 0, 0
+	for _, e := range shown.Events() {
+		switch {
+		case e.Cure == "":
+		case strings.Contains(e.Text, "Ossara"):
+			openly++
+		default:
+			unnoticed++
+			if e.Witnessed("lasinne") || e.Witnessed("cast/currodze") || !e.Witnessed("drakkenne") {
+				t.Errorf("%s was healed unnoticed, and it was known to %v", e.Actor, e.SeenBy)
+			}
+		}
+	}
+	if openly == 0 || unnoticed == 0 {
+		t.Errorf("Ossara healed %d openly and %d unnoticed", openly, unnoticed)
+	}
 	seen := map[string]bool{}
 	for who, given := range fake.given {
 		for _, found := range marker.FindAllStringSubmatch(given.String(), -1) {
@@ -466,7 +485,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Lasinne nudge-V1=L",
 		"Drakkenne hurt2=GD", "Lasinne hurt-below2=GDLOC", "Drakkenne ill-notes2=GD", "Ossara lit2=GDLOC", "gm marked2=G",
 		"Currodze square-first=" + everyone, "Ossara loose-stone=GO", "Tsveri bells=GVTM", "Tsveri roof=GVTM", "Tsveri street=GVTM", "Mardvex bells=GVTM", "Mardvex ledge=GM", "Lasinne square-later=GDLOC", "gm ledge=GM",
-		"Ossara O-kept1=GO", "gm O-what1=GO", "Ossara O-above1=GO", "Ossara power=GO", "gm power=GO", "Drakkenne fury=GD",
+		"Ossara O-kept1=GO", "gm O-what1=GO", "Ossara O-above1=GO", "Ossara power=GO", "gm power=GO", "Verdakho lent2=GV", "Drakkenne fury=GD",
 		"Drakkenne due=GD", "gm due-gm=G", "Ossara due-below=GDLOC",
 		"Drakkenne trinket=GD", "Drakkenne trinket-notes=GD", "Lasinne jewel=GDLOC", "Ossara jewel-notes=GO", "Drakkenne theft=GD",
 		"Ossara way-O=O", "Ossara other-O=O", "Ossara gain-O=GO", "Tsveri way-T=T", "Ossara learnt8=O",

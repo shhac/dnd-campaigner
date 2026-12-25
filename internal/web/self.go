@@ -14,12 +14,21 @@ type self struct {
 	Checks    []check  `json:"checks"`
 	Conflicts []string `json:"conflicts"`
 	Outfits   []outfit `json:"outfits,omitempty"` // their usual one first, if they have more than that
+	Cures     []cure   `json:"cures,omitempty"`
 	Pages     []sheet  `json:"pages"`
 }
 
 type check struct {
 	Name  string `json:"name"`
 	Bonus int    `json:"bonus"`
+}
+
+// cure is something they can heal with. Uses is what it takes, if that's counted
+// by a name of its own, and Self whether it helps only them.
+type cure struct {
+	Name string `json:"name"`
+	Uses string `json:"uses,omitempty"`
+	Self bool   `json:"self,omitempty"`
 }
 
 type outfit struct {
@@ -48,6 +57,11 @@ func (s *Server) selfOf(id string) *self {
 		}
 		bonus, _ := c.Sheet.Modifier(name) // every one of these is on the sheet
 		mine.Checks = append(mine.Checks, check{name, bonus})
+	}
+	for _, one := range c.Sheet.Cures {
+		if past != game.Telling { // for the same reason
+			mine.Cures = append(mine.Cures, cure{one.Name, one.Uses, one.Self})
+		}
 	}
 	for _, conflict := range c.Sheet.Conflicts {
 		mine.Conflicts = append(mine.Conflicts, conflict.When)

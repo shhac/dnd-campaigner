@@ -73,7 +73,7 @@ func (s *State) grow(e Event) {
 	s.offer(Event{Actor: id})
 	body := s.Bodies[id]
 	if body.Points != nil {
-		body.Points = &Points{Left: body.Points.Left + g.HitPoints, Of: body.Points.Of + g.HitPoints}
+		body.Points = &Points{Left: body.Points.Left + g.HitPoints, Of: body.Points.Of + g.HitPoints, Extra: body.Points.Extra}
 		s.Bodies[id] = body
 	}
 	counts := maps.Clone(s.Counts[id])

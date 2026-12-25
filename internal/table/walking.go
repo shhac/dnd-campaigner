@@ -66,7 +66,7 @@ func (t *Table) walk(now *turn, id string, a goArgs) (string, error) {
 		return "", err
 	}
 	e := t.voiced(game.Event{Kind: game.Move, Actor: id, Who: []string{id}, Place: place, Text: a.How, Mood: a.Mood, SeenBy: seenBy})
-	answer, err := t.does(e, a.Hidden, nil, "")
+	answer, err := t.does(e, a.Hidden, price{}, "")
 	if err != nil {
 		return "", err
 	}

@@ -204,7 +204,7 @@ func TestThePageShowsACharacterOnlyWhatTheyKnow(t *testing.T) {
 			t.Errorf("Ossara's page answered %s for the picture of a %s she hasn't seen", answer.Status, sort)
 		}
 	}
-	for _, private := range []string{"journal", "regard", "record", "nudge", "note", "deed=GC", "deed=GM", "ask-", "brief-", "cue-", "why-", "way-", "other-", "gain-", "learnt", "summary", "power=", "fury=", "-notes", "theft", "due-gm", "aim-d", "file:party/ossara/sheet.md"} {
+	for _, private := range []string{"journal", "regard", "record", "nudge", "note", "deed=GC", "deed=GM", "ask-", "brief-", "cue-", "why-", "way-", "other-", "gain-", "learnt", "summary", "power=", "salve=", "fury=", "-notes", "theft", "due-gm", "aim-d", "file:party/ossara/sheet.md"} {
 		if strings.Contains(public, private) {
 			t.Errorf("the whole table's page has %s without being asked for it", private)
 		}

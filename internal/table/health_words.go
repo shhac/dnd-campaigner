@@ -34,8 +34,8 @@ var means = map[string]string{
 func (t *Table) health(id string) string {
 	s := t.state()
 	var lines []string
-	if p := s.Bodies[id].Points; p != nil && p.Left < p.Of {
-		lines = append(lines, fmt.Sprintf("You have %d of %d hit points left.", p.Left, p.Of))
+	if p := s.Bodies[id].Points; p != nil && !p.Whole() {
+		lines = append(lines, fmt.Sprintf("You have %d of %d hit points left%s.", p.Left, p.Of, spare(*p)))
 	}
 	aware := slices.DeleteFunc(slices.Clone(s.Bodies[id].Conditions), func(h game.Held) bool { return !slices.Contains(h.KnownTo, id) })
 	for _, h := range aware {
@@ -78,8 +78,8 @@ func (t *Table) ailments(s game.State) []string {
 	var lines []string
 	for _, id := range slices.Concat(s.Present(), s.Outsiders()) {
 		var how []string
-		if p := s.Bodies[id].Points; p != nil && p.Left < p.Of {
-			how = append(how, fmt.Sprintf("%d of %d hit points", p.Left, p.Of))
+		if p := s.Bodies[id].Points; p != nil && !p.Whole() {
+			how = append(how, fmt.Sprintf("%d of %d hit points%s", p.Left, p.Of, spare(*p)))
 		}
 		if s.Down(id) {
 			how = append(how, "out cold, "+faring(s.Bodies[id].Saves))
@@ -128,7 +128,10 @@ func (t *Table) tellHurt(to, who string, e game.Event) string {
 	if p.Change > 0 {
 		what = hitPoints(p.Change) + " back"
 	}
-	return fmt.Sprintf("[%s: %s, from %s. %d of %d left.]", who, what, e.Text, p.Left, p.Of)
+	if p.Lent {
+		what = hitPoints(p.Change) + " lent on top, which go first"
+	}
+	return fmt.Sprintf("[%s: %s, from %s. %s left.]", who, what, e.Text, p)
 }
 
 func (t *Table) tellCondition(to, who string, e game.Event) string {
@@ -150,6 +153,14 @@ func tellDying(who string, so game.Saves) string {
 		return "[" + be(who) + " out of danger, but still out cold]"
 	}
 	return "[" + be(who) + " dying]"
+}
+
+// spare is what somebody has on top of their own.
+func spare(p game.Points) string {
+	if p.Extra == 0 {
+		return ""
+	}
+	return fmt.Sprintf(", and %d extra that go first", p.Extra)
 }
 
 func hitPoints(n int) string {

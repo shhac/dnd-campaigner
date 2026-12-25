@@ -28,7 +28,7 @@ func (t *Table) tell(to string, e game.Event) string {
 	case game.Attempt:
 		return t.deed(e, who) + triedWith(to, e) + looking(e) + hidden(to, e) + " [This might fail. How it goes isn't settled yet.]"
 	case game.Roll:
-		return fmt.Sprintf("[Roll] %s, %s", who, e.Text) + cameOf(e)
+		return fmt.Sprintf("[Roll] %s, %s", who, e.Text) + helped(e) + cameOf(e)
 	case game.Passing:
 		return t.tellPassing(to, e)
 	case game.Swayed:
@@ -87,7 +87,7 @@ func (t *Table) tell(to string, e game.Event) string {
 	case game.Afflict:
 		return t.tellCondition(to, who, e)
 	case game.Tally:
-		return "[" + who + ": " + changing(e.Counts) + "]"
+		return "[" + who + ": " + changing(e.Counts) + "]" + t.sheetSays(to, e)
 	case game.Time:
 		if e.Text != "" {
 			return "[" + e.Text + ". It's " + t.Campaign.Time.Say(e.Clock) + "]"

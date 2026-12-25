@@ -26,6 +26,7 @@ type Sheet struct {
 	Left, HitPoints int
 	// Counts is what they use up, what builds up in them, and their hit dice.
 	Counts []Counted
+	Cures  []Cure
 
 	unscored []string // skills listed without a bonus
 	problems []string // what else the table couldn't make sense of
@@ -239,6 +240,11 @@ func ParseSheet(text string) (Sheet, error) {
 	var err error
 	if s.Counts, err = parseCounts(text); err != nil {
 		return s, err
+	}
+	cures, unclear := parseCures(text, s)
+	s.Cures = cures
+	for _, name := range unclear {
+		s.problems = append(s.problems, fmt.Sprintf("says that %s gives hit points back, but not in a way the table can do for them. Write how many like \"restores 1d6+2 hit points\"", name))
 	}
 	if strings.Contains(text, "\n### Spell Slots") {
 		s.problems = append(s.problems, "has a table of Spell Slots, which nothing counts. List them in "+runsOut+", such as \"1st-level spell slots\"")

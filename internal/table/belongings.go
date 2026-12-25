@@ -79,7 +79,7 @@ func (t *Table) give(now *turn, id string, a giveArgs) (string, error) {
 		seen = adding(to, seen)
 	}
 	who, how := x.How(t.name, true)
-	answer, err := t.does(t.voiced(game.Event{Kind: game.Hand, Actor: id, Exchange: &x, SeenBy: seen}), a.Hidden, nil, who+" "+how+"."+t.leaves(x, id))
+	answer, err := t.does(t.voiced(game.Event{Kind: game.Hand, Actor: id, Exchange: &x, SeenBy: seen}), a.Hidden, price{}, who+" "+how+"."+t.leaves(x, id))
 	if err == nil {
 		now.did++
 	}
