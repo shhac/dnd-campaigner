@@ -21,6 +21,9 @@ type Log struct {
 	size   int64 // how much of the file holds whole events
 	events []Event
 	now    func() time.Time
+	// state is how things stood when there were stood events.
+	state State
+	stood int
 	// Recorded, when set, is told of each event once it is saved.
 	Recorded func(Event)
 }
@@ -128,11 +131,23 @@ func (l *Log) save(e Event) (Event, error) {
 	return e, nil
 }
 
-// Events is everything so far.
+// Events is everything so far, to read and not to change. Events are only ever
+// added, so whoever has these can keep them, and adding to them makes a copy.
 func (l *Log) Events() []Event {
 	l.mu.Lock()
 	defer l.mu.Unlock()
-	return slices.Clone(l.events)
+	return slices.Clip(l.events)
+}
+
+// State is how things stand after everything so far, to read and not to change.
+// It's worked out once for each event, however often it's asked for.
+func (l *Log) State() State {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	if l.stood != len(l.events) || l.stood == 0 {
+		l.state, l.stood = Replay(l.events), len(l.events)
+	}
+	return l.state
 }
 
 // Close lets another process open the game.

@@ -46,16 +46,11 @@ func newFake(t *testing.T, play script) *fakeOpener {
 var openingLine = regexp.MustCompile(`^You are ([^,]+), (?:a character|someone living)`)
 
 func (f *fakeOpener) Open(life context.Context, spec seat.Spec) (seat.Seat, error) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
 	who := game.GM
 	if m := openingLine.FindStringSubmatch(spec.Instructions); m != nil {
 		who = m[1]
 	}
-	f.opened[who]++
-	if f.given[who] == nil {
-		f.given[who] = &strings.Builder{}
-	}
+	f.meet(who)
 	s := &fakeSeat{f: f, who: who, spec: spec, life: life}
 	s.give(spec.Instructions)
 	for _, tool := range spec.Tools {
@@ -65,6 +60,15 @@ func (f *fakeOpener) Open(life context.Context, spec seat.Spec) (seat.Seat, erro
 	return s, nil
 }
 
+func (f *fakeOpener) meet(who string) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.opened[who]++
+	if f.given[who] == nil {
+		f.given[who] = &strings.Builder{}
+	}
+}
+
 type fakeSeat struct {
 	f    *fakeOpener
 	who  string
@@ -72,7 +76,19 @@ type fakeSeat struct {
 	life context.Context
 }
 
-func (s *fakeSeat) give(text string) { s.f.given[s.who].WriteString(text + "\n") }
+func (s *fakeSeat) give(text string) {
+	s.f.mu.Lock()
+	defer s.f.mu.Unlock()
+	s.f.given[s.who].WriteString(text + "\n")
+}
+
+// next counts a turn. More than one of them can be having theirs at once.
+func (s *fakeSeat) next() int {
+	s.f.mu.Lock()
+	defer s.f.mu.Unlock()
+	s.f.turns[s.who]++
+	return s.f.turns[s.who]
+}
 
 // Turn behaves as if the conversation had just been compacted every time, so the
 // context is given again at every possible point. Like a real session, it is gone
@@ -87,12 +103,12 @@ func (s *fakeSeat) Turn(ctx context.Context, text string) (string, error) {
 	}
 	s.give(background)
 	s.give(text)
-	s.f.turns[s.who]++
+	turn := s.next()
 	said := ""
 	if s.f.words != nil {
 		said = s.f.words(s.who, text)
 	}
-	return said, s.f.play(s.who, s.f.turns[s.who], text, func(name string, arguments any) string {
+	return said, s.f.play(s.who, turn, text, func(name string, arguments any) string {
 		answer := s.use(ctx, name, arguments)
 		if s.f.careful || (!s.orient(ctx, answer) && !strings.Contains(answer, "chance to answer") && !strings.Contains(answer, " is up to them.") && !strings.Contains(answer, "make no sense to them")) {
 			return answer

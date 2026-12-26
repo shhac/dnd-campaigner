@@ -200,3 +200,24 @@ func TestAnOldAttemptGivesUpItsSkill(t *testing.T) {
 		}
 	}
 }
+
+// Whoever has what a log gave them can go on using it, whatever is recorded since.
+func TestWhatALogGaveStaysAsItWas(t *testing.T) {
+	log := open(t, filepath.Join(t.TempDir(), "log.jsonl"))
+	move := func(place string) {
+		t.Helper()
+		record(t, log, Event{Kind: Move, Who: []string{"ana"}, Place: place, SeenBy: []string{GM}})
+	}
+	for range 5 { // enough that the log has room for more
+		move("the gate")
+	}
+	events, state := log.Events(), log.State()
+	mine := append(events, Event{Place: "nowhere"})
+	move("the yard")
+	if at, _ := state.Where("ana"); at != "the gate" || len(events) != 5 || mine[5].Place != "nowhere" || log.Events()[5].Place != "the yard" {
+		t.Errorf("what was given out changed: %q, %d events, %q, %q", at, len(events), mine[5].Place, log.Events()[5].Place)
+	}
+	if at, _ := log.State().Where("ana"); at != "the yard" {
+		t.Errorf("the state is out of date: %q", at)
+	}
+}

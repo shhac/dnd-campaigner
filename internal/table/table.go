@@ -169,7 +169,7 @@ func New(c Config) *Table {
 		c.Asking = func(string, game.Kind) {}
 	}
 	if c.Log != nil { // there is none when seats are only being checked
-		c.Campaign = c.Campaign.Grown(game.Replay(c.Log.Events()))
+		c.Campaign = c.Campaign.Grown(c.Log.State())
 	}
 	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, edged: map[string]bool{}, silent: map[string]int{}, questions: map[string]question{}, spokenTo: map[string]string{}, turned: map[string]int{}, unseen: map[string]stealth{}, guards: map[string]guard{}, portraits: portraits{looks: map[string]art.Looks{}}, backdrops: backdrops{asked: map[string]bool{}}, plates: plates{asked: map[int]bool{}}, studio: newStudio(), tallying: tallying{done: make(chan func() error, 1)}, prompted: map[string]prompted{}, beside: map[string][]string{}, guarding: map[string]string{}, played: newPlayed()}
 }
@@ -234,7 +234,7 @@ func (t *Table) about(id string) bool {
 	return outside || slices.Contains(s.Present(), id)
 }
 
-func (t *Table) state() game.State { return game.Replay(t.Log.Events()) }
+func (t *Table) state() game.State { return t.Log.State() }
 
 func (t *Table) finished() bool { return t.state().Beats >= t.Settings.Beats }
 

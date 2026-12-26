@@ -4,6 +4,7 @@ import (
 	"context"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/shhac/dnd-campaigner/internal/campaign"
@@ -71,6 +72,7 @@ func TestNothingHeldBackIsLostWhenPlayStops(t *testing.T) {
 
 func TestTheGMIsStoppedOnceFromTellingWhatOnlyOthersKnow(t *testing.T) {
 	var answers, read []string
+	var reading sync.Mutex
 	fake := newFake(t, func(who string, turn int, told string, use call) error {
 		switch {
 		case closing(told):
@@ -92,7 +94,9 @@ func TestTheGMIsStoppedOnceFromTellingWhatOnlyOthersKnow(t *testing.T) {
 	log := openLog(t)
 	table := ember(t, log, 1, fake)
 	table.Overhear = func(_ context.Context, lately []string, to, passage string) (overhear.Slip, bool) {
+		reading.Lock()
 		read = append(read, to+": "+passage)
+		reading.Unlock()
 		if !slices.ContainsFunc(lately, func(l string) bool {
 			return strings.HasPrefix(l, "[known to Ossara") && strings.Contains(l, "Her glove is empty.")
 		}) {
