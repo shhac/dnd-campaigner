@@ -1,0 +1,28 @@
+{
+  "who": "corwin-voss",
+  "look": "worn-oilskin",
+  "for": "in a yellow oilskin coat, far too big, over a striped nightshirt",
+  "mood": "surprised",
+  "stance": "eyes wide, brows high, mouth open, drawn back with a hand up",
+  "shows": {
+    "age": "about thirty",
+    "build": "slight and wiry",
+    "carrying": "an unlit hooded lantern",
+    "clothes": "a yellow oilskin coat, far too big, over a striped nightshirt",
+    "hair": "short untidy black curls, stubble",
+    "kind": "human man",
+    "marks": "a crooked nose",
+    "skin": "light brown"
+  },
+  "head": {
+    "x": 0.482,
+    "top": 0.038
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-26",
+    "from": "party/corwin-voss/appearance.md",
+    "sha256": "24eddb98c64a07ac6ad6c4d8029c76ecb642330caca4e8e4d0acdf0dc424fedf"
+  },
+  "approved": true
+}

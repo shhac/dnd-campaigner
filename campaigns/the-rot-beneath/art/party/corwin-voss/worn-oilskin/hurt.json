@@ -1,0 +1,28 @@
+{
+  "who": "corwin-voss",
+  "look": "worn-oilskin",
+  "for": "in a yellow oilskin coat, far too big, over a striped nightshirt",
+  "mood": "hurt",
+  "stance": "wounded by what somebody has just said or done, not in the body: looking straight at whoever did it, eyes wide and wet, brows drawn up in the middle, lips parted, drawn back a little, arms low and hands open, touching no part of themselves",
+  "shows": {
+    "age": "about thirty",
+    "build": "slight and wiry",
+    "carrying": "an unlit hooded lantern",
+    "clothes": "a yellow oilskin coat, far too big, over a striped nightshirt",
+    "hair": "short untidy black curls, stubble",
+    "kind": "human man",
+    "marks": "a crooked nose",
+    "skin": "light brown"
+  },
+  "head": {
+    "x": 0.489,
+    "top": 0.037
+  },
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-26",
+    "from": "party/corwin-voss/appearance.md",
+    "sha256": "24eddb98c64a07ac6ad6c4d8029c76ecb642330caca4e8e4d0acdf0dc424fedf"
+  },
+  "approved": true
+}

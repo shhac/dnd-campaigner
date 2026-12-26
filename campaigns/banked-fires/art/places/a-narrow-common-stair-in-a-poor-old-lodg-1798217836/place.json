@@ -1,0 +1,16 @@
+{
+  "name": "the outside stair of a lodging house",
+  "called": [
+    "a lodging house's common stair"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A wide board landing outside an old brick lodging house, high over snowy roofs and a railway on arches. A wooden stair with curving rails climbs to a plain panelled door; an oil lamp on a bracket, a frosted window, a brass bucket and a broom leaning on the wall. A broad clear floor in the foreground.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-26"
+  },
+  "approved": true
+}
