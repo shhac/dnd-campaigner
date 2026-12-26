@@ -177,8 +177,12 @@ func (v *view) placeOf(id string) string {
 	return place
 }
 
-// thinker is who this viewer can tell is thinking. Anyone out of their sight is
-// the Game Master's business, so it reads as that.
+// othersBusy stands for one of the party that a viewer can't see, without saying
+// which. Their cards already show who isn't there.
+const othersBusy = "elsewhere"
+
+// thinker is who this viewer can tell is thinking. Anyone else out of their sight
+// is the Game Master's business, so it reads as that.
 func (v *view) thinker(id string) string {
 	if id == "" || id == game.GM {
 		return id
@@ -186,6 +190,9 @@ func (v *view) thinker(id string) string {
 	id = v.state.Beheld(v.As, id)
 	if slices.Contains(v.stage.People, id) || (v.campaign.InParty(id) && v.Everyone()) {
 		return v.look.handle(id)
+	}
+	if v.campaign.InParty(id) {
+		return othersBusy
 	}
 	return game.GM
 }

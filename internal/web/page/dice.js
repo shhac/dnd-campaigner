@@ -82,6 +82,7 @@ export function dice(l) {
   })
   box.style.setProperty('--c', p?.colour || now.game.style.ground)
   box.style.setProperty('--n', thrown.length + (r.modifier ? .8 : 0))
+  box.style.setProperty('--longest', Math.max(...r.what.split(/\s+/).map(w => w.length))) // so that no word is split
   box.classList.toggle('faceless', !p?.head)
   box.replaceChildren(el('div', { className: 'band' }, el('div', { className: 'bar' }),
     p?.head ? el('div', { className: 'hero' }, el('img', { src: picture(p, moodOf(p)), alt: '', css: { '--hx': p.head.x, '--hy': p.head.top } })) : '',

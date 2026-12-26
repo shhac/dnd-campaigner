@@ -74,7 +74,7 @@ export const moves = {
     details: ({ outfits = [] }) => [
       ...(outfits.length ? [choose('outfit', 'Into', [...outfits.filter(o => o.look !== wearing() || me()?.clad).map(o => [o.look, o.for ? o.for.replace(/^./, c => c.toUpperCase()) : 'Your usual clothes']), ['', 'Something else…']])] : []),
       ...(outfits.length && draft.outfit ? [] : [el('input', { name: 'garb', value: draft.garb, maxLength: 120, placeholder: 'What? Such as: a borrowed oilskin', 'aria-label': 'What to put on' })]),
-      el('input', { name: 'guise', value: draft.guise, maxLength: 40, placeholder: 'To pass for whom, if anybody? Such as: the baker’s boy', 'aria-label': 'Who you’d be taken for, if it’s a disguise' }),
+      el('input', { name: 'guise', value: draft.guise, maxLength: 40, placeholder: 'To pass for… the baker’s boy', 'aria-label': 'Who you’d be taken for, if it’s a disguise' }),
     ],
     missing: () => (draft.outfit || draft.garb.trim() ? '' : 'Say what you’re putting on.'),
     args: () => ({ ...(draft.outfit ? { outfit: draft.outfit } : { into: draft.garb.trim() }), seen_as: draft.guise.trim() || undefined }),

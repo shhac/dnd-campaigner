@@ -54,6 +54,8 @@
 #sheet td{border:1px solid color-mix(in srgb,var(--paper) 25%,var(--ink));padding:6px 8px;vertical-align:top;overflow-wrap:break-word}
 #sheet h3{font:800 21px/1 var(--head);margin:22px 0 6px}
 #sheet p{white-space:pre-line;margin:0}
+#sheet hr{height:2px;margin:18px 0;border:0;background:currentColor;opacity:.3}
+#log h3::first-letter{text-transform:uppercase}
 #sheet .how li{display:block;text-transform:none;line-height:1.35;padding:6px 0}
 #sheet .how b{display:block}
 #sheet .how b::first-letter{text-transform:uppercase}

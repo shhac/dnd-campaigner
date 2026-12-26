@@ -61,8 +61,8 @@ function campaign(id) {
   const kept = s.games?.filter(g => !g.away) || [], away = s.games?.filter(g => g.away) || []
   return ['campaign', s.style, cover(s), back('#campaigns', 'All campaigns'),
     el('div', { className: 'page' }, title('h1', s.title),
-      go(`#c/${id}/new`, icon('play'), 'Start new'),
       ...(kept.length ? [el('h2', {}, 'Saved games'), ...kept.map(card)] : []),
+      go(`#c/${id}/new`, icon('play'), 'Start new'),
       el('div', { className: 'about' }, ...s.text.split('\n\n').map(p => el('p', {}, p))),
       el('ul', { className: 'party' }, ...s.party.map((p, i) => el('li', { css: { '--c': p.colour } }, portrait(p.name, p.head, `menu/picture/face/${id}/${i}`), el('span', {}, el('b', {}, p.name), p.line || '')))),
       away.length ? el('details', {}, el('summary', {}, `Put away (${away.length})`), ...away.map(card)) : '')]
@@ -137,7 +137,14 @@ async function ask(what, waiting) {
   return ok
 }
 
-const play = async what => { if (await ask(what, 'Setting the table…')) location.reload() }
+// The game takes this page's place, and leaving it comes back here: to its saved
+// games, and not to how a new one should be played.
+async function play(what) {
+  const id = what.campaign || all.shelves.find(s => s.games?.some(g => g.id === what.game))?.id
+  if (!(await ask(what, 'Setting the table…'))) return
+  history.replaceState(null, '', '#c/' + id)
+  location.reload()
+}
 
 const pressing = {
   start: id => play({ do: 'start', campaign: id, how: chosen() }),

@@ -26,9 +26,12 @@
 #say.told{left:50%;bottom:auto;top:var(--below,128px);max-width:min(820px,calc(100vw - 32px))}
 #say.told .body{background:var(--ink);color:var(--paper);font:22px/1.45 var(--read);border-left:12px solid var(--c)}
 #say.told .tail{display:none}
-#say.plate{left:50%;bottom:auto;top:36%}
+#say.plate{left:50%;bottom:auto;top:var(--at,36%)}
 #say:is(.hurt,.dying,.condition){top:auto;bottom:calc(var(--floor,var(--foot)) - 30px + var(--tall)*1.06)}
 #say.plate .body{font:800 32px/1.15 var(--head);text-align:center;text-wrap:balance}
+#say.plate :is(.body,small)::first-letter{text-transform:uppercase}
+#say.plate.wordy .body{font-size:24px;line-height:1.25}
+#say.plate .body small{margin-top:9px;font:500 19px/1.4 var(--read)}
 #say.plate .tail,#say.plate .tag{display:none}
 #say.journal{max-width:min(690px,calc(100vw - 32px))}
 #say.journal .tail{display:none}

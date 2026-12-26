@@ -63,3 +63,21 @@ func TestARollSaysWhatElseTheyMeantToUse(t *testing.T) {
 		t.Errorf("Ossara was told of an attempt she didn't see: %+v", r)
 	}
 }
+
+// Why they go names them already, so the caption doesn't do it again.
+func TestACaptionNamesWhoMovesOnce(t *testing.T) {
+	both := []string{"ossara", "verdakho"}
+	move := func(why string) Line {
+		return lineOf(t, game.Move,
+			game.Event{Kind: game.Session, Who: both, SeenBy: withGM(both...)},
+			game.Event{Kind: game.Arrival, Who: both, Place: "the inn", SeenBy: withGM(both...)},
+			game.Event{Kind: game.Move, Actor: game.GM, Who: both, Place: "the yard", Here: why, SeenBy: withGM(both...)},
+		)
+	}
+	if l := move("Ossara and Verdakho have gone out to see to the mule."); l.FromName != "" || l.How != "now at the yard" || l.Why == "" {
+		t.Errorf("%+v", l)
+	}
+	if l := move("Ossara has gone out to see to the mule."); l.FromName != "Ossara, Verdakho" || l.Why == "" {
+		t.Errorf("%+v", l)
+	}
+}

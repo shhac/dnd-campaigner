@@ -59,8 +59,8 @@
   #dice .out{inset:10px 9% 10px 46%;grid-template:auto/minmax(0,1fr);row-gap:12px}
   #dice.faceless .out{left:12%}
   #dice .total{grid-area:auto;justify-self:end;font-size:min(calc(var(--band)*.38),30vw);-webkit-text-stroke-width:10px}
-  #dice .what{font-size:26px}
-  #dice .what.long{font-size:21px}
+  #dice .what{font-size:min(26px,calc(66vw/var(--longest)))}
+  #dice .what.long{font-size:min(21px,calc(66vw/var(--longest)))}
   #dice .what.wordy{font-size:17px}
   #dice .thrown{font-size:30px;gap:4px 7px}
   #dice .need{font-size:16px;margin-left:-14%}
@@ -69,7 +69,8 @@
   #dice .out:has(.scale){row-gap:8px}
   /* room for what came of it, above the name at the bottom */
   #dice .out:has(.came){grid-template:auto auto/minmax(0,1fr) auto;column-gap:6px;padding-bottom:20px}
-  #dice .out:has(.came) .total{grid-area:1/2/3/3;font-size:min(calc(var(--band)*.24),19vw)}
+  #dice .out:has(.came) .what{grid-column:1/-1}
+  #dice .out:has(.came) .total{grid-area:2/2;font-size:min(calc(var(--band)*.24),19vw)}
   #dice .out:has(.came) .die{width:min(var(--die),58px);height:min(var(--die),58px)}
   #dice .out:has(.came) .thrown{font-size:24px;gap:4px 5px}
   #dice .tag{font-size:18px}

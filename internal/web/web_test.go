@@ -151,7 +151,8 @@ func TestAPictureIsOnlyForThoseWhoHaveMetThePerson(t *testing.T) {
 	}
 }
 
-// Someone out of sight is the Game Master's business until they show themselves.
+// Someone out of sight is the Game Master's business until they show themselves,
+// and one of the party isn't named.
 func TestThinkingDoesNotGiveAnyoneAway(t *testing.T) {
 	all := []string{"verdakho", "ossara"}
 	s := open(t, "the-ember-tithe",
@@ -163,7 +164,7 @@ func TestThinkingDoesNotGiveAnyoneAway(t *testing.T) {
 	)
 	for _, c := range []struct{ as, who, want string }{
 		{"ossara", "ossara", s.look.handle("ossara")},
-		{"ossara", "verdakho", game.GM},
+		{"ossara", "verdakho", othersBusy},
 		{"ossara", "cast/currodze", game.GM},
 		{"", "cast/currodze", game.GM},
 		{"", "verdakho", s.look.handle("verdakho")},

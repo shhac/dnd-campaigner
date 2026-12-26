@@ -157,6 +157,7 @@ export function become({ name, changes, gains = [] }, most = telling) {
 export function settle() {
   const l = current(), who = l && figureOf(l.from)
   $('#say').style.setProperty('--below', below() + 'px')
+  if (l && !l.roll && isPlate(l)) level($('#say'))
   if (who && !l.roll && !isPlate(l) && !kind(l).boxed) place($('#say'), l, who)
 }
 
@@ -170,7 +171,7 @@ export function say(l) {
   const box = $('#say'), count = parts(l).length, who = figureOf(l.from)
   $('#people').style.removeProperty('--tall')
   if (l.roll) return box.replaceChildren()
-  const plate = isPlate(l), told = !plate && (kind(l).boxed || !who), how = route(l)
+  const plate = isPlate(l), told = !plate && (kind(l).boxed || !who), how = route(l, true)
   box.className = [l.kind, l.quiet ? 'quiet' : '', l.sung ? 'sung' : '', plate ? 'plate' : told ? 'told' : ''].join(' ')
   box.style.setProperty('--c', colour(l.from))
   box.style.setProperty('--below', below() + 'px')
@@ -178,7 +179,18 @@ export function say(l) {
     el('div', { className: 'tag' }, el('b', {}, l.fromName || ''), how ? el('span', {}, how) : ''), withLate(l), l.sung ? rising() : '', el('div', { className: 'tail' }),
     el('div', { className: 'under' }, l.skill ? el('b', {}, icon('try'), el('span', {}, l.skill)) : '', count > 1 ? el('span', {}, `${now.part + 1} of ${count}`) : '',
       l.kind === 'recap' ? el('button', { id: 'skip' }, 'Skip', icon('next')) : '')))
-  if (!plate && !told) place(box, l, who)
+  if (plate) level(box)
+  else if (!told) place(box, l, who)
+}
+
+// level keeps a caption between the name of the place and what's at the foot of
+// the page, in smaller letters if it's a long one.
+const longCaption = 60
+function level(box) {
+  box.classList.toggle('wordy', caption(current()).length > longCaption)
+  const foot = innerHeight - parseFloat($('#stage').style.getPropertyValue('--floor')) || $('#foot').offsetTop
+  const most = foot - 48 - below()
+  box.style.setProperty('--at', Math.max(below(), Math.min(innerHeight * .36, below() + most - box.offsetHeight)) + 'px')
 }
 
 const smallest = 110

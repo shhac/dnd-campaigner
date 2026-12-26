@@ -58,6 +58,7 @@ function entry(l, i) {
   const text = l.roll ? [`${l.roll.what}: ${l.roll.dice.join(', ')}, total ${l.roll.total}${l.roll.need ? `, needing ${l.roll.need}` : ''}${l.roll.came ? `. ${l.roll.came}` : ''}`] : words(l, 0, cutShort ? range(l)[1] : undefined)
   return el('button', { className: 'entry' + (i === shown() ? ' now' : ''), 'data-line': i, css: { '--c': colour(l.from) } },
     el('h3', {}, el('b', {}, beat ? '' : l.fromName || ''), ` ${beat ? 'The scene ends' : route(l) || ''}${l.skill ? ' · ' : ''}`, l.skill ? el('span', { className: 'skill' }, l.skill) : ''),
+    l.why ? el('span', {}, l.why) : '',
     el('span', { className: done ? 'did' : '' }, quoted ? (l.sung ? '♪ ' : '“') : '', ...text, end))
 }
 

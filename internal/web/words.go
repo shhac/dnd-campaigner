@@ -24,11 +24,14 @@ func (v *view) word(e game.Event, line *Line) {
 			v.deed(e, line)
 			return
 		}
-		how := game.NowAt(cmp.Or(v.placeName(e.Place), e.Place))
+		who, how := v.crowd(e.Who), game.NowAt(cmp.Or(v.placeName(e.Place), e.Place))
 		if e.Here != "" && v.Secrets() {
-			how += ". " + e.Here
+			line.Why = e.Here
+			if v.allIn(e.Who, e.Here) {
+				who = ""
+			}
 		}
-		line.caption(v.crowd(e.Who), how)
+		line.caption(who, how)
 	case game.Dress:
 		how := e.Text
 		if _, posing := game.InGuise(e.Who[0]); posing && e.Name != "" {
@@ -267,6 +270,14 @@ func (v *view) names(ids []string) string {
 		all = append(all, v.name(id))
 	}
 	return strings.Join(all, ", ")
+}
+
+// allIn is whether some words name everybody, so that they needn't be named again.
+func (v *view) allIn(ids []string, words string) bool {
+	return !slices.ContainsFunc(ids, func(id string) bool {
+		first, _, _ := strings.Cut(v.name(id), " ")
+		return !strings.Contains(words, first)
+	})
 }
 
 // crowd names the first few of a crowd and counts the rest, for a caption.

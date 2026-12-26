@@ -52,7 +52,7 @@ export function party(l) {
 function present(p, l) {
   const n = p.numbers, state = p.id === l.from ? 'live' : l.deaf?.includes(p.id) ? 'unseen' : ''
   const low = n && n.hitPoints.left < n.hitPoints.of, unwell = low || ails(p).length > 0
-  const facts = unwell ? condition(p) : n ? [`HP ${points(n)}`, `AC ${short(n.armour)}`, short(n.class)].filter(Boolean).join('  ') : ''
+  const facts = unwell ? (low ? condition(p) : ails(p).map(c => c.name).join(' · ')) : n ? [`HP ${points(n)}`, `AC ${short(n.armour)}`, short(n.class)].filter(Boolean).join('  ') : ''
   const e = card(p, `${state}${unwell ? ' unwell' : ''}${p.down || p.dead ? ' fallen' : ''}`, facts)
   if (n) e.style.setProperty('--hp', `${(100 * n.hitPoints.left) / n.hitPoints.of}%`)
   return e
@@ -84,6 +84,7 @@ function message() {
   if (live.yours && !now.acting) return `Your turn is next, ${left > 0 ? `after ${left} more to read` : 'once you’ve read this'}.`
   if (now.notice) return now.notice
   if (who === 'gm' && lines.at(-1).kind === 'attempt') return 'The Game Master is deciding how that goes'
+  if (who === 'elsewhere') return 'Others in the party are busy, out of your sight'
   if (who) return `${who === 'gm' ? 'The Game Master' : world().people.get(who)?.name || 'Someone'} is thinking`
   if (live.held && speed === 'wait' && !finished()) return 'Go on when you’re ready.'
   if (waiting()) return `${matchMedia('(pointer:coarse)').matches ? 'Tap' : 'Click'} anywhere to hear the sound.`

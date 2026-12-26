@@ -246,7 +246,12 @@ export function words(l, from = 0, to = Infinity) {
 }
 
 const you = how => (playing() && now.game.as !== current()?.from ? how.replace(me()?.name || '\0', 'you') : how)
-export const route = l => kind(l).label || (you(l.how || '').replace(/^to /, '→ ') + (l.quiet ? ', quietly' : '') + (l.loud ? ', shouting' : '') + (l.sung ? ' ♪' : '')).replace(/^, /, '')
+// few names the first two of a list too long to go over somebody's head.
+const few = how => {
+  const all = how.split(', ')
+  return !how.startsWith('to ') || all.length < 4 ? how : `${all.slice(0, 2).join(', ')} and ${all.length - 2} others`
+}
+export const route = (l, short) => kind(l).label || ((short ? few : how => how)(you(l.how || '')).replace(/^to /, '→ ') + (l.quiet ? ', quietly' : '') + (l.loud ? ', shouting' : '') + (l.sung ? ' ♪' : '')).replace(/^, /, '')
 
 // Whoever is thinking is working on what comes next, so it's shown only to
 // somebody who has caught up.
