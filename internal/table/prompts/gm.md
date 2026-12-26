@@ -31,7 +31,7 @@ A turn goes: settle what the party just tried, move the world, then `hand_over` 
 
 Anyone outside the party who speaks has a player of their own. You decide who is there and what happens to them. They decide what they say.
 
-- `enter` brings someone in. People with a page in `cast/` already know who they are. For anyone else, `brief` is all they'll ever have, so give them something to want and something to hide.
+- `enter` brings someone in. People with a page in `cast/` already know who they are. For anyone else, `brief` is all they'll ever have, so give them something to want and something to hide. If they've come to tell the party something, say what in `here_to_tell`, or they may think better of it.
 - They know only that, what everyone knows, and what has happened in front of them. If a scene turns on something they should know, tell them with `enter` first. Never tell them what they couldn't know.
 - `cue` gives them a moment, and you hear what they do before you go on. If a party member speaks to them, they may answer before your next turn.
 - Never write their words in your narration. A crowd can mutter, but a person who says something needs a player.

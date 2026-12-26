@@ -24,6 +24,7 @@ const (
 
 	earned = "you'd tell someone who'd earned it"
 	never  = "you never tell"
+	came   = "it's what you came here to tell"
 
 	maxSecret = 400
 )
@@ -73,7 +74,7 @@ func tellingFields(id string) []seat.Field {
 	if game.Outside(id) {
 		return []seat.Field{
 			seat.Maybe(seat.Text("gives_away", "Only when this tells somebody something you've been keeping, outright or so that they could work it out: what, in a few words. You may think better of it.")),
-			seat.Maybe(seat.OneOf("how_tightly", "With gives_away: how closely you keep it.", earned, never)),
+			seat.Maybe(seat.OneOf("how_tightly", "With gives_away: how closely you keep it.", earned, never, came)),
 		}
 	}
 	return []seat.Field{
@@ -249,7 +250,7 @@ func (t *Table) nearlyTells(now *turn, id string, a telling, heard []string) ([]
 		return nil, seat.Refuse("Say what it gives away in a few words.")
 	}
 	named := []string{secret}
-	if now.freely || len(t.strangersTo(id, secret, "", heard, t.confided(id))) == 0 {
+	if now.freely || (a.Tightly == came && t.state().Cast[id].Tells != "") || len(t.strangersTo(id, secret, "", heard, t.confided(id))) == 0 {
 		return named, nil
 	}
 	kept := t.state().Keepings[id]
@@ -286,6 +287,9 @@ func (t *Table) strangersTo(owner, secret, knew string, heard []string, told gam
 
 // secretive is what somebody is keeping, as their turn starts.
 func (t *Table) secretive(id string) string {
+	if tells := t.state().Cast[id].Tells; tells != "" {
+		return "What you've come here to tell them: " + ended(tells) + " That's no secret from them, so say it when you're ready to. If it counts as giving something away, how_tightly is “" + came + "”. Only that is. Whatever else you're keeping, you keep as closely as ever.\n\n"
+	}
 	full, names := t.keeping(id)
 	if full != "" && t.heard.again(id, "secrets", full) {
 		return "What you're keeping to yourself is as you were last told: " + strings.Join(names, "; ") + ". If anything you say or do would give one away, name it in reveals.\n\n"

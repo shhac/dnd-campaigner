@@ -29,6 +29,7 @@ type (
 		Brief   string   `json:"brief"`
 		Place   string   `json:"place"`
 		Unaware []string `json:"hasnt_noticed"`
+		Tells   string   `json:"here_to_tell"`
 		introArgs
 		looksArgs
 	}
@@ -50,6 +51,7 @@ func (t *Table) castGMTools() []seat.Tool {
 		seat.Maybe(seat.Text("brief", "What they know, want, hide and sound like, spoken to them as \"you\". This, what everyone knows, and their own page in cast/ if they have one, is all they have. Required for someone without a page.")),
 		seat.Maybe(seat.Text("place", "Where they are. Leave out if they are with the party.")),
 		seat.Maybe(seat.List("hasnt_noticed", "Anyone of the party who is there without this person having noticed. Leave out if there's nobody.")),
+		seat.Maybe(seat.Text("here_to_tell", "What they've come to tell the party, in a few words, if that's why they're in the scene: the job, the warning, the bad news. They can say it without thinking twice. Anything else they're keeping, they may think better of telling.")),
 	}
 	return []seat.Tool{
 		seat.NewTool("enter", "Bring someone outside the party into play, with a player of their own who speaks and acts for them. Use it again to tell them more, or when the party learns what to call them.",
@@ -102,7 +104,7 @@ func (t *Table) enter(now *turn, a enterArgs) (string, error) {
 	if looks.self != "" {
 		n.brief = strings.TrimSpace(n.brief + "\n\nHow you look: " + looks.self + ".")
 	}
-	if _, err := t.write(game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{n.id}, Name: n.name, Voice: n.as, Place: place, Look: looks.look, Text: n.brief, Unnoticed: unnoticed, SeenBy: []string{game.GM, n.id}}); err != nil {
+	if _, err := t.write(game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{n.id}, Name: n.name, Voice: n.as, Place: place, Look: looks.look, Text: n.brief, Tells: cmp.Or(strings.TrimSpace(a.Tells), n.before.Tells), Unnoticed: unnoticed, SeenBy: []string{game.GM, n.id}}); err != nil {
 		return "", err
 	}
 	if err := t.introduced(n.id, a.introArgs, t.introducedTo(n.id, nil)); err != nil {

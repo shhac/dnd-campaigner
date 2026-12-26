@@ -139,6 +139,51 @@ func TestSomebodyOutsideThePartyRollsToTell(t *testing.T) {
 	}
 }
 
+// Somebody brought in to tell the party something isn't stopped from telling it,
+// and is as careful as anybody about the rest.
+func TestWhatSomebodyCameToTellNeedsNoRoll(t *testing.T) {
+	for _, c := range []struct {
+		tells, tightly, want string
+	}{
+		{"who did it", came, "Said."},
+		{"who did it", earned, "think better of it"},
+		{"", came, "think better of it"},
+	} {
+		var answer, heardFirst string
+		fake := newFake(t, func(who string, turn int, heard string, use call) error {
+			switch {
+			case closing(heard):
+				return nil
+			case who == "Currodze":
+				heardFirst = heard
+				answer = use("say", m{"text": "It was the clerk.", "gives_away": "who did it", "how_tightly": c.tightly})
+				use("pass", m{})
+				return nil
+			case who != game.GM:
+				use("pass", m{})
+				return nil
+			case turn == 1:
+				use("enter", m{"who": "Currodze", "as": "the woman at the crates", "here_to_tell": c.tells})
+				use("enter", m{"who": "Currodze", "as": "the woman with the crowbar"})
+				use("cue", m{"who": "Currodze", "prompt": "They're waiting."})
+				use("hand_over", handTo("Ossara"))
+				return nil
+			}
+			use("end_beat", m{"summary": "Done.", "took": 1})
+			return nil
+		})
+		table := ember(t, openLog(t), 1, fake)
+		table.Roll = func(int) int { return 1 }
+		play(t, table)
+		if !strings.Contains(answer, c.want) {
+			t.Errorf("%+v: heard %q", c, answer)
+		}
+		if told := strings.Contains(heardFirst, "come here to tell them: who did it."); told != (c.tells != "") {
+			t.Errorf("%+v: was told that they'd come to say it: %v", c, told)
+		}
+	}
+}
+
 // Somebody who isn't known to be there must not be given away by how hard a
 // secret is to tell, or by who is said to know it.
 func TestASecretDoesntGiveAwayWhoIsListening(t *testing.T) {

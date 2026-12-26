@@ -110,7 +110,10 @@ const Unlike = "none"
 
 // Role is someone outside the party: who they are, what the party calls them,
 // and where they are.
-type Role struct{ Name, Called, Place string }
+type Role struct {
+	Name, Called, Place string
+	Tells               string // what they've come to say
+}
 
 // Begin is a game in which nothing has happened.
 func Begin() State {
@@ -179,7 +182,7 @@ func (s *State) Apply(e Event) {
 		s.tick(e.Actor)
 	case Enter:
 		for _, id := range e.Who {
-			s.Cast[id] = Role{Name: e.Name, Called: e.Voice, Place: e.Place}
+			s.Cast[id] = Role{Name: e.Name, Called: e.Voice, Place: e.Place, Tells: e.Tells}
 			s.face(id, e.Look)
 		}
 	case Face:

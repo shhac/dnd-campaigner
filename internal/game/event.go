@@ -184,6 +184,7 @@ type Event struct {
 	Names     []Name       `json:"names,omitempty"`
 	Secret    *Secret      `json:"secret,omitempty"`
 	Reveals   []string     `json:"reveals,omitempty"` // which of the owner's secrets this gives away or, for a private roll, that they couldn't tell. Only they and the GM may know it does
+	Tells     string       `json:"tells,omitempty"`   // what somebody brought into play has come to say, so that they needn't think twice about it
 	Owner     string       `json:"owner,omitempty"`   // whose secret was found out, if not the actor's
 	Deadline  *Deadline    `json:"deadline,omitempty"`
 	Exchange  *Exchange    `json:"exchange,omitempty"`
