@@ -241,7 +241,7 @@ func (s *Server) threat(id string) *Threat {
 	if blow == nil || blow.Asked == nil || blow.Asked.Actor != id {
 		return nil
 	}
-	return &Threat{Text: blow.Asked.Text, Options: blow.Asked.Options}
+	return &Threat{Text: blow.Asked.For(id).Text, Options: blow.Asked.Options}
 }
 
 // nudged is what characters are still to be told, as one page may know it.

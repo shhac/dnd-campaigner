@@ -30,7 +30,20 @@ func (v *view) word(e game.Event, line *Line) {
 		}
 		line.caption(v.crowd(e.Who), how)
 	case game.Dress:
-		line.caption(v.crowd(e.Who), e.Text)
+		how := e.Text
+		if _, posing := game.InGuise(e.Who[0]); posing && e.Name != "" {
+			how += ". It's " + e.Name
+		}
+		if e.Guise != nil {
+			how += ", to pass for " + e.Guise.As
+		}
+		line.caption(v.crowd(e.Who), how)
+	case game.Recognised:
+		line.Kind = game.Dress
+		line.caption(v.nameOf(e.Owner), "is "+e.Name+", and "+v.names(e.Who)+" can tell")
+		if as, posing := game.InGuise(e.Owner); posing {
+			line.caption(as, "is "+e.Name)
+		}
 	case game.Prologue:
 		line.caption("", e.Text)
 	case game.Recap:

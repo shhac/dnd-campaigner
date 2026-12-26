@@ -65,7 +65,7 @@ func (t *Table) give(now *turn, id string, a giveArgs) (string, error) {
 	to := ""
 	if a.To != "" {
 		var ok bool
-		if to, ok = t.find(a.To); !ok || to == id || !slices.Contains(t.state().Beside(id), to) {
+		if to, ok = t.reach(id, a.To, t.state().Beside(id)); !ok || to == id {
 			return "", seat.Refuse("There's nobody called %s with you.", a.To)
 		}
 	}
@@ -96,7 +96,7 @@ func (t *Table) give(now *turn, id string, a giveArgs) (string, error) {
 	if a.Offer {
 		return t.offers(now, x, hidden, seen)
 	}
-	who, how := x.How(t.name, true)
+	who, how := x.How(t.calling(id), true)
 	answer, err := t.does(t.voiced(game.Event{Kind: game.Hand, Actor: id, Exchange: &x, SeenBy: seen}), hidden, price{}, who+" "+how+"."+t.leaves(x, id))
 	if err == nil {
 		now.did++

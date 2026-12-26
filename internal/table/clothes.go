@@ -27,6 +27,7 @@ type (
 	wearArgs struct {
 		Outfit string `json:"outfit"`
 		Into   string `json:"into"`
+		As     string `json:"seen_as"`
 	}
 	dressArgs struct {
 		Who []string `json:"who"`
@@ -43,7 +44,7 @@ func intoField() seat.Field {
 
 // wardrobe lets someone change their clothes, for any they own or can get hold of.
 func (t *Table) wardrobe(id string) seat.Tool {
-	about, fields := "Change your clothes, or put something on over them, when there's time and a reason to.", []seat.Field{intoField()}
+	about, fields := "Change your clothes, or put something on over them, when there's time and a reason to.", []seat.Field{intoField(), guiseField()}
 	if owned := t.Gallery.Wardrobe(id); len(owned) > 1 {
 		var looks, all []string
 		for _, o := range owned {
@@ -64,7 +65,7 @@ func (t *Table) wear(now *turn, id string, a wearArgs) (string, error) {
 	if now.did == maxDid {
 		return "", plenty
 	}
-	if err := t.change(id, []string{id}, a); err != nil {
+	if err := t.change(now, id, []string{id}, a); err != nil {
 		return "", err
 	}
 	now.did++
@@ -97,8 +98,8 @@ func (t *Table) dressTool() seat.Tool {
 	return seat.NewTool("dress", "Change what people have on, when you move time along: into bed, up in the morning, out of the door. They can change by themselves too."+about,
 		seat.Object(
 			seat.List("who", "Everyone who changes."),
-			seat.Maybe(seat.OneOf("outfit", "What they change into, if it's one of theirs.", looks...)), intoField()),
-		gmTool(t, func(_ *turn, a dressArgs) (string, error) {
+			seat.Maybe(seat.OneOf("outfit", "What they change into, if it's one of theirs.", looks...)), intoField(), guiseField()),
+		gmTool(t, func(now *turn, a dressArgs) (string, error) {
 			ids, err := t.people(a.Who)
 			if err != nil {
 				return "", err
@@ -106,7 +107,7 @@ func (t *Table) dressTool() seat.Tool {
 			if len(ids) == 0 {
 				return "", seat.Refuse("Say who changes.")
 			}
-			return "Changed.", t.change(game.GM, ids, a.wearArgs)
+			return "Changed.", t.change(now, game.GM, ids, a.wearArgs)
 		}))
 }
 
@@ -141,8 +142,12 @@ func (t *Table) puts(s game.State, id, look, clad string) (garb, error) {
 
 // change puts people into other clothes. Only those with them see it, so people
 // in different places are told apart.
-func (t *Table) change(by string, ids []string, a wearArgs) error {
+func (t *Table) change(now *turn, by string, ids []string, a wearArgs) error {
 	clad, err := a.clad()
+	if err != nil {
+		return err
+	}
+	passes, err := t.guise(now, ids, a.As)
 	if err != nil {
 		return err
 	}
@@ -153,6 +158,9 @@ func (t *Table) change(by string, ids []string, a wearArgs) error {
 		}
 	}
 	ids = slices.DeleteFunc(ids, func(id string) bool {
+		if s.Guises[id].As != "" || passes != nil {
+			return false
+		}
 		if clad != "" {
 			return strings.EqualFold(s.Clad[id], clad)
 		}
@@ -171,7 +179,7 @@ func (t *Table) change(by string, ids []string, a wearArgs) error {
 			}
 			rest = append(rest, id)
 		}
-		if _, err := t.write(game.Event{Kind: game.Dress, Actor: by, Who: together, Look: on.look, Clad: on.clad, Text: on.says, SeenBy: withGM(perceiving(s, company, by, game.Blinded))}); err != nil {
+		if _, err := t.write(game.Event{Kind: game.Dress, Actor: by, Who: together, Look: on.look, Clad: on.clad, Text: on.says, Guise: passes, Name: t.unmasked(together, passes), SeenBy: withGM(perceiving(s, company, by, game.Blinded))}); err != nil {
 			return err
 		}
 		for _, id := range together {
@@ -293,6 +301,12 @@ func (t *Table) changed(to string, e game.Event) string {
 		}
 		each = append(each, be(name)+" now wearing "+cmp.Or(e.Clad, o.Clothes, "something else"))
 	}
+	if _, fooled := game.InGuise(e.Who[0]); fooled && e.Name != "" {
+		each = append(each, "you can see now that it's "+e.Name)
+	}
+	if e.Guise != nil {
+		each = append(each, fmt.Sprintf("people who don't know would take them for %q", e.Guise.As))
+	}
 	return "[" + strings.Join(each, "; ") + "]"
 }
 
@@ -304,10 +318,13 @@ func (t *Table) clothes(id string) string {
 	if on := t.attire(s, id); on != "" {
 		odd = append(odd, "You're in "+on+".")
 	}
+	if g := s.Guises[id]; g.As != "" {
+		odd = append(odd, t.whoKnowsMe(id, g))
+	}
 	company := t.company(id)
 	names := t.namesTo(id, company)
 	for i, other := range company {
-		if on := t.attire(s, other); on != "" && other != id {
+		if on := t.attire(s, s.Behind(other)); on != "" && other != id {
 			odd = append(odd, names[i]+" is in "+on+".")
 		}
 	}

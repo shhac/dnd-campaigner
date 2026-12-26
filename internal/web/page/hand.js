@@ -274,6 +274,7 @@ const does = {
   offer: () => { draft.offer = !draft.offer; build() },
   welcome: () => { draft.welcome = !draft.welcome; build() },
   vow: () => { draft.vow = !draft.vow; build() },
+  itsme: () => { draft.itsme = !draft.itsme; build() },
   sing: () => { draft.sung = !draft.sung; build() },
 }
 

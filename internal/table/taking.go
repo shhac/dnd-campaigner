@@ -56,14 +56,12 @@ func (t *Table) takes(now *turn, id string, a takeArgs) (string, error) {
 	if a.Hidden, err = t.sneaks(now, id, a.Hidden); err != nil {
 		return "", err
 	}
-	if err := t.unknown(id, a.How, t.sees(id, a.Hidden)); err != nil {
-		return "", err
-	}
+	a.How = t.modestly(id, a.How, t.sees(id, a.Hidden))
 	if strings.TrimSpace(a.From) == "" {
 		return t.picksUp(now, id, name, a)
 	}
-	from, played := t.find(a.From)
-	if played && (from == id || !slices.Contains(t.state().Beside(id), from)) {
+	from, there := t.reach(id, a.From, t.state().Beside(id))
+	if _, played := t.meaning(id, a.From); played && (from == id || !there) {
 		return "", seat.Refuse("There's nobody called %s with you.", a.From)
 	}
 	if held, ok := t.state().HeldOutTo(id, from, name); ok {
@@ -87,7 +85,7 @@ func (t *Table) takes(now *turn, id string, a takeArgs) (string, error) {
 // an offer is for the GM to judge, who can put it right.
 func (t *Table) accepts(now *turn, id, from, name string, a takeArgs) (string, error) {
 	if !t.sits(id) && !t.offeredIn(id, from, name, a.Offered) {
-		return "", seat.Refuse("Put in offered only words that %s said to you, or that you were told, exactly as they were, and only the first time you take it. If they haven't offered it, leave that out, and the Game Master settles whether you get it.", t.namesTo(id, []string{from})[0])
+		return "", seat.Refuse("Put in offered only words that %s said to you, or that you were told, exactly as they were, and only the first time you take it. If they haven't offered it, leave that out, and the Game Master settles whether you get it.", t.calling(id)(from))
 	}
 	x, err := t.handed(from, id, name, "ask them")
 	if err != nil {
@@ -104,11 +102,12 @@ func (t *Table) accepts(now *turn, id, from, name string, a takeArgs) (string, e
 // that the GM told them of anybody no player's sheet says anything about, since they
 // last had such a thing from them.
 func (t *Table) offeredIn(id, from, name, words string) bool {
+	from = t.state().Beheld(id, from)
 	for _, e := range slices.Backward(game.Witnessed(t.Log.Events(), id)) {
 		if e.Kind == game.Hand && e.Exchange.From == from && e.Exchange.To == id && game.Alike(e.Exchange.Name, name) {
 			return false
 		}
-		theirs := e.Actor == from || (e.Kind == game.Narration && !t.Campaign.InParty(from))
+		theirs := e.Actor == from || (e.Kind == game.Narration && (from == "" || game.Outside(from)))
 		if theirs && e.Played() && seat.Quotes(e.Text, words) {
 			return true
 		}

@@ -4,6 +4,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
 )
@@ -120,8 +121,11 @@ func TestBeingSeenIsSettledBeforeWhatItGivesAway(t *testing.T) {
 	table.Roll = dice.Roller(func(int) int { return 1 })
 	table.often(wrenID)
 	now := &turn{who: wrenID, warned: []string{"doing more unseen"}}
-	if _, err := table.act(now, wrenID, actArgs{Text: "Wren palms a spoon.", Hidden: true}); err == nil || !strings.Contains(err.Error(), "Not everyone here knows your name") {
-		t.Errorf("their name went out: %v", err)
+	if _, err := table.act(now, wrenID, actArgs{Text: "Wren palms a spoon.", Hidden: true}); err != nil {
+		t.Fatal(err)
+	}
+	if e := find(t, table.Log, "palms a spoon"); campaign.Named(e.Text, "Wren") || !e.Witnessed("ossara") {
+		t.Errorf("their name went out, or nobody saw: %+v", e)
 	}
 }
 

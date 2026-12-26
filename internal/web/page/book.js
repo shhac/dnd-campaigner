@@ -89,6 +89,7 @@ function known(p) {
     p.here ? el('p', {}, sentence(p.here)) : '',
     p.seems ? el('p', {}, sentence(p.seems)) : '',
     p.clad ? el('p', {}, `Wearing ${p.clad}.`) : '',
+    p.guise ? el('p', {}, `In disguise, as ${p.guise}.`) : '',
     ...conditions(p),
     ...notes(p),
     ...deeds(p),

@@ -61,9 +61,7 @@ func (t *Table) wishes(now *turn, how game.Event, hidden bool, w game.Event) (st
 	if spoken.MatchString(how.Text) {
 		return "", seat.Refuse("Use say for the words, before you do this.")
 	}
-	if err := t.unknown(how.Actor, how.Text, how.SeenBy); err != nil {
-		return "", err
-	}
+	how.Text = t.modestly(how.Actor, how.Text, how.SeenBy)
 	answer, err := t.does(t.voiced(how), hidden, price{}, forTheGM)
 	if err != nil {
 		return "", err
@@ -148,6 +146,7 @@ func (t *Table) stillHere(now *turn, minutes int) error {
 func (t *Table) settingOff(id string, these []string) []string {
 	wishes := t.state().Wishes
 	return slices.DeleteFunc(slices.Clone(these), func(other string) bool {
+		other = t.state().Behind(other)
 		w, wants := wishes[other]
 		if !wants || w.Wants != game.ToGo {
 			return true
@@ -200,10 +199,11 @@ func (t *Table) invited(id string, names []string) (asked, hear []string, err er
 	s := t.state()
 	there := perceiving(s, s.Beside(id), id, "")
 	for _, name := range names {
-		other, ok := t.find(name)
+		other, ok := t.meaning(id, name)
 		if !ok || !slices.Contains(with, other) {
 			return nil, nil, seat.Refuse("%s isn't here with you to be asked.", name)
 		}
+		other = s.Behind(other)
 		if slices.Contains(asked, other) {
 			continue
 		}

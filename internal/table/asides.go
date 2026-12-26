@@ -124,6 +124,9 @@ func (t *Table) onTheirPage(who string, upTo int) []string {
 		}
 		return !e.Witnessed(who)
 	})
+	for i, e := range seen {
+		seen[i] = e.For(who)
+	}
 	about := game.Replay(seen).About
 	var lines []string
 	for _, id := range game.Replay(events).Present() {

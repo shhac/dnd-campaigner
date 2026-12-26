@@ -214,7 +214,7 @@ func (t *Table) tellCounted(to string, e game.Event) string {
 	}
 	events := t.Log.Events()
 	if slices.ContainsFunc(events[e.Seq:], func(later game.Event) bool {
-		return later.Kind == game.Counted && later.Witnessed(to) && !later.Closed && later.Text == e.Text && slices.Equal(later.Who, e.Who) && slices.Equal(later.To, e.To)
+		return later.Kind == game.Counted && later.Witnessed(to) && !later.Closed && later.Text == e.Text && slices.Equal(later.For(to).Who, e.Who) && slices.Equal(later.For(to).To, e.To)
 	}) {
 		return "" // it's said once, of the last of them
 	}

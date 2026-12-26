@@ -190,6 +190,8 @@ type Person struct {
 	Look string `json:"look,omitempty"`
 	// Clad is the same in words, if it isn't what they're drawn in.
 	Clad string `json:"clad,omitempty"`
+	// Guise is who they pass for, for whoever knows better.
+	Guise string `json:"guise,omitempty"`
 	// Moods are what else they have been drawn as.
 	Moods []string `json:"moods,omitempty"`
 }

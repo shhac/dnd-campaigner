@@ -142,10 +142,8 @@ func (t *Table) recognise(r *reminder, story *recap.Story, e game.Event, s game.
 	if e.Actor == "" || e.Actor == game.GM {
 		return
 	}
-	name := t.name(e.Actor)
-	if game.Outside(e.Actor) {
-		name = t.namesTo(r.who, []string{e.Actor})[0]
-	}
+	e = e.For(r.who)
+	name := t.namesTo(r.who, []string{e.Actor})[0]
 	if _, known := r.ids[name]; !known {
 		r.ids[name] = e.Actor
 		story.People = append(story.People, name)
@@ -158,6 +156,8 @@ func (t *Table) outstandingFor(who string) []string {
 	about := []string{who}
 	if who == watching {
 		about = s.Present()
+	} else {
+		s = t.known(who)
 	}
 	var lines []string
 	for _, id := range about {

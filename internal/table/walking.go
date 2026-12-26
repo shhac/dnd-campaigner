@@ -80,9 +80,7 @@ func (t *Table) walk(now *turn, id string, a goArgs) (string, error) {
 		return t.setOff(now, id, a, asked, hear)
 	}
 	if len(asked) > 0 {
-		if err := t.unknown(id, a.How, t.sees(id, a.Hidden)); err != nil {
-			return "", err
-		}
+		a.How = t.modestly(id, a.How, t.sees(id, a.Hidden))
 		if _, err := t.write(t.voiced(game.Event{Kind: game.Wish, Actor: id, Wants: game.Company, Place: route[len(route)-1], Who: asked, SeenBy: append([]string{game.GM, id}, hear...)})); err != nil {
 			return "", err
 		}
@@ -220,9 +218,7 @@ func (t *Table) leg(now *turn, id string, a goArgs, place string) (string, error
 			}
 		}
 	}
-	if err := t.unknown(id, a.How, seenBy); err != nil {
-		return "", err
-	}
+	a.How = t.modestly(id, a.How, seenBy)
 	e := t.voiced(game.Event{Kind: game.Move, Actor: id, Who: []string{id}, Place: place, Text: a.How, Mood: a.Mood, SeenBy: seenBy})
 	answer, err := t.does(e, a.Hidden || a.Unmet, price{}, "")
 	if err != nil {
@@ -319,7 +315,7 @@ func spokenTo(text, name string) bool {
 func (t *Table) missing(id string, a sayArgs) string {
 	with := t.company(id)
 	for _, other := range t.acquaintance(id) {
-		if slices.Contains(with, other) || (a.Loud && slices.Contains(t.carries(id), other)) {
+		if slices.Contains(with, other) || (a.Loud && slices.Contains(t.state().BeheldAll(id, t.carries(id)), other)) {
 			continue
 		}
 		name := t.namesTo(id, []string{other})[0]

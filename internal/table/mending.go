@@ -102,19 +102,12 @@ func (t *Table) heals(id string, healing []healArgs, counts *ledger) ([]mending,
 
 // healed is who somebody can reach to heal.
 func (t *Table) healed(id, name string, cure campaign.Cure) (string, error) {
-	ids, err := t.people([]string{name})
-	if err != nil {
-		return "", err
-	}
-	if len(ids) != 1 {
-		return "", seat.Refuse("Say who it's for.")
-	}
-	who := ids[0]
+	who, there := t.reach(id, name, with(id, t.state().Beside(id)))
 	switch {
+	case !there:
+		return "", seat.Refuse("There's nobody called %s here with you.", name)
 	case cure.Self && who != id:
 		return "", seat.Refuse("%s helps only you.", cure.Name)
-	case who != id && !slices.Contains(t.state().Beside(id), who):
-		return "", seat.Refuse("%s isn't here with you.", t.name(who))
 	}
 	return who, nil
 }
@@ -194,7 +187,7 @@ func lowest(counts *ledger, level int) (campaign.Counted, bool) {
 func (t *Table) mend(id string, all []mending, hidden bool) (string, error) {
 	answer := ""
 	for _, m := range all {
-		whom := t.namesTo(id, []string{m.who})[0]
+		whom := t.calling(id)(m.who)
 		if m.who == id {
 			whom = "You"
 		}

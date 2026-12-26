@@ -13,8 +13,8 @@ export const moves = {
   say: {
     name: 'Say', sent: says => (/remembered/.test(says) ? 'Said, and it’ll be remembered.' : 'Said.') + ' Add something more, or you’re done.', tab: () => true, asks: p => `What ${p.name} says`,
     send: () => (draft.whisper ? 'Say it quietly' : 'Say it'),
-    details: () => [...quietly(), ...(draft.whisper || !world().stage.earshot ? [] : [toggle('shout', 'shout', 'Shout it', draft.loud)]), label(el('button', { className: 'chip', 'data-does': 'sing', 'aria-pressed': draft.sung }), 'music', 'Sing it'), ...promising(), face()],
-    args: text => ({ text, to: draft.to.length ? draft.to.map(id => world().people.get(id).name) : undefined, promising: draft.vow ? draft.vowed.trim() || text : undefined, promised_to: draft.vow ? vowedTo() : undefined, sung: draft.sung || undefined, shouted: (draft.loud && !draft.whisper) || undefined, mood: draft.mood || undefined }),
+    details: () => [...quietly(), ...(draft.whisper || !world().stage.earshot ? [] : [toggle('shout', 'shout', 'Shout it', draft.loud)]), label(el('button', { className: 'chip', 'data-does': 'sing', 'aria-pressed': draft.sung }), 'music', 'Sing it'), ...(me()?.guise ? [toggle('itsme', 'eye', 'Say who you are', draft.itsme)] : []), ...promising(), face()],
+    args: text => ({ text, to: draft.to.length ? draft.to.map(id => world().people.get(id).name) : undefined, promising: draft.vow ? draft.vowed.trim() || text : undefined, promised_to: draft.vow ? vowedTo() : undefined, sung: draft.sung || undefined, shouted: (draft.loud && !draft.whisper) || undefined, its_me: (me()?.guise && draft.itsme) || undefined, mood: draft.mood || undefined }),
   },
   act: {
     name: 'Do', sent: 'Done. Add something more, or you’re done.', tab: () => true, asks: p => `What ${p.name} does, such as: ${p.name} sits down.`, send: () => 'Do it',
@@ -74,9 +74,10 @@ export const moves = {
     details: ({ outfits = [] }) => [
       ...(outfits.length ? [choose('outfit', 'Into', [...outfits.filter(o => o.look !== wearing() || me()?.clad).map(o => [o.look, o.for ? o.for.replace(/^./, c => c.toUpperCase()) : 'Your usual clothes']), ['', 'Something else…']])] : []),
       ...(outfits.length && draft.outfit ? [] : [el('input', { name: 'garb', value: draft.garb, maxLength: 120, placeholder: 'What? Such as: a borrowed oilskin', 'aria-label': 'What to put on' })]),
+      el('input', { name: 'guise', value: draft.guise, maxLength: 40, placeholder: 'To pass for whom, if anybody? Such as: the baker’s boy', 'aria-label': 'Who you’d be taken for, if it’s a disguise' }),
     ],
     missing: () => (draft.outfit || draft.garb.trim() ? '' : 'Say what you’re putting on.'),
-    args: () => (draft.outfit ? { outfit: draft.outfit } : { into: draft.garb.trim() }),
+    args: () => ({ ...(draft.outfit ? { outfit: draft.outfit } : { into: draft.garb.trim() }), seen_as: draft.guise.trim() || undefined }),
   },
   journal: {
     title: p => `The session is over, ${p.name}`, asks: p => `What ${p.name} wants to remember of today. Nobody else reads it.`,
@@ -97,7 +98,7 @@ export const moves = {
 // once is what holds for only one thing they do.
 export const once = () => ({
   whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', spend: false, using: {}, heal: '',
-  far: '', along: [], asking: false, unmet: false, until: '', trigger: '', offer: false, loot: '', robbed: '', welcome: false, garb: '',
+  far: '', along: [], asking: false, unmet: false, until: '', trigger: '', offer: false, loot: '', robbed: '', welcome: false, garb: '', guise: '', itsme: false,
   vow: false, vowed: '', sworn: '', label: '', reason: '',
 })
 const fresh = () => ({ ...once(), way: 'say', more: false, skill: '', over: '', place: '', pause: 'wait', given: null, outfit: '', whom: '', learnt: '', grow: '', react: '' })

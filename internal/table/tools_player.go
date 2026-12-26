@@ -40,6 +40,7 @@ type (
 		To      []string `json:"to"`
 		Mood    string   `json:"mood"`
 		KnownAs string   `json:"known_as"`
+		ItsMe   bool     `json:"its_me"`
 		Toward  string   `json:"talking_to"`
 		Sung    bool     `json:"sung"`
 		Loud    bool     `json:"shouted"`
@@ -132,6 +133,8 @@ func (t *Table) sayTool(id string) seat.Tool {
 	fields = append(append(fields, vowingFields()...), tellingFields(id)...)
 	if game.Outside(id) {
 		fields = append(fields, seat.Maybe(seat.Text("known_as", "Only when these words tell people what to call you: the name you give them, true or not.")))
+	} else {
+		fields = append(fields, seat.Maybe(seat.Flag("its_me", "Only while you're in disguise: true if these words tell whoever hears them who you really are.")))
 	}
 	return seat.NewTool("say", "Say something aloud, in your character's voice. Everyone with you hears it.",
 		seat.Object(fields...),
@@ -199,6 +202,11 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	if t.Campaign.InParty(id) {
+		if name, err = t.reveals(now, id, a, heard); err != nil {
+			return "", err
+		}
+	}
 	gone, err := t.letSlip(now, id, a.telling, heard)
 	if err != nil {
 		return "", err
@@ -226,9 +234,7 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 		return "", err
 	}
 	witnesses := t.sees(id, hidden)
-	if err := t.unknown(id, a.Text, witnesses); err != nil {
-		return "", err
-	}
+	a.Text = t.modestly(id, a.Text, witnesses)
 	had, err := t.having(now, id, a)
 	if err != nil {
 		return "", err

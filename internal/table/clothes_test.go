@@ -208,7 +208,7 @@ func TestClothesAreDrawnOnlyIfTheOwnerWantsThat(t *testing.T) {
 	table.Gallery = gallery
 	wear := func(clad string) {
 		t.Helper()
-		if err := table.change("verdakho", []string{"verdakho"}, wearArgs{Into: clad}); err != nil {
+		if err := table.change(&turn{}, "verdakho", []string{"verdakho"}, wearArgs{Into: clad}); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -236,7 +236,7 @@ func TestClothesAreDrawnOnlyIfTheOwnerWantsThat(t *testing.T) {
 		t.Errorf("who was told of it: %+v", last)
 	}
 	wear("a red coat")
-	if err := table.change("verdakho", []string{"verdakho"}, wearArgs{Outfit: "garb-open"}); err != nil {
+	if err := table.change(&turn{}, "verdakho", []string{"verdakho"}, wearArgs{Outfit: "garb-open"}); err != nil {
 		t.Fatal(err)
 	}
 	hang()

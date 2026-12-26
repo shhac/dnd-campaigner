@@ -77,10 +77,20 @@ func (t *Table) introduce(_ *turn, a introduceArgs) (string, error) {
 	if err := t.introducible(id, t.called(id), a.introArgs); err != nil {
 		return "", err
 	}
-	if err := t.introduced(id, a.introArgs, t.introducedTo(id, a.To)); err != nil {
+	if err := t.introduced(id, a.introArgs, t.takenIn(id, a.Who, t.introducedTo(id, a.To))); err != nil {
 		return "", err
 	}
 	return "They'll know.", nil
+}
+
+// takenIn is whoever would hear of somebody by a name, when that's who one of the
+// party is passing for: nobody who knows better.
+func (t *Table) takenIn(id, by string, to []string) []string {
+	s := t.state()
+	if g := s.Guises[id]; g.As == "" || !campaign.Goes(by, g.As) {
+		return to
+	}
+	return slices.DeleteFunc(slices.Clone(to), func(who string) bool { return s.Beheld(who, id) == id })
 }
 
 // introducible refuses an introduction that is too long to sit beside a name, or
@@ -268,7 +278,7 @@ func (t *Table) tellFooting(to string, e game.Event) string {
 		}
 		return fmt.Sprintf("[What %s would be trying to do] %s", strings.Join(t.names(e.Who), ", "), e.Text)
 	}
-	return fmt.Sprintf("[Who %s is] %s", t.called(e.Who[0]), introduction(game.About{Known: e.Text, Here: e.Here, Seems: e.Seems}))
+	return fmt.Sprintf("[Who %s is] %s", t.name(e.Who[0]), introduction(game.About{Known: e.Text, Here: e.Here, Seems: e.Seems}))
 }
 
 // introduction is all that somebody was told of another in one go.

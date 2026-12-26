@@ -57,8 +57,7 @@ func (t *Table) hears(id string, to []string) []string {
 	}
 	heard := []string{game.GM, id}
 	for _, name := range to {
-		other, ok := t.find(name)
-		if ok && slices.Contains(beside, other) && !slices.Contains(heard, other) {
+		if other, ok := t.reach(id, name, beside); ok && !slices.Contains(heard, other) {
 			heard = append(heard, other)
 		}
 	}

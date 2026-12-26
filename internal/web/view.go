@@ -68,7 +68,8 @@ func (v *view) learnSkills() {
 // take adds the line an event makes for this viewer, if it makes one.
 func (v *view) take(e game.Event) {
 	defer v.begins(e)
-	v.state.Apply(e)
+	v.stage.People = v.state.Follow(v.As, e, v.stage.People)
+	e = v.perceived(e)
 	v.leave()
 	v.loseSight(e)
 	v.arrives(e)
@@ -123,6 +124,15 @@ func (v *view) take(e game.Event) {
 	line.Answers = v.answers(e, line)
 	line.N, v.hour = len(v.lines)+1, v.state.Clock
 	v.lines = append(v.lines, line)
+}
+
+// perceived is an event with anybody this viewer takes for somebody else as that
+// person. Whoever has said who they are is themselves from those words on.
+func (v *view) perceived(e game.Event) game.Event {
+	who := v.state.Beheld(v.As, e.Actor)
+	e = e.For(v.As)
+	e.Actor = who
+	return e
 }
 
 // begins notes whether a scene has got going. What people are trying to do is
@@ -184,6 +194,8 @@ func (v *view) shows(e game.Event) bool {
 		return v.Secrets() || v.campaign.PartySaw(e)
 	case game.Dress:
 		return !slices.ContainsFunc(e.Who, v.unmet)
+	case game.Recognised:
+		return v.Secrets() || slices.Contains(e.Who, v.As)
 	case game.Beat:
 		return v.Everyone()
 	case game.Prologue:

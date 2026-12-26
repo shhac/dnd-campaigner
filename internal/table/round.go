@@ -288,7 +288,8 @@ func wishing(e game.Event) bool {
 
 func (t *Table) mentioned(id, text string) bool {
 	if c, ok := t.Campaign.Character(id); ok {
-		return c.Mentioned(text)
+		as := t.state().Guises[id].As
+		return c.Mentioned(text) || (as != "" && campaign.Named(text, as))
 	}
 	role, ok := t.state().Cast[id]
 	return ok && campaign.Named(text, role.Name, role.Called)

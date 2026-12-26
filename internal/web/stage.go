@@ -132,7 +132,7 @@ func (v *view) lookAround(who string) {
 		place = at
 	}
 	picture, night := v.backdrop(place)
-	v.stage.Place, v.stage.Picture, v.stage.Night, v.stage.People = place, picture, night, slices.DeleteFunc(v.state.Company(place), v.unseen)
+	v.stage.Place, v.stage.Picture, v.stage.Night, v.stage.People = place, picture, night, slices.DeleteFunc(v.state.BeheldAll(v.As, v.state.Company(place)), v.unseen)
 }
 
 // backdrop is a handle for a place's picture, which this viewer may have from
@@ -173,7 +173,7 @@ func (v *view) focus(e game.Event) string {
 }
 
 func (v *view) placeOf(id string) string {
-	place, _ := v.state.Where(id)
+	place, _ := v.state.Where(v.state.Behind(id))
 	return place
 }
 
@@ -183,6 +183,7 @@ func (v *view) thinker(id string) string {
 	if id == "" || id == game.GM {
 		return id
 	}
+	id = v.state.Beheld(v.As, id)
 	if slices.Contains(v.stage.People, id) || (v.campaign.InParty(id) && v.Everyone()) {
 		return v.look.handle(id)
 	}
@@ -219,7 +220,7 @@ func (v *view) keepWeather() {
 		v.stage.Outside = s.Sky
 	}
 	for _, id := range v.stage.People {
-		if wet, ok := s.Wet[id]; ok {
+		if wet, ok := s.Wet[s.Behind(id)]; ok {
 			if v.stage.Wet == nil {
 				v.stage.Wet = map[string]string{}
 			}

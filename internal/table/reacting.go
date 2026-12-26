@@ -191,10 +191,10 @@ func (t *Table) braces(ctx context.Context, b game.Blow, one bracer) error {
 func (t *Table) looming(b game.Blow, to string) string {
 	by, at := b.Text, "you"
 	if b.Actor != game.GM {
-		by = t.namesTo(to, []string{b.Actor})[0]
+		by = t.calling(to)(b.Actor)
 	}
 	if b.Who[0] != to {
-		at = t.name(b.Who[0])
+		at = t.calling(to)(b.Who[0])
 	}
 	return "About to hit " + at + ": " + by + "."
 }

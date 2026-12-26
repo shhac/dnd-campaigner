@@ -18,6 +18,9 @@ func (t *Table) party(names []string) ([]string, error) {
 	var ids []string
 	for _, name := range names {
 		c, ok := t.Campaign.Resolve(name)
+		if _, id, posing := t.posing(name, func(string) bool { return !ok }); posing {
+			c, ok = t.Campaign.Character(id)
+		}
 		if !ok || !slices.Contains(present, c.ID) {
 			return nil, seat.Refuse("%s isn't one party member in the game. Use a full name from: %s", name, strings.Join(t.fullNames(present), ", "))
 		}
@@ -52,7 +55,11 @@ func (t *Table) find(name string) (string, bool) {
 		c, ok := t.Campaign.Resolve(name)
 		return c.ID, ok
 	}
-	return t.inCast(name)
+	if id, ok := t.inCast(name); ok {
+		return id, true
+	}
+	_, id, ok := t.posing(name, func(string) bool { return true })
+	return id, ok
 }
 
 // people turns names into anyone in play.
@@ -136,6 +143,16 @@ func (t *Table) unknown(id, text string, witnesses []string) error {
 	return seat.Refuse("Not everyone here knows your name. Call yourself %q, or tell them your name aloud with say.", t.state().Cast[id].Called)
 }
 
+// modestly is what somebody outside the party does, in words that don't tell anybody
+// who sees it a name they haven't learnt.
+func (t *Table) modestly(id, text string, witnesses []string) string {
+	if !t.lost(id, text, witnesses) {
+		return text
+	}
+	role := t.state().Cast[id]
+	return game.Renamed(text, append(strings.Fields(role.Name), role.Name), role.Called)
+}
+
 // lost is whether these words have the name of somebody outside the party in them,
 // and one of these people doesn't know whose it is.
 func (t *Table) lost(id, text string, witnesses []string) bool {
@@ -180,6 +197,9 @@ func (t *Table) name(id string) string {
 	}
 	if game.Outside(id) {
 		return t.called(id)
+	}
+	if as, ok := game.InGuise(id); ok {
+		return as
 	}
 	return "The Game Master"
 }

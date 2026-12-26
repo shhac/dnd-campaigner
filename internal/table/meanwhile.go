@@ -30,6 +30,7 @@ func (t *Table) write(e game.Event) (game.Event, error) {
 	if err := t.release(func(h game.Event) bool { return overdue(e, h) }); err != nil {
 		return e, err
 	}
+	e.Guises = t.passingFor(e)
 	return t.Log.Record(e)
 }
 

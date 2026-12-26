@@ -273,7 +273,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("act", m{"text": say(me+"-hidden", "G"+me), "hidden": true, "mood": "hurt"})
 			use("journal", m{"text": say(me+"-record", "G"+me), "people": []m{{"who": map[string]string{"C": "Lasinne", "M": "Verdakho"}[me], "note": say(me+"-regard", "G"+me)}}})
 			use("think_back", m{"of": "What has happened?"})
-			use("act", m{"text": who + " waves. " + say(me+"-named", "")})
+			use("act", m{"text": who + " waves. " + say(me+"-named", company)})
 			return nil
 		}
 		if who != game.GM {

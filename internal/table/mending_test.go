@@ -114,7 +114,7 @@ func TestHealingThatCannotBeDone(t *testing.T) {
 		answers = append(answers, use("act", treat("Second Wind", "Drakkenne")), use("act", treat("Cure Wounds", "Nobody")), use("act", m{"text": "Lasinne opens the kit.", "using": uses("Healer's kit")}),
 			use("act", treat("Healer's kit", "Verdakho")))
 	}))
-	for i, want := range []string{"helps only you", "isn't one person in play", "in healing instead", "no hit points to get back"} {
+	for i, want := range []string{"helps only you", "nobody called Nobody", "in healing instead", "no hit points to get back"} {
 		if !strings.Contains(answers[i], want) {
 			t.Errorf("answer %d was %q, want %q", i+1, answers[i], want)
 		}

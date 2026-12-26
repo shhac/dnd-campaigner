@@ -48,7 +48,7 @@ func (v *view) called(e game.Event) string {
 		viewers = v.state.Present()
 	}
 	for _, who := range viewers {
-		if e.Name != "" && e.Witnessed(who) {
+		if e.Name != "" && e.Kind == game.Speech && e.Witnessed(who) {
 			return e.Name
 		}
 		if name := e.Told[who]; name != "" {
@@ -63,6 +63,9 @@ func (v *view) meetStage() {
 		if c, ok := v.campaign.Character(id); ok {
 			v.learn(known{id: id, name: c.Name, face: id, party: true})
 		}
+		if as, ok := game.InGuise(id); ok {
+			v.learn(known{id: id, name: as, face: id})
+		}
 	}
 }
 
@@ -72,6 +75,9 @@ func (v *view) wears(k known) (look, clad string) {
 	together := v.placeOf(k.id) == v.placeOf(v.As) && slices.Contains(v.stage.People, k.id)
 	if !v.Everyone() && k.id != v.As && !together {
 		return k.look, k.clad
+	}
+	if _, posing := game.InGuise(k.id); posing {
+		return k.look, v.state.Clad[v.state.Behind(k.id)]
 	}
 	if _, here := v.state.Cast[k.id]; !here && !k.party {
 		return k.look, k.clad
@@ -158,6 +164,7 @@ func (v *view) person(k known) Person {
 	if !ok {
 		return p
 	}
+	p.Guise = v.learnt.Guises[k.id].As
 	p.Looks = body(v.campaign.Appearance(k.id).Text)
 	if v.Counts(k.id) {
 		p.Numbers = numbers(c, v.state, v.Secrets())
@@ -207,7 +214,8 @@ func (v *view) unseen(id string) bool {
 	if v.campaign.InParty(id) {
 		return v.arriving[id]
 	}
-	return !v.seen[id]
+	_, posing := game.InGuise(id) // who came in like anybody else
+	return !posing && !v.seen[id]
 }
 
 // around is who in the party this viewer could choose to be. Somebody looking

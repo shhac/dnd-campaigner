@@ -98,7 +98,7 @@ When your turn comes, a panel opens once you've read what led up to it:
 - **Torn**: roll for one of your character's own conflicts, when you'd rather they decided for themselves.
 - **Recall**, under **More**: ask yourself about anything your character has seen or heard, however long ago, and you're told how often it happened and when. Once a turn.
 - **Secret**, under **More**: note something you've come to know or done, with why you're keeping it. Only you and the Game Master know, and it stays in your story so far.
-- **Wear**: put on other clothes, whether your character has them or gets hold of them somehow.
+- **Wear**: put on other clothes, whether your character has them or gets hold of them somehow. Say who they'd pass for if it's a disguise, and that's who they are to anybody who doesn't see them change: another person, whom nobody connects with your character. **Say who you are**, with something you say, ends that for whoever hears, and the Game Master can have somebody see through it.
 
 Some things run out: spell slots, powers that need a rest, a healer's kit. When you **Do** or **Try** something, **Use up…** says what it takes and how many you have left, and you can't use what's gone. If you can heal people, **Heal with** asks who it's for, and the table gives them their hit points. Your sheet lists it all under **What's left**. When the party stops to rest, the table gives back whatever that much rest restores, and spends hit dice to mend anyone who's hurt. The numbers are for you, the Game Master and anyone watching with secrets shown.
 

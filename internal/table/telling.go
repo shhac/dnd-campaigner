@@ -11,6 +11,7 @@ import (
 
 // tell puts one event into words for someone who witnessed it.
 func (t *Table) tell(to string, e game.Event) string {
+	e = e.For(to)
 	who := t.name(e.Actor)
 	if e.Voice != "" {
 		who = e.Called(to)
@@ -100,6 +101,8 @@ func (t *Table) tell(to string, e game.Event) string {
 		return t.tellHeldOut(to, who, e)
 	case game.Ready:
 		return tellReady(to, who, e)
+	case game.Recognised:
+		return t.tellRecognised(to, e)
 	case game.Dress:
 		return t.changed(to, e)
 	case game.Hurt:

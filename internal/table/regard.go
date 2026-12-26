@@ -87,7 +87,7 @@ func (t *Table) regards(id string, all []regardArgs) ([]game.Event, error) {
 	var notes []game.Event
 	met := t.known(id)
 	for _, a := range all {
-		about, ok := t.whoever(a.Who)
+		about, ok := t.whoever(id, a.Who)
 		if !ok || about == id || !t.hasMet(id, about, met) {
 			return nil, seat.Refuse("You haven't met %q. Name people as you know them.", a.Who)
 		}
@@ -144,6 +144,7 @@ func (t *Table) occasion(id string) []string {
 	var gone []string
 	all := false
 	for _, e := range t.Log.Events() {
+		e = e.For(id)
 		switch {
 		case e.Kind == game.Noted && e.Actor == id:
 			since = max(since, e.Seq)

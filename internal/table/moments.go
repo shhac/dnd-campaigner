@@ -133,7 +133,7 @@ func (t *Table) plainlyThere(id string, s scene) bool {
 		return false
 	}
 	return !slices.ContainsFunc(s.seenBy, func(viewer string) bool {
-		return viewer != id && len(noticedBy(viewer, []string{id}, s.before)) == 0
+		return viewer != id && (s.then.Beheld(viewer, id) != id || len(noticedBy(viewer, []string{id}, s.before)) == 0)
 	})
 }
 

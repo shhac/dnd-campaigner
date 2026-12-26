@@ -125,17 +125,20 @@ func recent(story []string) string {
 	return "(Earlier events are left out. Your own record is what you have of them.)\n\n" + text
 }
 
-// met is every party member someone has shared a place with, except themselves.
+// met is every party member someone has knowingly shared a place with, except
+// themselves.
 func met(events []game.Event, id string) []string {
 	var known []string
 	s := game.Begin()
 	for _, e := range events {
 		s.Apply(e)
-		if e.Kind != game.Arrival && e.Kind != game.Move && e.Kind != game.Enter {
+		switch e.Kind {
+		case game.Arrival, game.Move, game.Enter, game.Dress, game.Recognised, game.Speech:
+		default:
 			continue
 		}
 		for _, other := range s.Beside(id) {
-			if _, member := s.Places[other]; member && other != id && !slices.Contains(known, other) {
+			if _, member := s.Places[other]; member && other != id && s.Beheld(id, other) == other && !slices.Contains(known, other) {
 				known = append(known, other)
 			}
 		}

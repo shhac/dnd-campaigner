@@ -146,10 +146,14 @@ func (t *Table) weathered(id string, s game.State) string {
 	if s.Has(id, game.Blinded) {
 		return told
 	}
-	wet := s.Drenched(t.company(id))
+	var there []string
+	for _, other := range t.company(id) {
+		there = append(there, s.Behind(other))
+	}
+	wet := s.Drenched(there)
 	for _, how := range []string{game.Wetted, game.Snowy} { // nobody would remark on damp
 		if len(wet[how]) > 0 {
-			told += " " + seems[how] + strings.Join(t.namesTo(id, wet[how]), ", ") + "."
+			told += " " + seems[how] + strings.Join(t.namesTo(id, s.BeheldAll(id, wet[how])), ", ") + "."
 		}
 	}
 	return told

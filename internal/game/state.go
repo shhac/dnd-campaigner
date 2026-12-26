@@ -26,6 +26,10 @@ type State struct {
 	// Fitted the outfit that has been drawn since from such words, by Fitting.
 	Clad   map[string]string
 	Fitted map[string]string
+	// Guises are who in the party passes for somebody else, and known who has ever
+	// seen through each of those.
+	Guises map[string]Guise
+	known  map[string][]string
 	// Settings are the places whose look the GM has chosen, and Light is day or
 	// night, which falls on every place at once.
 	Settings map[string]Look
@@ -117,7 +121,7 @@ type Role struct {
 
 // Begin is a game in which nothing has happened.
 func Begin() State {
-	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Clad: map[string]string{}, Fitted: map[string]string{}, Settings: map[string]Look{}, Sights: map[string]Sight{}, About: map[string]About{}, Aims: map[string]Aim{},
+	return State{Guises: map[string]Guise{}, known: map[string][]string{}, Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Clad: map[string]string{}, Fitted: map[string]string{}, Settings: map[string]Look{}, Sights: map[string]Sight{}, About: map[string]About{}, Aims: map[string]Aim{},
 		Secrets: map[string][]Secret{}, Told: map[string]map[string][]string{}, Keepings: map[string]Keeping{},
 		Bodies: map[string]Body{}, Tended: map[string][]string{}, Counts: map[string]map[string]Count{},
 		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Wondering: map[string][]Question{}, Slept: map[string]int{}, Needs: map[string]Need{}, Grown: map[string][]Growth{}, Lessons: map[string][]string{}, Regards: map[string]map[string][]Regard{}, Foes: map[string]Foe{}, Marks: map[string]string{}, Wet: map[string]Wet{}, Wishes: map[string]Event{}, Bound: map[string]string{}, Ready: map[string]Event{}, HeldOut: map[string]Event{}}
@@ -136,6 +140,7 @@ func Replay(events []Event) State {
 func (s *State) Apply(e Event) {
 	defer s.weather(e)
 	s.tell(e)
+	s.guised(e)
 	switch e.Kind {
 	case Session:
 		s.Open = !e.Closed
@@ -299,6 +304,7 @@ func (s *State) prologue(e Event) {
 		clear(s.Ready)
 		clear(s.HeldOut)
 		clear(s.Cast)
+		clear(s.Guises)
 		clear(s.Bodies) // everyone has had time to mend
 		clear(s.Tended)
 		return

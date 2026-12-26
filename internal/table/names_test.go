@@ -74,9 +74,7 @@ func TestANameIsKnownOnlyToThoseToldIt(t *testing.T) {
 			}
 			use("say", m{"text": "I'm " + name + ".", "to": []string{"Verdakho"}, "known_as": name})
 		case who == name:
-			if refused := use("act", m{"text": name + " shrugs."}); !strings.Contains(refused, "Not everyone") {
-				t.Errorf("Ossara was told the name by what they did: %s", refused)
-			}
+			use("act", m{"text": name + " shrugs."})
 			use("act", m{"text": "The innkeeper pours for them both."})
 			use("say", m{"text": "Drink up."})
 		case who == game.GM:
@@ -103,7 +101,7 @@ func TestANameIsKnownOnlyToThoseToldIt(t *testing.T) {
 	if given := story("Verdakho"); !strings.Contains(given, name+": “Drink up.”") {
 		t.Errorf("Verdakho was told the name, but then not who spoke:\n%s", given)
 	}
-	if given := story("Ossara"); strings.Contains(given, name) || !strings.Contains(given, "the innkeeper: “Drink up.”") {
+	if given := story("Ossara"); strings.Contains(given, name) || !strings.Contains(given, "the innkeeper: “Drink up.”") || !strings.Contains(given, "The innkeeper shrugs.") {
 		t.Errorf("Ossara was given:\n%s", given)
 	}
 	if !strings.Contains(fake.given[game.GM].String(), `"Zebulka" to Verdakho`) {

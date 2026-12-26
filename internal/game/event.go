@@ -121,6 +121,7 @@ const (
 	Wish       Kind = "wish"       // what somebody wants that only the GM can give them, for them, the GM and whoever they asked along
 	Ready      Kind = "ready"      // what the actor means to do as soon as something happens, for them and the GM, or that it has or that they've had their turn
 	Fitted     Kind = "fitted"     // a picture of somebody in clothes of their own choosing is finished
+	Recognised Kind = "recognised" // some people have seen who the owner really is, under whatever they pass for
 	Tick       Kind = "tick"       // one of the actor's turns has gone, for conditions that are counted
 )
 
@@ -185,15 +186,20 @@ type Event struct {
 	Secret    *Secret      `json:"secret,omitempty"`
 	Reveals   []string     `json:"reveals,omitempty"` // which of the owner's secrets this gives away or, for a private roll, that they couldn't tell. Only they and the GM may know it does
 	Tells     string       `json:"tells,omitempty"`   // what somebody brought into play has come to say, so that they needn't think twice about it
-	Owner     string       `json:"owner,omitempty"`   // whose secret was found out, if not the actor's
-	Deadline  *Deadline    `json:"deadline,omitempty"`
-	Exchange  *Exchange    `json:"exchange,omitempty"`
-	Counts    []Count      `json:"counts,omitempty"` // for a tally
-	Long      bool         `json:"long,omitempty"`   // for a rest: it was a night's sleep
-	Mood      string       `json:"mood,omitempty"`   // how the actor looks as they do it, to whoever sees them
-	Look      string       `json:"look,omitempty"`   // for a setting: which picture shows the place. For an entrance or a face: which extra they look like, or Unlike. For a change of clothes: the outfit
-	Clad      string       `json:"clad,omitempty"`   // for a change of clothes that nobody had drawn, or once somebody has: what they are, in words
-	Light     string       `json:"light,omitempty"`  // for a setting or a prologue: day, night or another light it has been drawn in
+	Owner     string       `json:"owner,omitempty"`   // whose secret was found out, if not the actor's, or who was recognised
+	// Guise is for a change of clothes: who they pass for in them. Guises is everybody
+	// who was passing for somebody else at the time, for telling this to whoever didn't
+	// know: see For.
+	Guise    *Guise           `json:"guise,omitempty"`
+	Guises   map[string]Guise `json:"guises,omitempty"`
+	Deadline *Deadline        `json:"deadline,omitempty"`
+	Exchange *Exchange        `json:"exchange,omitempty"`
+	Counts   []Count          `json:"counts,omitempty"` // for a tally
+	Long     bool             `json:"long,omitempty"`   // for a rest: it was a night's sleep
+	Mood     string           `json:"mood,omitempty"`   // how the actor looks as they do it, to whoever sees them
+	Look     string           `json:"look,omitempty"`   // for a setting: which picture shows the place. For an entrance or a face: which extra they look like, or Unlike. For a change of clothes: the outfit
+	Clad     string           `json:"clad,omitempty"`   // for a change of clothes that nobody had drawn, or once somebody has: what they are, in words
+	Light    string           `json:"light,omitempty"`  // for a setting or a prologue: day, night or another light it has been drawn in
 }
 
 // Change is a choice and what came of it, in words, and which events they were.
@@ -263,12 +269,12 @@ func (e Event) RolledFor() string {
 	return strings.TrimSuffix(e.Text, RollText("", *e.Roll))
 }
 
-// Witnessed is every event one person knows of, in order.
+// Witnessed is every event one person knows of, in order, as they perceived it.
 func Witnessed(events []Event, by string) []Event {
 	var known []Event
 	for _, e := range events {
 		if e.Witnessed(by) {
-			known = append(known, e)
+			known = append(known, e.For(by))
 		}
 	}
 	return known

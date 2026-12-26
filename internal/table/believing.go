@@ -17,17 +17,19 @@ func (t *Table) company(id string) []string {
 	s := game.Begin()
 	var with, unaware []string
 	for _, e := range t.Log.Events() {
-		s.Apply(e)
-		if !e.Witnessed(id) {
+		if with = s.Follow(id, e, with); !e.Witnessed(id) {
 			continue
 		}
+		who := e.Actor
+		e = e.For(id)
+		e.Actor = s.Beheld(id, who) // by the end of it, when they may have said who they are
 		if e.Kind == game.Enter && slices.Contains(e.Who, id) {
 			unaware = e.Unnoticed
 		}
-		unaware = except(unaware, []string{e.Actor})
+		unaware = except(unaware, []string{who})
 		mine := slices.Contains(e.Who, id) && (e.Kind == game.Move || e.Kind == game.Arrival || e.Kind == game.Enter || e.Kind == game.Prologue)
 		if mine || e.Kind == game.Session || e.Kind == game.Narration {
-			with = s.Beside(id)
+			with = s.BeheldAll(id, s.Beside(id))
 			continue
 		}
 		if e.Kind == game.Passing {
@@ -40,13 +42,13 @@ func (t *Table) company(id string) []string {
 			continue
 		}
 		here, _ := s.Where(id)
-		if at, ok := s.Where(e.Actor); ok && at == here {
+		if at, ok := s.Where(who); ok && at == here {
 			with = append(except(with, []string{e.Actor}), e.Actor)
 		} else if e.Walked() {
 			with = except(with, []string{e.Actor})
 		}
 	}
-	return t.noticed(id, except(with, unaware))
+	return t.noticed(id, except(with, s.BeheldAll(id, unaware)))
 }
 
 // noticed leaves out anyone somebody doesn't know to be there, so that being
@@ -85,7 +87,7 @@ func (t *Table) meant(e game.Event, company []string) []string {
 	}
 	var ids []string
 	for _, name := range e.To {
-		if other, ok := t.find(name); ok {
+		if other, ok := t.meaning(e.Actor, name); ok {
 			ids = append(ids, other)
 		}
 	}
@@ -99,12 +101,12 @@ func (t *Table) confided(id string) game.State {
 	acting := map[string]bool{} // those outside the party whom they've seen do something
 	var company []string
 	for _, e := range t.Log.Events() {
-		s.Apply(e)
-		if !e.Witnessed(id) {
+		if company = s.Follow(id, e, company); !e.Witnessed(id) {
 			continue
 		}
+		e = e.For(id)
 		if e.Kind == game.Narration || e.Kind == game.Session || (slices.Contains(e.Who, id) && (e.Kind == game.Move || e.Kind == game.Arrival)) {
-			company = slices.DeleteFunc(slices.Clone(s.Beside(id)), game.Outside)
+			company = slices.DeleteFunc(s.BeheldAll(id, s.Beside(id)), game.Outside)
 		}
 		if e.Kind == game.Passing {
 			if company = except(company, e.Who); !e.Closed {

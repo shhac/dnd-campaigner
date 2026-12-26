@@ -97,6 +97,9 @@ func (t *Table) nextUp(now *turn, a handOverArgs) ([]string, error) {
 	if err := t.tooSoon(now, ids...); err != nil {
 		return nil, err
 	}
+	if err := t.unmasking(now, t.asked(a)); err != nil {
+		return nil, err
+	}
 	if err := t.putOff(now); err != nil {
 		return nil, err
 	}
@@ -129,7 +132,7 @@ func (t *Table) overtaken(id string) string {
 	}
 	var moved []string
 	for _, e := range t.Log.Events()[asked.after:] {
-		if e.Witnessed(id) && e.Walked() && e.Actor != id {
+		if e = e.For(id); e.Witnessed(id) && e.Walked() && e.Actor != id {
 			moved = append(except(moved, []string{e.Actor}), e.Actor)
 		}
 	}

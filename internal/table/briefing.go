@@ -92,6 +92,7 @@ func (t *Table) standing(s game.State) []string {
 	if odd := t.oddlyDressed(s.Present()); odd != "" {
 		lines = append(lines, odd)
 	}
+	lines = append(lines, t.guised(s)...)
 	lines = append(lines, t.unsaidLines()...)
 	lines = append(lines, t.seeming()...)
 	if worn := t.wornOut(game.GM); len(worn) > 0 {

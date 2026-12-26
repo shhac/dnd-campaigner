@@ -109,9 +109,9 @@ func (t *Table) promisees(from string, heard, names []string) ([]string, error) 
 	others := slices.DeleteFunc(slices.Clone(heard), func(id string) bool { return id == game.GM || id == from })
 	var to []string
 	for _, name := range names {
-		id, ok := t.find(name)
-		if !ok || !slices.Contains(others, id) {
-			return nil, seat.Refuse("%s can't have heard it. Those who did: %s", name, strings.Join(t.namesTo(from, others), ", "))
+		id, ok := t.reach(from, name, others)
+		if !ok {
+			return nil, seat.Refuse("%s can't have heard it. Those who did: %s", name, strings.Join(t.namesTo(from, t.state().BeheldAll(from, others)), ", "))
 		}
 		if !slices.Contains(to, id) {
 			to = append(to, id)
@@ -125,7 +125,7 @@ func (t *Table) promisees(from string, heard, names []string) ([]string, error) 
 	case len(others) == 0:
 		return nil, seat.Refuse("Nobody else would hear that promise.")
 	}
-	return nil, seat.Refuse("Say who you're promising, in promised_to: %s", strings.Join(t.namesTo(from, others), ", "))
+	return nil, seat.Refuse("Say who you're promising, in promised_to: %s", strings.Join(t.namesTo(from, t.state().BeheldAll(from, others)), ", "))
 }
 
 func (t *Table) vow(said game.Event, words string, to []string) error {
@@ -266,7 +266,7 @@ func (t *Table) wonders(id string, all []wonderArgs) []game.Question {
 	var kept []game.Question
 	met := t.known(id)
 	for _, w := range all[:min(maxWonders, len(all))] {
-		about, ok := t.whoever(w.About)
+		about, ok := t.whoever(id, w.About)
 		if what := strings.TrimSpace(w.What); ok && about != id && what != "" && len([]rune(what)) <= maxWonder && t.hasMet(id, about, met) {
 			kept = append(kept, game.Question{About: about, What: what})
 		}
@@ -274,9 +274,9 @@ func (t *Table) wonders(id string, all []wonderArgs) []game.Question {
 	return kept
 }
 
-// whoever finds somebody by name, in play or not.
-func (t *Table) whoever(name string) (string, bool) {
-	if id, ok := t.find(name); ok {
+// whoever is whom somebody means by a name, in play or not.
+func (t *Table) whoever(by, name string) (string, bool) {
+	if id, ok := t.meaning(by, name); ok {
 		return id, true
 	}
 	events, asked := t.Log.Events(), map[string]bool{}
@@ -296,5 +296,5 @@ func (t *Table) whoever(name string) (string, bool) {
 // hasMet is whether somebody has ever seen another do anything, or been told who
 // they are.
 func (t *Table) hasMet(id, other string, known game.State) bool {
-	return known.About[other].Known != "" || slices.Contains(t.company(id), other) || slices.ContainsFunc(t.Log.Events(), func(e game.Event) bool { return e.Actor == other && e.Witnessed(id) })
+	return known.About[other].Known != "" || slices.Contains(t.company(id), other) || slices.Contains(t.acquaintance(id), other)
 }

@@ -117,7 +117,7 @@ func (t *Table) keep(id string, a keepArgs) (string, error) {
 	}
 	var told []string
 	for _, name := range a.Told {
-		other, ok := t.find(name)
+		other, ok := t.meaning(id, name)
 		if !ok {
 			return "", seat.Refuse("%s isn't somebody you've met here. Name people as you know them.", name)
 		}
@@ -304,7 +304,7 @@ func (t *Table) nearlyTells(now *turn, id string, a telling, heard []string) ([]
 // strangersTo is who would hear a secret for the first time, as far as its owner
 // can tell.
 func (t *Table) strangersTo(owner, secret, knew string, heard []string, told game.State) []string {
-	return slices.DeleteFunc(t.noticed(owner, heard), func(who string) bool {
+	return slices.DeleteFunc(t.noticed(owner, t.state().BeheldAll(owner, heard)), func(who string) bool {
 		return slices.Contains(told.Out(owner, secret), who) || campaign.Named(knew, t.namesTo(owner, []string{who})[0])
 	})
 }

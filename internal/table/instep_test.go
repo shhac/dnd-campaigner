@@ -347,7 +347,7 @@ func TestAnOutfitSomebodyWasDrawnInIsUsedBeforeAnotherIsDrawn(t *testing.T) {
 	}
 	wear := func(clad, want string) {
 		t.Helper()
-		if err := table.change("verdakho", []string{"verdakho"}, wearArgs{Into: clad}); err != nil {
+		if err := table.change(&turn{}, "verdakho", []string{"verdakho"}, wearArgs{Into: clad}); err != nil {
 			t.Fatal(err)
 		}
 		table.work.Wait()
