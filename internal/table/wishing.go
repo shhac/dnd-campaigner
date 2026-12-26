@@ -32,7 +32,7 @@ func (t *Table) waitTool(id string) seat.Tool {
 		seat.Object(
 			seat.OneOf("for", "\"rest\" is an hour or so off your feet, \"sleep\" is a whole night, and \"wait\" is anything else that takes time.", game.Pauses...),
 			seat.Text("how", "What you do, as a full sentence that names your character, third person, present tense."),
-			seat.Maybe(seat.Text("until", "Until when, or for how long, or what you're waiting for, in a few words.")), moodField()),
+			seat.Maybe(seat.Brief("until", maxPlace, "Until when, or for how long, or what you're waiting for, in a few words.")), moodField()),
 		during(t, id, playing, func(now *turn, a waitArgs) (string, error) { return t.bide(now, id, a) }))
 }
 
@@ -49,7 +49,7 @@ func (t *Table) bide(now *turn, id string, a waitArgs) (string, error) {
 			return "", err
 		}
 	}
-	if len([]rune(a.Until)) > maxPlace {
+	if tooLong(a.Until, maxPlace) {
 		return "", seat.Refuse("Say until when in a few words.")
 	}
 	how := game.Event{Kind: game.Action, Actor: id, Text: a.How, Mood: a.Mood, SeenBy: t.sees(id, false)}

@@ -18,7 +18,7 @@ import (
 const maxGuise = 40
 
 func guiseField() seat.Field {
-	return seat.Maybe(seat.Text("seen_as", "Only for a disguise: what people who don't know who it is would call them now, by what they can see, such as \"the flower seller\". Whoever sees the change knows, and nobody else does until they're told or work it out. Say it again with each change that keeps the disguise up."))
+	return seat.Maybe(seat.Brief("seen_as", maxGuise, "Only for a disguise: what people who don't know who it is would call them now, by what they can see, such as \"the flower seller\". Whoever sees the change knows, and nobody else does until they're told or work it out. Say it again with each change that keeps the disguise up."))
 }
 
 // guise is who somebody passes for in what they're putting on, if it's a disguise.
@@ -34,7 +34,7 @@ func (t *Table) guise(now *turn, ids []string, as string) (*game.Guise, error) {
 	if len(ids) != 1 || !t.Campaign.InParty(ids[0]) {
 		return nil, seat.Refuse("seen_as is for one of the party at a time.")
 	}
-	if len([]rune(as)) > maxGuise {
+	if tooLong(as, maxGuise) {
 		return nil, seat.Refuse("Say who they'd be taken for in a few words, up to %d letters.", maxGuise)
 	}
 	if other, taken := t.find(as); taken && other != ids[0] {

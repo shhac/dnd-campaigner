@@ -106,7 +106,7 @@ func (t *Table) sorted(s game.State, place, sort string) error {
 	if sort == "" && s.Sights[place].Sort == "" {
 		return seat.Refuse("Say what sort of place it is, in sort. No picture shows it, so it's about to be drawn.")
 	}
-	if len([]rune(sort)) > maxSort {
+	if tooLong(sort, maxSort) {
 		return seat.Refuse("Keep sort to a few words, such as: a cramped cobbler's shop.")
 	}
 	for _, id := range s.InPlay() {

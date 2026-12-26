@@ -25,9 +25,9 @@ func (t *Table) tell(to string, e game.Event) string {
 	case game.Speech:
 		return fmt.Sprintf("%s%s: “%s”", t.speaker(to, who, e), looking(e), e.Text) + privately(to, e) + introduced(to, e) + givingAway(to, e)
 	case game.Action:
-		return t.deed(e, who) + looking(e) + hidden(to, e) + givingAway(to, e)
+		return t.deed(e, who) + looking(e) + hidden(to, e) + givingAway(to, e) + costless(to, e)
 	case game.Attempt:
-		return t.deed(e, who) + triedWith(to, e) + looking(e) + hidden(to, e) + " [This might fail. How it goes isn't settled yet.]" + t.reaching(to, e)
+		return t.deed(e, who) + costless(to, e) + triedWith(to, e) + looking(e) + hidden(to, e) + " [This might fail. How it goes isn't settled yet.]" + t.reaching(to, e)
 	case game.Roll:
 		return fmt.Sprintf("[Roll] %s, %s", who, e.Text) + helped(e) + cameOf(e)
 	case game.Wounded:
@@ -246,4 +246,12 @@ func be(who string) string {
 		return "You are"
 	}
 	return who + " is"
+}
+
+// costless tells the GM of healing that did nothing, so that it isn't paid for.
+func costless(to string, e game.Event) string {
+	if to != game.GM || e.Spared == "" {
+		return ""
+	}
+	return " [" + e.Spared + "]"
 }

@@ -236,7 +236,7 @@ func (t *Table) feasting(id string) (n int, tooMany bool) {
 // changeOfSubject stops an AI, once in a turn, from putting food in yet another
 // line. Something that turns on it goes through the second time.
 func (t *Table) changeOfSubject(now *turn, id, text string) error {
-	if t.played.seated[id] || !food.MatchString(text) {
+	if t.played.seated[id] || !food.MatchString(text) || t.craves(id) {
 		return nil
 	}
 	n, tooMany := t.feasting(id)
@@ -246,8 +246,18 @@ func (t *Table) changeOfSubject(now *turn, id, text string) error {
 	return seat.Refuse("Food and drink were in %d of the last %d things said and done here, and there's nothing new left in them. Leave them out: use something else that's there, or nothing. If this really turns on it, send it again just as it was.", n, feastWindow)
 }
 
+// craves is whether somebody is hungry or thirsty, and has reason to talk of food.
+func (t *Table) craves(id string) bool {
+	return slices.ContainsFunc(t.state().Bodies[id].Conditions, func(h game.Held) bool {
+		return slices.Contains([]string{game.Hungry, game.Famished, game.Thirsty, game.Parched}, h.Name)
+	})
+}
+
 // plainFare tells somebody so before they start.
 func (t *Table) plainFare(id string) string {
+	if t.craves(id) {
+		return ""
+	}
 	if n, tooMany := t.feasting(id); tooMany {
 		return fmt.Sprintf("Food and drink were in %d of the last %d things said and done here. Leave them alone now, unless something turns on them.\n\n", n, feastWindow)
 	}

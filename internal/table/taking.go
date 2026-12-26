@@ -28,7 +28,7 @@ type takeArgs struct {
 func (t *Table) takeTool(id string) seat.Tool {
 	return seat.NewTool("take", "Take something: whatever is lying about, what somebody is holding out to you, or a thing they aren't offering. That last might fail, so the Game Master settles how it goes, and you end your turn there."+sayAlong,
 		seat.Object(
-			seat.Text("what", "One thing, such as \"the brass key\"."),
+			seat.Brief("what", maxThing, "One thing, such as \"the brass key\"."),
 			seat.Maybe(seat.Text("from", "Who has it. Leave out if nobody does.")),
 			seat.Maybe(seat.Text("offered", "If they've plainly offered it to you, a few of the exact words they said, or that you were told, in which they did. Then it's yours. Leave out if they haven't.")),
 			seat.Text("how", "What you do to get it, as a full sentence that names you, third person, present tense. Never how it turns out."), hiddenFlag(), moodField()),
@@ -46,7 +46,7 @@ func (t *Table) takes(now *turn, id string, a takeArgs) (string, error) {
 		return "", seat.Refuse("Use say for the words, and take for what goes with them.")
 	}
 	name := game.Bare(a.What)
-	if name == "" || len([]rune(name)) > maxThing {
+	if name == "" || tooLong(name, maxThing) {
 		return "", seat.Refuse("Say what it is in a few words.")
 	}
 	if now.did == maxDid {

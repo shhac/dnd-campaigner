@@ -43,6 +43,9 @@ func (t *Table) asThingsStand(id string) string {
 	if secrets, _ := t.keeping(id); secrets != "" {
 		parts = append(parts, strings.TrimSpace(secrets))
 	}
+	if promises := t.owes(id); promises != "" {
+		parts = append(parts, strings.TrimSpace(promises))
+	}
 	if len(parts) == 0 {
 		return ""
 	}

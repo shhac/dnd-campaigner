@@ -48,7 +48,7 @@ func (t *Table) AskGM(ctx context.Context, who, question string, upTo int) (stri
 	if err := needs(question); err != nil {
 		return "", err
 	}
-	if len([]rune(question)) > maxAside {
+	if tooLong(question, maxAside) {
 		return "", seat.Refuse("That's long for one question. Ask it in a sentence or two.")
 	}
 	if t.Answer == nil {
@@ -206,7 +206,7 @@ func (t *Table) answerTool() seat.Tool {
 				return "", seat.Refuse("Nobody has asked you anything.")
 			case needs(text) != nil:
 				return "", needs(text)
-			case len([]rune(text)) > maxAside:
+			case tooLong(text, maxAside):
 				return "", seat.Refuse("Keep it to a sentence or two.")
 			}
 			q := t.asides.open[0]

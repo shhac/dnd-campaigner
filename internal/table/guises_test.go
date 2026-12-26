@@ -109,7 +109,7 @@ func TestNobodyReachesADisguisedFriendByTheirRealName(t *testing.T) {
 	if err := table.tellAbsent(table.turn, "drakkenne", sayArgs{Text: "Ossara, are you there?"}); err == nil {
 		t.Error("nothing said that Ossara isn't there")
 	}
-	notes, err := table.regards("drakkenne", []regardArgs{{Who: seller, Note: "Sharp eyes."}, {Who: "Ossara", Note: "Where is she?"}})
+	notes, _, err := table.regards("drakkenne", []regardArgs{{Who: seller, Note: "Sharp eyes."}, {Who: "Ossara", Note: "Where is she?"}})
 	if err != nil || notes[0].Who[0] != "guise/"+seller || notes[1].Who[0] != "ossara" {
 		t.Errorf("the notes went to %+v, %v", notes, err)
 	}

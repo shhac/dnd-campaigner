@@ -135,6 +135,11 @@ func text(kind, about string) map[string]any {
 // Text is a required piece of text.
 func Text(name, about string) Field { return Field{Name: name, Type: text("string", about)} }
 
+// Brief is a required piece of text that says how long it can be.
+func Brief(name string, most int, about string) Field {
+	return Text(name, fmt.Sprintf("%s At most %d letters.", about, most))
+}
+
 // Number is a required whole number.
 func Number(name, about string) Field { return Field{Name: name, Type: text("integer", about)} }
 

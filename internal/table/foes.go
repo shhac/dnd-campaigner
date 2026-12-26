@@ -28,7 +28,7 @@ type foeArgs struct {
 func (t *Table) foeTool() seat.Tool {
 	return seat.NewTool("foe", "Say how much somebody or something can take, once, before the party first attacks it. The table counts its hit points from then on. The party is never told them, only how it looks: hurt, barely standing or down.",
 		seat.Object(
-			seat.Text("who", "Somebody you've brought in, by name, or a few words the party would use for it, such as \"the black dog\". If there are several alike, tell them apart, such as \"the taller guard\"."),
+			seat.Brief("who", maxStrike, "Somebody you've brought in, by name, or a few words the party would use for it, such as \"the black dog\". If there are several alike, tell them apart, such as \"the taller guard\"."),
 			seat.Number("hit_points", "How many it has. Somebody untrained has 4, a guard 11, a hardened fighter 30, and something fearsome 50 or more."),
 			seat.Number("armour", "Its armour class: 10 for somebody in ordinary clothes, 13 in leather, 16 in mail.")),
 		gmTool(t, t.toughen))
@@ -65,7 +65,7 @@ func (t *Table) toughen(_ *turn, a foeArgs) (string, error) {
 	switch {
 	case known:
 		return "", seat.Refuse("The table is already counting for %s, who has %s hit points. Use hurt or heal to change that.", t.foeName(f), f.Points)
-	case len([]rune(a.Who)) > maxStrike:
+	case tooLong(a.Who, maxStrike):
 		return "", seat.Refuse("Name it in a few words.")
 	case a.Points < 1 || a.Points > maxToughness:
 		return "", seat.Refuse("Hit points run from 1 to %d.", maxToughness)

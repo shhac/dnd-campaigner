@@ -42,7 +42,7 @@ func (t *Table) strikeTool() seat.Tool {
 	return seat.NewTool("strike", "Have somebody or something attack a party member. The table rolls it against their armour class and, if it lands, takes the hit points. If anyone can do something about it first, the table asks them. Use it once for each attack, before narrating it, because you don't know how it goes.",
 		seat.Object(
 			seat.Text("who", "The party member who is attacked."),
-			seat.Text("by", "What attacks them: somebody you've brought in, by name, or a few words that those who see it would use, such as \"the dog's teeth\"."),
+			seat.Brief("by", maxStrike, "What attacks them: somebody you've brought in, by name, or a few words that those who see it would use, such as \"the dog's teeth\"."),
 			seat.Number("to_hit", "Its bonus to hit, such as 4. Untrained is 2, a soldier 3 or 4, something fearsome 5 to 7."),
 			seat.Text("damage", "What it does if it lands: dice such as 1d6+2, or a number."),
 			seat.Maybe(seat.OneOf("mode", "Leave out for a normal roll.", string(dice.Normal), string(dice.Advantage), string(dice.Disadvantage))),
@@ -97,7 +97,7 @@ func (t *Table) swing(now *turn, a strikeArgs) (game.Blow, error) {
 	}
 	known = adding(c.ID, known)
 	switch {
-	case len([]rune(a.By)) > maxStrike:
+	case tooLong(a.By, maxStrike):
 		return game.Blow{}, seat.Refuse("Say what attacks them in a few words.")
 	case a.Hit < -5 || a.Hit > 20:
 		return game.Blow{}, seat.Refuse("A bonus to hit runs from -5 to 20.")

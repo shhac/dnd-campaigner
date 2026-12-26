@@ -2,7 +2,6 @@ package table
 
 import (
 	"fmt"
-	"regexp"
 	"slices"
 	"strings"
 
@@ -19,10 +18,6 @@ const (
 	maxDid    = 3
 	maxToward = 60
 )
-
-// aside is a stage direction written into speech. A word or two between
-// asterisks is only emphasis.
-var aside = regexp.MustCompile(`\*[^*]*\S\s+\S+\s+\S[^*]*\*`)
 
 const (
 	plenty     = seat.Refusal("That's plenty for one turn. Let the moment land.")
@@ -126,7 +121,7 @@ func (t *Table) sayTool(id string) seat.Tool {
 	fields := []seat.Field{
 		seat.Text("text", "Only the words spoken, without quotation marks."),
 		seat.Maybe(seat.List("to", "Names, to say it quietly so that only they hear. Leave out to speak normally.")), moodField(),
-		seat.Maybe(seat.Text("talking_to", "Only when these words are for yourself, or for an animal or thing that can't answer: which it is, in a few plain words, such as \"herself\" or \"the old mule\". Use say again for words to anyone or anything else.")),
+		seat.Maybe(seat.Brief("talking_to", maxToward, "Only when these words are for yourself, or for an animal or thing that can't answer: which it is, in a few plain words, such as \"herself\" or \"the old mule\". Use say again for words to anyone or anything else.")),
 		seat.Maybe(seat.Flag("sung", "true if you sing these words.")),
 		seat.Maybe(seat.Flag("shouted", "true if you shout them, so that they're also heard at the places in earshot that you were told of.")),
 	}
@@ -152,6 +147,10 @@ func (t *Table) passTool(id string) seat.Tool {
 		during(t, id, answering, func(*turn, noArgs) (string, error) { return "End your turn here.", nil }))
 }
 
+// tooLong is whether something is well over its limit. Models can't count letters, so
+// one that's nearly right is let through.
+func tooLong(text string, most int) bool { return len([]rune(text)) > most+most/4 }
+
 func needs(text string) error {
 	switch len([]rune(strings.TrimSpace(text))) {
 	case 0:
@@ -166,10 +165,12 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 	if err := now.allowsWords(a.Text); err != nil {
 		return "", err
 	}
-	if aside.MatchString(a.Text) {
+	words, directed := spokenOnly(a.Text)
+	if words == "" {
 		return "", seat.Refuse("Put only the words spoken in text. Use act for the rest, or to if it's said quietly.")
 	}
-	if len([]rune(a.Toward)) > maxToward {
+	a.Text = words
+	if tooLong(a.Toward, maxToward) {
 		return "", seat.Refuse("Say who or what you're talking to in a few words.")
 	}
 	if len(a.To) > 0 && a.Toward != "" {
@@ -214,16 +215,16 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 	now.said++
 	said, err := t.write(t.voiced(game.Event{Kind: game.Speech, Reveals: gone, Actor: id, Name: name, Text: a.Text, To: a.To, Toward: strings.TrimSpace(a.Toward), Sung: a.Sung, Loud: a.Loud, Mood: a.Mood, SeenBy: heard}))
 	if err != nil || len(vow) == 0 {
-		return "Said.", err
+		return "Said." + directed, err
 	}
-	return "Said, and it'll be remembered.", t.vow(said, a.Vow, vow)
+	return "Said, and it'll be remembered." + directed, t.vow(said, a.Vow, vow)
 }
 
 func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 	if err := now.allows(a.Text); err != nil {
 		return "", err
 	}
-	if spoken.MatchString(a.Text) {
+	if spoken.MatchString(a.Text) && !written.MatchString(a.Text) {
 		return "", seat.Refuse("Use say for the words, and act for what goes with them.")
 	}
 	if now.did == maxDid {
@@ -267,6 +268,7 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 
 // does records something done, what it used up and what that did.
 func (t *Table) does(e game.Event, hidden bool, paid price, answer string) (string, error) {
+	e.Spared = t.spared(paid.mends)
 	counted, err := t.counted(e.Actor, paid.counts)
 	if err != nil {
 		return "", err

@@ -214,7 +214,7 @@ func bracing(e game.Event) string {
 func (t *Table) reactTool(id string) seat.Tool {
 	return seat.NewTool("react", "Only when you're told that an attack is about to land: do something about it.",
 		seat.Object(seat.Text("with", "The name of what you do, as you were given it."),
-			seat.Maybe(seat.Text("how", "What that looks like to anybody there, in a sentence that names you. Leave out what it's called."))),
+			seat.Maybe(seat.Brief("how", maxHow, "What that looks like to anybody there, in a sentence that names you. Leave out what it's called."))),
 		during(t, id, answering, func(now *turn, a reactArgs) (string, error) { return t.react(now, id, a) }))
 }
 
@@ -232,7 +232,7 @@ func (t *Table) react(now *turn, id string, a reactArgs) (string, error) {
 	if how == "" {
 		how = c.Name + " " + looks[r.Does]
 	}
-	if len([]rune(how)) > maxHow {
+	if tooLong(how, maxHow) {
 		return "", seat.Refuse("There's only time for a sentence.")
 	}
 	counts := ledger{character: c, state: t.state()}

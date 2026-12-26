@@ -68,13 +68,13 @@ func (t *Table) checkTool(seenBy seat.Field) seat.Tool {
 			seat.Text("skill", campaign.Checks()+"."),
 			seat.Number("dc", "What they need. 10 to 12 routine, 13 to 14 hard, 15 or more very hard."),
 			seat.Text("why", "What is at stake. Only you see this."),
-			seat.Maybe(seat.Text("works", "What anybody there will see come of it if it works, in a few plain words, such as: Vane lets them through. Whichever of the two happens is shown with the dice, so leave out reasons they couldn't know.")),
-			seat.Maybe(seat.Text("fails", "The same if it fails, such as: Vane sends for the captain. Say what they don't get.")),
+			seat.Maybe(seat.Brief("works", maxOutcome, "What anybody there will see come of it if it works, in a few plain words, such as: Vane lets them through. Whichever of the two happens is shown with the dice, so leave out reasons they couldn't know.")),
+			seat.Maybe(seat.Brief("fails", maxOutcome, "The same if it fails, such as: Vane sends for the captain. Say what they don't get.")),
 			seat.Maybe(seat.List("on", "For persuasion, intimidation or deception: whoever it's tried on. They're told how it went, so that they answer to match.")),
 			seat.Maybe(seat.OneOf("mode", "Leave out for a normal roll.", string(dice.Normal), string(dice.Advantage), string(dice.Disadvantage))),
 			seat.Maybe(seat.Number("bonus", "Only for somebody outside the party: theirs, such as 2, or 5 for somebody who does this for a living.")),
 			seat.Maybe(seat.Text("extra", "Dice that count towards it as well, such as 1d8 for a friend's inspiration, or -1d6 for something that hinders them.")),
-			seat.Maybe(seat.Text("extra_from", "With extra: what it comes from, in a few words that anybody who sees the roll may know, such as: Vane's word in their ear.")),
+			seat.Maybe(seat.Brief("extra_from", maxOutcome, "With extra: what it comes from, in a few words that anybody who sees the roll may know, such as: Vane's word in their ear.")),
 			seat.Maybe(seat.Flag("untold", "true if seeing how it went would tell them something they couldn't know, such as that there was anything to find. Otherwise it's shown with the roll.")), seenBy),
 		vetted(t, t.foretold, gmTool(t, t.check)))
 }
@@ -342,7 +342,7 @@ func (t *Table) lent(o odds) (int, string, error) {
 		return 0, "", nil
 	}
 	from := strings.TrimSuffix(strings.TrimSpace(o.ExtraFrom), ".")
-	if from == "" || len([]rune(from)) > maxOutcome {
+	if from == "" || tooLong(from, maxOutcome) {
 		return 0, "", seat.Refuse("Say in extra_from what the extra dice come from, in a few words.")
 	}
 	plain, against := strings.CutPrefix(text, "-")

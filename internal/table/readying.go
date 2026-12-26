@@ -26,8 +26,8 @@ func (t *Table) readyTools(id string) []seat.Tool {
 	}
 	return []seat.Tool{seat.NewTool("ready", "Get ready to do something the moment something else happens. As soon as it does, in front of you, you go before anybody else. Only you and the Game Master know. It lasts until it happens or the scene ends, and there's only one at a time: another takes its place.",
 		seat.Object(
-			seat.Text("if", "What you're waiting for, that you'd see or hear, such as: anybody touches the door."),
-			seat.Text("then", "What you mean to do. You can still change your mind when it comes to it.")),
+			seat.Brief("if", maxReady, "What you're waiting for, that you'd see or hear, such as: anybody touches the door."),
+			seat.Brief("then", maxReady, "What you mean to do. You can still change your mind when it comes to it.")),
 		during(t, id, playing, func(now *turn, a readyArgs) (string, error) { return t.readies(now, id, a) }))}
 }
 
@@ -38,7 +38,7 @@ func (t *Table) readies(now *turn, id string, a readyArgs) (string, error) {
 	if err := needs(a.Then); err != nil {
 		return "", err
 	}
-	if len([]rune(a.If)) > maxReady || len([]rune(a.Then)) > maxReady {
+	if tooLong(a.If, maxReady) || tooLong(a.Then, maxReady) {
 		return "", seat.Refuse("Keep each of them shorter: a sentence, of at most %d letters.", maxReady)
 	}
 	if t.state().Past == game.Telling {

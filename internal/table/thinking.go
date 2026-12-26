@@ -34,7 +34,7 @@ func (t *Table) thinkTools(id string) []seat.Tool {
 		return nil
 	}
 	return []seat.Tool{seat.NewTool("think_back", "Call something to mind from everything you've seen and heard, however long ago, such as how often it has happened. You're told how many times, and when. It takes a moment, so do it only when the answer would change what you say or do. Once a turn.",
-		seat.Object(seat.Text("of", "What you're trying to remember, as a question that names people, such as: How many times has my brother changed the subject when I asked about the money?")),
+		seat.Object(seat.Brief("of", maxQuestion, "What you're trying to remember, as a question that names people, such as: How many times has my brother changed the subject when I asked about the money?")),
 		func(ctx context.Context, a thinkArgs) (string, error) { return t.thinkBack(ctx, id, a) })}
 }
 
@@ -45,7 +45,7 @@ func (t *Table) thinkBack(ctx context.Context, id string, a thinkArgs) (string, 
 		if err := needs(a.Of); err != nil {
 			return "", err
 		}
-		if len([]rune(a.Of)) > maxQuestion {
+		if tooLong(a.Of, maxQuestion) {
 			return "", seat.Refuse("Ask yourself one thing, in a sentence.")
 		}
 		if now.thought {

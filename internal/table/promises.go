@@ -64,14 +64,14 @@ func vowingFields() []seat.Field {
 func wonderingField() seat.Field {
 	return seat.Maybe(seat.Each("wondering", "What you'd still like to know about people you've met, at most five things. It takes the place of what you were wondering before, so say again what you still don't know.",
 		seat.Text("about", "Who it's about, by the name you know them by."),
-		seat.Text("what", "The question, in a few words, such as: Why was the boat already packed?")))
+		seat.Brief("what", maxWonder, "The question, in a few words, such as: Why was the boat already packed?")))
 }
 
 func (t *Table) promiseTool() seat.Tool {
 	return seat.NewTool("promise", "Have the table remember a promise somebody has just made aloud, if it matters and it wasn't noted when they said it. Whoever heard it is reminded, and you see it until you say what came of it.",
 		seat.Object(
 			seat.Text("who", "Who made it."),
-			seat.Text("words", "The part of what they said that's the promise, word for word."),
+			seat.Brief("words", maxVow, "The part of what they said that's the promise, word for word."),
 			seat.List("to", "Whom they promised.")),
 		gmTool(t, t.promise))
 }
@@ -98,7 +98,7 @@ func (t *Table) vowed(id string, a sayArgs) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	if len([]rune(a.Vow)) > maxVow {
+	if tooLong(a.Vow, maxVow) {
 		return nil, seat.Refuse("Put only the promise itself in promising.")
 	}
 	return to, nil
@@ -138,7 +138,7 @@ func (t *Table) promise(_ *turn, a promiseArgs) (string, error) {
 	if !ok {
 		return "", seat.Refuse("%s isn't one person in this game.", a.Who)
 	}
-	if len([]rune(a.Words)) > maxVow {
+	if tooLong(a.Words, maxVow) {
 		return "", seat.Refuse("Give only the promise itself.")
 	}
 	for _, e := range slices.Backward(t.Log.Events()) {
@@ -184,6 +184,23 @@ func (t *Table) promises(s game.State) []string {
 		}
 	}
 	return lines
+}
+
+// vows reminds somebody of that, in full only when it has changed.
+func (t *Table) vows(id string) string {
+	full := t.owes(id)
+	if full == "" || !t.heard.again(id, "promises", full) {
+		return full
+	}
+	return "What you've promised and been promised is as you were last told.\n\n"
+}
+
+// unsettled has the GM see to promises in the last turns of a scene.
+func (t *Table) unsettled(s game.State) []string {
+	if !t.nearlyOver() || len(t.promises(s)) == 0 {
+		return nil
+	}
+	return []string{"Look through those promises before the scene ends, and use promise_over for any that has been kept, broken or let go by now."}
 }
 
 // owes is what somebody has promised and been promised, as far as they know, as
@@ -267,7 +284,7 @@ func (t *Table) wonders(id string, all []wonderArgs) []game.Question {
 	met := t.known(id)
 	for _, w := range all[:min(maxWonders, len(all))] {
 		about, ok := t.whoever(id, w.About)
-		if what := strings.TrimSpace(w.What); ok && about != id && what != "" && len([]rune(what)) <= maxWonder && t.hasMet(id, about, met) {
+		if what := strings.TrimSpace(w.What); ok && about != id && what != "" && !tooLong(what, maxWonder) && t.hasMet(id, about, met) {
 			kept = append(kept, game.Question{About: about, What: what})
 		}
 	}
@@ -293,8 +310,18 @@ func (t *Table) whoever(by, name string) (string, bool) {
 	return "", false
 }
 
+// readOf is whether somebody's own page tells them who another is, as it does of their
+// own family.
+func (t *Table) readOf(id, other string) bool {
+	docs := t.Campaign.ForPlayer(id, t.state().Past)
+	if inner, outside := game.InCast(id); outside {
+		docs = t.Campaign.ForPerson(inner, t.state().Past)
+	}
+	return len(docs) > 0 && campaign.Named(docs[len(docs)-1].Text, t.fullName(other))
+}
+
 // hasMet is whether somebody has ever seen another do anything, or been told who
 // they are.
 func (t *Table) hasMet(id, other string, known game.State) bool {
-	return known.About[other].Known != "" || slices.Contains(t.company(id), other) || slices.Contains(t.acquaintance(id), other)
+	return known.About[other].Known != "" || t.readOf(id, other) || slices.Contains(t.company(id), other) || slices.Contains(t.acquaintance(id), other)
 }

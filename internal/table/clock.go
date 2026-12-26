@@ -46,7 +46,7 @@ func (t *Table) clockTools() []seat.Tool {
 			gmTool(t, t.passTime)),
 		seat.NewTool("deadline", "Have the table remember something that must be done, or that will happen, by a time. Whoever knows of it is reminded, and you're told when it falls due. Strike it when it's been met or no longer matters.",
 			seat.Object(
-				seat.Text("what", "What it is, in a few words, as those who know of it would say it. Use the same words to change or strike it."),
+				seat.Brief("what", maxNotes, "What it is, in a few words, as those who know of it would say it. Use the same words to change or strike it."),
 				seat.Maybe(seat.Text("hour", "When, such as \"18:30\". Leave out to strike it, or to tell more people.")),
 				seat.Maybe(seat.Number("day", "The number of the day, if it isn't the next time it's that hour.")),
 				seat.Maybe(seat.Flag("over", "true to strike it.")),
@@ -181,7 +181,7 @@ func (t *Table) deadline(_ *turn, a deadlineArgs) (string, error) {
 		return "", movesByItself
 	}
 	d := game.Deadline{What: strings.TrimSuffix(strings.Join(strings.Fields(a.What), " "), ".")}
-	if d.What == "" || len([]rune(d.What)) > maxNotes {
+	if d.What == "" || tooLong(d.What, maxNotes) {
 		return "", seat.Refuse("Say what it is in a few words.")
 	}
 	old, have := s.Coming(d.What)

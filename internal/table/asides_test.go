@@ -138,7 +138,7 @@ func TestAQuestionNobodyCanAnswerGoesToTheGM(t *testing.T) {
 			t.Errorf("%q, %v, %+v", got, err, table.asides.waiting)
 		}
 	}
-	for _, bad := range []string{" ", strings.Repeat("a", maxAside+1)} {
+	for _, bad := range []string{" ", strings.Repeat("a", 2*maxAside)} {
 		if _, err := table.AskGM(t.Context(), watching, bad, 0); err == nil {
 			t.Errorf("%d letters were taken", len(bad))
 		}

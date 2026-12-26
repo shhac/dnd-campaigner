@@ -63,7 +63,7 @@ func (t *Table) onMilestones() string {
 
 func (t *Table) milestoneTool() seat.Tool {
 	return seat.NewTool("milestone", "Only once the session is over, and when you're told that they could: everyone in the party goes up a level for what they've come through together. They're told what you say it was.",
-		seat.Object(seat.Text("came_through", "What they came through, in one plain sentence that begins \"You\", such as: You got everybody out of the mill before the roof went. It says only what all of them know.")),
+		seat.Object(seat.Brief("came_through", maxCameThrough, "What they came through, in one plain sentence that begins \"You\", such as: You got everybody out of the mill before the roof went. It says only what all of them know.")),
 		vetted(t, t.cameThrough, during(t, game.GM, wondering, func(now *turn, a milestoneArgs) (string, error) {
 			text := strings.TrimSpace(a.CameThrough)
 			switch {
@@ -75,7 +75,7 @@ func (t *Table) milestoneTool() seat.Tool {
 				return "", seat.Refuse("It's too soon since the last one. Write your note.")
 			case needs(text) != nil:
 				return "", needs(text)
-			case len([]rune(text)) > maxCameThrough:
+			case tooLong(text, maxCameThrough):
 				return "", seat.Refuse("Say it in one sentence of up to %d letters.", maxCameThrough)
 			}
 			return t.record(game.Event{Kind: game.Reached, Text: text, SeenBy: withGM(t.state().Present())}, "They all go up a level. Now write your note.")
@@ -227,7 +227,7 @@ type growArgs struct {
 func (t *Table) growTool(id string) seat.Tool {
 	return seat.NewTool("grow", "Only when you're told that you're going up a level: choose how you've grown.",
 		seat.Object(seat.Text("way", "The name of the one you choose."),
-			seat.Maybe(seat.Text("why", "What in your story led to it, in a sentence, as you'd put it yourself. Nobody else hears it."))),
+			seat.Maybe(seat.Brief("why", maxWhyGrow, "What in your story led to it, in a sentence, as you'd put it yourself. Nobody else hears it."))),
 		during(t, id, recording, func(now *turn, a growArgs) (string, error) {
 			if now.purpose != toGrow {
 				return "", seat.Refuse("You aren't going up a level just now.")
@@ -240,7 +240,7 @@ func (t *Table) growTool(id string) seat.Tool {
 				return "", seat.Refuse("You've chosen already.")
 			case i < 0:
 				return "", seat.Refuse("Choose one of these by its name: %s.", wayNames(ways))
-			case len([]rune(why)) > maxWhyGrow:
+			case tooLong(why, maxWhyGrow):
 				return "", seat.Refuse("Say why in a sentence.")
 			}
 			return t.record(grew(id, ways[i], why), "That's what you've become.")
@@ -261,7 +261,7 @@ const (
 )
 
 func lessonField() seat.Field {
-	return seat.Maybe(seat.Text("learnt", "One thing that today taught you, which you'd act on from now on, in a sentence, such as: People who ask twice already know. It can be wrong. You'll be reminded of it. Leave it out if nothing did."))
+	return seat.Maybe(seat.Brief("learnt", maxLesson, "One thing that today taught you, which you'd act on from now on, in a sentence, such as: People who ask twice already know. It can be wrong. You'll be reminded of it. Leave it out if nothing did."))
 }
 
 // lessons is what somebody has taken to heart, lately.

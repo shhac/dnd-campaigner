@@ -39,7 +39,7 @@ type (
 )
 
 func intoField() seat.Field {
-	return seat.Maybe(seat.Text("into", "For anything else: what it is, in a few words, such as \"a borrowed oilskin and boots too big for them\". Only what anybody could see."))
+	return seat.Maybe(seat.Brief("into", maxClad, "For anything else: what it is, in a few words, such as \"a borrowed oilskin and boots too big for them\". Only what anybody could see."))
 }
 
 // wardrobe lets someone change their clothes, for any they own or can get hold of.
@@ -121,7 +121,7 @@ func (a wearArgs) clad() (string, error) {
 	switch {
 	case words == "" && a.Outfit == "":
 		return "", seat.Refuse("Say what goes on: one of the outfits there are, or into for anything else.")
-	case len([]rune(words)) > maxClad:
+	case tooLong(words, maxClad):
 		return "", seat.Refuse("Say what it is in a few words, up to %d letters.", maxClad)
 	}
 	return words, nil

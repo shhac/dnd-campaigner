@@ -176,9 +176,14 @@ func TestAJournalKeepsANoteOnlyOnPeopleWhoHaveMet(t *testing.T) {
 	table := opened(t, talk("drakkenne", 1, "drakkenne", "ossara")...)
 	now := &turn{who: "ossara"}
 	for who, want := range map[string]bool{"Drakkenne": true, "Tsveri": false, "Ossara": false, "Nobody at all": false} {
-		if _, err := table.journal(now, "ossara", journalArgs{People: []regardArgs{{Who: who, Note: "Hm."}}}); (err == nil) != want {
-			t.Errorf("a note on %s: %v", who, err)
+		before := count(table.Log, game.Noted)
+		answer, err := table.journal(now, "ossara", journalArgs{Text: "Dear me.", People: []regardArgs{{Who: who, Note: "Hm."}}})
+		if kept := count(table.Log, game.Noted) > before; err != nil || kept != want || strings.Contains(answer, "haven't met") == want {
+			t.Errorf("a note on %s: %q, %v", who, answer, err)
 		}
+	}
+	if n := count(table.Log, game.Journal); n != 4 {
+		t.Errorf("the entry itself was kept %d times", n)
 	}
 	if _, err := table.journal(now, "ossara", journalArgs{}); err == nil {
 		t.Error("an empty journal was taken")

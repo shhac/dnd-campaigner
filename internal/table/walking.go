@@ -33,7 +33,7 @@ type goArgs struct {
 func (t *Table) goTool(id string) seat.Tool {
 	return seat.NewTool("go", "Go somewhere: anywhere at all. If it's close by, you're there at once, and are told what's there and who. Do it before you say or do anything there: until you've gone, nobody there can hear you. If it's further by a way you know, you keep walking until you come to somebody or something. If it's far off, or you don't know the way, the Game Master says how that goes.",
 		seat.Object(
-			seat.Text("place", "Where. For somewhere close by, use one of the names you were given as your turn started. Otherwise say it in a few words, such as \"the harbour\", or \"wherever Ossara has gone\"."),
+			seat.Brief("place", maxPlace, "Where. For somewhere close by, use one of the names you were given as your turn started. Otherwise say it in a few words, such as \"the harbour\", or \"wherever Ossara has gone\"."),
 			seat.Text("how", "How you go, as a full sentence that names your character, third person, present tense. Those you leave and those you come to both see it."),
 			seat.Maybe(seat.List("along", "Anybody here you'd like to come with you. They're asked, and each decides for themselves.")),
 			seat.Maybe(seat.Flag("hidden", "true if nobody you leave should notice you go. Those you come to still see you.")),
@@ -103,7 +103,7 @@ func (t *Table) setOff(now *turn, id string, a goArgs, asked, hear []string) (st
 	switch {
 	case s.Past == game.Telling:
 		return "", seat.Refuse("%s To go anywhere else in this part of the story, say with act that you set off, and end your turn: the Game Master will take you there.", walkable(ways))
-	case len([]rune(a.Place)) > maxPlace:
+	case tooLong(a.Place, maxPlace):
 		return "", seat.Refuse("Say where in a few words.")
 	case !t.played.seated[id] && slices.ContainsFunc(ways, func(way string) bool { return alike(way, a.Place) }) && now.once("going to "+a.Place):
 		return "", seat.Refuse("%s If you mean one of those, use its name as it is here. If you mean somewhere else, do this again just as it was, and the Game Master will say how that goes.", walkable(ways))

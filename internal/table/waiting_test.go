@@ -262,3 +262,55 @@ func TestTheGameMasterIsToldWhoDidNotHearAWhisper(t *testing.T) {
 		t.Errorf("Ossara was told %q", told)
 	}
 }
+
+func TestALongTimeDoesNotPassOverNewsForOneAlone(t *testing.T) {
+	alone := game.Event{Kind: game.Narration, Actor: game.GM, Text: "Under the cup there's a note.", SeenBy: withGM([]string{"ossara"})}
+	table := opened(t, alone)
+	now := &turn{who: game.GM}
+	if err := table.dwelt(now, longWait-1); err != nil {
+		t.Errorf("a short time was stopped: %v", err)
+	}
+	if err := table.dwelt(now, longWait); err == nil || !strings.Contains(err.Error(), "Ossara has just been told") {
+		t.Errorf("a long time wasn't: %v", err)
+	}
+	if err := table.dwelt(now, longWait); err != nil {
+		t.Errorf("it was stopped twice: %v", err)
+	}
+	for what, next := range map[string]game.Event{
+		"a turn":              {Kind: game.Prompt, Actor: game.GM, Who: []string{"ossara"}, Text: "Well?", SeenBy: withGM([]string{"ossara"})},
+		"the end of a scene":  {Kind: game.Beat, Actor: game.GM, Text: "Done.", SeenBy: withGM(nil)},
+		"something for a few": {Kind: game.Narration, Actor: game.GM, Text: "A bell.", SeenBy: withGM([]string{"ossara", "lasinne"})},
+	} {
+		if after := opened(t, alone, next); after.hasNews("ossara") {
+			t.Errorf("after %s, it was still news", what)
+		}
+	}
+}
+
+func TestPromisesAreToldInFullOnlyWhenTheyChange(t *testing.T) {
+	words := game.Event{Kind: game.Speech, Actor: "lasinne", Text: "I'll mend the gate.", SeenBy: withGM([]string{"lasinne", "ossara"})}
+	table := opened(t, words, game.Event{Kind: game.Promised, Actor: game.GM, Who: []string{"lasinne"}, To: []string{"ossara"}, Text: "mend the gate", SeenBy: withGM([]string{"lasinne", "ossara"})})
+	first, second := table.vows("ossara"), table.vows("ossara")
+	if !strings.Contains(first, "mend the gate") || strings.Contains(second, "gate") || !strings.Contains(second, "as you were last told") {
+		t.Errorf("she was told %q, then %q", first, second)
+	}
+	if fresh := table.asThingsStand("ossara"); !strings.Contains(fresh, "mend the gate") {
+		t.Errorf("a conversation begun afresh has %q", fresh)
+	}
+	happen(t, table, game.Event{Kind: game.Promised, Actor: game.GM, Who: []string{"lasinne"}, To: []string{"ossara"}, Text: "and oil it", SeenBy: withGM([]string{"lasinne", "ossara"})})
+	if again := table.vows("ossara"); !strings.Contains(again, "mend the gate") || !strings.Contains(again, "oil it") {
+		t.Errorf("with another, she was told %q", again)
+	}
+}
+
+func TestTheGMIsToldThatHealingWhichDidNothingCostNothing(t *testing.T) {
+	p := healer(t, func(int, call) {}, on(1, func(use call) { use("act", treat("Second Wind", "Lasinne")) }))
+	if gm := strings.Join(p.told[game.GM], "\n"); !strings.Contains(gm, "Second Wind did nothing for Lasinne and cost nothing") {
+		t.Errorf("the Game Master was told %q", gm)
+	}
+	for who, told := range p.told {
+		if who != game.GM && strings.Contains(strings.Join(told, ""), "cost nothing") {
+			t.Errorf("%s was told what it cost", who)
+		}
+	}
+}

@@ -85,7 +85,7 @@ func (t *Table) Nudge(id, text string) error {
 	if err := needs(text); err != nil {
 		return err
 	}
-	if len([]rune(text)) > maxNudge {
+	if tooLong(text, maxNudge) {
 		return seat.Refuse("That's too long for a nudge. Keep it to a sentence or two.")
 	}
 	t.mu.Lock()

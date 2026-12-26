@@ -88,9 +88,9 @@ func (t *Table) keepTool(id string) seat.Tool {
 	return seat.NewTool("keep", "Note a secret that you've come by since the story began: something of your own, or something you've been trusted with. It's also how you add to one you already have, by its name. Nobody else is told.",
 		seat.Object(
 			seat.Text("name", "A few words you'd think of it by."),
-			seat.Maybe(seat.Text("what", "The secret itself, in a sentence or two. Needed for a new one. For one you already have, only what's new: it's added to the rest.")),
-			seat.Maybe(seat.Text("learnt", "How you came to know it.")),
-			seat.Maybe(seat.Text("why", "Why you're keeping it. Needed for a new one.")),
+			seat.Maybe(seat.Brief("what", maxSecret, "The secret itself, in a sentence or two. Needed for a new one. For one you already have, only what's new: it's added to the rest.")),
+			seat.Maybe(seat.Brief("learnt", maxSecret, "How you came to know it.")),
+			seat.Maybe(seat.Brief("why", maxSecret, "Why you're keeping it. Needed for a new one.")),
 			seat.Maybe(seat.Text("above_all", "Who mustn't know most of all, by name, and why.")),
 			seat.Maybe(seat.List("told", "Anyone who already knows it because you've told them, if the list you're given has left them out.")),
 			seat.Maybe(seat.Flag("over", "true if it no longer matters who knows."))),
@@ -112,7 +112,7 @@ func (t *Table) keep(id string, a keepArgs) (string, error) {
 			return "", err
 		}
 	}
-	if slices.ContainsFunc([]string{s.Name, s.What, s.Learnt, s.Why, s.Above}, func(text string) bool { return len([]rune(text)) > maxSecret }) {
+	if slices.ContainsFunc([]string{s.Name, s.What, s.Learnt, s.Why, s.Above}, func(text string) bool { return tooLong(text, maxSecret) }) {
 		return "", seat.Refuse("Keep it to a sentence or two.")
 	}
 	var told []string
@@ -270,7 +270,7 @@ func (t *Table) nearlyTells(now *turn, id string, a telling, heard []string) ([]
 	if secret == "" {
 		return nil, nil
 	}
-	if len([]rune(secret)) > maxSecret {
+	if tooLong(secret, maxSecret) {
 		return nil, seat.Refuse("Say what it gives away in a few words.")
 	}
 	named := []string{secret}

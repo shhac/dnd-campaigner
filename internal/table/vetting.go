@@ -137,7 +137,7 @@ func (t *Table) has(id string) string {
 	if game.Outside(id) {
 		given = t.castContext
 	}
-	return strings.Join([]string{given(id, len(t.Log.Events())), t.asThingsStand(id), t.time(id), t.owes(id)}, "\n\n")
+	return strings.Join([]string{given(id, len(t.Log.Events())), t.asThingsStand(id), t.time(id)}, "\n\n")
 }
 
 // whoKnows is what has happened, with who knows of each thing, and whether these

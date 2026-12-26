@@ -158,13 +158,17 @@ func TestWordsBelongToWhoeverSpeaks(t *testing.T) {
 			t.Errorf("speech in narration, %q: want %v", text, want)
 		}
 	}
-	for text, want := range map[string]bool{
-		`*Barely above the pot's ticking* I know.`: true,
-		`I *said* no.`:              false,
-		`That is *not my* problem.`: false,
+	for text, want := range map[string]string{
+		"*Barely above the pot's ticking* I know.": "I know.",
+		"I *said* no.":                    "I *said* no.",
+		"That is *not my* problem.":       "That is *not my* problem.",
+		"*sighs* Fine. *He nods.* Go on.": "Fine. Go on.",
+		"Fine. *Shrugs once more.*":       "Fine.",
+		"*Never* do that. *Now*, please.": "*Never* do that. *Now*, please.",
+		"*looks away from her*":           "",
 	} {
-		if aside.MatchString(text) != want {
-			t.Errorf("stage direction, %q: want %v", text, want)
+		if words, told := spokenOnly(text); words != want || (told == "") != (words == text) {
+			t.Errorf("%q was said as %q, and they were told %q", text, words, told)
 		}
 	}
 }
@@ -192,5 +196,17 @@ func TestSomeoneCuedInTwoTurnsKeepsTheirSession(t *testing.T) {
 	play(t, ember(t, openLog(t), 1, fake))
 	if fake.turns["the barley man"] < 2 || fake.opened["the barley man"] != 1 {
 		t.Errorf("the barley man had %d turns in %d sessions", fake.turns["the barley man"], fake.opened["the barley man"])
+	}
+}
+
+func TestSomebodyCanWriteWordsDownAsTheyAct(t *testing.T) {
+	table := opened(t)
+	for text, fine := range map[string]bool{
+		"Ossara writes “Turn up your sleeve and look” under her name.": true,
+		"Ossara shrugs. “I never said a thing about it.”":              false,
+	} {
+		if _, err := table.act(&turn{who: "ossara"}, "ossara", actArgs{Text: text}); (err == nil) != fine {
+			t.Errorf("%s: %v", text, err)
+		}
 	}
 }

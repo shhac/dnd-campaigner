@@ -42,8 +42,8 @@ func (t *Table) momentTools() []seat.Tool {
 	}
 	return []seat.Tool{seat.NewTool("illustrate", "Have a picture drawn of a moment that has just been played, for the people who saw it. It's for the biggest there are, two in a session at most: somebody owns up, is taken away, is lost or is saved. Use it straight after the moment, then carry on: nothing waits for it.",
 		seat.Object(
-			seat.Text("words", "The line that it goes with, word for word from what was just told, said or done. It's printed under the picture, so choose the part that matters."),
-			seat.Text("what", "What a picture of it shows, in one or two sentences: who is doing what, and how they look doing it. Only what those who saw it could see, with nothing anyone thinks, knows or says."),
+			seat.Brief("words", maxCaption, "The line that it goes with, word for word from what was just told, said or done. It's printed under the picture, so choose the part that matters."),
+			seat.Brief("what", maxPlate, "What a picture of it shows, in one or two sentences: who is doing what, and how they look doing it. Only what those who saw it could see, with nothing anyone thinks, knows or says."),
 			seat.List("who", "Everyone to be seen in it, at most five.")),
 		vetted(t, t.illustrated, gmTool(t, t.illustrate)))}
 }
@@ -102,11 +102,11 @@ func (t *Table) illustrate(_ *turn, a illustrateArgs) (string, error) {
 		return "", seat.Refuse("None of the party saw anything in those words this session. Give them just as they were told, said or done.")
 	case t.plates.asked[s.of.Seq]:
 		return "It's being drawn already.", nil
-	case len([]rune(words)) > maxCaption:
+	case tooLong(words, maxCaption):
 		return "", seat.Refuse("Give only the part of it that matters, up to %d letters.", maxCaption)
 	case needs(what) != nil:
 		return "", needs(what)
-	case len([]rune(what)) > maxPlate:
+	case tooLong(what, maxPlate):
 		return "", seat.Refuse("Say what's in it in one or two sentences.")
 	case len(a.Who) == 0 || len(a.Who) > maxInPlate:
 		return "", seat.Refuse("Name everyone to be seen in it, at most %d.", maxInPlate)

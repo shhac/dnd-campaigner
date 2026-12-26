@@ -73,7 +73,7 @@ func TestAPersonPlaysByTheSameRules(t *testing.T) {
 		}
 		played = true
 		use("say", m{"text": "One."})
-		refusals = append(refusals, use("say", m{"text": "*she looks at the door* Two."}), use("hand_over", handTo("Lasinne")), use("say", m{"text": "Two.", "loud": true}))
+		refusals = append(refusals, use("say", m{"text": "*she looks at the door*"}), use("hand_over", handTo("Lasinne")), use("say", m{"text": "Two.", "loud": true}))
 		use("say", m{"text": "Two."})
 		use("say", m{"text": "Three."})
 		refusals = append(refusals, use("say", m{"text": "Four."}))
@@ -278,7 +278,7 @@ func TestThePagePlaysOnlyWhoeverItLooksThrough(t *testing.T) {
 	if code := move(ossara, "Mine."); code != http.StatusOK {
 		t.Errorf("playing Ossara from her page: %d", code)
 	}
-	if code := move(ossara, "*quietly to the others* Mine."); code != http.StatusConflict {
+	if code := move(ossara, "*quietly to the others*"); code != http.StatusConflict {
 		t.Errorf("a refusal: %d", code)
 	}
 	if _, reopened := look(t, page.URL()+"events?as="+ids["Ossara"]); !slices.Equal(reopened.Live.Played, []string{ids["Ossara"]}) {

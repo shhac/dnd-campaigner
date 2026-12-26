@@ -196,6 +196,7 @@ type Event struct {
 	Exchange *Exchange        `json:"exchange,omitempty"`
 	Counts   []Count          `json:"counts,omitempty"` // for a tally
 	Long     bool             `json:"long,omitempty"`   // for a rest: it was a night's sleep
+	Spared   string           `json:"spared,omitempty"` // for something done to heal: why it cost nothing, for the GM alone
 	Mood     string           `json:"mood,omitempty"`   // how the actor looks as they do it, to whoever sees them
 	Look     string           `json:"look,omitempty"`   // for a setting: which picture shows the place. For an entrance or a face: which extra they look like, or Unlike. For a change of clothes: the outfit
 	Clad     string           `json:"clad,omitempty"`   // for a change of clothes that nobody had drawn, or once somebody has: what they are, in words

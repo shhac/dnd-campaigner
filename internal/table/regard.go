@@ -62,10 +62,10 @@ func (t *Table) journal(now *turn, id string, a journalArgs) (string, error) {
 		}
 	}
 	lesson := strings.TrimSpace(a.Learnt)
-	if len([]rune(lesson)) > maxLesson {
+	if tooLong(lesson, maxLesson) {
 		return "", seat.Refuse("Say what you've learnt in one sentence.")
 	}
-	notes, err := t.regards(id, a.People)
+	notes, strangers, err := t.regards(id, a.People)
 	if err != nil {
 		return "", err
 	}
@@ -80,26 +80,30 @@ func (t *Table) journal(now *turn, id string, a journalArgs) (string, error) {
 			return "", err
 		}
 	}
+	if len(strangers) > 0 {
+		return fmt.Sprintf("Written, but not your note on %s, whom you haven't met. Name people as you know them.", strings.Join(strangers, " or ")), nil
+	}
 	return "Written.", nil
 }
 
-func (t *Table) regards(id string, all []regardArgs) ([]game.Event, error) {
-	var notes []game.Event
+// regards are somebody's notes on people, and whoever they named that they don't know.
+func (t *Table) regards(id string, all []regardArgs) (notes []game.Event, strangers []string, err error) {
 	met := t.known(id)
 	for _, a := range all {
 		about, ok := t.whoever(id, a.Who)
 		if !ok || about == id || !t.hasMet(id, about, met) {
-			return nil, seat.Refuse("You haven't met %q. Name people as you know them.", a.Who)
+			strangers = append(strangers, fmt.Sprintf("%q", a.Who))
+			continue
 		}
 		if err := needs(a.Note); err != nil {
-			return nil, err
+			return nil, nil, err
 		}
-		if len([]rune(a.Note)) > maxRegard {
-			return nil, seat.Refuse("Keep your note on %s to a sentence or two, of at most %d letters.", a.Who, maxRegard)
+		if tooLong(a.Note, maxRegard) {
+			return nil, nil, seat.Refuse("Keep your note on %s to a sentence or two, of at most %d letters.", a.Who, maxRegard)
 		}
 		notes = append(notes, game.Event{Kind: game.Noted, Actor: id, Who: []string{about}, Text: strings.TrimSpace(a.Note)})
 	}
-	return notes, nil
+	return notes, strangers, nil
 }
 
 // prompted is when each person was last asked for their notes, and about whom.

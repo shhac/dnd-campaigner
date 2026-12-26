@@ -217,6 +217,17 @@ func (t *Table) mend(id string, all []mending, hidden bool) (string, error) {
 	return answer, nil
 }
 
+// spared is why healing cost nothing, for the GM, who would otherwise take it off them.
+func (t *Table) spared(all []mending) string {
+	var lines []string
+	for _, m := range all {
+		if m.nothing != "" {
+			lines = append(lines, fmt.Sprintf("%s did nothing for %s and cost nothing: %s.", m.cure.Name, t.name(m.who), m.nothing))
+		}
+	}
+	return strings.Join(lines, " ")
+}
+
 // party leaves out the GM, whom withGM puts back.
 func party(ids []string) []string {
 	return slices.DeleteFunc(slices.Clone(ids), func(id string) bool { return id == game.GM })

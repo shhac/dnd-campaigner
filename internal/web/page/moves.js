@@ -11,7 +11,7 @@ import { icon, label } from './icons.js'
 // those that are more are behind one of their own.
 export const moves = {
   say: {
-    name: 'Say', sent: says => (/remembered/.test(says) ? 'Said, and it’ll be remembered.' : 'Said.') + ' Add something more, or you’re done.', tab: () => true, asks: p => `What ${p.name} says`,
+    name: 'Say', sent: says => (says.includes('Nobody heard') ? says : /remembered/.test(says) ? 'Said, and it’ll be remembered.' : 'Said.') + ' Add something more, or you’re done.', tab: () => true, asks: p => `What ${p.name} says`,
     send: () => (draft.whisper ? 'Say it quietly' : 'Say it'),
     details: () => [...quietly(), ...(draft.whisper || !world().stage.earshot ? [] : [toggle('shout', 'shout', 'Shout it', draft.loud)]), label(el('button', { className: 'chip', 'data-does': 'sing', 'aria-pressed': draft.sung }), 'music', 'Sing it'), ...(me()?.guise ? [toggle('itsme', 'eye', 'Say who you are', draft.itsme)] : []), ...promising(), face()],
     args: text => ({ text, to: draft.to.length ? draft.to.map(id => world().people.get(id).name) : undefined, promising: draft.vow ? draft.vowed.trim() || text : undefined, promised_to: draft.vow ? vowedTo() : undefined, sung: draft.sung || undefined, shouted: (draft.loud && !draft.whisper) || undefined, its_me: (me()?.guise && draft.itsme) || undefined, mood: draft.mood || undefined }),

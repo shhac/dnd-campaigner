@@ -85,11 +85,42 @@ func (t *Table) unasked(now *turn, minutes int) error {
 	if i := slices.IndexFunc(people, func(id string) bool { return slices.Contains(t.played.eager, id) }); i >= 0 {
 		return seat.Refuse("%s has something to do before that. Hand over to them first.", t.name(people[i]))
 	}
+	if err := t.dwelt(now, minutes); err != nil {
+		return err
+	}
 	i := slices.IndexFunc(people, func(id string) bool { return t.silent[id] > 0 })
 	if i < 0 || minutes < longWait || !now.once("a long time going by") {
 		return nil
 	}
 	return seat.Refuse("Others have had turns since %s last did, and %s goes by here. Hand over to them first, and ask what they do before it does. If they've already said, do it again just as you did.", t.name(people[i]), game.Span(minutes))
+}
+
+// dwelt stops the GM once in a turn from letting a long time go by when somebody has
+// been told something that nobody else was, and has had no turn to do anything about it.
+func (t *Table) dwelt(now *turn, minutes int) error {
+	if minutes < longWait {
+		return nil
+	}
+	for _, id := range t.able(t.state().Present()) {
+		if t.hasNews(id) && now.once("news that only one of them has") {
+			return seat.Refuse("%s has just been told something that nobody else was, and has had no turn since. Hand over to them before %s goes by. If there's nothing they'd do about it, do this again just as you did.", t.name(id), game.Span(minutes))
+		}
+	}
+	return nil
+}
+
+// hasNews is whether the last that somebody was told was for them alone, and their
+// turn hasn't come since.
+func (t *Table) hasNews(id string) bool {
+	for _, e := range slices.Backward(t.Log.Events()) {
+		switch {
+		case e.Kind == game.Beat || (e.Actor == id && e.Kind != game.Hurt) || (e.Kind == game.Prompt && slices.Contains(e.Who, id)):
+			return false
+		case e.Kind == game.Narration && e.Witnessed(id):
+			return len(party(e.SeenBy)) == 1
+		}
+	}
+	return false
 }
 
 // ranLong is whether a scene has run its length. It goes on for as long as a person

@@ -81,6 +81,7 @@ func (t *Table) standing(s game.State) []string {
 	lines = append(lines, t.yetToCome()...)
 	lines = append(lines, t.aims(s)...)
 	lines = append(lines, t.promises(s)...)
+	lines = append(lines, t.unsettled(s)...)
 	lines = append(lines, t.hour(s)...)
 	lines = append(lines, t.weather(s)...)
 	lines = append(lines, t.ailments(s)...)
@@ -157,5 +158,5 @@ func (t *Table) winding(id string) string {
 
 // reminders are what somebody is told as their turn starts, whatever has happened.
 func (t *Table) reminders(id string) string {
-	return t.surroundings(id) + t.onTheWay(id) + t.isReady(id) + t.recollect(id) + t.bearings(id) + t.owes(id) + t.lessons(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id) + t.secretive(id) + t.habits(id) + t.plainFare(id) + t.pondering(id)
+	return t.surroundings(id) + t.onTheWay(id) + t.isReady(id) + t.recollect(id) + t.bearings(id) + t.vows(id) + t.lessons(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id) + t.secretive(id) + t.habits(id) + t.plainFare(id) + t.pondering(id)
 }

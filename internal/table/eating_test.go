@@ -171,3 +171,18 @@ func TestFoodIsntTheOnlySubject(t *testing.T) {
 		t.Error("she was stopped too soon")
 	}
 }
+
+func TestSomebodyHungryIsLeftToTalkOfFood(t *testing.T) {
+	feast := []string{"Bread?", "More bread.", "Soup.", "Pass the bread.", "And cheese.", "Bread again.", "Stew.", "Bread.", "Soup and bread.", "Ale and bread."}
+	table := opened(t)
+	for _, text := range feast {
+		happen(t, table, game.Event{Kind: game.Speech, Actor: "lasinne", Text: text, SeenBy: withGM(four)})
+	}
+	if table.plainFare("drakkenne") == "" {
+		t.Fatal("nobody minds")
+	}
+	happen(t, table, game.Event{Kind: game.Afflict, Actor: "drakkenne", Condition: &game.Condition{Name: game.Hungry}, SeenBy: withGM([]string{"drakkenne"})})
+	if table.plainFare("drakkenne") != "" || table.changeOfSubject(&turn{}, "drakkenne", "Pass the bread.") != nil {
+		t.Error("somebody hungry was told to leave it alone")
+	}
+}

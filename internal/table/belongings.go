@@ -40,7 +40,7 @@ func (t *Table) belongingTools() []seat.Tool {
 				seat.Text("what", "One thing, such as \"the brass key\", or money, such as \"3 "+t.Campaign.Money.First()+"\". Money here is "+t.Campaign.Money.Names()+"."),
 				seat.Maybe(seat.Text("from", "Who loses it. Leave out if it comes from nobody in play.")),
 				seat.Maybe(seat.Text("into", "Who gets it. Leave out if it's spent, lost or used up.")),
-				seat.Maybe(seat.Text("notes", "What whoever gets it can tell about it, spoken to them as \"you\". Only they see this.")),
+				seat.Maybe(seat.Brief("notes", maxNotes, "What whoever gets it can tell about it, spoken to them as \"you\". Only they see this.")),
 				seat.List("to", "Who notices: names, or \"everyone\". Whoever gets it always knows. If whoever loses it doesn't notice, name only those who do.")),
 			gmTool(t, t.changeHands)),
 	}
@@ -117,7 +117,7 @@ func (t *Table) changeHands(_ *turn, a handArgs) (string, error) {
 	switch {
 	case from == into:
 		return "", seat.Refuse("Say who loses it in from, or who gets it in into.")
-	case len([]rune(notes)) > maxNotes:
+	case tooLong(notes, maxNotes):
 		return "", seat.Refuse("Keep the notes to a sentence or two.")
 	}
 	whom := into
@@ -165,7 +165,7 @@ func (t *Table) handed(from, to, what, unwritten string) (game.Exchange, error) 
 		return t.paid(x, sum)
 	}
 	x.Name = game.Bare(what)
-	if x.Name == "" || len([]rune(x.Name)) > maxThing {
+	if x.Name == "" || tooLong(x.Name, maxThing) {
 		return x, seat.Refuse("Say what it is in a few words.")
 	}
 	if from == "" {

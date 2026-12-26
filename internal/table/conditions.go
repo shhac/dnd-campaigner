@@ -60,7 +60,7 @@ func (t *Table) conditionTool() seat.Tool {
 		seat.Object(
 			seat.Text("who", "Who has it, in the party or brought in with enter."),
 			seat.Text("condition", "What it's called, in a word or two that follow \"they are\"."),
-			seat.Maybe(seat.Text("notes", "What it means for them and what they could do with it, spoken to them as \"you\". Needed for any condition of your own.")),
+			seat.Maybe(seat.Brief("notes", maxNotes, "What it means for them and what they could do with it, spoken to them as \"you\". Needed for any condition of your own.")),
 			seat.Maybe(seat.List("skills", "Skills that they're proficient in while it lasts, such as insight, when something of theirs gives them one for a while. The table counts it when they roll.")),
 			seat.Maybe(seat.Number("turns", "How many of their own turns it lasts. The table counts them and ends it.")),
 			seat.Maybe(seat.Number("minutes", "Or how many minutes it lasts, such as 60 for an hour. The table ends it when the clock gets there.")),
@@ -90,7 +90,7 @@ func (t *Table) condition(_ *turn, a conditionArgs) (string, error) {
 	switch {
 	case notes == "" && means[name] == "":
 		return "", seat.Refuse("Say in notes what being %s means for them.", name)
-	case len([]rune(notes)) > maxNotes:
+	case tooLong(notes, maxNotes):
 		return "", seat.Refuse("Keep the notes to a sentence or two.")
 	case a.Turns < 0 || a.Turns > maxLasts:
 		return "", seat.Refuse("It can last from 1 to %d turns. For longer, use until.", maxLasts)

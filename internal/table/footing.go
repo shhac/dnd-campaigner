@@ -96,10 +96,10 @@ func (t *Table) takenIn(id, by string, to []string) []string {
 // introducible refuses an introduction that is too long to sit beside a name, or
 // gives away one that the party hasn't learnt.
 func (t *Table) introducible(id, called string, a introArgs) error {
-	if len([]rune(a.Known)) > maxKnown || len([]rune(a.Here)) > maxHere {
+	if tooLong(a.Known, maxKnown) || tooLong(a.Here, maxHere) {
 		return seat.Refuse("Keep known_for to %d letters and here_because to %d. They're shown beside the name.", maxKnown, maxHere)
 	}
-	if len([]rune(a.Seems)) > maxSeems {
+	if tooLong(a.Seems, maxSeems) {
 		return seat.Refuse("Keep seems to a short sentence or two.")
 	}
 	name := t.fullName(id)
@@ -151,7 +151,7 @@ func (t *Table) aim(_ *turn, a aimArgs) (string, error) {
 	if err := needs(a.What); err != nil {
 		return "", err
 	}
-	if len([]rune(a.What)) > maxAim {
+	if tooLong(a.What, maxAim) {
 		return "", seat.Refuse("Keep it to one plain sentence, of at most %d letters.", maxAim)
 	}
 	ids := t.state().Present()
