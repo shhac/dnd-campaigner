@@ -45,6 +45,7 @@ var means = map[string]string{
 	game.Unconscious: "you take in nothing until you come round",
 	game.Hungry:      "you've gone long enough without a meal to notice",
 	game.Famished:    "you've had nothing to eat for a day, and have disadvantage on checks",
+	game.Overfull:    "you've eaten more than you've room for, and don't want to move fast or smell food",
 	game.Thirsty:     "your mouth's dry",
 	game.Parched:     "you've had nothing to drink for a day, and have disadvantage on checks",
 	game.Tipsy:       "you're warm, louder than you mean to be and surer of yourself than you should be",

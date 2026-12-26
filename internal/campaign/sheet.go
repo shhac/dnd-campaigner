@@ -61,9 +61,23 @@ var abilityName = map[string]string{
 	"intelligence": "INT", "wisdom": "WIS", "charisma": "CHA",
 }
 
+// Improvised is an attack with something that isn't on a sheet.
+const Improvised = "improvised"
+
+// Improvise is what somebody can do with a fist, a chair or a bottle: they have only
+// their strength, and it does little harm.
+func (s Sheet) Improvise(with string) Attack {
+	strength := s.Abilities["STR"]
+	damage := "1d4"
+	if strength != 0 {
+		damage += fmt.Sprintf("%+d", strength)
+	}
+	return Attack{Name: with, Bonus: strength, Damage: damage}
+}
+
 // Checks names every check a sheet can answer, for a tool's description.
 func Checks() string {
-	return strings.Join(slices.Sorted(maps.Keys(skillAbility)), ", ") + ", an ability such as strength, a save such as wisdom save, or a tool or an attack on their sheet"
+	return strings.Join(slices.Sorted(maps.Keys(skillAbility)), ", ") + ", an ability such as strength, a save such as wisdom save, a tool or an attack on their sheet, or " + Improvised + " for attacking with a fist or whatever comes to hand"
 }
 
 // uncertain are checks that somebody can fail without knowing it: they'd think
@@ -85,6 +99,7 @@ func (s Sheet) Everything() []string {
 	for _, a := range s.Attacks {
 		listed[strings.ToLower(a.Name)] = ""
 	}
+	listed[Improvised] = ""
 	bonus := func(name string) int { b, _ := s.Modifier(name); return b }
 	all := slices.SortedFunc(maps.Keys(listed), func(a, b string) int {
 		return cmp.Or(cmp.Compare(bonus(b), bonus(a)), cmp.Compare(a, b))
@@ -108,6 +123,9 @@ func (s Sheet) Modifier(check string) (int, error) {
 	}
 	if a, ok := s.Attack(name); ok {
 		return a.Bonus, nil
+	}
+	if name == Improvised {
+		return s.Improvise(name).Bonus, nil
 	}
 	for _, ending := range []string{" saving throw", " save"} {
 		if base, ok := strings.CutSuffix(name, ending); ok {

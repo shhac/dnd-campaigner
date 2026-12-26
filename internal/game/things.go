@@ -23,8 +23,11 @@ type Exchange struct {
 	// each of the party with, counted in it.
 	Coin string `json:"coin,omitempty"`
 	// Missed is somebody finding that what they thought they had is gone.
-	Missed bool           `json:"missed,omitempty"`
-	Left   map[string]int `json:"left,omitempty"`
+	Missed bool `json:"missed,omitempty"`
+	// Unlisted is somebody giving away something small that nobody had written down
+	// that they had.
+	Unlisted bool           `json:"unlisted,omitempty"`
+	Left     map[string]int `json:"left,omitempty"`
 }
 
 var (
@@ -73,6 +76,14 @@ func (s State) Parted(id, name string) bool {
 	words := Words(name)
 	return slices.ContainsFunc(s.Parting[id], func(gone string) bool {
 		return Within(words, Words(gone)) || Within(Words(gone), words)
+	})
+}
+
+// GaveAway is whether somebody has already parted with a thing by this name.
+func GaveAway(events []Event, id, name string) bool {
+	words := Words(name)
+	return slices.ContainsFunc(events, func(e Event) bool {
+		return e.Kind == Hand && e.Exchange.From == id && e.Exchange.Coin == "" && (Within(words, Words(e.Exchange.Name)) || Within(Words(e.Exchange.Name), words))
 	})
 }
 

@@ -70,7 +70,10 @@ func (t *Table) give(now *turn, id string, a giveArgs) (string, error) {
 	if err := t.misses(id, a.What); err != nil {
 		return "", err
 	}
-	x, err := t.handed(id, to, a.What)
+	x, err := t.handed(id, to, a.What, "send it again")
+	if err != nil && t.trifle(id, a.What) && !now.once("giving away "+game.Bare(a.What)) {
+		x, err = game.Exchange{From: id, To: to, Thing: game.Thing{Name: game.Bare(a.What)}, Unlisted: true}, nil
+	}
 	if err != nil {
 		return "", err
 	}
@@ -110,7 +113,7 @@ func (t *Table) changeHands(_ *turn, a handArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	x, err := t.handed(from, into, a.What)
+	x, err := t.handed(from, into, a.What, "leave out from")
 	if err != nil {
 		return "", err
 	}
@@ -141,7 +144,7 @@ func (t *Table) holder(name string) (string, error) {
 
 // handed works out what changes hands, or says why it can't. Only the party's
 // money is counted, and only they have a sheet to say what they began with.
-func (t *Table) handed(from, to, what string) (game.Exchange, error) {
+func (t *Table) handed(from, to, what, unwritten string) (game.Exchange, error) {
 	x := game.Exchange{From: from, To: to}
 	if sum, ok := t.Campaign.Money.Read(what); ok {
 		return t.paid(x, sum)
@@ -159,9 +162,19 @@ func (t *Table) handed(from, to, what string) (game.Exchange, error) {
 		return x, nil
 	}
 	if c, ok := t.Campaign.Character(from); ok && (!c.Began(x.Name) || s.Parted(from, x.Name)) {
-		return x, seat.Refuse("%s has no %s. Use its name from the sheet, or from what they've come by since: %s. If it's something they'd have had all along that nobody has written down, leave out from.", c.Name, x.Name, cmp.Or(t.carrying(s, from), "nothing yet"))
+		return x, seat.Refuse("%s has no %s. Use its name from the sheet, or from what they've come by since: %s. If it's something they'd have had all along that nobody has written down, %s.", c.Name, x.Name, cmp.Or(t.carrying(s, from), "nothing yet"), unwritten)
 	}
 	return x, nil
+}
+
+// trifle is whether a thing that somebody isn't down as having could still be about
+// them, such as a button or a bit of string: it isn't money, nor anything they've
+// already parted with. The GM can say otherwise.
+func (t *Table) trifle(id, what string) bool {
+	if _, money := t.Campaign.Money.Read(what); money {
+		return false
+	}
+	return !t.state().Parted(id, game.Bare(what)) && !game.GaveAway(t.Log.Events(), id, game.Bare(what))
 }
 
 // misses is somebody reaching for what they think they have, and learning that
@@ -321,6 +334,9 @@ func (t *Table) tellHand(to string, e game.Event) string {
 	}
 	if left, ok := x.Left[to]; ok {
 		line += fmt.Sprintf(". You have %s now", t.Campaign.Money.Say(campaign.Sum{Coin: x.Coin, Many: left}))
+	}
+	if x.Unlisted && to == game.GM {
+		line += ". Nobody had written down that they had it. If they couldn't have, say so in play, and put it right with change_hands"
 	}
 	return strings.TrimSuffix(line, ".") + "]"
 }

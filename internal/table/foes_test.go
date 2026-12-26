@@ -66,6 +66,28 @@ func TestAnAttackByThePartyIsCounted(t *testing.T) {
 	}
 }
 
+// Drakkenne's strength is what a chair is swung with, and nothing else.
+func TestAnythingToHandWillDoToHitWith(t *testing.T) {
+	var said []string
+	p := fight{next: []string{"Drakkenne"}, until: 2, rolls: []int{15, 2}, gm: onThe(1, func(use call) {
+		use("foe", dog(12))
+		said = append(said, use("attack", swing(m{"with": "a chair"})), use("attack", swing(m{"with": "a chair"})))
+	})}.play(t)
+	if !strings.Contains(said[0], "their strength") || !strings.Contains(said[1], "Drakkenne's chair") {
+		t.Errorf("the GM was told %q", said)
+	}
+	c, _ := straightIn(t).Character("drakkenne")
+	strength := c.Sheet.Abilities["STR"]
+	for _, e := range p.log.Events() {
+		if e.Kind == game.Roll && e.Attack && e.Roll.Total != 15+strength {
+			t.Errorf("it was rolled as %d, with a strength of %d", e.Roll.Total, strength)
+		}
+		if e.Kind == game.Tough && e.Points.Change != 0 && e.Points.Change != -max(1, 2+strength) {
+			t.Errorf("it did %d", e.Points.Change)
+		}
+	}
+}
+
 func TestWhatTheGMGetsWrongAboutFoes(t *testing.T) {
 	var said []string
 	fight{next: []string{"Drakkenne"}, until: 2, rolls: []int{12, 1, 12, 6, 6}, gm: onThe(1, func(use call) {
@@ -82,6 +104,7 @@ func TestWhatTheGMGetsWrongAboutFoes(t *testing.T) {
 			{"foe", m{"who": "The  Black Dog", "hit_points": 40, "armour": 12}, "already counting"},
 			{"check", m{"who": "Drakkenne", "skill": "shortsword", "dc": 12, "why": "x", "works": "It lands.", "fails": "It doesn't."}, "Use attack"},
 			{"attack", swing(m{"with": "Trident"}), "Shortsword"},
+			{"check", m{"who": "Drakkenne", "skill": "improvised", "dc": 12, "why": "x", "works": "It lands.", "fails": "It doesn't."}, "Use attack"},
 			{"attack", swing(m{"against": "Ossara"}), "use strike"},
 			{"attack", swing(m{"more": "lots"}), "isn't a dice roll"},
 			{"attack", swing(nil), "5 of 9 hit points left, and is hurt"},

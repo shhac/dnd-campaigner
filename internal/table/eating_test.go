@@ -1,6 +1,7 @@
 package table
 
 import (
+	"errors"
 	"slices"
 	"strings"
 	"testing"
@@ -44,14 +45,37 @@ func TestNobodyGoesOnEating(t *testing.T) {
 		having("Drakkenne eats a heel of bread.", game.Meal),
 		having("Drakkenne eats another.", game.Bite),
 		having("Drakkenne has water.", game.Drink),
-		having("Drakkenne has more water.", game.Drink))
-	for i, want := range []string{"say what in having", "Done.", "you're full", "Done.", "don't want another"} {
+		having("Drakkenne has more water.", game.Drink),
+		having("Drakkenne takes the crust after all.", game.Bite),
+		having("Drakkenne wipes the plate with it.", game.Bite))
+	for i, want := range []string{"say what in having", "Done.", "you're full", "Done.", "don't want another", "Done.", "plenty for one turn"} {
 		if !strings.Contains(answers[i], want) {
 			t.Errorf("%d: %q doesn't say %q", i, answers[i], want)
 		}
 	}
-	if n := count(table.Log, game.Action); n != 2 {
+	if n := count(table.Log, game.Action); n != 3 {
 		t.Errorf("%d things were done", n)
+	}
+}
+
+func TestTooMuchIsFelt(t *testing.T) {
+	table := ember(t, openLog(t), 1, nil)
+	if err := errors.Join(table.arrival(), table.startClock()); err != nil {
+		t.Fatal(err)
+	}
+	for i, want := range []bool{false, true} {
+		if _, err := table.feed(nil, eatArgs{Who: []string{"Ossara"}, What: game.Meal}); err != nil {
+			t.Fatal(err)
+		}
+		if got := table.state().Has("ossara", game.Overfull); got != want {
+			t.Errorf("after %d meals she is overfull: %v", i+1, got)
+		}
+	}
+	if _, err := table.write(table.taking(game.Event{Kind: game.Time, SeenBy: withGM(nil)}, 3*game.Hour)); err != nil {
+		t.Fatal(err)
+	}
+	if told, err := table.digest("ossara"); err != nil || !strings.Contains(told, "isn't overfull") {
+		t.Errorf("%q, %v", told, err)
 	}
 }
 

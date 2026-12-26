@@ -85,6 +85,9 @@ func (t *Table) check(_ *turn, a checkArgs) (string, error) {
 	if w, ok := c.Sheet.Attack(a.Skill); ok {
 		return "", seat.Refuse("%s is one of %s's attacks. Use attack, which rolls it and counts the harm it does.", w.Name, c.Name)
 	}
+	if strings.EqualFold(strings.TrimSpace(a.Skill), campaign.Improvised) {
+		return "", seat.Refuse("That's an attack with whatever they've got hold of. Use attack, and say in with what it is.")
+	}
 	modifier, err := c.Sheet.Modifier(a.Skill)
 	if err != nil {
 		return "", seat.Refuse("%v", err)

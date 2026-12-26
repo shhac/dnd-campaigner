@@ -25,11 +25,12 @@ const (
 	Tipsy    = "tipsy"
 	Drunk    = "drunk"
 	Legless  = "legless"
+	Overfull = "overfull"
 )
 
 // Bodily is whether the table keeps a condition by itself.
 func Bodily(name string) bool {
-	return slices.Contains([]string{Hungry, Famished, Thirsty, Parched, Tipsy, Drunk, Legless}, name)
+	return slices.Contains([]string{Hungry, Famished, Thirsty, Parched, Tipsy, Drunk, Legless, Overfull}, name)
 }
 
 const (
@@ -40,6 +41,7 @@ const (
 	thirsty   = 12 * Hour
 	parched   = 24 * Hour
 	overnight = 6 * Hour // how much of a night isn't felt
+	overfull  = 2        // how many bites it takes, for somebody who is full already
 )
 
 // Need is when somebody last had enough, by the clock, and how much drink is in
@@ -47,6 +49,7 @@ const (
 type Need struct {
 	Ate, Drank int
 	Drink, At  int
+	Over       int // how many bites they've had since they were full
 }
 
 func (n Need) in(clock int) int { return max(0, n.Drink-(clock-n.At)) }
@@ -67,6 +70,7 @@ func (n Need) Ails(clock, head int) []string {
 		so   bool
 	}{
 		{{Famished, clock-n.Ate >= famished}, {Hungry, clock-n.Ate >= hungry}},
+		{{Overfull, n.Over >= overfull && n.Full(clock)}},
 		{{Parched, clock-n.Drank >= parched}, {Thirsty, clock-n.Drank >= thirsty}},
 		{{Legless, n.Drinks(clock) >= 3*head}, {Drunk, n.Drinks(clock) >= 2*head}, {Tipsy, n.Drinks(clock) >= head}},
 	} {
@@ -86,6 +90,11 @@ func (s *State) had(id, what string) {
 	now := s.Clock
 	if !counted || what == Settled {
 		n = Need{Ate: now - stays, Drank: now - quenched, Drink: n.in(now), At: now}
+	}
+	if !n.Full(now) {
+		n.Over = 0
+	} else if what == Bite || what == Meal {
+		n.Over += map[string]int{Bite: 1, Meal: overfull}[what]
 	}
 	switch what {
 	case Bite:

@@ -21,6 +21,7 @@ func TestMoneyIsCounted(t *testing.T) {
 		if turn == 1 {
 			answers = append(answers, use("give", m{"what": "a gold crown and 2 silver marks", "to": "Lasinne"}),
 				use("give", m{"what": "99 silver marks", "to": "Lasinne"}),
+				use("give", m{"what": "99 silver marks", "to": "Lasinne"}),
 				use("give", m{"what": "3 silver marks", "to": "Mardvex"}),
 				use("give", m{"what": "3 silver marks"}))
 		}
@@ -30,7 +31,7 @@ func TestMoneyIsCounted(t *testing.T) {
 	if left := money(t, log, "ossara"); left != 28-12-3+5 {
 		t.Errorf("Ossara has %d marks", left)
 	}
-	for i, want := range []string{"Ossara has 1 gold crown, 6 silver marks now", "hasn't that much", "nobody called Mardvex", "1 gold crown, 3 silver marks now"} {
+	for i, want := range []string{"Ossara has 1 gold crown, 6 silver marks now", "hasn't that much", "hasn't that much", "nobody called Mardvex", "1 gold crown, 3 silver marks now"} {
 		if !strings.Contains(answers[i], want) {
 			t.Errorf("answer %d was %q, without %q", i, answers[i], want)
 		}
@@ -47,12 +48,12 @@ func TestThingsAreKeptTrackOf(t *testing.T) {
 			answers = append(answers, use("give", m{"what": "the brass key", "to": "Lasinne"}))
 		}
 		if turn == 3 {
-			answers = append(answers, use("give", m{"what": "a key", "to": "Lasinne"}), use("give", m{"what": "brass key", "to": "Lasinne"}))
+			answers = append(answers, use("give", m{"what": "a key", "to": "Lasinne"}), use("give", m{"what": "brass key", "to": "Lasinne"}), use("give", m{"what": "brass key", "to": "Lasinne"}))
 		}
 	}, gm: on(2, func(use call) {
 		use("change_hands", m{"what": "a brass key", "into": "Ossara", "notes": "You know the maker.", "to": []string{"everyone"}})
 	})}.play(t)
-	if !strings.Contains(answers[0], "has no brass key") || strings.Contains(answers[1], "no key") || !strings.Contains(answers[2], "has no brass key") {
+	if !strings.Contains(answers[0], "has no brass key") || strings.Contains(answers[1], "no key") || !strings.Contains(answers[2], "has no brass key") || !strings.Contains(answers[3], "has no brass key") {
 		t.Errorf("Ossara was told %q", answers)
 	}
 	s := now(log)
@@ -130,5 +131,38 @@ func TestSomebodyRobbedCanStillSpendWhatTheyHaveLeft(t *testing.T) {
 	}
 	if _, has := now(log).Holds("lasinne", "flint and steel"); !has {
 		t.Error("Lasinne wasn't given what Ossara has had all along")
+	}
+}
+
+func TestSomethingSmallCanBeGivenThoughNobodyWroteItDown(t *testing.T) {
+	var answers []string
+	log, told := spending{until: 3, does: func(turn int, use call) {
+		if turn == 1 {
+			for range 3 {
+				answers = append(answers, use("give", m{"what": "a horn button", "to": "Lasinne"}))
+			}
+		}
+		if turn == 2 {
+			for range 2 {
+				answers = append(answers, use("give", m{"what": "the button", "to": "Lasinne"}))
+			}
+		}
+	}}.play(t)
+	for i, want := range []string{"has no horn button", "gives Lasinne the horn button", "has no horn button", "has no button", "has no button"} {
+		if !strings.Contains(answers[i], want) {
+			t.Errorf("answer %d was %q, without %q", i, answers[i], want)
+		}
+	}
+	if _, has := now(log).Holds("lasinne", "button"); !has {
+		t.Error("Lasinne wasn't given it")
+	}
+	if all := strings.Join(told[game.GM], "\n"); !strings.Contains(all, "Nobody had written down") {
+		t.Errorf("the GM wasn't told: %s", all)
+	}
+	table := ember(t, log, 1, nil)
+	for _, e := range log.Events() {
+		if e.Kind == game.Hand && strings.Contains(table.tell("lasinne", e), "written down") {
+			t.Error("Lasinne was told that nobody had known of it")
+		}
 	}
 }

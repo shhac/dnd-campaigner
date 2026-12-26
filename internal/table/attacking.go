@@ -26,10 +26,10 @@ type attackArgs struct {
 }
 
 func (t *Table) attackTool(seenBy seat.Field) seat.Tool {
-	return seat.NewTool("attack", "Have a party member attack somebody or something, with an attack from their sheet. The table rolls it against the armour class you gave with foe and, if it lands, takes the hit points. This settles what they last tried, if they are waiting on you. For an attack on another party member, use strike.",
+	return seat.NewTool("attack", "Have a party member attack somebody or something, with an attack from their sheet or anything that comes to hand. The table rolls it against the armour class you gave with foe and, if it lands, takes the hit points. This settles what they last tried, if they are waiting on you. For an attack on another party member, use strike.",
 		seat.Object(
 			seat.Text("who", "The party member attacking."),
-			seat.Text("with", "Which attack, as it's called on their sheet."),
+			seat.Text("with", "Which attack, as it's called on their sheet, or what else they hit with, such as \"a chair\" or \"their fist\"."),
 			seat.Text("against", "Who or what they attack, as you named it with foe."),
 			seat.Maybe(seat.OneOf("mode", "Leave out for a normal roll.", string(dice.Normal), string(dice.Advantage), string(dice.Disadvantage))),
 			seat.Maybe(seat.Text("extra", "Dice that count towards hitting as well, such as 1d8 for a friend's inspiration, or -1d6 for something that hinders them.")),
@@ -51,7 +51,7 @@ func (t *Table) aimedWith(a attackArgs) []passage {
 }
 
 func (t *Table) attack(now *turn, a attackArgs) (string, error) {
-	c, w, f, err := t.targets(a)
+	c, w, f, err := t.targets(now, a)
 	if err != nil {
 		return "", err
 	}
@@ -94,21 +94,28 @@ func (t *Table) attack(now *turn, a attackArgs) (string, error) {
 }
 
 // targets is who attacks whom and with what, or why they can't.
-func (t *Table) targets(a attackArgs) (c campaign.Character, w campaign.Attack, f game.Foe, err error) {
+func (t *Table) targets(now *turn, a attackArgs) (c campaign.Character, w campaign.Attack, f game.Foe, err error) {
+	if err := needs(a.With); err != nil {
+		return c, w, f, err
+	}
 	if c, err = t.member(a.Who); err != nil {
 		return c, w, f, err
 	}
 	w, armed := c.Sheet.Attack(a.With)
 	f, known := t.foe(a.Against)
 	switch {
-	case !armed:
-		return c, w, f, seat.Refuse("%s has no attack called %q. On their sheet: %s. For a spell that's saved against, roll the save and use hurt.", c.Name, a.With, strings.Join(weapons(c.Sheet), ", "))
 	case t.Campaign.Answers(a.Against):
 		return c, w, f, seat.Refuse("For an attack on one of the party, use strike.")
 	case !known:
 		return c, w, f, unset(t, a.Against)
 	case f.Points.Left == 0:
 		return c, w, f, seat.Refuse("%s is down already. Use no_roll, and narrate what they do.", capital(t.foeName(f)))
+	}
+	if !armed {
+		if now.once("attacking with " + a.With) {
+			return c, w, f, seat.Refuse("%s has no attack called %q. On their sheet: %s. For a spell that's saved against, roll the save and use hurt. If it's a fist, or something they've picked up, do this again: it's rolled with only their strength.", c.Name, a.With, strings.Join(weapons(c.Sheet), ", "))
+		}
+		w = c.Sheet.Improvise(game.Bare(a.With))
 	}
 	w.Damage = cmp.Or(strings.TrimSpace(a.Damage), w.Damage)
 	return c, w, f, errors.Join(harmful(w.Damage), harmful(cmp.Or(a.More, "1")))

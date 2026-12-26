@@ -158,10 +158,11 @@ func (t *Table) tellAbsent(now *turn, id string, a sayArgs) error {
 	return seat.Refuse("%s isn't here with you, and won't hear that. %s If you're on your way to them, use go first. If you've come to find them, say so with act and end your turn, and the Game Master will bring them. If you didn't mean them to hear, say it again just as you did.", name, walkable(t.state().Sights[place].Ways))
 }
 
-// scattered tells the GM what it costs to have the party in several places.
+// scattered has the GM give everybody their share of play when the party is in
+// several places. It's for them to say whether they come back together.
 func (t *Table) scattered(s game.State) string {
 	if len(places(s)) < 3 {
 		return ""
 	}
-	return fmt.Sprintf("The party is in %d places at once, which is hard to follow for whoever is watching. Bring some of them together as soon as it would be natural.", len(places(s)))
+	return fmt.Sprintf("The party is in %d places at once. Give each place its share, stay long enough in one to get somewhere, and say plainly where we are each time that changes. Whether they come back together is up to them.", len(places(s)))
 }

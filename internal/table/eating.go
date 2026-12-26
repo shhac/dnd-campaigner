@@ -148,7 +148,8 @@ func merry(name string) bool {
 // drinking, or not.
 var ends = map[string]string{
 	game.Hungry: "you've eaten", game.Famished: "you've eaten",
-	game.Thirsty: "you've had a drink", game.Parched: "you've had a drink",
+	game.Overfull: "it settles",
+	game.Thirsty:  "you've had a drink", game.Parched: "you've had a drink",
 	game.Tipsy: "it wears off", game.Drunk: "it wears off", game.Legless: "it wears off",
 }
 
@@ -161,9 +162,10 @@ func (t *Table) head(id string) int {
 	return max(1, ordinaryHead+c.Sheet.Abilities["CON"]/2)
 }
 
-// having is what somebody has as they do something. An AI is asked, and refused
-// once it's more than anybody would want. A person isn't: what they have is made
-// out from their words, and it's their own business how much.
+// having is what somebody has as they do something. An AI is asked, and stopped
+// once in a turn when it's more than anybody would want, or it would never put
+// the cup down. A person isn't: what they have is made out from their words. Either
+// can have too much, and feel it.
 func (t *Table) having(now *turn, id string, a actArgs) (string, error) {
 	s := t.state()
 	if s.Clock == 0 {
@@ -178,16 +180,24 @@ func (t *Table) having(now *turn, id string, a actArgs) (string, error) {
 		}
 		return "", nil
 	}
-	n := s.Needs[id]
-	switch {
-	case (a.Having == game.Bite || a.Having == game.Meal) && n.Full(s.Clock):
-		return "", seat.Refuse("You've eaten, and you're full. Do something else, and leave the food where it is.")
-	case a.Having == game.Drink && n.Quenched(s.Clock):
-		return "", seat.Refuse("You've had a drink, and don't want another yet. Do something else, and leave the cup where it is.")
-	case a.Having == game.Strong && n.Drinks(s.Clock) > 3*t.head(id):
-		return "", seat.Refuse("You couldn't keep another one down. Do something else.")
+	if enough := t.enough(s, id, a.Having); enough != "" && now.once(enough) {
+		return "", seat.Refuse("%s Do something else, and leave it where it is. If you'd have it all the same, do this again just as it was, and you'll feel it.", enough)
 	}
 	return a.Having, nil
+}
+
+// enough is why somebody wouldn't want any more of something, if they wouldn't.
+func (t *Table) enough(s game.State, id, what string) string {
+	n := s.Needs[id]
+	switch {
+	case (what == game.Bite || what == game.Meal) && n.Full(s.Clock):
+		return "You've eaten, and you're full."
+	case what == game.Drink && n.Quenched(s.Clock):
+		return "You've had a drink, and don't want another yet."
+	case what == game.Strong && n.Drinks(s.Clock) > 3*t.head(id):
+		return "You could hardly keep another one down."
+	}
+	return ""
 }
 
 // madeOut is what somebody had, going by the words for it.
