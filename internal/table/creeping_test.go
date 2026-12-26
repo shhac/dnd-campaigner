@@ -166,6 +166,20 @@ func TestTheGMCanPutTheClockBackOverWhatCrept(t *testing.T) {
 	}
 }
 
+func TestTheClockCanBePutRightInTheMiddleOfATalk(t *testing.T) {
+	table := watched(t)
+	records(t, table, game.Event{Kind: game.Speech, Actor: "ossara", Text: "Drakkenne, what do you say?", To: []string{"drakkenne"}, SeenBy: withGM([]string{"ossara", "drakkenne"})})
+	table.spokenTo["drakkenne"] = "ossara"
+	for _, skip := range []timeArgs{{Minutes: 5}, {Until: "17:30"}} {
+		if _, err := table.passTime(&turn{who: game.GM}, skip); err == nil {
+			t.Errorf("time went by before somebody could answer: %+v", skip)
+		}
+	}
+	if _, err := table.passTime(&turn{who: game.GM}, timeArgs{Until: "16:38"}); err != nil {
+		t.Errorf("the clock can't be put right while somebody has yet to answer: %v", err)
+	}
+}
+
 func TestWordsSentWithAnAttemptAreHeard(t *testing.T) {
 	table := watched(t)
 	now := &turn{who: "ossara"}

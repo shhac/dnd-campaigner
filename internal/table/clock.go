@@ -17,6 +17,7 @@ import (
 const (
 	longestScene = 12 * game.Hour
 	longestSkip  = 100 * game.DayLong
+	aMoment      = 10               // how many minutes out the clock can be found to be in the middle of a conversation, as when a bell strikes
 	soon         = 3 * game.DayLong // how far ahead the GM is reminded of what's coming
 )
 
@@ -118,9 +119,6 @@ func (t *Table) passTime(now *turn, a timeArgs) (string, error) {
 	if err := t.nobodyDying(s.Present()); err != nil {
 		return "", err
 	}
-	if err := t.unheard(now, allBehind); err != nil {
-		return "", err
-	}
 	minutes := a.Minutes
 	if a.Until != "" {
 		clock, err := t.when(a.Until, a.Day)
@@ -131,6 +129,11 @@ func (t *Table) passTime(now *turn, a timeArgs) (string, error) {
 	}
 	if minutes <= 0 || minutes > longestSkip {
 		return "", seat.Refuse("It's %s. Say how many minutes pass, or an hour that's still to come.", t.Campaign.Time.Dated(s.Clock))
+	}
+	if a.Until == "" || minutes > aMoment { // otherwise they're only putting the clock right
+		if err := t.unheard(now, allBehind); err != nil {
+			return "", err
+		}
 	}
 	if err := t.unasked(now, minutes); err != nil {
 		return "", err
