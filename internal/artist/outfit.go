@@ -44,7 +44,9 @@ func (a Artist) Outfit(ctx context.Context, f art.Fitting, to string) error {
 	}
 	shows["clothes"] = f.Clothes
 	done := filepath.Join(desk, "done")
-	if err := hang(drawn, done, art.Tags{Who: filepath.Base(f.Face), Look: f.Look, For: "in " + f.Clothes, Shows: shows}); err != nil {
+	tags := art.Tags{Who: filepath.Base(f.Face), Look: f.Look, For: "in " + f.Clothes, Shows: shows}
+	tags.Made.From, tags.Made.SHA256 = f.From, f.Sum
+	if err := hang(drawn, done, tags); err != nil {
 		return err
 	}
 	kept := filepath.Join(to, filepath.FromSlash(f.Face))

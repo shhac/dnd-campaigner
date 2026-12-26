@@ -66,7 +66,7 @@ func (t *Table) sceneOf(words string) (scene, bool) {
 		if i < from {
 			break
 		}
-		if !e.Played() || !quotes(e.Text, words) {
+		if !e.Played() || !seat.Quotes(e.Text, words) {
 			continue
 		}
 		s := scene{of: e, before: events[:i+1], then: game.Replay(events[:i+1])}

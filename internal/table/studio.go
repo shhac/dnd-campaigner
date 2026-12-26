@@ -12,7 +12,7 @@ type studio struct {
 }
 
 func newStudio() studio {
-	return studio{desks: make(chan struct{}, maxDrawing), done: make(chan func() error, maxDrawn+maxPlaces+maxMoments)}
+	return studio{desks: make(chan struct{}, maxDrawing), done: make(chan func() error, maxDrawn+maxPlaces+maxMoments+maxTried)}
 }
 
 // atADesk draws something once there's room to, and does what that comes back

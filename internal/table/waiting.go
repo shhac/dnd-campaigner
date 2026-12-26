@@ -161,9 +161,7 @@ func (t *Table) willing(now *turn, ids []string, a moveArgs) error {
 	if s.Past == game.Telling || now.purpose != toPlay {
 		return nil
 	}
-	ids = slices.DeleteFunc(slices.Clone(ids), func(id string) bool {
-		return game.Outside(id) || s.Helpless(id) || s.Places[id] == a.Place || s.Wishes[id].Wants == game.ToGo || s.Bound[id] != ""
-	})
+	ids = t.unwilling(s, ids, a)
 	switch explained := strings.TrimSpace(a.Why) != ""; {
 	case len(ids) == 0 || ((a.Taken || setting) && explained):
 		return nil
@@ -177,10 +175,39 @@ func (t *Table) willing(now *turn, ids []string, a moveArgs) error {
 	if i := slices.IndexFunc(ids, func(id string) bool { return t.played.seated[id] && !t.hadTurnHere(id) }); i >= 0 {
 		return seat.Refuse("A person plays %s, and hasn't had the chance to say whether they'd go. Hand over to them first. If they're taken or carried, use taken, and say how in why.", t.name(ids[i]))
 	}
-	if !now.once("moving people who haven't said they'd go") {
+	ids = slices.DeleteFunc(ids, func(id string) bool { return t.agreed(id, a.Agreed) })
+	if len(ids) == 0 || !now.once("moving people who haven't said they'd go") {
 		return nil
 	}
-	return seat.Refuse("Where %s goes is up to them. If they haven't agreed to go, give them a reason to, and hand over: they can go by themselves. If they're taken or carried, use taken, and say how in why. If they have agreed, do it again just as you did.", strings.Join(t.names(ids), " and "))
+	return seat.Refuse("Where %s goes is up to them. If they haven't agreed to go, give them a reason to, and hand over: they can go by themselves. If they're taken or carried, use taken, and say how in why. If they have agreed, put what they said in agreed, or do it again just as you did.", strings.Join(t.names(ids), " and "))
+}
+
+// unwilling is who, of these, nothing on record says would go.
+func (t *Table) unwilling(s game.State, ids []string, a moveArgs) []string {
+	return slices.DeleteFunc(slices.Clone(ids), func(id string) bool {
+		return game.Outside(id) || s.Helpless(id) || s.Places[id] == a.Place || s.Wishes[id].Wants == game.ToGo || s.Bound[id] != ""
+	})
+}
+
+// agreed is whether one of these is something that a person has said or done since
+// they got where they are. What it amounts to is for the GM to judge.
+func (t *Table) agreed(id string, words []string) bool {
+	for _, e := range t.Log.Events()[t.cameHere(id):] {
+		if e.Actor == id && e.Played() && slices.ContainsFunc(words, func(w string) bool { return seat.Quotes(e.Text, w) }) {
+			return true
+		}
+	}
+	return false
+}
+
+// cameHere is how much had happened when somebody got where they are.
+func (t *Table) cameHere(id string) int {
+	for i, e := range slices.Backward(t.Log.Events()) {
+		if e.Puts(id) || (e.Walked() && e.Actor == id) {
+			return i + 1
+		}
+	}
+	return 0
 }
 
 // hadTurnHere is whether somebody has had a turn since they got where they are.
@@ -190,7 +217,7 @@ func (t *Table) hadTurnHere(id string) bool {
 		if e.Actor == id && (e.Played() || e.Walked()) {
 			return true
 		}
-		if slices.Contains(e.Who, id) && slices.Contains([]game.Kind{game.Move, game.Arrival, game.Prologue}, e.Kind) {
+		if e.Puts(id) {
 			return t.turned[id] > i
 		}
 	}

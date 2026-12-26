@@ -90,7 +90,7 @@ func (t *Table) vowed(id string, a sayArgs) ([]string, error) {
 	if strings.TrimSpace(a.Vow) == "" {
 		return nil, nil
 	}
-	if !quotes(a.Text, a.Vow) {
+	if !seat.Quotes(a.Text, a.Vow) {
 		return nil, seat.Refuse("Put in promising only words that are in text, just as they are there.")
 	}
 	heard := t.hears(id, a.To)
@@ -128,16 +128,6 @@ func (t *Table) promisees(from string, heard, names []string) ([]string, error) 
 	return nil, seat.Refuse("Say who you're promising, in promised_to: %s", strings.Join(t.namesTo(from, others), ", "))
 }
 
-// quotes is whether some words are in a text, whatever the quotation marks and
-// spaces are like.
-func quotes(text, words string) bool {
-	plain := func(s string) string {
-		s = strings.NewReplacer("’", "'", "‘", "'", "“", "\"", "”", "\"").Replace(s)
-		return strings.Trim(strings.ToLower(strings.Join(strings.Fields(s), " ")), ".,;:!?\" ")
-	}
-	return plain(words) != "" && strings.Contains(plain(text), plain(words))
-}
-
 func (t *Table) vow(said game.Event, words string, to []string) error {
 	_, err := t.write(game.Event{Kind: game.Promised, Actor: game.GM, Who: []string{said.Actor}, To: to, Text: game.Unquoted(strings.TrimSpace(words)), Of: said.Seq, SeenBy: said.SeenBy})
 	return err
@@ -152,7 +142,7 @@ func (t *Table) promise(_ *turn, a promiseArgs) (string, error) {
 		return "", seat.Refuse("Give only the promise itself.")
 	}
 	for _, e := range slices.Backward(t.Log.Events()) {
-		if e.Kind != game.Speech || e.Actor != who || !quotes(e.Text, a.Words) {
+		if e.Kind != game.Speech || e.Actor != who || !seat.Quotes(e.Text, a.Words) {
 			continue
 		}
 		if slices.ContainsFunc(t.state().Promises, func(p game.Promise) bool { return p.Said == e.Seq }) {
@@ -226,8 +216,30 @@ func (t *Table) tellPromise(to string, e game.Event) string {
 }
 
 // unread asks once, as a scene ends, how anybody who has had a lot to say in it
-// seems by now.
+// seems by now, unless it has been asked already.
 func (t *Table) unread(now *turn) error {
+	who := t.muchHeard()
+	if len(who) == 0 || t.nearlyOver() || !now.once("how somebody seems") {
+		return nil
+	}
+	return seat.Refuse("How does the party find %s by now? %s Then end the scene again. If nothing's worth saying, end it again just as you did.", strings.Join(who, ", "), sayHow)
+}
+
+const sayHow = "If somebody has come to seem warmer or colder, or has never been said to seem anything, use introduce with seems, and to if it isn't the same for all of them."
+
+// seeming asks the same in the last turns of a scene, so that it isn't asked once
+// its ending has been told.
+func (t *Table) seeming() []string {
+	who := t.muchHeard()
+	if len(who) == 0 || !t.nearlyOver() {
+		return nil
+	}
+	return []string{"How does the party find " + strings.Join(who, ", ") + " by now? " + sayHow}
+}
+
+// muchHeard is who the party has heard a lot from in this scene, and not been told
+// since how they seem.
+func (t *Table) muchHeard() []string {
 	words := map[string]int{}
 	for _, e := range slices.Backward(t.Log.Events()) {
 		if e.Kind == game.Beat || (e.Kind == game.Session && !e.Closed) {
@@ -246,10 +258,7 @@ func (t *Table) unread(now *turn) error {
 			who = append(who, t.name(id))
 		}
 	}
-	if len(who) == 0 || !now.once("how somebody seems") {
-		return nil
-	}
-	return seat.Refuse("How does the party find %s by now? If somebody has come to seem warmer or colder, or has never been said to seem anything, use introduce with seems, and to if it isn't the same for all of them. Then end the scene again. If nothing's worth saying, end it again just as you did.", strings.Join(who, ", "))
+	return who
 }
 
 // wonders keeps the questions that are about somebody this person has met.

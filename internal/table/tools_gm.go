@@ -38,6 +38,7 @@ type (
 		Why    string   `json:"why"`
 		Unseen bool     `json:"unseen"`
 		Taken  bool     `json:"taken"`
+		Agreed []string `json:"agreed"`
 	}
 	arriveArgs struct {
 		Who   string `json:"who"`
@@ -52,7 +53,7 @@ type (
 func (t *Table) gmTools() []seat.Tool {
 	to := seat.List("to", "Who perceives this: names, or \"everyone\". If it's said quietly, or only some are close enough or sharp enough to catch it, name them.")
 	seenBy := seat.Maybe(seat.List("seen_by", "Other party members who would see the roll. The one rolling always does."))
-	return inOrder(append(slices.Concat(t.castGMTools(), []seat.Tool{t.describeTool(), t.foundOutTool(), t.plainTool(), t.promiseTool(), t.outcomeTool()}, t.footingTools(), t.sceneryTools(), t.healthTools(), []seat.Tool{t.dressTool(), t.strikeTool(), t.foeTool(), t.attackTool(seenBy)}, t.countingTools(), t.belongingTools(), t.clockTools(), []seat.Tool{t.weatherTool(), t.eatTool()}, t.momentTools()),
+	return t.inOrder(append(slices.Concat(t.castGMTools(), []seat.Tool{t.describeTool(), t.foundOutTool(), t.plainTool(), t.promiseTool(), t.outcomeTool()}, t.footingTools(), t.sceneryTools(), t.healthTools(), []seat.Tool{t.dressTool(), t.strikeTool(), t.foeTool(), t.attackTool(seenBy)}, t.countingTools(), t.belongingTools(), t.clockTools(), []seat.Tool{t.weatherTool(), t.eatTool()}, t.momentTools()),
 		seat.NewTool("narrate", "Describe what the party perceives. People speak for themselves, so don't write their words here: cue them.",
 			seat.Object(seat.Text("text", "Prose for the players. No DCs, no numbers, nothing they couldn't perceive."), to),
 			narrating(t, vetted(t, t.narrated, gmTool(t, func(_ *turn, a narrateArgs) (string, error) {
@@ -71,6 +72,7 @@ func (t *Table) gmTools() []seat.Tool {
 		seat.NewTool("move", "Put people in a different place from the others, or bring them back. The party go where they like on their own, and you're told when one of them wants to go somewhere further. So move one of them only to give them that, when they've agreed to go, or when they're taken or carried. They hear and see only what happens where they are. Those they leave are told that they've gone, though not where, and those they come to that they're there.",
 			seat.Object(seat.List("who", "Everyone who moves, in the party or brought in with enter."), seat.Text("place", "A short name for where they are now. Use the same name to bring people together."),
 				seat.Maybe(seat.Text("why", "Why they go, in a sentence with their name in it, such as \"Ossara has gone back for the lamp.\" Only those who move are told. Leave out if they've just said so themselves.")),
+				seat.Maybe(seat.List("agreed", "For each of the party who has agreed to go, a few of the exact words they said, or what they did that showed it.")),
 				seat.Maybe(seat.Flag("taken", "true if somebody of the party goes whether they like it or not: dragged off, carried, or swept away. Say how in why.")),
 				seat.Maybe(seat.Flag("unseen", "true if nobody they leave, or come to, should notice."))),
 			vetted(t, t.moved, gmTool(t, t.move))),
@@ -112,7 +114,7 @@ func gmTool[T any](t *Table, do func(*turn, T) (string, error)) func(context.Con
 			return "", handedOver
 		}
 		if t.finished() {
-			return "", seat.Refuse("That was the last scene. End your turn here.")
+			return "", allOver
 		}
 		if t.state().Blow != nil {
 			return "", coming

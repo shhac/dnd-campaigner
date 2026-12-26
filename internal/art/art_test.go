@@ -40,6 +40,9 @@ func TestEveryPictureInTheRepoIsTaggedAndUpToDate(t *testing.T) {
 				nobody(t, name, p)
 				continue
 			}
+			if kept, worn := strings.CutPrefix(p.Look, Worn); worn && strings.Trim(kept, "0123456789") == "" {
+				t.Errorf("%s has a number for a name, which a game could draw something else over", name)
+			}
 			text, err := fs.ReadFile(os.DirFS(dir), p.Made.From)
 			if err != nil {
 				t.Errorf("%s was drawn from a description that isn't there: %v", name, err)

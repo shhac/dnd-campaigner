@@ -48,7 +48,7 @@ func TestNobodyHasATurnSomewhereThatIsntDescribed(t *testing.T) {
 	if d := told["Drakkenne"]; !strings.Contains(d, "A square with a well.") || strings.Contains(d, "Hay") {
 		t.Errorf("Drakkenne was told %q", d)
 	}
-	if o := told["Ossara"]; !strings.Contains(o, "You're at the loft. Hay to the rafters. Nobody else is here with you. Only you know this about it, unless you've told somebody: The third board lifts.") || strings.Contains(o, "well") {
+	if o := told["Ossara"]; !strings.Contains(o, "You're at the loft. Hay to the rafters. Only you know this about it, unless you've told somebody: The third board lifts. Nobody else is here with you.") || strings.Contains(o, "well") {
 		t.Errorf("Ossara was told %q", o)
 	}
 }

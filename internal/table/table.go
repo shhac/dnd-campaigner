@@ -15,6 +15,7 @@ import (
 
 	"github.com/shhac/dnd-campaigner/internal/art"
 	"github.com/shhac/dnd-campaigner/internal/campaign"
+	"github.com/shhac/dnd-campaigner/internal/continuity"
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/explain"
 	"github.com/shhac/dnd-campaigner/internal/game"
@@ -59,9 +60,15 @@ type Config struct {
 	// DrawOutfit draws somebody in clothes that nobody has drawn them in, for an owner
 	// who wants that.
 	DrawOutfit func(context.Context, art.Fitting) error
+	// Suits says which of the clothes that somebody has been drawn in would pass for
+	// those they've put on, or -1 if none would. Without it, none does.
+	Suits func(ctx context.Context, clad string, drawn []string) (int, error)
 	// Overhear reads what the GM is about to tell some people, given what has
 	// happened lately, and finds what they couldn't know. Without it, nobody does.
 	Overhear func(ctx context.Context, lately []string, to, passage string) (overhear.Slip, bool)
+	// Compare finds what's on record that the story has left behind. Without it,
+	// nobody does.
+	Compare func(ctx context.Context, record string, story []string) []continuity.Lag
 	// Recap reminds somebody of the last session. Without it, nobody is reminded.
 	Recap func(context.Context, recap.Story) ([]recap.Page, error)
 	// Weigh finds what somebody's choices changed, as a session ends. Without it,
@@ -74,6 +81,9 @@ type Config struct {
 	// lines that somebody is trying to remember. Without them, nobody does.
 	Tallies func(context.Context, remember.Scene) ([]remember.Deed, error)
 	Search  func(ctx context.Context, question string, lines []remember.Line) ([]int, error)
+	// Reflex is how soon after an answer a tool can only be being used by somebody
+	// who hadn't read it. At nought, everybody always has.
+	Reflex time.Duration
 	// Answer answers what somebody asks about the game, from what they've seen of it.
 	// Without it, the GM is asked.
 	Answer func(context.Context, explain.Question) (explain.Answer, error)
@@ -130,8 +140,10 @@ type Table struct {
 	// looked is the last thing that each who's ready for something has seen, and that
 	// wasn't it.
 	looked map[string]int
-	view   view
-	held   held
+	// compared is how much had happened when the record was last held up against it.
+	compared int
+	view     view
+	held     held
 	// silent counts the turns others have had since each character's last.
 	silent map[string]int
 
@@ -146,8 +158,7 @@ type Table struct {
 	prompted map[string]prompted
 	beside   map[string][]string
 	going    []string
-	// guarding is what each conversation was last told in full of their own secrets.
-	guarding map[string]string
+	heard    lastTold
 
 	// work is whatever goes on in the background, which is over before the table is.
 	work sync.WaitGroup
@@ -179,7 +190,7 @@ func New(c Config) *Table {
 	if c.Log != nil { // there is none when seats are only being checked
 		c.Campaign = c.Campaign.Grown(c.Log.State())
 	}
-	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, hurried: map[string]bool{}, edged: map[string]bool{}, silent: map[string]int{}, questions: map[string]question{}, spokenTo: map[string]string{}, turned: map[string]int{}, looked: map[string]int{}, unseen: map[string]stealth{}, guards: map[string]guard{}, portraits: portraits{looks: map[string]art.Looks{}, sewn: map[string]bool{}}, backdrops: backdrops{asked: map[string]bool{}}, plates: plates{asked: map[int]bool{}}, studio: newStudio(), tallying: tallying{done: make(chan func() error, 1)}, prompted: map[string]prompted{}, beside: map[string][]string{}, guarding: map[string]string{}, played: newPlayed()}
+	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, hurried: map[string]bool{}, edged: map[string]bool{}, silent: map[string]int{}, questions: map[string]question{}, spokenTo: map[string]string{}, turned: map[string]int{}, looked: map[string]int{}, unseen: map[string]stealth{}, guards: map[string]guard{}, portraits: portraits{looks: map[string]art.Looks{}, sewn: map[string]bool{}, tried: map[string]bool{}}, backdrops: backdrops{asked: map[string]bool{}}, plates: plates{asked: map[int]bool{}}, studio: newStudio(), tallying: tallying{done: make(chan func() error, 1)}, prompted: map[string]prompted{}, beside: map[string][]string{}, heard: lastTold{}, played: newPlayed()}
 }
 
 // Play runs the session until it ends or ctx is cancelled. A cancelled session

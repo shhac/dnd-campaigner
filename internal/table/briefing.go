@@ -43,6 +43,9 @@ func (t *Table) gmBriefing(last bool) string {
 	return strings.Join(lines, "\n")
 }
 
+// nearlyOver is whether a scene is in its last turns.
+func (t *Table) nearlyOver() bool { return maxRounds-t.rounds <= fewLeft }
+
 func turnsLeft(n int) string {
 	if n <= 1 {
 		return "one more turn of yours"
@@ -84,6 +87,7 @@ func (t *Table) standing(s game.State) []string {
 		lines = append(lines, odd)
 	}
 	lines = append(lines, t.unsaidLines()...)
+	lines = append(lines, t.seeming()...)
 	if worn := t.wornOut(game.GM); len(worn) > 0 {
 		lines = append(lines, "You've used these so often lately that they've stopped meaning anything, so find other words: “"+strings.Join(worn, "”; “")+"”.")
 	}

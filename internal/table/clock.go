@@ -267,6 +267,9 @@ func (t *Table) time(id string) string {
 		return ""
 	}
 	told := "It's " + t.Campaign.Time.Say(clock) + "."
+	if t.sinceClock(id) {
+		told = "It was " + t.Campaign.Time.Say(clock) + " when you last knew the hour, and a little time has gone by since."
+	}
 	for _, d := range t.known(id).Deadlines {
 		if d.Due > clock {
 			told += fmt.Sprintf(" By %s, in %s: %s.", t.Campaign.Time.Say(d.Due), game.Span(d.Due-clock), d.What)
@@ -275,4 +278,26 @@ func (t *Table) time(id string) string {
 		}
 	}
 	return told + "\n\n"
+}
+
+// aWhile is how many things have to be said and done before the hour that people
+// were last told is a little out. The clock itself waits for the GM.
+const aWhile = 8
+
+// sinceClock is whether that much has happened in front of somebody since the clock
+// last moved.
+func (t *Table) sinceClock(id string) bool {
+	seen := 0
+	for _, e := range slices.Backward(t.Log.Events()) {
+		if e.Clock > 0 {
+			return false
+		}
+		if e.Played() && e.Witnessed(id) {
+			seen++
+		}
+		if seen == aWhile {
+			return true
+		}
+	}
+	return false
 }

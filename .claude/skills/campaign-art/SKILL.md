@@ -19,6 +19,10 @@ argument-hint: "[campaign] [who or where]"
 2. Get it right before going on. Every other mood, light and outfit is made from it, with the same face and the same clothes.
 3. Keep raw drawings in `.ai-cache/`, which isn't committed. Commit only the finished `.webp` files, their tags and the reference.
 
+## Keeping what a game drew
+
+An outfit goes in `worn-{name}/` beside the character's own, so that what they start in stays the same and this is used when they next put on something like it. A place or a stranger goes in as `campaigns/README.md` says. Take out anything that tells what happened, and redraw what isn't good enough.
+
 ## Look at every picture, large
 
 Two arms, both joined to the body, and the right number of fingers. A shield hides the forearm and hand that hold it. Straight things are straight. Nothing floats: a cup is on its saucer and the saucer is in a hand. Somebody hurt by words touches no part of themselves, so that they never look injured. Then put a person's moods side by side and check that only the face and stance change.

@@ -70,8 +70,8 @@ func (t *Table) goWith(id string) {
 	}
 }
 
-// tooSoon stops the GM once in a turn from cutting away from where play is, and
-// otherwise moves play to the first of these people.
+// tooSoon stops the GM once in a turn from cutting away from where play is, to
+// these people.
 func (t *Table) tooSoon(now *turn, ids ...string) error {
 	if slices.ContainsFunc(ids, t.inView) {
 		return nil
@@ -79,8 +79,14 @@ func (t *Table) tooSoon(now *turn, ids ...string) error {
 	if t.lingers() && now.once("cutting away") {
 		return seat.Refuse("It's too soon to cut away from %q, where hardly anything has happened since we got there. Hand over to someone there: %s. If this really can't wait, do it again just as you did.", t.view.place, strings.Join(t.names(t.able(t.state().At(t.view.place))), ", "))
 	}
-	t.turnTo(ids[0])
 	return nil
+}
+
+// cutTo moves play to the first of these people, unless it's with one of them.
+func (t *Table) cutTo(ids ...string) {
+	if !slices.ContainsFunc(ids, t.inView) {
+		t.turnTo(ids[0])
+	}
 }
 
 // withinHearing is whether a shout carries between somebody and where play is, so

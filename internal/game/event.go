@@ -216,6 +216,11 @@ func (e Event) Played() bool {
 // and not because the GM put them there.
 func (e Event) Walked() bool { return e.Kind == Move && e.Actor != "" && e.Actor != GM }
 
+// Puts is whether this brought one of the party to where they then were.
+func (e Event) Puts(id string) bool {
+	return slices.Contains(e.Who, id) && slices.Contains([]Kind{Move, Arrival, Prologue}, e.Kind)
+}
+
 // Others is everyone who knows of the event besides the GM, who always does, and
 // whoever did it.
 func (e Event) Others() []string {

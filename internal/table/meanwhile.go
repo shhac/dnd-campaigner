@@ -8,6 +8,7 @@ import (
 	"sync"
 
 	"github.com/shhac/dnd-campaigner/internal/game"
+	"github.com/shhac/dnd-campaigner/internal/seat"
 )
 
 // This file holds back what the GM tells people who are somewhere else, until
@@ -101,7 +102,7 @@ func (t *Table) release(due func(game.Event) bool) error {
 func (t *Table) untold(words string) bool {
 	t.held.mu.Lock()
 	defer t.held.mu.Unlock()
-	return slices.ContainsFunc(t.held.waits, func(h game.Event) bool { return quotes(h.Text, words) })
+	return slices.ContainsFunc(t.held.waits, func(h game.Event) bool { return seat.Quotes(h.Text, words) })
 }
 
 // yetToCome reminds the GM of what play hasn't got to.

@@ -27,6 +27,28 @@ func (t *Table) contextWith(id string, docs []campaign.Doc, upTo int) string {
 	return t.context(id, docs, events)
 }
 
+// asThingsStand is what's told in full only once in a conversation, so that
+// somebody who is told that it's as it was has it, however the conversation began.
+func (t *Table) asThingsStand(id string) string {
+	s := t.state()
+	var parts []string
+	if place, there := s.Where(id); there {
+		if like := t.likeness(id, s); like != "" {
+			parts = append(parts, "You're "+standingAt(place)+"."+like)
+		}
+	}
+	if aim := s.Aims[id].What; aim != "" {
+		parts = append(parts, inFront(aim))
+	}
+	if secrets, _ := t.keeping(id); secrets != "" {
+		parts = append(parts, strings.TrimSpace(secrets))
+	}
+	if len(parts) == 0 {
+		return ""
+	}
+	return "\n\n<as-things-stand>\n" + strings.Join(parts, "\n\n") + "\n</as-things-stand>"
+}
+
 func (t *Table) gmContext(upTo int) string {
 	events := t.Log.Events()[:upTo]
 	docs := t.Campaign.ForGM(game.Replay(events).Present(), t.Settings.Act, t.state().Past)

@@ -247,10 +247,18 @@ func (t *Table) aims(s game.State) []string {
 
 // bearings is what somebody is trying to do, as their turn starts.
 func (t *Table) bearings(id string) string {
-	if a := t.state().Aims[id]; a.What != "" {
-		return "What's in front of you, though how you deal with it is up to you: " + a.What + "\n\n"
+	a := t.state().Aims[id].What
+	if a == "" {
+		return ""
 	}
-	return ""
+	if t.heard.again(id, "aim", a) {
+		return "What's in front of you is as you were last told, and how you deal with it is still up to you.\n\n"
+	}
+	return inFront(a) + "\n\n"
+}
+
+func inFront(aim string) string {
+	return "What's in front of you, though how you deal with it is up to you: " + aim
 }
 
 func (t *Table) tellFooting(to string, e game.Event) string {

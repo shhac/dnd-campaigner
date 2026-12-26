@@ -6,12 +6,15 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"time"
 
 	"github.com/shhac/dnd-campaigner/internal/art"
 	"github.com/shhac/dnd-campaigner/internal/artist"
 	"github.com/shhac/dnd-campaigner/internal/campaign"
+	"github.com/shhac/dnd-campaigner/internal/continuity"
 	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/explain"
+	"github.com/shhac/dnd-campaigner/internal/fitting"
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/names"
 	"github.com/shhac/dnd-campaigner/internal/overhear"
@@ -75,14 +78,22 @@ func openSession(design *campaign.Campaign, g game.Game, reveal bool) (*session,
 	return s, nil
 }
 
+// reflex is well over how long the engines take between two calls that a model sent
+// together, which is a few hundredths of a second, and well under how long any model
+// takes to read an answer and use a tool because of it.
+const reflex = 300 * time.Millisecond
+
 // helped has a model do what's asked beside the game itself.
 func (s *session) helped(by seat.Model) {
 	s.Overhear = overhear.Reader{Opener: s.Opener, Model: by}.Read
+	s.Reflex = reflex
+	s.Compare = continuity.Reader{Opener: s.Opener, Model: by}.Read
 	s.Answer = explain.Helper{Opener: s.Opener, Model: by}.Answer
 	writer := recap.Writer{Opener: s.Opener, Model: by}
 	s.Recap, s.Weigh = writer.Write, writer.Changes
 	reader := remember.Reader{Opener: s.Opener, Model: by}
 	s.Tallies, s.Search = reader.Deeds, reader.Search
+	s.Suits = fitting.Reader{Opener: s.Opener, Model: by}.Pick
 	s.Tutor = tutor.Tutor{Opener: s.Opener, Model: by}.Ways
 }
 

@@ -22,8 +22,9 @@ const (
 	// Before is how someone looked in the prologue, if they have changed since. It
 	// isn't an outfit, so nobody can change into it.
 	Before = "before"
-	// Worn begins the name of an outfit drawn during a game, which is that game's
-	// alone and which nobody owned before it.
+	// Worn begins the name of an outfit that was first drawn during a game. Nobody
+	// has it of their own, whether it's that game's alone or the campaign has kept it
+	// for whenever they next put on something like it.
 	Worn = "worn-"
 	// Neutral is the picture every other of the same look is drawn from.
 	Neutral = "neutral"

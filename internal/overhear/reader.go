@@ -54,7 +54,7 @@ func (r Reader) Read(ctx context.Context, lately []string, to, passage string) (
 			seat.Maybe(seat.Text("words", "The exact words that tell them, copied from the passage."))),
 		func(_ context.Context, a answerArgs) (string, error) {
 			// Words that aren't in the passage are a sign that it's making things up.
-			slip, found = Slip{Who: a.Who, Words: a.Words}, !a.Fine && a.Words != "" && strings.Contains(plain(passage), plain(a.Words))
+			slip, found = Slip{Who: a.Who, Words: a.Words}, !a.Fine && seat.Quotes(passage, a.Words)
 			return "Thank you. That's all.", nil
 		})
 	about := "<lately>\n" + strings.Join(lately, "\n") + "\n</lately>\n\nAbout to be told: " + to + "\n<passage>\n" + passage + "\n</passage>"
@@ -62,10 +62,4 @@ func (r Reader) Read(ctx context.Context, lately []string, to, passage string) (
 		return Slip{}, false
 	}
 	return slip, found
-}
-
-var curls = strings.NewReplacer("“", "", "”", "", "\"", "", "’", "'", "‘", "'", "…", "", "...", "")
-
-func plain(text string) string {
-	return strings.ToLower(strings.Join(strings.Fields(curls.Replace(text)), " "))
 }

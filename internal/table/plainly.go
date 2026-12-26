@@ -59,13 +59,17 @@ func (t *Table) unsaidLines() []string {
 	if len(due) == 0 || t.state().Past == game.Telling {
 		return nil
 	}
-	return []string{"Nobody can follow the story without these, and you haven't ticked them off. Show each or have it said, in this scene, where it comes up naturally. If it's been said already, tick it off with made_plain:\n- " + strings.Join(due, "\n- ")}
+	when := "in this scene, where it comes up naturally"
+	if t.nearlyOver() {
+		when = "before you tell how this scene ends"
+	}
+	return []string{"Nobody can follow the story without these, and you haven't ticked them off. Show each or have it said, " + when + ". If it's been said already, tick it off with made_plain:\n- " + strings.Join(due, "\n- ")}
 }
 
 // leftUnsaid stops a scene ending, once, with something in it still unsaid.
 func (t *Table) leftUnsaid(now *turn) error {
 	due := t.unsaid(true)
-	if len(due) == 0 || !now.once("something left unsaid") {
+	if len(due) == 0 || t.nearlyOver() || !now.once("something left unsaid") {
 		return nil
 	}
 	return seat.Refuse("%s If you can, get it in before the scene closes. Otherwise close it again just as you did, and work it into the next one.", fmt.Sprintf("Whoever is watching still hasn't been told: %s.", strings.Join(due, "; ")))

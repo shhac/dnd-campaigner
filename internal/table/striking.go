@@ -110,6 +110,7 @@ func (t *Table) swing(now *turn, a strikeArgs) (game.Blow, error) {
 	if err := t.tooSoon(now, c.ID); err != nil {
 		return game.Blow{}, err
 	}
+	t.cutTo(c.ID)
 	if err := t.oriented(c.ID); err != nil {
 		return game.Blow{}, err
 	}

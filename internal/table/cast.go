@@ -223,6 +223,7 @@ func (t *Table) cueable(now *turn, a cueArgs) (string, error) {
 		if err := t.tooSoon(now, id); err != nil {
 			return "", err
 		}
+		t.cutTo(id)
 	}
 	if err := t.oriented(id); err != nil {
 		return "", err

@@ -12,7 +12,10 @@ import (
 // This file has the GM handing over: whom to, what each of them is asked, and their
 // hearing it when their turn comes.
 
-const handedOver = seat.Refusal("You've handed over. End your turn here and let them play.")
+const (
+	handedOver = seat.Refusal("You've handed over. End your turn here and let them play.")
+	allOver    = seat.Refusal("That was the last scene. End your turn here.")
+)
 
 type (
 	handOverArgs struct {
@@ -39,7 +42,7 @@ func (t *Table) handOverTool() seat.Tool {
 			seat.Text("prompt", "What is in front of them, in a sentence. Only they see this."),
 			seat.Flag("decision", "true if they are being asked to agree to, commit to or go along with something."),
 			seat.Maybe(seat.Text("plan", "With decision: what they'd be going along with, in a few words to them, such as \"going in by the cellar\". Name one thing, since several can be in the air at once.")))),
-		vetted(t, t.asked, gmTool(t, t.handOver)))
+		t.handsOn)
 }
 
 func (t *Table) asked(a handOverArgs) []passage {
@@ -51,54 +54,61 @@ func (t *Table) asked(a handOverArgs) []passage {
 	return all
 }
 
-func (t *Table) handOver(now *turn, a handOverArgs) (string, error) {
+// nextUp is who the GM would hand over to, unless something has to come first.
+func (t *Table) nextUp(now *turn, a handOverArgs) ([]string, error) {
 	if now.purpose == toEnd {
-		return "", seat.Refuse("This is how it ends, so nobody answers. End your turn here.")
+		return nil, seat.Refuse("This is how it ends, so nobody answers. End your turn here.")
 	}
 	if err := t.nothingPending(); err != nil {
-		return "", err
+		return nil, err
 	}
 	var ids []string
 	for _, next := range a.Turns {
 		c, err := t.member(next.Who)
 		if err != nil {
-			return "", err
+			return nil, err
 		}
 		if slices.Contains(ids, c.ID) {
-			return "", seat.Refuse("%s is there twice.", c.Name)
+			return nil, seat.Refuse("%s is there twice.", c.Name)
 		}
 		if t.state().Helpless(c.ID) {
-			return "", seat.Refuse("%s can't do anything just now, so hand over to someone who can.", c.Name)
+			return nil, seat.Refuse("%s can't do anything just now, so hand over to someone who can.", c.Name)
 		}
 		if next.Decision == nil {
-			return "", seat.Refuse("Say whether this is a decision for %s.", c.Name)
+			return nil, seat.Refuse("Say whether this is a decision for %s.", c.Name)
 		}
 		if *next.Decision && strings.TrimSpace(next.Plan) == "" {
-			return "", seat.Refuse("Say in plan what %s would be going along with.", c.Name)
+			return nil, seat.Refuse("Say in plan what %s would be going along with.", c.Name)
 		}
 		ids = append(ids, c.ID)
 	}
 	if len(ids) == 0 {
-		return "", seat.Refuse("Name at least one party member.")
+		return nil, seat.Refuse("Name at least one party member.")
 	}
 	if err := now.stillUnsaid(); err != nil {
-		return "", err
+		return nil, err
 	}
 	if err := t.unpaid(now); err != nil {
-		return "", err
+		return nil, err
 	}
 	if err := t.unreplied(); err != nil {
-		return "", err
+		return nil, err
 	}
 	if err := t.tooSoon(now, ids...); err != nil {
-		return "", err
+		return nil, err
 	}
 	if err := t.putOff(now); err != nil {
+		return nil, err
+	}
+	return ids, t.oriented(ids...)
+}
+
+func (t *Table) handOver(now *turn, a handOverArgs) (string, error) {
+	ids, err := t.nextUp(now, a)
+	if err != nil {
 		return "", err
 	}
-	if err := t.oriented(ids...); err != nil {
-		return "", err
-	}
+	t.cutTo(ids...)
 	for i, id := range ids {
 		t.questions[id] = question{a.Turns[i], len(t.Log.Events())}
 	}

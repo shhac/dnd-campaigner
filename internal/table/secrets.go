@@ -286,13 +286,22 @@ func (t *Table) strangersTo(owner, secret, knew string, heard []string, told gam
 
 // secretive is what somebody is keeping, as their turn starts.
 func (t *Table) secretive(id string) string {
+	full, names := t.keeping(id)
+	if full != "" && t.heard.again(id, "secrets", full) {
+		return "What you're keeping to yourself is as you were last told: " + strings.Join(names, "; ") + ". If anything you say or do would give one away, name it in reveals.\n\n"
+	}
+	return full
+}
+
+// keeping is all that somebody is keeping to themselves, and what each thing is
+// called.
+func (t *Table) keeping(id string) (full string, names []string) {
 	all := t.secrets(id)
 	if len(all) == 0 {
-		return ""
+		return "", nil
 	}
 	s, told := t.state(), t.confided(id)
 	lines := []string{"What you're keeping to yourself. Nobody has to be told any of it. If a stranger gets near one, you put them off, lie, or say something smaller. With a friend, it depends on the secret and what's at stake. If anything you say or do would give one away, name it in reveals:"}
-	var names []string
 	for _, k := range all {
 		names = append(names, "“"+k.Name+"”")
 		line := "- “" + k.Name + "”."
@@ -309,12 +318,7 @@ func (t *Table) secretive(id string) string {
 		}
 		lines = append(lines, line)
 	}
-	full := strings.Join(lines, "\n") + "\n\n"
-	if t.guarding[id] == full {
-		return "What you're keeping to yourself is as you were last told: " + strings.Join(names, "; ") + ". If anything you say or do would give one away, name it in reveals.\n\n"
-	}
-	t.guarding[id] = full
-	return full
+	return strings.Join(lines, "\n") + "\n\n", names
 }
 
 func ended(text string) string {

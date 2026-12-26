@@ -129,15 +129,44 @@ func (t *Table) surroundings(id string) string {
 	if place == game.OpeningPlace {
 		told = "You're still where the story opened."
 	}
-	sight := s.Sights[place]
+	switch like := t.likeness(id, s); {
+	case like == "":
+	case t.heard.again(id, "place", place+like):
+		told += " It's as you were last told."
+	default:
+		told += like
+	}
+	if t.changedSince(id, place) {
+		told += " Whatever you've seen happen here since that was said counts for more."
+	}
+	return told + t.among(id, s) + t.weathered(id, s) + "\n\n"
+}
+
+// likeness is what somebody has been told a place they're in is like.
+func (t *Table) likeness(id string, s game.State) string {
+	place, _ := s.Where(id)
+	sight, like := s.Sights[place], ""
 	if sight.Open != "" && !s.Has(id, game.Blinded) {
-		told += " " + sight.Open
+		like = " " + sight.Open
 	}
-	told += t.among(id, s) + t.weathered(id, s)
 	if known := sight.Known[id]; known != "" {
-		told += " Only you know this about it, unless you've told somebody: " + known
+		like += " Only you know this about it, unless you've told somebody: " + known
 	}
-	return told + "\n\n"
+	return like
+}
+
+// changedSince is whether somebody has seen anything done where they are since it
+// was last described, so that what they were told of it may not hold any more.
+func (t *Table) changedSince(id, place string) bool {
+	for _, e := range slices.Backward(t.Log.Events()) {
+		if (e.Kind == game.Described && e.Place == place && len(e.Who) == 0) || e.Puts(id) {
+			return false
+		}
+		if e.Witnessed(id) && slices.Contains([]game.Kind{game.Narration, game.Action, game.Attempt, game.Roll}, e.Kind) {
+			return t.state().Sights[place].Open != ""
+		}
+	}
+	return false
 }
 
 // sight reminds the GM what a place is like, and who knows more about it.

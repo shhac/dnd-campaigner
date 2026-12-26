@@ -3,10 +3,12 @@ package table
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"slices"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/seat"
@@ -30,15 +32,49 @@ type passage struct {
 	after bool
 }
 
+// steps are the tools that move the story on. If one is refused, what was sent along
+// with it was thought of as though it had happened. apart are those that change
+// nothing for anybody, so it never matters what they were sent with.
+var (
+	steps = []string{"narrate", "move", "enter", "exit", "arrive", "cue", "check", "no_roll", "strike", "attack", "hurt", "pass_time", "rest", "end_beat", "hand_over"}
+	apart = []string{"read", "note", "answer_player"}
+)
+
+// noWay is whether an answer isn't something to put right, but the end of a turn.
+func noWay(err error) bool {
+	return errors.Is(err, handedOver) || errors.Is(err, allOver) || errors.Is(err, coming)
+}
+
 // inOrder has the GM's tools used one at a time, in the order it asked. Reading
-// something first takes a while, and what came after it mustn't overtake it.
-func inOrder(tools []seat.Tool) []seat.Tool {
-	var line sync.Mutex
+// something first takes a while, and what came after it mustn't overtake it. Once a
+// step of the story is refused, what was sent with it is held up too, because the GM
+// hadn't heard that when it sent it.
+func (t *Table) inOrder(tools []seat.Tool) []seat.Tool {
+	var (
+		line     sync.Mutex
+		answered time.Time
+		refused  string
+	)
 	for i, tool := range tools {
 		tools[i].Run = func(ctx context.Context, arguments json.RawMessage) (string, error) {
+			sent := time.Now()
 			line.Lock()
 			defer line.Unlock()
-			return tool.Run(ctx, arguments)
+			defer func() { answered = time.Now() }()
+			if sent.Sub(answered) >= t.Reflex {
+				refused = ""
+			}
+			if refused != "" && !slices.Contains(apart, tool.Name) {
+				if tool.Name == "narrate" {
+					t.unsaidNow()
+				}
+				return "", seat.Refuse("Not done, because you sent this before hearing that %s was refused. Put that right first. Then send this again, if it still holds.", refused)
+			}
+			answer, err := tool.Run(ctx, arguments)
+			if err != nil && !noWay(err) && slices.Contains(steps, tool.Name) {
+				refused = tool.Name
+			}
+			return answer, err
 		}
 	}
 	return tools
@@ -67,6 +103,15 @@ func narrating(t *Table, do func(context.Context, narrateArgs) (string, error)) 
 			t.mu.Unlock()
 		}
 		return answer, err
+	}
+}
+
+// unsaidNow notes that the GM's words didn't get through.
+func (t *Table) unsaidNow() {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	if t.turn != nil && t.turn.who == game.GM {
+		t.turn.unsaid = true
 	}
 }
 

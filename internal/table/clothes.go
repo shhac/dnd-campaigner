@@ -18,6 +18,9 @@ const (
 	// maxSewn is how many outfits one session may have drawn, since each takes nine
 	// pictures.
 	maxSewn = 3
+	// maxTried is how many times one session looks for a picture that would pass for
+	// what somebody has put on.
+	maxTried = 12
 )
 
 type (
@@ -123,8 +126,8 @@ func (a wearArgs) clad() (string, error) {
 	return words, nil
 }
 
-// puts is what somebody would have on after changing. Until they've been drawn in
-// clothes like that, their picture stays as it was.
+// puts is what somebody would have on after changing. Until there's a picture of
+// them in clothes like that, theirs stays as it was.
 func (t *Table) puts(s game.State, id, look, clad string) (garb, error) {
 	if clad != "" {
 		return garb{cmp.Or(s.Fitted[game.Fitting(id, clad)], s.Wearing[id]), clad, "wearing " + clad}, nil
@@ -172,40 +175,81 @@ func (t *Table) change(by string, ids []string, a wearArgs) error {
 			return err
 		}
 		for _, id := range together {
-			t.sew(id, clad)
+			if err := t.sew(id, clad); err != nil {
+				return err
+			}
 		}
 		ids = rest
 	}
 	return nil
 }
 
-// sew has somebody drawn in clothes that nobody has drawn them in, if the owner
-// wants that. Nothing waits for it, and if it fails their picture stays as it was.
-func (t *Table) sew(id, clad string) {
+// sew has somebody shown in clothes they've put on, if they weren't at once: in
+// a picture that would pass for them, or else in a new one if the owner wants that.
+// Nothing waits for it, and if it fails their picture stays as it was.
+func (t *Table) sew(id, clad string) error {
 	s, made := t.state(), game.Fitting(id, clad)
-	face := t.Gallery.Face(id, s.Faces[id])
-	p, drawn := t.Gallery.Of(face, art.Usual, art.Neutral)
-	if t.DrawOutfit == nil || clad == "" || !drawn || s.Past == game.Telling || s.Fitted[made] != "" || t.portraits.sewn[made] || len(t.portraits.sewn) == maxSewn {
-		return
+	if clad == "" || s.Past == game.Telling || s.Fitted[made] != "" || t.portraits.tried[made] {
+		return nil
 	}
-	t.portraits.sewn[made] = true
-	f := art.Fitting{Face: face, Picture: p.File, Look: fmt.Sprint(art.Worn, len(t.Log.Events())), Clothes: clad, Shows: p.Shows}
+	face := t.Gallery.Face(id, s.Faces[id])
+	drawn := t.Gallery.Drawn(face)
+	if i := slices.IndexFunc(drawn, func(o art.Outfit) bool { return strings.EqualFold(o.Clothes, clad) }); i >= 0 {
+		return t.fit(id, face, clad, drawn[i].Look)
+	}
+	compares := t.Suits != nil && len(drawn) > 0
+	usual, known := t.Gallery.Of(face, art.Usual, art.Neutral)
+	draws := t.DrawOutfit != nil && known && len(t.portraits.sewn) < maxSewn
+	if (!compares && !draws) || len(t.portraits.tried) == maxTried {
+		return nil
+	}
+	t.portraits.tried[made] = true
+	if draws { // it has its place until it turns out not to be needed
+		t.portraits.sewn[made] = true
+	}
+	f := art.Fitting{Face: face, Picture: usual.File, Look: fmt.Sprint(art.Worn, len(t.Log.Events())), Clothes: clad, Shows: usual.Shows, From: usual.Made.From, Sum: usual.Made.SHA256}
 	if !strings.Contains(face, "/") {
 		f.Face = "party/" + face
 	}
 	t.atADesk(func(ctx context.Context) func() error {
+		if compares {
+			if i, err := t.Suits(ctx, clad, clothesOf(drawn)); err == nil && i >= 0 {
+				return func() error {
+					delete(t.portraits.sewn, made)
+					return t.fit(id, face, clad, drawn[i].Look)
+				}
+			}
+		}
+		if !draws {
+			return func() error { return nil }
+		}
 		err := t.DrawOutfit(ctx, f)
 		return func() error {
 			if err != nil {
 				return t.undrawn(err)
 			}
-			if t.Gallery.Face(id, t.state().Faces[id]) != face {
-				return nil // the GM has given them another meanwhile
-			}
-			_, err := t.write(game.Event{Kind: game.Fitted, Actor: game.GM, Who: []string{id}, Look: f.Look, Clad: clad, SeenBy: []string{game.GM}})
-			return err
+			return t.fit(id, face, clad, f.Look)
 		}
 	})
+	return nil
+}
+
+func clothesOf(drawn []art.Outfit) []string {
+	var all []string
+	for _, o := range drawn {
+		all = append(all, o.Clothes)
+	}
+	return all
+}
+
+// fit has somebody shown in an outfit whenever they have these clothes on, unless
+// the GM has given them another face meanwhile.
+func (t *Table) fit(id, face, clad, look string) error {
+	if t.Gallery.Face(id, t.state().Faces[id]) != face {
+		return nil
+	}
+	_, err := t.write(game.Event{Kind: game.Fitted, Actor: game.GM, Who: []string{id}, Look: look, Clad: clad, SeenBy: []string{game.GM}})
+	return err
 }
 
 func (t *Table) owned(id string) []string {
