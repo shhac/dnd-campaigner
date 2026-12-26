@@ -45,6 +45,16 @@ func says(t *testing.T, answers []string, wanted ...string) {
 	}
 }
 
+// asking has Drakkenne say each of these to Ossara, who hasn't had a turn since.
+func asking(words ...string) func(*Table) {
+	return func(t *Table) {
+		for _, text := range words {
+			_, _ = t.write(game.Event{Kind: game.Speech, Actor: "drakkenne", Text: text, SeenBy: withGM([]string{"drakkenne", "ossara"})})
+		}
+		t.spokenTo["ossara"] = "drakkenne"
+	}
+}
+
 func seating(id string) func(*Table) { return func(t *Table) { t.played.seated[id] = true } }
 
 func TestNothingGoesOnWhileAPersonHasAskedForATurn(t *testing.T) {
@@ -70,8 +80,8 @@ func TestAPersonIsAskedBeforeALongTimeGoesBy(t *testing.T) {
 }
 
 func TestNobodyIsTakenAwayBeforeTheyCanBeAnswered(t *testing.T) {
-	const early = "Ossara has just been spoken to by Drakkenne"
-	spoken := func(t *Table) { t.spokenTo["ossara"] = "drakkenne" }
+	const early = "Ossara has just been asked something by Drakkenne"
+	spoken := asking("Which way?")
 	says(t, waits(t, spoken, func(use call) []string {
 		return []string{use("move", m{"who": []string{"Drakkenne"}, "place": "the mill"}), use("move", m{"who": []string{"Drakkenne"}, "place": "the mill"}), use("move", m{"who": []string{"Drakkenne"}, "place": "the mill"})}
 	}), early, "Where they go is up to Drakkenne", "now at the mill")
@@ -81,6 +91,77 @@ func TestNobodyIsTakenAwayBeforeTheyCanBeAnswered(t *testing.T) {
 	says(t, waits(t, spoken, func(use call) []string {
 		return []string{use("rest", m{"who": []string{"Drakkenne", "Ossara"}})}
 	}), early)
+}
+
+// Not everything said to somebody wants an answer, and a remark that doesn't is no
+// reason to hold up the rest.
+func TestOnlyAQuestionHoldsAnybodyUp(t *testing.T) {
+	for _, c := range []struct {
+		said  []string
+		waits bool
+	}{
+		{[]string{"The sword stays put, Ossara."}, false},
+		{[]string{"Is it safe, Ossara?"}, true},
+		{[]string{"Is it safe, Ossara?", "Because I don't think so."}, true},
+		{[]string{"Tell me what you saw, Ossara."}, true},
+	} {
+		want := "5 minutes later"
+		if c.waits {
+			want = "Ossara has just been asked something"
+		}
+		says(t, waits(t, asking(c.said...), func(use call) []string { return []string{use("pass_time", m{"minutes": 5})} }), want)
+		says(t, waits(t, func(t *Table) { seating("ossara")(t); asking(c.said...)(t) }, func(use call) []string {
+			return []string{use("pass_time", m{"minutes": 5})}
+		}), "a person plays them")
+	}
+}
+
+// What was asked before somebody else did something is over with.
+func TestAnOldQuestionIsNotAskedForEver(t *testing.T) {
+	table := opened(t)
+	asking("Is it safe?")(table)
+	happen(t, table, talk("lasinne", 1, "ossara", "drakkenne")...)
+	asking("The sword stays put.")(table)
+	if table.questioned("ossara", "drakkenne") {
+		t.Error("a question from long ago still wants an answer")
+	}
+}
+
+func TestASceneDoesNotEndOnATurnThatIsStillToCome(t *testing.T) {
+	const coming = "You gave Ossara a turn in this scene, and it hasn't come yet"
+	owed := func(t *Table) {
+		t.owed = []string{"ossara", "lasinne"} // only one of whom the GM asked for
+		t.questions["ossara"] = question{handOverTurn: handOverTurn{Who: "Ossara", Prompt: "Well?", Decision: new(bool)}}
+	}
+	ends := func(use call) []string {
+		return []string{use("end_beat", m{"summary": "Done."}), use("end_beat", m{"summary": "Done."})}
+	}
+	says(t, waits(t, owed, ends), coming, "last scene")
+	says(t, waits(t, func(t *Table) { owed(t); seating("ossara")(t) }, ends), "A person plays them", "A person plays them")
+	says(t, waits(t, func(t *Table) { owed(t); t.rounds = maxRounds + maxExtra }, ends), "last scene")
+
+	table := opened(t)
+	table.rounds = maxRounds
+	if !table.ranLong() {
+		t.Fatal("the scene is over with nobody waiting")
+	}
+	owed(table)
+	if told := table.windingUp(); table.ranLong() || !strings.Contains(told, "Ossara hasn't had the turn you gave them") {
+		t.Errorf("the scene is over: %v, and the GM was told %q", table.ranLong(), told)
+	}
+	if table.rounds = maxRounds + maxExtra; !table.ranLong() {
+		t.Error("the scene never ends")
+	}
+}
+
+func TestTheLastSceneSaysSo(t *testing.T) {
+	for beats, want := range map[int]string{1: "the last scene of the session", 2: "This scene may be over soon"} {
+		table := opened(t)
+		table.Settings.Beats, table.rounds = beats, maxRounds-1
+		if told := table.winding("ossara"); !strings.Contains(told, want) {
+			t.Errorf("with %d scenes, she was told %q", beats, told)
+		}
+	}
 }
 
 func TestNothingSkipsOverAPersonWhoWasSpokenTo(t *testing.T) {
@@ -125,10 +206,11 @@ func TestAnOutsiderStaysUntilTheyAreAnswered(t *testing.T) {
 	answers := waits(t, func(t *Table) { table = t }, func(use call) []string {
 		use("enter", m{"who": "Currodze", "as": "the hatter", "known_for": "a hatter", "here_because": "looking for a cap"})
 		id, _ := table.inCast("the hatter")
+		happen(t, table, game.Event{Kind: game.Speech, Actor: id, Text: "Is that my cap?", SeenBy: withGM([]string{id, "ossara"})})
 		table.spokenTo["ossara"] = id
 		return []string{use("exit", m{"who": "the hatter"}), use("exit", m{"who": "the hatter"})}
 	})
-	says(t, answers, "Ossara has just been spoken to by the hatter", "out of play")
+	says(t, answers, "Ossara has just been asked something by the hatter", "out of play")
 }
 
 func TestAPersonWhoIsSpokenToKeepsALongSceneOpen(t *testing.T) {

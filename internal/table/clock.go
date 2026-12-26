@@ -138,6 +138,9 @@ func (t *Table) passTime(now *turn, a timeArgs) (string, error) {
 	if err := t.unasked(now, minutes); err != nil {
 		return "", err
 	}
+	if err := t.stillHere(now, minutes); err != nil {
+		return "", err
+	}
 	later := t.taking(game.Event{Kind: game.Time, Actor: game.GM, Text: capital(game.Span(minutes) + " later"), SeenBy: t.aware(s)}, minutes)
 	if _, err := t.write(later); err != nil {
 		return "", err

@@ -258,7 +258,7 @@ func TestSomebodySpokenToGetsTheChanceToAnswer(t *testing.T) {
 	fake.careful = true
 	table := ember(t, openLog(t), 1, fake)
 	play(t, table)
-	for i, want := range []string{"Ossara has just been spoken to by the hatter", "Where's your cap", "Ossara has just been spoken to", "5 minutes later", "last scene"} {
+	for i, want := range []string{"Ossara has just been asked something by the hatter", "Where's your cap", "Ossara has just been asked something", "5 minutes later", "last scene"} {
 		if i >= len(answers) || !strings.Contains(answers[i], want) {
 			t.Fatalf("answer %d should say %q: %q", i, want, answers)
 		}

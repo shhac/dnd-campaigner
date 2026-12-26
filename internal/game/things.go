@@ -26,8 +26,10 @@ type Exchange struct {
 	Missed bool `json:"missed,omitempty"`
 	// Unlisted is somebody giving away something small that nobody had written down
 	// that they had.
-	Unlisted bool           `json:"unlisted,omitempty"`
-	Left     map[string]int `json:"left,omitempty"`
+	Unlisted bool `json:"unlisted,omitempty"`
+	// Offered is whoever got it having taken it as offered to them.
+	Offered bool           `json:"offered,omitempty"`
+	Left    map[string]int `json:"left,omitempty"`
 }
 
 var (
@@ -86,7 +88,13 @@ func (s State) HeldOutTo(id, from, name string) (Exchange, bool) {
 	if !holding || (e.Exchange.To != "" && e.Exchange.To != id) {
 		return Exchange{}, false
 	}
-	return *e.Exchange, Within(Words(name), Words(e.Exchange.Name)) || Within(Words(e.Exchange.Name), Words(name))
+	return *e.Exchange, Alike(name, e.Exchange.Name)
+}
+
+// Alike is whether two names could well be for the same thing.
+func Alike(one, other string) bool {
+	a, b := Words(one), Words(other)
+	return Within(a, b) || Within(b, a)
 }
 
 // GaveAway is whether somebody has already parted with a thing by this name.

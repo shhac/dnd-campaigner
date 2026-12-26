@@ -198,6 +198,9 @@ func (t *Table) seated(id string) bool {
 	return t.played.seated[id]
 }
 
+// sits is the same for a caller who holds mu.
+func (t *Table) sits(id string) bool { return t.played.seated[id] }
+
 // sitting is which of these characters people are playing.
 func (t *Table) sitting(ids []string) []string {
 	return slices.DeleteFunc(slices.Clone(ids), func(id string) bool { return !t.seated(id) })

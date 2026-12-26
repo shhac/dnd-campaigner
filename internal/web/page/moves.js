@@ -39,9 +39,9 @@ export const moves = {
   },
   take: {
     name: 'Take', sent: says => (says.includes('will settle it') ? '' : 'It’s yours. Add something more, or you’re done.'), tab: () => true, more: true, asks: p => `How ${p.name} gets it, such as: ${p.name} lifts it off its hook.`, send: () => 'Take it',
-    details: () => [el('input', { name: 'loot', value: draft.loot, maxLength: 80, placeholder: 'What? Such as: the lantern', 'aria-label': 'What to take' }), choose('robbed', 'From', [['', 'Nobody: it’s just there'], ...near().map(p => [p.name, p.name])]), unseen(), face()],
+    details: () => [el('input', { name: 'loot', value: draft.loot, maxLength: 80, placeholder: 'What? Such as: the lantern', 'aria-label': 'What to take' }), choose('robbed', 'From', [['', 'Nobody: it’s just there'], ...near().map(p => [p.name, p.name])]), ...(draft.robbed ? [toggle('welcome', 'give', 'They’ve offered it', draft.welcome)] : []), unseen(), face()],
     missing: () => (draft.loot.trim() ? '' : 'Say what you’re taking.'),
-    args: text => ({ what: draft.loot.trim(), from: draft.robbed || undefined, how: text, hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
+    args: text => ({ what: draft.loot.trim(), from: draft.robbed || undefined, offered: (draft.robbed && draft.welcome && 'yes') || undefined, how: text, hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
   },
   wait: {
     name: 'Wait', tab: () => true, more: true, asks: p => `How ${p.name} settles down, such as: ${p.name} pulls a chair up to the fire. Then your turn is over.`, send: () => 'Settle down',
@@ -97,7 +97,7 @@ export const moves = {
 // once is what holds for only one thing they do.
 export const once = () => ({
   whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', spend: false, using: {}, heal: '',
-  far: '', along: [], asking: false, unmet: false, until: '', trigger: '', offer: false, loot: '', robbed: '', garb: '',
+  far: '', along: [], asking: false, unmet: false, until: '', trigger: '', offer: false, loot: '', robbed: '', welcome: false, garb: '',
   vow: false, vowed: '', sworn: '', label: '', reason: '',
 })
 const fresh = () => ({ ...once(), way: 'say', more: false, skill: '', over: '', place: '', pause: 'wait', given: null, outfit: '', whom: '', learnt: '', grow: '', react: '' })

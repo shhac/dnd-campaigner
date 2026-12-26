@@ -44,6 +44,7 @@ type turn struct {
 	stopped   []string // and what it was, which goes through a second time
 	unsaid    bool     // their last words to the party were refused, so nobody has heard them
 	thought   bool     // they've thought back over something
+	read      []string // which of the campaign's files the GM has opened
 	waits     int      // how many attacks in a row have waited for an answer
 	struck    []string // whom the table has taken harm from for an attack
 	warned    []string // what they've been stopped for once, and may now insist on

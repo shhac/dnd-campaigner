@@ -30,10 +30,11 @@ func (t *Table) whereabouts(id string) string {
 func (t *Table) inView(id string) bool { return t.whereabouts(id) == t.view.place }
 
 // lingers is whether it's too soon to cut away: somebody who's there could still
-// go, and hardly anything has happened since play came to them.
-func (t *Table) lingers() bool {
+// go, and hardly anything has happened since play came to them. It never is while a
+// person is left waiting elsewhere.
+func (t *Table) lingers(seated func(string) bool) bool {
 	s := t.state()
-	if len(t.able(s.At(t.view.place))) == 0 {
+	if len(t.able(s.At(t.view.place))) == 0 || slices.ContainsFunc(t.leftWaiting(seated), seated) {
 		return false
 	}
 	if len(s.Company(t.view.place)) == 1 {
@@ -76,7 +77,7 @@ func (t *Table) tooSoon(now *turn, ids ...string) error {
 	if slices.ContainsFunc(ids, t.inView) {
 		return nil
 	}
-	if t.lingers() && now.once("cutting away") {
+	if t.lingers(t.sits) && now.once("cutting away") {
 		return seat.Refuse("It's too soon to cut away from %q, where hardly anything has happened since we got there. Hand over to someone there: %s. If this really can't wait, do it again just as you did.", t.view.place, strings.Join(t.names(t.able(t.state().At(t.view.place))), ", "))
 	}
 	return nil

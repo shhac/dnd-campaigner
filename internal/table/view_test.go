@@ -85,7 +85,7 @@ func TestHearingFromSomebodyWithinEarshotIsntCuttingAway(t *testing.T) {
 
 func TestTheGMIsToldWhenASceneIsRunningOut(t *testing.T) {
 	table := opened(t)
-	for rounds, want := range map[int]string{0: "", maxRounds - fewLeft - 1: "", maxRounds - 2: "about 2 more turns", maxRounds - 1: "about one more turn"} {
+	for rounds, want := range map[int]string{0: "about 6 turns", 1: "", maxRounds - fewLeft - 1: "", maxRounds - 2: "about 2 more turns", maxRounds - 1: "about one more turn"} {
 		table.rounds = rounds
 		if told := table.gmBriefing(false); strings.Contains(told, "room for") != (want != "") || !strings.Contains(told, want) {
 			t.Errorf("after %d rounds, told %q", rounds, told)
@@ -110,7 +110,7 @@ func TestSomebodyAloneIsLeftSooner(t *testing.T) {
 		{game.OpeningPlace, minAlone, true}, {game.OpeningPlace, minStay, false},
 		{"nowhere anybody is", 0, false},
 	} {
-		if table.view = (view{c.place, c.turns}); table.lingers() != c.want {
+		if table.view = (view{c.place, c.turns}); table.lingers(table.seated) != c.want {
 			t.Errorf("after %d turns at %q, lingering is %v", c.turns, c.place, !c.want)
 		}
 	}

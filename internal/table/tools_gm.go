@@ -56,9 +56,12 @@ func (t *Table) gmTools() []seat.Tool {
 	return t.inOrder(append(slices.Concat(t.castGMTools(), []seat.Tool{t.describeTool(), t.foundOutTool(), t.plainTool(), t.promiseTool(), t.outcomeTool()}, t.footingTools(), t.sceneryTools(), t.healthTools(), []seat.Tool{t.dressTool(), t.strikeTool(), t.foeTool(), t.attackTool(seenBy)}, t.countingTools(), t.belongingTools(), t.clockTools(), []seat.Tool{t.weatherTool(), t.eatTool()}, t.momentTools()),
 		seat.NewTool("narrate", "Describe what the party perceives. People speak for themselves, so don't write their words here: cue them.",
 			seat.Object(seat.Text("text", "Prose for the players. No DCs, no numbers, nothing they couldn't perceive."), to),
-			narrating(t, vetted(t, t.narrated, gmTool(t, func(_ *turn, a narrateArgs) (string, error) {
+			narrating(t, vetted(t, t.narrated, gmTool(t, func(now *turn, a narrateArgs) (string, error) {
 				if spoken.MatchString(a.Text) {
 					return "", seat.Refuse("Someone speaks in that. Leave their words out and cue them instead. If it's something written, put it in *asterisks*.")
+				}
+				if err := t.unheardOf(now, a); err != nil {
+					return "", err
 				}
 				return t.gmSays(game.Event{Kind: game.Narration, Text: a.Text}, a.To)
 			})))),
@@ -81,11 +84,12 @@ func (t *Table) gmTools() []seat.Tool {
 			gmTool(t, t.arrive)),
 		seat.NewTool("read", "Open one of the campaign's files.",
 			seat.Object(seat.Text("file", "A path from the list you were given.")),
-			during(t, game.GM, wondering, func(_ *turn, a readArgs) (string, error) {
+			during(t, game.GM, wondering, func(now *turn, a readArgs) (string, error) {
 				d, err := t.Campaign.ReadForGM(a.File, t.Settings.Act)
 				if err != nil {
 					return "", seat.Refuse("%v", err)
 				}
+				now.read = append(now.read, d.Path)
 				return d.Text, nil
 			})),
 		seat.NewTool("note", "Write a private note to yourself. You'll have it in later sessions.",
@@ -288,6 +292,9 @@ func (t *Table) endBeat(now *turn, a struct {
 		return "", err
 	}
 	if err := t.unheard(now, allBehind); err != nil {
+		return "", err
+	}
+	if err := t.passedOver(now); err != nil {
 		return "", err
 	}
 	if err := t.unread(now); err != nil {

@@ -353,7 +353,9 @@ func (t *Table) tellHand(to string, e game.Event) string {
 	if x.Unlisted && x.From == "" && to == game.GM {
 		return line + ". Nobody had said that it was there for the taking. If it couldn't be, or somebody would stop them, say so in play, and put it right with change_hands]"
 	}
-	if x.Unlisted && to == game.GM {
+	if x.Offered && to == game.GM {
+		line += ". They took it as offered to them. If it wasn't, or not as much, say so in play, and put it right with change_hands"
+	} else if x.Unlisted && to == game.GM {
 		line += ". Nobody had written down that they had it. If they couldn't have, say so in play, and put it right with change_hands"
 	}
 	return strings.TrimSuffix(line, ".") + "]"

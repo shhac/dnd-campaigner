@@ -268,7 +268,14 @@ func (t *Table) among(id string, s game.State) string {
 	place, _ := s.Where(id)
 	told := " Nobody else is here with you."
 	if with := t.company(id); len(with) > 0 {
-		told = " Here with you: " + strings.Join(t.namesTo(id, with), ", ") + "."
+		off := t.settingOff(id, with)
+		told = ""
+		if staying := except(with, off); len(staying) > 0 {
+			told = " Here with you: " + strings.Join(t.namesTo(id, staying), ", ") + "."
+		}
+		if len(off) > 0 {
+			told += " On the way out, though they'd still hear you: " + strings.Join(t.namesTo(id, off), ", ") + "."
+		}
 	}
 	sight := s.Sights[place]
 	if len(sight.Ways) > 0 {

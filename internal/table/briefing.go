@@ -37,6 +37,9 @@ func (t *Table) gmBriefing(last bool) string {
 	if !last && left <= 0 {
 		return strings.Join(append(lines, t.windingUp()), "\n")
 	}
+	if t.rounds == 0 {
+		lines = append(lines, fmt.Sprintf("There's room for about %d turns of yours in this scene.", maxRounds))
+	}
 	if !last && left <= fewLeft {
 		lines = append(lines, fmt.Sprintf("There's room for about %s in this scene. Anybody of the party who still has something to do or answer in it should have their turn before then.", turnsLeft(left)))
 	}
@@ -71,6 +74,9 @@ func (t *Table) standing(s game.State) []string {
 	}
 	if far := t.scattered(s); far != "" {
 		lines = append(lines, far)
+	}
+	if away := t.leftWaiting(t.seated); len(away) > 0 {
+		lines = append(lines, fmt.Sprintf("Nothing has reached %s for a good while. Narrate what they see or hear where they are, and give them a turn.", strings.Join(t.names(away), " or ")))
 	}
 	lines = append(lines, t.yetToCome()...)
 	lines = append(lines, t.aims(s)...)
@@ -142,6 +148,9 @@ func (t *Table) winding(id string) string {
 		return ""
 	}
 	t.hurried[id] = true
+	if t.state().Beats+1 >= t.Settings.Beats {
+		return "This is the last scene of the session, and it may be over soon. If there's something you still want to say, ask or do, now is the time.\n\n"
+	}
 	return "This scene may be over soon. If there's something you still want to say, ask or do here, now is the time.\n\n"
 }
 

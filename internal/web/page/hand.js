@@ -253,6 +253,7 @@ const does = {
   along: () => { draft.asking = !draft.asking; draft.along = []; build() },
   quietly: () => { draft.unmet = !draft.unmet; build() },
   offer: () => { draft.offer = !draft.offer; build() },
+  welcome: () => { draft.welcome = !draft.welcome; build() },
   vow: () => { draft.vow = !draft.vow; build() },
   sing: () => { draft.sung = !draft.sung; build() },
 }

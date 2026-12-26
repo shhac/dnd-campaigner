@@ -79,7 +79,7 @@ func (t *Table) castTools(id string) []seat.Tool {
 	)
 }
 
-func (t *Table) enter(_ *turn, a enterArgs) (string, error) {
+func (t *Table) enter(now *turn, a enterArgs) (string, error) {
 	n, err := t.newcomer(strings.TrimSpace(a.Who), strings.TrimSpace(a.As), strings.TrimSpace(a.Brief))
 	if err != nil {
 		return "", err
@@ -119,6 +119,9 @@ func (t *Table) enter(_ *turn, a enterArgs) (string, error) {
 		parts = append(parts, looks.news)
 	}
 	for _, d := range n.pages {
+		if slices.Contains(now.read, d.Path) {
+			continue
+		}
 		parts = append(parts, t.document(game.GM, d))
 	}
 	return strings.Join(parts, "\n\n"), nil

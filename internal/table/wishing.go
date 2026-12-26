@@ -133,6 +133,34 @@ func (t *Table) putOff(now *turn) error {
 	return seat.Refuse("%s %s, and is waiting for you. %s If it can't be, or not yet, use no_roll and narrate why. If somebody should have their say about it first, hand over again just as you did.", t.name(wished[0].Actor), t.wanting(wished[0]), grants[wished[0].Wants])
 }
 
+// stillHere stops the GM once in a turn from letting a long time go by while somebody
+// who has set off is standing where they were.
+func (t *Table) stillHere(now *turn, minutes int) error {
+	wished := slices.DeleteFunc(t.state().Wished(), func(w game.Event) bool { return w.Wants != game.ToGo })
+	if len(wished) == 0 || minutes < longWait || !now.once("time going by before somebody goes") {
+		return nil
+	}
+	return seat.Refuse("%s %s, and hasn't gone yet. If they go, use move first, or all that time goes by with them standing here. If something keeps them, narrate what, and use no_roll. If they do stand here all that time, do this again just as you did.", t.name(wished[0].Actor), t.wanting(wished[0]))
+}
+
+// settingOff is whoever, of these, somebody has seen set off for somewhere, and who
+// hasn't gone yet because the GM has still to say how that goes.
+func (t *Table) settingOff(id string, these []string) []string {
+	wishes := t.state().Wishes
+	return slices.DeleteFunc(slices.Clone(these), func(other string) bool {
+		w, wants := wishes[other]
+		if !wants || w.Wants != game.ToGo {
+			return true
+		}
+		for _, e := range slices.Backward(t.Log.Events()) {
+			if e.Seq < w.Seq && e.Actor == other && e.Kind == game.Action {
+				return !e.Witnessed(id)
+			}
+		}
+		return true
+	})
+}
+
 // ungranted stops a scene from ending on a wish that nobody has answered.
 func (t *Table) ungranted() error {
 	wished := t.state().Wished()

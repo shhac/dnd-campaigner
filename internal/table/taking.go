@@ -16,11 +16,13 @@ import (
 const snatching = "sleight of hand"
 
 type takeArgs struct {
-	What   string `json:"what"`
-	From   string `json:"from"`
-	How    string `json:"how"`
-	Hidden bool   `json:"hidden"`
-	Mood   string `json:"mood"`
+	What string `json:"what"`
+	From string `json:"from"`
+	How  string `json:"how"`
+	// Offered is the words in which it was offered, unless it's held out already.
+	Offered string `json:"offered"`
+	Hidden  bool   `json:"hidden"`
+	Mood    string `json:"mood"`
 }
 
 func (t *Table) takeTool(id string) seat.Tool {
@@ -28,6 +30,7 @@ func (t *Table) takeTool(id string) seat.Tool {
 		seat.Object(
 			seat.Text("what", "One thing, such as \"the brass key\"."),
 			seat.Maybe(seat.Text("from", "Who has it. Leave out if nobody does.")),
+			seat.Maybe(seat.Text("offered", "If they've plainly offered it to you, a few of the exact words they said, or that you were told, in which they did. Then it's yours. Leave out if they haven't.")),
 			seat.Text("how", "What you do to get it, as a full sentence that names you, third person, present tense. Never how it turns out."), hiddenFlag(), moodField()),
 		during(t, id, playing, func(now *turn, a takeArgs) (string, error) { return t.takes(now, id, a) }))
 }
@@ -74,7 +77,43 @@ func (t *Table) takes(now *turn, id string, a takeArgs) (string, error) {
 		x.To = id
 		return t.gets(now, id, a, x)
 	}
+	if strings.TrimSpace(a.Offered) != "" {
+		return t.accepts(now, id, from, name, a)
+	}
 	return t.snatches(now, id, game.Exchange{From: from, To: id, Thing: game.Thing{Name: name}}, a)
+}
+
+// accepts has somebody take what they were offered in so many words. Whether that was
+// an offer is for the GM to judge, who can put it right.
+func (t *Table) accepts(now *turn, id, from, name string, a takeArgs) (string, error) {
+	if !t.sits(id) && !t.offeredIn(id, from, name, a.Offered) {
+		return "", seat.Refuse("Put in offered only words that %s said to you, or that you were told, exactly as they were, and only the first time you take it. If they haven't offered it, leave that out, and the Game Master settles whether you get it.", t.namesTo(id, []string{from})[0])
+	}
+	x, err := t.handed(from, id, name, "ask them")
+	if err != nil {
+		return "", seat.Refuse("They haven't got that to give you.")
+	}
+	if !t.surelyHas(from, name) {
+		x.Unlisted = true
+	}
+	x.Offered = true
+	return t.gets(now, id, a, x)
+}
+
+// offeredIn is whether these words are something that somebody heard from another, or
+// that the GM told them of anybody no player's sheet says anything about, since they
+// last had such a thing from them.
+func (t *Table) offeredIn(id, from, name, words string) bool {
+	for _, e := range slices.Backward(game.Witnessed(t.Log.Events(), id)) {
+		if e.Kind == game.Hand && e.Exchange.From == from && e.Exchange.To == id && game.Alike(e.Exchange.Name, name) {
+			return false
+		}
+		theirs := e.Actor == from || (e.Kind == game.Narration && !t.Campaign.InParty(from))
+		if theirs && e.Played() && seat.Quotes(e.Text, words) {
+			return true
+		}
+	}
+	return false
 }
 
 // picksUp lets somebody have what they say is there. The GM can say otherwise.

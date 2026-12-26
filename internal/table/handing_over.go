@@ -100,6 +100,9 @@ func (t *Table) nextUp(now *turn, a handOverArgs) ([]string, error) {
 	if err := t.putOff(now); err != nil {
 		return nil, err
 	}
+	if err := t.forgotten(now, ids); err != nil {
+		return nil, err
+	}
 	return ids, t.oriented(ids...)
 }
 

@@ -129,6 +129,44 @@ func TestWhatIsHeldOutIsTheirsToTake(t *testing.T) {
 	}
 }
 
+// What was offered in words is theirs too, without a roll, as long as it was.
+func TestWhatWasOfferedAloudIsTheirsToTake(t *testing.T) {
+	offers := game.Event{Kind: game.Speech, Actor: "ossara", Text: "Take the brass key, and mind the stairs.", SeenBy: withGM([]string{"ossara", "drakkenne"})}
+	told := game.Event{Kind: game.Narration, Actor: game.GM, Text: "The boy pushes a paper bird across the table to you. Ossara's brass key hangs at her belt.", SeenBy: withGM([]string{"ossara", "drakkenne"})}
+	for why, c := range map[string]struct {
+		taker, what, from, words string
+		person, theirs           bool
+	}{
+		"she said so":             {"drakkenne", "brass key", "Ossara", "Take the brass key", false, true},
+		"not in those words":      {"drakkenne", "brass key", "Ossara", "It's yours", false, false},
+		"he never heard it":       {"lasinne", "brass key", "Ossara", "Take the brass key", false, false},
+		"they were his own words": {"drakkenne", "brass key", "Ossara", "I'll have that", false, false},
+		"nobody plays for her":    {"drakkenne", "brass key", "Ossara", "brass key hangs at her belt", false, false},
+		"somebody they meet":      {"drakkenne", "paper bird", "the boy", "pushes a paper bird across", false, true},
+		"she hasn't got it":       {"drakkenne", "crown of Arn", "Ossara", "Take the brass key", false, false},
+		"a person says it was":    {"drakkenne", "brass key", "Ossara", "yes", true, true},
+	} {
+		table := opened(t, wren, ossara, offers, told, game.Event{Kind: game.Speech, Actor: "drakkenne", Text: "I'll have that.", SeenBy: withGM(four)})
+		if c.person {
+			seating(c.taker)(table)
+		}
+		now, answer := table.trying(c.taker, takeArgs{What: c.what, From: c.from, Offered: c.words})
+		if got := holder(table.state(), c.what) == c.taker; got != c.theirs || now.tried {
+			t.Errorf("%s: has it %v, and was told %q", why, got, answer)
+		}
+		if !c.theirs {
+			continue
+		}
+		had := table.Log.Events()[len(table.Log.Events())-1]
+		if gm, seen := table.tell(game.GM, had), table.tell("ossara", had); !strings.Contains(gm, "took it as offered") || strings.Contains(seen, "as offered") {
+			t.Errorf("%s: the GM was told %q, and Ossara %q", why, gm, seen)
+		}
+		if _, again := table.trying(c.taker, takeArgs{What: c.what, From: c.from, Offered: c.words}); !c.person && !strings.Contains(again, "only the first time") {
+			t.Errorf("%s: had twice: %q", why, again)
+		}
+	}
+}
+
 func TestWhateverIsLyingAboutCanBePickedUp(t *testing.T) {
 	table := opened(t)
 	table.trying("drakkenne", takeArgs{What: "a lantern"})

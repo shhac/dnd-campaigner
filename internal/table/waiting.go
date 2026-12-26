@@ -1,6 +1,7 @@
 package table
 
 import (
+	"regexp"
 	"slices"
 	"strings"
 
@@ -44,10 +45,10 @@ func splitting(going []string) leaving {
 }
 
 // unheard stops the GM once in a turn from going on while one of the party has
-// just been spoken to and hasn't had the chance to answer. A scene that has run its
-// length waits for them only if they were asked something, or a person plays them. Nothing skips
-// over a person like that, however often the GM asks, even if whoever spoke has
-// gone: they can always pass.
+// just been asked something and hasn't had the chance to answer. A remark holds nothing
+// up unless a person plays whoever it was made to. Nothing skips over a person like
+// that, however often the GM asks, even if whoever spoke has gone: they can always
+// pass.
 func (t *Table) unheard(now *turn, on leaving) error {
 	s := t.state()
 	waiting := slices.DeleteFunc(t.able(s.Present()), func(id string) bool {
@@ -58,7 +59,7 @@ func (t *Table) unheard(now *turn, on leaving) error {
 		if t.played.seated[id] {
 			return false
 		}
-		return (t.rounds >= maxRounds && !t.questioned(id, by)) || !slices.Contains(s.Beside(id), by)
+		return !t.questioned(id, by) || !slices.Contains(s.Beside(id), by)
 	})
 	if i := slices.IndexFunc(waiting, func(id string) bool { return t.played.seated[id] }); on.skips && i >= 0 {
 		return seat.Refuse("%s has just been spoken to by %s, and a person plays them, so what they do about it is theirs to say. Hand over to them first.", t.name(waiting[i]), t.name(t.spokenTo[waiting[i]]))
@@ -72,7 +73,7 @@ func (t *Table) unheard(now *turn, on leaving) error {
 		}
 		return nil
 	}
-	return seat.Refuse("%s has just been spoken to by %s, and hasn't had the chance to answer. Hand over to them first. If there's nothing to answer, do it again just as you did.", t.name(waiting[0]), t.name(t.spokenTo[waiting[0]]))
+	return seat.Refuse("%s has just been asked something by %s, and hasn't had the chance to answer. Hand over to them first. If there's nothing to answer, do it again just as you did.", t.name(waiting[0]), t.name(t.spokenTo[waiting[0]]))
 }
 
 // unasked stops the GM from going on while a person has asked for a turn. If a
@@ -131,19 +132,60 @@ func (t *Table) unfinished() (people, others []string) {
 			add(id, t.name(id)+" has asked for a turn")
 		case spoken && (t.played.seated[id] || t.questioned(id, by)):
 			add(id, t.name(id)+" hasn't answered "+t.name(by))
+		case slices.Contains(t.promised(), id):
+			add(id, t.name(id)+" hasn't had the turn you gave them")
 		}
 	}
 	return people, others
 }
 
-// questioned is whether the last thing one person said to another was a question.
+// wantsAnswer is words that ask for some, besides a question.
+var wantsAnswer = regexp.MustCompile(`(?i)\?|\b(?:tell|answer|show) (?:me|us)\b`)
+
+// questioned is whether one person asked another for an answer the last time they
+// spoke to them, in anything they said before somebody else did something.
 func (t *Table) questioned(id, by string) bool {
+	found := false
 	for _, e := range slices.Backward(t.Log.Events()) {
-		if e.Kind == game.Speech && e.Actor == by && e.Witnessed(id) {
-			return strings.Contains(e.Text, "?")
+		if !e.Witnessed(id) || !e.Played() {
+			continue
+		}
+		if found && e.Actor != by {
+			return false
+		}
+		if e.Kind != game.Speech || e.Actor != by {
+			continue
+		}
+		if found = true; wantsAnswer.MatchString(e.Text) {
+			return true
 		}
 	}
 	return false
+}
+
+// promised is whoever the GM handed over to and who hasn't had that turn yet, because
+// the round stopped before it got to them.
+func (t *Table) promised() []string {
+	return slices.DeleteFunc(t.able(t.owed), func(id string) bool {
+		_, asked := t.questions[id]
+		return !asked
+	})
+}
+
+// passedOver stops the GM once in a turn from ending a scene that somebody has still
+// to have a turn in. Nobody ends it on a person.
+func (t *Table) passedOver(now *turn) error {
+	waiting := t.promised()
+	if len(waiting) == 0 {
+		return nil
+	}
+	if i := slices.IndexFunc(waiting, func(id string) bool { return t.played.seated[id] }); i >= 0 {
+		return seat.Refuse("You gave %s a turn in this scene, and it hasn't come yet. A person plays them, so hand over to them first.", t.name(waiting[i]))
+	}
+	if t.rounds >= maxRounds+maxExtra || !now.once("somebody still to have their turn") {
+		return nil
+	}
+	return seat.Refuse("You gave %s a turn in this scene, and it hasn't come yet. Hand over to them first. If there's nothing left here for them to do, do it again just as you did.", strings.Join(t.names(waiting), " and "))
 }
 
 // windingUp is how the GM brings a scene that has run its length to an end without

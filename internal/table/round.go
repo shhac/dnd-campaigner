@@ -47,6 +47,7 @@ func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 		return nil, err
 	}
 	o := lineup{queue: t.overlooked(queue), turns: map[string]int{}}
+	t.goBack(o.queue)
 	t.unanswered = nil
 	for played := false; ; played = true {
 		if err := t.springs(ctx); err != nil {
@@ -70,7 +71,7 @@ func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 		if len(sprung) == 0 && o.setting != "" && !t.asking(o.setting, o) {
 			return o.queue, nil
 		}
-		if played && len(eager) == 0 && !t.inView(o.queue[0]) && t.lingers() {
+		if played && len(eager) == 0 && !t.inView(o.queue[0]) && t.lingers(t.seated) {
 			return o.queue, nil
 		}
 		t.turnTo(o.queue[0])
