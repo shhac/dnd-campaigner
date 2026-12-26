@@ -179,7 +179,7 @@ func (t *Table) willing(now *turn, ids []string, a moveArgs) error {
 	if len(ids) == 0 || !now.once("moving people who haven't said they'd go") {
 		return nil
 	}
-	return seat.Refuse("Where %s goes is up to them. If they haven't agreed to go, give them a reason to, and hand over: they can go by themselves. If they're taken or carried, use taken, and say how in why. If they have agreed, put what they said in agreed, or do it again just as you did.", strings.Join(t.names(ids), " and "))
+	return seat.Refuse("Where they go is up to %s. If they haven't agreed to go, give them a reason to, and hand over: they can go by themselves. If they're taken or carried, use taken, and say how in why. If they have agreed, put what they said in agreed, or do it again just as you did.", strings.Join(t.names(ids), " and "))
 }
 
 // unwilling is who, of these, nothing on record says would go.

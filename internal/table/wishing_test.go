@@ -210,7 +210,7 @@ func TestTheGMAsksBeforeMovingThem(t *testing.T) {
 		want string
 	}{
 		{moveArgs{Taken: true}, "Say in why"},
-		{moveArgs{}, "Where Ossara goes is up to them"},
+		{moveArgs{}, "Where they go is up to Ossara"},
 	} {
 		if got := try(c.with); !strings.Contains(got, c.want) {
 			t.Errorf("%d: %q", i, got)

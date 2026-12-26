@@ -72,7 +72,7 @@ func (t *Table) gmTools() []seat.Tool {
 		seat.NewTool("move", "Put people in a different place from the others, or bring them back. The party go where they like on their own, and you're told when one of them wants to go somewhere further. So move one of them only to give them that, when they've agreed to go, or when they're taken or carried. They hear and see only what happens where they are. Those they leave are told that they've gone, though not where, and those they come to that they're there.",
 			seat.Object(seat.List("who", "Everyone who moves, in the party or brought in with enter."), seat.Text("place", "A short name for where they are now. Use the same name to bring people together."),
 				seat.Maybe(seat.Text("why", "Why they go, in a sentence with their name in it, such as \"Ossara has gone back for the lamp.\" Only those who move are told. Leave out if they've just said so themselves.")),
-				seat.Maybe(seat.List("agreed", "For each of the party who has agreed to go, a few of the exact words they said, or what they did that showed it.")),
+				seat.List("agreed", "For each of the party who has agreed to go, a few of the exact words they said, or of what they did that showed it. Leave it empty if nobody has, if they're taken, or if this only sets a scene."),
 				seat.Maybe(seat.Flag("taken", "true if somebody of the party goes whether they like it or not: dragged off, carried, or swept away. Say how in why.")),
 				seat.Maybe(seat.Flag("unseen", "true if nobody they leave, or come to, should notice."))),
 			vetted(t, t.moved, gmTool(t, t.move))),

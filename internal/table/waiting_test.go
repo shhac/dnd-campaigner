@@ -74,7 +74,7 @@ func TestNobodyIsTakenAwayBeforeTheyCanBeAnswered(t *testing.T) {
 	spoken := func(t *Table) { t.spokenTo["ossara"] = "drakkenne" }
 	says(t, waits(t, spoken, func(use call) []string {
 		return []string{use("move", m{"who": []string{"Drakkenne"}, "place": "the mill"}), use("move", m{"who": []string{"Drakkenne"}, "place": "the mill"}), use("move", m{"who": []string{"Drakkenne"}, "place": "the mill"})}
-	}), early, "Where Drakkenne goes is up to them", "now at the mill")
+	}), early, "Where they go is up to Drakkenne", "now at the mill")
 	says(t, waits(t, spoken, func(use call) []string {
 		return []string{use("move", m{"who": []string{"Drakkenne", "Ossara"}, "place": "the mill", "why": "The ground gives way.", "taken": true})}
 	}), "now at the mill")

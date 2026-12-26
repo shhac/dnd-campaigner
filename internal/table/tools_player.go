@@ -25,7 +25,8 @@ const (
 var aside = regexp.MustCompile(`\*[^*]*\S\s+\S+\s+\S[^*]*\*`)
 
 const (
-	plenty = seat.Refusal("That's plenty for one turn. Let the moment land.")
+	plenty     = seat.Refusal("That's plenty for one turn. Let the moment land.")
+	saidPlenty = seat.Refusal("That's plenty for one turn. Let someone answer.")
 
 	waiting = seat.Refusal("The Game Master has to settle what you just tried. End your turn here.")
 )
@@ -185,7 +186,7 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 		return "", err
 	}
 	if now.said == maxSaid {
-		return "", seat.Refuse("That's plenty for one turn. Let someone answer.")
+		return "", saidPlenty
 	}
 	vow, err := t.vowed(id, a)
 	if err != nil {

@@ -78,10 +78,10 @@ func (t *Table) spec(c *chair) seat.Spec {
 			Context: func() (string, error) { return t.gmContext(c.told), nil }}
 	}
 	if game.Outside(c.id) {
-		return seat.Spec{Model: t.model(c.id, t.NPC), Instructions: prompt("cast.md", data), Tools: t.castTools(c.id),
+		return seat.Spec{Model: t.model(c.id, t.NPC), Instructions: prompt("cast.md", data), Tools: t.inStep(t.castTools(c.id)),
 			Context: func() (string, error) { return t.castContext(c.id, c.told) + t.asThingsStand(c.id), nil }}
 	}
-	return seat.Spec{Model: t.model(c.id, t.Player), Instructions: prompt("player.md", data), Tools: t.playerTools(c.id),
+	return seat.Spec{Model: t.model(c.id, t.Player), Instructions: prompt("player.md", data), Tools: t.inStep(t.playerTools(c.id)),
 		Context: func() (string, error) { return t.playerContext(c.id, c.told) + t.asThingsStand(c.id), nil }}
 }
 

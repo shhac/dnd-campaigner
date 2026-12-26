@@ -164,7 +164,7 @@ func TestWhatWasSentWithARefusedStepIsHeldUp(t *testing.T) {
 	}
 	use := func(refusal error) []string {
 		ran = nil
-		for _, tool := range table.inOrder([]seat.Tool{tool("move", refusal), tool("describe", nil), tool("narrate", nil), tool("note", nil), tool("hand_over", nil)}) {
+		for _, tool := range table.inOrder([]seat.Tool{tool("move", refusal), tool("describe", nil), tool("narrate", nil), tool("note", nil), tool("hand_over", nil)})[:5] {
 			if _, err := tool.Run(t.Context(), nil); err != nil && tool.Name != "move" && !strings.Contains(err.Error(), "move was refused") {
 				t.Errorf("%s: %v", tool.Name, err)
 			}
@@ -185,6 +185,104 @@ func TestWhatWasSentWithARefusedStepIsHeldUp(t *testing.T) {
 	for _, fine := range []error{nil, handedOver, coming} {
 		if got := use(fine); !slices.Equal(got, everything) {
 			t.Errorf("after %v these ran: %q", fine, got)
+		}
+	}
+}
+
+func TestWhatWasHeldUpCanBeGoneOnWith(t *testing.T) {
+	table := opened(t)
+	table.turn, table.Reflex = &turn{who: game.GM}, time.Hour
+	var ran []string
+	refuse := map[string]bool{}
+	var tools []seat.Tool
+	for _, name := range []string{"move", "narrate", "cue", "hand_over"} {
+		tools = append(tools, seat.Tool{Name: name, Run: func(_ context.Context, arguments json.RawMessage) (string, error) {
+			if refuse[name] {
+				return "", seat.Refuse("No.")
+			}
+			ran = append(ran, name+string(arguments))
+			return "Done.", nil
+		}})
+	}
+	tools = table.inOrder(tools)
+	later := func() { table.Reflex = 0 }
+	use := func(name, arguments string) string {
+		i := slices.IndexFunc(tools, func(t seat.Tool) bool { return t.Name == name })
+		answer, _ := tools[i].Answer(t.Context(), json.RawMessage(arguments))
+		table.Reflex = time.Hour
+		return answer
+	}
+	refuse["move"] = true
+	use("move", "1")
+	use("narrate", "2")
+	use("cue", "3")
+	use("hand_over", "4")
+	if got := use("go_on", ""); !strings.Contains(got, "move was refused") {
+		t.Errorf("it went on past the refusal: %q", got)
+	}
+	refuse["move"], refuse["cue"] = false, true
+	later()
+	use("move", "1")
+	if got := use("go_on", ""); !strings.Contains(got, "narrate: Done.") || !strings.Contains(got, "cue: No.") || !strings.Contains(got, "still held up") {
+		t.Errorf("going on answered %q", got)
+	}
+	refuse["cue"] = false
+	later()
+	use("cue", "5")
+	use("go_on", "")
+	if want := []string{"move1", "narrate2", "cue5", "hand_over4"}; !slices.Equal(ran, want) {
+		t.Errorf("these ran: %q", ran)
+	}
+	later()
+	if got := use("go_on", ""); !strings.Contains(got, "Nothing is held up") {
+		t.Errorf("it went on twice: %q", got)
+	}
+	refuse["move"] = true
+	later()
+	use("move", "6")
+	use("narrate", "old")
+	later()
+	use("move", "6")
+	use("narrate", "new")
+	refuse["move"] = false
+	later()
+	use("move", "7")
+	use("go_on", "")
+	if slices.Contains(ran, "narrateold") || !slices.Contains(ran, "narratenew") {
+		t.Errorf("what was sent again was told twice: %q", ran)
+	}
+	refuse["move"] = true
+	later()
+	use("move", "8")
+	use("narrate", "9")
+	table.turn = &turn{who: game.GM}
+	if got := use("go_on", ""); !strings.Contains(got, "Nothing is held up") {
+		t.Errorf("another turn went on with the last one's: %q", got)
+	}
+}
+
+func TestNothingIsDoneOnTheStrengthOfWordsNobodyHeard(t *testing.T) {
+	table := opened(t)
+	table.turn = &turn{who: "ossara"}
+	var ran []string
+	tool := func(name string, err error) seat.Tool {
+		return seat.Tool{Name: name, Run: func(context.Context, json.RawMessage) (string, error) {
+			ran = append(ran, name)
+			return "Done.", err
+		}}
+	}
+	table.Reflex = time.Hour
+	for refusal, want := range map[error][]string{
+		seat.Refuse("Nobody has heard that yet."): {"say", "torn"},
+		saidPlenty: {"say", "torn", "act", "pass"},
+		nil:        {"say", "torn", "act", "pass"},
+	} {
+		ran = nil
+		for _, tool := range table.inStep([]seat.Tool{tool("say", refusal), tool("torn", nil), tool("act", nil), tool("pass", nil)}) {
+			_, _ = tool.Run(t.Context(), nil)
+		}
+		if !slices.Equal(ran, want) {
+			t.Errorf("after %v these ran: %q", refusal, ran)
 		}
 	}
 }

@@ -40,21 +40,21 @@ type (
 
 func introFields() []seat.Field {
 	return []seat.Field{
-		seat.Maybe(seat.Text("known_for", "Who they are to the party, in a few words that could follow their name, such as: the yard's carter. For a stranger, only what can be seen. Leave out if nobody can see them yet, or if the party has been told and it hasn't changed.")),
-		seat.Maybe(seat.Text("here_because", "Why they're here now, in a few words, as far as everyone who's told can tell, such as: waiting to take the boiler up the hill. If only one of them knows the reason, give the rest what they'd suppose. If nobody can tell, say what they can be seen doing.")),
+		seat.Maybe(seat.Text("known_for", fmt.Sprintf("Who they are to the party, in a few words that could follow their name, of at most %d letters, such as: the yard's carter. For a stranger, only what can be seen. Leave out if nobody can see them yet, or if the party has been told and it hasn't changed.", maxKnown))),
+		seat.Maybe(seat.Text("here_because", fmt.Sprintf("Why they're here now, in a few words, of at most %d letters, as far as everyone who's told can tell, such as: waiting to take the boiler up the hill. If only one of them knows the reason, give the rest what they'd suppose. If nobody can tell, say what they can be seen doing.", maxHere))),
 	}
 }
 
 func (t *Table) footingTools() []seat.Tool {
 	who := seat.Text("who", "Who, by name.")
 	to := seat.Maybe(seat.List("to", "Leave out for everyone with them. Otherwise only those who know this."))
-	seems := seat.Maybe(seat.Text("seems", "How they seem towards these people now, in a short sentence that says what shows it, such as: Wary of you. They counted the coins twice. Only what anybody there could have seen or heard, never what they really feel, and nothing to suggest they're hiding something unless they've been seen to."))
+	seems := seat.Maybe(seat.Text("seems", fmt.Sprintf("How they seem towards these people now, in a short sentence of at most %d letters that says what shows it, such as: Wary of you. They counted the coins twice. Only what anybody there could have seen or heard, never what they really feel, and nothing to suggest they're hiding something unless they've been seen to.", maxSeems)))
 	return []seat.Tool{
 		seat.NewTool("introduce", "Tell the party who somebody is and why they're here, in case they've forgotten or never knew. It's shown beside them. If only some of them know this person, introduce them twice, each time with to, those who know them last. Do it again when the party learns something that changes it, or when they come to seem friendlier or colder.",
 			seat.Object(append(append([]seat.Field{who}, introFields()...), seems, to)...), vetted(t, t.presented, gmTool(t, t.introduce))),
 		seat.NewTool("aim", "Set down what the party is trying to do in this scene, so that nobody loses the thread. Every scene needs one before anybody has a turn. It's the situation they're in, not how to deal with it, which is up to them.",
 			seat.Object(
-				seat.Text("what", "In one plain sentence, what they're trying to do, by when if there's a time to it, and what's lost if they don't. Say it for somebody who has forgotten, using only what these people know."),
+				seat.Text("what", fmt.Sprintf("In one plain sentence of at most %d letters, what they're trying to do, by when if there's a time to it, and what's lost if they don't. Say it for somebody who has forgotten, using only what these people know.", maxAim)),
 				seat.Maybe(seat.List("who", "Leave out for the whole party. If some of them are about something else, or know something the others don't, name who this is for and do the others separately."))),
 			vetted(t, t.aimed, gmTool(t, t.aim))),
 	}
@@ -87,7 +87,7 @@ func (t *Table) introduce(_ *turn, a introduceArgs) (string, error) {
 // gives away one that the party hasn't learnt.
 func (t *Table) introducible(id, called string, a introArgs) error {
 	if len([]rune(a.Known)) > maxKnown || len([]rune(a.Here)) > maxHere {
-		return seat.Refuse("Keep known_for and here_because to a few words each. They're shown beside the name.")
+		return seat.Refuse("Keep known_for to %d letters and here_because to %d. They're shown beside the name.", maxKnown, maxHere)
 	}
 	if len([]rune(a.Seems)) > maxSeems {
 		return seat.Refuse("Keep seems to a short sentence or two.")
@@ -142,7 +142,7 @@ func (t *Table) aim(_ *turn, a aimArgs) (string, error) {
 		return "", err
 	}
 	if len([]rune(a.What)) > maxAim {
-		return "", seat.Refuse("Keep it to one plain sentence.")
+		return "", seat.Refuse("Keep it to one plain sentence, of at most %d letters.", maxAim)
 	}
 	ids := t.state().Present()
 	if len(a.Who) > 0 {

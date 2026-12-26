@@ -37,7 +37,7 @@ type regardArgs struct {
 func regardField() seat.Field {
 	return seat.Maybe(seat.Each("people", "Your notes on people: what each is to you now, how you feel about them, and what's unsettled between you.",
 		seat.Text("who", "One person, by the name you know them by."),
-		seat.Text("note", "A sentence or two in your own words. It takes the place of your last note on them, so keep whatever still holds.")))
+		seat.Text("note", fmt.Sprintf("A sentence or two in your own words, of at most %d letters. It takes the place of your last note on them, so keep whatever still holds.", maxRegard))))
 }
 
 func (t *Table) journalTool(id string) seat.Tool {
