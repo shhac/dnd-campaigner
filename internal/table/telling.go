@@ -94,6 +94,8 @@ func (t *Table) tell(to string, e game.Event) string {
 			told += " [" + be(who) + " " + game.NowAt(e.Place) + ".]"
 		}
 		return told
+	case game.Wish:
+		return t.tellWish(to, who, e)
 	case game.Dress:
 		return t.changed(to, e)
 	case game.Hurt:

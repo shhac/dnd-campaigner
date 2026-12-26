@@ -27,7 +27,7 @@ func TestNobodyHasATurnSomewhereThatIsntDescribed(t *testing.T) {
 			use("end_beat", m{"summary": "Done.", "took": 1})
 			return nil
 		}
-		use("move", m{"who": []string{"Ossara"}, "place": "the loft"})
+		use("move", m{"who": []string{"Ossara"}, "place": "the loft", "why": "Ossara is up there already."})
 		use("aim", m{"what": "Find the thief."})
 		both := handTo("Drakkenne", "Ossara")
 		answers = append(answers, use("hand_over", both))

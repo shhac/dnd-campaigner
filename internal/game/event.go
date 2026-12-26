@@ -117,6 +117,7 @@ const (
 	Wounded    Kind = "wounded"    // how a foe looks now, to whoever sees it
 	Weather    Kind = "weather"    // what the sky is doing now, everywhere that's open to it
 	Soaked     Kind = "soaked"     // people got wet through by something besides the weather
+	Wish       Kind = "wish"       // what somebody wants that only the GM can give them, for them, the GM and whoever they asked along
 	Tick       Kind = "tick"       // one of the actor's turns has gone, for conditions that are counted
 )
 
@@ -167,6 +168,7 @@ type Event struct {
 	Unnoticed []string     `json:"unnoticed,omitempty"` // for an entrance: who is there without their having noticed
 	Seems     string       `json:"seems,omitempty"`     // for an introduction: how they seem towards whoever is told
 	Wondering []Question   `json:"wondering,omitempty"` // for a journal
+	Wants     string       `json:"wants,omitempty"`     // for a wish: what kind. Place is where to, Who is asked along, and Text is until when
 	Together  bool         `json:"together,omitempty"`  // for something counted: they did it with each other
 	When      int          `json:"when,omitempty"`      // and what the time was
 	Closed    bool         `json:"closed,omitempty"`    // for a session, a prologue or a condition: this ended it. For somebody seen to pass: they've gone

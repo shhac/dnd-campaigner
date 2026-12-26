@@ -87,8 +87,9 @@ Choose somebody when the game starts, or change your mind later: the cog, then *
 When your turn comes, a panel opens once you've read what led up to it:
 
 - **Say** something aloud, or quietly to people you pick, or sing it. If you can be heard next door, you can also **Shout it**. When the last words to you were quiet ones, it starts out quiet, to whoever said them, and **Aloud** changes that.
-- **Go** somewhere close by, once in a turn. Only the people where you are can hear you, so go to somebody before you speak to them. Everyone you leave and everyone you come to sees you go, unless you slip away.
+- **Go** anywhere. The places close by are listed, and you're there at once. If you know the way to somewhere further, you keep walking until you get there or come across somebody. For **Somewhere else…**, write where: the Game Master says how the journey goes, which ends your turn. You can ask people along, and each decides for themselves. Only the people where you are can hear you, so go to somebody before you speak to them. Everyone you leave and everyone you come to sees you, unless you slip away or arrive unnoticed.
 - **Do** something, openly or unnoticed. Nobody, you or an AI, can keep doing things unnoticed: after two turns of it, you're told how many of your turns must pass first. A new scene, a new place, somebody joining you or a fight lifts that sooner.
+- **Wait**, under **More**, to rest, sleep or let time go by. The Game Master has to answer that too.
 - **Try** something that might fail, and which skill, or which of your attacks, you're trying it with. The Game Master decides how hard it is, and the dice decide the rest, so this ends your turn, and it's settled before anybody else goes.
 - **Torn**: roll for one of your character's own conflicts, when you'd rather they decided for themselves.
 - **Wear**: change clothes, if your character has others.
@@ -111,7 +112,7 @@ Everybody keeps notes on the people they've had to do with, in their own words: 
 
 What they learn comes from their journals. With each one they can put down one thing that the day taught them, right or wrong. They're reminded of it as they play, and yours are on your character sheet.
 
-The table keeps the time of day too. The hour is beside the name of the place, and touching it shows what you're trying to do, what the place is like and what you know to be coming, and by when. Scenes, journeys and rests move the clock on, the Game Master is told when something falls due, and nobody can sleep a night through twice in one day. Before a long time goes by, the Game Master is made to ask you what you do, unless you've only just had a turn.
+The table keeps the time of day too. The hour is beside the name of the place, and touching it shows what you're trying to do, what the place is like and what you know to be coming, and by when. Scenes, journeys and rests move the clock on, the Game Master is told when something falls due, and nobody can sleep a night through twice in one day. The Game Master can't move your character on without your say, unless they're carried off, and a scene doesn't close while you still have something unfinished in it. Before a long time goes by, the Game Master is made to ask you what you do, unless you've only just had a turn.
 
 It keeps what each place is like as well. Nobody has a turn somewhere until the Game Master has described it, and everyone there is told the same, whoever comes later included, along with who's with them and where they could walk to. What only some of them know about a place, such as a loose board, is told to them alone.
 

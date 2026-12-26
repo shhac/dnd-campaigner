@@ -104,7 +104,7 @@ func TestNotesAreShownWhenPeopleMeetAgain(t *testing.T) {
 		t.Errorf("told again while nobody had moved: %q", again)
 	}
 	for _, place := range []string{"the loft", game.OpeningPlace} {
-		if _, err := table.move(&turn{who: game.GM}, moveArgs{Who: []string{"Drakkenne"}, Place: place}); err != nil {
+		if _, err := table.move(&turn{who: game.GM}, moveArgs{Who: []string{"Drakkenne"}, Place: place, Why: "Drakkenne is carried there.", Taken: true}); err != nil {
 			t.Fatal(err)
 		}
 		if told := table.recollect("ossara"); strings.Contains(told, "I trust her now") != (place == game.OpeningPlace) {

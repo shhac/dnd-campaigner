@@ -7,7 +7,8 @@ import { now, world, me, signed } from './reading.js'
 import { icon, label } from './icons.js'
 
 // Each way of doing something: what it's called, what to write, what else can be
-// chosen, and what the table is sent. Those with a tab can be picked during a turn.
+// chosen, and what the table is sent. Those with a tab can be picked during a turn, and
+// those that are more are behind one of their own.
 export const moves = {
   say: {
     name: 'Say', sent: 'Said. Add something more, or you’re done.', tab: () => true, asks: p => `What ${p.name} says`,
@@ -26,22 +27,28 @@ export const moves = {
     args: text => ({ skill: draft.skill, doing: text, using: using(), healing: healed(), hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
   },
   go: {
-    name: 'Go', sent: 'You’re there. Do what you came to do, or you’re done.', tab: () => ways_out().length > 0, asks: p => `How ${p.name} goes, such as: ${p.name} runs across the yard.`, send: () => 'Go',
-    details: () => [choose('place', 'To', ways_out().map(w => [w, w])), unseen(), face()],
-    args: text => ({ place: draft.place, how: text, hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
+    name: 'Go', sent: says => (/haven.t got to/.test(says) ? says.split('\n')[0] : 'You’re there. Do what you came to do, or you’re done.'), tab: () => true, asks: p => `How ${p.name} goes, such as: ${p.name} runs across the yard.`, send: () => 'Go',
+    details: () => [choose('place', 'To', [...ways_out().map(w => [w, w]), ['', 'Somewhere else…']]), ...(draft.place ? [] : [elsewhere()]), ...along(), toggle('hide', 'unseen', 'Slip away', draft.hidden), toggle('quietly', 'unseen', 'Arrive unnoticed', draft.unmet), face()],
+    missing: () => (draft.place || draft.far.trim() ? '' : 'Say where you’re going.'),
+    args: text => ({ place: draft.place || draft.far.trim(), how: text, along: draft.along.length ? draft.along.map(id => world().people.get(id).name) : undefined, hidden: draft.hidden || undefined, unnoticed_there: draft.unmet || undefined, mood: draft.mood || undefined }),
   },
   give: {
-    name: 'Give', sent: 'It’s out of your hands. Add something more, or you’re done.', tab: () => true, asks: p => `What ${p.name} hands over or pays`, send: () => 'Give it',
+    name: 'Give', sent: 'It’s out of your hands. Add something more, or you’re done.', tab: () => true, more: true, asks: p => `What ${p.name} hands over or pays`, send: () => 'Give it',
     details: () => [...having(), choose('given', 'To', [...near().map(p => [p.name, p.name]), ['', 'Nobody']]), unseen()],
     args: text => ({ what: text, to: draft.given || undefined, hidden: draft.hidden || undefined }),
   },
+  wait: {
+    name: 'Wait', tab: () => true, more: true, asks: p => `How ${p.name} settles down, such as: ${p.name} pulls a chair up to the fire. Then your turn is over.`, send: () => 'Settle down',
+    details: () => [choose('pause', 'To', [['wait', 'Let time go by'], ['rest', 'Rest for an hour'], ['sleep', 'Sleep the night']]), el('input', { name: 'until', value: draft.until, maxLength: 80, placeholder: 'Until when, if you like', 'aria-label': 'Until when, if you like' }), face()],
+    args: text => ({ for: draft.pause, how: text, until: draft.until.trim() || undefined, mood: draft.mood || undefined }),
+  },
   torn: {
-    name: 'Torn', tab: () => true, send: () => 'Roll for it',
+    name: 'Torn', tab: () => true, more: true, send: () => 'Roll for it',
     details: ({ conflicts }) => [choose('over', 'Over', conflicts.map(c => [c, c]))],
     args: () => ({ over: draft.over }),
   },
   wear: {
-    name: 'Wear', sent: 'Changed.', tab: () => !!now.game.self?.outfits, send: () => 'Change',
+    name: 'Wear', sent: 'Changed.', tab: () => !!now.game.self?.outfits, more: true, send: () => 'Change',
     details: ({ outfits }) => [choose('outfit', 'Into', outfits.filter(o => o.look !== wearing()).map(o => [o.look, o.for ? o.for.replace(/^./, c => c.toUpperCase()) : 'Your usual clothes']))],
     args: () => ({ outfit: draft.outfit }),
   },
@@ -61,7 +68,7 @@ export const moves = {
 }
 
 // draft is what they've chosen so far, besides the words. It stays until it's sent.
-const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', given: null, outfit: '', spend: false, using: {}, heal: '', whom: '', learnt: '', grow: '', react: '' })
+const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', far: '', along: [], asking: false, unmet: false, pause: 'wait', until: '', more: false, given: null, outfit: '', spend: false, using: {}, heal: '', whom: '', learnt: '', grow: '', react: '' })
 export const draft = fresh()
 export const afresh = () => Object.assign(draft, fresh())
 
@@ -89,6 +96,18 @@ function quietly() {
   return [chip({ 'data-to': '' }, !draft.whisper, 'Aloud'),
     one ? chip({ 'data-to': one.id }, draft.to.length > 0, `Quietly to ${one.name}`) : chip({ 'data-does': 'whisper', 'aria-expanded': draft.whisper }, draft.whisper, draft.whisper ? 'Quietly to' : 'Quietly…'),
     ...(draft.whisper && !one ? others.map(p => chip({ 'data-to': p.id }, draft.to.includes(p.id), p.name)) : [])]
+}
+
+// elsewhere is anywhere that they can't simply walk to.
+const elsewhere = () => el('input', { name: 'far', value: draft.far, maxLength: 80, placeholder: 'Where? Such as: the harbour', 'aria-label': 'Where you’re going' })
+
+// along is whoever they'd like to come with them.
+function along() {
+  const others = near()
+  draft.along = draft.along.filter(id => others.some(p => p.id === id))
+  if (!others.length) return []
+  const open = draft.asking || draft.along.length > 0
+  return [toggle('along', 'everyone', open ? 'Asking along' : 'Ask along…', false), ...(open ? others.map(p => el('button', { className: 'chip', 'data-along': p.id, 'aria-pressed': draft.along.includes(p.id) }, p.name)) : [])]
 }
 
 // reply has a quiet word answered quietly, unless they choose otherwise. It would

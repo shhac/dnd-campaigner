@@ -5,6 +5,7 @@
 #hand h2{font:800 20px/1.1 var(--head);margin:0}
 #hand .am{margin-left:auto;padding-right:10px;font:600 16px/1.15 var(--head);text-align:right}
 #hand header button{width:44px;display:grid;place-items:center;padding:0;margin:-4px -6px -4px 0}
+#hand .tabs{display:grid;gap:5px}
 #hand .ways{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
 #hand .ways button{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 4px;font-size:16px;background:color-mix(in srgb,var(--paper) 12%,var(--ink))}
 #hand .ways .icon{width:20px;height:20px}
@@ -40,9 +41,9 @@
 #hand :is(.offered,.struck) .way{display:block;width:100%;margin-bottom:6px;padding:9px 12px 11px;text-align:left;background:color-mix(in srgb,var(--paper) 12%,var(--ink));text-transform:none}
 #hand .way>b{display:block;margin-bottom:5px;font:800 19px/1.15 var(--head)}
 #hand .way .gain{margin:0}
-#hand .go{display:flex;gap:8px}
-#hand .go button{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;background:color-mix(in srgb,var(--paper) 12%,var(--ink))}
-#hand .go .send{background:var(--paper);color:var(--ink);flex:1.4}
+#hand .last{display:flex;gap:8px}
+#hand .last button{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;background:color-mix(in srgb,var(--paper) 12%,var(--ink))}
+#hand .last .send{background:var(--paper);color:var(--ink);flex:1.4}
 #hand.typing .ways,#hand.typing .how{display:none}
 #hand .how.question{order:-1;display:block}
 #hand header{order:-2}

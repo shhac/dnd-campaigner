@@ -2,18 +2,23 @@ package table
 
 import (
 	"slices"
+	"strings"
 
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 )
 
 // This file has what the Game Master waits for before going on. The callers of
-// everything in it hold mu, except for ranLong and wanted.
+// everything in it hold mu, except for ranLong, unfinished
+// and windingUp.
 
 const (
-	// maxExtra is how many rounds past its length a scene can go on for because a
-	// person still has something to do in it.
+	// maxExtra is how many rounds past its length a scene can go on for because
+	// somebody no person plays still has something unfinished in it.
 	maxExtra = 3
+	// maxStuck is when a scene closes whatever is unfinished in it, so that a GM who
+	// never settles something can't keep a game there for good.
+	maxStuck = 4 * maxRounds
 	// longWait is how many minutes can go by without asking a person what they do.
 	longWait = 30
 )
@@ -40,7 +45,7 @@ func splitting(going []string) leaving {
 
 // unheard stops the GM once in a turn from going on while one of the party has
 // just been spoken to and hasn't had the chance to answer. A scene that has run its
-// length closes regardless, unless it's a person who would answer. Nothing skips
+// length waits for them only if they were asked something, or a person plays them. Nothing skips
 // over a person like that, however often the GM asks, even if whoever spoke has
 // gone: they can always pass.
 func (t *Table) unheard(now *turn, on leaving) error {
@@ -51,9 +56,9 @@ func (t *Table) unheard(now *turn, on leaving) error {
 			return true
 		}
 		if t.played.seated[id] {
-			return t.rounds >= maxRounds+maxExtra
+			return false
 		}
-		return t.rounds >= maxRounds || !slices.Contains(s.Beside(id), by)
+		return (t.rounds >= maxRounds && !t.questioned(id, by)) || !slices.Contains(s.Beside(id), by)
 	})
 	if i := slices.IndexFunc(waiting, func(id string) bool { return t.played.seated[id] }); on.skips && i >= 0 {
 		return seat.Refuse("%s has just been spoken to by %s, and a person plays them, so what they do about it is theirs to say. Hand over to them first.", t.name(waiting[i]), t.name(t.spokenTo[waiting[i]]))
@@ -75,9 +80,6 @@ func (t *Table) unheard(now *turn, on leaving) error {
 // have had turns since a person last did, because what happens in that time is
 // theirs to say.
 func (t *Table) unasked(now *turn, minutes int) error {
-	if t.rounds >= maxRounds+maxExtra {
-		return nil
-	}
 	people := slices.DeleteFunc(t.able(t.state().Present()), func(id string) bool { return !t.played.seated[id] })
 	if i := slices.IndexFunc(people, func(id string) bool { return slices.Contains(t.played.eager, id) }); i >= 0 {
 		return seat.Refuse("%s has something to do before that. Hand over to them first.", t.name(people[i]))
@@ -89,20 +91,108 @@ func (t *Table) unasked(now *turn, minutes int) error {
 	return seat.Refuse("Others have had turns since %s last did, and %s goes by here. Hand over to them first, and ask what they do before it does. If they've already said, do it again just as you did.", t.name(people[i]), game.Span(minutes))
 }
 
-// ranLong is whether a scene has run its length. It goes on for a little longer if
-// a person still has something to do in it. The caller doesn't hold mu.
+// ranLong is whether a scene has run its length. It goes on for as long as a person
+// has something unfinished in it, and for a little longer if anybody else has. The
+// caller doesn't hold mu.
 func (t *Table) ranLong() bool {
-	return t.rounds >= maxRounds+maxExtra || (t.rounds >= maxRounds && !t.wanted())
+	if t.rounds < maxRounds || t.rounds >= maxStuck {
+		return t.rounds >= maxStuck
+	}
+	people, others := t.unfinished()
+	return len(people) == 0 && (len(others) == 0 || t.rounds >= maxRounds+maxExtra)
 }
 
-// wanted is whether a person still has something to do in this scene: they've
-// asked for a turn, or somebody has spoken to them.
-func (t *Table) wanted() bool {
-	able := t.able(t.state().Present())
+// unfinished is what still has to be done or answered in this scene, in words for
+// the GM: what matters to a person, and what only matters to the rest.
+func (t *Table) unfinished() (people, others []string) {
+	s := t.state()
 	t.mu.Lock()
 	defer t.mu.Unlock()
-	return slices.ContainsFunc(able, func(id string) bool {
-		_, spoken := t.spokenTo[id]
-		return t.played.seated[id] && (spoken || slices.Contains(t.played.eager, id))
+	add := func(id, what string) {
+		if t.played.seated[id] {
+			people = append(people, what)
+		} else {
+			others = append(others, what)
+		}
+	}
+	for _, a := range s.Pending { // the GM settles the rest's before a scene can end, and they needn't answer it
+		if !t.played.seated[a.Actor] {
+			continue
+		}
+		add(a.Actor, t.name(a.Actor)+" hasn't heard how this went: "+strings.TrimSuffix(a.Text, "."))
+	}
+	for _, w := range s.Wished() {
+		add(w.Actor, t.name(w.Actor)+" "+t.wanting(w))
+	}
+	for _, id := range t.able(s.Present()) {
+		by, spoken := t.spokenTo[id]
+		switch {
+		case slices.Contains(t.played.eager, id):
+			add(id, t.name(id)+" has asked for a turn")
+		case spoken && (t.played.seated[id] || t.questioned(id, by)):
+			add(id, t.name(id)+" hasn't answered "+t.name(by))
+		}
+	}
+	return people, others
+}
+
+// questioned is whether the last thing one person said to another was a question.
+func (t *Table) questioned(id, by string) bool {
+	for _, e := range slices.Backward(t.Log.Events()) {
+		if e.Kind == game.Speech && e.Actor == by && e.Witnessed(id) {
+			return strings.Contains(e.Text, "?")
+		}
+	}
+	return false
+}
+
+// windingUp is how the GM brings a scene that has run its length to an end without
+// cutting anybody off.
+func (t *Table) windingUp() string {
+	people, others := t.unfinished()
+	return "This scene has run its length, but it can't end yet: " + strings.Join(append(people, others...), "; ") + ". See to that and start nothing new here. Then wrap it up: give them a reason to go on, such as the hour, the weather or somebody waiting, and ask whether there's anything else they want to do here before they do."
+}
+
+// willing stops the GM from putting one of the party somewhere they haven't said
+// they'd go. If a person plays them, they have to have had the chance to say so
+// since they got where they are.
+func (t *Table) willing(now *turn, ids []string, a moveArgs) error {
+	s, setting := t.state(), t.rounds == 0
+	if s.Past == game.Telling || now.purpose != toPlay {
+		return nil
+	}
+	ids = slices.DeleteFunc(slices.Clone(ids), func(id string) bool {
+		return game.Outside(id) || s.Helpless(id) || s.Places[id] == a.Place || s.Wishes[id].Wants == game.ToGo || s.Bound[id] != ""
 	})
+	switch explained := strings.TrimSpace(a.Why) != ""; {
+	case len(ids) == 0 || ((a.Taken || setting) && explained):
+		return nil
+	case a.Taken:
+		return seat.Refuse("Say in why how they're taken.")
+	case setting && now.once("setting a scene somewhere else"):
+		return seat.Refuse("Say in why how %s came to be there, or it'll make no sense to them. If they've just said so themselves, do it again just as you did.", strings.Join(t.names(ids), " and "))
+	case setting:
+		return nil
+	}
+	if i := slices.IndexFunc(ids, func(id string) bool { return t.played.seated[id] && !t.hadTurnHere(id) }); i >= 0 {
+		return seat.Refuse("A person plays %s, and hasn't had the chance to say whether they'd go. Hand over to them first. If they're taken or carried, use taken, and say how in why.", t.name(ids[i]))
+	}
+	if !now.once("moving people who haven't said they'd go") {
+		return nil
+	}
+	return seat.Refuse("Where %s goes is up to them. If they haven't agreed to go, give them a reason to, and hand over: they can go by themselves. If they're taken or carried, use taken, and say how in why. If they have agreed, do it again just as you did.", strings.Join(t.names(ids), " and "))
+}
+
+// hadTurnHere is whether somebody has had a turn since they got where they are.
+func (t *Table) hadTurnHere(id string) bool {
+	events := t.Log.Events()
+	for i, e := range slices.Backward(events) {
+		if e.Actor == id && (e.Played() || e.Walked()) {
+			return true
+		}
+		if slices.Contains(e.Who, id) && slices.Contains([]game.Kind{game.Move, game.Arrival, game.Prologue}, e.Kind) {
+			return t.turned[id] > i
+		}
+	}
+	return t.turned[id] > 0
 }

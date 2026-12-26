@@ -54,12 +54,12 @@ func find(t *testing.T, log *game.Log, text string) game.Event {
 func TestSomebodyWhoGoesToAnotherIsHeardThereAndNotWhereTheyWere(t *testing.T) {
 	var answers []string
 	log, told := yard(t, map[string]func(call){"Drakkenne": func(use call) {
-		answers = append(answers, use("go", m{"place": "the attic", "how": "Drakkenne climbs."}))
+		answers = append(answers, use("go", m{"place": "yard", "how": "Drakkenne sets off."}))
 		answers = append(answers, use("go", m{"place": "the yard", "how": "Drakkenne runs through the arch."}))
 		answers = append(answers, use("go", m{"place": game.OpeningPlace, "how": "Drakkenne runs back."}))
 		use("say", m{"text": "There you are."})
 	}})
-	for i, want := range []string{"From here you can walk to: the yard; the lane.", "Mud and a pump. Here with you: Ossara.", "already gone somewhere"} {
+	for i, want := range []string{"From here you can walk to: the yard; the lane.", "Mud and a pump. Here with you: Ossara.", "There's somebody here, so stop"} {
 		if !strings.Contains(answers[i], want) {
 			t.Errorf("answer %d should say %q: %q", i, want, answers[i])
 		}
@@ -246,13 +246,13 @@ func TestThoseLeftBehindKnowWhoHasGone(t *testing.T) {
 		if _, err := table.write(game.Event{Kind: game.Narration, Actor: game.GM, Text: "Two pairs of feet go up the stairs.", SeenBy: withGM([]string{"lasinne", "verdakho", "ossara"})}); err != nil {
 			t.Fatal(err)
 		}
-		if _, err := table.move(&turn{who: game.GM}, moveArgs{Who: []string{"Drakkenne"}, Place: "the loft", Unseen: unseen}); err != nil {
+		if _, err := table.move(&turn{who: game.GM}, moveArgs{Who: []string{"Drakkenne"}, Place: "the loft", Why: "The rope takes her up.", Taken: true, Unseen: unseen}); err != nil {
 			t.Fatal(err)
 		}
 		if there := strings.Contains(table.surroundings("lasinne"), "Drakkenne"); there != unseen {
 			t.Errorf("unseen %v: Lasinne was told %q", unseen, table.surroundings("lasinne"))
 		}
-		if _, err := table.move(&turn{who: game.GM}, moveArgs{Who: []string{"Lasinne"}, Place: "the loft", Unseen: unseen}); err != nil {
+		if _, err := table.move(&turn{who: game.GM}, moveArgs{Who: []string{"Lasinne"}, Place: "the loft", Why: "The rope takes her up.", Taken: true, Unseen: unseen}); err != nil {
 			t.Fatal(err)
 		}
 		if there := strings.Contains(table.surroundings("drakkenne"), "Lasinne"); there == unseen {

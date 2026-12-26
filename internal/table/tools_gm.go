@@ -37,6 +37,7 @@ type (
 		Place  string   `json:"place"`
 		Why    string   `json:"why"`
 		Unseen bool     `json:"unseen"`
+		Taken  bool     `json:"taken"`
 	}
 	arriveArgs struct {
 		Who   string `json:"who"`
@@ -61,15 +62,16 @@ func (t *Table) gmTools() []seat.Tool {
 				return t.gmSays(game.Event{Kind: game.Narration, Text: a.Text}, a.To)
 			})))),
 		t.checkTool(seenBy),
-		seat.NewTool("no_roll", "Settle what a party member last tried without dice, because it plainly works or plainly can't.",
-			seat.Object(seat.Text("who", "The party member waiting on you."), seat.Text("why", "How it goes and why. Only you see this, so narrate it too.")),
+		seat.NewTool("no_roll", "Settle what somebody last tried without dice, because it plainly works or plainly can't. It also answers somebody who wants to go somewhere, rest or wait, when that can't be, or not yet.",
+			seat.Object(seat.Text("who", "Whoever is waiting on you."), seat.Text("why", "How it goes and why. Only you see this, so narrate it too.")),
 			gmTool(t, t.noRoll)),
 		seat.NewTool("roll", "Roll dice that no other tool rolls. For an attack on a party member use strike, for one of theirs attack, for any other harm hurt, and for anything else a party member tries check.",
 			seat.Object(seat.Text("dice", "Such as 2d6+3."), seat.Text("for", "What it is for."), seenBy),
 			gmTool(t, t.rollFor)),
-		seat.NewTool("move", "Put people in a different place from the others, or bring them back. People walk to places close by on their own, with go, so use this for anywhere further, for somebody who is taken or led, or to follow what they said they'd do. They hear and see only what happens where they are. Those they leave are told that they've gone, though not where, and those they come to that they're there.",
+		seat.NewTool("move", "Put people in a different place from the others, or bring them back. The party go where they like on their own, and you're told when one of them wants to go somewhere further. So move one of them only to give them that, when they've agreed to go, or when they're taken or carried. They hear and see only what happens where they are. Those they leave are told that they've gone, though not where, and those they come to that they're there.",
 			seat.Object(seat.List("who", "Everyone who moves, in the party or brought in with enter."), seat.Text("place", "A short name for where they are now. Use the same name to bring people together."),
 				seat.Maybe(seat.Text("why", "Why they go, in a sentence with their name in it, such as \"Ossara has gone back for the lamp.\" Only those who move are told. Leave out if they've just said so themselves.")),
+				seat.Maybe(seat.Flag("taken", "true if somebody of the party goes whether they like it or not: dragged off, carried, or swept away. Say how in why.")),
 				seat.Maybe(seat.Flag("unseen", "true if nobody they leave, or come to, should notice."))),
 			vetted(t, t.moved, gmTool(t, t.move))),
 		seat.NewTool("arrive", "Bring someone into the party who hasn't been in the game yet. You'll be given their sheet.",
@@ -135,14 +137,19 @@ func (t *Table) gmSays(e game.Event, to []string) (string, error) {
 }
 
 func (t *Table) noRoll(_ *turn, a noRollArgs) (string, error) {
-	c, err := t.member(a.Who)
+	ids, err := t.people([]string{a.Who})
 	if err != nil {
 		return "", err
 	}
-	if t.pending(c.ID) == 0 {
-		return "", seat.Refuse("%s isn't waiting on you.", c.Name)
+	id := ids[0]
+	if t.pending(id) > 0 {
+		return t.rule(id, fmt.Sprintf("%s: no roll. %s", t.name(id), a.Why))
 	}
-	return t.rule(c.ID, fmt.Sprintf("%s: no roll. %s", c.Name, a.Why))
+	w, wishing := t.state().Wishes[id]
+	if !wishing {
+		return "", seat.Refuse("%s isn't waiting on you.", t.name(id))
+	}
+	return t.record(game.Event{Kind: game.Ruling, Actor: game.GM, Text: fmt.Sprintf("%s %s: not now. %s", t.name(id), t.wanting(w), a.Why), Of: w.Seq, SeenBy: []string{game.GM}}, "Answered. Narrate it.")
 }
 
 // rule records the GM's side of a result, and answers whatever that character
@@ -188,6 +195,9 @@ func (t *Table) move(now *turn, a moveArgs) (string, error) {
 		return "", err
 	}
 	a.Place = t.samePlace(a.Place)
+	if err := t.willing(now, ids, a); err != nil {
+		return "", err
+	}
 	left := map[string][]string{}
 	for _, id := range ids {
 		if from, _ := t.state().Where(id); from != a.Place {
@@ -258,6 +268,9 @@ func (t *Table) endBeat(now *turn, a struct {
 		return "", seat.Refuse("Nobody has played in this scene yet. Hand over first.")
 	}
 	if err := t.nothingPending(); err != nil {
+		return "", err
+	}
+	if err := t.ungranted(); err != nil {
 		return "", err
 	}
 	if err := t.unpaid(now); err != nil {

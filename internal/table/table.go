@@ -120,8 +120,10 @@ type Table struct {
 	// spokenTo is who last said something to each person who hasn't had a turn
 	// since.
 	spokenTo map[string]string
-	view     view
-	held     held
+	// turned is how much had happened when each last had a turn.
+	turned map[string]int
+	view   view
+	held   held
 	// silent counts the turns others have had since each character's last.
 	silent map[string]int
 
@@ -169,7 +171,7 @@ func New(c Config) *Table {
 	if c.Log != nil { // there is none when seats are only being checked
 		c.Campaign = c.Campaign.Grown(game.Replay(c.Log.Events()))
 	}
-	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, edged: map[string]bool{}, silent: map[string]int{}, questions: map[string]question{}, spokenTo: map[string]string{}, unseen: map[string]stealth{}, guards: map[string]guard{}, portraits: portraits{looks: map[string]art.Looks{}}, backdrops: backdrops{asked: map[string]bool{}}, plates: plates{asked: map[int]bool{}}, studio: newStudio(), tallying: tallying{done: make(chan func() error, 1)}, prompted: map[string]prompted{}, beside: map[string][]string{}, guarding: map[string]string{}, played: newPlayed()}
+	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, edged: map[string]bool{}, silent: map[string]int{}, questions: map[string]question{}, spokenTo: map[string]string{}, turned: map[string]int{}, unseen: map[string]stealth{}, guards: map[string]guard{}, portraits: portraits{looks: map[string]art.Looks{}}, backdrops: backdrops{asked: map[string]bool{}}, plates: plates{asked: map[int]bool{}}, studio: newStudio(), tallying: tallying{done: make(chan func() error, 1)}, prompted: map[string]prompted{}, beside: map[string][]string{}, guarding: map[string]string{}, played: newPlayed()}
 }
 
 // Play runs the session until it ends or ctx is cancelled. A cancelled session

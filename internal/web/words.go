@@ -56,6 +56,13 @@ func (v *view) word(e game.Event, line *Line) {
 		line.caption(v.later(e), v.campaign.Time.Say(e.Clock))
 	case game.Hand:
 		line.caption(e.Exchange.How(v.name, e.Exchange.From == "" || e.Witnessed(e.Exchange.From)))
+	case game.Wish:
+		asked := slices.DeleteFunc(slices.Clone(e.Who), func(id string) bool { return id == v.As })
+		if len(asked) < len(e.Who) {
+			line.caption(v.name(e.Actor), "asks you along, to "+e.Place)
+			return
+		}
+		line.caption(v.name(e.Actor), "asks "+v.names(asked)+" along, to "+e.Place)
 	case game.Rest:
 		line.caption(v.crowd(e.Who), game.Resting(len(e.Who), e.Long))
 	case game.Session:

@@ -77,6 +77,7 @@ func (t *Table) playerTools(id string) []seat.Tool {
 	return append(append(t.wardrobe(id), t.thinkTools(id)...),
 		t.sayTool(id),
 		t.goTool(id),
+		t.waitTool(id),
 		t.actTool(id, "Do something that can't fail. One or two sentences, third person, present tense.", more...),
 		t.giveTool(id),
 		seat.NewTool("try", "Attempt something that might fail. The Game Master settles how it goes, so end your turn afterwards.",

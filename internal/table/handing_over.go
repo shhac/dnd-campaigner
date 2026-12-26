@@ -93,6 +93,9 @@ func (t *Table) handOver(now *turn, a handOverArgs) (string, error) {
 	if err := t.tooSoon(now, ids...); err != nil {
 		return "", err
 	}
+	if err := t.putOff(now); err != nil {
+		return "", err
+	}
 	if err := t.oriented(ids...); err != nil {
 		return "", err
 	}

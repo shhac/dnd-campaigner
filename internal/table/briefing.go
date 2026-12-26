@@ -30,9 +30,12 @@ func (t *Table) gmBriefing(last bool) string {
 	left := maxRounds - t.rounds
 	switch {
 	case last:
-		lines = append(lines, "This scene has run long. Bring it to a close this turn with end_beat.")
+		lines = append(lines, "This scene has run long. Bring it to a close this turn with end_beat: give them a reason to go on to whatever comes next, and say what it is.")
 	case s.Beats+1 >= t.Settings.Beats:
 		lines = append(lines, "This is the last scene of the session. Build it to a resting place, or a question worth coming back for. Settle anybody who's elsewhere before you get there, so that nothing is told after the moment it stops on.")
+	}
+	if !last && left <= 0 {
+		return strings.Join(append(lines, t.windingUp()), "\n")
 	}
 	if !last && left <= fewLeft {
 		lines = append(lines, fmt.Sprintf("There's room for about %s in this scene. Anybody of the party who still has something to do or answer in it should have their turn before then.", turnsLeft(left)))
@@ -98,6 +101,7 @@ func (t *Table) standing(s game.State) []string {
 	for _, a := range s.Pending {
 		lines = append(lines, fmt.Sprintf("Waiting for you to settle: %s, %s", t.name(a.Actor), a.Trying()))
 	}
+	lines = append(lines, t.wantedLines(s)...)
 	return lines
 }
 
@@ -123,10 +127,19 @@ func (t *Table) asks(id string) (ask, reminder string) {
 	if game.Outside(id) {
 		return t.reminders(id) + fmt.Sprintf(castBriefing, t.called(id)), castReminder
 	}
-	return t.reminders(id) + playerBriefing, playerReminder
+	return t.reminders(id) + t.winding() + playerBriefing, playerReminder
+}
+
+// winding tells one of the party that a scene is nearly over, so that nothing they
+// meant to do in it is lost.
+func (t *Table) winding() string {
+	if t.rounds < maxRounds-1 || t.state().Past == game.Telling {
+		return ""
+	}
+	return "This scene is winding down. If there's something you still want to say or do here, do it now. Leave anything new for later.\n\n"
 }
 
 // reminders are what somebody is told as their turn starts, whatever has happened.
 func (t *Table) reminders(id string) string {
-	return t.surroundings(id) + t.recollect(id) + t.bearings(id) + t.owes(id) + t.lessons(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id) + t.secretive(id) + t.habits(id) + t.plainFare(id) + t.pondering(id)
+	return t.surroundings(id) + t.onTheWay(id) + t.recollect(id) + t.bearings(id) + t.owes(id) + t.lessons(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id) + t.secretive(id) + t.habits(id) + t.plainFare(id) + t.pondering(id)
 }

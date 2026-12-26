@@ -76,6 +76,10 @@ type State struct {
 	lastMilestone int
 	// Pending are attempts the GM hasn't settled, oldest first.
 	Pending []Event
+	// Wishes are what people want that the GM hasn't answered, by who they are, and
+	// Bound where those who stopped on their way are going.
+	Wishes map[string]Event
+	Bound  map[string]string
 	// Blow is an attack that is about to land, if one is.
 	Blow *Blow
 	// Foes are those the party might fight, by their keys, and Marks how anybody
@@ -105,7 +109,7 @@ func Begin() State {
 	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{}, Sights: map[string]Sight{}, About: map[string]About{}, Aims: map[string]Aim{},
 		Secrets: map[string][]Secret{}, Told: map[string]map[string][]string{}, Keepings: map[string]Keeping{},
 		Bodies: map[string]Body{}, Tended: map[string][]string{}, Counts: map[string]map[string]Count{},
-		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Wondering: map[string][]Question{}, Slept: map[string]int{}, Needs: map[string]Need{}, Grown: map[string][]Growth{}, Lessons: map[string][]string{}, Regards: map[string]map[string][]Regard{}, Foes: map[string]Foe{}, Marks: map[string]string{}, Wet: map[string]Wet{}}
+		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Wondering: map[string][]Question{}, Slept: map[string]int{}, Needs: map[string]Need{}, Grown: map[string][]Growth{}, Lessons: map[string][]string{}, Regards: map[string]map[string][]Regard{}, Foes: map[string]Foe{}, Marks: map[string]string{}, Wet: map[string]Wet{}, Wishes: map[string]Event{}, Bound: map[string]string{}}
 }
 
 // Replay works out the state after some events.
@@ -125,6 +129,8 @@ func (s *State) Apply(e Event) {
 	case Session:
 		s.Open = !e.Closed
 		s.Pending, s.Blow = nil, nil
+		clear(s.Wishes)
+		clear(s.Bound)
 		if e.Closed {
 			s.Closed++
 			return
@@ -146,6 +152,7 @@ func (s *State) Apply(e Event) {
 				s.Revive(id)
 			}
 		}
+		s.moved(e)
 	case Hurt:
 		s.hurt(e)
 	case Dying:
@@ -177,6 +184,7 @@ func (s *State) Apply(e Event) {
 		for _, id := range e.Who {
 			delete(s.Cast, id)
 			delete(s.Wet, id)
+			s.drops(id)
 		}
 	case Setting:
 		s.set(e)
@@ -207,6 +215,7 @@ func (s *State) Apply(e Event) {
 		s.grow(e)
 	case Beat:
 		s.Beats++
+		clear(s.Bound)
 		s.forget(func(f Foe) bool { return f.Points.Left == 0 })
 		s.loosen()
 		s.drift()
@@ -223,6 +232,7 @@ func (s *State) Apply(e Event) {
 		for _, id := range e.Who {
 			delete(s.Tended, id)
 		}
+		s.granted(e.Who, Pauses...)
 		if e.Long {
 			s.slept(e.Who)
 		}
@@ -247,6 +257,11 @@ func (s *State) Apply(e Event) {
 		s.Pending = append(s.Pending, e)
 	case Ruling:
 		s.Pending = slices.DeleteFunc(s.Pending, func(a Event) bool { return a.Seq == e.Of })
+		maps.DeleteFunc(s.Wishes, func(_ string, w Event) bool { return w.Seq == e.Of })
+	case Wish:
+		s.wish(e)
+	case Time:
+		s.granted(s.InPlay(), ToWait)
 	}
 }
 
@@ -256,6 +271,8 @@ func (s *State) prologue(e Event) {
 	if e.Closed {
 		s.Past, s.Light, s.Sky, s.Pending = Told, "", "", nil
 		clear(s.Wet)
+		clear(s.Wishes)
+		clear(s.Bound)
 		clear(s.Cast)
 		clear(s.Bodies) // everyone has had time to mend
 		clear(s.Tended)

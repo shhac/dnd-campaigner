@@ -176,6 +176,8 @@ func (v *view) shows(e game.Event) bool {
 		return v.Private || v.campaign.PartySaw(e)
 	case game.Roll:
 		return e.Roll != nil
+	case game.Wish: // the rest is in what they were seen to do
+		return v.Secrets() && len(e.Who) > 0
 	case game.Move:
 		return v.Secrets() || v.campaign.PartySaw(e)
 	case game.Dress:

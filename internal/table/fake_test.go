@@ -94,7 +94,7 @@ func (s *fakeSeat) Turn(ctx context.Context, text string) (string, error) {
 	}
 	return said, s.f.play(s.who, s.f.turns[s.who], text, func(name string, arguments any) string {
 		answer := s.use(ctx, name, arguments)
-		if s.f.careful || (!s.orient(ctx, answer) && !strings.Contains(answer, "chance to answer")) {
+		if s.f.careful || (!s.orient(ctx, answer) && !strings.Contains(answer, "chance to answer") && !strings.Contains(answer, " is up to them.") && !strings.Contains(answer, "make no sense to them")) {
 			return answer
 		}
 		return s.use(ctx, name, arguments)

@@ -73,10 +73,10 @@ func TestNobodyIsTakenAwayBeforeTheyCanBeAnswered(t *testing.T) {
 	const early = "Ossara has just been spoken to by Drakkenne"
 	spoken := func(t *Table) { t.spokenTo["ossara"] = "drakkenne" }
 	says(t, waits(t, spoken, func(use call) []string {
-		return []string{use("move", m{"who": []string{"Drakkenne"}, "place": "the mill"}), use("move", m{"who": []string{"Drakkenne"}, "place": "the mill"})}
-	}), early, "now at the mill")
+		return []string{use("move", m{"who": []string{"Drakkenne"}, "place": "the mill"}), use("move", m{"who": []string{"Drakkenne"}, "place": "the mill"}), use("move", m{"who": []string{"Drakkenne"}, "place": "the mill"})}
+	}), early, "Where Drakkenne goes is up to them", "now at the mill")
 	says(t, waits(t, spoken, func(use call) []string {
-		return []string{use("move", m{"who": []string{"Drakkenne", "Ossara"}, "place": "the mill"})}
+		return []string{use("move", m{"who": []string{"Drakkenne", "Ossara"}, "place": "the mill", "why": "The ground gives way.", "taken": true})}
 	}), "now at the mill")
 	says(t, waits(t, spoken, func(use call) []string {
 		return []string{use("rest", m{"who": []string{"Drakkenne", "Ossara"}})}
@@ -140,12 +140,25 @@ func TestAPersonWhoIsSpokenToKeepsALongSceneOpen(t *testing.T) {
 		t.Fatal(err)
 	}
 	table.spokenTo["ossara"] = "drakkenne"
-	if table.wanted() {
-		t.Error("a scene was kept open for a model")
+	says := func(text string) {
+		happen(t, table, game.Event{Kind: game.Speech, Actor: "drakkenne", Text: text, SeenBy: withGM([]string{"drakkenne", "ossara"})})
+	}
+	for _, c := range []struct {
+		said   string
+		rounds int
+		over   bool
+	}{{"Look at that.", maxRounds - 1, false}, {"Look at that.", maxRounds, true}, {"Is that yours?", maxRounds, false}, {"Is that yours?", maxRounds + maxExtra, true}} {
+		says(c.said)
+		if table.rounds = c.rounds; table.ranLong() != c.over {
+			t.Errorf("%q after %d rounds: over is %v", c.said, c.rounds, !c.over)
+		}
 	}
 	seating("ossara")(table)
-	if !table.wanted() {
-		t.Error("a person who had been spoken to wasn't wanted")
+	if table.rounds = maxStuck - 1; table.ranLong() {
+		t.Error("a scene closed on a person who had been spoken to")
+	}
+	if told := table.windingUp(); !strings.Contains(told, "Ossara hasn't answered Drakkenne") {
+		t.Errorf("the GM was told %q", told)
 	}
 }
 

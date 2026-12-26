@@ -147,6 +147,7 @@ func (s *State) fare(id string, saves Saves) {
 	s.Bodies[id] = b
 	if saves.Dead() {
 		delete(s.Places, id)
+		s.drops(id)
 		s.Dead = append(s.Dead, id)
 	}
 }

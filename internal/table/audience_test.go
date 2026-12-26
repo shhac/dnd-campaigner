@@ -319,6 +319,12 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 				use("try", m{"skill": "stealth", "doing": say(me+"-try", "G"+me), "hidden": true, "healing": []m{{"with": "<<salve=GO>>", "who": "Drakkenne"}}})
 				return nil
 			}
+			if turn == 1 && who == "Drakkenne" {
+				use("go", m{"place": "<<far=GDL>>", "how": say(me+"-off", company), "along": []string{"Lasinne"}})
+			}
+			if turn == 1 && who == "Verdakho" {
+				use("wait", m{"for": "wait", "how": say(me+"-waits", company), "until": "<<until=GV>>"})
+			}
 			if turn > 1 { // nobody goes twice before the GM settles it, and the others are still to go
 				use("try", m{"skill": "stealth", "doing": say(me+"-try", company)})
 			}
@@ -357,7 +363,9 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			}})
 		case 2:
 			use("answer_player", m{"text": "<<reply=GO>>"})
-			use("move", m{"who": []string{"Verdakho"}, "place": "<<tower=GVTM>>", "why": say("sent", "GV")})
+			use("move", m{"who": []string{"Verdakho"}, "place": "<<tower=GVTM>>", "why": say("sent", "GV"), "taken": true})
+			use("no_roll", m{"who": "Drakkenne", "why": say("not-there", "G")})
+			use("no_roll", m{"who": "Verdakho", "why": say("not-yet", "G")})
 			split = true
 			use("pass_time", m{"until": "22:00"})
 			use("show_place", m{"place": "<<tower=GVTM>>", "picture": "planted-belfry", "light": "night"})

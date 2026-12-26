@@ -101,7 +101,7 @@ function build() {
     asks ? el('textarea', { rows: 2, className: chosen, placeholder: asks(p), maxLength: 2000, value: written.get(purpose()) ?? now.live.nudged?.[nudged] ?? '', enterKeyHint: keys.matches ? 'send' : 'enter', 'aria-label': asks(p) }) : '',
     el('div', { className: 'how ' + chosen }, ...(details?.(now.game.self || { checks: [], conflicts: [] }) || [])),
     el('p', { className: 'no', role: 'alert' }),
-    el('div', { className: 'go' }, worded('send', picture, send()), asking && !nudged ? '' : nudged ? (leaning(nudged) ? worded('unsay', 'close', 'Take it back') : '') : worded('done', leave, done)))
+    el('div', { className: 'last' }, worded('send', picture, send()), asking && !nudged ? '' : nudged ? (leaning(nudged) ? worded('unsay', 'close', 'Take it back') : '') : worded('done', leave, done)))
   tell(aside(p))
   const text = typing && box.querySelector(words)
   if (!text) return
@@ -113,8 +113,11 @@ const button = (does, picture, says) => label(el('button', { 'data-does': does }
 const worded = (does, picture, says) => el('button', { className: does, 'data-does': does }, icon(picture), says)
 
 function tabs(chosen) {
-  const offered = Object.entries(ways).filter(([, w]) => w.tab?.())
-  return el('div', { className: 'ways' }, ...offered.map(([id, { name }]) => el('button', { 'data-way': id, 'aria-pressed': id === chosen }, icon(id), name)))
+  const offered = Object.entries(ways).filter(([, w]) => w.tab?.()), open = draft.more || ways[chosen].more
+  const row = some => el('div', { className: 'ways' }, ...some.map(([id, { name }]) => el('button', { 'data-way': id, 'aria-pressed': id === chosen }, icon(id), name)))
+  const first = row(offered.filter(([, w]) => !w.more))
+  first.append(el('button', { 'data-does': 'more', 'aria-expanded': open }, icon('fold'), 'More'))
+  return el('div', { className: 'tabs' }, first, open ? row(offered.filter(([, w]) => w.more)) : '')
 }
 
 // asked is what they've asked while looking through these eyes, the latest last.
@@ -151,15 +154,18 @@ async function send() {
   if (text && !text.value.trim() && !ways[doing].may) return text.focus()
   if (doing === 'question') return enquire(text)
   if (doing === 'offered' && !draft.grow) return tell('Pick one of them first.')
+  const missing = ways[doing].missing?.()
+  if (missing) return tell(missing)
   if (doing === 'say' && draft.whisper && !draft.to.length) return tell('Pick who hears it, or say it aloud.')
   const answer = await (who ? post('seat', { who, do: 'nudge', text: text.value }) : post('move', { tool: ways[doing].tool || doing, with: ways[doing].args(text?.value.trim() || '') }))
   if (!answer.ok) return refused(answer.says)
   written.delete(sent)
   if (text) text.value = ''
-  Object.assign(draft, { mood: '', hidden: false, sung: false, loud: false, spend: false, using: {}, heal: '', ...reply() })
+  Object.assign(draft, { mood: '', hidden: false, sung: false, loud: false, spend: false, using: {}, heal: '', far: '', along: [], asking: false, unmet: false, until: '', ...reply() })
   if (who) return drop(`${member(who).name} will lean that way when it fits. Until their turn comes, you can change it or take it back.`)
   build()
-  tell(doing === 'torn' ? answer.says : ways[doing].sent || '')
+  const { sent: told = '' } = ways[doing]
+  tell(doing === 'torn' ? answer.says : typeof told === 'function' ? told(answer.says) : told)
   box.querySelector(words)?.focus()
 }
 
@@ -239,6 +245,9 @@ const does = {
   whisper: () => { draft.whisper = true; build() },
   spend: () => { draft.spend = !draft.spend; draft.using = {}; build() },
   shout: () => { draft.loud = !draft.loud; build() },
+  more: () => { const open = draft.more || ways[draft.way].more; draft.more = !open; if (open && ways[draft.way].more) draft.way = 'say'; build() },
+  along: () => { draft.asking = !draft.asking; draft.along = []; build() },
+  quietly: () => { draft.unmet = !draft.unmet; build() },
   sing: () => { draft.sung = !draft.sung; build() },
 }
 
@@ -249,7 +258,8 @@ function use(name) {
   build()
 }
 
-function pressed({ dataset: { does: what, way: chosen, to, use: one, offer, grow, react } }) {
+function pressed({ dataset: { does: what, way: chosen, to, use: one, offer, along, grow, react } }) {
+  if (along) { draft.along = draft.along.includes(along) ? draft.along.filter(id => id !== along) : [...draft.along, along]; return build() }
   if (react) { draft.react = react; return build() }
   if (grow) { draft.grow = grow; return build() }
   if (chosen) { draft.way = chosen; return hand() }
@@ -274,7 +284,8 @@ export function take(then) {
   box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pressed(b) })
   box.addEventListener('input', e => {
     if (e.target.name) draft[e.target.name] = e.target.value
-    if (e.target.name === 'heal') build() // which asks whom
+    if (e.target.name === 'far') tell('')
+    if (['heal', 'place'].includes(e.target.name)) build() // which asks whom, or where
     if (e.target.matches(words)) written.set(purpose(), e.target.value)
   })
   box.addEventListener('keydown', e => {

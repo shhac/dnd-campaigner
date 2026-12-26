@@ -33,6 +33,8 @@ const cutIn = "It's a while since you did anything. If there's something you'd s
 //     had changed;
 //   - a person tries anything, or there's an attempt to settle and everyone else
 //     has gone, so that nobody is left hanging in mid-air;
+//   - somebody wants to go far off or let time go by, and everyone else has gone,
+//     or a person does and whoever they asked along has;
 //   - someone goes where nobody has said what there is to find;
 //   - someone who has had all their turns is spoken to again, so that a
 //     conversation goes on only if the GM lets it;
@@ -54,7 +56,10 @@ func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 		if len(t.unanswered) > 0 && len(eager) == 0 && o.queue[0] != o.cutting {
 			return o.queue, nil
 		}
-		if len(t.state().Pending) > 0 && !o.anyoneNew(t.inView) {
+		if (o.wished || len(t.state().Pending) > 0) && !o.anyoneNew(t.inView) {
+			return o.queue, nil
+		}
+		if o.setting != "" && !t.asking(o.setting, o) {
 			return o.queue, nil
 		}
 		if played && len(eager) == 0 && !t.inView(o.queue[0]) && t.lingers() {
@@ -75,6 +80,12 @@ func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 		if slices.ContainsFunc(did, t.unnoticed) || t.astray(id, did) {
 			return o.queue, nil
 		}
+		if slices.ContainsFunc(did, wishing) {
+			o.wished = true
+			if t.seated(id) {
+				o.setting = id
+			}
+		}
 		if !answered {
 			t.unanswered = ahead(slices.DeleteFunc(addressed, game.Outside), t.unanswered)
 		}
@@ -92,6 +103,8 @@ type lineup struct {
 	cutting   string // who goes next because they'd been silent
 	uninvited bool   // and wasn't going to have a turn otherwise
 	patient   bool   // somebody has already waited for a reply before cutting in
+	wished    bool   // somebody wants something that only the GM can give them
+	setting   string // a person who does, and has the GM's next turn once those they ask along have had theirs
 }
 
 // next takes whoever is at the front, with anything they should be told first.
@@ -229,6 +242,14 @@ func turnsEach(id string) int {
 func (t *Table) addressed(events []game.Event) []string {
 	var found []string
 	for _, e := range slices.Backward(events) {
+		if e.Kind == game.Wish {
+			for _, id := range e.Who {
+				if e.Witnessed(id) && !slices.Contains(found, id) {
+					found = append(found, id)
+				}
+			}
+			continue
+		}
 		if e.Kind != game.Speech || e.Actor == game.GM {
 			continue
 		}
@@ -242,6 +263,11 @@ func (t *Table) addressed(events []game.Event) []string {
 		}
 	}
 	return found
+}
+
+// wishing is somebody wanting what only the GM can give them.
+func wishing(e game.Event) bool {
+	return e.Kind == game.Wish && e.Wants != game.OnTheWay && e.Wants != game.Company
 }
 
 func (t *Table) mentioned(id, text string) bool {

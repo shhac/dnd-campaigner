@@ -30,8 +30,9 @@ type turn struct {
 	acted     bool
 	said, did int
 	tried     bool
-	went      bool     // somewhere else
-	lost      bool     // and it hasn't been described yet
+	legs      int      // how many places they've walked to
+	met       bool     // and there was somebody at the last of them
+	lost      bool     // or it hasn't been described yet
 	freely    bool     // they can tell a secret without being stopped, because the owner or the GM has seen to that
 	torn      bool     // they've rolled on a conflict of their own
 	handed    []string // characters the GM handed over to
@@ -103,6 +104,7 @@ func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*tur
 	if now.who == game.GM || now.closing() {
 		return now, nil
 	}
+	t.turned[now.who] = len(t.Log.Events())
 	for _, id := range t.addressed(t.Log.Events()[before:]) {
 		t.spokenTo[id] = now.who
 	}
