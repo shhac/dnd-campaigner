@@ -1,6 +1,7 @@
 package table
 
 import (
+	"context"
 	"net/http"
 	"slices"
 	"strings"
@@ -131,5 +132,125 @@ func TestPeopleChangeTheirClothes(t *testing.T) {
 	}
 	if got := game.Replay(log.Events()).Wearing["verdakho"]; got != art.Usual {
 		t.Errorf("Verdakho ended up in %q", got)
+	}
+}
+
+// Nobody need own what they put on, and whoever is there sees it. Their picture
+// stays as it was, unless the owner wants such things drawn.
+func TestAnythingCanBeWorn(t *testing.T) {
+	gallery, err := art.Load(planted(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	table := opened(t, placedAt("lasinne", "the well"))
+	table.Gallery = gallery
+	wear := func(a wearArgs) string {
+		t.Helper()
+		if answer, err := table.wear(&turn{who: "verdakho"}, "verdakho", a); err != nil {
+			return err.Error()
+		} else {
+			return answer
+		}
+	}
+	for _, c := range []struct {
+		wearArgs
+		says, look, clad string
+	}{
+		{wearArgs{Outfit: "garb-open"}, "Changed.", "garb-open", ""},
+		{wearArgs{Into: "wearing a borrowed  oilskin."}, "Changed.", "garb-open", "a borrowed oilskin"},
+		{wearArgs{Into: "A borrowed oilskin"}, "wearing that already", "garb-open", "a borrowed oilskin"},
+		{wearArgs{}, "Say what goes on", "garb-open", "a borrowed oilskin"},
+		{wearArgs{Into: strings.Repeat("a hat ", 40)}, "in a few words", "garb-open", "a borrowed oilskin"},
+		{wearArgs{Outfit: "ballgown"}, "Use into for anything else", "garb-open", "a borrowed oilskin"},
+		{wearArgs{Outfit: "garb-open"}, "Changed.", "garb-open", ""},
+		{wearArgs{Into: "a sack"}, "Changed.", "garb-open", "a sack"},
+	} {
+		if got := wear(c.wearArgs); !strings.Contains(got, c.says) {
+			t.Errorf("%+v: %s", c.wearArgs, got)
+		}
+		if s := table.state(); s.Wearing["verdakho"] != c.look || s.Clad["verdakho"] != c.clad {
+			t.Errorf("%+v: drawn in %q, and wearing %q", c.wearArgs, s.Wearing["verdakho"], s.Clad["verdakho"])
+		}
+	}
+	last := table.Log.Events()[len(table.Log.Events())-1]
+	if told := table.tell("ossara", last); !strings.Contains(told, "Verdakho is now wearing a sack") || last.Witnessed("lasinne") {
+		t.Errorf("Ossara was told %q, and Lasinne at the well: %v", told, last.Witnessed("lasinne"))
+	}
+	for id, want := range map[string]bool{"ossara": true, "lasinne": false} {
+		if got := strings.Contains(table.clothes(id), "Verdakho is in a sack"); got != want {
+			t.Errorf("%s is reminded: %v", id, got)
+		}
+	}
+	if odd := table.oddlyDressed([]string{"verdakho"}); !strings.Contains(odd, "Verdakho, wearing a sack") {
+		t.Errorf("the GM is told %q", odd)
+	}
+}
+
+// Somebody who came unnoticed isn't given away by what they have on.
+func TestClothesDontGiveAwayWhoIsThere(t *testing.T) {
+	unnoticed := wren
+	unnoticed.Unnoticed = []string{"ossara"}
+	table := opened(t, unnoticed, game.Event{Kind: game.Dress, Actor: game.GM, Who: []string{wrenID}, Clad: "a sack", SeenBy: withGM([]string{wrenID})})
+	if got := table.clothes("ossara"); got != "" {
+		t.Errorf("Ossara was told %q", got)
+	}
+	if got := table.clothes(wrenID); !strings.Contains(got, "You're in a sack") {
+		t.Errorf("Wren was told %q", got)
+	}
+}
+
+func TestClothesAreDrawnOnlyIfTheOwnerWantsThat(t *testing.T) {
+	gallery, err := art.Load(planted(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	table := opened(t)
+	table.Gallery = gallery
+	wear := func(clad string) {
+		t.Helper()
+		if err := table.change("verdakho", []string{"verdakho"}, wearArgs{Into: clad}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	wear("a sack")
+	if len(table.portraits.sewn) != 0 {
+		t.Fatal("it was drawn unasked")
+	}
+	var asked []art.Fitting
+	table.life = t.Context()
+	table.DrawOutfit = func(_ context.Context, f art.Fitting) error { asked = append(asked, f); return nil }
+	hang := func() {
+		t.Helper()
+		if err := (<-table.studio.done)(); err != nil {
+			t.Fatal(err)
+		}
+	}
+	wear("a blue gown")
+	hang()
+	drawn := table.state().Wearing["verdakho"]
+	if len(asked) != 1 || asked[0].Face != "party/verdakho" || asked[0].Clothes != "a blue gown" || asked[0].Look != drawn || !strings.HasPrefix(drawn, art.Worn) {
+		t.Fatalf("they're drawn in %q, from %+v", drawn, asked)
+	}
+	last := table.Log.Events()[len(table.Log.Events())-1]
+	if last.Kind != game.Fitted || len(last.SeenBy) != 1 {
+		t.Errorf("who was told of it: %+v", last)
+	}
+	wear("a red coat")
+	if err := table.change("verdakho", []string{"verdakho"}, wearArgs{Outfit: "garb-open"}); err != nil {
+		t.Fatal(err)
+	}
+	hang()
+	if got := table.state().Wearing["verdakho"]; got != "garb-open" {
+		t.Errorf("once the coat they've taken off is drawn, they're shown in %q", got)
+	}
+	wear("a sack")
+	hang()
+	wear("a blue gown")
+	if got := table.state().Wearing["verdakho"]; got != drawn || len(asked) != 3 {
+		t.Errorf("in the gown again they're shown in %q, after %d drawings", got, len(asked))
+	}
+	wear("a fourth thing")
+	if len(table.portraits.sewn) != maxSewn {
+		t.Errorf("%d were drawn in one session", len(table.portraits.sewn))
 	}
 }

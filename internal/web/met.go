@@ -16,7 +16,7 @@ type known struct {
 	id, name, colour string
 	face             string // whose pictures show them
 	party            bool
-	look             string   // what they had on when last seen
+	look, clad       string   // what they had on when last seen, and in words if that isn't what they're drawn in
 	worn             []string // everything this viewer has seen them in, which older lines still show
 }
 
@@ -68,15 +68,15 @@ func (v *view) meetStage() {
 
 // wears is what this viewer last saw someone in. Clothes changed out of sight
 // aren't noticed until the two are together again.
-func (v *view) wears(k known) string {
+func (v *view) wears(k known) (look, clad string) {
 	together := v.placeOf(k.id) == v.placeOf(v.As) && slices.Contains(v.stage.People, k.id)
 	if !v.Everyone() && k.id != v.As && !together {
-		return k.look
+		return k.look, k.clad
 	}
 	if _, here := v.state.Cast[k.id]; !here && !k.party {
-		return k.look
+		return k.look, k.clad
 	}
-	return v.outfit(k)
+	return v.outfit(k), v.state.Clad[k.id]
 }
 
 // outfit is what someone really has on, as far as it has been drawn.
@@ -96,7 +96,8 @@ func (v *view) outfit(k known) string {
 func (v *view) changed() []Person {
 	var all []Person
 	for _, k := range slices.Clone(v.people) {
-		k.face, k.look = v.face(k.id), v.wears(k)
+		k.face = v.face(k.id)
+		k.look, k.clad = v.wears(k)
 		v.learn(k)
 		p := v.person(k)
 		if last, sent := v.sent[k.id]; sent && reflect.DeepEqual(last, p) {
@@ -119,6 +120,9 @@ func (v *view) learn(k known) {
 		i = len(v.people) - 1
 	}
 	before := v.people[i]
+	if k.look == "" { // this is only about who they are
+		k.clad = before.clad
+	}
 	k.colour, k.look, k.worn = before.colour, cmp.Or(k.look, before.look), before.worn
 	if !slices.Contains(k.worn, k.look) {
 		k.worn = append(slices.Clone(k.worn), k.look)
@@ -144,7 +148,7 @@ func (v *view) colour(k known) string {
 }
 
 func (v *view) person(k known) Person {
-	p := Person{ID: v.look.handle(k.id), Name: k.name, Party: k.party, Colour: k.colour, Known: v.learnt.About[k.id].Known, Here: v.learnt.About[k.id].Here, Seems: v.learnt.About[k.id].Seems, Promises: v.promises(k.id), Wondering: v.wondering(k.id), Notes: v.regards(k.id), Deeds: v.deeds(k.id)}
+	p := Person{ID: v.look.handle(k.id), Name: k.name, Party: k.party, Colour: k.colour, Known: v.learnt.About[k.id].Known, Here: v.learnt.About[k.id].Here, Seems: v.learnt.About[k.id].Seems, Promises: v.promises(k.id), Wondering: v.wondering(k.id), Notes: v.regards(k.id), Deeds: v.deeds(k.id), Clad: k.clad}
 	if drawn, ok := v.look.gallery.Of(k.face, k.look, art.Neutral); ok {
 		p.Look, p.Head = k.look, &drawn.Head
 		p.Moods = v.look.gallery.MoodsOf(k.face, k.look)

@@ -45,7 +45,10 @@ func (a Artist) Moment(ctx context.Context, m art.Moment, to string) error {
 			if err != nil {
 				return err
 			}
-			line += " " + name + " is their approved portrait. Keep the same face, hair, build, age and clothes."
+			line += " " + name + " is their approved portrait. Keep the same face, hair, build, age" + map[bool]string{true: " and clothes.", false: "."}[s.Clad == ""]
+		}
+		if s.Clad != "" {
+			line += " They have changed their clothes, and are wearing " + s.Clad + "."
 		}
 		people = append(people, line)
 	}

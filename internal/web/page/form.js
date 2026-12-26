@@ -26,11 +26,12 @@ export function form(s, models, acts = 1) {
     acts > 1 ? numbers('act', 'Which act the story is in', Array.from({ length: acts }, (_, i) => i + 1), s.act, 'The Game Master knows the story’s secrets only as far as this. Move it on when an act feels finished.') : '',
     tick('fade', s.fade_to_black, 'Fade to black', 'Cut away as an intimate scene begins'),
     tick('draw', !!s.draw, 'Draw new pictures', 'Of people, places and big moments, as they come up'),
+    tick('outfits', !!s.draw_outfits, 'Draw new outfits', 'When somebody puts on something they haven’t been drawn in'),
     el('details', {}, el('summary', {}, 'Which AI plays whom'), pick('gm', s.gm, 'Game Master', models), pick('players', s.players, 'The party', models), pick('npcs', s.npcs, 'Everybody else', models)))
 }
 
 // chosen is what the form says, if it's on show.
 export function chosen() {
   if (!$('#how')) return
-  return { act: +($('#how [name=act]:checked')?.value || 0), beats: +$('#how [name=beats]:checked').value, fade_to_black: $('#fade').checked, draw: $('#draw').checked, gm: $('#gm').value, players: $('#players').value, npcs: $('#npcs').value }
+  return { act: +($('#how [name=act]:checked')?.value || 0), beats: +$('#how [name=beats]:checked').value, fade_to_black: $('#fade').checked, draw: $('#draw').checked, draw_outfits: $('#outfits').checked, gm: $('#gm').value, players: $('#players').value, npcs: $('#npcs').value }
 }

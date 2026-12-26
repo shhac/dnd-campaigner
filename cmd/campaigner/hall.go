@@ -249,7 +249,7 @@ func (h *hall) begin(design *campaign.Campaign, settings game.Settings) error {
 
 // artist draws whatever nobody has drawn yet. It's nil if nothing is to be.
 func (h *hall) artist(design *campaign.Campaign, settings game.Settings) (*artist.Artist, error) {
-	if !settings.Draw {
+	if !settings.Draw && !settings.DrawOutfits {
 		return nil, nil
 	}
 	hand, err := drawing(h.cmd, design)
@@ -274,6 +274,10 @@ func (h *hall) put(design *campaign.Campaign, g game.Game) error {
 	h.clear()
 	s, err := openSession(design, g, h.reveal)
 	if err != nil {
+		return err
+	}
+	if err := look.gallery.Dress(store().Outfits(g.ID)); err != nil {
+		s.close()
 		return err
 	}
 	page := web.New(s.page(look, h.reveal))

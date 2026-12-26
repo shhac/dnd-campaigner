@@ -15,4 +15,5 @@ type Sitter struct {
 	Name    string // whatever What calls them
 	Picture string // how they looked, if they have been drawn
 	Looks   string // the same in words
+	Clad    string // what they had on, if the picture doesn't show it
 }

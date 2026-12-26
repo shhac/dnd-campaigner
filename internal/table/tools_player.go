@@ -78,7 +78,8 @@ func (t *Table) playerTools(id string) []seat.Tool {
 	}
 	uses := append(usingField(spendable(character)), healingField(character)...)
 	more := append(slices.Clone(uses), tellingFields(id)...)
-	return append(slices.Concat(t.wardrobe(id), t.thinkTools(id), t.readyTools(id)),
+	return append(slices.Concat(t.thinkTools(id), t.readyTools(id)),
+		t.wardrobe(id),
 		t.sayTool(id),
 		t.goTool(id),
 		t.waitTool(id),

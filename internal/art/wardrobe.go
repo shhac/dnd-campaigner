@@ -14,7 +14,7 @@ type Outfit struct {
 }
 
 // Wardrobe is everything someone has been drawn wearing, their usual clothes
-// first.
+// first, besides what they've come by during a game.
 func (g Gallery) Wardrobe(id string) []Outfit {
 	if !strings.Contains(id, "/") {
 		id = "party/" + id
@@ -26,7 +26,7 @@ func (g Gallery) Wardrobe(id string) []Outfit {
 	defer g.mu.RUnlock()
 	var all []Outfit
 	for name, p := range g.pictures {
-		if p.Look != Before && name == id+"/"+p.Look+"/"+Neutral {
+		if p.Look != Before && !strings.HasPrefix(p.Look, Worn) && name == id+"/"+p.Look+"/"+Neutral {
 			all = append(all, Outfit{Look: p.Look, For: p.For, Clothes: p.Shows["clothes"]})
 		}
 	}
@@ -41,6 +41,15 @@ func unusual(o Outfit) int {
 		return 0
 	}
 	return 1
+}
+
+// Fitting is somebody to be drawn in clothes of their own choosing.
+type Fitting struct {
+	Face    string // whose pictures show them
+	Picture string // how they usually look
+	Look    string // what the outfit is to be called
+	Clothes string // and what it is
+	Shows   map[string]string
 }
 
 // Outfit is one of the things someone has been drawn wearing.

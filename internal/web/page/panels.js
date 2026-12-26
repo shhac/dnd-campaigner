@@ -139,7 +139,7 @@ export function sheet(id) {
   const p = world().people.get(id) || member(id), box = $('#sheet'), own = id === now.game.as && now.game.self
   if (!p) return
   box.style.setProperty('--c', p.colour)
-  const looks = p.looks ? [el('h3', {}, 'What people see'), el('p', {}, p.looks)] : []
+  const looks = p.looks ? [el('h3', {}, 'What people see'), el('p', {}, p.looks), p.clad ? el('p', {}, `Wearing ${p.clad} now.`) : ''] : []
   const line = about(p) || member(id)?.line, who = line && !own ? [el('h3', {}, 'Who they are'), el('p', {}, line)] : []
   const page = ({ title, text }, i) => el('details', { open: !i }, el('summary', {}, title), ...prose(text))
   // Whoever plays them needs to know who they are before what they're good at.

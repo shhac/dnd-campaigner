@@ -164,7 +164,7 @@ async function send() {
   written.delete(sent)
   if (text) text.value = ''
   const { sent: told = '' } = ways[doing], says = typeof told === 'function' ? told(answer.says) : told
-  Object.assign(draft, { mood: '', hidden: false, sung: false, loud: false, spend: false, using: {}, heal: '', far: '', along: [], asking: false, unmet: false, until: '', trigger: '', offer: false, loot: '', robbed: '', ...reply() })
+  Object.assign(draft, { mood: '', hidden: false, sung: false, loud: false, spend: false, using: {}, heal: '', far: '', along: [], asking: false, unmet: false, until: '', trigger: '', offer: false, loot: '', robbed: '', garb: '', ...reply() })
   if (who) return drop(`${member(who).name} will lean that way when it fits. Until their turn comes, you can change it or take it back.`)
   build()
   tell(doing === 'torn' ? answer.says : says)
@@ -288,8 +288,8 @@ export function take(then) {
   box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pressed(b) })
   box.addEventListener('input', e => {
     if (e.target.name) draft[e.target.name] = e.target.value
-    if (['far', 'trigger', 'loot'].includes(e.target.name)) tell('')
-    if (['heal', 'place'].includes(e.target.name)) build() // which asks whom, or where
+    if (['far', 'trigger', 'loot', 'garb'].includes(e.target.name)) tell('')
+    if (['heal', 'place', 'outfit'].includes(e.target.name)) build() // which asks whom, where or what
     if (e.target.matches(words)) written.set(purpose(), e.target.value)
   })
   box.addEventListener('keydown', e => {

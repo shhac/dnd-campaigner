@@ -2,7 +2,9 @@ package table
 
 import (
 	"cmp"
+	"context"
 	"fmt"
+	"regexp"
 	"slices"
 	"strings"
 
@@ -11,32 +13,45 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/seat"
 )
 
+const (
+	maxClad = 120
+	// maxSewn is how many outfits one session may have drawn, since each takes nine
+	// pictures.
+	maxSewn = 3
+)
+
 type (
 	wearArgs struct {
 		Outfit string `json:"outfit"`
+		Into   string `json:"into"`
 	}
 	dressArgs struct {
-		Who    []string `json:"who"`
-		Outfit string   `json:"outfit"`
+		Who []string `json:"who"`
+		wearArgs
 	}
+	// garb is what somebody has on: the outfit they're drawn in, and what it is in
+	// words if that isn't what they were drawn in.
+	garb struct{ look, clad, says string }
 )
 
-// wardrobe lets someone change their clothes, if they've been drawn in others.
-func (t *Table) wardrobe(id string) []seat.Tool {
-	owned := t.Gallery.Wardrobe(id)
-	if len(owned) < 2 {
-		return nil
+func intoField() seat.Field {
+	return seat.Maybe(seat.Text("into", "For anything else: what it is, in a few words, such as \"a borrowed oilskin and boots too big for them\". Only what anybody could see."))
+}
+
+// wardrobe lets someone change their clothes, for any they own or can get hold of.
+func (t *Table) wardrobe(id string) seat.Tool {
+	about, fields := "Change your clothes, or put something on over them, when there's time and a reason to.", []seat.Field{intoField()}
+	if owned := t.Gallery.Wardrobe(id); len(owned) > 1 {
+		var looks, all []string
+		for _, o := range owned {
+			looks = append(looks, o.Look)
+			all = append(all, fmt.Sprintf("%s, %s (%s)", o.Look, dressed(o), o.Clothes))
+		}
+		about += " You have these: " + strings.Join(all, "; ") + "."
+		fields = append([]seat.Field{seat.Maybe(seat.OneOf("outfit", "Which of those to change into.", looks...))}, fields...)
 	}
-	var looks, all []string
-	for _, o := range owned {
-		looks = append(looks, o.Look)
-		all = append(all, fmt.Sprintf("%s, %s (%s)", o.Look, dressed(o), o.Clothes))
-	}
-	return []seat.Tool{
-		seat.NewTool("wear", "Change your clothes, when there's time and a reason to. This is everything you have: "+strings.Join(all, "; ")+".",
-			seat.Object(seat.OneOf("outfit", "What to change into.", looks...)),
-			during(t, id, playing, func(now *turn, a wearArgs) (string, error) { return t.wear(now, id, a) })),
-	}
+	return seat.NewTool("wear", about, seat.Object(fields...),
+		during(t, id, playing, func(now *turn, a wearArgs) (string, error) { return t.wear(now, id, a) }))
 }
 
 func (t *Table) wear(now *turn, id string, a wearArgs) (string, error) {
@@ -46,17 +61,17 @@ func (t *Table) wear(now *turn, id string, a wearArgs) (string, error) {
 	if now.did == maxDid {
 		return "", plenty
 	}
-	if err := t.change(id, []string{id}, a.Outfit); err != nil {
+	if err := t.change(id, []string{id}, a); err != nil {
 		return "", err
 	}
 	now.did++
 	return "Changed.", nil
 }
 
-// dressingTools let the GM change what people have on when time passes, in a
-// campaign where any of the party has been drawn in more than one thing.
-func (t *Table) dressingTools() []seat.Tool {
-	looks := []string{art.Usual}
+// dressTool lets the GM change what people have on when time passes, or when
+// somebody else sees to it.
+func (t *Table) dressTool() seat.Tool {
+	about, looks := "", []string{art.Usual}
 	var all []string
 	for _, c := range t.Campaign.Party {
 		var others []string
@@ -73,57 +88,124 @@ func (t *Table) dressingTools() []seat.Tool {
 			all = append(all, c.Name+": "+strings.Join(others, ", "))
 		}
 	}
-	if len(all) == 0 {
-		return nil
+	if len(all) > 0 {
+		about = " Besides what they usually wear, they have: " + strings.Join(all, "; ") + "."
 	}
-	return []seat.Tool{
-		seat.NewTool("dress", "Change what people have on, when you move time along: into bed, up in the morning, out of the door. They can change by themselves too. Besides what they usually wear, they have: "+strings.Join(all, "; ")+".",
-			seat.Object(
-				seat.List("who", "Everyone who changes."),
-				seat.OneOf("outfit", "What they change into.", looks...)),
-			gmTool(t, func(_ *turn, a dressArgs) (string, error) {
-				ids, err := t.people(a.Who)
-				if err != nil {
-					return "", err
-				}
-				if len(ids) == 0 {
-					return "", seat.Refuse("Say who changes.")
-				}
-				return "Changed.", t.change(game.GM, ids, a.Outfit)
-			})),
+	return seat.NewTool("dress", "Change what people have on, when you move time along: into bed, up in the morning, out of the door. They can change by themselves too."+about,
+		seat.Object(
+			seat.List("who", "Everyone who changes."),
+			seat.Maybe(seat.OneOf("outfit", "What they change into, if it's one of theirs.", looks...)), intoField()),
+		gmTool(t, func(_ *turn, a dressArgs) (string, error) {
+			ids, err := t.people(a.Who)
+			if err != nil {
+				return "", err
+			}
+			if len(ids) == 0 {
+				return "", seat.Refuse("Say who changes.")
+			}
+			return "Changed.", t.change(game.GM, ids, a.wearArgs)
+		}))
+}
+
+// alreadySaid is how people begin when they're asked what they put on.
+var alreadySaid = regexp.MustCompile(`(?i)^(now )?(wearing|dressed in|changed into|in) `)
+
+// clad is what somebody says they put on, tidied up.
+func (a wearArgs) clad() (string, error) {
+	words := strings.TrimRight(strings.Join(strings.Fields(game.Unquoted(a.Into)), " "), ".")
+	words = alreadySaid.ReplaceAllString(words, "")
+	switch {
+	case words == "" && a.Outfit == "":
+		return "", seat.Refuse("Say what goes on: one of the outfits there are, or into for anything else.")
+	case len([]rune(words)) > maxClad:
+		return "", seat.Refuse("Say what it is in a few words, up to %d letters.", maxClad)
 	}
+	return words, nil
+}
+
+// puts is what somebody would have on after changing. Until they've been drawn in
+// clothes like that, their picture stays as it was.
+func (t *Table) puts(s game.State, id, look, clad string) (garb, error) {
+	if clad != "" {
+		return garb{cmp.Or(s.Fitted[game.Fitting(id, clad)], s.Wearing[id]), clad, "wearing " + clad}, nil
+	}
+	o, ok := t.Gallery.Outfit(id, look)
+	if !ok && look != art.Usual {
+		return garb{}, seat.Refuse("%s has nothing like that. They have: %s. Use into for anything else.", t.name(id), strings.Join(t.owned(id), ", "))
+	}
+	return garb{look: look, says: dressed(cmp.Or(o, art.Outfit{Look: look}))}, nil
 }
 
 // change puts people into other clothes. Only those with them see it, so people
 // in different places are told apart.
-func (t *Table) change(by string, ids []string, look string) error {
-	s := t.state()
+func (t *Table) change(by string, ids []string, a wearArgs) error {
+	clad, err := a.clad()
+	if err != nil {
+		return err
+	}
+	s, into := t.state(), map[string]garb{}
 	for _, id := range ids {
-		if _, ok := t.Gallery.Outfit(id, look); !ok {
-			return seat.Refuse("%s has nothing like that. They have: %s.", t.name(id), strings.Join(t.owned(id), ", "))
+		if into[id], err = t.puts(s, id, a.Outfit, clad); err != nil {
+			return err
 		}
 	}
-	ids = slices.DeleteFunc(ids, func(id string) bool { return wearing(s, id) == look })
+	ids = slices.DeleteFunc(ids, func(id string) bool {
+		if clad != "" {
+			return strings.EqualFold(s.Clad[id], clad)
+		}
+		return wearing(s, id) == a.Outfit && s.Clad[id] == ""
+	})
 	if len(ids) == 0 {
 		return seat.Refuse("They're wearing that already.")
 	}
 	for len(ids) > 0 {
-		company := s.Beside(ids[0])
-		o, _ := t.Gallery.Outfit(ids[0], look)
+		company, on := s.Beside(ids[0]), into[ids[0]]
 		var together, rest []string
 		for _, id := range ids {
-			if theirs, _ := t.Gallery.Outfit(id, look); slices.Contains(company, id) && theirs.For == o.For {
+			if into[id] == on && slices.Contains(company, id) {
 				together = append(together, id)
 				continue
 			}
 			rest = append(rest, id)
 		}
-		if _, err := t.write(game.Event{Kind: game.Dress, Actor: by, Who: together, Look: look, Text: dressed(o), SeenBy: withGM(perceiving(s, company, by, game.Blinded))}); err != nil {
+		if _, err := t.write(game.Event{Kind: game.Dress, Actor: by, Who: together, Look: on.look, Clad: on.clad, Text: on.says, SeenBy: withGM(perceiving(s, company, by, game.Blinded))}); err != nil {
 			return err
+		}
+		for _, id := range together {
+			t.sew(id, clad)
 		}
 		ids = rest
 	}
 	return nil
+}
+
+// sew has somebody drawn in clothes that nobody has drawn them in, if the owner
+// wants that. Nothing waits for it, and if it fails their picture stays as it was.
+func (t *Table) sew(id, clad string) {
+	s, made := t.state(), game.Fitting(id, clad)
+	face := t.Gallery.Face(id, s.Faces[id])
+	p, drawn := t.Gallery.Of(face, art.Usual, art.Neutral)
+	if t.DrawOutfit == nil || clad == "" || !drawn || s.Past == game.Telling || s.Fitted[made] != "" || t.portraits.sewn[made] || len(t.portraits.sewn) == maxSewn {
+		return
+	}
+	t.portraits.sewn[made] = true
+	f := art.Fitting{Face: face, Picture: p.File, Look: fmt.Sprint(art.Worn, len(t.Log.Events())), Clothes: clad, Shows: p.Shows}
+	if !strings.Contains(face, "/") {
+		f.Face = "party/" + face
+	}
+	t.atADesk(func(ctx context.Context) func() error {
+		err := t.DrawOutfit(ctx, f)
+		return func() error {
+			if err != nil {
+				return t.undrawn(err)
+			}
+			if t.Gallery.Face(id, t.state().Faces[id]) != face {
+				return nil // the GM has given them another meanwhile
+			}
+			_, err := t.write(game.Event{Kind: game.Fitted, Actor: game.GM, Who: []string{id}, Look: f.Look, Clad: clad, SeenBy: []string{game.GM}})
+			return err
+		}
+	})
 }
 
 func (t *Table) owned(id string) []string {
@@ -146,6 +228,17 @@ func dressed(o art.Outfit) string {
 	return "dressed " + cmp.Or(o.For, "in something else")
 }
 
+// attire is what somebody has on, unless it's what they usually do.
+func (t *Table) attire(s game.State, id string) string {
+	if clad := s.Clad[id]; clad != "" {
+		return clad
+	}
+	if o, ok := t.Gallery.Outfit(id, wearing(s, id)); ok && o.Look != art.Usual {
+		return o.Clothes
+	}
+	return ""
+}
+
 // changed tells somebody that people they're with have changed their clothes.
 func (t *Table) changed(to string, e game.Event) string {
 	var each []string
@@ -154,7 +247,7 @@ func (t *Table) changed(to string, e game.Event) string {
 		if to == e.Who[i] {
 			name = "You"
 		}
-		each = append(each, be(name)+" now wearing "+cmp.Or(o.Clothes, "something else"))
+		each = append(each, be(name)+" now wearing "+cmp.Or(e.Clad, o.Clothes, "something else"))
 	}
 	return "[" + strings.Join(each, "; ") + "]"
 }
@@ -164,18 +257,15 @@ func (t *Table) changed(to string, e game.Event) string {
 func (t *Table) clothes(id string) string {
 	s := t.state()
 	var odd []string
-	beside := s.Beside(id)
-	names := t.namesTo(id, beside)
-	for i, other := range beside {
-		o, ok := t.Gallery.Outfit(other, wearing(s, other))
-		if !ok || o.Look == art.Usual {
-			continue
+	if on := t.attire(s, id); on != "" {
+		odd = append(odd, "You're in "+on+".")
+	}
+	company := t.company(id)
+	names := t.namesTo(id, company)
+	for i, other := range company {
+		if on := t.attire(s, other); on != "" && other != id {
+			odd = append(odd, names[i]+" is in "+on+".")
 		}
-		if other == id {
-			odd = append(odd, "You're in "+o.Clothes+".")
-			continue
-		}
-		odd = append(odd, names[i]+" is in "+o.Clothes+".")
 	}
 	if len(odd) == 0 {
 		return ""
@@ -189,7 +279,9 @@ func (t *Table) oddlyDressed(present []string) string {
 	s := t.state()
 	var odd []string
 	for _, id := range present {
-		if o, ok := t.Gallery.Outfit(id, wearing(s, id)); ok && o.Look != art.Usual {
+		if clad := s.Clad[id]; clad != "" {
+			odd = append(odd, t.name(id)+", wearing "+clad)
+		} else if o, ok := t.Gallery.Outfit(id, wearing(s, id)); ok && o.Look != art.Usual {
 			odd = append(odd, fmt.Sprintf("%s, %s", t.name(id), dressed(o)))
 		}
 	}

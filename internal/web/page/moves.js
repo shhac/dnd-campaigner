@@ -60,9 +60,13 @@ export const moves = {
     args: () => ({ over: draft.over }),
   },
   wear: {
-    name: 'Wear', sent: 'Changed.', tab: () => !!now.game.self?.outfits, more: true, send: () => 'Change',
-    details: ({ outfits }) => [choose('outfit', 'Into', outfits.filter(o => o.look !== wearing()).map(o => [o.look, o.for ? o.for.replace(/^./, c => c.toUpperCase()) : 'Your usual clothes']))],
-    args: () => ({ outfit: draft.outfit }),
+    name: 'Wear', sent: 'Changed.', tab: () => true, more: true, send: () => 'Change',
+    details: ({ outfits = [] }) => [
+      ...(outfits.length ? [choose('outfit', 'Into', [...outfits.filter(o => o.look !== wearing() || me()?.clad).map(o => [o.look, o.for ? o.for.replace(/^./, c => c.toUpperCase()) : 'Your usual clothes']), ['', 'Something else…']])] : []),
+      ...(outfits.length && draft.outfit ? [] : [el('input', { name: 'garb', value: draft.garb, maxLength: 120, placeholder: 'What? Such as: a borrowed oilskin', 'aria-label': 'What to put on' })]),
+    ],
+    missing: () => (draft.outfit || draft.garb.trim() ? '' : 'Say what you’re putting on.'),
+    args: () => (draft.outfit ? { outfit: draft.outfit } : { into: draft.garb.trim() }),
   },
   journal: {
     title: p => `The session is over, ${p.name}`, asks: p => `What ${p.name} wants to remember of today. Nobody else reads it.`,
@@ -80,7 +84,7 @@ export const moves = {
 }
 
 // draft is what they've chosen so far, besides the words. It stays until it's sent.
-const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', far: '', along: [], asking: false, unmet: false, pause: 'wait', until: '', trigger: '', more: false, given: null, offer: false, loot: '', robbed: '', outfit: '', spend: false, using: {}, heal: '', whom: '', learnt: '', grow: '', react: '' })
+const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', far: '', along: [], asking: false, unmet: false, pause: 'wait', until: '', trigger: '', more: false, given: null, offer: false, loot: '', robbed: '', garb: '', outfit: '', spend: false, using: {}, heal: '', whom: '', learnt: '', grow: '', react: '' })
 export const draft = fresh()
 export const afresh = () => Object.assign(draft, fresh())
 

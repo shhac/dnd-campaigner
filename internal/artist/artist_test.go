@@ -81,6 +81,49 @@ func TestSomeoneDrawnJoinsTheExtras(t *testing.T) {
 	}
 }
 
+func TestSomebodyIsDrawnInOtherClothes(t *testing.T) {
+	var fails atomic.Bool
+	a := Artist{Paint: func(_ context.Context, job Job) error {
+		if fails.Load() {
+			return errors.New("no")
+		}
+		if filepath.Base(job.Dir) == art.Neutral && (!strings.Contains(job.Prompt, "a blue gown") || job.From == "") {
+			t.Errorf("drawn from %q:\n%s", job.From, job.Prompt)
+		}
+		return doll(filepath.Join(job.Dir, "picture.png"), 400, 600)
+	}}
+	picture, to := filepath.Join(t.TempDir(), "usual.png"), t.TempDir()
+	if err := doll(picture, 400, 600); err != nil {
+		t.Fatal(err)
+	}
+	f := art.Fitting{Face: "party/ossara", Picture: picture, Look: "worn-7", Clothes: "a blue gown", Shows: map[string]string{"hair": "red", "clothes": "a coat"}}
+	if err := a.Outfit(t.Context(), f, to); err != nil {
+		t.Fatal(err)
+	}
+	gallery, err := art.Load(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := gallery.Dress(to); err != nil {
+		t.Fatal(err)
+	}
+	p, ok := gallery.Of("ossara", "worn-7", "angry")
+	if !ok || p.Shows["clothes"] != "a blue gown" || p.Shows["hair"] != "red" || f.Shows["clothes"] != "a coat" {
+		t.Errorf("found %v: %+v", ok, p.Tags)
+	}
+	if owned := gallery.Wardrobe("ossara"); len(owned) != 0 {
+		t.Errorf("it's in their wardrobe: %+v", owned)
+	}
+	fails.Store(true)
+	f.Look = "worn-9"
+	if err := a.Outfit(t.Context(), f, to); err == nil {
+		t.Error("nothing was said of a drawing that failed")
+	}
+	if left, _ := filepath.Glob(filepath.Join(to, "*", "*", "*")); len(left) != 1 {
+		t.Errorf("left behind: %v", left)
+	}
+}
+
 func TestNobodyIsHalfDrawn(t *testing.T) {
 	ctx, stop := context.WithCancel(t.Context())
 	a := Artist{Stock: t.TempDir(), Paint: func(_ context.Context, job Job) error {

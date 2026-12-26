@@ -88,6 +88,7 @@ function known(p) {
   const more = [
     p.here ? el('p', {}, sentence(p.here)) : '',
     p.seems ? el('p', {}, sentence(p.seems)) : '',
+    p.clad ? el('p', {}, `Wearing ${p.clad}.`) : '',
     ...conditions(p),
     ...notes(p),
     ...deeds(p),

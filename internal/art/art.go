@@ -22,6 +22,9 @@ const (
 	// Before is how someone looked in the prologue, if they have changed since. It
 	// isn't an outfit, so nobody can change into it.
 	Before = "before"
+	// Worn begins the name of an outfit drawn during a game, which is that game's
+	// alone and which nobody owned before it.
+	Worn = "worn-"
 	// Neutral is the picture every other of the same look is drawn from.
 	Neutral = "neutral"
 )
@@ -106,6 +109,11 @@ func cover(dir string) map[string]string {
 // Stock adds the extras and places kept on this computer.
 func (g Gallery) Stock(dir string) error {
 	return errors.Join(g.add(dir, "extras"), g.stockPlaces(dir))
+}
+
+// Dress adds what people have been drawn in during one game.
+func (g Gallery) Dress(dir string) error {
+	return errors.Join(g.add(dir, "party"), g.add(dir, "cast"), g.add(dir, "extras"))
 }
 
 func (g Gallery) add(dir, folder string) error {

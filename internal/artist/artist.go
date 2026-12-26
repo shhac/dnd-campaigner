@@ -56,6 +56,15 @@ func (a Artist) Draw(ctx context.Context, looks art.Looks) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	drawn, err := a.moods(ctx, desk, neutral)
+	if err != nil {
+		return "", err
+	}
+	return a.keep(desk, drawn, shows)
+}
+
+// moods draws somebody in every mood, going by the neutral drawing of them.
+func (a Artist) moods(ctx context.Context, desk, neutral string) (map[string]string, error) {
 	drawn := map[string]string{art.Neutral: neutral}
 	var (
 		wait sync.WaitGroup
@@ -72,10 +81,7 @@ func (a Artist) Draw(ctx context.Context, looks art.Looks) (string, error) {
 		})
 	}
 	wait.Wait()
-	if err := ctx.Err(); err != nil {
-		return "", err
-	}
-	return a.keep(desk, drawn, shows)
+	return drawn, ctx.Err()
 }
 
 func (a Artist) paint(ctx context.Context, job Job) (string, error) {
@@ -109,24 +115,8 @@ func (a Artist) drawn(ctx context.Context, job Job, usable func(file string) err
 func (a Artist) keep(desk string, drawn, shows map[string]string) (string, error) {
 	number := strconv.FormatInt(time.Now().Unix(), 10)
 	done := filepath.Join(desk, "done")
-	usual := filepath.Join(done, art.Usual)
-	if err := os.MkdirAll(usual, 0o700); err != nil {
+	if err := hang(drawn, filepath.Join(done, art.Usual), art.Tags{Who: number, Look: art.Usual, Shows: shows}); err != nil {
 		return "", err
-	}
-	heads, err := cutOut(drawn, usual)
-	if err != nil {
-		return "", err
-	}
-	for mood, head := range heads {
-		tags := art.Tags{Who: number, Look: art.Usual, Mood: mood, Stance: stances[mood], Shows: shows, Head: head, Approved: true}
-		tags.Made.By, tags.Made.On = by, time.Now().Format(time.DateOnly)
-		text, err := json.MarshalIndent(tags, "", "  ")
-		if err != nil {
-			return "", err
-		}
-		if err := os.WriteFile(filepath.Join(usual, mood+".json"), append(text, '\n'), 0o600); err != nil {
-			return "", err
-		}
 	}
 	if err := reference(drawn[art.Neutral], filepath.Join(done, "reference.webp")); err != nil {
 		return "", err
@@ -138,6 +128,29 @@ func (a Artist) keep(desk string, drawn, shows map[string]string) (string, error
 		return "", err
 	}
 	return "extras/" + number, nil
+}
+
+// hang cuts out one outfit's pictures into a folder, each with its tags.
+func hang(drawn map[string]string, to string, tags art.Tags) error {
+	if err := os.MkdirAll(to, 0o700); err != nil {
+		return err
+	}
+	heads, err := cutOut(drawn, to)
+	if err != nil {
+		return err
+	}
+	tags.Approved, tags.Made.By, tags.Made.On = true, by, time.Now().Format(time.DateOnly)
+	for mood, head := range heads {
+		tags.Mood, tags.Stance, tags.Head = mood, stances[mood], head
+		text, err := json.MarshalIndent(tags, "", "  ")
+		if err != nil {
+			return err
+		}
+		if err := os.WriteFile(filepath.Join(to, mood+".json"), append(text, '\n'), 0o600); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 const rules = `Use $imagegen to %s the requested image.

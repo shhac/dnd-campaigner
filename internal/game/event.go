@@ -120,6 +120,7 @@ const (
 	Soaked     Kind = "soaked"     // people got wet through by something besides the weather
 	Wish       Kind = "wish"       // what somebody wants that only the GM can give them, for them, the GM and whoever they asked along
 	Ready      Kind = "ready"      // what the actor means to do as soon as something happens, for them and the GM, or that it has or that they've had their turn
+	Fitted     Kind = "fitted"     // a picture of somebody in clothes of their own choosing is finished
 	Tick       Kind = "tick"       // one of the actor's turns has gone, for conditions that are counted
 )
 
@@ -190,6 +191,7 @@ type Event struct {
 	Long      bool         `json:"long,omitempty"`   // for a rest: it was a night's sleep
 	Mood      string       `json:"mood,omitempty"`   // how the actor looks as they do it, to whoever sees them
 	Look      string       `json:"look,omitempty"`   // for a setting: which picture shows the place. For an entrance or a face: which extra they look like, or Unlike. For a change of clothes: the outfit
+	Clad      string       `json:"clad,omitempty"`   // for a change of clothes that nobody had drawn, or once somebody has: what they are, in words
 	Light     string       `json:"light,omitempty"`  // for a setting or a prologue: day, night or another light it has been drawn in
 }
 

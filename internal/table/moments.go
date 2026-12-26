@@ -150,6 +150,9 @@ func (t *Table) sitter(id string, then game.State) art.Sitter {
 			break
 		}
 	}
+	if clad := then.Clad[id]; clad != "" && then.Fitted[game.Fitting(id, clad)] != look {
+		s.Clad = clad
+	}
 	if looks, ok := t.portraits.looks[id]; ok && s.Looks == "" {
 		s.Looks = art.Describe(looks.Shows())
 	}

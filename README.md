@@ -22,7 +22,7 @@ The AIs play everyone, unless you [play a character yourself](#playing-a-charact
 
 Each saved game shows where you left it, whose eyes you had, and the last thing you were told, never anything you haven't read. Open **More** under one to:
 
-- **change the settings** before you go on: how many scenes the next session has, which act the story has got to, whether to fade to black, whether to draw new pictures, and which AI plays whom.
+- **change the settings** before you go on: how many scenes the next session has, which act the story has got to, whether to fade to black, whether to draw new pictures or new outfits, and which AI plays whom.
 - **go back to the end of an earlier session**, and play on from there differently. That makes a copy, so the game you had is still there.
 - **put it away**, if you're done with it. It goes to the bottom of the campaign's screen, and you can bring it back. Nothing on the page deletes a game.
 
@@ -59,7 +59,7 @@ The table also counts what people eat and drink, by the clock. Somebody who has 
 
 Dice, speech, whispers, comings and goings and the end of a scene each have a sound. Quiet music plays under it all, made up as it goes: each campaign has its own key, pace and instruments, and it grows tense, sad or cheerful with the last few things people said and did. Your browser may keep them off until you've clicked somewhere on the page.
 
-Every campaign here has pictures: faces change with how people feel, and the Game Master chooses the place shown behind them, by day or by night. Characters who have been drawn in other clothes, such as something to sleep in, can change into them, and anyone who wasn't there finds out when they next meet. Some also have extras: pictures of people who are nobody in particular, for whoever the Game Master makes up as you play. One face is never two people in the same game.
+Every campaign here has pictures: faces change with how people feel, and the Game Master chooses the place shown behind them, by day or by night. Anybody can put on whatever they like, and whoever wasn't there finds out when they next meet. The picture changes if they've been drawn in those clothes, such as something to sleep in, and otherwise stays as it was. Some also have extras: pictures of people who are nobody in particular, for whoever the Game Master makes up as you play. One face is never two people in the same game.
 
 Rain and snow fall on whoever is out in them, in front of people as well as behind. The Game Master says what the sky is doing, and the table works out who gets wet. They stay wet for a while after they come in, and snow melts off them, and whoever they're with can see it. From indoors you hear it through the roof. You can turn all of this off behind the cog, and it keeps still if your device asks for less movement.
 
@@ -69,6 +69,8 @@ With `--draw`, someone no picture suits is drawn while you play. Until that's do
 bin/campaigner extras the-rot-beneath                   # who and where has been drawn, and where to look at them
 bin/campaigner extras keep the-rot-beneath 1766530000   # move one into the campaign's folder, to commit
 ```
+
+With `--draw-outfits`, or **Draw new outfits** in the menu, somebody who puts on something they haven't been drawn in is drawn in it, a few minutes later. It's off unless you ask for it: each outfit takes nine pictures, and there are three outfits in a session at most. They belong to that game alone.
 
 The biggest moments get a picture of their own: somebody owns up, is taken away, is lost or is saved. There are two in a session at most. The Game Master picks them, play carries on while they're drawn, and only those who saw the moment see the picture. If it's ready when you get there it follows the words, and a tap puts it away. If it isn't, the next pause offers it. Either way it's beside those words in the story so far. These pictures are kept with the game and never with the extras.
 
@@ -94,7 +96,7 @@ When your turn comes, a panel opens once you've read what led up to it:
 - **Wait**, under **More**, to rest, sleep or let time go by. The Game Master has to answer that too.
 - **Try** something that might fail, and which skill, or which of your attacks, you're trying it with. The Game Master decides how hard it is, and the dice decide the rest, so this ends your turn, and it's settled before anybody else goes.
 - **Torn**: roll for one of your character's own conflicts, when you'd rather they decided for themselves.
-- **Wear**: change clothes, if your character has others.
+- **Wear**: put on other clothes, whether your character has them or gets hold of them somehow.
 
 Some things run out: spell slots, powers that need a rest, a healer's kit. When you **Do** or **Try** something, **Use up…** says what it takes and how many you have left, and you can't use what's gone. If you can heal people, **Heal with** asks who it's for, and the table gives them their hit points. Your sheet lists it all under **What's left**. When the party stops to rest, the table gives back whatever that much rest restores, and spends hit dice to mend anyone who's hurt. The numbers are for you, the Game Master and anyone watching with secrets shown.
 
@@ -193,6 +195,7 @@ Give these to `play` or `continue`. All but `--web` and `--reveal` are saved wit
 |---|---|
 | `--web` | shows the game in your browser instead of the terminal |
 | `--draw` | has people and places the Game Master makes up drawn, when no picture suits them, and the biggest moments. Only in the browser |
+| `--draw-outfits` | has people drawn in clothes they haven't been drawn in, when they put some on. Only in the browser |
 | `--beats 4` | how many scenes to play this session |
 | `--fade-to-black=false` | stops cutting away from intimate scenes. On by default |
 | `--act 2` | lets the Game Master read the campaign's secrets up to that act. Starts at 1, and only you can raise it |

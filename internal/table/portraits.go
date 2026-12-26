@@ -15,6 +15,7 @@ const maxDrawn = 6
 type portraits struct {
 	asked int
 	looks map[string]art.Looks // how the GM first described each person
+	sewn  map[string]bool      // the clothes that people have been drawn in, or are being
 }
 
 // commission has someone drawn, if the owner wants that. Nothing waits for it,

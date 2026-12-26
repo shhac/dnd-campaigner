@@ -23,6 +23,8 @@ type Settings struct {
 	Act int `json:"act"`
 	// Draw has people made up during play drawn, when no picture suits them.
 	Draw bool `json:"draw,omitempty"`
+	// DrawOutfits has people drawn in clothes that nobody has drawn them in.
+	DrawOutfits bool `json:"draw_outfits,omitempty"`
 	// Debrief has every model asked what it was like to play, once a session ends.
 	Debrief bool `json:"debrief,omitempty"`
 	// GM, Players and NPCs say which model plays each, as engine:model.
@@ -141,6 +143,9 @@ func (s Store) List() ([]Game, error) {
 
 // Moments is where the pictures of what happened in a game are.
 func (s Store) Moments(id string) string { return filepath.Join(s.Dir, id, "moments") }
+
+// Outfits is where the pictures of people in clothes of their own choosing are.
+func (s Store) Outfits(id string) string { return filepath.Join(s.Dir, id, "outfits") }
 
 // LogFile is where a game's events are kept.
 func (s Store) LogFile(id string) string { return filepath.Join(s.Dir, id, "log.jsonl") }

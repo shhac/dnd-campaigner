@@ -188,6 +188,8 @@ type Person struct {
 	Head *art.Head `json:"head,omitempty"`
 	// Look is what they're wearing, as part of the address of their pictures.
 	Look string `json:"look,omitempty"`
+	// Clad is the same in words, if it isn't what they're drawn in.
+	Clad string `json:"clad,omitempty"`
 	// Moods are what else they have been drawn as.
 	Moods []string `json:"moods,omitempty"`
 }

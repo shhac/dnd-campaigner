@@ -42,6 +42,7 @@ type Choices struct {
 	Beats       int    `json:"beats"`
 	FadeToBlack bool   `json:"fade_to_black"`
 	Draw        bool   `json:"draw"`
+	DrawOutfits bool   `json:"draw_outfits"`
 	GM          string `json:"gm"`
 	Players     string `json:"players"`
 	NPCs        string `json:"npcs"`
@@ -66,7 +67,7 @@ func (c Choices) Over(s game.Settings, acts int) (game.Settings, error) {
 	if c.Act > 0 {
 		s.Act = c.Act
 	}
-	s.Beats, s.FadeToBlack, s.Draw = c.Beats, c.FadeToBlack, c.Draw
+	s.Beats, s.FadeToBlack, s.Draw, s.DrawOutfits = c.Beats, c.FadeToBlack, c.Draw, c.DrawOutfits
 	for _, m := range []struct {
 		set  *string
 		want string

@@ -107,10 +107,18 @@ func status(play *screen.Screen) func(string) {
 	return func(s string) { fmt.Fprintf(os.Stderr, "· %s\n", s) }
 }
 
-// draws has whoever and wherever nobody has drawn yet drawn during play, and the
-// biggest moments.
+// draws has whatever the owner wants drawn during play: whoever and wherever
+// nobody has drawn yet and the biggest moments, and people in other clothes.
 func (s *session) draws(hand artist.Artist) {
-	gallery, moments := s.Gallery, store().Moments(s.id)
+	gallery, moments, outfits := s.Gallery, store().Moments(s.id), store().Outfits(s.id)
+	if s.Settings.DrawOutfits {
+		s.DrawOutfit = func(ctx context.Context, f art.Fitting) error {
+			return errors.Join(hand.Outfit(ctx, f, outfits), gallery.Dress(outfits))
+		}
+	}
+	if !s.Settings.Draw {
+		return
+	}
 	s.Draw = func(ctx context.Context, looks art.Looks) (string, error) {
 		extra, err := hand.Draw(ctx, looks)
 		return extra, errors.Join(err, gallery.Stock(hand.Stock))

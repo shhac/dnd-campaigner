@@ -22,6 +22,10 @@ type State struct {
 	Faces map[string]string
 	// Wearing is the outfit of everyone who has ever changed their clothes.
 	Wearing map[string]string
+	// Clad is what somebody has on in words, if it isn't what they were drawn in, and
+	// Fitted the outfit that has been drawn since from such words, by Fitting.
+	Clad   map[string]string
+	Fitted map[string]string
 	// Settings are the places whose look the GM has chosen, and Light is day or
 	// night, which falls on every place at once.
 	Settings map[string]Look
@@ -110,7 +114,7 @@ type Role struct{ Name, Called, Place string }
 
 // Begin is a game in which nothing has happened.
 func Begin() State {
-	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{}, Sights: map[string]Sight{}, About: map[string]About{}, Aims: map[string]Aim{},
+	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Clad: map[string]string{}, Fitted: map[string]string{}, Settings: map[string]Look{}, Sights: map[string]Sight{}, About: map[string]About{}, Aims: map[string]Aim{},
 		Secrets: map[string][]Secret{}, Told: map[string]map[string][]string{}, Keepings: map[string]Keeping{},
 		Bodies: map[string]Body{}, Tended: map[string][]string{}, Counts: map[string]map[string]Count{},
 		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Wondering: map[string][]Question{}, Slept: map[string]int{}, Needs: map[string]Need{}, Grown: map[string][]Growth{}, Lessons: map[string][]string{}, Regards: map[string]map[string][]Regard{}, Foes: map[string]Foe{}, Marks: map[string]string{}, Wet: map[string]Wet{}, Wishes: map[string]Event{}, Bound: map[string]string{}, Ready: map[string]Event{}, HeldOut: map[string]Event{}}
@@ -184,8 +188,10 @@ func (s *State) Apply(e Event) {
 		}
 	case Dress:
 		for _, id := range e.Who {
-			s.Wearing[id] = e.Look
+			s.Wearing[id], s.Clad[id] = e.Look, e.Clad
 		}
+	case Fitted:
+		s.fitted(e)
 	case Exit:
 		for _, id := range e.Who {
 			delete(s.Cast, id)

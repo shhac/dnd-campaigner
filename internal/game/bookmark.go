@@ -113,7 +113,30 @@ func (s Store) fill(to, from Game, events []Event) error {
 			return err
 		}
 	}
-	return s.pictures(to, from, events)
+	return errors.Join(s.pictures(to, from, events), s.clothes(to, from, events))
+}
+
+// clothes copies those of people in clothes of their own choosing.
+func (s Store) clothes(to, from Game, events []Event) error {
+	for _, e := range events {
+		if e.Kind != Fitted {
+			continue
+		}
+		drawn, err := filepath.Glob(filepath.Join(s.Outfits(from.ID), "*", "*", filepath.Base(e.Look)))
+		if err != nil {
+			return err
+		}
+		for _, dir := range drawn {
+			kept, err := filepath.Rel(s.Outfits(from.ID), dir)
+			if err != nil {
+				return err
+			}
+			if err := os.CopyFS(filepath.Join(s.Outfits(to.ID), kept), os.DirFS(dir)); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
 }
 
 // pictures copies those of moments that the copied events show.

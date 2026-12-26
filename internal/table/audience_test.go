@@ -385,6 +385,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 				"looks": m{"people": "human", "sex": "man", "age": "old", "build": "bent", "hair": "none", "skin": "grey", "clothes": say("look-m", "GVTM")}})
 			above = "GVM"
 			use("dress", m{"who": []string{"Verdakho"}, "outfit": "garb-secret"})
+			use("dress", m{"who": []string{"Drakkenne"}, "into": say("clad", below)})
 			use("describe", m{"place": "<<tower=GVTM>>", "what": "<<ledge=GM>>", "known_to": []string{"the watchman"}})
 			use("found_out", m{"who": []string{"Lasinne"}, "whose": "Verdakho", "secret": "<<V-kept1=GV>>", "owner_knows": false})
 			for range 2 { // as above, it takes asking twice
@@ -534,7 +535,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Drakkenne trinket=GD", "Drakkenne trinket-notes=GD", "Lasinne jewel=GDLOC", "Ossara jewel-notes=GO", "Drakkenne theft=GD",
 		"Ossara way-O=O", "Ossara other-O=O", "Ossara gain-O=GO", "Tsveri way-T=T", "Ossara learnt=O",
 		"Ossara knack=GO", "Lasinne brute=GDLO", "Ossara backed2=GDLO", "gm lurker=G", "gm knack=GO", "Drakkenne fist=GDLOC", "Lasinne O-react=GDLOC", "Currodze O-react=GDLOC",
-		"Ossara garb-open=" + everyone, "Verdakho garb-secret=GVTM", "Mardvex garb-secret=GVTM",
+		"Ossara garb-open=" + everyone, "Verdakho garb-secret=GVTM", "Mardvex garb-secret=GVTM", "Ossara clad2=GDLOC", "gm clad2=GDLOC",
 	} {
 		if !seen[want] {
 			t.Errorf("never happened: %s", want)
