@@ -203,40 +203,64 @@ func (t *Table) letSlip(now *turn, id string, a telling, heard []string) ([]stri
 		return named, err
 	}
 	told := t.confided(id)
+	var out []outing
 	for _, k := range t.secrets(id) {
 		news := t.strangersTo(id, k.Name, k.Knows, heard, told)
-		if !slices.Contains(named, k.Name) || len(news) == 0 {
-			continue
-		}
-		if err := t.weighs(now, id, k, news, a); err != nil {
-			return nil, err
+		if slices.Contains(named, k.Name) && len(news) > 0 {
+			out = append(out, outing{k, strings.Join(t.namesTo(id, news), ", ")})
 		}
 	}
-	return named, nil
+	return named, t.weighs(now, id, out, a)
 }
 
-// weighs makes one of the party think before a secret is out, and say what is
-// moving them. What they then do is up to them.
-func (t *Table) weighs(now *turn, id string, k game.Secret, news []string, a telling) error {
-	who := strings.Join(t.namesTo(id, news), ", ")
-	if now.once("telling " + who + " of " + k.Name) {
-		stakes := []string{fmt.Sprintf("Nobody has heard that yet, because it gives away “%s”: %s", k.Name, ended(k.What)), "Why you keep it: " + ended(k.Why)}
-		if k.Above != "" {
-			stakes = append(stakes, "Above all from: "+ended(k.Above))
+// outing is a secret, and the names of those who'd now hear it for the first time.
+type outing struct {
+	game.Secret
+	news string
+}
+
+// weighs makes one of the party think before secrets are out, and say what is
+// moving them. What they then do is up to them. They're stopped once for all that
+// something gives away, not once for each.
+func (t *Table) weighs(now *turn, id string, out []outing, a telling) error {
+	var stakes []string
+	for _, o := range out {
+		if now.once("telling " + o.news + " of " + o.Name) {
+			stakes = append(stakes, o.stakes())
 		}
-		if k.Would != "" {
-			stakes = append(stakes, "What might make you tell: "+ended(k.Would))
-		}
+	}
+	saidWhy := a.MovedBy != "" && strings.TrimSpace(a.Because) != ""
+	if len(stakes) > 0 {
 		if now.torn {
 			stakes = append(stakes, "The roll you made doesn't decide this. You do.")
 		}
-		return seat.Refuse("%s\nWho'd hear, and doesn't know: %s. You can't take it back.\n\nBeing asked isn't a reason by itself. How well do you know them, how much do you trust them, and what happens if it goes wrong? With a stranger, or somebody you're at odds with, you'd deny it, lie or change the subject. With a friend it depends on the secret. Do any of those instead, or tell only half. If you do mean to tell them, do this again and say why in moved_by and because.", strings.Join(stakes, "\n"), who)
+		meant := "do this again and say why in moved_by and because"
+		if saidWhy {
+			meant = "do this again just as it was"
+		}
+		return seat.Refuse("Nobody has heard that yet, because of what it gives away.\n\n%s\n\nYou can't take it back, and being asked isn't a reason by itself. How well do you know them, how much do you trust them, and what happens if it goes wrong? With a stranger, or somebody you're at odds with, you'd deny it, lie or change the subject. With a friend it depends on the secret. Do any of those instead, or tell only half. If you do mean to tell them, %s.", strings.Join(stakes, "\n\n"), meant)
 	}
-	if a.MovedBy == "" || strings.TrimSpace(a.Because) == "" {
-		return seat.Refuse("Say in moved_by and because what's making you tell “%s”, or keep it to yourself.", k.Name)
+	if len(out) > 0 && !saidWhy {
+		return seat.Refuse("Say in moved_by and because what's making you tell “%s”, or keep it to yourself.", out[0].Name)
 	}
-	_, err := t.write(game.Event{Kind: game.Inner, Actor: id, Text: fmt.Sprintf("Telling %s “%s”: %s. %s", who, k.Name, a.MovedBy, ended(a.Because)), SeenBy: []string{id}})
-	return err
+	for _, o := range out {
+		if _, err := t.write(game.Event{Kind: game.Inner, Actor: id, Text: fmt.Sprintf("Telling %s “%s”: %s. %s", o.news, o.Name, a.MovedBy, ended(a.Because)), SeenBy: []string{id}}); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// stakes is what somebody would be giving away, and to whom.
+func (o outing) stakes() string {
+	lines := []string{fmt.Sprintf("“%s”: %s", o.Name, ended(o.What)), "Why you keep it: " + ended(o.Why)}
+	if o.Above != "" {
+		lines = append(lines, "Above all from: "+ended(o.Above))
+	}
+	if o.Would != "" {
+		lines = append(lines, "What might make you tell: "+ended(o.Would))
+	}
+	return strings.Join(append(lines, "Who'd hear, and doesn't know: "+o.news+"."), "\n")
 }
 
 // nearlyTells rolls for whether somebody outside the party gives away what
@@ -250,7 +274,7 @@ func (t *Table) nearlyTells(now *turn, id string, a telling, heard []string) ([]
 		return nil, seat.Refuse("Say what it gives away in a few words.")
 	}
 	named := []string{secret}
-	if now.freely || (a.Tightly == came && t.state().Cast[id].Tells != "") || len(t.strangersTo(id, secret, "", heard, t.confided(id))) == 0 {
+	if now.freely || (a.Tightly == came && (now.invited || t.state().Cast[id].Tells != "")) || len(t.strangersTo(id, secret, "", heard, t.confided(id))) == 0 {
 		return named, nil
 	}
 	kept := t.state().Keepings[id]
@@ -288,13 +312,19 @@ func (t *Table) strangersTo(owner, secret, knew string, heard []string, told gam
 // secretive is what somebody is keeping, as their turn starts.
 func (t *Table) secretive(id string) string {
 	if tells := t.state().Cast[id].Tells; tells != "" {
-		return "What you've come here to tell them: " + ended(tells) + " That's no secret from them, so say it when you're ready to. If it counts as giving something away, how_tightly is “" + came + "”. Only that is. Whatever else you're keeping, you keep as closely as ever.\n\n"
+		return "What you've come here to tell them: " + freelyTold(tells)
 	}
 	full, names := t.keeping(id)
 	if full != "" && t.heard.again(id, "secrets", full) {
 		return "What you're keeping to yourself is as you were last told: " + strings.Join(names, "; ") + ". If anything you say or do would give one away, name it in reveals.\n\n"
 	}
 	return full
+}
+
+// freelyTold is something that somebody outside the party can tell without thinking
+// twice, and how they say so.
+func freelyTold(what string) string {
+	return ended(what) + " That's no secret from them, so say it when you're ready to. If it counts as giving something away, how_tightly is “" + came + "”. Only that is. Whatever else you're keeping, you keep as closely as ever.\n\n"
 }
 
 // keeping is all that somebody is keeping to themselves, and what each thing is

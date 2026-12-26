@@ -37,6 +37,7 @@ type (
 		Who    string `json:"who"`
 		Prompt string `json:"prompt"`
 		Won    bool   `json:"won_over"`
+		Tells  string `json:"here_to_tell"`
 	}
 	exitArgs struct {
 		Who string `json:"who"`
@@ -61,7 +62,8 @@ func (t *Table) castGMTools() []seat.Tool {
 			seat.Object(
 				seat.Text("who", "Who."),
 				seat.Text("prompt", "What is in front of them, in a sentence. Only they see this. Say what they notice or feel, not what to say."),
-				seat.Maybe(seat.Flag("won_over", "true if the party has earned or forced the truth out of them, as with a check that went well. Otherwise they may think better of telling a secret."))),
+				seat.Maybe(seat.Flag("won_over", "true if the party has earned or forced the truth out of them, as with a check that went well. Otherwise they may think better of telling a secret.")),
+				seat.Maybe(seat.Text("here_to_tell", "What this is their moment to tell, in a few words, if they'd tell it freely now and the party doesn't have to earn it. They can say that without thinking twice, and nothing else they're keeping."))),
 			vetted(t, t.cued, t.cue)),
 		seat.NewTool("exit", "Let someone you brought in go, once they've left the story for now.",
 			seat.Object(seat.Text("who", "Who.")),
@@ -262,9 +264,13 @@ func (t *Table) cue(ctx context.Context, a cueArgs) (string, error) {
 	}
 	before := len(t.Log.Events())
 	asks, reminder := t.asks(id)
+	tells := strings.TrimSpace(a.Tells)
+	if tells != "" {
+		asks = "What this is your moment to tell them: " + freelyTold(tells) + asks
+	}
 	t.Thinking(id)
 	defer t.Thinking(game.GM)
-	if _, err := t.take(gm.ctx, &turn{who: id, freely: a.Won}, asks, reminder); err != nil {
+	if _, err := t.take(gm.ctx, &turn{who: id, freely: a.Won, invited: tells != ""}, asks, reminder); err != nil {
 		t.fail(gm, err)
 		return "", err
 	}

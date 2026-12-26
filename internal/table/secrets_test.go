@@ -46,7 +46,7 @@ func TestTellingASecretIsAChoiceMadeKnowingTheStakes(t *testing.T) {
 	bare := m{"text": "I burnt it.", "reveals": []string{"the map"}}
 	meant := m{"text": "I burnt it.", "reveals": []string{"the map"}, "moved_by": movedBy[1], "because": "Lasinne took the blame"}
 	table, answers := confession(t, nil, m{"text": "What map?", "reveals": []string{}}, meant, bare, meant, bare)
-	want := []string{"Said.", "Why you keep it: They'd never forgive her.\nAbove all from: Lasinne, whose it was.\nThe roll you made doesn't decide this.", "Say in moved_by", "Said.", "Said."}
+	want := []string{"Said.", "Why you keep it: They'd never forgive her.\nAbove all from: Lasinne, whose it was.\nWho'd hear, and doesn't know: ", "Say in moved_by", "Said.", "Said."}
 	for i := range want {
 		if i >= len(answers) || !strings.Contains(answers[i], want[i]) {
 			t.Fatalf("answer %d should say %q: %q", i, want[i], answers)
@@ -74,6 +74,28 @@ func TestTellingASecretIsAChoiceMadeKnowingTheStakes(t *testing.T) {
 	}
 	if told := table.secretive("lasinne"); strings.Contains(told, "The map") {
 		t.Errorf("Lasinne was reminded %q", told)
+	}
+}
+
+func TestSomebodyIsStoppedOnceForAllThatALineGivesAway(t *testing.T) {
+	table := watched(t)
+	table.turn = &turn{who: "ossara"}
+	for _, name := range []string{"The map", "The debt"} {
+		if _, err := table.keep("ossara", keepArgs{Name: name, What: "She burnt " + name + ".", Why: "They'd never forgive her."}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	both := telling{Reveals: []string{"The map", "The debt"}, MovedBy: movedBy[0], Because: "They'll need to know"}
+	heard := table.hears("ossara", nil)
+	_, err := table.letSlip(table.turn, "ossara", both, heard)
+	if err == nil || !strings.Contains(err.Error(), "burnt The map") || !strings.Contains(err.Error(), "burnt The debt") || !strings.Contains(err.Error(), "just as it was") {
+		t.Fatalf("she was told %v", err)
+	}
+	if _, err := table.letSlip(table.turn, "ossara", both, heard); err != nil {
+		t.Errorf("she'd said why, and was stopped again: %v", err)
+	}
+	if count(table.Log, game.Inner) != 2 {
+		t.Errorf("%d reasons were noted", count(table.Log, game.Inner))
 	}
 }
 
@@ -143,11 +165,13 @@ func TestSomebodyOutsideThePartyRollsToTell(t *testing.T) {
 // and is as careful as anybody about the rest.
 func TestWhatSomebodyCameToTellNeedsNoRoll(t *testing.T) {
 	for _, c := range []struct {
-		tells, tightly, want string
+		tells, cued, tightly, want string
 	}{
-		{"who did it", came, "Said."},
-		{"who did it", earned, "think better of it"},
-		{"", came, "think better of it"},
+		{"who did it", "", came, "Said."},
+		{"who did it", "", earned, "think better of it"},
+		{"", "", came, "think better of it"},
+		{"", "who did it", came, "Said."},
+		{"", "who did it", earned, "think better of it"},
 	} {
 		var answer, heardFirst string
 		fake := newFake(t, func(who string, turn int, heard string, use call) error {
@@ -165,7 +189,7 @@ func TestWhatSomebodyCameToTellNeedsNoRoll(t *testing.T) {
 			case turn == 1:
 				use("enter", m{"who": "Currodze", "as": "the woman at the crates", "here_to_tell": c.tells})
 				use("enter", m{"who": "Currodze", "as": "the woman with the crowbar"})
-				use("cue", m{"who": "Currodze", "prompt": "They're waiting."})
+				use("cue", m{"who": "Currodze", "prompt": "They're waiting.", "here_to_tell": c.cued})
 				use("hand_over", handTo("Ossara"))
 				return nil
 			}
@@ -180,6 +204,9 @@ func TestWhatSomebodyCameToTellNeedsNoRoll(t *testing.T) {
 		}
 		if told := strings.Contains(heardFirst, "come here to tell them: who did it."); told != (c.tells != "") {
 			t.Errorf("%+v: was told that they'd come to say it: %v", c, told)
+		}
+		if told := strings.Contains(heardFirst, "your moment to tell them: who did it."); told != (c.cued != "") {
+			t.Errorf("%+v: was told that it's their moment: %v", c, told)
 		}
 	}
 }
