@@ -63,3 +63,40 @@ func (r Reader) Read(ctx context.Context, lately []string, to, passage string) (
 	}
 	return slip, found
 }
+
+const second = `You settle a doubt about a story before it is told. Somebody thinks that a passage tells one of its listeners what they couldn't know. You are given everything that listener has been given so far: who they are, what they've written down, what they've seen and heard. Then the passage, and the words in doubt.
+
+Those words are fine if any of these is so:
+- the listener has been told it, was there for it, or has it on their own pages, in any words
+- they could see or hear it for themselves as it happens, or anybody in their place would work it out from what they have
+- it's something new, that the passage has reach them now
+- the passage only asks them something, or supposes it, without telling them that it's so
+
+They aren't fine if they tell the listener something particular that has already happened or is already so, that nothing they've been given holds, and that they've no way of telling.
+
+Use the answer tool once, and write nothing else.`
+
+type settledArgs struct {
+	Fine bool   `json:"fine"`
+	Why  string `json:"why"`
+}
+
+// Had is whether somebody who seemed to be told what they couldn't know has it after
+// all, by everything they've been given. If it can't tell, they don't.
+func (r Reader) Had(ctx context.Context, given string, slip Slip, passage string) (had bool) {
+	ctx, done := context.WithTimeout(ctx, patience)
+	defer done()
+	tool := seat.NewTool("answer", "Say whether the words are fine.",
+		seat.Object(
+			seat.Text("why", "In a few words: where the listener has it from, or that they don't."),
+			seat.Flag("fine", "true if the words are fine.")),
+		func(_ context.Context, a settledArgs) (string, error) {
+			had = a.Fine
+			return "Thank you. That's all.", nil
+		})
+	about := "The listener: " + slip.Who + "\n<given>\n" + given + "\n</given>\n\n<passage>\n" + passage + "\n</passage>\n\nIn doubt: “" + slip.Words + "”"
+	if err := seat.Once(ctx, r.Opener, r.Model, second, about, tool); err != nil {
+		return false
+	}
+	return had
+}

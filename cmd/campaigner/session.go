@@ -85,7 +85,8 @@ const reflex = 300 * time.Millisecond
 
 // helped has a model do what's asked beside the game itself.
 func (s *session) helped(by seat.Model) {
-	s.Overhear = overhear.Reader{Opener: s.Opener, Model: by}.Read
+	listener := overhear.Reader{Opener: s.Opener, Model: by}
+	s.Overhear, s.Had = listener.Read, listener.Had
 	s.Compare = continuity.Reader{Opener: s.Opener, Model: by}.Read
 	s.Answer = explain.Helper{Opener: s.Opener, Model: by}.Answer
 	writer := recap.Writer{Opener: s.Opener, Model: by}

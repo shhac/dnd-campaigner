@@ -66,6 +66,9 @@ type Config struct {
 	// Overhear reads what the GM is about to tell some people, given what has
 	// happened lately, and finds what they couldn't know. Without it, nobody does.
 	Overhear func(ctx context.Context, lately []string, to, passage string) (overhear.Slip, bool)
+	// Had is whether somebody has what that found after all, given everything they've
+	// been given. Without it, nobody does.
+	Had func(ctx context.Context, given string, slip overhear.Slip, passage string) bool
 	// Compare finds what's on record that the story has left behind. Without it,
 	// nobody does.
 	Compare func(ctx context.Context, record string, story []string) []continuity.Lag

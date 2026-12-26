@@ -270,3 +270,34 @@ func TestPeopleOutsideThePartyArentToldWhoAnybodyIs(t *testing.T) {
 		t.Error("somebody outside the party was introduced to somebody")
 	}
 }
+
+func TestADoubtIsSettledByWhatTheyHaveBeenGiven(t *testing.T) {
+	table := opened(t,
+		game.Event{Kind: game.Narration, Actor: game.GM, Text: "The glove is empty.", SeenBy: withGM([]string{"drakkenne"})},
+		game.Event{Kind: game.Narration, Actor: game.GM, Text: "The bell has a crack in it.", SeenBy: withGM([]string{"ossara"})},
+	)
+	table.Overhear = func(_ context.Context, _ []string, _, passage string) (overhear.Slip, bool) {
+		return overhear.Slip{Who: "Drakkenne and Ossara", Words: passage}, true
+	}
+	var asked sync.Mutex
+	var given []string
+	table.Had = func(_ context.Context, has string, slip overhear.Slip, _ string) bool {
+		asked.Lock()
+		defer asked.Unlock()
+		given = append(given, slip.Who)
+		if strings.Contains(has, "glove is empty") != (slip.Who == "Drakkenne") || strings.Contains(has, "a crack in it") != (slip.Who == "Ossara") {
+			t.Errorf("%s was taken to have what isn't theirs, or not what is", slip.Who)
+		}
+		return strings.Contains(has, slip.Words)
+	}
+	for _, c := range []struct {
+		text string
+		to   []string
+		fine bool
+	}{{"glove is empty", []string{game.GM, "drakkenne"}, true}, {"glove is empty", []string{game.GM, "drakkenne", "ossara"}, false}, {"a dog barks", []string{game.GM, "ossara"}, false}} {
+		table.turn, given = &turn{who: game.GM}, nil
+		if err := table.vet(t.Context(), []passage{{text: c.text, to: c.to}}); (err == nil) != c.fine || len(given) != len(c.to)-1 {
+			t.Errorf("telling %v of %q, having asked about %v: %v", c.to, c.text, given, err)
+		}
+	}
+}

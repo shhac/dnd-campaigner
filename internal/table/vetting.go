@@ -7,7 +7,9 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/game"
+	"github.com/shhac/dnd-campaigner/internal/overhear"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 )
 
@@ -91,7 +93,7 @@ func (t *Table) vet(ctx context.Context, all []passage) error {
 		}
 		reading.Go(func() {
 			to := strings.Join(t.fullest(p.to), ", ")
-			if slip, found := t.Overhear(ctx, lately, to, p.text); found {
+			if slip, found := t.Overhear(ctx, lately, to, p.text); found && !t.had(ctx, slip, p) {
 				slips[i] = fmt.Sprintf("%s wouldn't know this, by what they've seen and heard: “%s”.", slip.Who, slip.Words)
 			}
 		})
@@ -108,6 +110,34 @@ func (t *Table) vet(ctx context.Context, all []passage) error {
 	}
 	now.vetted++
 	return seat.Refuse("%s Nobody has been told anything yet. Leave it out, or tell it only to those who know. If they could tell for themselves, send it again just as it was.", strings.Join(slips, " "))
+}
+
+// had is whether everybody that a passage seemed to tell too much has it after all, on
+// their own pages or from longer ago. Reading everything they've been given takes a
+// while, so it's done only for them, and only once there's a doubt.
+func (t *Table) had(ctx context.Context, slip overhear.Slip, p passage) bool {
+	doubted := slices.DeleteFunc(slices.Clone(p.to), func(id string) bool { return id == game.GM || !campaign.Named(slip.Who, t.fullName(id)) })
+	if t.Had == nil || len(doubted) == 0 {
+		return false
+	}
+	had := make([]bool, len(doubted))
+	var reading sync.WaitGroup
+	for i, id := range doubted {
+		reading.Go(func() { had[i] = t.Had(ctx, t.has(id), overhear.Slip{Who: t.fullName(id), Words: slip.Words}, p.text) })
+	}
+	reading.Wait()
+	return !slices.Contains(had, false)
+}
+
+// has is everything somebody has been given, as they'd be given it afresh.
+func (t *Table) has(id string) string {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	given := t.playerContext
+	if game.Outside(id) {
+		given = t.castContext
+	}
+	return strings.Join([]string{given(id, len(t.Log.Events())), t.asThingsStand(id), t.time(id), t.owes(id)}, "\n\n")
 }
 
 // whoKnows is what has happened, with who knows of each thing, and whether these
