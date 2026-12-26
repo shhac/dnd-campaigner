@@ -23,7 +23,7 @@ func TestNoToolIsUsedWithTheOwnersAddress(t *testing.T) {
 	} {
 		ran := false
 		hidden := &owner{}
-		handler := answering([]Tool{{Name: "say", Run: func(context.Context, json.RawMessage) (string, error) { ran = true; return "Said.", nil }}}, hidden)
+		handler := answering([]Tool{{Name: "say", Run: func(context.Context, json.RawMessage) (string, error) { ran = true; return "Said.", nil }}}, hidden, &messages{})
 		hidden.known(address) // the session opens after its tools are made
 		result, err := handler.CallTool(t.Context(), session.ToolCall{Name: "say", Arguments: json.RawMessage(given)})
 		if err != nil {

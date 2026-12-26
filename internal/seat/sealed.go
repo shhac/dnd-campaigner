@@ -36,8 +36,8 @@ type Sealed struct {
 
 // Open implements Opener. The session lives until it is closed or ctx ends.
 func (o Sealed) Open(ctx context.Context, spec Spec) (Seat, error) {
-	hidden := &owner{}
-	options, folder, err := o.options(spec, hidden)
+	hidden, wrote := &owner{}, &messages{}
+	options, folder, err := o.options(spec, hidden, wrote)
 	if err != nil {
 		return nil, err
 	}
@@ -46,10 +46,10 @@ func (o Sealed) Open(ctx context.Context, spec Spec) (Seat, error) {
 		return nil, errors.Join(fmt.Errorf("opening a %s session: %w", spec.Model, err), os.RemoveAll(folder))
 	}
 	hidden.known(s.Telemetry().Account.Email)
-	return &sealed{life: ctx, session: s, folder: folder, owner: hidden}, nil
+	return &sealed{life: ctx, session: s, folder: folder, owner: hidden, wrote: wrote}, nil
 }
 
-func (o Sealed) options(spec Spec, hidden *owner) (session.Options, string, error) {
+func (o Sealed) options(spec Spec, hidden *owner, wrote *messages) (session.Options, string, error) {
 	// Claude Code keeps notes between conversations, and every seat signs in as
 	// the same person, so one character could read what another wrote. A session
 	// can't set this for itself, but it inherits it from this program.
@@ -84,7 +84,7 @@ func (o Sealed) options(spec Spec, hidden *owner) (session.Options, string, erro
 		// are gone before anything signed in is started.
 		Restriction: &session.Restriction{Tools: session.ToolHost{
 			Server: toolServer, Dir: places["tools"], Bridge: bridge,
-			Tools: definitions(spec.Tools), Handler: answering(spec.Tools, hidden),
+			Tools: definitions(spec.Tools), Handler: answering(spec.Tools, hidden, wrote),
 		}},
 	}, folder, nil
 }
@@ -108,7 +108,7 @@ func definitions(tools []Tool) []session.ToolDefinition {
 	return all
 }
 
-func answering(tools []Tool, hidden *owner) session.ToolHandler {
+func answering(tools []Tool, hidden *owner, wrote *messages) session.ToolHandler {
 	byName := map[string]Tool{}
 	for _, t := range tools {
 		byName[t.Name] = t
@@ -121,7 +121,7 @@ func answering(tools []Tool, hidden *owner) session.ToolHandler {
 		if hidden.named(c.Arguments) {
 			return session.ToolResult{Content: unmentionable.Error(), IsError: true}, nil
 		}
-		text, failed := tool.Answer(ctx, c.Arguments)
+		text, failed := tool.Answer(InMessage(ctx, wrote.latest()), c.Arguments)
 		return session.ToolResult{Content: text, IsError: failed}, nil
 	})
 }
@@ -131,6 +131,7 @@ type sealed struct {
 	session *session.Session
 	folder  string
 	owner   *owner
+	wrote   *messages
 }
 
 // Turn implements Seat. The turn belongs to the session's life rather than to
@@ -143,7 +144,8 @@ func (s *sealed) Turn(ctx context.Context, text string) (string, error) {
 	drained := make(chan struct{})
 	go func() {
 		defer close(drained)
-		for range t.Events() { // unread events would stall the session
+		for e := range t.Events() { // unread events would stall the session
+			s.wrote.heard(e)
 		}
 	}()
 	result, err := t.Wait(ctx)

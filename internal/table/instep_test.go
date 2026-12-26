@@ -3,6 +3,7 @@ package table
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"slices"
 	"strings"
 	"sync"
@@ -186,6 +187,25 @@ func TestWhatWasSentWithARefusedStepIsHeldUp(t *testing.T) {
 		if got := use(fine); !slices.Equal(got, everything) {
 			t.Errorf("after %v these ran: %q", fine, got)
 		}
+	}
+}
+
+func TestWhatIsInTheSameMessageAsARefusalIsHeldUpHoweverLateItComes(t *testing.T) {
+	table := opened(t) // with no Reflex, so by the time alone everything would have been read
+	table.turn = &turn{who: "ossara"}
+	var ran []string
+	tool := func(name string, err error) seat.Tool {
+		return seat.Tool{Name: name, Run: func(context.Context, json.RawMessage) (string, error) {
+			ran = append(ran, name)
+			return "Done.", err
+		}}
+	}
+	tools := table.inStep([]seat.Tool{tool("say", seat.Refuse("Nobody has heard that yet.")), tool("act", nil)})
+	for _, c := range []struct{ tool, message int }{{0, 4}, {1, 4}, {1, 5}} {
+		_, _ = tools[c.tool].Run(seat.InMessage(t.Context(), c.message), json.RawMessage(fmt.Sprint(c.message)))
+	}
+	if want := []string{"say", "act"}; !slices.Equal(ran, want) {
+		t.Errorf("these ran: %q, and only the one in the next message should have", ran)
 	}
 }
 

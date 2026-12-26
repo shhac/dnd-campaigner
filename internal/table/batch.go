@@ -40,6 +40,7 @@ type batches struct {
 	line     sync.Mutex
 	during   *turn
 	answered time.Time
+	message  int // which of the model's messages the last call was in
 	refused  string
 	stale    bool // whether what's held up was sent before the latest refusal
 	held     []heldCall
@@ -71,7 +72,7 @@ func (g *batches) wrap(tools []seat.Tool) []seat.Tool {
 			g.line.Lock()
 			defer g.line.Unlock()
 			defer func() { g.answered = time.Now() }()
-			g.begin(sent)
+			g.begin(sent, seat.Message(ctx))
 			if g.refused != "" && tool.Name == "go_on" {
 				return "", seat.Refuse("%s was refused, so put that right first.", g.refused)
 			}
@@ -87,20 +88,31 @@ func (g *batches) wrap(tools []seat.Tool) []seat.Tool {
 	return wrapped
 }
 
-// begin forgets a refusal once somebody has had the time to read it, and what was
-// held up once another turn has come. A call that comes sooner after an answer than
-// anybody could have read it was sent along with the one before.
-func (g *batches) begin(sent time.Time) {
+// begin forgets a refusal once somebody has read it, and what was held up once
+// another turn has come.
+func (g *batches) begin(sent time.Time, message int) {
 	g.table.mu.Lock()
 	now := g.table.turn
 	g.table.mu.Unlock()
 	if now != g.during {
 		g.during, g.held, g.refused = now, nil, ""
 	}
-	if sent.Sub(g.answered) >= g.table.Reflex {
+	if g.hasRead(sent, message) {
 		g.heard(now)
 		g.refused, g.stale = "", true
 	}
+	g.message = message
+}
+
+// hasRead is whether whoever sent this had read the last answer. What's in the same
+// message as the call before was written without it. Where an engine doesn't number
+// messages, a call that comes sooner after an answer than anybody could have read it
+// was sent along with the one before.
+func (g *batches) hasRead(sent time.Time, message int) bool {
+	if message > 0 {
+		return message != g.message
+	}
+	return sent.Sub(g.answered) >= g.table.Reflex
 }
 
 // heard notes that they've read the last answer. If that was to something they tried,

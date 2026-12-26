@@ -31,7 +31,7 @@ var instructionFiles = []string{"CLAUDE.md", "CLAUDE.local.md", "AGENTS.md"}
 // server on this machine, because the library doesn't check there for
 // instructions the engine adds by itself.
 func (o Sealed) Prove(ctx context.Context, spec Spec) error {
-	options, folder, err := o.options(spec, &owner{})
+	options, folder, err := o.options(spec, &owner{}, &messages{})
 	if err != nil {
 		return err
 	}
