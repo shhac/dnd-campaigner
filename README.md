@@ -128,7 +128,7 @@ When people are in different places, the story stays with some of them for a whi
 
 If your character has a condition, you can try to make use of it, and the Game Master says whether that's allowed.
 
-Otherwise do as many as you like in one turn, then press **I'm done**. The arrow in the corner puts the panel away while you reread something. You have as long as you want, and the game waits. It has the same rules for you as for an AI, and tells you when something isn't allowed.
+Otherwise do as many as you like in one turn, then press **I'm done**. If you haven't done anything, or haven't sent what you've written, it asks once before your turn goes by. The arrow in the corner puts the panel away while you reread something. You have as long as you want, and the game waits. It has the same rules for you as for an AI, and tells you when something isn't allowed.
 
 You see only what your character sees while you play, and their sheet shows you everything they know, including what they'd rather keep to themselves. It opens by itself the first time you play somebody, with who they are at the top, and the story waits while you read it. If you've been watching everyone, you'll know more than they do. At the end of the session you can write their journal, or leave it.
 

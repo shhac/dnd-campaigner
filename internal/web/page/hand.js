@@ -35,6 +35,11 @@ const purpose = () => (nudged ? 'nudge ' + nudged : asking ? 'question' : now.ga
 let folded = false
 let telling = '' // what came of the last thing they tried, until they try another
 let drawn = '' // what is on show, so that it's built only when that changes
+// It opens over the bar at the foot of the page, so a press just then was meant for that.
+const tooSoon = 600 // milliseconds
+let opened = -tooSoon
+let acted = false // whether they've done anything with this turn
+let sure = false // and have been asked if they mean to let it go by
 
 const box = $('#hand')
 const words = 'textarea:not(.short)' // what they're writing, and not a detail of it
@@ -50,6 +55,8 @@ export function hand() {
   if (now.acting && !before) {
     now.notice = '' // such as that their turn is coming
     telling = ''
+    opened = performance.now()
+    acted = sure = false
     Object.assign(draft, reply())
   }
   const open = !!nudged || asking || now.acting
@@ -162,6 +169,7 @@ async function send() {
   if (ways[doing].waits) tell(ways[doing].waits)
   const answer = await (who ? post('seat', { who, do: 'nudge', text: text.value }) : post('move', { tool: ways[doing].tool || doing, with: ways[doing].args(text?.value.trim() || '') }))
   if (!answer.ok) return refused(answer.says)
+  if (!who) acted = true
   written.delete(sent)
   if (text) text.value = ''
   const { sent: told = '' } = ways[doing], says = typeof told === 'function' ? told(answer.says) : told
@@ -190,8 +198,19 @@ export async function relent(who) {
   changed()
 }
 
+// unsure is why somebody might not mean to be done, which they're asked only once.
+function unsure() {
+  if (sure || ways[now.live.yours]) return ''
+  if (box.querySelector(words)?.value.trim()) return 'You haven’t sent what you’ve written. Press again to leave it.'
+  return acted ? '' : 'You haven’t done anything yet. Press again to let your turn go by.'
+}
+
 async function done() {
-  const sent = purpose()
+  const sent = purpose(), why = unsure()
+  if (why) {
+    sure = true
+    return tell(why)
+  }
   const answer = await post('move', { tool: 'pass' })
   if (!answer.ok) return refused(answer.says)
   written.delete(sent)
@@ -288,7 +307,7 @@ export function take(then) {
   label($('#raise'), 'raise', 'Put up your hand')
   $('#turn').replaceChildren(icon('raise'), 'Your turn')
   $('#turn').addEventListener('click', () => fold(false))
-  box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pressed(b) })
+  box.addEventListener('click', e => { const b = e.target.closest('button'); if (b && performance.now() - opened >= tooSoon) pressed(b) })
   box.addEventListener('input', e => {
     if (e.target.name) draft[e.target.name] = e.target.value
     if (e.target.matches('input')) tell('')
