@@ -90,10 +90,13 @@ func TestSomebodyIsDrawnInOtherClothes(t *testing.T) {
 		if filepath.Base(job.Dir) == art.Neutral && (!strings.Contains(job.Prompt, "a blue gown") || job.From == "") {
 			t.Errorf("drawn from %q:\n%s", job.From, job.Prompt)
 		}
+		if err := usable(job.From); err != nil {
+			t.Errorf("%s was drawn from something of the wrong shape: %v", filepath.Base(job.Dir), err)
+		}
 		return doll(filepath.Join(job.Dir, "picture.png"), 400, 600)
 	}}
 	picture, to := filepath.Join(t.TempDir(), "usual.png"), t.TempDir()
-	if err := doll(picture, 400, 600); err != nil {
+	if err := doll(picture, wide, tall); err != nil {
 		t.Fatal(err)
 	}
 	f := art.Fitting{Face: "party/ossara", Picture: picture, Look: "worn-7", Clothes: "a blue gown", Shows: map[string]string{"hair": "red", "clothes": "a coat"}}

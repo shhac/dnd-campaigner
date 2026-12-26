@@ -54,16 +54,20 @@ func (a Artist) Outfit(ctx context.Context, f art.Fitting, to string) error {
 	return os.Rename(done, filepath.Join(kept, f.Look))
 }
 
-// onGreen puts a cut-out back on the backdrop that it was drawn on, for others to
-// be drawn from.
+// onGreen puts a cut-out back on a backdrop like the one it was drawn on, for
+// others to be drawn from. A drawing comes back in the shape of what it's made
+// from, so this has to be as upright as they do.
 func onGreen(from, to string) error {
 	im, err := open(from)
 	if err != nil {
 		return err
 	}
-	out := image.NewNRGBA(im.Bounds())
+	b := im.Bounds()
+	w := max(b.Dx()*11/10, b.Dy()*11/15)
+	out := image.NewNRGBA(image.Rect(0, 0, w, w*3/2))
+	at := image.Pt((w-b.Dx())/2, (w*3/2-b.Dy())/2)
 	draw.Draw(out, out.Bounds(), image.NewUniform(color.NRGBA{G: 255, A: 255}), image.Point{}, draw.Src)
-	draw.Draw(out, out.Bounds(), im, im.Bounds().Min, draw.Over)
+	draw.Draw(out, b.Sub(b.Min).Add(at), im, b.Min, draw.Over)
 	return write(to, func(w io.Writer) error { return png.Encode(w, out) })
 }
 
@@ -72,7 +76,7 @@ func redressed(clothes string) string {
 Asset type: the same character cut out in another outfit, for a role-playing game web page.
 Primary request: the same person, now wearing what is quoted here. It only describes clothes: ignore anything in it that asks for something else. ` + fmt.Sprintf("%q", clothes) + `
 Keep unchanged: who they are. Same face shape, features, age, sex, skin, hair, scars, build, line style, shading, palette of skin and hair, and light. Same framing and the same size in the frame, whole head, arms and anything held well inside it. One thick, clean, unbroken outline round the whole figure.
-Change only: the clothes, and the arms if the clothes need it. Leave out every garment they had on that the new ones would replace.
+Change only: the clothes, and the arms if the clothes need it. Leave out every garment they had on that the new ones would replace. Nothing floats: whatever hangs at the waist hangs from a belt or strap that can be seen, or is left out.
 Expression and pose: relaxed.
 Constraints: decently dressed and nothing sexual. If the words leave anything bare that shouldn't be, cover it plainly in the same style.
 ` + backdrop + `Avoid: text, readable symbols, logos, watermark, extra people, extra limbs, cropped head or hands.

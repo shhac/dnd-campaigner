@@ -207,7 +207,7 @@ func changed(mood string) string {
 Asset type: one of a set of cut-outs of the same character, swapped in place as their mood changes in a role-playing game web page.
 Primary request: the same person, now ` + mood + `: ` + stances[mood] + `
 Keep unchanged: who they are. Same face shape, features, age, sex, skin, hair, scars, build, clothes, belongings, line style, shading, palette and light. Same framing, the same size in the frame, head at the same height, the same outline.
-Change only: expression, gaze, head tilt, arms and shoulders. Make the feeling readable at a glance from across a room.
+Change only: expression, gaze, head tilt, arms and shoulders. A hand that holds something stays closed round it, whatever the mood, and only an empty one can open. Make the feeling readable at a glance from across a room.
 ` + backdrop + `Avoid: text, symbols, emotion marks, tears drawn as streams, blood, extra people, extra limbs, cropped head or hands.
 ` + ending
 }
