@@ -2,15 +2,23 @@
 
 ## What he doesn't know
 
-Mesfin deliberately sent Dawit to Paavai's recruitment meeting. (Dawit suspects he's being used as a chess piece, but not what for.) The crime lord knows something big is happening with Selvan House and wants a piece of the action. If the heist succeeds, Mesfin plans to leverage the crew's success. If it fails, Dawit takes the fall and Mesfin's debt problem is "resolved." See `gm/npcs/mesfin-the-quiet.md` and `gm/story-arcs/act-1.md`.
+- **Mesfin sent him** to find out what the clerk's after. If it comes off, Mesfin wants a share. If it doesn't, he's got a man to hand over who's already guilty.
+- **Genet saw it.** She lights the lamps in the grain alleys. She told Mesfin what the enforcer had been doing first, and he left that out when he read the paper to Dawit. She's in the Grain Market every morning at six, and she'd tell anybody who asked her kindly.
+- **Yonas Bekele** closed the case as a fall, on purpose.
+- **Where his contract is**: in Warka Hall, under the oldest cat. Paavai can't help him with it, and thinks that she can.
 
-His read on Kavitha — originally "someone who keeps their real face hidden" — is truer than he could guess. See `party/kavitha-nair/sheet.md`.
+## The contract
+
+The exact words, if he takes it out and reads it, or remembers it:
+
+> *He shall come to Warka Hall within two hours of a summons being put into his hand. He shall not go out of the city by the River Gate. While he does both, the holder shall not speak of what was done behind the Grain Market, nor let the paper speak. Three hundred seals shall end this.*
+
+- A summons he hasn't been handed doesn't count. Neither does one that's been read to him.
+- It doesn't mention the tannery.
+- It binds Mesfin too. If he tells somebody while Dawit's keeping to it, **his** hand burns.
+- If Genet's paper's destroyed, nobody can prove anything, and Dawit's still got to turn up. If the contract's burned, they're both free of it, and Mesfin can talk.
+- Walking in at the street door of Warka Hall is coming to Warka Hall. It doesn't say that he has to stay, or do anything.
 
 ## Where this could go
 
-**Future development**: The heist will force Dawit to trust people — something he hasn't done since his mother died. If the crew earns his loyalty, he'll discover that fighting for something (instead of against everything) makes him more dangerous, not less. The question is whether his anger will serve the crew or consume it.
-
-## Triggers
-
-- **Inside the vault**: this is when his contrarian threshold (1-12: disagree/push back) applies. His contract is close, and desperation overrides the team. His sheet only says "when his own freedom is within reach", so make it clear to him when it is.
-- **The debt-mark** is under his coat sleeve, so it isn't in his appearance file. Decide when others see it.
+Somebody asks him about it and he answers. Worku thanks him. He finds out what he's like when it isn't somebody else's fight.

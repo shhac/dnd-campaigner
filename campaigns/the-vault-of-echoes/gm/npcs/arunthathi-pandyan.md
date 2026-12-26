@@ -1,52 +1,24 @@
 # Arunthathi Pandyan
 
-**Role**: Potential ally (at a price)
-**Location**: Pandyan House estate, Marai Quarter
-**Campaign**: The Vault of Echoes
+The House that can be bought. It's a question of by whom.
 
-**Their own page**: `cast/arunthathi-pandyan.md`, which is all that whoever plays them is given
-
-## Quick Reference
-
-| | |
-|---|---|
-| **Race** | Human |
-| **Occupation** | Head of Pandyan House |
-| **Age** | 41 |
-| **Status** | Alive |
-
-## Relationship to Party
-
-**First Impression**: Works out in a moment what they might be useful for, and is charming while she does it.
-
-**Current Disposition**: Unaware
-
-**History with Party**: None
-
-## Combat Stats (if needed)
-
-**Use Stat Block**: Noble (unarmored)
-**AC**: 11 | **HP**: 9
-**Notable Abilities**: None in a fight. The Marai Quarter's elite Echoguard patrols, four to a team, are her protection.
-
-## Plot Relevance
-
-**Connected To**: The Counting Houses, Selvan House's contract buying, the estate tunnels, Yonas Bekele's family
-
-**Potential Uses**:
-- The House most easily turned against Selvan House, with the right leverage or the right offer
-- Her own sales are the crew's best way to see what Selvan House has been doing
-- Knows the access code to one of the estate tunnels, though its wards are keyed to specific people
-- Inspector Yonas Bekele's wife sews under a Pandyan House contract with poor terms, which is in her gift to change
+Their own page, `cast/arunthathi-pandyan.md`, is all that whoever plays them is given. Tell them the rest in a brief, if they find it out.
 
 ## What they don't know
+- The others have sold contracts to Selvan too
+- One of her seamstresses is married to an Echoguard inspector
 
-- The Ādhāra Protocol exists
-- Selvan House has been buying contracts from Kovil and Nallur too, and what that adds up to
-- That one of her seamstresses is married to an Echoguard inspector
+## What they do next
+- Day 3: at the Festival, in bronze, being seen
+- Day 4: tries to sell a theatre
+- Day 5, noon: puts her seal on the clause, if nobody's come up with the money or a better idea
+- Day 9: in her chair on the stage, not looking at anybody
 
-## GM Notes
+## What moves them
+Eight thousand seals, or a week. Being asked for help, as if she had some to give. Somebody saying the clause aloud to her, all of it, when she's asked them not to.
 
-She's the easiest of the four principals to reach and the hardest to rely on. She'll ally with anyone who offers her an advantage, and her need is real, so a better offer from somebody else is a real danger too.
+## If it comes to a fight
+Noble, AC 11, 9 HP. She's got a good arm with a paperweight.
 
-She won't admit the state of her accounts unless she's cornered or offered a way out. Before that it shows only in what she's too quick to agree to.
+## Playing them
+Fun first. She's the best host in the city, and she'll have the party on a scaffold with a glass in their hands before they've said what they came for.

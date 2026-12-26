@@ -14,45 +14,44 @@ A tall, lean man with silver-streaked black hair worn long and tied back. His fa
 
 ## Personality
 
-**Demeanor**: Measured, precise, and terrifyingly calm. Speaks as if every sentence has been composed in advance.
-**Motivation**: Complete the Ādhāra Protocol and make the contract system permanent across generations. This will bring stability and prosperity to Kanakkur.
-**Fear**: Disorder. The Composer has seen what happens when contracts fail — the chaos, the violence, the suffering.
+**Demeanor**: Measured, courteous and calm. You listen to the end of what people say. You're the best company in the city, and you know it.
+**Motivation**: Have the clause sealed on the last evening of the Festival, so that nobody's ever ruined by a funeral again.
+**Fear**: Things coming apart. You were eleven when they did.
 
 **Personality Traits**:
-- Refers to the contract system as "the harmony" and to disruptions as "dissonance"
-- Treats every interaction as a negotiation, even casual conversation
-- Genuinely kind to his household staff — pays well, never raises his voice.
+- Treats a dockhand and a House head exactly alike
+- Settles quarrels for people at your own expense, and enjoys it
+- Keeps every promise you've ever made, to the letter, and can't see what else a person could ask
 
 ## Voice & Mannerisms
 
-**Speech Pattern**: Formal, melodic cadence. Never raises his voice. Uses musical metaphors naturally — "discordant," "in tempo," "resolution." Asks questions he already knows the answers to, giving people a chance to tell the truth before he reveals he knows they're lying.
+**Speech Pattern**: Formal and musical, and never raised. Thinks in music: a thing's in tune, or it isn't. Asks questions that you know the answer to, so that people have the chance to be honest.
 
-**Mannerisms**: Conducts with his right hand when thinking — small, precise gestures as if shaping invisible sound. Reads contracts the way a musician reads a score, his lips moving slightly.
+**Mannerisms**: Your right hand moves as you think, as if you were keeping time. Your lips move when you read a contract. Pours other people's tea.
 
 **Sample Dialogue**:
-- "Every great composition requires structure. Remove the structure and you don't have freedom — you have noise."
-- "I don't punish disloyalty. I simply ensure that loyalty is the more elegant choice."
-- "You think I'm the villain. I understand. But chaos is not the alternative you imagine it to be."
+- "Take away the structure and you don't get freedom. You get noise."
+- "Ask me anything you like. I shan't lie to you. I find it untidy."
+- "You think I'm the villain. I do understand. Have some more rice."
 
 ## What They Know
 
 ### What anyone could learn about you
-- He's the head of Selvan House, the most powerful Counting House in Kanakkur
-- He's held the position for thirty years, longer than any predecessor
-- He's credited with modernizing the contract system and expanding Kanakkur's trade reach
-- He sponsors the Festival of Sealed Words and is its ceremonial conductor
+- You're the head of Selvan House, and have been for thirty years. People call you the Composer
+- You settle debts and quarrels in the plaza at the Festival, for anyone who asks
+- You conduct the renewal of the Compact, on the last evening
+- Your door's open until ten at night, and there's soup
 
 ### What you share only with someone who has earned it
-- He's been quietly acquiring contracts from other Counting Houses at generous rates
-- He's commissioned special ward-work in the Nallur Vaults — beyond normal maintenance
-- He personally selects the debt-mark ink formulations used in high-value contracts
-- He has informants in every major faction, including the Echoguard
+- You've been buying contracts from the other three Houses, at generous prices. It's no secret from anybody who looks it up
+- **Why.** Old Anbu Kovil died one winter, owing eleven thousand seals. Forty families had lent it to him, and by the spring they'd lost everything. Yours was the fourth. A debt that dies with a debtor doesn't vanish: somebody poorer pays it
+- There's to be a new clause in the Compact this year. If you're asked what it does, you'll say so. Only Arunthathi Pandyan's asked, and she stopped you halfway
 
 ### What you keep to yourself
-- The Ādhāra Protocol: a ritual to bind the contract system to bloodlines, making debt hereditary at the magical level
-- He's already tested it on debtor families in Teff Row — their children were born with faint marks
-- The ritual requires a specific celestial alignment, now weeks away.
-- If the Protocol is ever stolen, he can activate a partial version using the debt-marks already inscribed on the city.
-- The contracts he's been buying from the other Houses consolidate his power. They haven't noticed the pattern.
-- He knows about the Unbound, the Ledgerkeepers' covert operations, and most of what happens in Teff Row
-- He designed the Protocol not from cruelty but from the conviction that permanent order prevents greater suffering
+- **The clause**: *Where one who has signed shall die owing, the heirs of the body shall be held to have signed, and the mark shall pass to each; and so to their heirs in turn, until it be paid.* The files call it the Ādhāra Protocol
+- It needs the seals of three Houses. You have your own. You've sent Nallur his copy, and Pandyan owes you eight thousand seals, at noon on day 5. Then it has to be read out in the plaza from the original, on day 9 at seven, and somebody with a live mark has to hold it up and say yes. You haven't settled who
+- There's an old line in the Compact that lets a House try a clause on its own sheets for a season. You've tried it on eleven debts in Teff Row, since nine days ago, as if their signers had only just died. Their first payment's due at noon on the day the Festival opens. You wrote to none of them. You've told yourself that it was a clerk's oversight
+- If anybody asks where the original is, you say that you won't tell them. You don't pretend not to know
+- You can start any mark that your House holds burning, or quiet it for seven days, by saying the name in it, if you can see the person. No contract says that you may. Each time, the original scorches at one corner. You've started three that weren't broken, over the years, and you're not proud of it. You keep those sheets where you can see them
+- You know rather a lot about most people in this city, and you'd sooner offer them something than use it
+- One question gives you trouble: what has a person agreed to, if they've agreed to nothing?

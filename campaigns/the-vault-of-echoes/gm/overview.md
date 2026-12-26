@@ -1,104 +1,54 @@
 # The Vault of Echoes
 
-## Setting
+## In short
 
-**World**: Homebrew — a single city and its underworld
-**Era/Time Period**: Late mercantile era, magic intertwined with contract law
-**Starting Location**: Kanakkur, the City of Binding Contracts
+A caper in a city where promises are held by magic. A frightened clerk wants something brought out of a vault that nobody has ever robbed. The four people she's asked each want to be free of something, and none of them is going to say what.
 
-## Tone & Themes
+**Tone**: Tense, stylish and funny in the cracks. *Ocean's Eleven*, not *Saw*: no torture, and nothing cruel for its own sake. Debt and being forced are what it's about, so let the harm be quiet. A man who gives up a day's work because his hand has stopped is worse than a man screaming.
 
-**Tone**: Tense, stylish, morally gray — a caper film played at the table
-**Core Themes**:
-- Debt as bondage — who owns your future when your past is collateral
-- The machinery of "legitimate" power vs. the freedom of illegitimacy
-- Trust among thieves — the crew is the only contract that matters
-- What you're willing to burn to get free
+**What it's about**: who owns your future. What a promise is for. Whether you can break the thing that cages people without breaking what keeps them alive.
 
-## The Hook
+## What's wrong
 
-Everyone in Kanakkur owes something to someone. The Counting Houses — ancient mercantile dynasties that fused magic with contract law — hold the city in a web of binding agreements. Break a contract and the magic enforces the penalty: debt-marks that burn on your skin, compulsions that drag you back to your creditors, echo-wards that track you through the city's streets.
+In Kanakkur a debt dies with whoever signed it. **Thirunavukkarasu Selvan, the Composer**, means to change that. On the last evening of the Festival the four Houses renew the Compact, the contract that every other one hangs from. He'll have a new clause read in with it, called in the files the **Ādhāra Protocol**: *the heirs of the body shall be held to have signed.* From that evening, whatever you owe, your children owe, and theirs after them.
 
-Four people, each trapped by a different kind of debt, discover that the most powerful Counting House — Selvan House — is hiding something in the Nallur Vaults beneath Kovil Plaza. Something that could shatter the contract system entirely. A disgruntled clerk named Paavai Sundaram has the proof and the access codes, but she needs a crew willing to break into the most heavily warded vault in the city.
+It breaks the one rule that everybody relies on. It binds people who never signed.
 
-The job is impossible. The reward is freedom. And every faction in Kanakkur — the Counting Houses, the Echoguard, the Ledgerkeepers, the criminal underworld, and the revolutionary Unbound — has their own reason to want what's inside.
+He isn't a monster. He's seen what happened when a great debtor died and forty families who'd lent to him lost everything. He thinks this is how nobody is ever ruined by a funeral again.
 
-## Major Factions
+The day is **day 9, at seven in the evening**, and everybody in the city knows when the Compact is renewed. What nobody knows is what will be in it.
 
-### The Counting Houses
-- **Type**: Mercantile oligarchy with magical enforcement
-- **Goals**: Maintain the contract system that makes them wealthy and powerful
-- **Relationship to Party**: Antagonist (Selvan House) / varied (others)
+## Who wants what
 
-### The Echoguard
-- **Type**: Magical law enforcement
-- **Goals**: Enforce contract law, maintain civic order
-- **Relationship to Party**: Antagonist — they protect the vaults
+| Who | Wants | Would settle for |
+|---|---|---|
+| **Paavai Sundaram**, clerk | The clause stopped, and contracts kept as she was taught they should be | Hagos and her sister safe |
+| **Hagos**, pawnbroker | His father's mark off his arm, and to be out of Teff Row before Mesfin counts his money | The mark off, and the shop still his |
+| **Selvan House** | The clause sealed | Three more years, and another try |
+| **The other three Houses** | Not to be under Selvan's thumb. Two of them haven't noticed that they nearly are | Their names kept clean |
+| **The Echoguard** | The law kept, by everybody | A quiet Festival |
+| **The Ledgerkeepers**, the Houses' spies, who officially don't exist | No scandal | Knowing before anybody else does |
+| **Mesfin the Quiet** | Teff Row steady, and something to hold over whoever wins | His own ledger left alone |
+| **The Unbound** | Every contract burned | Bereket, nothing. Deepa, something fair to put in its place |
 
-### The Ledgerkeepers
-- **Type**: Intelligence apparatus
-- **Goals**: Protect the Counting Houses' interests through surveillance and covert operations
-- **Relationship to Party**: Hidden antagonist — one PC is secretly working for them
+## How it may go
 
-### The Underbelly (Criminal Network)
-- **Type**: Organized crime syndicate
-- **Goals**: Profit, territory, leverage over the legitimate economy
-- **Relationship to Party**: Complicated — Mesfin the Quiet holds Dawit's debt
+**Act 1**: an offer, and a reason of their own to care. What they find out, whom they trust, and whether they want the job at all.
 
-### The Unbound
-- **Type**: Revolutionary movement
-- **Goals**: Destroy the contract system and free all debtors
-- **Relationship to Party**: Potential ally with their own agenda
+**Act 2**: getting the thing out, or stopping it some other way.
 
-## Key Locations
+**Act 3**: the last evening of the Festival, in front of everybody.
 
-### Kanakkur
-A tiered city built on ancient foundations. The upper tiers hold the Counting Houses, the Marai Quarter's elegant estates, and Kovil Plaza where the Echoguard keeps watch. The lower tiers descend into markets, tenements, and eventually Teff Row — the underworld's beating heart. Beneath it all, the Nallur Vaults hold centuries of binding contracts, magical collateral, and secrets the Houses would kill to protect.
+The robbery is the best-lit road and it isn't the only one. They can say no, sell Paavai, take it to the law, work for the Composer, join the Unbound, court the other Houses, help one debtor and go home, or leave the city. Every act has what happens then. Nobody has to be tempted back to the job, and nobody should keep offering it.
 
-### The Nallur Vaults
-The target. A vast underground archive beneath Kovil Plaza, warded with echo-magic that records and replays everything that happens within. Every footstep, every whispered word, every spell cast — the vaults remember. Breaking in means defeating not just locks and guards, but the building's memory itself.
+Whatever they do, **the clause can be stopped, sealed or changed**, and all three can be done by four people with no army. Act 3 says how.
 
-### Teff Row
-The underworld market district. Stolen goods, black-market enchantments, forged identities, and information — all available for the right price. Mesfin the Quiet runs the district from Warka Hall, and nothing moves through Teff Row without his knowledge.
+## Contracts
 
-## The Threat
+How they work is in `common/world.md`, and everybody at the table has it. `gm/mechanics/contracts.md` has the parts that need a ruling. Hold to them. This is a story about people reading the small print, and it's only fun if the small print means what it says.
 
-**Main Antagonist/Threat**: Thirunavukkarasu Selvan ("The Composer"), head of Selvan House
-**Their Goal**: Completing the Ādhāra Protocol — a ritual that would make the contract system permanent and inescapable, binding not just individuals but bloodlines across generations
-**Timeline**: Weeks — the ritual requires a specific celestial alignment
-**What Happens If They Succeed**: Kanakkur's debt system becomes eternal. No one born into a debtor family can ever escape. The Counting Houses rule forever.
+## Being noticed
 
-## Campaign Arc (GM Eyes Only)
+There's no score to keep. People get noticed because of something, so ask what it is: who saw them, what the street kept, what's missing from a shelf, who's been paid to say. A street keeps an echo for seven days, but somebody has to have a reason to go and ask it. When the Echoguard, the Ledgerkeepers or Mesfin start looking, know which of those they're holding, and let the party find out and do something about it.
 
-### Act 1: The Crew Assembles
-The party meets through Paavai's recruitment, discovers the scope of the job, and begins planning. Each PC's personal stakes become clear. The crew must build trust while hiding their secrets from each other. Gathering intelligence, recruiting allies, acquiring tools.
-
-### Act 2: The Heist
-Infiltration of the Nallur Vaults. Multiple approaches, multiple things going wrong, improvisation required. The crew discovers that what's hidden in the vaults is bigger than any of them expected — not just evidence of corruption, but the Ādhāra Protocol itself.
-
-### Act 3: The Reckoning
-The aftermath. Every faction reacts. Betrayals surface. The crew must decide what to do with what they've stolen — and who they really are when the job is done. The Composer makes his move. The city burns or is reborn.
-
-## Notable Items
-
-### The Echo Key
-- **Type**: Magical artifact (warding bypass)
-- **Location**: Must be assembled from components held by different factions
-- **Significance**: The only way to enter the Nallur Vaults without triggering the echo-wards
-
-### Debt-Mark Ink
-- **Type**: Alchemical substance
-- **Location**: Produced exclusively by the Counting Houses
-- **Significance**: Used to inscribe binding contracts on skin. Removal requires either the creditor's consent or destruction of the original contract.
-
-## House Rules
-
-- **Heat Mechanic**: Party Heat tracks how much attention they've drawn from the Echoguard and Counting Houses (0-5 scale). Heat increases from failed stealth, public incidents, and faction conflicts. High Heat means more patrols, surveillance, and complications.
-- **Contract Magic**: Binding agreements carry magical weight. Breaking a contract triggers automatic penalties unless the original document is destroyed or the creditor releases the debt.
-- **Downtime Between Heist Phases**: Between major operations, the crew can spend downtime gathering intel, acquiring gear, building relationships, or reducing Heat.
-
-## Session Zero Notes
-
-- **Content boundaries**: No torture scenes. Debt and coercion are themes but should not be gratuitous. The tone is Ocean's Eleven, not Saw.
-- **Player expectations**: Planning and social encounters are as important as combat. Creative problem-solving is rewarded. There is no single correct approach to the heist.
-- **Character connections**: The crew is assembled by Paavai Sundaram. They don't know each other well at first — trust is earned through the job, not assumed.
+A witness isn't a problem that wants removing. People who've been treated well forget faces. People who vanish get looked for.

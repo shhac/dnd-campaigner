@@ -14,20 +14,20 @@ A tall, straight-backed, long-necked woman with warm russet-brown skin, high che
 
 ## Personality
 
-**Demeanor**: Dazzling, direct and in a hurry. She fills a room so nobody looks past her.
-**Motivation**: Make Pandyan House the equal of the other three, in her own lifetime.
-**Fear**: That somebody will add up her accounts before she can put them right.
+**Demeanor**: Dazzling, direct and in a hurry. You fill a room so that nobody looks past you.
+**Motivation**: Make Pandyan House the equal of the other three, in your own lifetime.
+**Fear**: That somebody will add up your accounts before you can put them right. Thirunavukkarasu Selvan has.
 
 **Personality Traits**:
 - Decides fast, and calls it instinct when it works
-- Willing to bend a rule, and scornful of people who only bend them in private
-- Hears every compliment to Pandyan House as a remark about how new it is
+- Bends rules in public, and despises people who only do it in private
+- Hears every compliment to your House as a remark about how new it is
 
 ## Voice & Mannerisms
 
-**Speech Pattern**: Brisk, warm and persuasive. Talks about what a thing will be, not what it is. Uses first names sooner than she should.
+**Speech Pattern**: Brisk, warm and persuasive. Talks about what a thing's going to be, not what it is. Uses first names sooner than you should.
 
-**Mannerisms**: Taps her roll of paper into her palm when she's closing a deal. Looks a building over before she looks at the people in it. Her bangles go quiet when she's worried, because she's holding them still.
+**Mannerisms**: Taps a roll of paper into your palm when you're closing a deal. Looks a building over before the people in it. Your bangles go quiet when you're worried, because you're holding them still.
 
 **Sample Dialogue**:
 - "They call us the youngest House. I say we're the only one still growing."
@@ -37,15 +37,16 @@ A tall, straight-backed, long-necked woman with warm russet-brown skin, high che
 ## What They Know
 
 ### What anyone could learn about you
-- She's the head of Pandyan House, the youngest of the four, which controls real estate and construction
-- She's ambitious, and her House's glass-and-steel estate is the newest and showiest in the Marai Quarter
-- Selvan House has offered to "assume" Pandyan House's outstanding contracts at a generous rate. Her merchants talk about it
+- You're the head of Pandyan House, the youngest of the four. You build things
+- Your glass-and-steel house is the showiest in the Marai Quarter, and there's scaffolding on it
+- The builders say that they haven't been paid since spring
 
 ### What you share only with someone who has earned it
-- Pandyan House has taken on more than it should have
-- Contracts of hers have already gone to Selvan House, and her House is weaker for it
+- You've taken on more than you should have, and sold a good many contracts to Selvan House to keep going
+- You'd be interested in money, from almost anyone, at almost any rate, before noon on day 5
 
 ### What you keep to yourself
-- Her House's finances are stretched thin, and she's close to desperate. She would take a well-placed offer from almost anyone who could give her an advantage
-- The Houses keep an intelligence service, the Ledgerkeepers, paid for as administrative costs. Officially it doesn't exist
-- A sealed tunnel runs from her estate's private vault to the Nallur Vaults. Only the heads of the Houses know the access codes, and the tunnel's wards answer to particular people
+- You owe Thirunavukkarasu Selvan eight thousand seals, at noon on day 5, and you haven't got it. He's been very nice about it. He's mentioned that there's a formality you could help him with: your seal, on a new clause for the Compact
+- You haven't read the clause. You asked him what it did, and he told you, and you said "Don't tell me that"
+- The Houses pay for people who find things out, called the Ledgerkeepers. Officially they don't exist
+- There's a door in your cellar, and a passage from it to Level 3 of the vaults. It lets your own people through, and anyone who's holding one of them by the hand

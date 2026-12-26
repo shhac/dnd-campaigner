@@ -23,8 +23,8 @@
 
 | | |
 |---|---|
-| **Armor Class** | 16 (chain shirt + shield) |
-| **Hit Points** | 28/28 |
+| **Armor Class** | 17 (chain shirt + shield) |
+| **Hit Points** | 34/34 |
 | **Hit Dice** | 3d10 |
 | **Speed** | 30 ft |
 | **Initiative** | +2 |
@@ -39,7 +39,7 @@
 ### Attacks
 | Weapon | Attack Bonus | Damage | Notes |
 |--------|-------------|--------|-------|
-| Longsword | +5 | 1d8+5 slashing | Versatile (1d10 two-handed); Dueling +2 included |
+| Longsword | +5 | 1d8+5 slashing | Versatile (two-handed, 1d10+3, without Dueling); Dueling +2 included |
 | Handaxe (thrown) | +5 | 1d6+3 slashing | Range 20/60 |
 | Unarmed Strike | +5 | 4 bludgeoning | Street fighter |
 
@@ -97,9 +97,10 @@
 - Burglar's pack (backpack, ball bearings, string, bell, candles, crowbar, hammer, pitons, lantern, oil flasks, rations, tinderbox, waterskin)
 - Dark common clothes with hood
 - Rope (50 ft, hemp)
+- His copy of Mesfin's contract, folded small
 
 ### Currency
-15 gp, 8 sp (most of his earnings go to Mesfin)
+4 seals, 6 chips. Most of what he earns goes to Mesfin
 
 ## Personality
 
@@ -109,19 +110,21 @@
 
 **Ideal**: Survival — "Nobody's coming to save you. You save yourself or you don't get saved."
 
-**Bond**: Dawit killed a man — a Counting House enforcer who was beating a debtor to death in an alley. It was the right thing to do. It was also witnessed. Mesfin the Quiet holds the evidence and uses it to keep Dawit on a leash. Freedom means getting out from under Mesfin's thumb.
+**Bond**: Dawit killed a man — a Counting House enforcer who was beating a debtor to death in an alley. It was the right thing to do. It was also witnessed. Mesfin the Quiet has it in writing, and a contract on Dawit's arm. Freedom means getting out from under Mesfin's thumb.
 
 **Flaw**: Dawit's anger is a blunt instrument. When pushed, he escalates — from words to fists to worse. He doesn't start fights, but he ends them badly. This has cost him every good thing he's ever had.
 
 ## Backstory
 
-Dawit Tessem grew up in Kanakkur's lower tiers, the son of a dockworker who died under a contract that guaranteed "hazard compensation" but defined hazards so narrowly that a collapsing crane didn't qualify. His mother's debt-mark — inherited from the funeral costs — burned on her arm until the day she died. Dawit watched the system grind her down and learned the lesson early: contracts are weapons, and the Counting Houses always hold the blade.
+Dawit Tessem grew up in Kanakkur's lower tiers, the son of a dockworker who died under a contract that guaranteed "hazard compensation" but defined hazards so narrowly that a collapsing crane didn't qualify. His mother signed for the funeral, and had the mark on her arm until the day she died. Dawit watched the system grind her down and learned the lesson early: contracts are weapons, and the Counting Houses always hold the blade.
 
 He found work as muscle — guarding shipments in Teff Row, collecting debts for mid-level operators, standing in doorways and looking dangerous. He was good at it. Not because he enjoyed violence, but because he understood it. Violence is a language, and Dawit is fluent.
 
 The killing changed everything. A Selvan House enforcer was beating a debtor named Worku in an alley behind the grain market. Not roughing up — killing. Dawit intervened. One punch too many, one angle too sharp, and the enforcer didn't get up. Dawit didn't mean to kill him. But the man was dead, and someone was watching.
 
-Mesfin the Quiet acquired the evidence within a day. Now Dawit works for Mesfin — not as an employee but as property. The debt-mark on his left forearm isn't for money. It's for silence. When Paavai Sundaram's offer reached him through Mesfin's network, Dawit figured Mesfin was using him as a chess piece. He doesn't know what for. But a chess piece that reaches the other side of the board gets to become something else.
+Mesfin the Quiet had it in writing within a day, and a contract ready for him to sign. When a summons is put in his hand, he goes to Warka Hall inside two hours. He doesn't leave by the River Gate. While he keeps to that, Mesfin says nothing about the killing, and neither does the paper. Three hundred seals ends it. Dawit read it twice and signed it. He gets a summons most weeks.
+
+A note came for him about some work. It came through the Hall, and nothing comes through the Hall by accident. He reckons Mesfin's using him as a chess piece, and doesn't know what for. But a chess piece that gets to the other side of the board turns into something else.
 
 ## Secrets
 
@@ -134,11 +137,11 @@ Mesfin the Quiet acquired the evidence within a day. Now Dawit works for Mesfin 
 - **Would tell**: Seeing someone else about to be beaten to death, or Mesfin using it against the crew
 
 ### Mesfin's mark
-- **What**: The mark on his arm isn't for money. It's Mesfin's, it burns when he thinks of running, and it tells Mesfin when he's getting ideas. This job reached him through Mesfin too, and he reckons he's being used
-- **Learnt**: Mesfin put it on him for his silence
+- **What**: The mark on his arm isn't a House's. It's Mesfin's. He has to go when he's sent for, and he can't leave by the River Gate, and Mesfin keeps quiet about something for it. This job reached him through Mesfin too, and he reckons he's being used
+- **Learnt**: He signed it
 - **Why**: They'd drop him from the job, and the job's his way out
 - **Knows**: Mesfin the Quiet
-- **Would tell**: It burning at a time that puts the crew in danger
+- **Would tell**: A summons coming at a time that puts the others in danger
 
 ### How it sits with him
 - **What**: The killing haunts him. More than he's ever let on
@@ -163,7 +166,7 @@ Mesfin the Quiet acquired the evidence within a day. Now Dawit works for Mesfin 
 **Initial Impressions**:
 - **Arul**: Talks too smooth. People who talk like that are selling something. Dawit doesn't trust salesmen. But Arul moves like someone who's been in rooms where things go wrong — there's competence under the polish. Worth watching.
 - **Sparks**: Small, loud, and knows things about wards that Dawit doesn't understand. Useful. The nervous energy is irritating, but Dawit's worked with worse. At least Sparks is honest about being scared.
-- **Kavitha**: Too quiet. Watches everything, says nothing useful. Dawit recognizes the type — someone who gives nothing away. He doesn't like it, but he respects the discipline.
+- **Kavitha**: Too quiet. Watches everything, gives nothing away. Doesn't like it. Respects it.
 
 ## Speaks Up When
 
@@ -209,4 +212,4 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 
 ## Notes
 
-**The Debt-Mark**: Dawit's mark is on his left forearm — a thin line of copper-colored script in Mesfin's personal cipher. It burns when Dawit considers fleeing the city or acting directly against Mesfin's interests. It does NOT compel obedience — it's a tracker and a warning system, not mind control. Mesfin uses it to know when Dawit is getting ideas.
+**The mark**: a thin line of copper script on his left forearm, under his sleeve. It can't tell what he's thinking, and it can't make him do anything. If he doesn't turn up, or goes out by the River Gate, it burns, then it pulls, then his hand goes dead, and Mesfin feels it. The contract says nothing about what he does in between, or about any other way out of the city. He's noticed that.

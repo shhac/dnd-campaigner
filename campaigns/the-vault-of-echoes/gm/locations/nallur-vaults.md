@@ -1,91 +1,60 @@
 # The Nallur Vaults
 
-**Type**: Underground Vault Complex
-**Region**: Beneath Kovil Plaza, Kanakkur
-**Campaign**: The Vault of Echoes
+Seven levels under Kovil Plaza, holding every original that's been registered in three hundred years. It can be robbed. Nobody has tried properly.
 
-## Overview
+**What it's like**: pale stone, cool and dry, no dust. The light comes up where you walk and goes down behind you. It smells of copper and old paper. Every so often there are footsteps that aren't yours, or a few words in a voice from before you were born. It doesn't feel like being watched. It feels like being remembered.
 
-The Nallur Vaults are Kanakkur's heart and its deepest secret — a vast underground archive containing every binding contract signed in the city's three-hundred-year history, along with magical collateral, confiscated artifacts, and records the Counting Houses would rather forget. Protected by layered ward systems, Echoguard garrison, and the echo-memory — a semi-sentient magical construct that records and replays everything that happens within. The heist target.
+## Ways in
 
-## Atmosphere
+| Way | Comes out at | How it's found | What's wrong with it |
+|---|---|---|---|
+| **The plaza stair** | Level 1, the Registry | It's the front door | Four guards, a book to sign, and a clerk who looks up |
+| **The House tunnels**, one from each estate | Level 3, behind a door that looks like a shelf | A House head tells them, or they see an elder come out of a wall | The door knows its House's own family and elders, and nobody else, clerks included. It lets in a chain of people holding hands with one of them. A borrowed face doesn't fool it, and it's remembered like everything else |
+| **The paper lift** | Every level from 1 to 6 | It's on Paavai's plan as "lift, docs." It's how the shelves are filled | It's two feet square and it creaks. A goblin fits. A person fits if they're brave, thin and folded |
+| **The drowned stair**, from the Warrens under Teff Row | The bottom of Level 7 | The goblins of the Tinker's Warrens know, and they've kept it to themselves for generations. Fikru's aunt might say | Cold water to the chest for sixty paces, in the dark. What's at the top is in act 2 |
 
-**Sights**: Corridors of pale stone lit by ward-light that responds to movement — it brightens where people walk and dims where they don't, creating a constant sense of being followed by illumination. The walls are lined with contract shelves extending into darkness. Everything is immaculate. Dust doesn't settle here — the wards prevent it.
+## Down through it
 
-**Sounds**: The echo-hum is loudest here — a deep, resonant vibration felt in the chest more than heard. Footsteps replay faintly from other corridors. Occasionally, a whispered conversation from decades ago surfaces and fades, like a radio briefly catching a distant signal.
+**Level 1, the Registry.** A round room, a long desk, a brass gate. By day there are three clerks and the queue. By night there's one clerk, Ponni, and her knitting. Everybody who goes in signs, and gets a brass tally to give back. *The gate opens to this week's words, and a tally.* The chimes for every shelf below hang on the wall behind the desk: when an original's lifted, its shelf's chime sounds here. **Fikru's letter is in a box under the desk, marked "Complaints, closed".**
 
-**Smells**: Old parchment, copper ink, and ozone. The air is temperature-controlled by the wards — always cool, always dry, always slightly charged. Deeper levels have a mineral smell, like underground rivers.
+**Level 2, the Contract Hall.** Forty rows of shelves, floor to ceiling, by House, then by year. Ladders on rails. This is where ordinary people's lives are kept: leases, loans, marriages. Hagos's father's lease, Kidane's mother's loan, and Worku's are all here. *Opens to this week's words.* Clerks until five. After that, two guards, every quarter of an hour, down the middle and back up the side.
 
-**Feeling**: Being remembered. The echo-memory is not surveillance — it's memory. The vaults don't watch you; they remember you. The distinction is felt viscerally by anyone with magical sensitivity.
+**Level 3, the House rooms.** Four locked rooms, one for each House, and a fifth with no name on it, which is a wall of small drawers with numbers on. They're the city's orphans. *Somebody on the inside opens the door for you, if they know your face.* The stair goes on down behind a second door, which has no words, only a lock (thieves' tools DC 15) and an alarm that's a real bell on a real wire.
 
-## Key Features
+**Level 4, the Collateral Chamber.** Things people left against what they owed, in cages, labelled, for a hundred and fifty years. A ship's figurehead. A cello. Eleven wedding crowns. A box that's humming. *The locks are ordinary and good (DC 15).* There's a round drain in the floor, two feet across, with a grating: it drops into the drowned stair, and it's a long way down in the dark. (Act 2 opens as soon as they're on this level.) What people want from here is small and worth a lot: a tray of uncut river-garnets, about four hundred seals; a pair of gold scales, two hundred; and a very ugly brooch that Ilavarasi Kannan would give her teeth for. **In the back wall, behind the figurehead, is a door with small hooked signs round it.** It's Fikru's. It takes a part of the Key, and it goes down to Level 6 without passing Level 5.
 
-### The Entrance
-A single fortified doorway in Kovil Plaza, flanked by Echoguard and sealed with a combination of physical locks and ward-seals. The entrance registers everyone who passes through — name, time, authorization level. There is no legitimate way in without Echoguard clearance.
+**Level 5, the Sealed Archive.** One corridor and one case, lit. *The door knows five living hands*: the Composer's, his two elders' (Alli and Marudhan), Captain Anbarasi's, and Muthu's, who's Paavai's supervisor. It goes by the bones and the warmth, so a borrowed face won't do it, and neither will a glove. One of the five will, whether or not they came willingly. So will a ward-damper, for a minute. In the case is a sheet with the clause on it, over the Composer's name. (Act 2 has the rest.)
 
-### The Upper Vaults (Levels 1-3)
-Active contract storage. Clerks (including Paavai) access these levels daily. Well-lit, organized, staffed during business hours. Standard ward protection — echo-recording, unauthorized access alerts, anti-theft enchantments on documents.
+**Level 6, the comparing room.** Long tables, good lamps, and the oldest books, including the first wardsmiths' notes. Nobody comes here from one month to the next. The lift ends here. (Act 2 has what's on the tables.)
 
-### The Deep Vaults (Levels 4-6)
-Historical archives and high-security storage. Access restricted to Counting House principals and their designated agents. Heavier wards, fewer people, longer corridors. The echo-memory is stronger here — replays are more vivid and more frequent.
+**Level 7, the foundation.** Older than the city, and round, and warm. What's in it is in act 2.
 
-### The Foundation Level (Level 7)
-Pre-dates the contract system. Ancient stone, ley-line convergences, the infrastructure that makes Kanakkur's magic possible. This is where the Ādhāra Protocol is stored. Access restricted to the Composer and his immediate circle. The echo-memory here is not just strong — it's interactive. It responds to intruders.
+## What gets somebody past
 
-## Notable NPCs Here
+A Changeling, or a good illusion, has the shape and the voice. They don't have the clothes, unless they've brought some, and any mark on their arm is still their own. It's enough for Ponni, and for the guards, and for whoever opens Level 3. It isn't enough for a door that goes by bones.
 
-| NPC | Role | Notes |
-|-----|------|-------|
-| Echoguard vault garrison | Security | 12-16 guards in rotating shifts |
-| Vault clerks | Administrative | 8-10 during business hours, none at night |
-| Paavai Sundaram | Clerk (Upper Vaults) | The crew's inside contact |
+## Who's down there
 
-## Points of Interest
+| When | Who |
+|---|---|
+| Day, 8 to 5 | Eight or ten clerks on 1 and 2, now and then an elder on 3. Two guards on 1 to 3, two on 4 to 6. Four on the stair |
+| Night | Ponni. The same guards |
+| Once the Festival opens | Eight on the stair (sixteen for five minutes, when the watch changes), and one pair for the whole of the inside |
 
-- **The Registry Room** (Level 1): Where all vault access is logged. Bypassing or falsifying the registry is the first challenge of the heist.
-- **The Contract Hall** (Level 2): Main storage for active contracts. Thousands of shelves, organized by House and date. Paavai's workspace.
-- **The Collateral Chamber** (Level 4): Where magical items held as contract collateral are stored. Some are valuable; some are dangerous.
-- **The Sealed Archive** (Level 5): "Composer's Eyes Only" section. Contains the Ādhāra Protocol documentation — or so Paavai believes.
-- **The Ley-Line Nexus** (Level 7): The convergence point that powers the city's ward network. The true Protocol is here, integrated into the ley-line infrastructure.
+The guards are ordinary people on a dull shift: Guard stat block, AC 16, 11 HP, a staff, a whistle and a boiled egg. Their captain, Anbarasi, is counting the days to her leave. She'd sooner turn somebody round and march them out than write it up.
 
-## Encounters
+## When something goes wrong
 
-### Likely Encounters
-- **Echoguard patrols**: 2-guard teams on 15-minute rotations (Upper Vaults) to 30-minute rotations (Deep Vaults). Foundation Level has no regular patrol — it's considered inaccessible.
-- **Echo-memory replays**: Phantom images and sounds from past events. Usually harmless; disorienting.
-- **Ward triggers**: Unauthorized access activates escalating responses: alert chimes, door seals, and eventually paralysis wards.
+It goes up in steps. They should always have time to do something about the one they're on.
 
-### Possible Encounters
-- **The echo-memory's defense response**: If intruders are detected on Level 5+, the echo-memory manifests phantom guards — echoes of previous defenders that can physically interact with intruders. They're not real, but the damage is.
-- **Sparks' past**: The echo-memory contains recordings of Sparks installing the wards. These will replay if triggered, potentially exposing his connection.
-- **Other intruders**: If the Unbound are running their own operation simultaneously, the crew may encounter Bereket's people in the vaults.
+1. **A chime in the Registry.** Ponni looks up. She sends the guards to that shelf. Three or four minutes.
+2. **The bell.** The stair's shut at the top. The guards walk to where it was rung, in pairs, with lights. Ten minutes until anybody from headquarters is on the stair.
+3. **The doors.** All of them lock, and everyone inside is asked to sit down by a very loud voice. After that there's the lift, the drain on Level 4, the drowned stair, or talking.
 
-## Secrets & Hidden Things
+## What it remembers
 
-- **Sparks' backdoor**: A maintenance access point on Level 4 that bypasses the echo-memory for a 30-second window. Sparks built it; he doesn't know it still exists.
-- **The decoy documents**: The Composer has placed false Protocol documents on Level 5 as a trap. Anyone who steals them thinks they've succeeded while the real Protocol remains on Level 7.
-- **The pre-foundation tunnels**: Ancient passages beneath Level 7 that connect to the city's sewer system. Unwarded but physically dangerous — collapsed sections, underground water, and creatures that have adapted to the magical environment.
-- **The Ley-Line Nexus's vulnerability**: The nexus is both the Protocol's power source and its weakness. Disrupting the nexus would destroy the Protocol — and collapse the city's ward infrastructure entirely.
-- **The echo-memory's awareness**: On the Foundation Level, the echo-memory behaves less like a recording and more like an entity. It asks questions. It offers deals. It remembers everything that was ever promised in its presence.
+Everyone who goes in: what they looked like, said and did, for as long as it's there. It keeps it on the level where it happened. To ask it something, an echo-reader has to go down to that level and know roughly when. So nobody's caught by it on the night. They're caught by it when somebody thinks of asking, and Velan would think of it by the next afternoon.
 
-## History
+There was always some of this in the stones, in scraps. Fikru built the layer that made it keep everything, and finished it two years ago. It keeps voices and faces. It keeps a borrowed face as that face.
 
-The Nallur Vaults began as a simple contract archive — a secure room where signed agreements were stored. As the contract system grew, so did the vaults, extending deeper into the hill beneath Kovil Plaza. Nallur House designed and maintained the ward systems, with each generation of wardsmith adding new layers.
-
-The Foundation Level was discovered (not built) during a deep expansion sixty years ago. The pre-existing infrastructure — ley-line convergences, ancient stonework, residual enchantments — was adapted into the vault's deepest security layer. Sparks' echo-memory system was the most recent addition, installed fifteen years ago as the capstone of the entire ward structure.
-
-## GM Notes
-
-The Nallur Vaults are the campaign's centerpiece location. Every aspect of the heist revolves around understanding and defeating this environment. Present it in layers:
-
-**Act 1**: The crew learns about the vaults from Paavai's descriptions, Sparks' memories, and reconnaissance. The vaults should feel impossibly well-defended.
-
-**Act 2**: The crew enters and discovers that the reality is both better and worse than they imagined. The echo-memory is stranger and more dangerous than anyone expected. The decoy documents are a genuine threat to the plan.
-
-**Act 3**: The Foundation Level reveals the vaults as something more than a building — the echo-memory as a quasi-entity, the ley-line nexus as the city's magical heart, the Ādhāra Protocol as a cancer growing in the infrastructure.
-
-The vault's defense layers (from easiest to hardest):
-1. Physical security (guards, doors, locks) — Dawit and Kavitha's domain
-2. Ward systems (echo-recording, access control, alerts) — Sparks' domain
-3. Social access (credentials, authorization, bluffing) — Arul's domain
-4. The echo-memory (phantom defenders, replay traps, the Foundation Level entity) — everyone's problem
+**Whistle** can go ahead. He's too light for the chimes, and the guards take him for a spider. He can't talk, and Fikru can't see through him, so what he has is taps: one for yes, two for no, and running for trouble. The vault remembers him too.

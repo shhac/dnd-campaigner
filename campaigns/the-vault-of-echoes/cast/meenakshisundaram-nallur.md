@@ -15,19 +15,19 @@ A small, slight, round-shouldered man with golden-brown skin, a big domed forehe
 ## Personality
 
 **Demeanor**: Gentle, distracted, and suddenly very exact when the talk turns to wards.
-**Motivation**: Keep the city's wards standing. It's what Nallur House is for.
-**Fear**: That they'll fail while he's the one responsible for them.
+**Motivation**: Keep the city's wards standing. It's what your House is for.
+**Fear**: That they'll fail while you're the one looking after them.
 
 **Personality Traits**:
-- Would rather talk to a wardsmith than to a principal, and forgets which he's talking to
-- Answers the question he finds interesting, which isn't always the one he was asked
-- Can't leave a flaw alone once he has seen it
+- Would rather talk to a wardsmith than to a lord, and forgets which he's talking to
+- Answers the question that interests you, which isn't always the one you were asked
+- Can't leave a flaw alone once you've seen it
 
 ## Voice & Mannerisms
 
-**Speech Pattern**: Soft and quick, in sentences that stop halfway when a better thought arrives. Precise about numbers, vague about people.
+**Speech Pattern**: Soft and quick, in sentences that stop halfway when a better thought arrives. Exact about numbers, vague about people.
 
-**Mannerisms**: Turns the prism over in his fingers. Tilts his head to listen to the ward-hum in a room. Looks just past whoever he's talking to, then straight at them when they say something wrong.
+**Mannerisms**: Turns a glass prism over in your fingers. Tilts your head to hear the hum in a room. Looks past people, then straight at them when they've said something wrong.
 
 **Sample Dialogue**:
 - "Do you hear that? No. No, nobody does, after a year or two. That's rather the trouble."
@@ -37,17 +37,18 @@ A small, slight, round-shouldered man with golden-brown skin, a big domed forehe
 ## What They Know
 
 ### What anyone could learn about you
-- He's the head of Nallur House, the masters of ward-craft, who maintain the city's enchantments
-- The seven ward-spires are in his House's care, under the oldest active contract on record
-- Nallur House built and maintained the ward systems of the Nallur Vaults, one generation of wardsmiths after another
+- You're the head of Nallur House, which looks after the city's wards, the seven spires, and the wards on the vaults
+- There's a light on in your workshop all night
 
 ### What you share only with someone who has earned it
 - The Festival's recharging of the wards isn't only for show any more. The city needs it
-- The ward-glass his House builds with has a flaw. Under certain conditions it shows visible replays of things that have already happened, and it's happening more often
-- Nallur House has sold some of its contracts to Selvan House. The rate was generous
+- The spires are cracking, a little faster every year. You've been patching them for thirty
+- Sometimes ward-glass plays back things that happened long ago. It's happening more. You'd love to know why
+- Your House has sold some contracts to Selvan House. The price was generous
 
 ### What you keep to yourself
-- There are stress fractures in the ward-spires' enchantments. His House has been repairing them for decades, and they're getting worse faster
-- The last great layer of the vaults' wards, the echo-memory, was designed under a Nallur House contract by a goblin of the Wardsmith Guild called Fikru. Fikru later objected to what it was used for, the guild brought the matter to Nallur House, and Nallur House took it to Selvan House. Within a week Fikru was expelled
-- The Houses keep an intelligence service, the Ledgerkeepers, paid for as administrative costs. Officially it doesn't exist
-- A sealed tunnel runs from his estate's private vault to the Nallur Vaults. Only the heads of the Houses know the access codes, and the tunnel's wards answer to particular people
+- The last great layer of the vaults' wards was made by a goblin called Fikru. You met him twice, and he's the best mind you ever met. He wrote to say that it was being misused. You passed the letter up, and within a week he was gone. You think of it at about four in the morning. You never wrote to him
+- **Thirunavukkarasu Selvan sent you something to seal.** It's an amendment to the Compact that steadies the spires, he says, by giving them more to hang from. You mean to do it. There's a second page. You haven't got to it
+- You can take your seal off a thing again by your own hand, at any time until it's read out in the plaza
+- The Houses pay for people who find things out, called the Ledgerkeepers. Officially they don't exist
+- There's a door in your cellar, and a passage from it to Level 3 of the vaults. It lets your own people through, and anyone who's holding one of them by the hand

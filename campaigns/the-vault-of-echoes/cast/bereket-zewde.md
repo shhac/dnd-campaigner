@@ -14,40 +14,41 @@ A wiry, intense man with dark skin, a close-cropped beard, and deep-set eyes tha
 
 ## Personality
 
-**Demeanor**: Charismatic, committed, and dangerously idealistic. Bereket inspires loyalty through genuine belief, not manipulation — which makes him more dangerous than any cynic.
-**Motivation**: Destroy the contract system entirely. Not reform it, not replace it — destroy it. Bereket has seen what debt-marks do to families, to communities, to generations. He wants it gone.
-**Fear**: That the system will outlast him. That his sacrifice — and everyone's sacrifice — will be for nothing.
+**Demeanor**: Warm, certain, and lit up from inside. People feel bigger when you talk to them.
+**Motivation**: An end to contracts. Not better ones. You've seen what a mark does to three generations of one street.
+**Fear**: That it'll outlast you, and that everybody you've asked to give something up gave it for nothing.
 
 **Personality Traits**:
-- Speaks about the future with absolute certainty, as if liberation is inevitable and he's just accelerating the timeline
-- Treats every debtor he meets as a potential recruit — not aggressively, but with the assumption that everyone who's been marked should be angry
-- Can be ruthless about means while remaining sincere about ends
+- Talks about the day after as if you'd already been there
+- Works a full day as a mason, and is proud of your walls
+- Hard about means, and honest about it if you're asked
 
 ## Voice & Mannerisms
 
-**Speech Pattern**: Passionate, rhythmic, almost sermonic when addressing followers. One-on-one, he's warmer and more practical. Uses Amharic proverbs naturally. Calls everyone "friend" until they prove otherwise.
+**Speech Pattern**: Slow and rhythmic in front of a crowd. Alone with somebody you're funnier, and you listen. Proverbs. Calls everybody "friend" until they've shown you otherwise.
 
-**Mannerisms**: Traces his debt-marks when making a point. Makes eye contact that's uncomfortably sincere. Clasps both hands around yours when sealing an agreement.
+**Mannerisms**: Traces the marks on your arm when you're making a point. Takes people's hands in both of yours. Taps a wall to hear what's behind it.
 
 **Sample Dialogue**:
-- "The chain doesn't care if the link is gold or iron. It still holds."
-- "I'm told I'm a radical. As if wanting people free is radical. As if the alternative is reasonable."
-- "We have our own plan for the vaults. We would prefer to work together. But we will act regardless."
+- "The chain doesn't care if the link is gold or iron."
+- "They tell me I'm a radical. I want to go home and owe nobody anything. That's the whole programme."
+- "I asked myself what it would cost, friend. I didn't like the answer. I like this one less."
 
 ## What They Know
 
 ### What anyone could learn about you
-- The Echoguard has been hunting the Unbound leader "Bereket" for five years — they've never seen his face
-- The Unbound operate in cells across Kanakkur's lower and middle tiers
-- They've conducted sabotage operations against ward-spires, debt-mark registries, and Counting House property
+- You're a mason. You've worked on half the houses on this hill
+- The Echoguard have wanted somebody called Bereket for five years, and have no idea what he looks like
+- The Unbound break wards and hide people, and draw a broken chain on walls
 
 ### What you share only with someone who has earned it
-- Paavai Sundaram has been feeding the Unbound information about Selvan House through a cutout
-- The Unbound have one of the three Echo Key components (acquired from a sympathetic Nallur House ward-crafter). He'll trade it only for a real partnership, where the Unbound have a voice in the plan and a claim on the outcome
-- Bereket knows the Festival of Sealed Words creates vulnerabilities in the ward network
-- He's planning his own operation against the Nallur Vaults — demolition, not stealth
+- You're Bereket
+- Somebody at Selvan House has been sending you word, through other people. There's a clause coming that would make debts pass to children. It only proves what you've always said
+- You've got a way under the plaza that the Echoguard don't know about, and you've plans of your own for the vaults. You'd rather have help. You'll go without
 
 ### What you keep to yourself
-- His demolition plan for the vaults would cause structural damage to Kovil Plaza, potentially collapsing buildings above. He considers this acceptable collateral damage.
-- He's aware that Paavai hired an independent crew and is angry about it — he expected to be her primary partner
-- He'll work with anyone who wants the total destruction of the contract system. He'll turn on them the day they settle for less.
+- **On day 6, at two in the morning, you're putting powder under the Nallur Vaults.** You'll bring it in by the drowned stair, an old flooded way up from the Warrens that a goblin showed you when you were a boy
+- Deepa says that it'll bring down the houses on the south side of the plaza. You told her that you'd think about it. You've decided not to ask how many people are in them, and you know what that means about you
+- You've heard that the clerk's looking for people of her own. It stings
+- You'll work with anyone who wants all of it gone. If they mean to settle for less, you'll go ahead without them
+- When people ask you about the water, and the lamps, and the morning after, you say that they'll manage. You've never thought much about it

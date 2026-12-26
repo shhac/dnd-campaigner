@@ -1,23 +1,22 @@
 # Kavitha Nair: GM notes
 
-Kavitha's Changeling nature is the campaign's deepest character secret. The other players' only description of them is `party/kavitha-nair/appearance.md`, which describes the human disguise as fact. Kavitha's own sheet uses "they"; others see and would say "she".
+They're a Changeling, and nobody at the table knows. The others only have `party/kavitha-nair/appearance.md`, which describes a woman as if that were all there was. Their own sheet says "they". Other people see her and say "she", and so does the narration that others hear.
 
 ## What they don't know
 
-The foreign handlers have already sent a second agent to Kanakkur — an extraction specialist who will arrive during Act 2. If Kavitha doesn't deliver, the specialist will complete the mission by other means. The handlers don't care about the crew, the heist, or the Ādhāra Protocol. They want the contract magic's mechanism, and they'll destroy Kanakkur to get it if necessary. See `gm/story-arcs/act-3.md` for the extraction orders.
+- **Tirumagal's one too.** There are forty or so of them in the city. They have tea together on Mask Lane every sixth evening, with their own faces on, and there's a chair. She's known since the first day. She'll wait to be asked.
+- **Arul's a spy.** They only suspect it.
 
-Arul really is an intelligence operative working for someone. Kavitha only suspects it. His loyalties will be tested; the question is when, not if. See `party/arulchelvan-maran/sheet.md`.
+## What can find them out
 
-Threats to the disguise that Kavitha hasn't been told about: Mesfin's ring (`gm/npcs/mesfin-the-quiet.md`) and skilled echo-reading (`gm/factions/echoguard.md`). There is also a small hidden Changeling community in the city (`gm/locations/kanakkur.md`).
+- **Mesfin's ring**, in the long room upstairs at Warka Hall. It warms, and doesn't say who. Tirunesh gives everybody the same fair warning at the door.
+- **An echo-reader who's trying**, within about ten paces.
+- **The doorways of the big houses** in the Marai Quarter chime for magic that's being worn. It chimes for a good many people's hair.
+- **The vaults keep a borrowed face as that face.** They'd be remembered as whoever they were being. That's useful, and they could work it out.
+- **A mark finds the hand, whatever face it's wearing.**
 
-## Triggers
-
-- As the heist progresses, Kavitha becomes increasingly controlling about who holds the target contract and how the crew handles mission-critical intelligence. The contrarian threshold (1-12) applies to any decision about evidence custody.
+Always give them a hint first, and a moment to do something about it.
 
 ## Where this could go
 
-Kavitha starts out filing Dawit as "useful muscle". What could change that is seeing him put himself between strangers and danger without being asked: not a hired sword but someone who protects. If Kavitha starts caring about the crew, the compartmentalization breaks down.
-
-Kavitha's ideal is freedom from identity, but that freedom is its own kind of cage. The crew is becoming real to them: not a cover, not an asset — people. The heist will force the question: if you can be anyone, who are you when you choose to be yourself?
-
-**Future development**: The heist strips away Kavitha's professional distance. When the crew needs the ghost to become a person — to stand and fight instead of disappearing, to choose the crew over the mission, to show their real face — that's the moment of transformation. The Changeling who defined themselves by having no fixed identity discovers that identity isn't about form. It's about the choices you make when every option is open.
+The empty chair. Somebody being kind to Kavitha, whom they made up. Finding that they've stopped writing things down.

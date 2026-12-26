@@ -50,7 +50,6 @@ Everyone calls him Sparks. Fikru is his given name; almost nobody uses it.
 - Arcana (INT) +5
 - Investigation (INT) +5
 - Perception (WIS) +3
-- Thieves' Tools +5 (INT-based for Artificer)
 - Tinker's Tools +5
 
 **Expertise** (double proficiency):
@@ -99,7 +98,7 @@ A small mechanical spider that sits on Sparks' shoulder. Functions as scout, loo
 - Fire Bolt (1d10 fire, range 120 ft)
 
 ### Prepared Spells (INT mod + half artificer level = 4)
-**1st Level**: Detect Magic, Identify, Magic Missile, Thunderwave
+**1st Level**: Detect Magic, Identify, Faerie Fire, Grease
 **Always Prepared (Armorer)**: Magic Missile, Thunderwave
 
 ## What Runs Out
@@ -125,7 +124,7 @@ A small mechanical spider that sits on Sparks' shoulder. Functions as scout, loo
 - Journal (technical notes, ward theory, self-recrimination)
 
 ### Currency
-8 gp, 3 sp (nearly broke — guild expulsion destroyed his finances)
+2 seals, 3 chips. Being thrown out of the guild cost him everything else
 
 ## Personality
 
@@ -135,30 +134,30 @@ A small mechanical spider that sits on Sparks' shoulder. Functions as scout, loo
 
 **Ideal**: Craftsmanship — "A ward should protect people, not cage them. I forgot that once. Never again."
 
-**Bond**: Sparks built the final ward layer of the Nallur Vaults — the echo-memory system that makes the vaults nearly impenetrable. He did it under contract, proud of his finest work. Then he learned what the wards were really protecting. When he tried to speak up, the guild expelled him and the Counting Houses blacklisted him. The vaults are his masterpiece and his greatest shame.
+**Bond**: Sparks built the final ward layer of the Nallur Vaults — the echo-memory system that makes the vaults nearly impenetrable. He did it under contract, proud of his finest work. Then he learned what it was being used for. When he tried to speak up, the guild expelled him and the Counting Houses blacklisted him. The vaults are his masterpiece and his greatest shame.
 
 **Flaw**: Sparks is terrified of his own competence. He knows he's brilliant — and he knows that brilliance was used to build a cage. He second-guesses himself constantly, which makes him slow to commit and prone to spiraling anxiety when things go wrong.
 
 ## Backstory
 
-Goblins in Kanakkur occupy a specific niche: too small to be threatening, too clever to be ignored, too useful to be expelled. Fikru — "Sparks" to everyone who knows him — grew up in the Tinker's Warrens, a goblin neighborhood in the middle tiers where small hands and sharp minds produce the finest lockwork, ward components, and magical instruments in the city.
+Goblins in Kanakkur occupy a specific niche: too small to be threatening, too clever to be ignored, too useful to be expelled. Fikru — "Sparks" to everyone who knows him — grew up in the Tinker's Warrens, the goblin end of Teff Row, up against the Merchant's Ring, where small hands and sharp minds produce the finest lockwork, ward components, and magical instruments in the city. His Aunt Zenebu, who mends spectacles, brought him up with nineteen others. He hasn't been to see her for a year.
 
 Sparks was a prodigy. At sixteen, he earned membership in the Wardsmith Guild — the youngest goblin in its history. His specialty was echo-magic: wards that could record and replay sounds, movements, even magical signatures. The Counting Houses noticed. Nallur House contracted him to design the final security layer for the Nallur Vaults — the echo-memory system that would make the vaults remember everything that happened within them.
 
-He poured three years into the project. It was perfect. A masterwork of interlocking ward layers, self-repairing echo matrices, and failsafe triggers. He was proud. He was paid. He moved to the upper tiers and bought new tools.
+He poured three years into the project. It was perfect. A masterwork of interlocking ward layers, self-repairing echo matrices, and failsafe triggers. He was proud. He was paid. He took a workshop over a bakery in the Wardsmith Quarter and bought new tools.
 
-Then he learned what the vaults contained. Not just contracts and valuables — but records of forced agreements, coerced signatures, debt-marks applied by force. The echo-memory he'd built wasn't just security; it was a witness suppression system. The vaults remembered everything, which meant no one who entered could deny what they'd seen — or claim they'd been shown anything different from the official record. His masterpiece was a tool of control.
+Then he sat in on a hearing. A woman said that she'd been made to sign. The House had the vault play back the signing, in her own voice, clear as a bell: "Yes. I'll sign." They stopped it there. Sparks knew that there was a minute before that, because he'd built it, and it keeps everything. He asked for the minute before. Nobody would play it. He went and listened to it himself, that night, and there was a man in it with a knife.
 
-He went to the guild. The guild went to Nallur House. Nallur House went to Selvan House. Within a week, Sparks was expelled, blacklisted, and back in the Tinker's Warrens with nothing but his tools and his guilt.
+He wrote to the guild. The guild went to Nallur House. Nallur House went to Selvan House. Within a week, Sparks was expelled, his workshop was sealed, and he was back in the Tinker's Warrens with his tools and nothing else.
 
-He's spent the last two years doing odd jobs — picking locks for Teff Row operators, maintaining minor ward systems, and drinking more than a goblin his size should. When Paavai's offer came through, all it said was wards and Selvan House. He came hoping for a chance to break what he built. To unmake his masterpiece and, maybe, unmake his shame.
+He's spent the last two years doing odd jobs — picking locks for Teff Row operators, maintaining minor ward systems, and drinking more than a goblin his size should. Then a note came. All it said was wards, and a House, and that somebody had read his letter. He didn't know that anybody had.
 
 ## Secrets
 
 ### Whose wards they are
 - **What**: He built the last ward layer of the Nallur Vaults, the part that remembers everything. Three years' work, and the best he's ever done
-- **Learnt**: Nallur House hired him. He found out afterwards what the vaults were for, spoke up, and was thrown out of the guild
-- **Why**: It helps the Houses hide forced signatures and debt-marks. Admitting how much he knows means admitting what he did
+- **Learnt**: Nallur House hired him. He found out afterwards that they play back people's signings and leave out the knife. He spoke up, and was thrown out of the guild
+- **Why**: Admitting how much he knows means admitting what he did
 - **Knows**: The Wardsmith Guild, Nallur House and Selvan House
 - **Would tell**: Somebody about to get his wards badly wrong
 
@@ -193,7 +192,7 @@ He's spent the last two years doing odd jobs — picking locks for Teff Row oper
 **Initial Impressions**:
 *Sparks' first impressions are colored by anxiety about whether anyone will discover his connection to the vaults.*
 - **Dawit**: Big. Scary. Doesn't talk much, which Sparks fills with nervous chatter. But Dawit's silence isn't hostile — it's patient. Like he's used to waiting for small, loud things to finish making noise. Sparks respects that more than he'd admit.
-- **Arul**: Smooth in a way that makes Sparks' technical brain itch. Arul talks about people the way Sparks talks about wards — as systems to be understood and manipulated. It's useful but unsettling. Still, Arul listens when Sparks explains things, which is more than most people do.
+- **Arul**: Smooth in a way that makes Sparks' technical brain itch. Arul listens to people the way Sparks listens to wards, as if he were working out how they open. It's useful but unsettling. Still, Arul listens when Sparks explains things, which is more than most people do.
 - **Kavitha**: Makes Sparks nervous. Not because Kavitha is threatening — because Kavitha is *quiet* about being competent. Sparks can't read someone who doesn't telegraph their skills. But when Kavitha moves through a room, nothing is disturbed. That's artistry. Sparks respects artistry.
 
 ## Speaks Up When
@@ -210,7 +209,7 @@ He's spent the last two years doing odd jobs — picking locks for Teff Row oper
 - Being underestimated: "Everyone looks down — literally — at goblins. That's why we're the best thieves in the city."
 
 **Role in the group**:
-The breaker. The one who gets them through doors that aren't supposed to open. He also sees himself as the crew's conscience, though that's more aspiration than reality — it's hard to be the moral compass when you built the machine you're trying to destroy.
+The breaker. The one who gets them through doors that aren't supposed to open. He also sees himself as the crew's conscience, though that's more aspiration than reality — it's hard to be the moral compass when you built part of the machine.
 
 **How readily they push back**:
 High — Sparks has strong opinions about technical approaches and will argue passionately for the "right" way to do things. His vetoes are long-winded and detailed. He'll also veto plans that seem reckless with the ward systems — not out of caution but because he knows exactly how badly triggering the echo-memory can go.
@@ -239,6 +238,6 @@ Once someone has earned his trust, he objects to their plans on 1-5 only. Trust 
 
 ## Notes
 
-**The Backdoor**: Sparks built a maintenance access tool as a backdoor into the vaults' ward system — his private "safety measure". The guild destroyed it when they expelled him.
+**The tool**: it looked like a big tuning fork with a brass collar and a wooden handle. It opened a little door that he'd put in on Level 4 to save himself the stairs, and it kept the memory quiet round whoever was holding it. He marked the door with wardsmiths' signs. The guild took the tool when they threw him out, and he's sure they melted it down.
 
 **Whistle**: The homunculus spider is more than a tool. Sparks built Whistle during his lowest point — alone, broke, and drinking in the Tinker's Warrens. The spider is someone to talk to who can't judge him, can't leave, and can't reveal his secrets. Threatening Whistle is a good way to make Sparks dangerous.

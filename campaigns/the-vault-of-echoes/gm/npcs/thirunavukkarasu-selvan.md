@@ -1,55 +1,26 @@
-# Thirunavukkarasu Selvan ("The Composer")
+# Thirunavukkarasu Selvan, the Composer
 
-**Role**: Primary Antagonist
-**Location**: Selvan House estate, Marai Quarter
-**Campaign**: The Vault of Echoes
+Wrote the clause. The most reasonable man in Kanakkur.
 
-**Their own page**: `cast/thirunavukkarasu-selvan.md`, which is all that whoever plays them is given
-
-## Quick Reference
-
-| | |
-|---|---|
-| **Race** | Human |
-| **Occupation** | Head of Selvan House, de facto ruler of Kanakkur's economy |
-| **Age** | 62 |
-| **Status** | Alive |
-
-## Relationship to Party
-
-**First Impression**: The Composer doesn't know the party exists at campaign start. When he learns of the heist attempt, his reaction will be intellectual curiosity before anger — who are these people, and what do they think they've found?
-
-**Current Disposition**: Unaware
-
-**History with Party**: None
-
-## Combat Stats (if needed)
-
-**Use Stat Block**: Archmage (modified — contract magic specialist)
-**AC**: 15 (ward-woven robes) | **HP**: 99
-**Notable Abilities**:
-- Contract magic: Can activate any debt-mark within line of sight, causing pain, compulsion, or paralysis
-- Echo command: Can trigger the Nallur Vault echo-memory remotely, replaying events
-- Ward manipulation: Can reshape existing wards within Selvan House properties
-- Always has 2 bodyguards (use Veteran stat block) within earshot
-
-## Plot Relevance
-
-**Connected To**: The Ādhāra Protocol, the Nallur Vaults, the entire contract system
-
-**Potential Uses**:
-- The final boss — but a negotiation boss, not just a combat boss
-- He'll offer deals. They'll be genuine. The terms will be terrible.
-- He's the face of the system the crew is trying to break — understanding his perspective makes the moral questions harder
+Their own page, `cast/thirunavukkarasu-selvan.md`, is all that whoever plays them is given. Tell them the rest in a brief, if they find it out.
 
 ## What they don't know
+- Hagos and Kidane have met, and there's a room in Teff Row where the eleven could sit down together
+- Nallur hasn't read the second page. He thinks that he has, and agreed
+- What'll happen to the eleven at noon on day 3. He signed the order and didn't think it through
 
-- His solution is worse than the disease, and he can't see that. His belief in it is genuine, and monstrous. The monster is in the system, not the man.
+## What they do next
+- Day 3, morning: settles the brothers and their boat. Make it good
+- Day 3, noon: says eleven names, and everybody cheers
+- Day 5, noon: Pandyan's eight thousand
+- Day 7: works out who the party are. Day 8, 20:00: gives them supper, and serves it himself
+- Day 9, 19:00: reads the clause aloud, in the plaza
 
-## GM Notes
+## What moves them
+One question: what has a person agreed to, if they've agreed to nothing? He'd also stop for a while if somebody showed him Anbu Kovil's forty families in the eleven. He might only stop to rewrite it.
 
-The Composer is not a cackling villain. He's a man who saw suffering and decided that control was the answer. Every terrible thing he's done follows logically from his premise: that disorder causes more harm than order, even when order requires coercion. He's wrong — but he's wrong in a way that's hard to argue with when you've lived in a city where unpaid debts lead to starvation.
+## If it comes to a fight
+He doesn't fight. Archmage, AC 15, 99 HP, and two Veterans at the door, if somebody insists. **He can start a mark that his own House holds, by the name in it, if he can see the person.** Dawit's isn't one of his, and that surprises him.
 
-Play him as the reasonable man in the room. His offers will be fair. His logic will be sound. The horror is in the implications, not the delivery.
-
-His contingency plan (Act 3): if the Protocol is stolen, he can activate a partial version using existing debt-marks. This makes him dangerous even after the heist succeeds.
+## Playing them
+Let the party like him before they find out. His offers are fair, and he'd keep them. He never lies when he's asked something, so if nobody's asking, that's worth somebody noticing. Asked about the clause, he explains it. Asked about the eleven, he's ashamed that he didn't write to them. Asked if he's ever lit a mark that wasn't broken, he says yes, and how many. What he won't tell anyone is where the original is. He says that he won't.

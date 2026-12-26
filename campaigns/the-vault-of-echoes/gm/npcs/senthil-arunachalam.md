@@ -1,57 +1,25 @@
 # Senthil Arunachalam
 
-**Role**: Hidden Antagonist / Handler
-**Location**: Ledgerkeeper offices (concealed within Kovil House administrative building)
-**Campaign**: The Vault of Echoes
+Arul's handler, and the nearest thing that he has to a father.
 
-**Their own page**: `cast/senthil-arunachalam.md`, which is all that whoever plays them is given
-
-## Quick Reference
-
-| | |
-|---|---|
-| **Race** | Human |
-| **Occupation** | Senior Ledgerkeeper operative / Intelligence handler |
-| **Age** | 56 |
-| **Status** | Alive |
-
-## Relationship to Party
-
-**First Impression**: Senthil doesn't know the crew exists as a unit. He knows Arul is embedded in something and is pushing for more detailed reports.
-
-**Current Disposition**: Unaware (of crew) / Proprietary (toward Arul)
-
-**History with Party**: Arul's handler for the past eight months. Recruited Arul as a teenager.
-
-## Combat Stats (if needed)
-
-**Use Stat Block**: Spy
-**AC**: 12 | **HP**: 27
-**Notable Abilities**:
-- Sneak Attack (2d6)
-- Cunning Action
-- Always has an escape route planned — carries a smoke bomb and knows every secret passage in the Kovil House district
-- His true weapon is information: he can mobilize the Echoguard with a single message
-
-## Plot Relevance
-
-**Connected To**: Arul's loyalty crisis, the Ledgerkeepers, Counting House intelligence operations
-
-**Potential Uses**:
-- Creates ongoing pressure on Arul to report and maintain cover
-- His "fatherly" relationship with Arul makes the betrayal personal, not just professional
-- If the crew discovers Arul's handler, Senthil becomes a negotiation target or a threat
-- In Act 3, he represents the "reform from within" argument — maybe the system just needs better people running it (he's wrong, but persuasively so)
+Their own page, `cast/senthil-arunachalam.md`, is all that whoever plays them is given. Tell them the rest in a brief, if they find it out.
 
 ## What they don't know
+- What the clause does. Nobody's told him, and he's begun to mind
+- The party exists as a party, till a report says so
+- Getachew's hour for the powder. He has it by day 6, if nobody's told him before
 
-- Recruiting Arul from the orphanage at fourteen was grooming. He considers it a gift.
-- He believes he's helping his agents by giving them purpose and structure. That the purpose serves the Counting Houses is, to him, a happy alignment.
+## What they do next
+- Day 2, noon: looks behind the brick
+- Day 3: if there's nothing there, he finds Arul at the Festival, with two cups of tea, and asks if he's eating
+- From day 4: if he catches Arul in a lie, he's sorry about it, and dates the order
+- Day 5 or 6: wants the hour of the powder more than he wants anything else, and will give up a good deal for it
 
-## GM Notes
+## What moves them
+Arul. The truth, brought to him before he's found it. (Act 2 has one more thing.)
 
-Senthil is the face of institutional evil — not a monster, just a man who serves a machine that grinds people. He genuinely cares about Arul the way a handler cares about a prize asset. The care is real; the context makes it monstrous.
+## If it comes to a fight
+Spy, AC 12, 27 HP. He's got a smoke bomb and a way out. He'd use the way out.
 
-His dead drop schedule with Arul: every four days, at rotating locations in the market district. Arul has missed two drops recently (deliberately vague reports). Senthil is getting impatient.
-
-If the crew captures or confronts Senthil, he'll negotiate. He always negotiates. His information is his weapon and his shield — he knows things the crew needs to know, and he'll trade access for survival.
+## Playing them
+He really does love Arul, and he really would hand him over, and he doesn't see that those two don't go together until somebody says it. Don't make him sinister. Make the tea good.

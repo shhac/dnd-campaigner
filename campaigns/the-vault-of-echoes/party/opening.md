@@ -1,26 +1,20 @@
-# How Things Stand
+# How things stand
 
-**Location**: Kanakkur, Teff Row — a cramped back room behind Hagos's shop
-**Time**: Late evening, two days before the Festival of Sealed Words
+**Where**: Kanakkur, Teff Row. The back room of Hagos's pawnshop
+**When**: Half past nine at night. The Festival of Sealed Words opens the morning after tomorrow, at nine
 
-We're four strangers in a back room, brought together by a clerk with a secret and a plan. We don't know each other. We don't trust each other. But we all came, which means we all want something badly enough to sit in a criminal's back room and listen.
+Each of us was asked here separately, by a note, to hear about some work. We've never met. We've sat round one table for a few minutes and given each other names and not much else.
 
-## The Job
+## Who's here
 
-- A woman named Paavai Sundaram called this meeting. She says she's a clerk at Selvan House and has a job that could change everything.
-- Each of us was approached separately, and chosen for our skills.
-- She says the pay is "freedom." For people with debts and obligations, that word carries weight.
-- She hasn't explained the job yet, and none of us has agreed to anything.
+- **Paavai Sundaram** sent the notes. She's a Selvan House clerk, in the grey and gold that their clerks wear, and she's the only person in the room who looks as if she's never done anything like this.
+- **Hagos** owns the shop. He's a pawnbroker, a halfling with a gold tooth, and he let us in one at a time, by the alley. He seems to know her well.
+- **The four of us**. She's told us what each of the others is good at, as it was told to her: a man who doesn't scare, a goblin who knows wards, a singer who can get in anywhere, and a scholar who isn't noticed.
 
-## Who's Here
+## What we don't know
 
-- **Paavai Sundaram**: Selvan House clerk, willing to betray her employers. Nervous but composed.
-- **Hagos**: Pawnbroker and fence who owns the shop. He greeted us at the door and is out front, keeping watch. He's providing the room.
+- What the work is, and who it's against.
+- Why she picked us.
+- What a Selvan House clerk is so frightened of that she'd come down here at night to talk about it.
 
-## What We're Wondering
-
-- What does Paavai want us to steal?
-- Why us specifically?
-- What is she afraid of? The job is dangerous enough that she's meeting in Teff Row rather than anywhere legitimate.
-- Can we trust each other?
-- What's the catch?
+None of us has agreed to anything.

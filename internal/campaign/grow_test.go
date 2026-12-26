@@ -120,7 +120,7 @@ func TestALevelChangesAllThatComesOfIt(t *testing.T) {
 			"- STR +5 | DEX +0 | CON +5 | INT -1 | WIS +2 | CHA +1",
 		}},
 		"dawit-tessem": {[]game.Growth{{Abilities: map[string]int{"STR": 2}}, {Gains: []game.Gain{{Name: "Extra Attack", Text: "He attacks twice."}, {Name: "Superiority Dice", Text: "Four of them, d8."}}}}, []string{
-			"| **Level** | 5 |", "| **Proficiency Bonus** | +3 |", "| Longsword | +7 | 1d8+6 slashing | Versatile (1d10 two-handed); Dueling +2 included |",
+			"| **Level** | 5 |", "| **Proficiency Bonus** | +3 |", "| Longsword | +7 | 1d8+6 slashing | Versatile (two-handed, 1d10+4, without Dueling); Dueling +2 included |",
 			"| Handaxe (thrown) | +7 | 1d6+4 slashing | Range 20/60 |", "| Unarmed Strike | +7 | 5 bludgeoning | Street fighter |",
 			"- **Extra Attack** (level 5): He attacks twice.", "- **Superiority Dice** (level 5): Four of them, d8.",
 		}},

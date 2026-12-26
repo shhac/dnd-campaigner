@@ -1,51 +1,24 @@
 # Vedhachalam Kovil
 
-**Role**: Wild card (Counting House principal)
-**Location**: Kovil House estate, Marai Quarter
-**Campaign**: The Vault of Echoes
+The old man with the stick. The most respectable voice in the city, when he uses it.
 
-**Their own page**: `cast/vedhachalam-kovil.md`, which is all that whoever plays them is given
-
-## Quick Reference
-
-| | |
-|---|---|
-| **Race** | Human |
-| **Occupation** | Head of Kovil House |
-| **Age** | 71 |
-| **Status** | Alive |
-
-## Relationship to Party
-
-**First Impression**: Unknown callers with no introduction. He'll judge them on manners before he hears a word of their business.
-
-**Current Disposition**: Unaware
-
-**History with Party**: None
-
-## Combat Stats (if needed)
-
-**Use Stat Block**: Noble (unarmored)
-**AC**: 10 | **HP**: 9
-**Notable Abilities**: None. He's an old man with a stick. The Marai Quarter's elite Echoguard patrols, four to a team, are his protection.
-
-## Plot Relevance
-
-**Connected To**: The Counting Houses, the estate tunnels, Senthil Arunachalam's cover, Paavai's sister
-
-**Potential Uses**:
-- A salon host or guest whom Arul can reach by being well-mannered
-- Might oppose the Ādhāra Protocol if he learned of it: permanent contracts would strengthen Selvan House at his expense
-- Knows the access code to one of the estate tunnels, though its wards are keyed to specific people
+Their own page, `cast/vedhachalam-kovil.md`, is all that whoever plays them is given. Tell them the rest in a brief, if they find it out.
 
 ## What they don't know
+- What Selvan's clause says, and that it was made because of his uncle
+- The others have sold contracts to Selvan too
+- The girl who does his flowers is Paavai's sister, and reads his letters
 
-- The Ādhāra Protocol exists
-- Selvan House has been buying contracts from the other Houses as well as his, and what that adds up to
-- A servant in his household is Paavai Sundaram's younger sister, and what that could cost her
+## What they do next
+- Every morning: receives callers, with coffee
+- Day 5: somebody mentions that Pandyan's sealed something, and he wonders why he wasn't asked
+- Day 9: in his chair on the stage. If he's been shown proof, he stands up
 
-## GM Notes
+## What moves them
+Manners. Paper. A witness who looks him in the eye. If he's told about Anbu, he goes quiet, and then he asks for forty names.
 
-He's the respectable face of the system: courteous, sincere, and comfortable. He believes contracts are fair because the ones he sees are. What would move him is proof on paper, brought by someone who behaves properly, that Selvan House has broken faith with the other three.
+## If it comes to a fight
+Noble, AC 10, 9 HP, and seventy-one. Nobody would.
 
-The Ledgerkeepers' offices are concealed inside his House's administrative building, where Senthil passes for a mid-level administrator. The notes don't say whether he has ever been told, so his own page leaves it out. If it comes up, decide, and brief him.
+## Playing them
+He's comfortable and sincere, and thinks that contracts are fair because the ones he sees are. It isn't stupidity. Give him the pause before he changes his mind.

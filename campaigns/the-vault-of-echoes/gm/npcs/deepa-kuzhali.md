@@ -1,49 +1,25 @@
 # Deepa Kuzhali
 
-**Role**: Potential Ally / Contact
-**Location**: Unbound operations (rotating safe houses)
-**Campaign**: The Vault of Echoes
+The Unbound's organiser, and the best ally the party could have. South side of the plaza by day.
 
-**Their own page**: `cast/deepa-kuzhali.md`, which is all that whoever plays them is given
+Their own page, `cast/deepa-kuzhali.md`, is all that whoever plays them is given. Tell them the rest in a brief, if they find it out.
 
-## Quick Reference
+## What they don't know
+- One of the cells is leaking, through Getachew
+- What the fork does
+- That Fikru built the thing she's got a piece of
 
-| | |
-|---|---|
-| **Race** | Half-Elf |
-| **Occupation** | Unbound lieutenant, former Nallur House clerk |
-| **Age** | 29 |
-| **Status** | Alive |
+## What they do next
+- Days 2 to 5: empties four or five households a day. They keep wanting to come back for the Festival
+- Day 4: goes looking for whoever Paavai's hired, if they haven't found her
+- Day 5: tells Bereket that she won't do it. He does it without her
+- Day 6, 2:00: she's inside one of those houses, getting somebody's grandmother down the stairs
 
-## Relationship to Party
+## What moves them
+People who turn up on time. A plan with a list. Anybody who carries a mattress before asking her anything.
 
-**First Impression**: Professional assessment. She'll evaluate the crew's capabilities with the same analytical eye she once applied to Nallur House operations.
+## If it comes to a fight
+Scout, AC 14, 33 HP, two shortswords. She'd rather be holding the other end of a wardrobe.
 
-**Current Disposition**: Unaware
-
-**History with Party**: None
-
-## Combat Stats (if needed)
-
-**Use Stat Block**: Scout (modified)
-**AC**: 14 (leather) | **HP**: 33
-**Notable Abilities**:
-- Multiattack (2 shortsword attacks)
-- Ward knowledge: Can identify ward types and weaknesses with an INT check (DC varies)
-- Keen Hearing and Sight: Advantage on Perception checks relying on hearing or sight
-
-## Plot Relevance
-
-**Connected To**: The Unbound, the Echo Key, Nallur House intelligence, the crew's alliance negotiations
-
-**Potential Uses**:
-- More reasonable negotiation partner than Bereket for Unbound alliance terms
-- Can provide ward intelligence and Nallur House contacts
-- If Bereket's plan becomes too destructive, Deepa might defect to the crew's approach
-- Her Tamil name signals her Counting House origins, creating automatic rapport with Tamil-palette NPCs
-
-## GM Notes
-
-Deepa is the Unbound member most likely to work productively with the crew. She shares their preference for precision over destruction. If the crew needs to negotiate with the Unbound, routing through Deepa (rather than directly to Bereket) produces better results.
-
-Her internal conflict — loyalty to Bereket vs. concern about collateral damage — mirrors the campaign's central question: what are you willing to destroy to build something better?
+## Playing them
+She used to look after exactly what she's now breaking, and she misses it. If she and Fikru meet, they'll have an argument about ward maintenance that neither has enjoyed so much in years.

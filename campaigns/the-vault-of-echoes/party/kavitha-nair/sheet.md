@@ -23,7 +23,7 @@
 
 | | |
 |---|---|
-| **Armor Class** | 15 (leather armor + DEX) |
+| **Armor Class** | 15 (studded leather + DEX) |
 | **Hit Points** | 24/24 |
 | **Hit Dice** | 3d8 |
 | **Speed** | 30 ft |
@@ -48,10 +48,9 @@
 **Proficient** (add proficiency bonus +2):
 - Acrobatics (DEX) +5
 - Deception (CHA) +4
+- Insight (WIS) +3
 - Investigation (INT) +4
 - Perception (WIS) +3
-- Sleight of Hand (DEX) +5
-- Stealth (DEX) +5
 
 **Expertise** (double proficiency):
 - Stealth (DEX) +7
@@ -60,13 +59,13 @@
 ## Languages
 - Common
 - Thieves' Cant
-- One language (changes — see Changeling traits)
+- Vessalian
 
 ## Features & Traits
 
 ### Racial Traits (Changeling)
 - **Shapechanger**: As an action, change appearance to any Medium or Small humanoid you've seen. Revert as action or upon death. DC 14 Investigation to detect (CHA-based).
-- **Changeling Instincts**: Proficiency in two of Deception, Insight, Intimidation, Performance, or Persuasion (Deception taken)
+- **Changeling Instincts**: Proficiency in two of Deception, Insight, Intimidation, Performance, or Persuasion (Deception and Insight taken)
 - **Unsettling Visage**: When a creature you can see within 30 ft targets you with an attack, use reaction to impose disadvantage by shifting to resemble one of the attacker's allies. Once per short rest.
 
 ### Class Features
@@ -88,7 +87,7 @@
 ## Equipment
 
 ### Worn/Carried
-- Leather armor (dark, close-fitting, unremarkable)
+- Studded leather armor (dark, close-fitting, unremarkable)
 - Shortsword
 - 3 daggers (various concealment points)
 - Shortbow + 20 arrows
@@ -96,12 +95,13 @@
 ### Pack Contents
 - Burglar's pack (backpack, ball bearings, string, bell, candles, crowbar, hammer, pitons, lantern, oil, rations, tinderbox, waterskin)
 - Disguise kit
+- A plain festival mask, from Tirumagal's stall
 - Forgery kit
 - Scholar's journal (the cover story — filled with genuine notes on contract magic, which doubles as intelligence)
-- Encrypted correspondence (hidden in journal binding)
+- Letters from "Aunt Merrin" in Vessaly, in cipher (hidden in the journal's binding)
 
 ### Currency
-30 gp, 5 sp (supplied by foreign handlers)
+30 seals, 5 chips. The handlers' money
 
 ## Personality
 
@@ -111,7 +111,7 @@
 
 **Ideal**: Freedom — "Identity is a prison everyone builds for themselves. I refused the cell."
 
-**Bond**: Kavitha was sent to Kanakkur by a foreign intelligence service to study the contract magic system — specifically, whether it can be replicated or weaponized. The mission was supposed to be observation only. Getting recruited into a heist crew was not in the briefing. The handlers expect results; Kavitha is beginning to wonder if delivering them is the right call.
+**Bond**: Kavitha was sent to Kanakkur by Vessaly, a city-state across the sea, to study contract magic, and whether it can be copied or used as a weapon. The mission was supposed to be observation only. Being asked to a pawnshop at night was not in the briefing. The handlers expect results; Kavitha is beginning to wonder if delivering them is the right call.
 
 **Flaw**: Kavitha has worn so many faces that the concept of a "true self" has become theoretical. Every persona is a tool; every relationship is a cover. The thought of people mattering to them terrifies a being who survives by never being attached to anything.
 
@@ -119,15 +119,17 @@
 
 There is no Kavitha Nair. There never was.
 
-The being currently wearing that name and face was born in a Changeling enclave far from Kanakkur — a community of shapeshifters who survive by being whatever the world needs them to be. They have no fixed name, no fixed appearance, no fixed gender. Among their own kind, they're identified by their echo — a subtle psychic signature that Changelings recognize instinctively. Among outsiders, they're whoever they need to be.
+The being currently wearing that name and face was born in a Changeling enclave far from Kanakkur — a community of shapeshifters who survive by being whatever the world needs them to be. They have no fixed name, no fixed appearance, no fixed gender. Among their own kind, they're identified by their echo — a subtle psychic signature that Changelings feel in each other when their own faces are showing, and not otherwise. Among outsiders, they're whoever they need to be.
 
-Their enclave has a relationship with a foreign city-state's intelligence apparatus — Changelings make natural spies, and the arrangement is mutually beneficial. The enclave gets protection and resources; the city-state gets the finest infiltrators in the world.
+Their enclave has an arrangement with Vessaly. Changelings make natural spies. The enclave is left in peace, and Vessaly gets people who can be anyone. The one who writes to Kavitha signs as Aunt Merrin. She asks after their health, and wants to know how a mark is made, and how one could be put on somebody who hadn't agreed.
 
 Kavitha's mission: study Kanakkur's contract magic. The system is unique — no other city has achieved binding magical enforcement of agreements. If the mechanism can be understood, it can be replicated. Or countered. Or both. The mission was classified as long-term observation: embed in the city, learn the system, report findings.
 
 Eight months in, Kavitha has learned more than expected. The contract system isn't just clever magic — it's a form of social control that makes the population complicit in their own binding. The debt-marks are brilliant and horrifying. The echo-wards are elegant and oppressive. Kavitha's reports to the handlers have been thorough and professional.
 
-Then Paavai Sundaram's recruitment reached the underworld, and Kavitha saw an opportunity: a Selvan House clerk recruiting thieves, and a possible way closer to the heart of the system. Getting recruited was easy — Kavitha simply became the kind of person a heist crew needs. A ghost. Someone who can get in and out without being seen.
+They've spent most days at the Sealed Library, asking questions as a visiting scholar. A few weeks ago, a clerk at the next desk began answering them. Then a note came, offering work to somebody who isn't noticed. Scholars aren't sent notes like that. Kavitha came anyway.
+
+And there's Tirumagal, who sells festival masks on Mask Lane, in the Merchant's Ring. The first time that Kavitha stopped to look, she gave them one for nothing. "For the days when you're tired of it," she said. Kavitha's been back twice, and hasn't asked her what she meant. The mask's in their pack.
 
 ## Secrets
 
@@ -138,12 +140,12 @@ Then Paavai Sundaram's recruitment reached the underworld, and Kavitha saw an op
 - **Would tell**: Nothing short of staying alive
 
 ### The handlers
-- **What**: They spy for a foreign city-state. The scholar is a cover, and the mission is to learn how contract magic works so that it can be copied or countered
+- **What**: They spy for Vessaly, across the sea. The scholar is a cover, and the mission is to learn how contract magic works so that it can be copied or countered
 - **Learnt**: They were sent, eight months ago
 - **Why**: The crew would think that they'd been used to get closer to the magic, and they'd be right
 - **Above all**: Arul. He's very likely in the same trade, and there's no telling who for
 - **Knows**: The handlers
-- **Would tell**: The handlers being about to do mass harm with what they've been given
+- **Would tell**: Vessaly being about to do people harm with what it's been given
 
 ### Whether to deliver
 - **What**: They've begun to wonder if giving the handlers what they want is right. They've also begun to mind what happens to people here
@@ -153,7 +155,7 @@ Then Paavai Sundaram's recruitment reached the underworld, and Kavitha saw an op
 
 ### What Arul is
 - **What**: They think that Arul is somebody's intelligence operative. The charm has structure
-- **Learnt**: Ten minutes of watching him work a room
+- **Learnt**: A few minutes of watching him introduce himself
 - **Why**: Saying it means explaining how they'd recognise one, and it warns him that he's been seen
 - **Above all**: Arul. He'd look straight back at them
 - **Would tell**: Proof that he's selling the crew
@@ -175,8 +177,8 @@ Then Paavai Sundaram's recruitment reached the underworld, and Kavitha saw an op
 **Initial Impressions**:
 *Clinical assessments, filed for the mission report — but increasingly colored by something unprofessional.*
 - **Dawit**: Uncomplicated threat profile. Loyal once earned, dangerous when provoked, predictable in both modes. Classification: "useful muscle."
-- **Arul**: A professional. Within the first ten minutes Kavitha had Arul down as a probable intelligence operative — the social calibration, the information management, the way his charm has structure. Kavitha respects the craft but worries about the implications if Arul is working for someone.
-- **Sparks**: Genuine in a way that Kavitha finds both refreshing and painful. Sparks cannot hide what he feels — the guilt, the excitement, the fear all play across his face in real time. Kavitha has spent a lifetime being unreadable. Watching Sparks be so transparently himself is like watching someone walk through the world without armor. Brave or foolish. Probably both.
+- **Arul**: A professional. Within a few minutes Kavitha had Arul down as a probable intelligence operative — the social calibration, the information management, the way his charm has structure. Kavitha respects the craft but worries about the implications if Arul is working for someone.
+- **Sparks**: Genuine in a way that Kavitha finds both refreshing and painful. Sparks cannot hide what he feels — the excitement, the fear, and what might be guilt all play across his face in real time. Kavitha has spent a lifetime being unreadable. Watching Sparks be so transparently himself is like watching someone walk through the world without armor. Brave or foolish. Probably both.
 
 ## Speaks Up When
 
@@ -205,7 +207,7 @@ Low — Kavitha rarely objects openly. Instead, they'll raise a concern once, cl
 - Needs to establish an extraction route out of Kanakkur
 - Encounters another Changeling (extremely rare and personally significant)
 
-**Secrecy Style**: Flawless. Kavitha's entire existence is a covert operation. They maintain multiple contingency identities, dead drops that even their handlers don't know about, and exit strategies for exit strategies.
+**Secrecy Style**: Very nearly flawless. Kavitha's entire existence is a covert operation. They maintain multiple contingency identities, dead drops that even their handlers don't know about, and exit strategies for exit strategies.
 
 **Moral Limits**: Will not kill a crew member, even if the mission requires it. Will not deliver information that would lead to mass harm (the contract system weaponized by a foreign power would be worse than its current use). Will not reveal their Changeling nature unless survival demands it.
 

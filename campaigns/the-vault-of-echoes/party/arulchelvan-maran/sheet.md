@@ -23,7 +23,7 @@
 
 | | |
 |---|---|
-| **Armor Class** | 14 (leather armor + DEX) |
+| **Armor Class** | 14 (studded leather + DEX) |
 | **Hit Points** | 21/21 |
 | **Hit Dice** | 3d8 |
 | **Speed** | 30 ft |
@@ -45,10 +45,8 @@
 ## Skills
 
 **Proficient** (add proficiency bonus +2):
-- Deception (CHA) +5
 - Insight (WIS) +2
 - Performance (CHA) +5
-- Persuasion (CHA) +5
 - Sleight of Hand (DEX) +4
 - Stealth (DEX) +4
 
@@ -72,7 +70,7 @@
 - **Bardic Inspiration** (d6): 3/long rest. Bonus action, give to ally within 60 ft. They add d6 to one ability check, attack roll, or save within 10 minutes.
 - **Jack of All Trades**: Add half proficiency (+1) to ability checks you're not proficient in
 - **Song of Rest**: During short rest, allies who spend Hit Dice regain extra 1d6 HP
-- **Psychic Blades**: When you hit with a weapon attack, expend one Bardic Inspiration die to deal extra 2d6 psychic damage. If target dies within the next hour, you can use your reaction to make yourself look, sound, and act like the dead creature (Shadow Lore at higher levels).
+- **Psychic Blades**: When you hit with a weapon attack, expend one Bardic Inspiration die to deal extra 2d6 psychic damage.
 - **Words of Terror**: During a 1-minute conversation, make one humanoid frightened of you (WIS save DC 13). Lasts 1 hour. Creature doesn't know it was magically frightened. Once per short rest.
 
 ### Background Feature
@@ -86,7 +84,7 @@
 
 ### Cantrips
 - Minor Illusion
-- Vicious Mockery (2d4 psychic, WIS save DC 13, disadvantage on next attack)
+- Vicious Mockery (1d4 psychic, WIS save DC 13, disadvantage on next attack)
 
 ### Known Spells
 **1st Level**: Charm Person, Disguise Self, Healing Word, Dissonant Whispers
@@ -104,7 +102,7 @@
 ## Equipment
 
 ### Worn/Carried
-- Leather armor (well-tailored, looks like a fashionable doublet)
+- Studded leather armor (well-tailored, looks like a fashionable doublet)
 - Rapier (elegant, silver-chased hilt)
 - 2 daggers (concealed)
 - Lute (quality instrument, his actual performance tool)
@@ -114,10 +112,10 @@
 - Fine clothes (for Marai Quarter access)
 - Forgery kit
 - Ledgerkeeper cipher (hidden in lute's sound hole)
-- Dead drop schedule (memorized, no physical copy): every four days, at rotating spots in the market district. He has missed two recently
+- Nothing on paper about his reports. They go behind a loose brick at the back of the pickle stall in the Grain Market, every fourth day by noon, and he puts a chalk tick low down on the third pillar. He's missed the last two. The next is due tomorrow
 
 ### Currency
-45 gp, 12 sp (maintained at "comfortable but not suspicious" level by the Ledgerkeepers)
+18 seals, 4 chips. The Ledgerkeepers keep him comfortable, and not so comfortable that anybody asks
 
 ## Personality
 
@@ -135,20 +133,20 @@
 
 Arulchelvan Maran doesn't exist. Or rather, he exists exactly as much as he needs to — a half-elf entertainer with a gift for words, a taste for expensive wine, and a talent for being in the right room at the right time. He plays the lute well enough to earn invitations to Marai Quarter salons and tells stories well enough to make people forget to guard their tongues.
 
-The real story: he was born in one of Kanakkur's half-elf orphanages — places where the children of human-elf liaisons are raised when neither parent claims them. At fourteen, a well-dressed man named Senthil Arunachalam visited the orphanage and offered him a choice: a life of menial contract labor, or training. Arul chose training.
+The real story: he was born in one of Kanakkur's half-elf orphanages — places where the children of human-elf liaisons are raised when neither parent claims them. At fourteen, a well-dressed man named Senthil Arunachalam visited the orphanage and offered him a choice: sign on as a labourer, as they all do at that age, or come and be trained. Arul chose training. Senthil gave him his name, and burned the orphanage's original contract while Arul watched, so his arm's bare. It's the kindest thing that anybody's done for him. He was only ever told that his drawer in the city's records had a number on it, and that nobody had come.
 
 The Ledgerkeepers — the intelligence arm of the Counting Houses — specialize in information. They don't enforce contracts; they ensure the Houses always know more than everyone else. Arul was trained in surveillance, social engineering, disguise, and the art of making people trust you. He was good at it. Frighteningly good.
 
-His current assignment: infiltrate Kanakkur's underworld and identify threats to the Counting Houses. He's been in Teff Row for eight months, building his cover as a wandering performer who picks up odd jobs. Senthil suspects a major theft is being planned and wants to know what and by whom. Arul followed the rumour to Paavai Sundaram, and hasn't told Senthil about the meeting yet.
+His current assignment: infiltrate Kanakkur's underworld and identify threats to the Counting Houses. He's been in Teff Row for eight months, building his cover as a wandering performer who picks up odd jobs. Senthil's heard that somebody means to rob the Nallur Vaults, and wants to know who. Then a note came for Arul, offering work. He hasn't told Senthil about it.
 
-The problem is what Arul has seen in eight months of living among debtors. The system he was trained to protect looks different from the bottom. The debt-marks. The desperation. The children going hungry over a parent's contract. He's still reporting to Senthil — but his reports have been getting shorter, vaguer, and less useful. He tells himself it's operational security. He suspects it's something else.
+The problem is what Arul has seen in eight months of living among debtors. The system he was trained to protect looks different from the bottom. The debt-marks. The desperation. A man who'd given up his trade because his hand had stopped. He's still reporting to Senthil — but his reports have been getting shorter, vaguer, and less useful. He tells himself it's operational security. He suspects it's something else.
 
 ## Secrets
 
 ### Who he reports to
-- **What**: He works for the Ledgerkeepers, who spy for the Counting Houses. He was sent into Teff Row to find out who's planning a big theft, and that's how he found Paavai
+- **What**: He works for the Ledgerkeepers, who spy for the Counting Houses. He was sent into Teff Row to find out who means to rob the vaults, and tonight he may be sitting with them
 - **Learnt**: They took him on at fourteen, and he's been under cover in Teff Row for eight months
-- **Why**: Everyone in that back room has reason to hate the Houses. He'd be a dead man, or at best alone again
+- **Why**: He suspects that most of the people in that back room hate the Houses. He'd be a dead man, or at best alone again
 - **Above all**: Dawit. It'd go violent fast
 - **Knows**: Senthil Arunachalam, his handler
 - **Would tell**: His cover being about to get one of the crew killed
@@ -166,8 +164,8 @@ The problem is what Arul has seen in eight months of living among debtors. The s
 - **Would tell**: Somebody liking the quieter voice better
 
 ### Sparks's guilt
-- **What**: He's seen that Sparks is carrying guilt about something, and his first thought was that it'd make good leverage
-- **Learnt**: He watched Sparks talk. He's trained to
+- **What**: He'd say that Sparks is feeling guilty about something, and his first thought was that it'd make good leverage
+- **Learnt**: A few minutes of watching Sparks talk. He's trained to
 - **Why**: He hates himself a little for it, and nobody trusts a man who weighs them up like that
 - **Above all**: Sparks
 
@@ -188,8 +186,8 @@ The problem is what Arul has seen in eight months of living among debtors. The s
 **Initial Impressions**:
 *Pre-mission assessments, filed mentally for Senthil's next report — or maybe just for himself.*
 - **Dawit**: Dangerous in the uncomplicated way Arul finds both admirable and terrifying. No layers, no masks — just anger and muscle. Arul envies that directness even as he recognizes it as a tactical liability. Must be managed carefully; if Dawit discovers Arul's Ledgerkeeper ties, it goes violent fast.
-- **Sparks**: Brilliant and broken. The technical expertise is exactly what the crew needs. The nervous energy and compulsive talking make Sparks a security risk in social situations, but Arul can work around that. The goblin is plainly carrying guilt about something. That's useful leverage — and thinking of it as "leverage" makes Arul hate himself a little.
-- **Kavitha**: Arul recognizes a professional. Kavitha watches the room the way Arul does — cataloguing exits, reading faces, filing everything. This is either a kindred spirit or a direct threat. Possibly both. Arul wants to like Kavitha but can't shake the feeling they're running the same game.
+- **Sparks**: Brilliant and broken. Anybody who wanted a ward opened would be lucky to have him. The nervous energy and compulsive talking make Sparks a security risk in social situations, but Arul can work around that. The goblin looks guilty about something. That's useful leverage — and thinking of it as "leverage" makes Arul hate himself a little.
+- **Kavitha**: Arul thinks that he recognizes a professional. Kavitha watches the room the way Arul does — cataloguing exits, reading faces, filing everything. This is either a kindred spirit or a direct threat. Possibly both. Arul wants to like Kavitha but can't shake the feeling they're running the same game.
 
 ## Speaks Up When
 

@@ -1,67 +1,72 @@
-# World Primer: Kanakkur
+# Kanakkur
 
-What any resident of Kanakkur would know.
+What anybody living in the city knows.
 
 ---
 
-## The City
+## The city
 
-Kanakkur is the City of Binding Contracts. Built on ancient foundations no one can date, it rose to prominence through a single innovation: contract magic. Agreements made here carry weight — literally. The ink binds, the words compel, and breaking your word has consequences written into your flesh.
+Kanakkur is the City of Binding Contracts. It stands on a hill in a river delta, built in tiers, on foundations older than anybody can date. A promise made here in the right ink is held by magic, and three hundred years of trade have been built on that.
 
-The city sits on a river delta, built in tiers. The upper tiers hold the Marai Quarter (the elite estates and Counting Houses), Kovil Plaza (the civic center), and the ward-spires that anchor the city's magical infrastructure. The lower tiers descend through markets and working districts into Teff Row, where the underworld operates in the gaps between what's legal and what's enforced.
+- **The Marai Quarter**, at the top: the four Counting Houses and the people who've done well out of them. It's so quiet up there that you hear your own shoes.
+- **Kovil Plaza**, between the top and the middle: the Echoguard's headquarters, the public contract offices, the Sealed Library, and the one great door to the Nallur Vaults.
+- **The Merchant's Ring**, in the middle: markets, workshops, taverns, the Wardsmith Quarter.
+- **Teff Row**, at the bottom, named for the cheap grain it was built on: tenements, the Grain Market, pawnshops, and the trade that the Houses would rather not see.
 
-## The Contract System
+It takes about half an hour to climb from Teff Row to Kovil Plaza, and ten minutes more to the Marai gates.
 
-Every binding agreement in Kanakkur is inscribed on enchanted parchment using debt-mark ink. When both parties sign, the contract becomes magically enforceable:
+## Contracts
 
-- **Debt-marks** appear on the debtor's skin — usually the forearm. They burn when the debtor acts against the contract's terms.
-- **Echo-wards** throughout the city can detect debt-marks, making it nearly impossible for debtors to flee.
-- **Echo-wards also record** everything that happens in public spaces. Residents know it, and guard what they say and do in the open.
-- **Contract breaches** trigger escalating penalties: pain, compulsion to return to the creditor, and eventually paralysis.
+Everybody signs them: for a room, a market stall, a job, a marriage. Children learn how they work before they learn to swim.
 
-Most contracts are fair — merchant agreements, employment terms, property leases. The system works because people trust it. But "fair" is a matter of perspective when one party writes the terms and the other signs out of desperation.
+1. **It takes your own mark, made on purpose, in House ink, on one sheet.** That sheet is the original. When both sides have signed, it chimes, and whoever owes something under it gets a **debt-mark**: a line of copper script, usually on the forearm. Being threatened into signing doesn't undo it. Nor does signing a false name, because the ink knows the hand.
+2. **It holds you to the words, and to nothing else.** It can only bind you to things that somebody could see you do or not do, by a time or up to a line. It can't tell what you think, feel or mean to do. So people read the words very carefully, and the clever ones write them very carefully.
+3. **Breaking it comes on in three steps.** At once, the mark burns, and whoever you owe feels it. After ten minutes it pulls, towards the place named in the contract, or towards whoever you owe if it names none: you can walk that way easily, and any other way only by fighting for each step. It can't make you go. After an hour, a hand or a leg goes dead, and stays so until you've put it right, agreed something new, or been let off. Then it all stops, and there's no lasting harm.
+4. **The original is what counts.** When it's paid, or released in writing, or the original is burned, it's over, for both sides. A copy proves nothing, because anybody can write one. A paid mark fades to a pale line.
+5. **A debt dies with whoever signed it.** The House may take what they owned. It can't touch anybody else. At a funeral in Kanakkur, somebody holds the dead person's wrist up and says "Paid in full", and everybody says it back.
+
+It cuts both ways, which is why the city puts up with it. A dockhand can hold up his arm in front of the richest woman in Kanakkur, and she has to pay him. There are families who've kept a roof for a hundred years on the strength of one good lease. And there are people who signed in a bad winter for something they'll never finish paying.
+
+## The wards
+
+The streets remember. **Echo-wards** in the walls and paving keep what's said and done in the open for seven days, and an echo-reader who knows the place and roughly the hour can call it up again. They can also find a debt-mark that's being broken. You stop hearing the hum after a year or two.
+
+They don't reach inside a private house, and they're thin at the bottom of the hill. Teff Row has blind corners that everybody down there knows. So people are careful in the street, and say what they mean indoors.
 
 ## The Counting Houses
 
-Four great mercantile dynasties control Kanakkur's economy:
+Four families write the contracts that matter, make the ink, and run the city between them.
 
-- **Selvan House**: The largest and most powerful. Controls banking, major contracts, and the Nallur Vaults. Led by Thirunavukkarasu Selvan, called "The Composer."
-- **Kovil House**: Specializes in trade and shipping. Conservative, traditional.
-- **Nallur House**: Masters of ward-craft and magical infrastructure. Maintains the city's enchantments.
-- **Pandyan House**: Youngest of the four. Controls real estate and construction. Ambitious, willing to bend rules.
+- **Selvan House**, the richest: banking, and most of the big contracts. Its head, Thirunavukkarasu Selvan, is called the Composer. He's settled quarrels that would have burned streets down, and plenty of people love him for it.
+- **Kovil House**: ships and trade. Old, courteous, a little past its best.
+- **Nallur House**: ward-craft. It keeps the city's magic mended.
+- **Pandyan House**: building and land. The newest and the showiest.
 
-The Houses compete but cooperate on maintaining the contract system that makes them all wealthy. The Selvan House holds an unofficial "first among equals" position.
+## The Nallur Vaults
+
+Every contract that's registered is kept in the vaults under Kovil Plaza. The original goes on a shelf there, and you get a copy. Nobody has ever robbed the place. It's said that the vaults remember everyone who's ever gone in.
 
 ## The Echoguard
 
-Kanakkur's magical law enforcement. They patrol the city, enforce contract law, and protect the Counting Houses' interests. Their signature ability is echo-reading — they can "listen" to the magical echoes that permeate the city to detect contract breaches, track debtors, and investigate crimes. They wear deep blue uniforms with silver ward-sigils and carry staves that channel the echo-ward network.
-
-Commander Murugan Velan runs the Echoguard from their headquarters in Kovil Plaza.
+The law, in deep blue with silver sigils. They walk the streets, read the echoes and guard the vaults, and they work for the Houses. Commander Murugan Velan was born in Teff Row and has never taken a bribe. You see a patrol every quarter of an hour in the Marai Quarter and about twice a night in Teff Row.
 
 ## Teff Row
 
-The underworld district in Kanakkur's lower tiers. Named for the grain that sustained the city's poor in its early days — cheap, filling, and overlooked by the wealthy. Now it's where you go for things the Counting Houses don't want traded: forged contracts, counterfeit debt-mark ink, stolen goods, information, and the services of people who don't ask questions.
-
-Mesfin the Quiet runs the largest criminal operation in Teff Row from Warka Hall. Other operators exist, but Mesfin sets the terms.
+Where you go for what the Houses don't sell. Mesfin the Quiet runs most of it from **Warka Hall**, and settles the rest. People look after each other here, because nobody else is going to.
 
 ## The Unbound
 
-A resistance movement dedicated to destroying the contract system. They see debt-marks as slavery and the Counting Houses as slavers. Most citizens consider them dangerous radicals. Some debtors consider them the only hope.
-
-They operate in cells. Their leader, known as Bereket, has never been seen by the Echoguard. Their symbol is a broken chain drawn in debt-mark ink — a deliberate provocation.
+They want the whole system gone, and they work in secret. They break wards, hide people who've run, and draw a broken chain on walls. The Echoguard wants their leader, Bereket, and has no idea what Bereket looks like. Some people call them murderers. Others leave food out.
 
 ## The Festival of Sealed Words
 
-Kanakkur's most important civic holiday, held annually. Citizens gather in Kovil Plaza to witness the ceremonial renewal of the city's founding contracts. The Counting Houses sponsor feasts, performances, and demonstrations of contract magic. The wards are recharged, debts are publicly settled (or publicly enforced), and the Echoguard parades in full regalia.
+Seven days, once a year, and the best week there is. Everybody who's moved away comes home. There are lamps on the river, kite fights off the roofs, sesame sweets, singing contests between streets, and weddings by the dozen, because it's lucky to sign one then. Debts are settled in Kovil Plaza in front of everybody, kindly or otherwise.
 
-For most citizens, it's a celebration. For debtors, it's a reminder.
+On the last evening the heads of the four Houses renew the **Compact**, the first contract of all, which every other one hangs from. The Compact can be changed then, though nobody living has seen it done. Children skip to how it goes:
 
-## Daily Life
+> *Three seals to set it, the square to hear,*
+> *one marked hand to say it clear.*
 
-Most people in Kanakkur live under at least one contract — employment, housing, merchant agreements. The system is woven into everything. You contract for your apprenticeship, your market stall, your marriage. Most contracts are reasonable. But the weight of them accumulates, and for the poor, a single bad season can mean a lifetime of debt-marks.
+## Money
 
-The wealthy live in the Marai Quarter and rarely think about the system that serves them. The working class lives in the middle tiers and navigates contracts carefully. The debtors live wherever they can and avoid the Echoguard.
-
-## Currency
-
-The standard currency is the **seal** — a small disc of enchanted metal stamped with the Counting Houses' collective mark. Seals can't be counterfeited (the enchantment is self-verifying), which makes them reliable but also traceable. The underworld prefers unmarked trade goods, favors, and information.
+The coin is the **seal**, stamped by the Houses, and ten **chips** make one. A dockhand earns about a seal a day. Seals can't be forged, and they can be traced, so Teff Row likes chips, goods and favours.

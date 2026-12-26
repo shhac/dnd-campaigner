@@ -1,24 +1,36 @@
 {
   "cover": {
-    "pitch": "Contracts here are magic, and they burn if you break them. Tonight somebody is offering a job that pays in freedom.",
-    "text": "In Kanakkur, a contract is magic. Sign one and it leaves a mark on your arm, which burns if you go against it or try to get away. Four great Houses write the ones that matter, and everybody owes somebody. The streets remember what’s said in them, so people are careful.\n\nTonight a clerk from the richest House has asked four strangers to a back room, in the part of town where nobody asks questions.",
+    "pitch": "Contracts here are magic, and they burn if you break them. Tonight somebody is offering a job, and it isn’t only money she’s paying with.",
+    "text": "In Kanakkur, a contract is magic. Sign one and it leaves a mark on your arm, which burns if you go against it, and pulls at you till you put it right. The one mercy is that a debt dies with whoever signed it. Four great Houses write the contracts that matter, and the streets remember what’s said in them, so people are careful.\n\nTonight a clerk from the richest House has asked four strangers to the back room of a pawnshop, in the part of town where nobody asks questions.",
     "lines": {
       "dawit-tessem": "Muscle. Uses one word where other people need three.",
       "arulchelvan-maran": "Plays the lute, and has a story and a smile for everybody.",
       "fikru": "Goes by Sparks. Gets through locks and wards, and never stops talking.",
-      "kavitha-nair": "Gets in and out of places. You’d pass her and not remember it."
+      "kavitha-nair": "A scholar, she says. You’d pass her and not remember it."
     }
   },
-  "time": {"hour": "21:30", "coming": [
-    {"what": "The Festival of Sealed Words begins", "day": 3, "hour": "9:00", "known": true}
-  ]},
+  "money": [{"seal": 10, "chip": 1}],
+  "time": {
+    "hour": "21:30",
+    "dark": ["18:30", "6:00"],
+    "coming": [
+      {"what": "Mesfin’s runner comes to the shop with a summons for Dawit", "day": 1, "hour": "21:50"},
+      {"what": "Paavai has to be back inside Selvan House before the night porter locks up", "day": 1, "hour": "23:00"},
+      {"what": "The Festival of Sealed Words opens", "day": 3, "hour": "9:00", "known": true},
+      {"what": "The first payment falls due on the eleven woken debts, and none of them can make it", "day": 3, "hour": "12:00"},
+      {"what": "Paavai’s day-book is checked against what the vaults remember of her", "day": 4, "hour": "8:00"},
+      {"what": "Bereket’s people go in under the plaza with powder", "day": 6, "hour": "2:00"},
+      {"what": "The Compact is renewed in Kovil Plaza, on the last evening of the Festival", "day": 9, "hour": "19:00", "known": true}
+    ]
+  },
   "early": [
-    {"what": "A contract signed in Kanakkur marks your skin, and the mark burns, drags you back and at last cripples you if you break it", "scene": 1},
-    {"what": "What Paavai found, and why it frightened her enough to betray the House she's worked at for eighteen years", "scene": 1},
-    {"what": "What she wants stolen, from whom, and what each of them would get for it", "scene": 1},
-    {"what": "The wards in the streets record what people say and do there, which is why they're meeting in a pawnbroker's back room", "scene": 1},
-    {"what": "Selvan House is the strongest of the four families whose contracts run the city, and the Echoguard work for the families", "scene": 2},
-    {"what": "The Festival of Sealed Words is two days off, and what it changes for anyone who means to rob a vault", "scene": 2}
+    {"what": "A contract signed in Kanakkur marks your skin, and if you break it the mark burns, then pulls at you, and at last a hand or a leg goes dead", "scene": 1},
+    {"what": "A debt is supposed to die with whoever signed it, and Hagos has his dead father’s mark on his arm all the same", "scene": 1},
+    {"what": "What Selvan House means to do, in one plain sentence: your debts would pass to your children, for ever", "scene": 1},
+    {"what": "What Paavai wants brought out of the vaults, why a copy won’t do, and what each of them would get for it", "scene": 2},
+    {"what": "It all has to be done before the last evening of the Festival, in eight days, when the Compact is renewed", "scene": 2},
+    {"what": "The streets remember what’s said in them, and this room doesn’t", "scene": 2},
+    {"what": "What Mesfin the Quiet is to Teff Row, once somebody has to go and see him", "scene": 3}
   ],
-  "places": ["Kanakkur", "the Marai Quarter", "Kovil Plaza", "Teff Row", "the Nallur Vaults", "Warka Hall"]
+  "places": ["Kanakkur", "the Marai Quarter", "Kovil Plaza", "the Merchant's Ring", "Teff Row", "the Nallur Vaults", "Warka Hall", "the Grain Market", "the Sealed Library"]
 }

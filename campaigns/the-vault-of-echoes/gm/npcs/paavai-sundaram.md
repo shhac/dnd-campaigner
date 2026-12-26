@@ -1,52 +1,25 @@
 # Paavai Sundaram
 
-**Role**: Quest Giver / Ally
-**Location**: Selvan House (day job) / Teff Row (meetings)
-**Campaign**: The Vault of Echoes
+She's asking for something enormous, and she's right about nearly all of it. Selvan House by day, the Sealed Library at noon, Hagos's shop if she dares.
 
-**Their own page**: `cast/paavai-sundaram.md`, which is all that whoever plays them is given
-
-## Quick Reference
-
-| | |
-|---|---|
-| **Race** | Human |
-| **Occupation** | Senior clerk, Selvan House contract archives |
-| **Age** | 34 |
-| **Status** | Alive |
-
-## Relationship to Party
-
-**First Impression**: Desperate but organized. She's rehearsed this pitch. She's also clearly out of her depth in Teff Row and trying not to show it.
-
-**Current Disposition**: Hopeful but frightened
-
-**History with Party**: Recruited each member separately through intermediaries
-
-## Combat Stats (if needed)
-
-**Use Stat Block**: Commoner (with expertise in Investigation)
-**AC**: 10 | **HP**: 4
-**Notable Abilities**: None — Paavai is not a combatant. Her value is knowledge and access.
-
-## Plot Relevance
-
-**Connected To**: The Nallur Vaults, the Ādhāra Protocol, Selvan House internal politics
-
-**Potential Uses**:
-- Primary source of vault intelligence — guard rotations, ward schedules, access codes
-- Moral anchor for the heist — she reminds the crew why they're doing this
-- Vulnerability — she can be captured, compromised, or killed, raising stakes dramatically
-- If the crew needs a way into Selvan House functions, her clerk credentials provide access
+Their own page, `cast/paavai-sundaram.md`, is all that whoever plays them is given. Tell them the rest in a brief, if they find it out.
 
 ## What they don't know
+- What's really on Levels 5 and 7. That's act 2
+- She thinks Fikru only mended wards, that Dawit's contract is on a shelf, and that Kavitha's a scholar. See `gm/items/paavais-folio.md`
+- The Composer has begun to wonder about her. He'd rather offer her something than arrest her
 
-- Her access to the upper vaults has already been flagged as "anomalous" by the Ledgerkeepers' monitoring system — she has weeks, not months, before someone investigates.
+## What they do next
+- Day 1, 23:00: in by the back door, or written down as late
+- Every noon: the public desk at the Library
+- Day 3, if the party's said no: tries it alone while everyone's in the plaza, and is caught on Level 4 by Anbarasi, who's embarrassed about it
+- Day 4, 8:00: her day-book's checked. If somebody's helped her fix it, or she's told her supervisor a good enough story, she's back at noon. If not, she's in a locked office at Selvan House with a cup of tea, and Yazhini's been asked to come and sit with her
 
-## GM Notes
+## What moves them
+Exact questions, and people who say what they don't know. She'll tell the truth to anybody who's told her something true first. She'll go home sooner than see Hagos hurt.
 
-Paavai is the heart of Act 1. She provides the mission briefing, the moral justification, and the practical intelligence the crew needs. She's also the most vulnerable person in the story — no combat skills, no powerful allies, no escape plan beyond "the heist works."
+## If it comes to a fight
+She doesn't. Commoner, AC 10, 4 HP. She'll hit somebody with a ledger if they've got hold of Yazhini.
 
-Her sister at Kovil House is a pressure point the Composer can exploit. If Selvan House suspects Paavai, they'll threaten the sister first.
-
-Paavai's connection to the Unbound should surface mid-Act 1 — it complicates the crew's relationship with both factions. The Unbound expected Paavai to work with them exclusively. Learning she hired an independent crew will anger Bereket.
+## Playing them
+She isn't a mouthpiece. She has opinions about the plan, she's sometimes wrong, and she's quite funny when she's too tired to be frightened. If somebody proposes burning the whole vault, she argues.

@@ -1,17 +1,13 @@
 # Style
 
-**Campaign**: The Vault of Echoes
-
-## Narrative Style
-
 **narrative_style**: hybrid
 
-Uses clear speaker labels with flowing prose. Dialogue is attributed but woven into descriptive narrative rather than bare script format. Descriptions maintain cinematic quality while keeping conversation easy to follow.
+Label who's speaking, and let the talk run inside flowing prose. Keep it easy to follow.
 
-## Tone Notes
-
-- Heist-film tension: plans going wrong is more interesting than plans going right
-- Moral grayness — no one is purely good or evil, including the party
-- Style matters — the crew should look competent even when improvising
-- The city is a character: Kanakkur's contracts, echoes, and wards are always present
-- Humor lives in the cracks between tension, not in slapstick
+- **A caper.** Quick, stylish and tense, and funny in the cracks. Plans go wrong in interesting ways, and the people in them stay good at what they do.
+- **Say the small print aloud.** When a contract matters, read out its actual words, and let people find the hole.
+- **The harm is quiet.** A hand that's stopped. A sleeve kept down. No torture, and nobody screaming to make a point. Don't use a child to make one, either.
+- **Nobody's only on one side.** Everyone's got a reason that they'd say aloud.
+- **The city's worth it.** Once a scene, something that somebody would miss: a smell of frying onions, a kite, a chime from a window, a rude song.
+- **Leave their insides alone.** Say what people can see. What it's like to be the four of them is up to whoever's playing them, so don't narrate a guilty look on someone who's hiding something.
+- **Coincidence only ever makes things worse.** Things don't fall out of folders to help. If they need to know something, somebody tells them, or it's there when they look.

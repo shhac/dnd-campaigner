@@ -1,125 +1,41 @@
-# Story State: The Vault of Echoes
+# Opening state
 
-> **Last Updated**: Campaign Start
->
+What's true as play begins, including what the party can't see.
 
-## Current Situation
+**Where and when**: the back room of Hagos's shop in Teff Row, half past nine at night, day 1. The Festival opens on day 3 at nine in the morning.
 
-**Location**: Kanakkur, Teff Row — a back room in Hagos's shop (the fence's establishment)
-**Time**: Late evening, two days before the Festival of Sealed Words
-**Immediate Context**: Paavai Sundaram has called a meeting. Four strangers are about to learn why a Selvan House clerk is willing to risk everything — and what she needs them to steal.
+## What's actually happening
 
-## Heat Tracker
+Hagos's father, Berhane, mended clocks, and died in the spring. He'd owed Selvan House ninety seals for the lease of the shop, and his friends held up his wrist and said "Paid in full". Nine days ago Hagos woke up with his father's mark on his own left arm, in his father's words, over his father's name. He never signed anything.
 
-**Current Heat**: 0 / 5
+He showed one person. **Paavai Sundaram** has been his friend for fifteen years, since she found the clause that saved this shop. She went to look up the lease. Tucked into it was an order that shouldn't have been there. She copied it out. When she went back the next morning, it had gone.
 
-| Level | Description | Effects |
-|-------|-------------|---------|
-| 0 | Ghost | No attention. Free movement. |
-| 1 | Whisper | Rumors circulating. Echoguard aware something happened. |
-| 2 | Noticed | Active investigation. Random patrols increased. Contacts get nervous. |
-| 3 | Hunted | Descriptions circulating. Safe houses compromised. Faction NPCs refuse meetings in public. |
-| 4 | Wanted | Echoguard deploying echo-trackers. Leaving the city becomes difficult. Informants selling information. |
-| 5 | Cornered | Full lockdown. Ward-net active. Every faction forced to pick a side. |
+**It was an order for a trial.** There's an old line in the Compact that lets a House try a new clause on its own sheets for one season, before the square hears it. Selvan House is trying this one on eleven debts whose signers were already dead, all in Teff Row, all with grown children. It needs nobody's agreement. It lapses when the Compact's renewed, unless the clause is sealed then. The order says where the clause itself is kept: *Sealed Archive, Level 5*. Of the people in this story who aren't on the Composer's side, only Paavai knows that there are eleven.
 
-**Heat Change Triggers**:
-- Failed stealth or deception in faction territory: +1
-- Public violence or magic use: +1
-- Witness left alive after infiltration: +1
-- Faction ally covers for the party: -1
-- Successful misdirection or frame job: -1
-- Downtime spent laying low (per full day): -1
+**What the eleven owe, and when.** Every House loan has the same line in it: *payment shall be made in Kovil Plaza, by the hand that made this mark, or by another on that person's behalf while they live.* Nobody noticed what that does. The debts have come back, and nobody alive can pay them. The first payment on all eleven falls due **at noon on day 3**. For Hagos it's four seals out of ninety, and *in default, the shop*.
 
-**Natural Decay**: Heat decreases by 1 per full narrative day where the crew takes no faction-visible actions (no reconnaissance, no NPC meetings, no vault approach). The crew must actively "lay low" — staying in safe houses, avoiding known contacts.
+**Why tonight.** This morning her supervisor, Muthu, asked for her day-book. It'll be checked against what the vaults remember of her when the office opens on day 4. For the afternoon that matters it says *Registry, copying marriage lines*, and the vaults have her on Level 2 with somebody else's lease in her hand. The book's in Muthu's desk, on the second floor of Selvan House. (Changing the page is a forger's work, DC 13. Or somebody could have a good reason to have asked her for that lease, in writing. Or Ponni at the Registry could be persuaded to call up the wrong afternoon.) She's told nobody, not even Hagos. If somebody asks her straight out why it can't wait, she'll fiddle with her spectacles and say it's the Festival.
 
-## Active Quests
+**The porter.** Kidane Alemu is on the list too. He's twenty-six, and carries loads at the river. The mark on his arm is his mother's, and she's been dead two years. He's sure that it's a mistake, because he never signed, and he's been asking for somebody to tell him so. Her loan says *the debtor shall be in the house on Lamp Alley from nine at night until dawn, until it be paid*. Tonight, at nine, he gave up asking, and left. It's half past, so it's pulling him home, and it stops the moment he's indoors again. If he's still out at ten, he loses the use of a leg. He lives in the next house, with Senait, his wife, a laundress with a short way of talking and a long memory for kindness. Selvan House felt it, and somebody's written down *breach*, and the time.
 
-### Primary Quest: The Nallur Vault Job
-- **Objective**: Break into the Nallur Vaults beneath Kovil Plaza and retrieve evidence of the Ādhāra Protocol
-- **Given By**: Paavai Sundaram (Selvan House clerk)
-- **Known Information**: Paavai claims Selvan House is hiding something that could destroy the contract system — or make it permanent. She has partial access codes but needs a crew.
-- **Current Progress**: Recruitment phase. The crew has not yet agreed to the job.
+**The hum.** There's a very faint one in the back room, and there oughtn't to be. It's Hagos's arm. Detect Magic shows a line of it on his left forearm, through the sleeve. Identify gives a name that isn't his: *Berhane*.
 
-### Secondary Quests
-- [ ] Dawit's Debt: Find a way to settle or escape Mesfin the Quiet's hold
-- [ ] Arul's Mission: Report intelligence to Ledgerkeeper handler Senthil — or decide where loyalties truly lie
-- [ ] Sparks' Redemption: Prove the wards can be broken by the one who helped build them
-- [ ] Kavitha's Objective: Complete the foreign intelligence mission — or go rogue
+## Who's in the building
 
-## Party Status
+- **The shop** is at the front, on Lamp Street: a counter with a hand crossbow under it, shelves to the ceiling, a bell on the door. The street's wards reach as far as the counter.
+- **The back room** is behind a curtain. One table, five chairs that don't match, a lamp, a stove with a kettle, and a barred slit with a shutter, looking on the alley. The wards don't reach it. **Somebody standing in the shop can hear raised voices through the curtain, and nothing quieter.**
+- **The alley door** is bolted on the inside. Kidane and Senait's door is four steps away.
+- **The stair** goes up to Hagos's bed and a trapdoor to the roof, and the roofs go most of the way to the Grain Market.
 
-**Hit Points**:
-- Dawit Tessem: 28/28
-- Arulchelvan Maran: 21/21
-- Fikru (Sparks): 24/24
-- Kavitha Nair: 24/24
+Hagos is supposed to tell Mesfin about anything unusual that happens here. He hasn't told him about tonight. Mesfin knows, because he sent Dawit to it.
 
-**Spell Slots Remaining**:
-- Arul: 1st: 4/4, 2nd: 2/2
-- Sparks: 1st: 3/3
+## Who they are to each other
 
-**Resources**:
-- Gold: Individual starting funds (see character sheets)
-- Rations: Urban campaign — food purchased as needed
-- Notable consumables: None yet
+Strangers. Paavai wrote four notes. Each of them came by a road that she can explain, and she's wrong about something in each case: see `gm/items/paavais-folio.md`.
 
-**Conditions/Effects**:
-- Dawit: Debt-mark (left forearm) — Mesfin the Quiet's contract. Burns when Dawit considers fleeing the city.
-- Kavitha: Maintaining "Kavitha Nair" identity — true form unknown to the party
+## Threads
 
-**Exhaustion Levels**:
-- None
-
-## Recent Events Summary
-
-No sessions played yet. The campaign opens with Paavai Sundaram bringing four strangers together in a back room in Teff Row. Each has been recruited separately — approached because of their specific skills and, more importantly, because each has a reason to want the Counting Houses brought low.
-
-## Unresolved Threads
-
-- What exactly is in the Nallur Vaults?
-- What is the Ādhāra Protocol?
-- Can Paavai be trusted?
-- What does Mesfin the Quiet want beyond Dawit's debt?
-- Who is Kavitha Nair really?
-
-## NPC Relationships
-
-| NPC | Disposition | Last Interaction |
-|-----|-------------|------------------|
-| Paavai Sundaram | Nervous ally | Recruiting the crew |
-| Mesfin the Quiet | Creditor (Dawit) | Holds Dawit's debt-mark |
-| Senthil Arunachalam | Handler (Arul) | Arul's Ledgerkeeper contact |
-| Hagos | Neutral/mercenary | Providing the meeting space for a fee |
-
----
-
-## Quick Reference
-
-| Topic | Document |
-|-------|----------|
-| World basics | [../common/world.md](../common/world.md) |
-| Factions | [factions/](factions/) |
-| Faction standings | [faction-standings.md](faction-standings.md) |
-| The vault target | [locations/nallur-vaults.md](locations/nallur-vaults.md) |
-| Selvan House head | [npcs/thirunavukkarasu-selvan.md](npcs/thirunavukkarasu-selvan.md) |
-| **Story arcs** | [story-arcs/UNLOCK.md](story-arcs/UNLOCK.md) |
-
-## GM Notes (Secret)
-
-### Character Secrets
-
-| Character | Secret | How Discovered | Story Hook |
-|-----------|--------|----------------|------------|
-| Arul | Ledgerkeeper agent, reporting to Senthil | If crew intercepts a dead drop or Senthil contacts Arul publicly | Trust crisis — does Arul choose the crew or the mission? |
-| Kavitha | Changeling spy from a foreign power | If Kavitha drops the disguise or is exposed by echo-ward | Identity crisis — the ghost has no true face |
-| Sparks | Built the ward-layer that protects the Nallur Vaults | If someone recognizes the ward signature or Sparks admits it | The breaker is haunted by what they helped create |
-| Dawit | Mesfin is holding leverage beyond the debt — Dawit killed someone | If Mesfin reveals it or Dawit confesses | The muscle has blood on his hands |
-
-### Upcoming Planned Events
-
-See story-arcs/act-1.md for current act secrets, NPC motivations, and planned events.
-
-### Consequences Pending
-- Paavai's absence from Selvan House will eventually be noticed
-- Mesfin expects Dawit to do a "small job" as interest payment — this will conflict with heist planning
-- The Festival of Sealed Words creates both opportunity (distraction) and risk (increased Echoguard presence)
+- **The rhyme** in `common/world.md` is the actual procedure for changing the Compact, and everybody has known it since they were six. Don't point it out. Have children skipping to it in the background at least once a session.
+- **"Paid in full."** People say it for all sorts of things: a drink, a favour, a grudge. After the first scene it ought to sound different.
+- **Other old marks.** Somebody at the well keeps her sleeve down in the heat. A cobbler asks what a mark looks like when it isn't yours. Most of the eleven think that they're the only one.
+- **The vaults leak.** Now and then, near the plaza, a voice says a few words from forty years ago, and people walk a little faster.

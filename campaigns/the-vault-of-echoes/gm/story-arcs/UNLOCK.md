@@ -1,24 +1,18 @@
-# Story Arc Unlock Conditions
+# Unlocking acts
 
-## Act 1: The Planning Phase
+An act opens when there's something in it that the Game Master needs, whatever the party has or hasn't managed. Nothing they fail at can lock one, and nothing they refuse to do can either.
+
+## Act 1: The Small Print
 **Status**: UNLOCKED
-**Read**: story-arcs/act-1.md
 
-## Act 2: The Heist
+## Act 2: Below
 **Status**: LOCKED
-**Preconditions**:
-- Party has agreed to the job and completed reconnaissance of the Nallur Vaults
-- Party has acquired at least two of three Echo Key components
-- Heat is at 2 or below (or the party has made a deliberate choice to go loud)
-- Minimum sessions: 3
-**Foreshadowing hints**: The echo-wards hum louder at night. Selvan House servants have been seen carrying sealed boxes into the vaults at unusual hours.
-**Read when unlocked**: story-arcs/act-2.md
+**Unlocks when**: anybody of the party goes lower than Level 3 of the vaults, or comes to its drowned stair; or Arul goes looking for where he came from; or somebody asks Deepa about the water, or gets a look at the Compact; or day 5 begins
 
-## Act 3: The Reckoning
+**Foreshadowing the GM may use now**: Old voices near the plaza, a few words at a time. The spires burning a little too bright. Someone who's paid off every debt they had, holding a sleeve down. Children skipping to the rhyme.
+
+## Act 3: In Good Standing
 **Status**: LOCKED
-**Preconditions**:
-- Party has entered (or attempted to enter) the Nallur Vaults
-- Party has discovered the Ādhāra Protocol's true nature
-- At least one major betrayal or secret has been revealed
-**Foreshadowing hints**: The Composer has been absent from public functions. Debt-marks across the city flare simultaneously, just for a moment — then fade. The old wards in the city foundations pulse with a rhythm that wasn't there before.
-**Read when unlocked**: story-arcs/act-3.md
+**Unlocks when**: day 8 begins, or the Composer finds out about the party and asks them to supper, or somebody of the party means to change, burn or steal the Compact
+
+**Foreshadowing the GM may use now**: Carpenters building a stage in Kovil Plaza, with four chairs on it and a fifth place, standing. The Composer stopping in the street to ask a debtor after his family.

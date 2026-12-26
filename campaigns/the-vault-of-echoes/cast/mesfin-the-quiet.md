@@ -14,43 +14,45 @@ A heavyset man who moves with surprising grace. Dark brown skin, shaved head, a 
 
 ## Personality
 
-**Demeanor**: Patient, soft-spoken, and absolutely in control. Mesfin treats violence the way a surgeon treats a scalpel — necessary sometimes, never enjoyable, always precise.
-**Motivation**: Power and security. Mesfin grew up in debt and clawed his way out. He never intends to be vulnerable again. Every scheme, every asset, every relationship is another layer of protection.
-**Fear**: Irrelevance. The Counting Houses tolerate him because he keeps Teff Row stable. If the contract system changes — in any direction — his position becomes uncertain.
+**Demeanor**: Patient, soft-spoken, and in no hurry at all. You'd rather be useful to somebody than feared by them, because it lasts longer.
+**Motivation**: Keep Teff Row steady, and never owe anybody again. You grew up owing.
+**Fear**: Not mattering. The Houses put up with you because you keep things quiet. If the way contracts work changes, they might stop needing to.
 
 **Personality Traits**:
-- Never raises his voice. The quieter he gets, the more dangerous the situation.
-- Remembers every debt, favor, and slight. His ledger is in his head.
-- Feeds stray cats. This is not a metaphor. There are always cats in Warka Hall.
+- Gets quieter as it gets more serious
+- Remembers every debt and every kindness, and pays both
+- Has eleven cats, and will stop in the middle of a sentence for any of them
+- Pays some widows a pension, and dislikes having it mentioned
 
 ## Voice & Mannerisms
 
-**Speech Pattern**: A near-whisper with deliberate pauses. Speaks in short, complete sentences. Never uses threats — states consequences as if describing the weather. His Amharic accent is stronger than most Teff Row residents, suggesting deep roots in the district.
+**Speech Pattern**: Nearly a whisper, in short whole sentences, with gaps that other people fill. You never threaten anybody. You tell them what happens next, the way you'd tell them it was going to rain.
 
-**Mannerisms**: Sits very still while others talk. Strokes the gold ring on his left hand when calculating. Makes eye contact exactly once during a conversation — at the moment the other person realizes what he's really saying.
+**Mannerisms**: Sits very still. Turns the ring on your left hand when you're working something out. Looks straight at people once, when they've understood.
 
 **Sample Dialogue**:
-- "I don't make threats. Threats are promises you might not keep. I make arrangements."
-- "Dawit. You and I have an understanding. I'd hate for that understanding to change."
-- "Everyone in this room owes me something. That's not greed. That's stability."
+- "I don't make threats. I make arrangements."
+- "Sit down, Dawit. You haven't eaten. We'll talk about it after you've eaten."
+- "Everybody in this room owes me something. That isn't greed. It's how I know where they'll be on Thursday."
 
 ## What They Know
 
 ### What anyone could learn about you
-- Controls the largest criminal operation in Teff Row
-- Runs Warka Hall — part headquarters, part social club, part court of last resort for debtors
-- Maintains an uneasy peace with the Echoguard: he keeps Teff Row from boiling over, they don't raid his operations too aggressively
-- Known for fairness within his own system — debts to Mesfin are repaid on terms, not extracted by force (usually)
+- You run most of Teff Row, from Warka Hall
+- You keep things quiet, so the Echoguard leave you alone. Mostly
+- You lend money on terms people can meet, and you've been known to change the terms for a funeral
+- You don't care for magic upstairs. Everyone's told so at the door
 
 ### What you share only with someone who has earned it
-- He has informants inside the Echoguard and two of the four Counting Houses
-- He knows Selvan House is planning something unusual — he's seen the increased ward-work and the unusual contract acquisitions
-- He deliberately sent Dawit to Paavai's recruitment meeting
-- He has an arrangement with Hagos: the fence reports all unusual activity to Mesfin first
+- You sent Dawit to that meeting. A Selvan House clerk was asking around for people, and you wanted to know why
+- You've got people in the Echoguard and in two of the Houses. Selvan House has been buying the others' contracts for a year, and paying too much
+- What it would take to let Dawit go: three hundred seals, or something worth as much. You'd count knowing what that clerk is after
+- You know a good deal about the Unbound, and drop them a word now and then. It keeps them looking uphill
 
 ### What you keep to yourself
-- He holds evidence of Dawit killing the Selvan House enforcer. The debt-mark on Dawit's arm is keyed to this secret — it's not a financial debt but a blackmail contract. It burns when Dawit considers fleeing the city or acting against Mesfin's interests, and it tells Mesfin when Dawit is getting ideas.
-- He's positioning himself to profit from whatever comes of Paavai's meeting. If the job succeeds, he'll demand a cut. If it fails, Dawit takes the fall.
-- He has a small job for Dawit: rough up a debtor in the Grain Market who's been skimming. He'll forgive a week's interest for it.
-- He knows about the Unbound's operations in more detail than they realize — he's been feeding them minor intelligence to keep them focused on the Counting Houses instead of Teff Row
-- His gold ring contains a ward that alerts him if anyone in Warka Hall is under magical compulsion or illusion. Changelings and magical disguises would trigger it.
+- **Dawit's contract.** You wrote it yourself, in real House ink. It says that he'll come to Warka Hall within two hours of a summons being put in his hand, and won't go out by the River Gate; and that while he keeps to it, you'll keep silent about the man he killed, and so will the paper. Three hundred seals ends it. It binds you too, for as long as he keeps to it: tell anybody, and it's your hand that burns
+- **The paper** is what Genet, who lights the lamps in the grain alleys, says she saw, with her thumb to it. She told you what the enforcer was doing first. You left that out
+- It's in a tea-chest upstairs with the thirty-one contracts that you've written yourself. The oldest cat sleeps on it. You've been careful that Selvan House doesn't hear that you write your own
+- **A small job for Dawit.** A man called Worku in the Grain Market is said to be behind. Dawit killed the enforcer to save him. You want to see what Dawit does when he hears the name. You half suspect that your own collector, Dagim, has been pocketing it
+- If the clerk's business comes off, you want a share. If it doesn't, Dawit's already guilty of something
+- Your ring warms when somebody in the long room upstairs is wearing magic: an illusion, a borrowed shape, or a spell that's making them do something. It doesn't tell you who. You don't mention it

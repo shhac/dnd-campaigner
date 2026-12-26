@@ -2,21 +2,20 @@
 
 ## What he doesn't know
 
-**The Echo Key**: Sparks doesn't know it still exists. When he was expelled, he assumed the guild destroyed the maintenance access tool he'd built as a backdoor into the ward system. It was broken into three pieces instead. His sheet describes the tool but not the name "Echo Key" or its survival. Locations of the pieces are in `gm/story-arcs/act-1.md`.
+- **The tool wasn't melted down.** It's in three pieces: `gm/items/echo-key.md`. The guild slip in Paavai's folio says so to anybody who'd recognise it, and he would.
+- **The little door on Level 4 is still there.** It's drawn in the corner of Paavai's plan, with his own signs round it.
+- **His letter was kept.** It's in a box in the Registry, on Level 1, with the date on it. Paavai was told to lose it.
+- **Nallur thinks of him at four in the morning**, and hasn't written.
+- **Aunt Zenebu knows** all of it, and has kept his room.
 
-Learning that the Echo Key survived — and that reassembling it could bypass his masterpiece — will be a complex moment: relief that a way in exists, horror that his "safety measure" was compromised, and pride that the tool he built still works.
+## Things to give him
 
-**The access point**: the maintenance access he built on Level 4 also survives. See `gm/locations/nallur-vaults.md` and `gm/story-arcs/act-2.md`.
+- Wards that work, and are beautiful, and look after somebody. He's forgotten that there are any.
+- Someone else's bad ward to put right.
+- The minute before: what was done to somebody just before they "agreed", which the Houses leave out when they play it back. It's still down there, for anyone who's ever been made to sign. He's the only person who'd know how to ask for it.
 
-**Whistle**: The spider is his externalized coping mechanism. Whistle's "personality" is entirely projected by Sparks, but the projection is real enough that threatening Whistle is a good way to make him dangerous.
+## Playing round him
 
-## Triggers
+Whistle's what he says things to when he can't say them to anybody. Let other people talk to Whistle.
 
-He may act privately if he:
-- Has a chance to recover his original ward-sketches from the Echoguard's sealed archive
-- Discovers the ward system has been modified since his expulsion (who changed his work?)
-- Finds evidence that his echo-memory system has been used to alter records (his design shouldn't allow that)
-
-## Where this could go
-
-**Future development**: The heist will force Sparks to face his masterpiece from the inside. Walking through the wards he designed, seeing how they've been used (and misused), and ultimately choosing to unmake them — that's the arc. The question isn't whether he can break the vaults. It's whether he can forgive himself for building them.
+His secret's a good one, so don't give it away for him. If someone looks at the plan while he's there, tell him privately what he sees, and leave his face to him.

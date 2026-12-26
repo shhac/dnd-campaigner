@@ -1,50 +1,24 @@
 # Hagos
 
-**Role**: Neutral / Mercenary Contact
-**Location**: Hagos's shop, Teff Row
-**Campaign**: The Vault of Echoes
+The man with the mark, and the back room. The first person in the story whom it's happened to.
 
-**Their own page**: `cast/hagos.md`, which is all that whoever plays them is given
+Their own page, `cast/hagos.md`, is all that whoever plays them is given. Tell them the rest in a brief, if they find it out.
 
-## Quick Reference
+## What they don't know
+- Paavai's day-book. When he finds out that she didn't tell him, it's the only time that he shouts
+- Mesfin already knows about tonight
+- His father left a letter in the back of the shop's oldest clock. It's a receipt for the clause she found fifteen years ago, with *worth every chip* on it
 
-| | |
-|---|---|
-| **Race** | Halfling |
-| **Occupation** | Fence, pawnbroker, information trader |
-| **Age** | 44 |
-| **Status** | Alive |
+## What they do next
+- Day 2, evening: counts his money and goes to see a bargeman
+- Day 3: pays Mesfin his cut, short, and is asked to come upstairs
+- Day 4, if Paavai isn't at the Library: closes the shop for the first time in twenty-two years, and gives the party her packet
 
-## Relationship to Party
+## What moves them
+Haggling. Being thanked. Anybody who asks about the clocks. He'd sell most people, and he's decided that he won't sell these before he's noticed deciding.
 
-**First Impression**: Business as usual. Four strangers need a room; he has a room. The clerk who arranged it paid in advance.
+## If it comes to a fight
+Spy, AC 13, 22 HP, a hand crossbow under the counter that he's never fired. He'd rather go over the roof.
 
-**Current Disposition**: Neutral (transactional)
-
-**History with Party**: Providing the meeting space for Paavai's recruitment
-
-## Combat Stats (if needed)
-
-**Use Stat Block**: Spy (modified — halfling)
-**AC**: 13 (leather) | **HP**: 22
-**Notable Abilities**:
-- Halfling Luck
-- Brave (advantage on saves vs frightened)
-- Naturally Stealthy
-- Carries a concealed hand crossbow under the counter
-
-## Plot Relevance
-
-**Connected To**: Teff Row underworld, equipment acquisition, information flow
-
-**Potential Uses**:
-- Source for specialized heist equipment (ward-components, disguises, tools)
-- Information broker — knows what's happening in Teff Row and can find out about other districts
-- Mesfin pipeline — anything told to Hagos reaches Mesfin eventually
-- His Nallur House contact could provide ward-bypass components (for a significant price)
-
-## GM Notes
-
-Hagos is a utility NPC — useful, colorful, and reliably self-interested. He adds flavor to Teff Row scenes and provides a transactional interface for the crew's shopping and information needs. Don't make him too helpful or too obstructive; he's a merchant, and merchants serve whoever's buying.
-
-His reporting to Mesfin is a known quantity — the crew should eventually realize that anything they discuss in Hagos's shop reaches Mesfin. This creates a useful information management challenge.
+## Playing them
+He's the way into the story, so let people like him. The patter's real. It's also how you know when he's upset, because it stops.

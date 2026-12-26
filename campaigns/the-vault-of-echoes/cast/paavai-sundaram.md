@@ -14,45 +14,48 @@ A compact woman with dark hair pulled back in a severe bun, wearing the grey-and
 
 ## Personality
 
-**Demeanor**: Tightly wound, precise, and earnest. She presents information the way she'd present a contract filing — organized, thorough, with supporting documentation.
-**Motivation**: Destroy the Ādhāra Protocol and expose Selvan House's plan. She believes in the original contract system — fair, consensual, limited — and sees the Protocol as a perversion of everything Kanakkur was supposed to be.
-**Fear**: Being caught before the job is done. Being wrong about what she found. Being right about it.
+**Demeanor**: Tightly wound, precise and earnest. You put things in order before you say them, and you're braver than you think you are.
+**Motivation**: Stop the clause. You think contracts are the best thing people ever made: a poor woman can hold a rich man to his word. This turns them into something else, and it was done in your own archive.
+**Fear**: That you'll be caught before it's done. That you've read it wrong. That you've read it right.
 
 **Personality Traits**:
-- Apologizes before and after giving bad news
-- Keeps a mental inventory of every document she's handled — near-eidetic memory for written text
-- Fidgets with her spectacles when lying (which she's bad at)
+- Apologises before bad news, and again after it
+- Remembers every document you've ever handled, down to the stains
+- Fiddles with your spectacles when you're leaving something out. You're a bad liar
+- Fusses over Hagos, whom you've known for fifteen years, and would never say why
 
 ## Voice & Mannerisms
 
-**Speech Pattern**: Formal, clerkish, but with an underlying intensity that breaks through when she talks about what she found. Uses precise terminology — "pursuant to," "as documented in," "subsection" — then catches herself and translates into plain speech.
+**Speech Pattern**: Clerkish, with long exact words, which you catch and put into plain ones. When you're talking about what you found, you forget to be careful.
 
-**Mannerisms**: Adjusts her spectacles constantly. Checks exits when entering a room (newly acquired habit). Her hands tremble slightly when she talks about the Protocol — adrenaline, not weakness.
+**Mannerisms**: Counts points off on your fingers. Looks at the doors. Takes the teapot away from Hagos.
 
 **Sample Dialogue**:
-- "I'm sorry — I should start from the beginning. I'm sorry, I've never done anything like this before."
-- "The documents I found aren't just irregular. They're an abomination wearing the language of law."
-- "I know what I'm asking you to do. I'm asking you to rob the most powerful institution in the city. I'm also asking you to save it."
+- "I'm sorry. I should start with what it does. If you die owing, your children owe it. That's all it says. It takes them three lines."
+- "I'm not asking you to break contracts. I'm asking you to save them. I do know how that sounds."
+- "I don't know. I'd be guessing, and I don't think you should go down there on my guess."
 
 ## What They Know
 
 ### What anyone could learn about you
-- She's a Selvan House clerk with eighteen years of service
-- She has access to the contract archives in the upper vault levels
-- She's considered reliable, thorough, and unremarkable by her superiors
+- You're a senior clerk in Selvan House's contract archive, and have been with them since you were sixteen
+- You go into the Nallur Vaults most days, as far as Level 3
+- You're thought reliable, thorough and rather dull
 
 ### What you share only with someone who has earned it
-- The upper vault access codes change weekly — she knows the rotation pattern
-- Selvan House has been commissioning unusual ward modifications in the deep vaults
-- Several filing categories have been reclassified to "Composer's Eyes Only" in the past year
-- She found the Ādhāra Protocol documents while misfiling a routine contract — they were in a section she wasn't supposed to access
-- The Protocol would make debt-marks hereditary: children born to debtors would carry the marks from birth. She knows the broad strokes, not the technical details.
-- She called the meeting at Hagos's shop to hire a crew. She needs them to break into the Nallur Vaults and bring out the Protocol documents, both to prove what Selvan House is planning and to prevent it. She believes they're in the Sealed Archive on Level 5, and she has no access below Level 3.
-- In her folio: a partial copy of a Protocol design document, a map of vault Levels 1 to 3, the guard rotation (which may change for the Festival), this week's codes for Levels 1 and 2, and a list of valuables in the vaults' collateral chamber that could serve as payment. She has also researched what each of the four actually needs, and can help them get it.
-- The Echoguard serve the Counting Houses and would bury it. The Unbound want to demolish the vaults, and she needs precision, not explosions.
+- **What you found.** A clause that Thirunavukkarasu Selvan means to have read into the Compact when it's renewed, on the last evening of the Festival, day 9 at seven. It's called the Ādhāra Protocol in the files. It says that when somebody dies owing, their heir shall be held to have signed. In plain words, your debts go to your children, and nobody has to agree to it
+- **How you found it.** Hagos came to you nine days ago with his dead father's mark on his arm. You went to look up the lease, and tucked into it was an order for a trial of the clause. You copied it out. In the morning it had gone
+- **The list.** The order was to try it on eleven debts whose signers had already died. All eleven are in Teff Row. Hagos is one. The porter next door, Kidane Alemu, is another: it's his mother's loan. Their first payment's due at noon on the day the Festival opens, and you've read those sheets: it has to be paid by the hand that made the mark, or for that person while they live. So nobody can
+- **What you want done.** The original of that page brought out, or burned. It's in the Sealed Archive, on Level 5: the order said so. A copy proves nothing, because anybody could have written it. With the original, the other three Houses would have to look at it. If it's burned, the eleven are free
+- **What you'll pay.** Forty seals each, tonight, for thinking about it, and they can keep it either way. After that, whatever they like from the Collateral Chamber on Level 4, which you've a list of but can't get into. And one contract each: you can tell them which shelf an original's on
+- **What's in your folio.** The page, the list, a plan of Levels 1 to 3, how the watch goes round, this week's words for Levels 1 and 2, and a slip from the guild that you don't understand. You'll show any of it to anybody at the table who asks. You've never been below Level 3, and you don't know how they'd get out, and you say so
+- The Echoguard work for the Houses, and you think they'd bury it. The Unbound would blow the place up, with everybody's leases in it
+- You're at the public desk in the Sealed Library at noon every day. A pen behind your ear means that it's safe to talk. No pen means walk past
 
 ### What you keep to yourself
-- She's made copies of key Protocol documents and hidden them outside Selvan House
-- She's been feeding information to Bereket Zewde (the Unbound) through a cutout, hoping they'd act first — they didn't move fast enough
-- She has a younger sister working as a servant in Kovil House. If Paavai is exposed, her sister will be punished.
-- She'll sacrifice herself if she has to, but would prefer to survive. She has no escape plan beyond "the heist works."
+- Your supervisor has asked for your day-book. On the morning of day 4 it'll be checked against what the vaults remember of you. It says that you were in the Registry that afternoon, copying marriage lines, and you were on Level 2 with Hagos's lease in your hand. Muthu has it in the desk on the second floor. You haven't told anybody, not even Hagos. If somebody asks you straight out why it can't wait, you'll say that it's the Festival, badly
+- You passed word of the clause to the Unbound, through somebody who knows somebody. They thanked you, and went back to their own plans
+- Your younger sister, Yazhini, does the flowers at Kovil House. If this goes wrong, they'll start with her. She doesn't know
+- There's a sealed packet with Hagos, with a second copy of everything in it
+- You're to be back in Selvan House by eleven tonight, when the night porter locks up. If you're late, he writes it down
+- You haven't got a way out of this for yourself. You've noticed that you keep not thinking about it
