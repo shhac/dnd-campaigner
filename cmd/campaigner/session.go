@@ -66,7 +66,7 @@ func openSession(design *campaign.Campaign, g game.Game, reveal bool) (*session,
 	s := &session{id: g.ID, names: who.names, screen: play, folder: folder, Config: table.Config{
 		Campaign: design, Log: log, Settings: g.Settings,
 		Opener: seat.Sealed{Dir: folder}, Roll: dice.Fair, Lots: dice.Fair,
-		GM: who.gm, Player: who.players, NPC: who.npcs, Own: who.own, TurnLimit: turnLimit,
+		GM: who.gm, Player: who.players, NPC: who.npcs, Own: who.own, TurnLimit: turnLimit, Reflex: reflex,
 		Status: status(play),
 	}}
 	if who.reader != nil {
@@ -86,7 +86,6 @@ const reflex = 300 * time.Millisecond
 // helped has a model do what's asked beside the game itself.
 func (s *session) helped(by seat.Model) {
 	s.Overhear = overhear.Reader{Opener: s.Opener, Model: by}.Read
-	s.Reflex = reflex
 	s.Compare = continuity.Reader{Opener: s.Opener, Model: by}.Read
 	s.Answer = explain.Helper{Opener: s.Opener, Model: by}.Answer
 	writer := recap.Writer{Opener: s.Opener, Model: by}

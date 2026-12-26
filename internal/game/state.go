@@ -279,7 +279,9 @@ func (s *State) Apply(e Event) {
 	case Wish:
 		s.wish(e)
 	case Time:
-		s.granted(s.InPlay(), ToWait)
+		if !e.Crept() {
+			s.granted(s.InPlay(), ToWait)
+		}
 	}
 }
 

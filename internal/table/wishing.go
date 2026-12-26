@@ -28,7 +28,7 @@ type waitArgs struct {
 }
 
 func (t *Table) waitTool(id string) seat.Tool {
-	return seat.NewTool("wait", "Settle down to rest, to sleep, or to let time go by. The Game Master settles how that goes, so end your turn afterwards. It's only for you: anybody else says so for themselves.",
+	return seat.NewTool("wait", "Settle down to rest, to sleep, or to let time go by. The Game Master settles how that goes, so end your turn afterwards. It's only for you: anybody else says so for themselves."+sayAlong,
 		seat.Object(
 			seat.OneOf("for", "\"rest\" is an hour or so off your feet, \"sleep\" is a whole night, and \"wait\" is anything else that takes time.", game.Pauses...),
 			seat.Text("how", "What you do, as a full sentence that names your character, third person, present tense."),

@@ -212,6 +212,9 @@ func (e Event) Played() bool {
 	return slices.Contains([]Kind{Narration, Speech, Action, Attempt}, e.Kind)
 }
 
+// Crept is whether the clock moved without anybody being told so.
+func (e Event) Crept() bool { return e.Kind == Time && e.Text == "" }
+
 // Walked is whether somebody went somewhere by themselves, in words of their own,
 // and not because the GM put them there.
 func (e Event) Walked() bool { return e.Kind == Move && e.Actor != "" && e.Actor != GM }

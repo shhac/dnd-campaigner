@@ -49,6 +49,10 @@ func overdue(e, h game.Event) bool {
 	switch e.Kind {
 	case game.Beat, game.Session, game.Prologue:
 		return true
+	case game.Time:
+		if e.Crept() {
+			return false
+		}
 	case game.Described, game.Introduced, game.Promised, game.Setting, game.Aimed, game.Face, game.Fitted, game.Sorted, game.Pictured, game.Passing, game.Ate, game.Noted, game.Counted, game.Aside, game.Weather, game.Soaked:
 		return false // these only say how things stand, whenever they're shown
 	}

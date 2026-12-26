@@ -30,6 +30,7 @@ type turn struct {
 	acted     bool
 	said, did int
 	tried     bool
+	breath    bool     // whatever they're sending was sent before they heard that a try had ended their turn
 	legs      int      // how many places they've walked to
 	met       bool     // and there was somebody at the last of them
 	lost      bool     // or it hasn't been described yet
@@ -261,6 +262,15 @@ func (n *turn) spent() bool {
 func (n *turn) finished() {
 	n.over, n.acted = true, true
 	close(n.done)
+}
+
+// allowsWords is the same for speech, which can go along with what they try. They say
+// it as they do it, before anybody knows how that goes.
+func (n *turn) allowsWords(text string) error {
+	if n.breath && !n.lost {
+		return needs(text)
+	}
+	return n.allows(text)
 }
 
 // allows is what every public act has to pass: something to say, and nothing

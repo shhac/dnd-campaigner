@@ -114,6 +114,9 @@ func (t *Table) remind(ctx context.Context, who string, last []game.Event) remin
 // took is whether somebody perceived something worth telling again. Whoever is
 // watching has seen what any of the party has.
 func (t *Table) took(who string, e game.Event) bool {
+	if e.Crept() {
+		return false
+	}
 	switch e.Kind {
 	case game.Narration, game.Speech, game.Action, game.Attempt, game.Move, game.Time, game.Hand, game.Hurt, game.Dying, game.Wounded, game.Rest, game.Prologue, game.Introduced:
 	default:

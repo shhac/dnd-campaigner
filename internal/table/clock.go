@@ -10,8 +10,9 @@ import (
 	"github.com/shhac/dnd-campaigner/internal/seat"
 )
 
-// This file keeps the time of day, and what is due by when. The clock moves only
-// when a scene ends, somebody rests or the GM says that time passes.
+// This file keeps the time of day, and what is due by when. The clock moves when
+// a scene ends, somebody rests or the GM says that time passes, and creeps on by itself
+// in between (creeping.go).
 
 const (
 	longestScene = 12 * game.Hour
@@ -36,10 +37,10 @@ type (
 
 func (t *Table) clockTools() []seat.Tool {
 	return []seat.Tool{
-		seat.NewTool("pass_time", "Move the clock on, when a journey, a job or a wait takes longer than talking about it. The table keeps the time, and says what falls due. Then narrate it. For sleep, use rest.",
+		seat.NewTool("pass_time", "Move the clock on, when a journey, a job or a wait takes longer than talking about it. The table keeps the time, has it creep on by itself as people talk, and says what falls due. Then narrate it. For sleep, use rest.",
 			seat.Object(
 				seat.Maybe(seat.Number("minutes", "How long it takes.")),
-				seat.Maybe(seat.Text("until", "Or the hour it goes on to, such as \"18:30\".")),
+				seat.Maybe(seat.Text("until", "Or the hour it goes on to, such as \"18:30\". If the clock has just crept past an hour you meant it to be, this puts it back.")),
 				seat.Maybe(seat.Number("day", "With until: the number of the day, if it isn't the next time it's that hour."))),
 			gmTool(t, t.passTime)),
 		seat.NewTool("deadline", "Have the table remember something that must be done, or that will happen, by a time. Whoever knows of it is reminded, and you're told when it falls due. Strike it when it's been met or no longer matters.",
@@ -108,6 +109,9 @@ func (t *Table) passTime(now *turn, a timeArgs) (string, error) {
 	if s.Past == game.Telling {
 		return "", movesByItself
 	}
+	if answer, done, err := t.putBack(a); done {
+		return answer, err
+	}
 	if err := t.nothingPending(); err != nil {
 		return "", err
 	}
@@ -131,8 +135,7 @@ func (t *Table) passTime(now *turn, a timeArgs) (string, error) {
 	if err := t.unasked(now, minutes); err != nil {
 		return "", err
 	}
-	aware := append(s.Present(), s.Outsiders()...)
-	later := t.taking(game.Event{Kind: game.Time, Actor: game.GM, Text: capital(game.Span(minutes) + " later"), SeenBy: withGM(perceiving(s, aware, "", ""))}, minutes)
+	later := t.taking(game.Event{Kind: game.Time, Actor: game.GM, Text: capital(game.Span(minutes) + " later"), SeenBy: t.aware(s)}, minutes)
 	if _, err := t.write(later); err != nil {
 		return "", err
 	}
@@ -162,11 +165,8 @@ func (t *Table) when(hour string, day int) (int, error) {
 	if day > 0 {
 		return day*game.DayLong + into, nil
 	}
-	clock := now/game.DayLong*game.DayLong + into
-	if clock <= now {
-		clock += game.DayLong
-	}
-	return clock, nil
+	last := lastTime(now, into)
+	return last + game.DayLong, t.alreadyPast(now, last)
 }
 
 func (t *Table) deadline(_ *turn, a deadlineArgs) (string, error) {

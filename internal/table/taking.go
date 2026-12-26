@@ -24,7 +24,7 @@ type takeArgs struct {
 }
 
 func (t *Table) takeTool(id string) seat.Tool {
-	return seat.NewTool("take", "Take something: whatever is lying about, what somebody is holding out to you, or a thing they aren't offering. That last might fail, so the Game Master settles how it goes, and you end your turn there.",
+	return seat.NewTool("take", "Take something: whatever is lying about, what somebody is holding out to you, or a thing they aren't offering. That last might fail, so the Game Master settles how it goes, and you end your turn there."+sayAlong,
 		seat.Object(
 			seat.Text("what", "One thing, such as \"the brass key\"."),
 			seat.Maybe(seat.Text("from", "Who has it. Leave out if nobody does.")),

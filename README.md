@@ -94,7 +94,7 @@ When your turn comes, a panel opens once you've read what led up to it:
 - **Take**, under **More**, whatever is lying about, or what somebody is holding out to you. If they aren't offering it, that takes a roll. **Give** has **Hold it out**, for them to take or leave.
 - **Ready**, under **More**, to do something the moment something else happens, such as slamming the door if anybody comes near it. You go as soon as it does, before anybody else, and you can still change your mind. Only you and the Game Master know.
 - **Wait**, under **More**, to rest, sleep or let time go by. The Game Master has to answer that too.
-- **Try** something that might fail, and which skill, or which of your attacks, you're trying it with. The Game Master decides how hard it is, and the dice decide the rest, so this ends your turn, and it's settled before anybody else goes.
+- **Try** something that might fail, and which skill, or which of your attacks, you're trying it with. The Game Master decides how hard it is, and the dice decide the rest, so this ends your turn, and it's settled before anybody else goes. If you've something to say as you do it, say it first.
 - **Torn**: roll for one of your character's own conflicts, when you'd rather they decided for themselves.
 - **Recall**, under **More**: ask yourself about anything your character has seen or heard, however long ago, and you're told how often it happened and when. Once a turn.
 - **Secret**, under **More**: note something you've come to know or done, with why you're keeping it. Only you and the Game Master know, and it stays in your story so far.
@@ -118,7 +118,7 @@ Everybody keeps notes on the people they've had to do with, in their own words: 
 
 What they learn comes from their journals. With each one they can put down one thing that the day taught them, right or wrong. They're reminded of it as they play, and yours are on your character sheet.
 
-The table keeps the time of day too. The hour is beside the name of the place, and touching it shows what you're trying to do, what the place is like and what you know to be coming, and by when. Scenes, journeys and rests move the clock on, the Game Master is told when something falls due, and nobody can sleep a night through twice in one day. The Game Master can't move your character on without your say, unless they're carried off, and a scene doesn't close while you still have something unfinished in it. Before a long time goes by, the Game Master is made to ask you what you do, unless you've only just had a turn.
+The table keeps the time of day too. The hour is beside the name of the place, and touching it shows what you're trying to do, what the place is like and what you know to be coming, and by when. The clock creeps on by itself while people talk, though not in a fight, and scenes, journeys and rests move it further. The Game Master is told when something falls due, and nobody can sleep a night through twice in one day. The Game Master can't move your character on without your say, unless they're carried off, and a scene doesn't close while you still have something unfinished in it. Before a long time goes by, the Game Master is made to ask you what you do, unless you've only just had a turn.
 
 It keeps what each place is like as well. Nobody has a turn somewhere until the Game Master has described it, and everyone there is told the same, whoever comes later included, along with who's with them and where they could walk to. What only some of them know about a place, such as a loose board, is told to them alone.
 

@@ -142,8 +142,10 @@ type Table struct {
 	looked map[string]int
 	// compared is how much had happened when the record was last held up against it.
 	compared int
-	view     view
-	held     held
+	// timed is how much had happened when the clock was last seen to.
+	timed int
+	view  view
+	held  held
 	// silent counts the turns others have had since each character's last.
 	silent map[string]int
 
@@ -218,6 +220,7 @@ func (t *Table) Play(ctx context.Context) error {
 		return err
 	}
 	t.tallyUp()
+	t.timed = len(t.Log.Events()) // nobody was playing while the game was away
 	for {
 		next, err := t.gmTurn(ctx)
 		if err != nil {
@@ -287,6 +290,9 @@ func (t *Table) arrival() error {
 
 // gmTurn gives the GM a turn and returns who goes next.
 func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
+	if err := t.creeps(); err != nil {
+		return nil, err
+	}
 	last := t.ranLong()
 	before, _, err := t.brace(ctx) // one was coming when the game was stopped
 	if err != nil {

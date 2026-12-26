@@ -31,6 +31,9 @@ const (
 	waiting = seat.Refusal("The Game Master has to settle what you just tried. End your turn here.")
 )
 
+// sayAlong is for tools that end a turn.
+const sayAlong = " To say something as you do it, send say along with this, in the same message: nothing more is heard once you've read the answer."
+
 type (
 	sayArgs struct {
 		Text    string   `json:"text"`
@@ -87,7 +90,7 @@ func (t *Table) playerTools(id string) []seat.Tool {
 		t.actTool(id, "Do something that can't fail. One or two sentences, third person, present tense.", more...),
 		t.giveTool(id),
 		t.takeTool(id),
-		seat.NewTool("try", "Attempt something that might fail. The Game Master settles how it goes, so end your turn afterwards.",
+		seat.NewTool("try", "Attempt something that might fail. The Game Master settles how it goes, so end your turn afterwards."+sayAlong,
 			seat.Object(append([]seat.Field{
 				seat.Text("skill", "The skill, ability, saving throw, tool or attack that fits best: "+campaign.Checks()+"."),
 				seat.Text("doing", "What you are attempting and how, never how it turns out."), hiddenFlag(), moodField()}, uses...)...),
@@ -157,7 +160,7 @@ func needs(text string) error {
 }
 
 func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
-	if err := now.allows(a.Text); err != nil {
+	if err := now.allowsWords(a.Text); err != nil {
 		return "", err
 	}
 	if aside.MatchString(a.Text) {

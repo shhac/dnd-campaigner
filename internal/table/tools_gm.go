@@ -100,7 +100,7 @@ func (t *Table) gmTools() []seat.Tool {
 		t.answerTool(),
 		seat.NewTool("end_beat", "Close this scene. Narrate how it ends first. If the session goes on, set the next scene and hand over.",
 			seat.Object(seat.Text("summary", "What changed, in a sentence or two. Only you see this."),
-				seat.Number("took", "How many minutes the scene took, besides any you've moved on with pass_time or rest. Talk around a table is 10 or 20.")),
+				seat.Number("took", "How many minutes the scene took from start to end, besides any you've moved on with pass_time or rest. Talk around a table is 10 or 20. Don't take off what the clock has crept on by itself: the table does that.")),
 			gmTool(t, t.endBeat)),
 		t.handOverTool(),
 	))
@@ -300,7 +300,7 @@ func (t *Table) endBeat(now *turn, a struct {
 		return "", seat.Refuse("Say in took how many minutes this scene took. If a long time passes after it, use pass_time in the next one.")
 	}
 	before := t.state().Clock
-	if _, err := t.write(t.taking(game.Event{Kind: game.Beat, Actor: game.GM, Text: a.Summary, SeenBy: []string{game.GM}}, a.Took)); err != nil {
+	if _, err := t.write(t.taking(game.Event{Kind: game.Beat, Actor: game.GM, Text: a.Summary, SeenBy: []string{game.GM}}, max(0, a.Took-t.crept(opensScene)))); err != nil {
 		return "", err
 	}
 	if err := t.lapse(); err != nil {

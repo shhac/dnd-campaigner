@@ -154,7 +154,7 @@ func TestLettingTimeGoByIsForTheGMToSay(t *testing.T) {
 	}{
 		{game.ToRest, "wants a rest", game.Event{Kind: game.Rest, Actor: game.GM, Who: []string{"ossara"}, SeenBy: withGM(nil)}},
 		{game.ToSleep, "wants to sleep the night", game.Event{Kind: game.Rest, Actor: game.GM, Long: true, Who: []string{"ossara"}, SeenBy: withGM(nil)}},
-		{game.ToWait, "wants to let time go by (until dusk)", game.Event{Kind: game.Time, Actor: game.GM, SeenBy: withGM(nil)}},
+		{game.ToWait, "wants to let time go by (until dusk)", game.Event{Kind: game.Time, Actor: game.GM, Text: "3 hours later", SeenBy: withGM(nil)}},
 	} {
 		table := lane(t)
 		until := map[bool]string{true: "until dusk"}[c.wants == game.ToWait]

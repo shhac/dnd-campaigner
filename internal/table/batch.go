@@ -98,8 +98,20 @@ func (g *batches) begin(sent time.Time) {
 		g.during, g.held, g.refused = now, nil, ""
 	}
 	if sent.Sub(g.answered) >= g.table.Reflex {
+		g.heard(now)
 		g.refused, g.stale = "", true
 	}
+}
+
+// heard notes that they've read the last answer. If that was to something they tried,
+// they've nothing more to say, unless they're putting right what they said with it.
+func (g *batches) heard(now *turn) {
+	if now == nil {
+		return
+	}
+	g.table.mu.Lock()
+	defer g.table.mu.Unlock()
+	now.breath = !now.tried || now.breath && g.refused == "say"
 }
 
 func (g *batches) run(ctx context.Context, tool seat.Tool, arguments json.RawMessage) (string, error) {

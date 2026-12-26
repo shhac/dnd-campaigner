@@ -405,7 +405,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("attack", m{"who": "Drakkenne", "with": "Shortsword", "against": "<<brute=GDLO>>", "extra": "15", "extra_from": say("backed", "GDLO"), "seen_by": []string{"Lasinne", "Ossara"}})
 			use("foe", m{"who": "the watchman", "hit_points": 30, "armour": 5})
 			use("attack", m{"who": "Verdakho", "with": "Belt Knife", "against": "the watchman", "extra": "15", "extra_from": "a long reach"})
-			use("deadline", m{"what": "<<due=GD>>", "hour": "23:00", "to": []string{"Drakkenne"}})
+			use("deadline", m{"what": "<<due=GD>>", "hour": "23:15", "to": []string{"Drakkenne"}})
 			use("deadline", m{"what": "<<due-gm=G>>", "hour": "23:30"})
 			use("deadline", m{"what": "<<due-below=GDLOC>>", "hour": "23:45", "to": []string{"Drakkenne", "Lasinne", "Ossara", "Currodze"}})
 			use("change_hands", m{"what": "<<trinket=GD>>", "into": "Drakkenne", "notes": "<<trinket-notes=GD>>", "to": []string{"Drakkenne"}})
