@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 )
@@ -22,6 +23,7 @@ type conditionArgs struct {
 	Who     string   `json:"who"`
 	Name    string   `json:"condition"`
 	Notes   string   `json:"notes"`
+	Skills  []string `json:"skills"`
 	Turns   int      `json:"turns"`
 	Minutes int      `json:"minutes"`
 	Until   string   `json:"until"`
@@ -59,6 +61,7 @@ func (t *Table) conditionTool() seat.Tool {
 			seat.Text("who", "Who has it, in the party or brought in with enter."),
 			seat.Text("condition", "What it's called, in a word or two that follow \"they are\"."),
 			seat.Maybe(seat.Text("notes", "What it means for them and what they could do with it, spoken to them as \"you\". Needed for any condition of your own.")),
+			seat.Maybe(seat.List("skills", "Skills that they're proficient in while it lasts, such as insight, when something of theirs gives them one for a while. The table counts it when they roll.")),
 			seat.Maybe(seat.Number("turns", "How many of their own turns it lasts. The table counts them and ends it.")),
 			seat.Maybe(seat.Number("minutes", "Or how many minutes it lasts, such as 60 for an hour. The table ends it when the clock gets there.")),
 			seat.Maybe(seat.Text("until", "Or what ends it, such as \"until dawn\". You end it, with over.")),
@@ -96,6 +99,10 @@ func (t *Table) condition(_ *turn, a conditionArgs) (string, error) {
 	case a.Minutes < 0 || a.Minutes > 0 && (a.Turns > 0 || until != ""):
 		return "", seat.Refuse("Use only one of turns, minutes and until.")
 	}
+	skills, err := gained(a.Skills)
+	if err != nil {
+		return "", err
+	}
 	ends := 0
 	if a.Minutes > 0 {
 		now := t.state().Clock
@@ -115,8 +122,21 @@ func (t *Table) condition(_ *turn, a conditionArgs) (string, error) {
 	if !a.Unaware {
 		others = with(id, others)
 	}
-	held := game.Condition{Name: name, Notes: notes, Turns: a.Turns, Until: until, Ends: ends}
+	held := game.Condition{Name: name, Notes: notes, Turns: a.Turns, Until: until, Ends: ends, Skills: skills}
 	return t.record(game.Event{Kind: game.Afflict, Actor: id, Condition: &held, SeenBy: withGM(others)}, t.name(id)+" is "+name+lasts(held)+".")
+}
+
+// gained is the skills that a condition gives somebody, by the names that sheets use.
+func gained(skills []string) ([]string, error) {
+	var all []string
+	for _, s := range skills {
+		name := strings.ToLower(strings.TrimSpace(s))
+		if !slices.Contains(campaign.SkillNames(), name) {
+			return nil, seat.Refuse("%q isn't a skill. Use any of %s.", s, strings.Join(campaign.SkillNames(), ", "))
+		}
+		all = append(all, name)
+	}
+	return all, nil
 }
 
 // cure ends a condition, for everyone who knew of it.
@@ -190,6 +210,9 @@ func (t *Table) weakened(id string) string {
 
 func described(c game.Condition) string {
 	text := c.Name + lasts(c)
+	if len(c.Skills) > 0 {
+		text += ", and proficient in " + strings.Join(c.Skills, " and ") + " while you are"
+	}
 	if notes := strings.TrimRight(strings.TrimSpace(c.Notes), "."); notes != "" {
 		return text + ": " + notes
 	}

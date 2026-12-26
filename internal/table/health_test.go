@@ -1,6 +1,7 @@
 package table
 
 import (
+	"fmt"
 	"slices"
 	"strings"
 	"testing"
@@ -241,6 +242,37 @@ func TestConditionsWeighOnChecks(t *testing.T) {
 				t.Errorf("%s, %s: rolled %s, want %s", c.condition, c.check, e.Roll.Expr, c.want)
 			}
 		}
+	}
+}
+
+func TestAConditionCanMakeThemProficient(t *testing.T) {
+	var answers []string
+	check := func(use call, skill string) {
+		use("check", m{"who": "Drakkenne", "skill": skill, "dc": 10, "why": "it matters", "works": "It works.", "fails": "It doesn't."})
+	}
+	p := ordeal{next: []string{"Drakkenne"}, until: 2, gm: on(1, func(use call) {
+		check(use, "medicine")
+		answers = append(answers,
+			use("condition", m{"who": "Drakkenne", "condition": "nurse-wise", "notes": "You know how to dress a wound.", "until": "your next rest", "skills": []string{"bandaging"}}),
+			use("condition", m{"who": "Drakkenne", "condition": "nurse-wise", "notes": "You know how to dress a wound.", "until": "your next rest", "skills": []string{"Medicine", "perception"}}))
+		check(use, "medicine")
+		check(use, "nature")
+		check(use, "perception") // which Drakkenne is proficient in already
+	})}.play(t)
+	if !strings.Contains(answers[0], "isn't a skill") || !strings.Contains(p.told[game.GM][1], "nurse-wise, until your next rest, and proficient") {
+		t.Errorf("the GM was told %q, and then %q", answers, p.told[game.GM])
+	}
+	c, _ := load(t, "../../campaigns/the-ember-tithe").Character("drakkenne")
+	bonus := func(skill string) string { b, _ := c.Sheet.Modifier(skill); return fmt.Sprintf("1d20%+d", b) }
+	b, _ := c.Sheet.Modifier("medicine")
+	var got []string
+	for _, e := range p.log.Events() {
+		if e.Kind == game.Roll {
+			got = append(got, e.Roll.Expr)
+		}
+	}
+	if want := []string{bonus("medicine"), fmt.Sprintf("1d20%+d", b+2), bonus("nature"), bonus("perception")}; !slices.Equal(got, want) {
+		t.Errorf("rolled %q, want %q", got, want)
 	}
 }
 

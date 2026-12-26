@@ -99,7 +99,7 @@ func (t *Table) check(_ *turn, a checkArgs) (string, error) {
 	if strings.EqualFold(strings.TrimSpace(a.Skill), campaign.Improvised) {
 		return "", seat.Refuse("That's an attack with whatever they've got hold of. Use attack, and say in with what it is.")
 	}
-	modifier, err := c.Sheet.Modifier(a.Skill)
+	modifier, err := c.Bonus(a.Skill, t.state().Gained(c.ID))
 	if err != nil {
 		return "", seat.Refuse("%v", err)
 	}

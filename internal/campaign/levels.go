@@ -76,6 +76,21 @@ func (m Character) Level() int {
 	return level
 }
 
+// Bonus is their bonus for a check, with these skills counted as ones that they're
+// proficient in for now.
+func (m Character) Bonus(check string, gained []string) (int, error) {
+	bonus, err := m.Sheet.Modifier(check)
+	if err != nil {
+		return 0, err
+	}
+	name := strings.Join(strings.Fields(strings.ToLower(check)), " ")
+	of, isSkill := skillAbility[name]
+	if !isSkill || !slices.Contains(gained, name) {
+		return bonus, nil
+	}
+	return max(bonus, m.Sheet.Abilities[of]+proficiency(max(1, m.Level()))), nil
+}
+
 // class is the first word of theirs, which is all that the rules go by.
 func (m Character) class() string {
 	name, _, _ := strings.Cut(strings.ToLower(m.Fact("Class")), " ")

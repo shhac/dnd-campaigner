@@ -127,7 +127,7 @@ func TestBeingSeenIsSettledBeforeWhatItGivesAway(t *testing.T) {
 
 func TestSomebodyStealthyGetsAwayWithMore(t *testing.T) {
 	table := opened(t, wren)
-	accord := &Table{Config: Config{Campaign: load(t, "../../campaigns/the-gilded-accord")}}
+	accord := &Table{Config: Config{Campaign: load(t, "../../campaigns/the-gilded-accord"), Log: table.Log}}
 	for _, c := range []struct {
 		*Table
 		id   string

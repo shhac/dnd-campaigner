@@ -69,6 +69,8 @@ type Condition struct {
 	Turns int    `json:"turns,omitempty"` // how many more of their turns it lasts, if it's counted
 	Until string `json:"until,omitempty"` // or what ends it, which the GM decides
 	Ends  int    `json:"ends,omitempty"`  // or when, by the clock, which the table does
+	// Skills are what they're proficient in for as long as it lasts.
+	Skills []string `json:"skills,omitempty"`
 	// Kept is whether the table gave them it, and takes it away.
 	Kept bool `json:"kept,omitempty"`
 }
@@ -196,6 +198,16 @@ func (s State) Senseless(id string) bool { return s.Down(id) || s.Has(id, Uncons
 // Helpless is whether somebody can't do anything at all.
 func (s State) Helpless(id string) bool {
 	return s.Senseless(id) || s.Has(id, Paralysed, Petrified, Stunned)
+}
+
+// Gained is every skill that somebody's proficient in for now, because of a
+// condition.
+func (s State) Gained(id string) []string {
+	var all []string
+	for _, h := range s.Bodies[id].Conditions {
+		all = append(all, h.Skills...)
+	}
+	return all
 }
 
 // Has is whether somebody has any of these conditions.

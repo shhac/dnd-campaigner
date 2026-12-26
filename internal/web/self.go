@@ -50,12 +50,18 @@ func (s *Server) selfOf(id string) *self {
 		return nil
 	}
 	mine, past := &self{}, now.Past
+	var gained []string
+	for _, h := range now.Bodies[id].Conditions {
+		if slices.Contains(h.KnownTo, id) { // they may have something without knowing it
+			gained = append(gained, h.Skills...)
+		}
+	}
 	for _, name := range c.Sheet.Everything() {
 		attack := slices.ContainsFunc(c.Sheet.Attacks, func(a campaign.Attack) bool { return strings.EqualFold(a.Name, name) })
 		if attack && past == game.Telling {
 			continue // their sheet is who they are later, and what they can do then would give it away
 		}
-		bonus, _ := c.Sheet.Modifier(name) // every one of these is on the sheet
+		bonus, _ := c.Bonus(name, gained) // every one of these is on the sheet
 		mine.Checks = append(mine.Checks, check{name, bonus})
 	}
 	for _, one := range c.Sheet.Cures {

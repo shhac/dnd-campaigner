@@ -89,7 +89,7 @@ func (t *Table) watched(id string) bool { return len(t.sees(id, false)) > len(t.
 // lightness is how good somebody is at not being noticed.
 func (t *Table) lightness(id string) int {
 	if c, ok := t.Campaign.Character(id); ok {
-		bonus, _ := c.Sheet.Modifier(sneaky)
+		bonus, _ := c.Bonus(sneaky, t.state().Gained(id))
 		return bonus
 	}
 	return artful
@@ -109,7 +109,7 @@ func (t *Table) watch(id string) int {
 	for _, other := range except(t.sees(id, false), []string{game.GM, id}) {
 		notices := watchful
 		if c, ok := t.Campaign.Character(other); ok {
-			bonus, _ := c.Sheet.Modifier("perception")
+			bonus, _ := c.Bonus("perception", t.state().Gained(other))
 			notices = 10 + bonus
 		}
 		most = max(most, notices)

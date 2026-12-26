@@ -32,3 +32,14 @@ func TestAPrologueKeepsLaterAbilitiesBack(t *testing.T) {
 		t.Error("the prologue offers what he can only do later")
 	}
 }
+
+func TestASkillSomebodyHasForNowCountsOnTheirPage(t *testing.T) {
+	medicine := func(seenBy ...string) int {
+		s := open(t, "the-ember-tithe", game.Event{Kind: game.Afflict, Actor: "drakkenne", Condition: &game.Condition{Name: "nurse-wise", Skills: []string{"medicine"}}, SeenBy: withGM(seenBy...)})
+		checks := s.selfOf("drakkenne").Checks
+		return checks[slices.IndexFunc(checks, func(c check) bool { return c.Name == "medicine" })].Bonus
+	}
+	if known, unaware := medicine("drakkenne"), medicine(); known != unaware+2 {
+		t.Errorf("their page has %+d when they know of it and %+d when they don't", known, unaware)
+	}
+}
