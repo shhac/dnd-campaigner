@@ -19,6 +19,8 @@ const (
 	// manyDealings is how many things somebody has to have said or done in front of
 	// another before there's anything new to note about them.
 	manyDealings = 3
+	// moreDealings is the same for somebody they have a note on already.
+	moreDealings = 8
 	// maxAbout is how many people somebody is asked about at once. The rest can wait
 	// until there's more to say of them.
 	maxAbout  = 4
@@ -93,7 +95,7 @@ func (t *Table) regards(id string, all []regardArgs) ([]game.Event, error) {
 			return nil, err
 		}
 		if len([]rune(a.Note)) > maxRegard {
-			return nil, seat.Refuse("Keep your note on %s to a sentence or two.", a.Who)
+			return nil, seat.Refuse("Keep your note on %s to a sentence or two, of at most %d letters.", a.Who, maxRegard)
 		}
 		notes = append(notes, game.Event{Kind: game.Noted, Actor: id, Who: []string{about}, Text: strings.TrimSpace(a.Note)})
 	}
@@ -124,7 +126,12 @@ func (t *Table) dealings(id string) []string {
 			seen[e.Actor]++
 		}
 	}
-	who := slices.DeleteFunc(slices.Sorted(maps.Keys(seen)), func(other string) bool { return seen[other] < manyDealings })
+	who := slices.DeleteFunc(slices.Sorted(maps.Keys(seen)), func(other string) bool {
+		if since[other] > 0 {
+			return seen[other] < moreDealings
+		}
+		return seen[other] < manyDealings
+	})
 	slices.SortStableFunc(who, func(a, b string) int { return seen[b] - seen[a] })
 	return who
 }

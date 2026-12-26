@@ -2,6 +2,7 @@ package table
 
 import (
 	"fmt"
+	"regexp"
 	"slices"
 	"strings"
 	"sync"
@@ -22,12 +23,24 @@ type held struct {
 // write records an event. Anything still held for somebody who witnesses it comes
 // first, so that nobody ever learns things out of order.
 func (t *Table) write(e game.Event) (game.Event, error) {
+	e.Text = plainly(e.Text)
 	t.held.mu.Lock()
 	defer t.held.mu.Unlock()
 	if err := t.release(func(h game.Event) bool { return overdue(e, h) }); err != nil {
 		return e, err
 	}
 	return t.Log.Record(e)
+}
+
+var (
+	stageMark = regexp.MustCompile(`(?i)\s*</?(?:break|pause|beat|sigh|silence|laugh|whisper|em|i|b)\s*/?>\s*`)
+	unescaper = strings.NewReplacer(`\"`, `"`, `\'`, `'`)
+)
+
+// plainly takes out what a model sometimes writes as if for a machine, which people
+// would otherwise read, or hear said aloud.
+func plainly(text string) string {
+	return unescaper.Replace(strings.TrimSpace(stageMark.ReplaceAllString(text, " ")))
 }
 
 // overdue is whether something held back has to be told before this.

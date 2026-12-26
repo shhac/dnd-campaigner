@@ -69,8 +69,8 @@ func (t *Table) give(now *turn, id string, a giveArgs) (string, error) {
 			return "", seat.Refuse("There's nobody called %s with you.", a.To)
 		}
 	}
-	if _, money := t.Campaign.Money.Read(a.What); money && game.Outside(id) {
-		return "", seat.Refuse("Say with act that you pay it, and how much. The Game Master sees to the money.")
+	if _, money := t.Campaign.Money.Read(a.What); money && game.Outside(id) && now.once("paying") {
+		return "", seat.Refuse("Nobody keeps count of your money but you. If you'd have that much on you and mean to part with it, do it again just as you did.")
 	}
 	if err := t.misses(id, a.What); err != nil {
 		return "", err
@@ -82,7 +82,7 @@ func (t *Table) give(now *turn, id string, a giveArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	if _, has := t.state().Holds(id, x.Name); game.Outside(id) && !has {
+	if _, has := t.state().Holds(id, x.Name); game.Outside(id) && !has && x.Coin == "" {
 		x.Unlisted = true
 	}
 	hidden, err := t.sneaks(now, id, a.Hidden)

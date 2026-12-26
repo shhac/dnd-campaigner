@@ -127,16 +127,18 @@ func (t *Table) asks(id string) (ask, reminder string) {
 	if game.Outside(id) {
 		return t.reminders(id) + fmt.Sprintf(castBriefing, t.called(id)), castReminder
 	}
-	return t.reminders(id) + t.winding() + playerBriefing, playerReminder
+	return t.reminders(id) + t.winding(id) + playerBriefing, playerReminder
 }
 
 // winding tells one of the party that a scene is nearly over, so that nothing they
-// meant to do in it is lost.
-func (t *Table) winding() string {
-	if t.rounds < maxRounds-1 || t.state().Past == game.Telling {
+// meant to do in it is lost. They're told once, because a scene stays open while
+// anything in it is unfinished, and that's no time to hurry them.
+func (t *Table) winding(id string) string {
+	if t.rounds < maxRounds-1 || t.hurried[id] || t.state().Past == game.Telling {
 		return ""
 	}
-	return "This scene is winding down. If there's something you still want to say or do here, do it now. Leave anything new for later.\n\n"
+	t.hurried[id] = true
+	return "This scene may be over soon. If there's something you still want to say, ask or do here, now is the time.\n\n"
 }
 
 // reminders are what somebody is told as their turn starts, whatever has happened.

@@ -215,7 +215,8 @@ func (a checkArgs) foretells() error {
 }
 
 // triedOn is who outside the party somebody is trying to move, and any of those
-// named who have no player to be told.
+// named who have no player to be told. A shout or a trick can reach somebody in the
+// next place as well.
 func (t *Table) triedOn(id string, a checkArgs) (on, crowd []string, err error) {
 	if !a.sways() {
 		return nil, nil, nil
@@ -229,8 +230,8 @@ func (t *Table) triedOn(id string, a checkArgs) (on, crowd []string, err error) 
 		switch {
 		case !ok:
 			crowd = append(crowd, name)
-		case !slices.Contains(there, who):
-			return nil, nil, seat.Refuse("%s isn't there with them.", t.name(who))
+		case !slices.Contains(there, who) && !t.shoutCarries(t.whereabouts(id), t.whereabouts(who)):
+			return nil, nil, seat.Refuse("%s isn't there with them, or anywhere that a shout is heard.", t.name(who))
 		case !slices.Contains(on, who):
 			on = append(on, who)
 		}

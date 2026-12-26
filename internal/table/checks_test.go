@@ -148,3 +148,18 @@ func TestTheGMSaysWhatACheckMeansAndForWhom(t *testing.T) {
 		t.Errorf("%d rolls, %d told", count(log, game.Roll), count(log, game.Swayed))
 	}
 }
+
+func TestAShoutOrATrickReachesTheNextPlace(t *testing.T) {
+	for _, near := range []bool{true, false} {
+		sight := game.Event{Kind: game.Described, Actor: game.GM, Place: game.OpeningPlace, Text: "A square.", SeenBy: withGM(four)}
+		if near {
+			sight.Earshot = []string{"the cellar"}
+		}
+		who := game.CastID("the watchman")
+		table := opened(t, sight, game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{who}, Name: "Voss", Voice: "the watchman", Place: "the cellar", SeenBy: []string{game.GM, who}})
+		on, _, err := table.triedOn("drakkenne", checkArgs{Skill: "deception", On: []string{"Voss"}})
+		if slices.Contains(on, who) != near || (err == nil) != near {
+			t.Errorf("a shout is heard there: %v, but it reached %v, %v", near, on, err)
+		}
+	}
+}

@@ -153,17 +153,13 @@ func TestWhateverIsLyingAboutCanBePickedUp(t *testing.T) {
 	}
 }
 
-// Somebody the party meets has no sheet, so the GM hears of whatever turns up. The
-// GM keeps the purse strings.
+// Somebody the party meets has no sheet, so the GM hears of whatever turns up.
 func TestSomebodyTheyMeetHandsThingsOver(t *testing.T) {
 	table := opened(t, wren)
 	table.handing(wrenID, giveArgs{What: "a paper bird", To: "Ossara"})
 	given := table.Log.Events()[len(table.Log.Events())-1]
 	if holder(table.state(), "paper bird") != "ossara" || !strings.Contains(table.tell(game.GM, given), "Nobody had written down") || strings.Contains(table.tell("ossara", given), "Wren") {
 		t.Errorf("Ossara was told %q, and the GM %q", table.tell("ossara", given), table.tell(game.GM, given))
-	}
-	if got := table.handing(wrenID, giveArgs{What: "3 silver marks", To: "Ossara"}); !strings.Contains(got, "sees to the money") {
-		t.Errorf("money: %s", got)
 	}
 	var tools []string
 	for _, tool := range table.castTools(wrenID) {
@@ -178,5 +174,36 @@ func TestOnlyWhoIsTryingSomethingCanBeRolledFor(t *testing.T) {
 	table := opened(t, wren)
 	if _, err := table.check(nil, grab("Wren", 10)); err == nil || !strings.Contains(err.Error(), "isn't trying anything") {
 		t.Errorf("a roll for nothing: %v", err)
+	}
+}
+
+// Nobody counts what somebody the party meets has, but what they hand over is
+// counted once one of the party has it.
+func TestSomebodyTheyMeetPays(t *testing.T) {
+	for _, offered := range []bool{false, true} {
+		table := opened(t, wren)
+		c, _ := table.Campaign.Character("ossara")
+		sum, _ := table.Campaign.Money.Read("3 silver marks")
+		had := c.Purse(table.state())[sum.Coin]
+		now := &turn{who: wrenID}
+		pays := giveArgs{What: "3 silver marks", To: "Ossara", Offer: offered}
+		if offered {
+			pays.To = "" // for whoever wants it
+		}
+		if _, err := table.give(now, wrenID, pays); err == nil || !strings.Contains(err.Error(), "do it again") {
+			t.Errorf("they weren't asked: %v", err)
+		}
+		if _, err := table.give(now, wrenID, pays); err != nil {
+			t.Fatal(err)
+		}
+		if offered {
+			if got := c.Purse(table.state())[sum.Coin]; got != had {
+				t.Errorf("she had %d before she took it", got-had)
+			}
+			table.trying("ossara", takeArgs{What: "3 silver marks", From: "the boy"})
+		}
+		if got := c.Purse(table.state())[sum.Coin]; got != had+3 {
+			t.Errorf("offered %v: she has %d more", offered, got-had)
+		}
 	}
 }

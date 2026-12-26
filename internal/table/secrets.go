@@ -254,7 +254,7 @@ func (t *Table) nearlyTells(now *turn, id string, a telling, heard []string) ([]
 	}
 	kept := t.state().Keepings[id]
 	if kept.Shut {
-		return nil, seat.Refuse("You've already thought better of telling them, so nobody heard that. Say or do something that gives nothing away.")
+		return nil, seat.Refuse("You've thought better of telling anybody anything you're keeping until this scene is over, so nobody heard that. Say or do something that gives nothing away. You can think again in another scene.")
 	}
 	need := wouldTell
 	if a.Tightly == never {
@@ -271,7 +271,7 @@ func (t *Table) nearlyTells(now *turn, id string, a telling, heard []string) ([]
 		return nil, err
 	}
 	if rolled.Total < need {
-		return nil, seat.Refuse("You think better of it, so nobody heard any of that. Deny it, lie, tell them something smaller, or change the subject.")
+		return nil, seat.Refuse("You think better of it, so nobody heard any of that. Deny it, lie, tell them something that gives nothing away, or change the subject. It goes for anything else you're keeping too, until this scene is over.")
 	}
 	return named, nil
 }

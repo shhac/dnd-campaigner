@@ -108,6 +108,8 @@ type Table struct {
 	// Both start afresh when a game is continued.
 	quiet  map[string]int
 	rounds int
+	// hurried is who has been told that this scene is nearly over.
+	hurried map[string]bool
 	// unsure is whether this game was saved before the table kept the time.
 	unsure bool
 	// owed is who was still to have a turn when a round was cut short, and
@@ -177,7 +179,7 @@ func New(c Config) *Table {
 	if c.Log != nil { // there is none when seats are only being checked
 		c.Campaign = c.Campaign.Grown(c.Log.State())
 	}
-	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, edged: map[string]bool{}, silent: map[string]int{}, questions: map[string]question{}, spokenTo: map[string]string{}, turned: map[string]int{}, looked: map[string]int{}, unseen: map[string]stealth{}, guards: map[string]guard{}, portraits: portraits{looks: map[string]art.Looks{}, sewn: map[string]bool{}}, backdrops: backdrops{asked: map[string]bool{}}, plates: plates{asked: map[int]bool{}}, studio: newStudio(), tallying: tallying{done: make(chan func() error, 1)}, prompted: map[string]prompted{}, beside: map[string][]string{}, guarding: map[string]string{}, played: newPlayed()}
+	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, hurried: map[string]bool{}, edged: map[string]bool{}, silent: map[string]int{}, questions: map[string]question{}, spokenTo: map[string]string{}, turned: map[string]int{}, looked: map[string]int{}, unseen: map[string]stealth{}, guards: map[string]guard{}, portraits: portraits{looks: map[string]art.Looks{}, sewn: map[string]bool{}}, backdrops: backdrops{asked: map[string]bool{}}, plates: plates{asked: map[int]bool{}}, studio: newStudio(), tallying: tallying{done: make(chan func() error, 1)}, prompted: map[string]prompted{}, beside: map[string][]string{}, guarding: map[string]string{}, played: newPlayed()}
 }
 
 // Play runs the session until it ends or ctx is cancelled. A cancelled session
@@ -319,6 +321,7 @@ func (t *Table) closeScene(ctx context.Context, next []string) error {
 func (t *Table) sceneOver(next ...string) {
 	t.rounds, t.view, t.owed = 0, view{}, nil
 	clear(t.spokenTo)
+	clear(t.hurried)
 	t.keepQuestions(next)
 	t.tallying.stuck = false
 	t.tallyUp()

@@ -308,3 +308,14 @@ func TestPeopleGoInTheOrderTheyWereNudged(t *testing.T) {
 		t.Errorf("the order was %v", who)
 	}
 }
+
+// Rewording a note when hardly anything has changed only gets in the way of a turn.
+func TestANoteIsntAskedForAgainUntilThereIsMoreToSay(t *testing.T) {
+	over := game.Event{Kind: game.Beat, Actor: game.GM, Text: "Done.", SeenBy: withGM(nil)}
+	for dealt, want := range map[int]int{moreDealings - 1: 0, moreDealings: 1} {
+		table := opened(t, append(append([]game.Event{regard("ossara", "lasinne", "A friend.")}, talk("lasinne", dealt, four...)...), over)...)
+		if who := table.occasion("ossara"); len(who) != want {
+			t.Errorf("after %d more things, asked about %v", dealt, who)
+		}
+	}
+}

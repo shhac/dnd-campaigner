@@ -13,7 +13,7 @@ import (
 // This file lets somebody say what they'll do if something happens, and has them go
 // as soon as it does. A model reads whether it has, from only what they've seen.
 
-const maxReady = 160
+const maxReady = 240
 
 type readyArgs struct {
 	If   string `json:"if"`
@@ -39,7 +39,7 @@ func (t *Table) readies(now *turn, id string, a readyArgs) (string, error) {
 		return "", err
 	}
 	if len([]rune(a.If)) > maxReady || len([]rune(a.Then)) > maxReady {
-		return "", seat.Refuse("Say each in a sentence.")
+		return "", seat.Refuse("Keep each of them shorter: a sentence, of at most %d letters.", maxReady)
 	}
 	if t.state().Past == game.Telling {
 		return "", seat.Refuse("There's no time for that in this part of the story. Do something else, or pass.")
@@ -146,7 +146,12 @@ func tellReady(to, who string, e game.Event) string {
 	case e.Closed:
 		return ""
 	case e.Of > 0:
-		return "[It has happened, so " + who + " goes next: " + e.Text + "]"
+		if to == e.Actor {
+			who = "you go"
+		} else {
+			who += " goes"
+		}
+		return "[It has happened, so " + who + " next: " + e.Text + "]"
 	case to == game.GM:
 		return fmt.Sprintf("[%s is ready, if this happens: %s. Then they mean to do this: %s. The table sees to it that they go as soon as it does, so narrate what sets it off and leave them room.]", who, e.Text, e.Wants)
 	}

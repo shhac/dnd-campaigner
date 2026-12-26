@@ -137,3 +137,32 @@ func TestLotsDecideWhoGoesFirst(t *testing.T) {
 		t.Errorf("%v", ids)
 	}
 }
+
+// A scene stays open while something in it is unfinished, so nobody is hurried twice.
+func TestNobodyIsHurriedTwiceInAScene(t *testing.T) {
+	table := opened(t)
+	table.rounds = maxRounds - 1
+	first, again, other := table.winding("ossara"), table.winding("ossara"), table.winding("lasinne")
+	table.sceneOver()
+	early := table.winding("ossara")
+	table.rounds = maxRounds - 1
+	if next := table.winding("ossara"); first == "" || again != "" || other == "" || early != "" || next == "" {
+		t.Errorf("told %q, %q, %q, %q and %q", first, again, other, early, next)
+	}
+}
+
+func TestWhatAModelWritesForAMachineIsTakenOut(t *testing.T) {
+	for wrote, want := range map[string]string{
+		"I ran. <break> I want to go.": "I ran. I want to go.",
+		`She calls: \"Come up.\"`:      `She calls: "Come up."`,
+		"Two < three, and <Name> too.": "Two < three, and <Name> too.",
+	} {
+		table := opened(t)
+		if _, err := table.write(game.Event{Kind: game.Speech, Actor: "ossara", Text: wrote, SeenBy: withGM(four)}); err != nil {
+			t.Fatal(err)
+		}
+		if got := table.Log.Events()[len(table.Log.Events())-1].Text; got != want {
+			t.Errorf("%q became %q", wrote, got)
+		}
+	}
+}
