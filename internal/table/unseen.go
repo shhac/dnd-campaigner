@@ -142,9 +142,12 @@ func (t *Table) sneaks(now *turn, id string, hidden bool) (bool, error) {
 	rolled, needed := t.Roll.D20(t.lightness(id), mode), t.watch(id)
 	now.sneaked = rolled.Total >= needed
 	now.noticed = !now.sneaked
-	outcome := map[bool]string{true: "Nobody notices.", false: "Somebody notices."}[now.sneaked]
+	outcome, so := "Nobody notices.", "Nobody noticed."
+	if now.noticed {
+		outcome, so = "Somebody notices.", "Everybody here saw it."
+	}
 	_, err := t.write(t.voiced(game.Event{Kind: game.Roll, Actor: id, Text: game.RollText(sneaky, rolled), Roll: &rolled, Need: needed, Outcome: outcome, SeenBy: []string{game.GM, id}}))
-	now.besides = fmt.Sprintf(" You rolled %d for doing it unseen, and needed %d. %s", rolled.Total, needed, map[bool]string{true: "Nobody noticed.", false: "Everybody here saw it."}[now.sneaked])
+	now.besides = fmt.Sprintf(" You rolled %d for doing it unseen, and needed %d. %s", rolled.Total, needed, so)
 	return now.sneaked, err
 }
 

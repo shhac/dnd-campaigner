@@ -94,7 +94,13 @@ export const moves = {
 }
 
 // draft is what they've chosen so far, besides the words. It stays until it's sent.
-const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', far: '', along: [], asking: false, unmet: false, pause: 'wait', until: '', trigger: '', more: false, given: null, offer: false, loot: '', robbed: '', garb: '', vow: false, vowed: '', sworn: '', label: '', reason: '', outfit: '', spend: false, using: {}, heal: '', whom: '', learnt: '', grow: '', react: '' })
+// once is what holds for only one thing they do.
+export const once = () => ({
+  whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', spend: false, using: {}, heal: '',
+  far: '', along: [], asking: false, unmet: false, until: '', trigger: '', offer: false, loot: '', robbed: '', garb: '',
+  vow: false, vowed: '', sworn: '', label: '', reason: '',
+})
+const fresh = () => ({ ...once(), way: 'say', more: false, skill: '', over: '', place: '', pause: 'wait', given: null, outfit: '', whom: '', learnt: '', grow: '', react: '' })
 export const draft = fresh()
 export const afresh = () => Object.assign(draft, fresh())
 

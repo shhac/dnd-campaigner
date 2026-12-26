@@ -5,7 +5,7 @@ import { settle } from './stage.js'
 import { post } from './post.js'
 import { now, world, current, caughtUp, playing, calledOn, me, member } from './reading.js'
 import { icon, label } from './icons.js'
-import { moves, draft, afresh, reply, how, have, wearing, ways_out } from './moves.js'
+import { moves, draft, once, afresh, reply, how, have, wearing, ways_out } from './moves.js'
 
 // Each thing that can be done here. The character's own moves are only for whoever
 // plays them, and the last two for anybody.
@@ -165,7 +165,7 @@ async function send() {
   written.delete(sent)
   if (text) text.value = ''
   const { sent: told = '' } = ways[doing], says = typeof told === 'function' ? told(answer.says) : told
-  Object.assign(draft, { mood: '', hidden: false, sung: false, loud: false, spend: false, using: {}, heal: '', far: '', along: [], asking: false, unmet: false, until: '', trigger: '', offer: false, loot: '', robbed: '', garb: '', vow: false, vowed: '', sworn: '', label: '', reason: '', ...reply() })
+  Object.assign(draft, once(), reply())
   if (who) return drop(`${member(who).name} will lean that way when it fits. Until their turn comes, you can change it or take it back.`)
   build()
   tell(doing === 'torn' ? answer.says : says)
@@ -290,7 +290,7 @@ export function take(then) {
   box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pressed(b) })
   box.addEventListener('input', e => {
     if (e.target.name) draft[e.target.name] = e.target.value
-    if (['far', 'trigger', 'loot', 'garb', 'label', 'reason'].includes(e.target.name)) tell('')
+    if (e.target.matches('input')) tell('')
     if (['heal', 'place', 'outfit'].includes(e.target.name)) build() // which asks whom, where or what
     if (e.target.matches(words)) written.set(purpose(), e.target.value)
   })
