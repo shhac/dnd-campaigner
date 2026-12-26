@@ -96,6 +96,8 @@ func (t *Table) tell(to string, e game.Event) string {
 		return told
 	case game.Wish:
 		return t.tellWish(to, who, e)
+	case game.Ready:
+		return tellReady(to, who, e)
 	case game.Dress:
 		return t.changed(to, e)
 	case game.Hurt:

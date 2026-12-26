@@ -44,6 +44,7 @@ const kinds = {
   condition: { plate: true },
   rest: { plate: true },
   wish: { plate: true },
+  ready: { room: 300, boxed: true, plate: true },
   hand: { plate: true },
   time: { plate: true },
   aim: { room: 300, boxed: true },

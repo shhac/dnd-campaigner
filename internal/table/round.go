@@ -40,6 +40,7 @@ const cutIn = "It's a while since you did anything. If there's something you'd s
 //     conversation goes on only if the GM lets it;
 //   - the rest are somewhere else, and it's too soon to cut away from here.
 //
+// Whoever was ready for something that has just happened goes before any of that.
 // Everyone in one place goes before anyone in another.
 func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 	if err := t.ailing(); err != nil {
@@ -48,7 +49,14 @@ func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 	o := lineup{queue: t.overlooked(queue), turns: map[string]int{}}
 	t.unanswered = nil
 	for played := false; ; played = true {
-		eager := t.able(t.keen(o.turns))
+		if err := t.springs(ctx); err != nil {
+			return nil, err
+		}
+		sprung := t.sprung(o.turns)
+		if o.hanging && len(sprung) == 0 {
+			return o.queue, nil
+		}
+		eager := ahead(sprung, t.able(t.keen(o.turns)))
 		o.queue = ahead(eager, t.gathered(t.able(o.queue)))
 		if len(o.queue) == 0 {
 			return nil, nil
@@ -56,10 +64,10 @@ func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 		if len(t.unanswered) > 0 && len(eager) == 0 && o.queue[0] != o.cutting {
 			return o.queue, nil
 		}
-		if (o.wished || len(t.state().Pending) > 0) && !o.anyoneNew(t.inView) {
+		if len(sprung) == 0 && (o.wished || len(t.state().Pending) > 0) && !o.anyoneNew(t.inView) {
 			return o.queue, nil
 		}
-		if o.setting != "" && !t.asking(o.setting, o) {
+		if len(sprung) == 0 && o.setting != "" && !t.asking(o.setting, o) {
 			return o.queue, nil
 		}
 		if played && len(eager) == 0 && !t.inView(o.queue[0]) && t.lingers() {
@@ -75,10 +83,12 @@ func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 		answered := o.follow(addressed)
 		if t.seated(id) && slices.ContainsFunc(did, func(e game.Event) bool { return e.Kind == game.Attempt }) {
 			t.rounds = max(1, t.rounds-1) // a person who tries a lot doesn't use the scene up
-			return o.queue, nil
+			o.hanging = true
+			continue
 		}
 		if slices.ContainsFunc(did, t.unnoticed) || t.astray(id, did) {
-			return o.queue, nil
+			o.hanging = true
+			continue
 		}
 		if slices.ContainsFunc(did, wishing) {
 			o.wished = true
@@ -104,6 +114,7 @@ type lineup struct {
 	uninvited bool   // and wasn't going to have a turn otherwise
 	patient   bool   // somebody has already waited for a reply before cutting in
 	wished    bool   // somebody wants something that only the GM can give them
+	hanging   bool   // the GM has something to see to before anybody else goes
 	setting   string // a person who does, and has the GM's next turn once those they ask along have had theirs
 }
 
@@ -176,7 +187,8 @@ func (t *Table) goes(ctx context.Context, id, extra string) ([]game.Event, error
 		t.silent[other]++
 	}
 	t.silent[id] = 0
-	extra += t.overtaken(id)
+	plan := t.state().Ready[id]
+	extra = t.readied(id) + extra + t.overtaken(id)
 	if err := t.put(id); err != nil {
 		return nil, err
 	}
@@ -186,6 +198,9 @@ func (t *Table) goes(ctx context.Context, id, extra string) ([]game.Event, error
 		return nil, err
 	}
 	did := t.Log.Events()[before:]
+	if err := t.sprang(plan); err != nil {
+		return nil, err
+	}
 	if slices.ContainsFunc(did, game.Event.Walked) {
 		t.goWith(id)
 	}

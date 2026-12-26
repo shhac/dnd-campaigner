@@ -42,6 +42,12 @@ export const moves = {
     details: () => [choose('pause', 'To', [['wait', 'Let time go by'], ['rest', 'Rest for an hour'], ['sleep', 'Sleep the night']]), el('input', { name: 'until', value: draft.until, maxLength: 80, placeholder: 'Until when, if you like', 'aria-label': 'Until when, if you like' }), face()],
     args: text => ({ for: draft.pause, how: text, until: draft.until.trim() || undefined, mood: draft.mood || undefined }),
   },
+  ready: {
+    name: 'Ready', sent: 'You’re ready. You’ll go as soon as it happens.', tab: () => true, more: true, asks: p => `What ${p.name} means to do then, such as: ${p.name} slams it shut.`, send: () => 'Get ready',
+    details: () => [el('input', { name: 'trigger', value: draft.trigger, maxLength: 160, placeholder: 'If what happens? Such as: anybody opens the door', 'aria-label': 'If what happens' })],
+    missing: () => (draft.trigger.trim() ? '' : 'Say what you’re waiting for.'),
+    args: text => ({ if: draft.trigger.trim(), then: text }),
+  },
   torn: {
     name: 'Torn', tab: () => true, more: true, send: () => 'Roll for it',
     details: ({ conflicts }) => [choose('over', 'Over', conflicts.map(c => [c, c]))],
@@ -68,7 +74,7 @@ export const moves = {
 }
 
 // draft is what they've chosen so far, besides the words. It stays until it's sent.
-const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', far: '', along: [], asking: false, unmet: false, pause: 'wait', until: '', more: false, given: null, outfit: '', spend: false, using: {}, heal: '', whom: '', learnt: '', grow: '', react: '' })
+const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', far: '', along: [], asking: false, unmet: false, pause: 'wait', until: '', trigger: '', more: false, given: null, outfit: '', spend: false, using: {}, heal: '', whom: '', learnt: '', grow: '', react: '' })
 export const draft = fresh()
 export const afresh = () => Object.assign(draft, fresh())
 

@@ -35,18 +35,28 @@ type guard struct {
 	raised  int // how much harder they are to hit
 }
 
+// stepIn is what anybody can do for a friend, whatever their sheet says.
+var stepIn = campaign.Reaction{Name: "Step in the way", Does: game.Cover, Others: true, Sight: true}
+
+func reactions(c campaign.Character) []campaign.Reaction {
+	return append(slices.Clip(c.Sheet.Reactions), stepIn)
+}
+
 // waitingOn is everybody who could still do something about an attack, and hasn't
-// been asked. Whatever turns it comes before what only softens it.
+// been asked. Whatever turns it comes first, and what only softens it last. An AI
+// who could only step in the way is asked if whoever it's going for looks hurt, and
+// not at every blow in a fight.
 func (t *Table) waitingOn(b game.Blow) []bracer {
 	if after, _ := b.Comes(); !after.Made() {
 		return nil
 	}
-	var turning, softening []bracer
+	var turning, covering, softening []bracer
 	s := t.state()
+	hurt := looksHurt(s, b.Who[0])
 	for _, id := range t.near(s, b) {
 		c, _ := t.Campaign.Character(id)
-		one, turns := bracer{id: id}, false
-		for _, r := range c.Sheet.Reactions {
+		one, turns, covers := bracer{id: id}, false, false
+		for _, r := range reactions(c) {
 			if !fits(b, r, id, s) {
 				continue
 			}
@@ -54,24 +64,41 @@ func (t *Table) waitingOn(b game.Blow) []bracer {
 			if !ok {
 				continue
 			}
+			if r.Does == game.Cover {
+				if covers = one.trained || hurt || t.played.seated[id]; !covers {
+					continue
+				}
+			} else {
+				one.trained = true
+				turns = turns || r.Does != game.Reduce
+			}
 			one.options = append(one.options, game.Option{Name: r.Name, Says: would(r), Cost: cost})
-			turns = turns || r.Does != game.Reduce
 		}
 		switch {
 		case len(one.options) == 0:
 		case turns:
 			turning = append(turning, one)
+		case covers:
+			covering = append(covering, one)
 		default:
 			softening = append(softening, one)
 		}
 	}
-	return append(turning, softening...)
+	return slices.Concat(turning, covering, softening)
 }
 
-// bracer is somebody who could do something about an attack, and what.
+// looksHurt is whether anybody can see that somebody has been hurt.
+func looksHurt(s game.State, id string) bool {
+	b, known := s.Bodies[id]
+	return known && b.Points != nil && !b.Points.Whole()
+}
+
+// bracer is somebody who could do something about an attack, and what. They're
+// trained if it's something from their sheet, and not only to step in the way.
 type bracer struct {
 	id      string
 	options []game.Option
+	trained bool
 }
 
 // near is whoever is there to do something, the one attacked first.
@@ -98,6 +125,8 @@ func fits(b game.Blow, r campaign.Reaction, id string, s game.State) bool {
 		return natural != 20 && after.Roll.Total-dice.Most(r.Rolls()) < after.Need
 	case game.Worsen:
 		return after.Roll.Mode() != dice.Disadvantage
+	case game.Cover:
+		return !s.Has(id, game.Restrained) && !slices.ContainsFunc(b.Answers, func(a game.Event) bool { return a.Effect == game.Cover })
 	}
 	return true
 }
@@ -132,6 +161,8 @@ func would(r campaign.Reaction) string {
 		return "takes " + r.Rolls() + " off the attack, which could make it miss"
 	case game.Worsen:
 		return "spoils their aim, which could make it miss"
+	case game.Cover:
+		return "has it go for you instead, and whatever harm it does is yours"
 	}
 	return "takes " + r.Rolls() + " off the harm it does"
 }
@@ -193,7 +224,7 @@ func (t *Table) react(now *turn, id string, a reactArgs) (string, error) {
 		return "", unasked
 	}
 	c, _ := t.Campaign.Character(id)
-	r, ok := c.Sheet.Reaction(a.With)
+	r, ok := campaign.Sheet{Reactions: reactions(c)}.Reaction(a.With)
 	if !ok || !slices.ContainsFunc(blow.Asked.Options, func(o game.Option) bool { return o.Name == r.Name }) {
 		return "", seat.Refuse("Choose one of these by its name: %s.", optionNames(blow.Asked.Options))
 	}
@@ -213,6 +244,8 @@ func (t *Table) react(now *turn, id string, a reactArgs) (string, error) {
 	switch r.Does {
 	case game.Raise:
 		e.Need = r.Plus
+	case game.Cover:
+		e.Who, e.Need = []string{id}, c.Sheet.Armour+t.guards[id].raised
 	case game.Worsen:
 		rolled := t.Roll.Hinder(*blow.Roll)
 		e.Roll = &rolled
@@ -232,7 +265,11 @@ func (t *Table) react(now *turn, id string, a reactArgs) (string, error) {
 			return "", err
 		}
 	}
-	t.guards[id] = guard{reacted: true, raised: e.Need}
+	mine := guard{reacted: true}
+	if r.Does == game.Raise {
+		mine.raised = e.Need
+	}
+	t.guards[id] = mine
 	return t.record(game.Event{Kind: game.Action, Actor: id, Text: how, SeenBy: t.sees(id, false)}, "Done. The table will say what comes of it. End your turn here.")
 }
 
@@ -242,6 +279,7 @@ var looks = map[game.Effect]string{
 	game.Worsen: "spoils their aim.",
 	game.Lower:  "puts them off.",
 	game.Reduce: "takes the worst out of it.",
+	game.Cover:  "gets in the way.",
 }
 
 func optionNames(options []game.Option) string {
@@ -258,7 +296,7 @@ func (t *Table) tellReacted(to, who string, e game.Event) string {
 	if e.Name == "" {
 		return "[" + who + " let it come]"
 	}
-	did := map[game.Effect]string{game.Raise: "makes them harder to hit until their next turn", game.Worsen: "spoils the attacker's aim", game.Lower: "comes off the attack", game.Reduce: "comes off the harm"}[e.Effect]
+	did := map[game.Effect]string{game.Raise: "makes them harder to hit until their next turn", game.Worsen: "spoils the attacker's aim", game.Lower: "comes off the attack", game.Reduce: "comes off the harm", game.Cover: "had it go for them instead"}[e.Effect]
 	told := "[" + who + " used " + e.Name + ", which " + did
 	if to == game.GM {
 		told += ". The table has seen to it"

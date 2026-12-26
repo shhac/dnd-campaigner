@@ -118,6 +118,7 @@ const (
 	Weather    Kind = "weather"    // what the sky is doing now, everywhere that's open to it
 	Soaked     Kind = "soaked"     // people got wet through by something besides the weather
 	Wish       Kind = "wish"       // what somebody wants that only the GM can give them, for them, the GM and whoever they asked along
+	Ready      Kind = "ready"      // what the actor means to do as soon as something happens, for them and the GM, or that it has or that they've had their turn
 	Tick       Kind = "tick"       // one of the actor's turns has gone, for conditions that are counted
 )
 
@@ -145,7 +146,7 @@ type Event struct {
 	Had       string       `json:"had,omitempty"`       // for an action, or people who ate: what they ate or drank
 	Attack    bool         `json:"attack,omitempty"`    // for a roll: it's an attack, on Who if that's one of the party
 	Strike    *Strike      `json:"strike,omitempty"`    // and what it does if it lands
-	Effect    Effect       `json:"effect,omitempty"`    // for a reaction: what it does to the attack. Need is how much more that has to reach, and Roll the new roll or what comes off
+	Effect    Effect       `json:"effect,omitempty"`    // for a reaction: what it does to the attack. Need is how much more that has to reach, or all it has to if it goes for the actor instead, and Roll the new roll or what comes off
 	Options   []Option     `json:"options,omitempty"`   // for an attack somebody could answer: how
 	Skill     string       `json:"skill,omitempty"`     // for an attempt, or whoever it was tried on: what it is tried with
 	Who       []string     `json:"who,omitempty"`       // for a move, an arrival, an entrance, an exit, a change of clothes, a rest, a session or a prologue
@@ -168,7 +169,7 @@ type Event struct {
 	Unnoticed []string     `json:"unnoticed,omitempty"` // for an entrance: who is there without their having noticed
 	Seems     string       `json:"seems,omitempty"`     // for an introduction: how they seem towards whoever is told
 	Wondering []Question   `json:"wondering,omitempty"` // for a journal
-	Wants     string       `json:"wants,omitempty"`     // for a wish: what kind. Place is where to, Who is asked along, and Text is until when
+	Wants     string       `json:"wants,omitempty"`     // for a wish: what kind. Place is where to, Who is asked along, and Text is until when. For somebody who's ready: what they mean to do. Text is what they're waiting for, and Of what set it off
 	Together  bool         `json:"together,omitempty"`  // for something counted: they did it with each other
 	When      int          `json:"when,omitempty"`      // and what the time was
 	Closed    bool         `json:"closed,omitempty"`    // for a session, a prologue or a condition: this ended it. For somebody seen to pass: they've gone

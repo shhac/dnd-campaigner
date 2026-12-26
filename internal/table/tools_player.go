@@ -24,7 +24,11 @@ const (
 // asterisks is only emphasis.
 var aside = regexp.MustCompile(`\*[^*]*\S\s+\S+\s+\S[^*]*\*`)
 
-const waiting = seat.Refusal("The Game Master has to settle what you just tried. End your turn here.")
+const (
+	plenty = seat.Refusal("That's plenty for one turn. Let the moment land.")
+
+	waiting = seat.Refusal("The Game Master has to settle what you just tried. End your turn here.")
+)
 
 type (
 	sayArgs struct {
@@ -74,7 +78,7 @@ func (t *Table) playerTools(id string) []seat.Tool {
 	}
 	uses := append(usingField(spendable(character)), healingField(character)...)
 	more := append(slices.Clone(uses), tellingFields(id)...)
-	return append(append(t.wardrobe(id), t.thinkTools(id)...),
+	return append(slices.Concat(t.wardrobe(id), t.thinkTools(id), t.readyTools(id)),
 		t.sayTool(id),
 		t.goTool(id),
 		t.waitTool(id),
@@ -213,7 +217,7 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 		return "", err
 	}
 	if now.did == maxDid {
-		return "", seat.Refuse("That's plenty for one turn. Let the moment land.")
+		return "", plenty
 	}
 	had, err := t.having(now, id, a)
 	if err != nil {

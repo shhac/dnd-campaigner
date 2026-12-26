@@ -201,6 +201,10 @@ func (s *Screen) Event(e game.Event) {
 		if len(e.Who) > 0 {
 			s.private(s.name(e.Actor)+s.arrow()+s.people(e.Who), "asks them along, to "+e.Place, "")
 		}
+	case game.Ready:
+		if !e.Closed && e.Of == 0 {
+			s.private(s.name(e.Actor), "is ready, if this happens: "+e.Text, e.Wants)
+		}
 	case game.Exit:
 		s.private(s.name(game.GM), "lets "+s.called[e.Who[0]]+" go", "")
 	case game.Inner:

@@ -70,10 +70,15 @@ func (t *Table) thinkBack(ctx context.Context, id string, a thinkArgs) (string, 
 // memories is all that somebody has seen, or as much of the latest as can be
 // gone through.
 func (t *Table) memories(id string) []remember.Line {
+	return t.lines(id, 0, func(game.Event) bool { return true })
+}
+
+// lines is what somebody has seen since an event, the oldest first, if it's wanted.
+func (t *Table) lines(id string, since int, wanted func(game.Event) bool) []remember.Line {
 	var lines []remember.Line
 	size := 0
-	for _, e := range slices.Backward(game.Witnessed(t.Log.Events(), id)) {
-		if !happens(e) {
+	for _, e := range slices.Backward(game.Witnessed(t.Log.Events()[since:], id)) {
+		if !happens(e) || !wanted(e) {
 			continue
 		}
 		text := t.tell(id, e)

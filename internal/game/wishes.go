@@ -61,6 +61,7 @@ func (s *State) moved(e Event) {
 func (s *State) drops(id string) {
 	delete(s.Wishes, id)
 	delete(s.Bound, id)
+	delete(s.Ready, id)
 	s.Pending = slices.DeleteFunc(slices.Clone(s.Pending), func(a Event) bool { return a.Actor == id })
 }
 

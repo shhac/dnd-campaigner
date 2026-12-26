@@ -3,6 +3,7 @@ package table
 import (
 	"context"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -67,7 +68,9 @@ func (t *Table) strike(now *turn, a strikeArgs) (string, error) {
 		return "", err
 	}
 	who := t.name(blow.Who[0])
-	if now.purpose == toPart || t.state().Past == game.Telling || len(t.waitingOn(blow)) == 0 {
+	waiting := t.waitingOn(blow)
+	trained := slices.ContainsFunc(waiting, func(b bracer) bool { return b.trained })
+	if now.purpose == toPart || t.state().Past == game.Telling || len(waiting) == 0 || (now.waits >= maxWaits && !trained) {
 		told, harmed, err := t.lands(blow)
 		now.struck = append(harmed, except(now.struck, harmed)...)
 		return told, err

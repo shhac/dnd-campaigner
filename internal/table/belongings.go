@@ -58,7 +58,7 @@ func (t *Table) give(now *turn, id string, a giveArgs) (string, error) {
 		return "", err
 	}
 	if now.did == maxDid {
-		return "", seat.Refuse("That's plenty for one turn. Let the moment land.")
+		return "", plenty
 	}
 	to := ""
 	if a.To != "" {

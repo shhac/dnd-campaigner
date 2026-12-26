@@ -44,7 +44,7 @@ func (t *Table) wear(now *turn, id string, a wearArgs) (string, error) {
 		return "", waiting
 	}
 	if now.did == maxDid {
-		return "", seat.Refuse("That's plenty for one turn. Let the moment land.")
+		return "", plenty
 	}
 	if err := t.change(id, []string{id}, a.Outfit); err != nil {
 		return "", err

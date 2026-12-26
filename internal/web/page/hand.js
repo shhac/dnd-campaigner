@@ -161,7 +161,7 @@ async function send() {
   if (!answer.ok) return refused(answer.says)
   written.delete(sent)
   if (text) text.value = ''
-  Object.assign(draft, { mood: '', hidden: false, sung: false, loud: false, spend: false, using: {}, heal: '', far: '', along: [], asking: false, unmet: false, until: '', ...reply() })
+  Object.assign(draft, { mood: '', hidden: false, sung: false, loud: false, spend: false, using: {}, heal: '', far: '', along: [], asking: false, unmet: false, until: '', trigger: '', ...reply() })
   if (who) return drop(`${member(who).name} will lean that way when it fits. Until their turn comes, you can change it or take it back.`)
   build()
   const { sent: told = '' } = ways[doing]
@@ -284,7 +284,7 @@ export function take(then) {
   box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pressed(b) })
   box.addEventListener('input', e => {
     if (e.target.name) draft[e.target.name] = e.target.value
-    if (e.target.name === 'far') tell('')
+    if (['far', 'trigger'].includes(e.target.name)) tell('')
     if (['heal', 'place'].includes(e.target.name)) build() // which asks whom, or where
     if (e.target.matches(words)) written.set(purpose(), e.target.value)
   })

@@ -325,6 +325,9 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			if turn == 1 && who == "Verdakho" {
 				use("wait", m{"for": "wait", "how": say(me+"-waits", company), "until": "<<until=GV>>"})
 			}
+			if turn == 1 && who == "Lasinne" {
+				use("ready", m{"if": "<<trigger=GL>>", "then": "<<plan=GL>>"})
+			}
 			if turn > 1 { // nobody goes twice before the GM settles it, and the others are still to go
 				use("try", m{"skill": "stealth", "doing": say(me+"-try", company)})
 			}
@@ -429,7 +432,9 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			for range 2 {
 				use("cue", m{"who": "Mardvex", "prompt": say("cue-m", "GM")})
 			}
-			use("strike", m{"who": "Drakkenne", "by": "<<fist=" + below + ">>", "to_hit": 20, "mode": "advantage", "damage": "1", "to": []string{"Lasinne", "Ossara", "Currodze"}})
+			if !strings.Contains(told, "Go on with your turn") { // or she's hit until she dies of it
+				use("strike", m{"who": "Drakkenne", "by": "<<fist=" + below + ">>", "to_hit": 20, "mode": "advantage", "damage": "1", "to": []string{"Lasinne", "Ossara", "Currodze"}})
+			}
 			use("end_beat", m{"summary": say("summary", "G")})
 			use("hand_over", handTo("Lasinne"))
 		}

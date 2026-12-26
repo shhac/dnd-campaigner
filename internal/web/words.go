@@ -63,6 +63,13 @@ func (v *view) word(e game.Event, line *Line) {
 			return
 		}
 		line.caption(v.name(e.Actor), "asks "+v.names(asked)+" along, to "+e.Place)
+	case game.Ready:
+		if e.Of > 0 {
+			line.caption(v.name(e.Actor), "goes next, because it has happened: "+e.Text)
+			return
+		}
+		line.caption(v.name(e.Actor), "is ready. If this happens: "+e.Text)
+		line.Text = v.spans(e.Wants)
 	case game.Rest:
 		line.caption(v.crowd(e.Who), game.Resting(len(e.Who), e.Long))
 	case game.Session:
