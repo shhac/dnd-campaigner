@@ -63,10 +63,14 @@ type turn struct {
 }
 
 // next gives someone a turn of their own, once whoever is watching is ready for
-// it. A cue isn't one, because the GM's time is running while it's taken.
+// it. A cue isn't one, because the GM's time is running while it's taken. What's
+// written once the session is over waits for nobody: they may have gone by then, and
+// it would never be saved.
 func (t *Table) next(ctx context.Context, now *turn, ask, reminder string) (*turn, error) {
-	if err := t.Hold(ctx); err != nil {
-		return now, err
+	if !now.closing() {
+		if err := t.Hold(ctx); err != nil {
+			return now, err
+		}
 	}
 	if err := t.hang(); err != nil {
 		return now, err

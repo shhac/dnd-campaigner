@@ -77,6 +77,24 @@ func TestThePartyGoesUpALevelEveryOtherSessionAtMost(t *testing.T) {
 	}
 }
 
+func TestNobodyHasToStayWhileASessionIsClosed(t *testing.T) {
+	log := openLog(t)
+	var answers []string
+	for range 2 {
+		table := ember(t, log, 1, newFake(t, earning(&answers)))
+		table.Hold = func(context.Context) error {
+			if last := log.Events()[len(log.Events())-1]; slices.ContainsFunc([]game.Kind{game.Note, game.Journal, game.Offered, game.Grew}, func(k game.Kind) bool { return last.Kind == k }) {
+				t.Errorf("a reader is waited for after a %s", last.Kind)
+			}
+			return nil
+		}
+		play(t, table)
+	}
+	if len(grewIn(log)) != 4 {
+		t.Error("they didn't all go up")
+	}
+}
+
 func TestALevelIsNeverLost(t *testing.T) {
 	for name, tutor := range map[string]func(context.Context, campaign.Character, game.Growth) ([]game.Way, error){
 		"the tutor fails": func(context.Context, campaign.Character, game.Growth) ([]game.Way, error) {
