@@ -21,6 +21,7 @@ type (
 	giveArgs struct {
 		What   string `json:"what"`
 		To     string `json:"to"`
+		Offer  bool   `json:"offer"`
 		Hidden bool   `json:"hidden"`
 	}
 	handArgs struct {
@@ -49,7 +50,8 @@ func (t *Table) giveTool(id string) seat.Tool {
 	return seat.NewTool("give", "Hand something you have to somebody with you, pay them, or part with it.",
 		seat.Object(
 			seat.Text("what", "One of your things, or money, such as \"3 "+t.Campaign.Money.First()+"\"."),
-			seat.Maybe(seat.Text("to", "Who gets it. Leave out to spend it, leave it somewhere or throw it away.")), hiddenFlag()),
+			seat.Maybe(seat.Text("to", "Who gets it. Leave out to spend it, leave it somewhere or throw it away.")),
+			seat.Maybe(seat.Flag("offer", "true to hold it out for them to take or leave, and for anybody here if you leave out to. Otherwise it's in their hands.")), hiddenFlag()),
 		during(t, id, playing, func(now *turn, a giveArgs) (string, error) { return t.give(now, id, a) }))
 }
 
@@ -67,6 +69,9 @@ func (t *Table) give(now *turn, id string, a giveArgs) (string, error) {
 			return "", seat.Refuse("There's nobody called %s with you.", a.To)
 		}
 	}
+	if _, money := t.Campaign.Money.Read(a.What); money && game.Outside(id) {
+		return "", seat.Refuse("Say with act that you pay it, and how much. The Game Master sees to the money.")
+	}
 	if err := t.misses(id, a.What); err != nil {
 		return "", err
 	}
@@ -77,9 +82,15 @@ func (t *Table) give(now *turn, id string, a giveArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	if _, has := t.state().Holds(id, x.Name); game.Outside(id) && !has {
+		x.Unlisted = true
+	}
 	seen := t.sees(id, a.Hidden)
 	if to != "" {
 		seen = adding(to, seen)
+	}
+	if a.Offer {
+		return t.offers(now, x, a.Hidden, seen)
 	}
 	who, how := x.How(t.name, true)
 	answer, err := t.does(t.voiced(game.Event{Kind: game.Hand, Actor: id, Exchange: &x, SeenBy: seen}), a.Hidden, price{}, who+" "+how+"."+t.leaves(x, id))
@@ -334,6 +345,9 @@ func (t *Table) tellHand(to string, e game.Event) string {
 	}
 	if left, ok := x.Left[to]; ok {
 		line += fmt.Sprintf(". You have %s now", t.Campaign.Money.Say(campaign.Sum{Coin: x.Coin, Many: left}))
+	}
+	if x.Unlisted && x.From == "" && to == game.GM {
+		return line + ". Nobody had said that it was there for the taking. If it couldn't be, or somebody would stop them, say so in play, and put it right with change_hands]"
 	}
 	if x.Unlisted && to == game.GM {
 		line += ". Nobody had written down that they had it. If they couldn't have, say so in play, and put it right with change_hands"

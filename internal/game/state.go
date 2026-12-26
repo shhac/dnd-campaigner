@@ -82,6 +82,8 @@ type State struct {
 	Bound  map[string]string
 	// Ready is what each means to do as soon as something happens.
 	Ready map[string]Event
+	// HeldOut is what each is holding out for somebody to take.
+	HeldOut map[string]Event
 	// Blow is an attack that is about to land, if one is.
 	Blow *Blow
 	// Foes are those the party might fight, by their keys, and Marks how anybody
@@ -111,7 +113,7 @@ func Begin() State {
 	return State{Places: map[string]string{}, Cast: map[string]Role{}, Faces: map[string]string{}, Wearing: map[string]string{}, Settings: map[string]Look{}, Sights: map[string]Sight{}, About: map[string]About{}, Aims: map[string]Aim{},
 		Secrets: map[string][]Secret{}, Told: map[string]map[string][]string{}, Keepings: map[string]Keeping{},
 		Bodies: map[string]Body{}, Tended: map[string][]string{}, Counts: map[string]map[string]Count{},
-		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Wondering: map[string][]Question{}, Slept: map[string]int{}, Needs: map[string]Need{}, Grown: map[string][]Growth{}, Lessons: map[string][]string{}, Regards: map[string]map[string][]Regard{}, Foes: map[string]Foe{}, Marks: map[string]string{}, Wet: map[string]Wet{}, Wishes: map[string]Event{}, Bound: map[string]string{}, Ready: map[string]Event{}}
+		Things: map[string][]Thing{}, Parting: map[string][]string{}, Purses: map[string]map[string]int{}, Wondering: map[string][]Question{}, Slept: map[string]int{}, Needs: map[string]Need{}, Grown: map[string][]Growth{}, Lessons: map[string][]string{}, Regards: map[string]map[string][]Regard{}, Foes: map[string]Foe{}, Marks: map[string]string{}, Wet: map[string]Wet{}, Wishes: map[string]Event{}, Bound: map[string]string{}, Ready: map[string]Event{}, HeldOut: map[string]Event{}}
 }
 
 // Replay works out the state after some events.
@@ -134,6 +136,7 @@ func (s *State) Apply(e Event) {
 		clear(s.Wishes)
 		clear(s.Bound)
 		clear(s.Ready)
+		clear(s.HeldOut)
 		if e.Closed {
 			s.Closed++
 			return
@@ -220,6 +223,7 @@ func (s *State) Apply(e Event) {
 		s.Beats++
 		clear(s.Bound)
 		clear(s.Ready)
+		clear(s.HeldOut)
 		s.forget(func(f Foe) bool { return f.Points.Left == 0 })
 		s.loosen()
 		s.drift()
@@ -262,6 +266,8 @@ func (s *State) Apply(e Event) {
 	case Ruling:
 		s.Pending = slices.DeleteFunc(s.Pending, func(a Event) bool { return a.Seq == e.Of })
 		maps.DeleteFunc(s.Wishes, func(_ string, w Event) bool { return w.Seq == e.Of })
+	case HeldOut:
+		s.HeldOut[e.Actor] = e
 	case Ready:
 		s.ready(e)
 	case Wish:
@@ -280,6 +286,7 @@ func (s *State) prologue(e Event) {
 		clear(s.Wishes)
 		clear(s.Bound)
 		clear(s.Ready)
+		clear(s.HeldOut)
 		clear(s.Cast)
 		clear(s.Bodies) // everyone has had time to mend
 		clear(s.Tended)

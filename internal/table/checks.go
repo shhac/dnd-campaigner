@@ -25,6 +25,7 @@ type checkArgs struct {
 	On     []string `json:"on"`
 	SeenBy []string `json:"seen_by"`
 	Untold bool     `json:"untold"`
+	Bonus  int      `json:"bonus"`
 	odds
 }
 
@@ -63,7 +64,7 @@ var swaying = map[string]swayed{
 func (t *Table) checkTool(seenBy seat.Field) seat.Tool {
 	return seat.NewTool("check", "Have a party member roll against a DC. The bonus comes from their sheet. This settles what they last tried, if they are waiting on you.",
 		seat.Object(
-			seat.Text("who", "The party member rolling."),
+			seat.Text("who", "The party member rolling, or somebody outside the party who is trying to take something."),
 			seat.Text("skill", campaign.Checks()+"."),
 			seat.Number("dc", "What they need. 10 to 12 routine, 13 to 14 hard, 15 or more very hard."),
 			seat.Text("why", "What is at stake. Only you see this."),
@@ -71,6 +72,7 @@ func (t *Table) checkTool(seenBy seat.Field) seat.Tool {
 			seat.Maybe(seat.Text("fails", "The same if it fails, such as: Vane sends for the captain. Say what they don't get.")),
 			seat.Maybe(seat.List("on", "For persuasion, intimidation or deception: whoever it's tried on. They're told how it went, so that they answer to match.")),
 			seat.Maybe(seat.OneOf("mode", "Leave out for a normal roll.", string(dice.Normal), string(dice.Advantage), string(dice.Disadvantage))),
+			seat.Maybe(seat.Number("bonus", "Only for somebody outside the party: theirs, such as 2, or 5 for somebody who does this for a living.")),
 			seat.Maybe(seat.Text("extra", "Dice that count towards it as well, such as 1d8 for a friend's inspiration, or -1d6 for something that hinders them.")),
 			seat.Maybe(seat.Text("extra_from", "With extra: what it comes from, in a few words that anybody who sees the roll may know, such as: Vane's word in their ear.")),
 			seat.Maybe(seat.Flag("untold", "true if seeing how it went would tell them something they couldn't know, such as that there was anything to find. Otherwise it's shown with the roll.")), seenBy),
@@ -78,6 +80,15 @@ func (t *Table) checkTool(seenBy seat.Field) seat.Tool {
 }
 
 func (t *Table) check(_ *turn, a checkArgs) (string, error) {
+	if a.DC < 1 || a.DC > 30 {
+		return "", seat.Refuse("A DC runs from 1 to 30.")
+	}
+	if err := a.foretells(); err != nil {
+		return "", err
+	}
+	if id, ok := t.inCast(a.Who); ok {
+		return t.grabs(id, a)
+	}
 	c, err := t.member(a.Who)
 	if err != nil {
 		return "", err
@@ -92,12 +103,6 @@ func (t *Table) check(_ *turn, a checkArgs) (string, error) {
 	if err != nil {
 		return "", seat.Refuse("%v", err)
 	}
-	if a.DC < 1 || a.DC > 30 {
-		return "", seat.Refuse("A DC runs from 1 to 30.")
-	}
-	if err := a.foretells(); err != nil {
-		return "", err
-	}
 	on, crowd, err := t.triedOn(c.ID, a)
 	if err != nil {
 		return "", err
@@ -111,32 +116,51 @@ func (t *Table) check(_ *turn, a checkArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	worked := rolled.Total >= a.DC
-	verdict, outcome := "fails", a.Fails
-	if worked {
-		verdict, outcome = "succeeds", a.Works
+	ruling, err := t.settle(c.ID, a, rolled, helped, why, others)
+	if err != nil || len(on) == 0 {
+		return ruling + t.toAnswer(on, crowd), err
 	}
-	thrown := game.Event{Kind: game.Roll, Actor: c.ID, Text: game.RollText(a.Skill, rolled), Roll: &rolled, Need: a.DC, Outcome: outcome, Helped: helped, SeenBy: withGM(t.canTell(c.ID, a.plain(), others))}
+	worked, outcome := a.cameTo(rolled)
+	if _, err := t.write(game.Event{Kind: game.Swayed, Actor: c.ID, Who: on, Skill: a.Skill, Worked: worked, Untold: a.quiet(), Outcome: outcome, SeenBy: withGM(on)}); err != nil {
+		return "", err
+	}
+	return ruling + t.toAnswer(on, crowd), nil
+}
+
+// cameTo is whether a roll was enough, and what comes of that.
+func (a checkArgs) cameTo(rolled dice.Result) (worked bool, outcome string) {
+	if rolled.Total >= a.DC {
+		return true, a.Works
+	}
+	return false, a.Fails
+}
+
+// settle records a roll against a DC and what the GM is told of it, and answers
+// whatever that person was waiting on.
+func (t *Table) settle(id string, a checkArgs, rolled dice.Result, helped, why string, others []string) (string, error) {
+	var tried game.Event
+	if n := t.pending(id); n > 0 {
+		tried = t.Log.Events()[n-1]
+	}
+	worked, outcome := a.cameTo(rolled)
+	verdict := map[bool]string{true: "succeeds", false: "fails"}[worked]
+	thrown := t.voiced(game.Event{Kind: game.Roll, Actor: id, Text: game.RollText(a.Skill, rolled), Roll: &rolled, Need: a.DC, Outcome: outcome, Helped: helped, SeenBy: withGM(t.canTell(id, a.plain(), others))})
 	if a.quiet() {
 		thrown.Need, thrown.Outcome, thrown.Untold = 0, "", true
 	}
 	if _, err := t.write(thrown); err != nil {
 		return "", err
 	}
-	if len(on) > 0 {
-		if _, err := t.write(game.Event{Kind: game.Swayed, Actor: c.ID, Who: on, Skill: a.Skill, Worked: worked, Untold: a.quiet(), Outcome: outcome, SeenBy: withGM(on)}); err != nil {
-			return "", err
-		}
-	}
-	ruling := fmt.Sprintf("%s's %s check %s: %d against DC %d. At stake: %s", c.Name, a.Skill, verdict, rolled.Total, a.DC, ended(a.Why))
+	ruling := fmt.Sprintf("%s's %s check %s: %d against DC %d. At stake: %s", t.name(id), a.Skill, verdict, rolled.Total, a.DC, ended(a.Why))
 	if outcome != "" {
 		ruling += " What comes of it: " + ended(outcome)
 	}
 	ruling += because(helped, why)
-	if _, err := t.rule(c.ID, ruling); err != nil {
+	if _, err := t.rule(id, ruling); err != nil {
 		return "", err
 	}
-	return ruling + t.toAnswer(on, crowd), nil
+	moved, err := t.snatched(tried, worked)
+	return ruling + moved, err
 }
 
 // throw rolls a d20 for a check or an attack of somebody's, with whatever else
@@ -250,12 +274,12 @@ func (t *Table) canTell(id string, plain bool, others []string) []string {
 
 // foretold is what a roll could tell the party, before it's thrown.
 func (t *Table) foretold(a checkArgs) []passage {
-	c, err := t.member(a.Who)
+	ids, err := t.people([]string{a.Who})
 	if err != nil || a.quiet() {
 		return nil
 	}
 	others, _ := t.party(a.SeenBy)
-	to := withGM(t.canTell(c.ID, a.plain(), others))
+	to := withGM(t.canTell(ids[0], a.plain(), others))
 	return []passage{{text: a.Works, to: to}, {text: a.Fails, to: to}, {text: a.ExtraFrom, to: to}}
 }
 

@@ -84,6 +84,7 @@ func (t *Table) playerTools(id string) []seat.Tool {
 		t.waitTool(id),
 		t.actTool(id, "Do something that can't fail. One or two sentences, third person, present tense.", more...),
 		t.giveTool(id),
+		t.takeTool(id),
 		seat.NewTool("try", "Attempt something that might fail. The Game Master settles how it goes, so end your turn afterwards.",
 			seat.Object(append([]seat.Field{
 				seat.Text("skill", "The skill, ability, saving throw, tool or attack that fits best: "+campaign.Checks()+"."),

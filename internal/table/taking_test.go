@@ -1,0 +1,182 @@
+package table
+
+import (
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/shhac/dnd-campaigner/internal/dice"
+	"github.com/shhac/dnd-campaigner/internal/game"
+)
+
+var (
+	wrenID = game.CastID("Wren")
+	wren   = game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{wrenID}, Name: "Wren", Voice: "the boy", Place: game.OpeningPlace, SeenBy: []string{game.GM, wrenID}}
+	ossara = game.Event{Kind: game.Hand, Actor: game.GM, Exchange: &game.Exchange{To: "ossara", Thing: game.Thing{Name: "brass key"}}, SeenBy: withGM([]string{"ossara"})}
+)
+
+func (t *Table) trying(id string, a takeArgs) (*turn, string) {
+	now := &turn{who: id}
+	a.How = "A hand goes out."
+	answer, err := t.takes(now, id, a)
+	if err != nil {
+		return now, err.Error()
+	}
+	return now, answer
+}
+
+func (t *Table) handing(id string, a giveArgs) string {
+	answer, err := t.give(&turn{who: id}, id, a)
+	if err != nil {
+		return err.Error()
+	}
+	return answer
+}
+
+func holder(s game.State, name string) string {
+	for id := range s.Things {
+		if _, has := s.Holds(id, name); has {
+			return id
+		}
+	}
+	return ""
+}
+
+func grab(who string, dc int) checkArgs {
+	return checkArgs{Who: who, Skill: snatching, DC: dc, Why: "The key.", Works: "It's gone.", Fails: "A hand closes on it."}
+}
+
+// Whoever tries is told the same, so that trying says nothing of who has what.
+func TestTakingFromSomebodyIsATry(t *testing.T) {
+	answers := map[string]bool{}
+	for _, what := range []string{"brass key", "crown of Arn", "50 silver marks"} {
+		table := opened(t, ossara)
+		now, answer := table.trying("drakkenne", takeArgs{What: what, From: "Ossara"})
+		answers[answer] = true
+		tried := find(t, table.Log, "A hand goes out.")
+		if !now.tried || tried.Kind != game.Attempt || !tried.Witnessed("ossara") || holder(table.state(), "brass key") != "ossara" {
+			t.Errorf("%s: %q, %+v", what, answer, tried)
+		}
+		if gm, seen := table.tell(game.GM, tried), table.tell("ossara", tried); !strings.Contains(gm, what) || strings.Contains(seen, "trying to take") {
+			t.Errorf("%s: the GM was told %q, and Ossara %q", what, gm, seen)
+		}
+	}
+	if len(answers) != 1 {
+		t.Errorf("they could tell what she has from %v", answers)
+	}
+}
+
+func TestATheftIsSettledByARoll(t *testing.T) {
+	for why, c := range map[string]struct {
+		what, by string
+		hidden   bool
+		dc       int
+		has      string
+		knows    bool
+		says     string
+	}{
+		"it works":           {"the key", "drakkenne", false, 5, "drakkenne", true, "Drakkenne has it now"},
+		"nobody notices":     {"the key", "drakkenne", true, 5, "drakkenne", false, "Drakkenne has it now"},
+		"it doesn't":         {"the key", "drakkenne", false, 25, "ossara", false, "check fails"},
+		"it isn't there":     {"the crown of Arn", "drakkenne", false, 5, "ossara", false, "If it was there to be had, use change_hands"},
+		"somebody they meet": {"the key", wrenID, false, 5, wrenID, true, "has it now"},
+	} {
+		table := opened(t, wren, ossara)
+		table.Roll = dice.Roller(func(int) int { return 10 })
+		table.trying(c.by, takeArgs{What: c.what, From: "Ossara", Hidden: c.hidden})
+		got, err := table.check(nil, grab(table.name(c.by), c.dc))
+		if err != nil || !strings.Contains(got, c.says) || len(table.state().Pending) != 0 {
+			t.Errorf("%s: the GM was told %q, %v", why, got, err)
+		}
+		if has := holder(table.state(), "brass key"); has != c.has {
+			t.Errorf("%s: %q has it", why, has)
+		}
+		if _, thinks := table.known("ossara").Holds("ossara", "brass key"); thinks == c.knows {
+			t.Errorf("%s: whether Ossara thinks she has it: %v", why, thinks)
+		}
+	}
+}
+
+func TestWhatIsHeldOutIsTheirsToTake(t *testing.T) {
+	for why, c := range map[string]struct {
+		to     string
+		before []game.Event
+		taker  string
+		has    string
+	}{
+		"it's for them":       {"Drakkenne", nil, "drakkenne", "drakkenne"},
+		"it's for anybody":    {"", nil, "lasinne", "lasinne"},
+		"somebody they meet":  {"", nil, wrenID, wrenID},
+		"it's for another":    {"Drakkenne", nil, "lasinne", "ossara"},
+		"she has gone off":    {"Drakkenne", []game.Event{placedAt("ossara", "the well"), placedAt("drakkenne", "the well")}, "drakkenne", "ossara"},
+		"that was last scene": {"Drakkenne", []game.Event{{Kind: game.Beat, Actor: game.GM, SeenBy: []string{game.GM}}}, "drakkenne", "ossara"},
+	} {
+		table := opened(t, wren, ossara)
+		if got := table.handing("ossara", giveArgs{What: "the brass key", To: c.to, Offer: true}); !strings.HasPrefix(got, "It's there") {
+			t.Fatalf("%s: %s", why, got)
+		}
+		if holder(table.state(), "brass key") != "ossara" {
+			t.Errorf("%s: it had gone before anybody took it", why)
+		}
+		happen(t, table, c.before...)
+		now, answer := table.trying(c.taker, takeArgs{What: "key", From: "Ossara"})
+		if has := holder(table.state(), "brass key"); has != c.has || now.tried != (c.has == "ossara") {
+			t.Errorf("%s: %q has it, and they were told %q", why, has, answer)
+		}
+		if c.has != "ossara" && len(table.state().HeldOut) != 0 {
+			t.Errorf("%s: it's still held out", why)
+		}
+	}
+}
+
+func TestWhateverIsLyingAboutCanBePickedUp(t *testing.T) {
+	table := opened(t)
+	table.trying("drakkenne", takeArgs{What: "a lantern"})
+	if has := holder(table.state(), "lantern"); has != "drakkenne" {
+		t.Errorf("%q has it", has)
+	}
+	taken := table.Log.Events()[len(table.Log.Events())-1]
+	if told := table.tell(game.GM, taken); !strings.Contains(told, "put it right with change_hands") {
+		t.Errorf("the GM was told %q", told)
+	}
+	if told := table.tell("ossara", taken); strings.Contains(told, "change_hands") {
+		t.Errorf("Ossara was told %q", told)
+	}
+	for what, says := range map[string]string{"3 silver marks": "how much there is", "the lantern": "have that already"} {
+		if _, got := table.trying("drakkenne", takeArgs{What: what}); !strings.Contains(got, says) {
+			t.Errorf("%s: %s", what, got)
+		}
+	}
+	happen(t, table, placedAt("ossara", "the well"))
+	if _, got := table.trying("drakkenne", takeArgs{What: "a hat", From: "Ossara"}); !strings.Contains(got, "nobody called Ossara with you") {
+		t.Errorf("from somebody who isn't there: %s", got)
+	}
+}
+
+// Somebody the party meets has no sheet, so the GM hears of whatever turns up. The
+// GM keeps the purse strings.
+func TestSomebodyTheyMeetHandsThingsOver(t *testing.T) {
+	table := opened(t, wren)
+	table.handing(wrenID, giveArgs{What: "a paper bird", To: "Ossara"})
+	given := table.Log.Events()[len(table.Log.Events())-1]
+	if holder(table.state(), "paper bird") != "ossara" || !strings.Contains(table.tell(game.GM, given), "Nobody had written down") || strings.Contains(table.tell("ossara", given), "Wren") {
+		t.Errorf("Ossara was told %q, and the GM %q", table.tell("ossara", given), table.tell(game.GM, given))
+	}
+	if got := table.handing(wrenID, giveArgs{What: "3 silver marks", To: "Ossara"}); !strings.Contains(got, "sees to the money") {
+		t.Errorf("money: %s", got)
+	}
+	var tools []string
+	for _, tool := range table.castTools(wrenID) {
+		tools = append(tools, tool.Name)
+	}
+	if !slices.Contains(tools, "give") || !slices.Contains(tools, "take") {
+		t.Errorf("they have %q", tools)
+	}
+}
+
+func TestOnlyWhoIsTryingSomethingCanBeRolledFor(t *testing.T) {
+	table := opened(t, wren)
+	if _, err := table.check(nil, grab("Wren", 10)); err == nil || !strings.Contains(err.Error(), "isn't trying anything") {
+		t.Errorf("a roll for nothing: %v", err)
+	}
+}

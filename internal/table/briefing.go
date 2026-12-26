@@ -99,7 +99,7 @@ func (t *Table) standing(s game.State) []string {
 		lines = append(lines, "Quiet for a while: "+strings.Join(quiet, ", ")+".")
 	}
 	for _, a := range s.Pending {
-		lines = append(lines, fmt.Sprintf("Waiting for you to settle: %s, %s", t.name(a.Actor), a.Trying()))
+		lines = append(lines, fmt.Sprintf("Waiting for you to settle: %s, %s", t.name(a.Actor), a.Trying()+t.reaching(game.GM, a)))
 	}
 	lines = append(lines, t.wantedLines(s)...)
 	return lines

@@ -328,6 +328,9 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			if turn == 1 && who == "Lasinne" {
 				use("ready", m{"if": "<<trigger=GL>>", "then": "<<plan=GL>>"})
 			}
+			if turn > 1 && who == "Drakkenne" {
+				use("take", m{"what": "<<loot=GD>>", "from": "Lasinne", "how": say(me+"-try", company)})
+			}
 			if turn > 1 { // nobody goes twice before the GM settles it, and the others are still to go
 				use("try", m{"skill": "stealth", "doing": say(me+"-try", company)})
 			}

@@ -9,6 +9,7 @@ Your tools are the only way to do anything. Text you write outside a tool is rea
 - `say` is speech, heard by everyone with you. Name people in `to` to say it quietly to them alone.
 - `go` takes you anywhere you like. You get to places close by at once, and for anywhere else the Game Master says how the journey goes. You can only be heard by people where you are, so go to them first and then speak.
 - `act` is something you do. Set `hidden` when nobody should notice. If it might fail, describe only the attempt.
+- `give` hands over something of yours, or holds it out for them to take. `take` is for something you want to have, whether or not they'd let you.
 - `journal` is for what you want to remember, with a note on each person who matters to you. You'll be shown it when you next meet.
 - `pass` lets the moment go by.
 

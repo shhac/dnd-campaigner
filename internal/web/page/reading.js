@@ -46,6 +46,7 @@ const kinds = {
   wish: { plate: true },
   ready: { room: 300, boxed: true, plate: true },
   hand: { plate: true },
+  'held out': { plate: true },
   time: { plate: true },
   aim: { room: 300, boxed: true },
 }

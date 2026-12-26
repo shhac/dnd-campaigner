@@ -33,6 +33,7 @@ const answers = [] // what they've asked, and through whose eyes
 const written = new Map() // words not sent yet, by what they're for
 const purpose = () => (nudged ? 'nudge ' + nudged : asking ? 'question' : now.game.as)
 let folded = false
+let telling = '' // what came of the last thing they tried, until they try another
 let drawn = '' // what is on show, so that it's built only when that changes
 
 const box = $('#hand')
@@ -48,6 +49,7 @@ export function hand() {
   now.acting = playing() && !!now.live.yours && (before || caughtUp())
   if (now.acting && !before) {
     now.notice = '' // such as that their turn is coming
+    telling = ''
     Object.assign(draft, reply())
   }
   const open = !!nudged || asking || now.acting
@@ -102,7 +104,7 @@ function build() {
     el('div', { className: 'how ' + chosen }, ...(details?.(now.game.self || { checks: [], conflicts: [] }) || [])),
     el('p', { className: 'no', role: 'alert' }),
     el('div', { className: 'last' }, worded('send', picture, send()), asking && !nudged ? '' : nudged ? (leaning(nudged) ? worded('unsay', 'close', 'Take it back') : '') : worded('done', leave, done)))
-  tell(aside(p))
+  tell(aside(p) || telling)
   const text = typing && box.querySelector(words)
   if (!text) return
   text.focus()
@@ -161,11 +163,11 @@ async function send() {
   if (!answer.ok) return refused(answer.says)
   written.delete(sent)
   if (text) text.value = ''
-  Object.assign(draft, { mood: '', hidden: false, sung: false, loud: false, spend: false, using: {}, heal: '', far: '', along: [], asking: false, unmet: false, until: '', trigger: '', ...reply() })
+  const { sent: told = '' } = ways[doing], says = typeof told === 'function' ? told(answer.says) : told
+  Object.assign(draft, { mood: '', hidden: false, sung: false, loud: false, spend: false, using: {}, heal: '', far: '', along: [], asking: false, unmet: false, until: '', trigger: '', offer: false, loot: '', robbed: '', ...reply() })
   if (who) return drop(`${member(who).name} will lean that way when it fits. Until their turn comes, you can change it or take it back.`)
   build()
-  const { sent: told = '' } = ways[doing]
-  tell(doing === 'torn' ? answer.says : typeof told === 'function' ? told(answer.says) : told)
+  tell(doing === 'torn' ? answer.says : says)
   box.querySelector(words)?.focus()
 }
 
@@ -194,10 +196,11 @@ async function done() {
   written.delete(sent)
   const text = box.querySelector(words)
   if (text) text.value = ''
+  telling = ''
   afresh()
 }
 
-const tell = says => { box.querySelector('.no').textContent = says }
+const tell = says => { box.querySelector('.no').textContent = telling = says }
 const refused = says => tell(says || 'That didn’t reach the table. Try again.')
 
 export function drop(says = '') {
@@ -248,6 +251,7 @@ const does = {
   more: () => { const open = draft.more || ways[draft.way].more; draft.more = !open; if (open && ways[draft.way].more) draft.way = 'say'; build() },
   along: () => { draft.asking = !draft.asking; draft.along = []; build() },
   quietly: () => { draft.unmet = !draft.unmet; build() },
+  offer: () => { draft.offer = !draft.offer; build() },
   sing: () => { draft.sung = !draft.sung; build() },
 }
 
@@ -262,7 +266,7 @@ function pressed({ dataset: { does: what, way: chosen, to, use: one, offer, alon
   if (along) { draft.along = draft.along.includes(along) ? draft.along.filter(id => id !== along) : [...draft.along, along]; return build() }
   if (react) { draft.react = react; return build() }
   if (grow) { draft.grow = grow; return build() }
-  if (chosen) { draft.way = chosen; return hand() }
+  if (chosen) { draft.way = chosen; telling = ''; return hand() }
   if (one) return use(one)
   if (offer) { const text = box.querySelector(words); text.value = offer; written.set(purpose(), offer); return text.focus() }
   if (to === undefined) return does[what]?.()
@@ -284,7 +288,7 @@ export function take(then) {
   box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pressed(b) })
   box.addEventListener('input', e => {
     if (e.target.name) draft[e.target.name] = e.target.value
-    if (['far', 'trigger'].includes(e.target.name)) tell('')
+    if (['far', 'trigger', 'loot'].includes(e.target.name)) tell('')
     if (['heal', 'place'].includes(e.target.name)) build() // which asks whom, or where
     if (e.target.matches(words)) written.set(purpose(), e.target.value)
   })

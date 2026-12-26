@@ -172,7 +172,7 @@ func (v *view) shows(e game.Event) bool {
 		return !v.Everyone() || !v.campaign.PartySaw(e)
 	case game.Time:
 		return e.Text != ""
-	case game.Hand:
+	case game.Hand, game.HeldOut:
 		return v.Private || v.campaign.PartySaw(e)
 	case game.Roll:
 		return e.Roll != nil

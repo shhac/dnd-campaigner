@@ -26,7 +26,7 @@ func (t *Table) tell(to string, e game.Event) string {
 	case game.Action:
 		return t.deed(e, who) + looking(e) + hidden(to, e) + givingAway(to, e)
 	case game.Attempt:
-		return t.deed(e, who) + triedWith(to, e) + looking(e) + hidden(to, e) + " [This might fail. How it goes isn't settled yet.]"
+		return t.deed(e, who) + triedWith(to, e) + looking(e) + hidden(to, e) + " [This might fail. How it goes isn't settled yet.]" + t.reaching(to, e)
 	case game.Roll:
 		return fmt.Sprintf("[Roll] %s, %s", who, e.Text) + helped(e) + cameOf(e)
 	case game.Wounded:
@@ -96,6 +96,8 @@ func (t *Table) tell(to string, e game.Event) string {
 		return told
 	case game.Wish:
 		return t.tellWish(to, who, e)
+	case game.HeldOut:
+		return t.tellHeldOut(to, who, e)
 	case game.Ready:
 		return tellReady(to, who, e)
 	case game.Dress:

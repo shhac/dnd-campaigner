@@ -72,6 +72,8 @@ func (t *Table) castTools(id string) []seat.Tool {
 		t.sayTool(id),
 		t.goTool(id),
 		t.actTool(id, "Do something. One or two sentences, third person, present tense. If it might fail, describe only the attempt, and the Game Master says how it goes.", tellingFields(id)...),
+		t.giveTool(id),
+		t.takeTool(id),
 		t.journalTool(id),
 		t.passTool(id),
 	)

@@ -33,9 +33,15 @@ export const moves = {
     args: text => ({ place: draft.place || draft.far.trim(), how: text, along: draft.along.length ? draft.along.map(id => world().people.get(id).name) : undefined, hidden: draft.hidden || undefined, unnoticed_there: draft.unmet || undefined, mood: draft.mood || undefined }),
   },
   give: {
-    name: 'Give', sent: 'It’s out of your hands. Add something more, or you’re done.', tab: () => true, more: true, asks: p => `What ${p.name} hands over or pays`, send: () => 'Give it',
-    details: () => [...having(), choose('given', 'To', [...near().map(p => [p.name, p.name]), ['', 'Nobody']]), unseen()],
-    args: text => ({ what: text, to: draft.given || undefined, hidden: draft.hidden || undefined }),
+    name: 'Give', sent: () => (draft.offer ? 'It’s there for the taking. Add something more, or you’re done.' : 'It’s out of your hands. Add something more, or you’re done.'), tab: () => true, more: true, asks: p => `What ${p.name} hands over or pays`, send: () => 'Give it',
+    details: () => [...having(), choose('given', 'To', [...near().map(p => [p.name, p.name]), ['', draft.offer ? 'Anybody' : 'Nobody']]), toggle('offer', 'give', 'Hold it out', draft.offer), unseen()],
+    args: text => ({ what: text, to: draft.given || undefined, offer: draft.offer || undefined, hidden: draft.hidden || undefined }),
+  },
+  take: {
+    name: 'Take', sent: says => (says.includes('will settle it') ? '' : 'It’s yours. Add something more, or you’re done.'), tab: () => true, more: true, asks: p => `How ${p.name} gets it, such as: ${p.name} lifts it off its hook.`, send: () => 'Take it',
+    details: () => [el('input', { name: 'loot', value: draft.loot, maxLength: 80, placeholder: 'What? Such as: the lantern', 'aria-label': 'What to take' }), choose('robbed', 'From', [['', 'Nobody: it’s just there'], ...near().map(p => [p.name, p.name])]), unseen(), face()],
+    missing: () => (draft.loot.trim() ? '' : 'Say what you’re taking.'),
+    args: text => ({ what: draft.loot.trim(), from: draft.robbed || undefined, how: text, hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
   },
   wait: {
     name: 'Wait', tab: () => true, more: true, asks: p => `How ${p.name} settles down, such as: ${p.name} pulls a chair up to the fire. Then your turn is over.`, send: () => 'Settle down',
@@ -74,7 +80,7 @@ export const moves = {
 }
 
 // draft is what they've chosen so far, besides the words. It stays until it's sent.
-const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', far: '', along: [], asking: false, unmet: false, pause: 'wait', until: '', trigger: '', more: false, given: null, outfit: '', spend: false, using: {}, heal: '', whom: '', learnt: '', grow: '', react: '' })
+const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', far: '', along: [], asking: false, unmet: false, pause: 'wait', until: '', trigger: '', more: false, given: null, offer: false, loot: '', robbed: '', outfit: '', spend: false, using: {}, heal: '', whom: '', learnt: '', grow: '', react: '' })
 export const draft = fresh()
 export const afresh = () => Object.assign(draft, fresh())
 

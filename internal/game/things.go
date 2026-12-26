@@ -79,6 +79,16 @@ func (s State) Parted(id, name string) bool {
 	})
 }
 
+// HeldOutTo is what somebody is holding out that this person could take, by what
+// they'd call it.
+func (s State) HeldOutTo(id, from, name string) (Exchange, bool) {
+	e, holding := s.HeldOut[from]
+	if !holding || (e.Exchange.To != "" && e.Exchange.To != id) {
+		return Exchange{}, false
+	}
+	return *e.Exchange, Within(Words(name), Words(e.Exchange.Name)) || Within(Words(e.Exchange.Name), Words(name))
+}
+
 // GaveAway is whether somebody has already parted with a thing by this name.
 func GaveAway(events []Event, id, name string) bool {
 	words := Words(name)
@@ -88,6 +98,9 @@ func GaveAway(events []Event, id, name string) bool {
 }
 
 func (s *State) exchange(x Exchange) {
+	if e, holding := s.HeldOut[x.From]; holding && strings.EqualFold(e.Exchange.Name, x.Name) {
+		delete(s.HeldOut, x.From)
+	}
 	if x.Coin != "" {
 		for id, left := range x.Left {
 			purse := maps.Clone(s.Purses[id])
@@ -125,13 +138,18 @@ func (s *State) gets(id string, t Thing) {
 	s.Things[id] = append(slices.Clone(s.Things[id]), t)
 }
 
+// What is what changes hands, with an article if it takes one.
+func (x Exchange) What() string {
+	if x.Coin == "" && !proper.MatchString(x.Name) {
+		return "the " + x.Name
+	}
+	return x.Name
+}
+
 // How says what an exchange was: who it is about, and what they do. A thief is
 // one whose victim doesn't know of it.
 func (x Exchange) How(name func(id string) string, noticed bool) (who, how string) {
-	what := x.Name
-	if x.Coin == "" && !proper.MatchString(what) {
-		what = "the " + what
-	}
+	what := x.What()
 	switch {
 	case x.Missed:
 		return name(x.From), "finds " + what + " gone"

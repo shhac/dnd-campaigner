@@ -56,6 +56,12 @@ func (v *view) word(e game.Event, line *Line) {
 		line.caption(v.later(e), v.campaign.Time.Say(e.Clock))
 	case game.Hand:
 		line.caption(e.Exchange.How(v.name, e.Exchange.From == "" || e.Witnessed(e.Exchange.From)))
+	case game.HeldOut:
+		to := "anybody who wants it"
+		if e.Exchange.To != "" {
+			to = v.name(e.Exchange.To)
+		}
+		line.caption(v.name(e.Actor), "holds out "+e.Exchange.What()+" to "+to)
 	case game.Wish:
 		asked := slices.DeleteFunc(slices.Clone(e.Who), func(id string) bool { return id == v.As })
 		if len(asked) < len(e.Who) {

@@ -49,6 +49,7 @@ func (s *State) granted(ids []string, what ...string) {
 func (s *State) moved(e Event) {
 	for _, id := range e.Who {
 		delete(s.Bound, id)
+		delete(s.HeldOut, id)
 	}
 	if e.Walked() {
 		delete(s.Wishes, e.Actor)
@@ -62,6 +63,7 @@ func (s *State) drops(id string) {
 	delete(s.Wishes, id)
 	delete(s.Bound, id)
 	delete(s.Ready, id)
+	delete(s.HeldOut, id)
 	s.Pending = slices.DeleteFunc(slices.Clone(s.Pending), func(a Event) bool { return a.Actor == id })
 }
 
