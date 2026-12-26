@@ -4,6 +4,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/shhac/dnd-campaigner/internal/dice"
 	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
@@ -38,24 +39,106 @@ func sneaking(t *testing.T, beats, turns int, gm func(turn int, use call)) (answ
 
 func nothing(int, call) {}
 
-const refused = "You've done so much unseen lately"
+const refused = "it takes a roll now"
 
-func TestNobodyCanKeepDoingThingsUnseen(t *testing.T) {
+func TestDoingALotUnseenTakesARoll(t *testing.T) {
 	answers, briefings := sneaking(t, 1, 6, nothing)
 	for i, want := range []string{
 		"The Game Master will settle it. End your turn here.",
-		"You can't do anything else unseen for 3 more turns of yours",
-		"You can again in 3 more turns of yours, or sooner if something changes.",
-		"You can again in 2 more turns of yours",
-		"You can again in 1 more turn of yours",
+		"Doing anything else unseen takes a roll for 3 more turns of yours",
+		"It won't take one in 3 more turns of yours, or sooner if something changes.",
+		"It won't take one in 2 more turns of yours",
+		"It won't take one in 1 more turn of yours",
 		"The Game Master will settle it.",
 	} {
 		if !strings.Contains(answers[i], want) {
 			t.Errorf("turn %d: %q, want %q", i+1, answers[i], want)
 		}
-		if blocked := i >= 2 && i <= 4; strings.Contains(briefings[i], "Anything you do this turn will be noticed") != blocked || strings.Contains(answers[i], refused) != blocked {
+		if risky := i >= 2 && i <= 4; strings.Contains(briefings[i], "doing any more of it takes a roll") != risky || strings.Contains(answers[i], refused) != risky {
 			t.Errorf("turn %d: told %q and answered %q", i+1, briefings[i], answers[i])
 		}
+	}
+}
+
+// often has somebody do so much unseen that more of it takes a roll.
+func (t *Table) often(id string) {
+	t.unseen[id] = stealth{turns: 4, used: []int{1, 2, 3}, since: len(t.Log.Events())}
+}
+
+// One roll holds for a whole turn, and it comes before anything that depends on
+// who'd see.
+func TestWhoeverRollsBadlyIsSeen(t *testing.T) {
+	const did = "Ossara palms a spoon."
+	for why, c := range map[string]struct {
+		rolls int
+		seen  bool
+	}{"well": {20, false}, "badly": {1, true}} {
+		table := opened(t, wren)
+		table.Roll = dice.Roller(func(int) int { return c.rolls })
+		table.often("ossara")
+		now := &turn{who: "ossara"}
+		act := func(text string) (string, error) {
+			return table.act(now, "ossara", actArgs{Text: text, Hidden: true})
+		}
+		if _, err := act(did); err == nil || !strings.Contains(err.Error(), refused) {
+			t.Errorf("%s: they weren't warned: %v", why, err)
+		}
+		if _, err := act(did); err != nil {
+			t.Fatal(err)
+		}
+		if told := now.besides; strings.Contains(told, "Everybody here saw it") != c.seen {
+			t.Errorf("%s: they were told %q", why, told)
+		}
+		table.Roll = dice.Roller(func(int) int { return 21 - c.rolls })
+		if _, err := act("Ossara palms a fork."); err != nil {
+			t.Fatal(err)
+		}
+		for _, text := range []string{did, "Ossara palms a fork."} {
+			if e := find(t, table.Log, text); e.Witnessed("lasinne") != c.seen || e.Witnessed(wrenID) != c.seen {
+				t.Errorf("%s: %s was seen by %q", why, text, e.SeenBy)
+			}
+		}
+		rolls := 0
+		for _, e := range table.Log.Events() {
+			if e.Kind != game.Roll {
+				continue
+			}
+			rolls++
+			if len(e.SeenBy) != 2 || !e.Witnessed("ossara") || !e.Witnessed(game.GM) {
+				t.Errorf("%s: the roll was shown to %q", why, e.SeenBy)
+			}
+		}
+		if rolls != 1 {
+			t.Errorf("%s: %d rolls in one turn", why, rolls)
+		}
+	}
+}
+
+// Somebody who's seen after all gives away what they'd have given away openly.
+func TestBeingSeenIsSettledBeforeWhatItGivesAway(t *testing.T) {
+	table := opened(t, wren)
+	table.Roll = dice.Roller(func(int) int { return 1 })
+	table.often(wrenID)
+	now := &turn{who: wrenID, warned: []string{"doing more unseen"}}
+	if _, err := table.act(now, wrenID, actArgs{Text: "Wren palms a spoon.", Hidden: true}); err == nil || !strings.Contains(err.Error(), "Not everyone here knows your name") {
+		t.Errorf("their name went out: %v", err)
+	}
+}
+
+func TestSomebodyStealthyGetsAwayWithMore(t *testing.T) {
+	table := opened(t, wren)
+	accord := &Table{Config: Config{Campaign: load(t, "../../campaigns/the-gilded-accord")}}
+	for _, c := range []struct {
+		*Table
+		id   string
+		want int
+	}{{table, "ossara", maxUnseen}, {table, wrenID, maxUnseen}, {accord, "velissande-thoraudenne", maxStealthy}} {
+		if got := c.unrolled(c.id); got != c.want {
+			t.Errorf("%s can do it %d times, with a bonus of %d", c.id, got, c.lightness(c.id))
+		}
+	}
+	if got := table.watch("ossara"); got != 14 { // Drakkenne's eyes are the sharpest there
+		t.Errorf("Ossara has to reach %d", got)
 	}
 }
 

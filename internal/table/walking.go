@@ -70,6 +70,11 @@ func (t *Table) walk(now *turn, id string, a goArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	if unseen, err := t.sneaks(now, id, a.Hidden || a.Unmet); err != nil {
+		return "", err
+	} else if !unseen {
+		a.Hidden, a.Unmet = false, false
+	}
 	route := t.route(id, a.Place)
 	if len(route) == 0 {
 		return t.setOff(now, id, a, asked, hear)

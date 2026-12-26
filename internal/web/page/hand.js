@@ -159,12 +159,13 @@ async function send() {
   const missing = ways[doing].missing?.()
   if (missing) return tell(missing)
   if (doing === 'say' && draft.whisper && !draft.to.length) return tell('Pick who hears it, or say it aloud.')
+  if (ways[doing].waits) tell(ways[doing].waits)
   const answer = await (who ? post('seat', { who, do: 'nudge', text: text.value }) : post('move', { tool: ways[doing].tool || doing, with: ways[doing].args(text?.value.trim() || '') }))
   if (!answer.ok) return refused(answer.says)
   written.delete(sent)
   if (text) text.value = ''
   const { sent: told = '' } = ways[doing], says = typeof told === 'function' ? told(answer.says) : told
-  Object.assign(draft, { mood: '', hidden: false, sung: false, loud: false, spend: false, using: {}, heal: '', far: '', along: [], asking: false, unmet: false, until: '', trigger: '', offer: false, loot: '', robbed: '', garb: '', ...reply() })
+  Object.assign(draft, { mood: '', hidden: false, sung: false, loud: false, spend: false, using: {}, heal: '', far: '', along: [], asking: false, unmet: false, until: '', trigger: '', offer: false, loot: '', robbed: '', garb: '', vow: false, vowed: '', sworn: '', label: '', reason: '', ...reply() })
   if (who) return drop(`${member(who).name} will lean that way when it fits. Until their turn comes, you can change it or take it back.`)
   build()
   tell(doing === 'torn' ? answer.says : says)
@@ -252,6 +253,7 @@ const does = {
   along: () => { draft.asking = !draft.asking; draft.along = []; build() },
   quietly: () => { draft.unmet = !draft.unmet; build() },
   offer: () => { draft.offer = !draft.offer; build() },
+  vow: () => { draft.vow = !draft.vow; build() },
   sing: () => { draft.sung = !draft.sung; build() },
 }
 
@@ -288,7 +290,7 @@ export function take(then) {
   box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pressed(b) })
   box.addEventListener('input', e => {
     if (e.target.name) draft[e.target.name] = e.target.value
-    if (['far', 'trigger', 'loot', 'garb'].includes(e.target.name)) tell('')
+    if (['far', 'trigger', 'loot', 'garb', 'label', 'reason'].includes(e.target.name)) tell('')
     if (['heal', 'place', 'outfit'].includes(e.target.name)) build() // which asks whom, where or what
     if (e.target.matches(words)) written.set(purpose(), e.target.value)
   })

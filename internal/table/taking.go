@@ -46,11 +46,15 @@ func (t *Table) takes(now *turn, id string, a takeArgs) (string, error) {
 	if name == "" || len([]rune(name)) > maxThing {
 		return "", seat.Refuse("Say what it is in a few words.")
 	}
-	if err := t.unknown(id, a.How, t.sees(id, a.Hidden)); err != nil {
-		return "", err
-	}
 	if now.did == maxDid {
 		return "", plenty
+	}
+	var err error
+	if a.Hidden, err = t.sneaks(now, id, a.Hidden); err != nil {
+		return "", err
+	}
+	if err := t.unknown(id, a.How, t.sees(id, a.Hidden)); err != nil {
+		return "", err
 	}
 	if strings.TrimSpace(a.From) == "" {
 		return t.picksUp(now, id, name, a)

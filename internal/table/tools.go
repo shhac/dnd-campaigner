@@ -49,6 +49,7 @@ func during[T any](t *Table, who string, kind use, do func(*turn, T) (string, er
 		if kind == playing || kind == answering || (now.closing() && kind == recording) {
 			now.acted = true
 		}
+		answer, now.besides = answer+now.besides, ""
 		return answer, nil
 	}
 }

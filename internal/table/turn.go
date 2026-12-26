@@ -34,6 +34,9 @@ type turn struct {
 	met       bool     // and there was somebody at the last of them
 	lost      bool     // or it hasn't been described yet
 	freely    bool     // they can tell a secret without being stopped, because the owner or the GM has seen to that
+	sneaked   bool     // they rolled to do things unseen, and nobody notices this turn
+	noticed   bool     // or somebody does
+	besides   string   // what else to answer them with, once what they're doing is done
 	torn      bool     // they've rolled on a conflict of their own
 	handed    []string // characters the GM handed over to
 	vetted    int      // how often what they were about to tell was stopped

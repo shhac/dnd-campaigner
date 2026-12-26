@@ -219,7 +219,7 @@ func (s *Server) seen(p *page, now live, t taking) live {
 	}
 	now.Nudged = s.nudged(p, t)
 	if as := p.view.As; as != "" && as == t.asked && slices.Contains(t.sat, as) {
-		now.Yours = "turn"
+		now.Yours, now.Thinks = "turn", t.seats.Thinks()
 		if t.only != "" {
 			now.Yours = string(t.only)
 		}

@@ -51,6 +51,8 @@ type live struct {
 	// Nudged is what characters are still to be told. The words are left out for
 	// a page that has no business reading them.
 	Nudged map[string]string `json:"nudged,omitempty"`
+	// Thinks is whether whoever plays somebody can call things to mind, and get ready.
+	Thinks bool `json:"thinks,omitempty"`
 }
 
 // newPace starts with the reader done with this many events. If there are more, one

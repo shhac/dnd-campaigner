@@ -136,6 +136,9 @@ func (t *Table) Ask(id string) error {
 	return nil
 }
 
+// Thinks is whether there's a model to find things in what people have seen.
+func (t *Table) Thinks() bool { return t.Search != nil }
+
 // Use is a person using one of their character's tools. Passing ends the turn,
 // whether or not they have done anything with it.
 func (t *Table) Use(ctx context.Context, id, tool string, arguments json.RawMessage) (string, error) {

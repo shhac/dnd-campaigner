@@ -28,6 +28,8 @@ type Seats interface {
 	// AskGM answers a question about the game, for somebody looking through a
 	// character or through nobody, who has been shown this many of its events.
 	AskGM(ctx context.Context, who, question string, upTo int) (string, error)
+	// Thinks is whether people can call things to mind, and get ready for something.
+	Thinks() bool
 	// Use does something in a person's turn, with one of the tools a model has.
 	Use(ctx context.Context, id, tool string, arguments json.RawMessage) (string, error)
 }

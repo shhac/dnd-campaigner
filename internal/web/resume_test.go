@@ -348,6 +348,7 @@ func (*table) Rise(string) error          { return nil }
 func (*table) Nudge(string, string) error { return nil }
 func (*table) Nudged() map[string]string  { return nil }
 func (*table) Relent(string) error        { return nil }
+func (*table) Thinks() bool               { return true }
 func (*table) Ask(string) error           { return nil }
 func (*table) Use(context.Context, string, string, json.RawMessage) (string, error) {
 	return "", nil

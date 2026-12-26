@@ -85,15 +85,19 @@ func (t *Table) give(now *turn, id string, a giveArgs) (string, error) {
 	if _, has := t.state().Holds(id, x.Name); game.Outside(id) && !has {
 		x.Unlisted = true
 	}
-	seen := t.sees(id, a.Hidden)
+	hidden, err := t.sneaks(now, id, a.Hidden)
+	if err != nil {
+		return "", err
+	}
+	seen := t.sees(id, hidden)
 	if to != "" {
 		seen = adding(to, seen)
 	}
 	if a.Offer {
-		return t.offers(now, x, a.Hidden, seen)
+		return t.offers(now, x, hidden, seen)
 	}
 	who, how := x.How(t.name, true)
-	answer, err := t.does(t.voiced(game.Event{Kind: game.Hand, Actor: id, Exchange: &x, SeenBy: seen}), a.Hidden, price{}, who+" "+how+"."+t.leaves(x, id))
+	answer, err := t.does(t.voiced(game.Event{Kind: game.Hand, Actor: id, Exchange: &x, SeenBy: seen}), hidden, price{}, who+" "+how+"."+t.leaves(x, id))
 	if err == nil {
 		now.did++
 	}

@@ -9,9 +9,11 @@
 #hand .ways{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
 #hand .ways button{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 4px;font-size:16px;background:color-mix(in srgb,var(--paper) 12%,var(--ink))}
 #hand .ways .icon{width:20px;height:20px}
+#hand .ways:has(:nth-child(7)){grid-auto-flow:row;grid-template-columns:repeat(4,1fr)}
 @media(max-width:480px) {
   #hand .chip,#hand label{padding:0 10px}
   #hand .ways:has(:nth-child(5)) button{flex-direction:column;gap:2px;font-size:14px;padding:5px 0}
+  #hand .ways:has(:nth-child(7)) button{flex-direction:row;gap:5px}
 }
 #hand [aria-pressed=true]{background:var(--c)!important;color:var(--ink)}
 #hand textarea{width:100%;resize:none;font:19px/1.35 var(--read);color:var(--ink);background:var(--paper);border:0;border-radius:0;padding:9px 12px;display:block;field-sizing:content;min-height:69px;max-height:min(30vh,200px)}
@@ -28,7 +30,7 @@
 #hand .chip .icon{width:20px;height:20px}
 #hand select{font:600 16px/1.2 var(--head);color:inherit;background:var(--ink);border:0;border-radius:0;min-height:32px;padding:0 6px;min-width:0;flex:0 1 auto;max-width:330px;text-overflow:ellipsis}
 #hand option{text-transform:none}
-#hand .no{margin:0;font:600 16px/1.3 var(--head);border-left:4px solid var(--c);padding-left:10px}
+#hand .no{white-space:pre-line;overflow:auto;max-height:min(30vh,240px);margin:0;font:600 16px/1.3 var(--head);border-left:4px solid var(--c);padding-left:10px}
 #hand input{width:100%;min-height:44px;font:17px/1.3 var(--read);color:var(--ink);background:var(--paper);border:0;border-radius:0;padding:6px 12px}
 #hand input::placeholder{color:color-mix(in srgb,var(--ink) 66%,var(--paper));opacity:1}
 #hand .how.offered{display:block;overflow:auto;max-height:min(58vh,480px)}

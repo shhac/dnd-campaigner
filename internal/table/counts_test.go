@@ -190,14 +190,15 @@ func TestAShortRestSpendsHitDiceOnlyWhileTheyreNeeded(t *testing.T) {
 
 func TestWhatCannotGoUnseenUsesNothingUp(t *testing.T) {
 	answer := ""
-	log, _ := spending{until: 5, does: func(turn int, use call) {
-		using := []m(nil)
-		if turn == 3 {
-			using = uses("1st-level spell slots")
+	log, _ := spending{until: 4, does: func(turn int, use call) {
+		if turn < 3 {
+			use("act", m{"text": "Ossara palms a coin.", "hidden": true})
+			return
 		}
-		answer = use("act", m{"text": "Ossara palms a coin.", "hidden": true, "using": using})
+		answer = use("act", m{"text": "Ossara palms a coin.", "hidden": true, "using": uses("1st-level spell slots")})
+		use("pass", m{}) // and thinks better of it
 	}}.play(t)
-	if !strings.Contains(answer, "somebody would notice") {
+	if !strings.Contains(answer, refused) {
 		t.Fatalf("Ossara was told %q", answer)
 	}
 	if _, spent := has(log, "1st-level spell slots"); spent {

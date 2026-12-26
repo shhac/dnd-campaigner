@@ -214,12 +214,16 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 	if spoken.MatchString(a.Text) {
 		return "", seat.Refuse("Use say for the words, and act for what goes with them.")
 	}
-	witnesses := t.sees(id, a.Hidden)
-	if err := t.unknown(id, a.Text, witnesses); err != nil {
-		return "", err
-	}
 	if now.did == maxDid {
 		return "", plenty
+	}
+	hidden, err := t.sneaks(now, id, a.Hidden)
+	if err != nil {
+		return "", err
+	}
+	witnesses := t.sees(id, hidden)
+	if err := t.unknown(id, a.Text, witnesses); err != nil {
+		return "", err
 	}
 	had, err := t.having(now, id, a)
 	if err != nil {
@@ -239,7 +243,7 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 		return "", err
 	}
 	e := t.voiced(game.Event{Kind: game.Action, Reveals: gone, Actor: id, Text: a.Text, Mood: a.Mood, Had: had, SeenBy: witnesses})
-	answer, err := t.does(e, a.Hidden, paid, "Done.")
+	answer, err := t.does(e, hidden, paid, "Done.")
 	if err != nil {
 		return "", err
 	}
@@ -251,14 +255,8 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 	return answer, nil
 }
 
-// does records something done, what it used up and what that did, if it can go
-// unnoticed when it's meant to.
+// does records something done, what it used up and what that did.
 func (t *Table) does(e game.Event, hidden bool, paid price, answer string) (string, error) {
-	if hidden {
-		if err := t.hides(e.Actor); err != nil {
-			return "", err
-		}
-	}
 	counted, err := t.counted(e.Actor, paid.counts)
 	if err != nil {
 		return "", err
@@ -293,8 +291,12 @@ func (t *Table) try(now *turn, id string, a tryArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	e := game.Event{Kind: game.Attempt, Actor: id, Text: a.Doing, Skill: a.Skill, Mood: a.Mood, SeenBy: t.sees(id, a.Hidden)}
-	answer, err := t.does(e, a.Hidden, paid, "The Game Master will settle it. End your turn here.")
+	hidden, err := t.sneaks(now, id, a.Hidden)
+	if err != nil {
+		return "", err
+	}
+	e := game.Event{Kind: game.Attempt, Actor: id, Text: a.Doing, Skill: a.Skill, Mood: a.Mood, SeenBy: t.sees(id, hidden)}
+	answer, err := t.does(e, hidden, paid, "The Game Master will settle it. End your turn here.")
 	if err == nil {
 		now.tried = true
 	}

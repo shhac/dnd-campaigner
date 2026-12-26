@@ -11,10 +11,10 @@ import { icon, label } from './icons.js'
 // those that are more are behind one of their own.
 export const moves = {
   say: {
-    name: 'Say', sent: 'Said. Add something more, or you’re done.', tab: () => true, asks: p => `What ${p.name} says`,
+    name: 'Say', sent: says => (/remembered/.test(says) ? 'Said, and it’ll be remembered.' : 'Said.') + ' Add something more, or you’re done.', tab: () => true, asks: p => `What ${p.name} says`,
     send: () => (draft.whisper ? 'Say it quietly' : 'Say it'),
-    details: () => [...quietly(), ...(draft.whisper || !world().stage.earshot ? [] : [toggle('shout', 'shout', 'Shout it', draft.loud)]), label(el('button', { className: 'chip', 'data-does': 'sing', 'aria-pressed': draft.sung }), 'music', 'Sing it'), face()],
-    args: text => ({ text, to: draft.to.length ? draft.to.map(id => world().people.get(id).name) : undefined, sung: draft.sung || undefined, shouted: (draft.loud && !draft.whisper) || undefined, mood: draft.mood || undefined }),
+    details: () => [...quietly(), ...(draft.whisper || !world().stage.earshot ? [] : [toggle('shout', 'shout', 'Shout it', draft.loud)]), label(el('button', { className: 'chip', 'data-does': 'sing', 'aria-pressed': draft.sung }), 'music', 'Sing it'), ...promising(), face()],
+    args: text => ({ text, to: draft.to.length ? draft.to.map(id => world().people.get(id).name) : undefined, promising: draft.vow ? draft.vowed.trim() || text : undefined, promised_to: draft.vow ? vowedTo() : undefined, sung: draft.sung || undefined, shouted: (draft.loud && !draft.whisper) || undefined, mood: draft.mood || undefined }),
   },
   act: {
     name: 'Do', sent: 'Done. Add something more, or you’re done.', tab: () => true, asks: p => `What ${p.name} does, such as: ${p.name} sits down.`, send: () => 'Do it',
@@ -49,10 +49,20 @@ export const moves = {
     args: text => ({ for: draft.pause, how: text, until: draft.until.trim() || undefined, mood: draft.mood || undefined }),
   },
   ready: {
-    name: 'Ready', sent: 'You’re ready. You’ll go as soon as it happens.', tab: () => true, more: true, asks: p => `What ${p.name} means to do then, such as: ${p.name} slams it shut.`, send: () => 'Get ready',
+    name: 'Ready', sent: 'You’re ready. You’ll go as soon as it happens.', tab: () => !!now.live.thinks, more: true, asks: p => `What ${p.name} means to do then, such as: ${p.name} slams it shut.`, send: () => 'Get ready',
     details: () => [el('input', { name: 'trigger', value: draft.trigger, maxLength: 160, placeholder: 'If what happens? Such as: anybody opens the door', 'aria-label': 'If what happens' })],
     missing: () => (draft.trigger.trim() ? '' : 'Say what you’re waiting for.'),
     args: text => ({ if: draft.trigger.trim(), then: text }),
+  },
+  recall: {
+    name: 'Recall', tool: 'think_back', sent: says => says, waits: 'Thinking back…', tab: () => !!now.live.thinks, more: true, asks: p => `What ${p.name} is trying to remember, as a question, such as: When did anybody last mention the key?`, send: () => 'Think back',
+    args: text => ({ of: text }),
+  },
+  secret: {
+    name: 'Secret', tool: 'keep', sent: 'Noted. Only you and the Game Master know.', tab: () => true, more: true, asks: p => `Something ${p.name} has come to know, or done, and is keeping quiet`, send: () => 'Keep it',
+    details: () => [el('input', { name: 'label', value: draft.label, maxLength: 80, placeholder: 'A few words to call it by', 'aria-label': 'A few words to call it by' }), el('input', { name: 'reason', value: draft.reason, maxLength: 400, placeholder: 'Why you’re keeping it', 'aria-label': 'Why you’re keeping it' })],
+    missing: () => (draft.label.trim() && draft.reason.trim() ? '' : 'Say what to call it, and why you’re keeping it.'),
+    args: text => ({ name: draft.label.trim(), what: text, why: draft.reason.trim() }),
   },
   torn: {
     name: 'Torn', tab: () => true, more: true, send: () => 'Roll for it',
@@ -84,7 +94,7 @@ export const moves = {
 }
 
 // draft is what they've chosen so far, besides the words. It stays until it's sent.
-const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', far: '', along: [], asking: false, unmet: false, pause: 'wait', until: '', trigger: '', more: false, given: null, offer: false, loot: '', robbed: '', garb: '', outfit: '', spend: false, using: {}, heal: '', whom: '', learnt: '', grow: '', react: '' })
+const fresh = () => ({ way: 'say', whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', skill: '', over: '', place: '', far: '', along: [], asking: false, unmet: false, pause: 'wait', until: '', trigger: '', more: false, given: null, offer: false, loot: '', robbed: '', garb: '', vow: false, vowed: '', sworn: '', label: '', reason: '', outfit: '', spend: false, using: {}, heal: '', whom: '', learnt: '', grow: '', react: '' })
 export const draft = fresh()
 export const afresh = () => Object.assign(draft, fresh())
 
@@ -112,6 +122,19 @@ function quietly() {
   return [chip({ 'data-to': '' }, !draft.whisper, 'Aloud'),
     one ? chip({ 'data-to': one.id }, draft.to.length > 0, `Quietly to ${one.name}`) : chip({ 'data-does': 'whisper', 'aria-expanded': draft.whisper }, draft.whisper, draft.whisper ? 'Quietly to' : 'Quietly…'),
     ...(draft.whisper && !one ? others.map(p => chip({ 'data-to': p.id }, draft.to.includes(p.id), p.name)) : [])]
+}
+
+// promising has the words remembered as a promise, to whoever hears them.
+const hearers = () => near().filter(p => !draft.whisper || draft.to.includes(p.id))
+const vowedTo = () => (draft.sworn ? [draft.sworn] : hearers().map(p => p.name))
+function promising() {
+  const heard = hearers()
+  draft.vow &&= heard.length > 0
+  if (!heard.length) return []
+  const button = toggle('vow', 'promise', 'A promise', draft.vow)
+  if (!draft.vow) return [button]
+  const to = [...(heard.length > 1 ? [['', 'Everybody who hears']] : []), ...heard.map(p => [p.name, p.name])]
+  return [button, choose('sworn', 'To', to), el('input', { name: 'vowed', value: draft.vowed, maxLength: 160, placeholder: 'Only some of those words? Which?', 'aria-label': 'Which of those words are the promise, if not all' })]
 }
 
 // elsewhere is anywhere that they can't simply walk to.
