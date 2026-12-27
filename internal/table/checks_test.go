@@ -183,12 +183,12 @@ func TestATrickThatExplainsItselfIsStoppedOnce(t *testing.T) {
 		doing, hoping, skill string
 		alone, stopped       bool
 	}{
-		{"She pours the tea, so that he forgets the door.", "", "Deception", false, true},
-		{"She limps. She means the two guards to think she fell.", "", "sleight of hand", false, true},
-		{"She pours the tea, so that he forgets the door.", "He forgets.", "deception", false, false},
-		{"She pours the tea.", "", "deception", false, false},
-		{"She pours the tea, so that he forgets the door.", "", "deception", true, false},
-		{"She ties the bar back, so that they can all get out.", "", "tinker's tools", false, false},
+		{"She juggles three apples, so that he forgets the gate.", "", "Deception", false, true},
+		{"She drops a glove. She means the old man to pick it up.", "", "sleight of hand", false, true},
+		{"She juggles three apples, so that he forgets the gate.", "He forgets it.", "deception", false, false},
+		{"She juggles three apples.", "", "deception", false, false},
+		{"She juggles three apples, so that he forgets the gate.", "", "deception", true, false},
+		{"She oils the hinge, so that it stops squeaking.", "", "tinker's tools", false, false},
 	} {
 		e := game.Event{Kind: game.Attempt, Actor: "drakkenne", Text: c.doing, Hope: c.hoping, Skill: c.skill, SeenBy: withGM([]string{"drakkenne", "lasinne"})}
 		if c.alone {
