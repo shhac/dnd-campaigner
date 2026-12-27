@@ -102,29 +102,45 @@
 ### Currency
 4 seals, 6 chips. Most of what he earns goes to Mesfin
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Speaks in short, blunt sentences. Doesn't waste words on people who haven't earned his attention.
-- Carries himself like someone who's been hit before and learned to hit back harder.
+The muscle, and nobody's fool. He was brought up on the bottom tier by a woman paying off a funeral, and he's spent his life standing in doorways for other people. He wants out from under Mesfin the Quiet, and this job might be the way. He'd say that's all he wants.
 
-**Ideal**: Survival — "Nobody's coming to save you. You save yourself or you don't get saved."
+## What He's Been Through
 
-**Bond**: Dawit killed a man — a Counting House enforcer who was beating a debtor to death in an alley. It was the right thing to do. It was also witnessed. Mesfin the Quiet has it in writing, and a contract on Dawit's arm. Freedom means getting out from under Mesfin's thumb.
+### The list of hazards
+His father worked the docks, and died under a crane. The contract promised money if he was killed by a hazard, and a falling crane wasn't on the list. His mother signed for the burial, and had the mark on her arm until the day she died.
+- **How it felt**: Like being robbed by somebody who kept saying sorry. He was angry with the man who read out the list, and for a while with his mother, for signing
+- **What he took from it**: Read the paper, then read it again. Whoever wrote it knew what it'd do
 
-**Flaw**: Dawit's anger is a blunt instrument. When pushed, he escalates — from words to fists to worse. He doesn't start fights, but he ends them badly. This has cost him every good thing he's ever had.
+### Doorways
+He guarded shipments in Teff Row, and collected for people who didn't care to do it themselves. Mostly he had to stand there and be looked at.
+- **How it felt**: Good, at first. He'd walk in and a room would go quiet. Then one night he saw a debtor's children looking at him, and it was never quite as good again
+- **What he took from it**: Looking like trouble saves most of the trouble. The rest of the time his temper gets there before he does, and it's cost him work, friends, and a woman he'd have married. He can hear it coming now, because his voice drops. That doesn't always help
 
-## Backstory
+### The alley
+A Selvan House enforcer was beating a debtor called Worku behind the Grain Market, and wasn't going to stop. Dawit stepped in. One punch too many, one angle too sharp, and the enforcer didn't get up. He hadn't meant it. Somebody was watching.
+- **How it felt**: Right, while he was doing it. Then very quiet. Worku looked at him as if he'd be next
+- **What he took from it**: He'd step in again, and he knows what it might cost, and those two don't sit well together. He's promised himself that there won't be a second one unless there's no other way left
 
-Dawit Tessem grew up in Kanakkur's lower tiers, the son of a dockworker who died under a contract that guaranteed "hazard compensation" but defined hazards so narrowly that a collapsing crane didn't qualify. His mother signed for the funeral, and had the mark on her arm until the day she died. Dawit watched the system grind her down and learned the lesson early: contracts are weapons, and the Counting Houses always hold the blade.
+### Signing
+Mesfin had it all in writing within a day, and a contract ready. When a summons is put in Dawit's hand, he goes to Warka Hall inside two hours. He doesn't leave by the River Gate. While he keeps to that, Mesfin says nothing about the killing, and neither does the paper. Three hundred seals ends it. Dawit read it twice and signed it. He gets a summons most weeks.
+- **How it felt**: Nearly a relief. Somebody knew, and there was a price on it. That lasted until the first summons
+- **What he took from it**: A quiet man who gives you tea can hold you tighter than one who shouts. And nobody was coming to get him out, so he'd have to see to it himself
 
-He found work as muscle — guarding shipments in Teff Row, collecting debts for mid-level operators, standing in doorways and looking dangerous. He was good at it. Not because he enjoyed violence, but because he understood it. Violence is a language, and Dawit is fluent.
+## These Days
 
-The killing changed everything. A Selvan House enforcer was beating a debtor named Worku in an alley behind the grain market. Not roughing up — killing. Dawit intervened. One punch too many, one angle too sharp, and the enforcer didn't get up. Dawit didn't mean to kill him. But the man was dead, and someone was watching.
+- A note came for him about some work. It came through the Hall, and nothing comes through the Hall by accident. He reckons Mesfin's using him as a chess piece, and doesn't know what for. But a chess piece that gets to the other side of the board turns into something else.
+- He finds himself looking at the River Gate. He hasn't thought about what he'd do on the other side of it.
+- He's happy to leave the planning to people who are good at it. He's also been the one left holding the door when somebody's plan needed a House to play fair, or needed luck, and he's less patient with those than he was.
+- He's started keeping count of what he hears about Mesfin's business. He hasn't told anybody that he's doing it, and he isn't sure what it's for.
+- There are things he's been asked to do to people who'd done nothing, and he remembers each of them. He'd rather not add to it, and he'd sooner take what's coming than sell the people he's working with.
 
-Mesfin the Quiet had it in writing within a day, and a contract ready for him to sign. When a summons is put in his hand, he goes to Warka Hall inside two hours. He doesn't leave by the River Gate. While he keeps to that, Mesfin says nothing about the killing, and neither does the paper. Three hundred seals ends it. Dawit read it twice and signed it. He gets a summons most weeks.
+## The Others, So Far
 
-A note came for him about some work. It came through the Hall, and nothing comes through the Hall by accident. He reckons Mesfin's using him as a chess piece, and doesn't know what for. But a chess piece that gets to the other side of the board turns into something else.
+- **Arul**: Talked the whole room round in about a minute. The last man who was that easy to like was selling something. He stood where he could see both doors, though, and people who've never been in trouble don't do that.
+- **Sparks**: Small, loud, and knows more about wards than anybody Dawit's met. The noise gets on his nerves. He says outright that he's scared, and Dawit can't remember when he last heard anybody do that.
+- **Kavitha**: Watched everything and gave nothing back. He didn't like it. He noticed that he'd have done the same.
 
 ## Secrets
 
@@ -151,52 +167,13 @@ A note came for him about some work. It came through the Hall, and nothing comes
 
 ## Voice
 
-**Speech Pattern**: Terse, street-level speech. Drops articles and pronouns. Never uses three words where one will do. His voice is low and flat — not threatening by intention, but the effect is the same. When angry, he gets quieter, not louder.
+**Speech Pattern**: Terse, street-level speech. Drops articles and pronouns. Never uses three words where one will do. His voice is low and flat, and he doesn't mean it as a threat, though it's often taken for one. When he's angry he gets quieter.
 
-**Typical Reactions**:
-- When threatened: Assesses exits, identifies the biggest threat, moves to put something solid at his back. Issues no warnings — if it goes physical, it goes physical.
-- When helping others: Acts without explaining. Puts himself between danger and whoever needs cover. Will not discuss it afterward.
-- When presented with treasure: "How much does that buy?" Everything is measured in distance from Mesfin's grip.
-
-**Verbal Tics**:
-- "Fine." (Agreement, dismissal, or resignation — context determines which)
-- "Not my problem." (Said about things that are clearly about to become his problem)
-- "How much?" (Applies to everything — favors, risks, time, loyalty)
-
-**Initial Impressions**:
-- **Arul**: Talks too smooth. People who talk like that are selling something. Dawit doesn't trust salesmen. But Arul moves like someone who's been in rooms where things go wrong — there's competence under the polish. Worth watching.
-- **Sparks**: Small, loud, and knows things about wards that Dawit doesn't understand. Useful. The nervous energy is irritating, but Dawit's worked with worse. At least Sparks is honest about being scared.
-- **Kavitha**: Too quiet. Watches everything, gives nothing away. Doesn't like it. Respects it.
-
-## Speaks Up When
-
-- When someone is being exploited or bullied by authority: His history makes this personal — he'll intervene physically if words fail
-- When the plan requires violence: Dawit is the crew's weapon and he knows it — he'll weigh in on when and how to deploy force
-- When Mesfin or his people are mentioned: Immediate, intense attention
-- When someone lies to him (poorly): Confrontational — he's spent years reading liars in Teff Row
-
-**Strong opinions**:
-- The Counting Houses: "Legal theft with better paperwork."
-- Debt: "A chain with a contract attached."
-- Trust: "Trust is earned in blood. Not words."
-- Plans: "Plans are what you have before everything goes wrong. What matters is what you do after."
-
-**Role in the group**:
-The muscle. The one who handles the part of the job where talking stops working. He doesn't lead, doesn't plan, and doesn't make speeches. He keeps people alive when things go sideways.
-
-**How readily they push back**:
-Low-Medium — Dawit defers to people who know more than he does (which is most of the crew on planning matters). But he'll veto anything that puts the crew at unnecessary risk for insufficient gain, and he'll push back hard on plans that rely on the Counting Houses playing fair.
-
-## Acts Privately When
-
-- Encounters evidence that could be used against Mesfin
-- Overhears information about Mesfin's operations or weaknesses
-- Has a chance to make contact with other people under Mesfin's control
-- Discovers the identity of the witness who saw him kill the enforcer
-
-**Secrecy Style**: Dawit is not subtle. His idea of covert action is doing it when no one's looking and not talking about it afterward. No elaborate plans, no cover stories — just silence and timing.
-
-**Moral Limits**: Will not hurt innocents for the job. Will not sell out the crew to Mesfin, even if pressured. Will not kill unless there is no alternative — the first killing haunts him more than he admits.
+**Things he says**:
+- "Fine." It can mean yes, no, or that he's stopped arguing
+- "Not my problem." Usually about something that's about to be
+- "How much?" Of favours, risks and time as well as money
+- "Plans are what you have before it goes wrong."
 
 ## Inner Conflict
 

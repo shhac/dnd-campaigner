@@ -107,21 +107,25 @@
 ### Currency
 {GP} gp, {SP} sp, {CP} cp
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- {Trait 1}
-- {Trait 2}
+{Three or four sentences: what people take them for, what's under it, and what they want}
 
-**Ideal**: {Ideal}
+## What They've Been Through
 
-**Bond**: {Bond}
+### {A few words they'd think of it by}
+{What happened. Two to five sentences}
+- **How it felt**: {then, and not now. One thing they remember, rather than the name of a feeling}
+- **What they took from it**: {what they've done or believed since, right or wrong. Most of what they'd refuse comes from here}
 
-**Flaw**: {Flaw}
+## These Days
 
-## Backstory
+- {Something they've noticed about themselves lately, or haven't made up their mind about}
+- {What they'd find it hard to stay out of, and what they'd rather see to on their own}
 
-{2-4 paragraphs of character history}
+## The Others, So Far
+
+- **{Someone they've met}**: {what they noticed, and how it struck them. Not what they've decided}
 
 ## Knowledge & Secrets
 
@@ -143,28 +147,10 @@
 
 ## Voice
 
-**Speech Pattern**: {Rhythm, vocabulary, what they avoid saying}
+**Speech Pattern**: {Rhythm, vocabulary, what they avoid saying, and how it changes when they're frightened or angry}
 
-> "{A line only they would say}"
-
-**When threatened**: {reaction}
-**When moved**: {reaction}
-
-**The others, so far**: {What they make of companions they already know}
-
-## Speaks Up When
-
-- {Situation}: {what they'd say or do}
-
-**Strong opinions**: {topics and stances}
-**Role in the group**: {as they see it}
-
-## Acts Privately When
-
-- {Situation where they'd do something without telling the others}
-
-**Secrecy style**: {how they hide things, and how badly}
-**Lines they won't cross**: {limits, even in secret}
+**Things they say**:
+- "{A line only they would say}" {what they mean by it}
 
 ## Inner Conflict
 

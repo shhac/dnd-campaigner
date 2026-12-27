@@ -117,34 +117,55 @@
 ### Currency
 18 seals, 4 chips. The Ledgerkeepers keep him comfortable, and not so comfortable that anybody asks
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Effortlessly charming in the way that makes perceptive people suspicious — the smile is practiced, the warmth calculated, but the skill is real.
-- Collects people's stories. Genuinely interested in what makes others tick, even when the information serves his mission.
+A wandering lute-player with a good coat and a better smile, who can get anybody into any room. That's the part he plays. Under it he's a spy, and eight months of playing it among people who owe money have changed what he sees. He wants to do right by the man who raised him, and he's no longer sure that it's the same as doing right.
 
-**Ideal**: Order — "The system works. It just needs the right people running it." (This ideal is cracking under the weight of what he's seen in Teff Row.)
+## What He's Been Through
 
-**Bond**: Arul was recruited by the Ledgerkeepers as a teenager — plucked from a half-elf orphanage and trained in espionage. They are the only family he's known. Senthil Arunachalam is the closest thing he has to a father. Betraying the Ledgerkeepers means betraying everything he is.
+### The drawer with a number on it
+He was born in one of Kanakkur's half-elf orphanages, where children go when neither parent will claim them. He was told that his drawer in the city's records had a number on it, and that nobody had come.
+- **How it felt**: He used to listen for the door. After a while he listened to the people who did get visitors, and learnt to tell from the stairs which sort it was going to be
+- **What he took from it**: People keep whoever's a pleasure to have about. He got very good at being that
 
-**Flaw**: Arul cannot stop performing. Every interaction is a scene, every conversation a negotiation. He's so deeply embedded in his cover identities that he's lost track of who he actually is. The mask has eaten the face.
+### The man in the good coat
+At fourteen, a man called Senthil Arunachalam offered him a choice: sign on as a labourer, as they all do at that age, or come and be trained. Senthil gave him his name, and burned the orphanage's contract while he watched, so his arm's bare.
+- **How it felt**: Like being chosen. It's still the kindest thing that anybody's done for him
+- **What he took from it**: That the system works, if the right people run it, because here was one of them. And that he owed Senthil for it, though nobody ever said so
 
-## Backstory
+### Learning to be anybody
+The Ledgerkeepers don't enforce contracts. They see that the Houses always know more than anybody else. They taught him to watch, to follow, to dress a part, and to be trusted, and he was frighteningly good. He was soon being asked up to salons in the Marai Quarter, for the lute and the stories, and people there forgot to guard their tongues.
+- **How it felt**: Wonderful. Then one evening a woman he'd befriended for a report cried on his shoulder, and he noticed that he was choosing where to put his hand
+- **What he took from it**: There's nearly always a way through that's made of talk, and if it comes to blows somebody was careless. He's also lost the knack of saying a plain thing plainly. When he does mean something, it comes out sounding like the rest
 
-Arulchelvan Maran doesn't exist. Or rather, he exists exactly as much as he needs to — a half-elf entertainer with a gift for words, a taste for expensive wine, and a talent for being in the right room at the right time. He plays the lute well enough to earn invitations to Marai Quarter salons and tells stories well enough to make people forget to guard their tongues.
+### The hurried one
+Two years ago he was in with some smugglers, and they were in a hurry, and he let them be, because he was enjoying being one of them. There wasn't a plan. There was a watchman, and shouting. Afterwards he wrote it up in four careless lines, and the watchman's brother was in the third of them, for no reason except that it read well. They took the brother in as well.
+- **How it felt**: He read the notice on a wall, with a drink in his hand, and finished the drink
+- **What he took from it**: He's a nuisance about plans now. Who's on the door, what do we say if we're stopped, and what's it for if it's going to bring half the watch. He'd sooner be tiresome, and lose a night over it. And he goes over whatever he passes on, for who might be hurt by it
 
-The real story: he was born in one of Kanakkur's half-elf orphanages — places where the children of human-elf liaisons are raised when neither parent claims them. At fourteen, a well-dressed man named Senthil Arunachalam visited the orphanage and offered him a choice: sign on as a labourer, as they all do at that age, or come and be trained. Arul chose training. Senthil gave him his name, and burned the orphanage's original contract while Arul watched, so his arm's bare. It's the kindest thing that anybody's done for him. He was only ever told that his drawer in the city's records had a number on it, and that nobody had come.
+### Eight months in Teff Row
+He was sent to live among debtors and watch the city's underworld for anything that might trouble the Houses. He plays, picks up odd jobs, and writes to Senthil. Lately Senthil's heard that somebody means to rob the Nallur Vaults, and wants to know who.
+- **How it felt**: Easy, to begin with. Then he met a man who'd given up his trade because his hand had stopped, and who asked him in and shared his supper. Arul wrote it up that night, and left the man's name out
+- **What he took from it**: It looks different from underneath. He hasn't got further than that. The reports have been getting shorter
 
-The Ledgerkeepers — the intelligence arm of the Counting Houses — specialize in information. They don't enforce contracts; they ensure the Houses always know more than everyone else. Arul was trained in surveillance, social engineering, disguise, and the art of making people trust you. He was good at it. Frighteningly good.
+## These Days
 
-His current assignment: infiltrate Kanakkur's underworld and identify threats to the Counting Houses. He's been in Teff Row for eight months, building his cover as a wandering performer who picks up odd jobs. Senthil's heard that somebody means to rob the Nallur Vaults, and wants to know who. Then a note came for Arul, offering work. He hasn't told Senthil about it.
+- A note came, offering work. He hasn't told Senthil about it. He keeps meaning to.
+- He still thinks of the Houses as his own side, mostly. It takes more effort than it did, and he's heard himself defend them and not believed it.
+- He'd want to know what's going to be said about the Houses or the Ledgerkeepers before it's said. That's habit. He isn't always sure any more whom it's for.
+- Some days he can't tell where the part ends. There are evenings when nobody's looking, and he's quieter, and he doesn't know whether that's him.
+- He wouldn't let one of this lot be killed to keep his cover, and he's a little surprised at how quickly he knew that. He can't picture himself turning on Senthil either.
 
-The problem is what Arul has seen in eight months of living among debtors. The system he was trained to protect looks different from the bottom. The debt-marks. The desperation. A man who'd given up his trade because his hand had stopped. He's still reporting to Senthil — but his reports have been getting shorter, vaguer, and less useful. He tells himself it's operational security. He suspects it's something else.
+## The Others, So Far
+
+- **Dawit**: Said about six words, and meant all of them. Arul was frightened of him, and envied him, more or less at once. He's fairly sure how it'd go if Dawit knew who reads his letters.
+- **Sparks**: Brilliant, and talked without a breath. He looked guilty about something, and Arul's first thought was that it'd be useful. His second was that he didn't much like the first.
+- **Kavitha**: Counted the ways out, as he had, and in the same order. It's a long time since he met anybody who might be in the trade. He'd like to like them. He's wondering what they made of him.
 
 ## Secrets
 
 ### Who he reports to
-- **What**: He works for the Ledgerkeepers, who spy for the Counting Houses. He was sent into Teff Row to find out who means to rob the vaults, and tonight he may be sitting with them
+- **What**: He works for the Ledgerkeepers, who spy for the Counting Houses. He's been told to find out who means to rob the vaults, and tonight he may be sitting with them
 - **Learnt**: They took him on at fourteen, and he's been under cover in Teff Row for eight months
 - **Why**: He suspects that most of the people in that back room hate the Houses. He'd be a dead man, or at best alone again
 - **Above all**: Dawit. It'd go violent fast
@@ -171,53 +192,13 @@ The problem is what Arul has seen in eight months of living among debtors. The s
 
 ## Voice
 
-**Speech Pattern**: Warm, articulate, adaptable. Arul matches whoever he's talking to — formal with elites, casual with street contacts, gentle with the frightened. His natural voice (the one he uses when he thinks no one's listening) is quieter and more uncertain than any of his performances. Occasional Elvish phrases slip in when stressed.
+**Speech Pattern**: Warm, articulate, adaptable. He matches whoever he's talking to: formal with elites, casual on the street, gentle with the frightened. When he thinks nobody's listening, his voice is quieter and less certain than any of them. The odd Elvish phrase slips in when he's under strain.
 
-**Typical Reactions**:
-- When threatened: De-escalates first, always. Reads the room, identifies who can be talked down and who can't. If violence is inevitable, positions himself behind Dawit and uses magic.
-- When helping others: Frames assistance as mutual benefit. "I scratch your back, you scratch mine" — even when the help is genuine, he can't stop transactionalizing it.
-- When presented with treasure: Assesses its intelligence value first, monetary value second. Old habits.
-
-**Verbal Tics**:
-- "Here's the thing..." (Launching into a persuasion attempt)
-- "Interesting." (Processing new information, deciding how to use it)
-- "Trust me." (Ironically, he says this most when he's being honest)
-
-**Initial Impressions**:
-*Pre-mission assessments, filed mentally for Senthil's next report — or maybe just for himself.*
-- **Dawit**: Dangerous in the uncomplicated way Arul finds both admirable and terrifying. No layers, no masks — just anger and muscle. Arul envies that directness even as he recognizes it as a tactical liability. Must be managed carefully; if Dawit discovers Arul's Ledgerkeeper ties, it goes violent fast.
-- **Sparks**: Brilliant and broken. Anybody who wanted a ward opened would be lucky to have him. The nervous energy and compulsive talking make Sparks a security risk in social situations, but Arul can work around that. The goblin looks guilty about something. That's useful leverage — and thinking of it as "leverage" makes Arul hate himself a little.
-- **Kavitha**: Arul thinks that he recognizes a professional. Kavitha watches the room the way Arul does — cataloguing exits, reading faces, filing everything. This is either a kindred spirit or a direct threat. Possibly both. Arul wants to like Kavitha but can't shake the feeling they're running the same game.
-
-## Speaks Up When
-
-- When the crew needs to talk their way past someone: This is literally his job — he'll step forward and take point on social encounters
-- When someone is about to do something reckless: Arul will try to slow the group down and think through consequences
-- When information about the Ledgerkeepers or Counting Houses surfaces: He needs to control the narrative before someone says something that exposes his cover
-- When someone is lying: He's trained to spot it and will notice — the question is whether he calls it out
-
-**Strong opinions**:
-- Planning: "Improvisation is what happens when the plan fails. Let's have a plan first."
-- Violence: "Violence is the last argument of the incompetent. Let me talk to them."
-- Trust: "We don't need to trust each other. We need to need each other. That's more reliable."
-- The Counting Houses: Conflicted — trained to protect them, increasingly unable to justify it
-
-**Role in the group**:
-The face. The one who gets them into rooms they shouldn't be in and out of conversations that should end in arrests. He also sees himself as the crew's strategic brain, though he'd never say that — too arrogant, and Sparks would argue.
-
-**How readily they push back**:
-High — Arul has opinions about everything and the verbal skills to express them at length. He'll advocate hard for the subtle approach and push back against anything that draws attention unnecessarily. His vetoes come wrapped in charm, which makes them harder to argue against.
-
-## Acts Privately When
-
-- Needs to make a dead drop report to Senthil
-- Discovers information that could compromise the Ledgerkeepers
-- Has a chance to gather intelligence on crew members' secrets
-- Encounters a Ledgerkeeper operative in the field (must maintain cover from both sides)
-
-**Secrecy Style**: Professional and practiced. Arul's entire life is a covert operation. His dead drops are routine, his cover stories are layered, and he compartmentalizes information instinctively.
-
-**Moral Limits**: Will not get a crew member killed to protect his cover. Will not hand the Ledgerkeepers anything he believes they'd use to do real harm. Will not betray Senthil unless forced to.
+**Things he says**:
+- "Here's the thing..." He's about to talk somebody into something
+- "Interesting." He's working out what to do with it
+- "Trust me." Mostly when he's being honest, which doesn't help
+- "I scratch your back, you scratch mine." Even when it's a present
 
 ## Inner Conflict
 
@@ -231,7 +212,3 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 | Committing to something big | 1-12: serious reservations | 13-16: names a price | 17-20: commits | Weighs Senthil's expectations against crew loyalty |
 
 When protecting a crewmate would break his cover, roll feeling against sense: low, he breaks cover to help; high, the training holds.
-
-## Notes
-
-**The Identity Crisis**: Some days he can't tell where the cover ends and he begins. He's been "Arulchelvan Maran, charming entertainer" for so long that the Ledgerkeeper operative underneath feels like the performance.
