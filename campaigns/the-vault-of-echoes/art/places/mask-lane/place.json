@@ -1,0 +1,19 @@
+{
+  "name": "Mask Lane",
+  "called": [
+    "Tirumagal's stall",
+    "the mask stall",
+    "the mask-seller's",
+    "the mask-sellers' lane"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A bright, crooked shopping lane in the lively middle of a hillside city. Tall narrow plaster shopfronts in coral, saffron and turquoise with carved balconies lean in on both sides. Along the edges are open-fronted stalls hung from top to bottom with rows of painted festival masks, simple bold shapes with empty eyes, and with wigs, ribbons and pots of paint. Strings of paper lanterns and small flags cross overhead. The lane climbs in shallow steps at the back. The middle and foreground are plain, open paving.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-27"
+  },
+  "approved": true
+}

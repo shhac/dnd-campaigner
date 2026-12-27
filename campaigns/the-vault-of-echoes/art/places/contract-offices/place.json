@@ -1,0 +1,17 @@
+{
+  "name": "The contract offices",
+  "called": [
+    "the public contract offices",
+    "Selvan House's counter"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "The big, plain public hall of a city's contract offices, orderly and a little unkind. A long row of tall dark wooden counters with brass grilles runs across the back, each with a small lamp, a pen stand and a thick blank ledger. Behind them, high racks of pigeonholes full of folded papers. Low brass posts with rope mark out a waiting line along the right side, and hard wooden benches stand along the left wall. High square windows. The wide floor in front is bare pale stone in big squares.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-27"
+  },
+  "approved": true
+}

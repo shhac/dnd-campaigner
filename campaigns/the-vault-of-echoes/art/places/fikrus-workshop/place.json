@@ -1,0 +1,19 @@
+{
+  "name": "Fikru's old workshop",
+  "called": [
+    "the workshop",
+    "the old workshop",
+    "the sealed workshop",
+    "the room over the bakery"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A small inventor's workshop in an attic over a bakery, shut up and untouched for two years. A sloping roof with one square skylight in it, high up. A long, cluttered workbench is pushed against the back wall, with a vice, little brass gears, crystal lenses, coils of copper wire and one dead plant in a clay pot. Tool racks and shelves of odd clockwork parts at both sides, a brick chimney breast on the right, a closed door on the left. Grey dust lies smooth over everything, and the bare floorboards in front are empty.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-27"
+  },
+  "approved": true
+}

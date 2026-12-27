@@ -1,0 +1,20 @@
+{
+  "name": "The room on Lamp Alley",
+  "called": [
+    "Kidane's house",
+    "Kidane and Senait's",
+    "the porter's house",
+    "the house next door",
+    "the laundress's room"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "One small, poor, very clean ground-floor room in an old plaster tenement, the home of a young couple who take in washing. Along the left wall a big copper wash boiler on a brick hearth and two wooden tubs. Lines of plain white and ochre linen hang high up across the back of the room. A low bed with a striped blanket and one shelf of clay pots on the right. A closed plank door and one small shuttered window in the back wall. The floor in front is bare, worn stone flags.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-27"
+  },
+  "approved": true
+}

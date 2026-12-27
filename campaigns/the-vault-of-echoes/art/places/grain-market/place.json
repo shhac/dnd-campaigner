@@ -1,0 +1,21 @@
+{
+  "name": "The Grain Market",
+  "called": [
+    "the market",
+    "the weigh-house",
+    "the pickle stall",
+    "the onion barrow",
+    "the third pillar",
+    "the grain alleys"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "A vast, old covered market in the poorest part of the city: one great roof of riveted iron ribs carried on two rows of stout iron pillars that march away into the distance. Along both sides, stalls under striped cloth awnings are heaped with fat grain sacks, onions, clay jars and baskets. Far back in the centre stands a small square plaster weigh-house with a big hanging balance beam under its eave. The broad aisle in front is empty swept paving with a little spilled grain.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-27"
+  },
+  "approved": true
+}

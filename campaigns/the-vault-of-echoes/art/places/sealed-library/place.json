@@ -1,0 +1,19 @@
+{
+  "name": "The Sealed Library",
+  "called": [
+    "the library",
+    "the public desk",
+    "the reading room",
+    "the public reading room"
+  ],
+  "lights": [
+    "day",
+    "night"
+  ],
+  "shows": "The tall, hushed public reading room of a city archive. Both side walls are shelves from floor to a high vaulted ceiling, packed with identical flat document cases and rolled sheets closed with plain wax discs, and tall narrow ladders on rails. Across the far back runs a long, pale stone desk with a brass rail and a gap in the middle. A few slim reading desks with small brass lamps stand close to the shelves at the sides. The wide floor in the middle is plain polished pale stone.",
+  "made": {
+    "by": "gpt-6.3-astra",
+    "on": "2026-12-27"
+  },
+  "approved": true
+}
