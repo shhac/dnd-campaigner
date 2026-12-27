@@ -23,8 +23,8 @@ export const moves = {
   },
   try: {
     name: 'Try', tab: () => true, asks: p => `What ${p.name} attempts, but not how it goes. Then your turn is over.`, send: () => 'Try it',
-    details: ({ checks }) => [choose('skill', 'With', checks.map(c => [c.name, `${c.name} ${signed(c.bonus)}`])), ...spending(), ...healing(), unseen(), face()],
-    args: text => ({ skill: draft.skill, doing: text, using: using(), healing: healed(), hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
+    details: ({ checks }) => [choose('skill', 'With', checks.map(c => [c.name, `${c.name} ${signed(c.bonus)}`])), el('input', { name: 'hope', value: draft.hope, maxLength: 160, placeholder: 'What for? Only the Game Master knows', 'aria-label': 'What for? Only the Game Master knows' }), ...spending(), ...healing(), unseen(), face()],
+    args: text => ({ skill: draft.skill, doing: text, hoping: draft.hope.trim() || undefined, using: using(), healing: healed(), hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
   },
   go: {
     name: 'Go', sent: says => (/haven.t got to/.test(says) ? says.split('\n')[0] : 'You’re there. Do what you came to do, or you’re done.'), tab: () => true, asks: p => `How ${p.name} goes, such as: ${p.name} runs across the yard.`, send: () => 'Go',
@@ -98,7 +98,7 @@ export const moves = {
 // once is what holds for only one thing they do.
 export const once = () => ({
   whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', spend: false, using: {}, heal: '',
-  far: '', along: [], asking: false, unmet: false, until: '', trigger: '', offer: false, loot: '', robbed: '', welcome: false, garb: '', guise: '', itsme: false,
+  far: '', along: [], asking: false, unmet: false, until: '', trigger: '', hope: '', offer: false, loot: '', robbed: '', welcome: false, garb: '', guise: '', itsme: false,
   vow: false, vowed: '', sworn: '', label: '', reason: '',
 })
 const fresh = () => ({ ...once(), way: 'say', more: false, skill: '', over: '', place: '', pause: 'wait', given: null, outfit: '', whom: '', learnt: '', grow: '', react: '' })

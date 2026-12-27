@@ -163,3 +163,39 @@ func TestAShoutOrATrickReachesTheNextPlace(t *testing.T) {
 		}
 	}
 }
+
+// A trick doesn't work on somebody who has been told that it's one, or what for.
+func TestOnlyTheGameMasterLearnsWhatATrickIsFor(t *testing.T) {
+	const hope = "The guard takes her for the cook."
+	tried := trying("deception")
+	tried["hoping"] = hope
+	_, heard, _ := pleading(t, tried, onTheGuard("deception", 10))
+	for who, told := range heard {
+		knows := who == game.GM || who == "Drakkenne"
+		if strings.Contains(told, hope) != knows || strings.Contains(told, "asks to be let through. (deception)") != knows {
+			t.Errorf("%s was told what she hopes for, or that it's a trick, or she and the GM weren't", who)
+		}
+	}
+}
+
+func TestATrickThatExplainsItselfIsStoppedOnce(t *testing.T) {
+	for _, c := range []struct {
+		doing, hoping, skill string
+		alone, stopped       bool
+	}{
+		{"She pours the tea, so that he forgets the door.", "", "Deception", false, true},
+		{"She limps. She means the two guards to think she fell.", "", "sleight of hand", false, true},
+		{"She pours the tea, so that he forgets the door.", "He forgets.", "deception", false, false},
+		{"She pours the tea.", "", "deception", false, false},
+		{"She pours the tea, so that he forgets the door.", "", "deception", true, false},
+		{"She ties the bar back, so that they can all get out.", "", "tinker's tools", false, false},
+	} {
+		e := game.Event{Kind: game.Attempt, Actor: "drakkenne", Text: c.doing, Hope: c.hoping, Skill: c.skill, SeenBy: withGM([]string{"drakkenne", "lasinne"})}
+		if c.alone {
+			e.SeenBy = withGM([]string{"drakkenne"})
+		}
+		if got := givesItselfAway(e); got != c.stopped {
+			t.Errorf("%+v: stopped %v", c, got)
+		}
+	}
+}

@@ -316,7 +316,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 				}
 			}
 			if who == "Ossara" { // the last to go, because the GM settles what's hidden before anyone else does
-				use("try", m{"skill": "stealth", "doing": say(me+"-try", "G"+me), "hidden": true, "healing": []m{{"with": "<<salve=GO>>", "who": "Drakkenne"}}})
+				use("try", m{"skill": "stealth", "doing": say(me+"-try", "G"+me), "hoping": say(me+"-hope", "G"+me), "hidden": true, "healing": []m{{"with": "<<salve=GO>>", "who": "Drakkenne"}}})
 				return nil
 			}
 			if turn == 1 && who == "Drakkenne" {
@@ -332,7 +332,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 				use("take", m{"what": "<<loot=GD>>", "from": "Lasinne", "how": say(me+"-try", company)})
 			}
 			if turn > 1 { // nobody goes twice before the GM settles it, and the others are still to go
-				use("try", m{"skill": "stealth", "doing": say(me+"-try", company)})
+				use("try", m{"skill": "stealth", "doing": say(me+"-try", company), "hoping": say(me+"-hope", "G"+me)})
 			}
 			return nil
 		}
@@ -524,7 +524,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Tsveri file:party/verdakho/appearance.md", "Verdakho file:party/tsveri/appearance.md",
 		"gm file:party/tsveri/gm.md", "gm file:gm/npcs/ayantu.md", "gm file:gm/story-arcs/act-1.md",
 		"Ossara noticed1=GO", "Lasinne O-whisper1=GLO", "Verdakho V-journal1=V",
-		"gm V-hidden1=GV", "Verdakho V-regard1=V", "Currodze C-regard1=GC", "gm C-regard1=GC", "gm M-record1=GM", "Ossara deed=GVDLOC", "Drakkenne deed=GDLOC", "Verdakho deed=GVM", "Drakkenne O-aloud1=" + everyone, "Verdakho T-aloud1=GVTM",
+		"gm V-hidden1=GV", "Verdakho V-regard1=V", "Currodze C-regard1=GC", "gm C-regard1=GC", "gm M-record1=GM", "gm O-hope1=GO", "Ossara deed=GVDLOC", "Drakkenne deed=GDLOC", "Verdakho deed=GVM", "Drakkenne O-aloud1=" + everyone, "Verdakho T-aloud1=GVTM",
 		"Currodze file:cast/currodze.md", "Currodze O-aloud1=" + everyone, "Drakkenne C-aloud1=" + everyone, "gm C-hidden1=GC",
 		"Verdakho M-aloud1=GVM", "Verdakho sway2=GVM", "Mardvex sway2=GVM", "Mardvex sway-untold2=GM", "gm sway-untold2=GM", "Mardvex brief-m2=GM", "Mardvex look-m2=GVTM", "Mardvex T-aloud1=GVTM", "Lasinne C-whisper1=GLC",
 		"Lasinne nudge-V1=L",

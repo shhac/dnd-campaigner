@@ -27,7 +27,7 @@ func (t *Table) tell(to string, e game.Event) string {
 	case game.Action:
 		return t.deed(e, who) + looking(e) + hidden(to, e) + givingAway(to, e) + costless(to, e)
 	case game.Attempt:
-		return t.deed(e, who) + costless(to, e) + triedWith(to, e) + looking(e) + hidden(to, e) + " [This might fail. How it goes isn't settled yet.]" + t.reaching(to, e)
+		return t.deed(e, who) + costless(to, e) + triedWith(to, e) + looking(e) + hidden(to, e) + hoped(to, e) + " [This might fail. How it goes isn't settled yet.]" + t.reaching(to, e)
 	case game.Roll:
 		return fmt.Sprintf("[Roll] %s, %s", who, e.Text) + helped(e) + cameOf(e)
 	case game.Wounded:
@@ -143,10 +143,19 @@ func (t *Table) tell(to string, e game.Event) string {
 // triedWith is the skill something is tried with. Whoever is being lied to isn't
 // told that it's a lie.
 func triedWith(to string, e game.Event) string {
-	if strings.EqualFold(e.Skill, "deception") && to != game.GM && to != e.Actor {
+	skill := (game.Eyes{As: to}).TriedWith(e)
+	if skill == "" {
 		return ""
 	}
-	return " (" + e.Skill + ")"
+	return " (" + skill + ")"
+}
+
+// hoped is what somebody wants to come of what they're trying, for them and the GM.
+func hoped(to string, e game.Event) string {
+	if e.Hope == "" || !(game.Eyes{As: to}).Means(e.Actor) {
+		return ""
+	}
+	return " [What they hope for, which nobody there is told: " + e.Hope + "]"
 }
 
 // since reminds somebody that they've gone elsewhere since they were nudged.

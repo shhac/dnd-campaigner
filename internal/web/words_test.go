@@ -81,3 +81,21 @@ func TestACaptionNamesWhoMovesOnce(t *testing.T) {
 		t.Errorf("%+v", l)
 	}
 }
+
+// The page puts the skill beside what somebody tries, and whoever a lie is told to
+// isn't to know that it's one.
+func TestALieIsntLabelledForWhoeverItsToldTo(t *testing.T) {
+	seen := []string{"ossara", "verdakho"}
+	s := open(t, "the-ember-tithe",
+		game.Event{Kind: game.Session, Who: seen, SeenBy: withGM(seen...)},
+		game.Event{Kind: game.Arrival, Who: seen, Place: "the inn", SeenBy: withGM(seen...)},
+		game.Event{Kind: game.Attempt, Actor: "verdakho", Text: "Verdakho shrugs.", Skill: "deception", Hope: "She lets it go.", SeenBy: withGM(seen...)},
+	)
+	for as, want := range map[string]string{"": "deception", "verdakho": "deception", "ossara": ""} {
+		p := through(s, as)
+		lines := p.catchUp()
+		if got := lines[len(lines)-1]; got.Kind != game.Attempt || got.Skill != want {
+			t.Errorf("through %q it's a %s with %q", as, got.Kind, got.Skill)
+		}
+	}
+}

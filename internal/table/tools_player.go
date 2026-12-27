@@ -2,6 +2,7 @@ package table
 
 import (
 	"fmt"
+	"regexp"
 	"slices"
 	"strings"
 
@@ -55,6 +56,7 @@ type (
 	tryArgs struct {
 		Skill  string    `json:"skill"`
 		Doing  string    `json:"doing"`
+		Hoping string    `json:"hoping"`
 		Hidden bool      `json:"hidden"`
 		Mood   string    `json:"mood"`
 		Using  []useArgs `json:"using"`
@@ -89,7 +91,8 @@ func (t *Table) playerTools(id string) []seat.Tool {
 		seat.NewTool("try", "Attempt something that might fail. The Game Master settles how it goes, so end your turn afterwards."+sayAlong,
 			seat.Object(append([]seat.Field{
 				seat.Text("skill", "The skill, ability, saving throw, tool or attack that fits best: "+campaign.Checks()+"."),
-				seat.Text("doing", "What you are attempting and how, never how it turns out."), hiddenFlag(), moodField()}, uses...)...),
+				seat.Text("doing", "What you are attempting and how, never how it turns out. Everybody there is given these words, so put only what they could see or hear."),
+				seat.Maybe(seat.Text("hoping", "What you want to come of it, such as what somebody is to believe. Only the Game Master is told.")), hiddenFlag(), moodField()}, uses...)...),
 			during(t, id, playing, func(now *turn, a tryArgs) (string, error) { return t.try(now, id, a) })),
 		seat.NewTool("torn", "Roll privately when you honestly can't decide what to do. Nobody else learns that you rolled. Not for whether to tell a secret: only you can decide that.",
 			seat.Object(seat.OneOf("over", "Which of your inner conflicts this is.", conflicts...)),
@@ -307,12 +310,27 @@ func (t *Table) try(now *turn, id string, a tryArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	e := game.Event{Kind: game.Attempt, Actor: id, Text: a.Doing, Skill: a.Skill, Mood: a.Mood, SeenBy: t.sees(id, hidden)}
+	e := game.Event{Kind: game.Attempt, Actor: id, Text: a.Doing, Hope: strings.TrimSpace(a.Hoping), Skill: a.Skill, Mood: a.Mood, SeenBy: t.sees(id, hidden)}
+	if givesItselfAway(e) && !t.sits(id) && now.once("saying what a trick is for") {
+		return "", seat.Refuse("Everybody there is given doing as you wrote it, so they'd be told what you're after. Put only what they could see or hear in it, and the rest in hoping. If that's how you meant it, send it again.")
+	}
 	answer, err := t.does(e, hidden, paid, "The Game Master will settle it. End your turn here.")
 	if err == nil {
 		now.tried = true
 	}
 	return answer, err
+}
+
+// guileful are the skills that stop working on somebody who's told what they're for.
+var guileful = []string{"deception", "sleight of hand", "persuasion", "intimidation", "performance"}
+
+// tellsWhy is words that say what something is meant to do to somebody.
+var tellsWhy = regexp.MustCompile(`(?i)\b(?:so (?:that|as to)|in (?:the )?hopes?|hop(?:es|ing)|(?:mean|want)(?:s|ing)? (?:[\w’']+ ){1,6}to|believes?)\b`)
+
+// givesItselfAway is whether somebody is trying to get something past others in words
+// that tell them so.
+func givesItselfAway(e game.Event) bool {
+	return e.Hope == "" && len(e.Others()) > 0 && slices.Contains(guileful, strings.ToLower(e.Skill)) && tellsWhy.MatchString(e.Text)
 }
 
 // settleConflict rolls on one of somebody's inner conflicts, about something in

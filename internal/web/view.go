@@ -86,7 +86,7 @@ func (v *view) take(e game.Event) {
 	if e.Kind == game.Sorted && v.learnNames(e.Names...) {
 		v.remark()
 	}
-	line := Line{Kind: e.Kind, Skill: e.Skill, seq: e.Seq, seenBy: e.SeenBy, raw: e.Text}
+	line := Line{Kind: e.Kind, Skill: v.TriedWith(e), seq: e.Seq, seenBy: e.SeenBy, raw: e.Text}
 	shown := v.shows(e)
 	if shown || v.learns(e) {
 		v.learnt.Apply(e)

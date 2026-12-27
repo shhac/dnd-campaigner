@@ -1,5 +1,7 @@
 package game
 
+import "strings"
+
 // Eyes are whose knowledge something is being shown to: the GM's, a character's,
 // or nobody's in particular, for someone watching the whole table. SeenBy says who
 // perceived an event. These say which parts of it are only for some of them.
@@ -23,4 +25,13 @@ func (w Eyes) Counts(id string) bool { return w.Everyone() || w.Means(id) }
 // say what others can't tell.
 func (w Eyes) Means(id string) bool {
 	return w.As == GM || w.As == id || (w.Everyone() && w.Private)
+}
+
+// TriedWith is the skill behind something somebody tried. Being told that it was
+// deception would give it away.
+func (w Eyes) TriedWith(e Event) string {
+	if strings.EqualFold(e.Skill, "deception") && !w.Everyone() && !w.Means(e.Actor) {
+		return ""
+	}
+	return e.Skill
 }

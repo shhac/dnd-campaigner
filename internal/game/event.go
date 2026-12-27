@@ -152,6 +152,7 @@ type Event struct {
 	Effect    Effect       `json:"effect,omitempty"`    // for a reaction: what it does to the attack. Need is how much more that has to reach, or all it has to if it goes for the actor instead, and Roll the new roll or what comes off
 	Options   []Option     `json:"options,omitempty"`   // for an attack somebody could answer: how
 	Skill     string       `json:"skill,omitempty"`     // for an attempt, or whoever it was tried on: what it is tried with
+	Hope      string       `json:"hope,omitempty"`      // for an attempt: what they want to come of it, which only they and the GM may know
 	Who       []string     `json:"who,omitempty"`       // for a move, an arrival, an entrance, an exit, a change of clothes, a rest, a session or a prologue
 	Here      string       `json:"here,omitempty"`      // for an introduction: why they're here. For a move by the GM: why they go, if it said
 	Place     string       `json:"place,omitempty"`     // for a move, an arrival, an entrance or a prologue
