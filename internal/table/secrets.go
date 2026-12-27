@@ -333,6 +333,22 @@ func (t *Table) cameToTell(id string) string {
 	return "What you've come here to tell them: " + freelyTold(tells)
 }
 
+// sameNews is whether two accounts of something to be told are the same one, give or
+// take the wording: most of the words in either are in the other.
+func sameNews(one, other string) bool {
+	these, those := game.Words(one), game.Words(other)
+	if len(these) > len(those) {
+		these, those = those, these
+	}
+	shared := 0
+	for _, w := range these {
+		if slices.Contains(those, w) {
+			shared++
+		}
+	}
+	return 3*shared >= 2*len(those) && shared > 0
+}
+
 // freelyTold is something that somebody outside the party can tell without thinking
 // twice, and how they say so.
 func freelyTold(what string) string {

@@ -42,16 +42,22 @@ func having(text, what string) m { return m{"text": text, "having": what} }
 // Nobody is stopped from eating, or told to leave it alone. They're told how it is.
 func TestEatingSaysHowItLeavesThem(t *testing.T) {
 	answers, table := atTable(t,
-		m{"text": "Drakkenne eats a heel of bread."},
-		having("Drakkenne eats the rest of the loaf.", game.Meal),
-		having("Drakkenne has water.", game.Drink))
-	for i, want := range []string{"You are full.", "You are overfull.", "You are not thirsty any more."} {
+		having("Drakkenne has some bread and cheese.", game.Bite),
+		having("Drakkenne has more of it.", game.Bite),
+		having("Drakkenne eats the rest of the loaf.", game.Meal))
+	for i, want := range []string{"Done.", "You are full.", "You are overfull."} {
 		if !strings.HasPrefix(answers[i], "Done.") || !strings.Contains(answers[i], want) {
 			t.Errorf("%d: %q doesn't say %q", i, answers[i], want)
 		}
 	}
+	if strings.Contains(answers[0], "full") {
+		t.Errorf("after a bite, she was told %q", answers[0])
+	}
 	if n := count(table.Log, game.Action); n != 3 {
 		t.Errorf("%d things were done", n)
+	}
+	if told, err := table.feed(nil, eatArgs{Who: []string{"Ossara"}, What: game.Drink}); err != nil || !strings.Contains(told, "not thirsty any more") {
+		t.Errorf("of a drink, the GM was told %q, %v", told, err)
 	}
 	if told, err := table.fed("drakkenne", "You", game.Bite); err != nil || !strings.Contains(told, "overfull already") {
 		t.Errorf("having still more, she was told %q, %v", told, err)

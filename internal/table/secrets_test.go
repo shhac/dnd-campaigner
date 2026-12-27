@@ -171,6 +171,7 @@ func TestWhatSomebodyCameToTellNeedsNoRoll(t *testing.T) {
 		{"who did it", "", earned, "think better of it"},
 		{"", "", came, "think better of it"},
 		{"", "who did it", came, "Said."},
+		{"who did it", "who did it, and when", came, "Said."},
 		{"", "who did it", earned, "think better of it"},
 	} {
 		var answer, heardFirst string
@@ -205,8 +206,26 @@ func TestWhatSomebodyCameToTellNeedsNoRoll(t *testing.T) {
 		if told := strings.Contains(fake.given["Currodze"].String(), "came here to tell them, once and no more: who did it."); told != (c.tells != "") || strings.Contains(heardFirst, "come here to tell them") {
 			t.Errorf("%+v: was told that they'd come to say it: %v, and then %q", c, told, heardFirst)
 		}
-		if told := strings.Contains(heardFirst, "your moment to tell them: who did it."); told != (c.cued != "") {
+		if told := strings.Contains(heardFirst, "your moment to tell them: who did it."); told != (c.cued != "" && c.tells == "") {
 			t.Errorf("%+v: was told that it's their moment: %v", c, told)
+		}
+		if told := strings.Contains(heardFirst, "your moment to tell them what you came here to."); told != (c.cued != "" && c.tells != "") {
+			t.Errorf("%+v: was told only that it's time: %v", c, told)
+		}
+	}
+}
+
+func TestTheSameNewsInOtherWordsIsTheSame(t *testing.T) {
+	const debt = "You never signed it. It's your brother's debt, and he's dead."
+	for other, want := range map[string]bool{
+		debt: true,
+		"It's your brother's debt, he's dead, and you never signed it at all.": true,
+		"The mill has burned down.":                                   false,
+		"Your brother is alive, and he's at the mill with the sheep.": false,
+		"": false,
+	} {
+		if sameNews(debt, other) != want || sameNews(other, debt) != want {
+			t.Errorf("%q: want %v", other, want)
 		}
 	}
 }

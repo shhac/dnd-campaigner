@@ -49,13 +49,13 @@ const (
 type Need struct {
 	Ate, Drank int
 	Drink, At  int
-	Over       int // how many bites they've had since they were full
+	Over       int // how many bites they've had since they were full, or -1 after the first of all
 }
 
 func (n Need) in(clock int) int { return max(0, n.Drink-(clock-n.At)) }
 
 // Full is whether they've no room for more to eat, and Quenched to drink.
-func (n Need) Full(clock int) bool     { return clock-n.Ate < stays }
+func (n Need) Full(clock int) bool     { return clock-n.Ate < stays && n.Over >= 0 }
 func (n Need) Quenched(clock int) bool { return clock-n.Drank < quenched }
 
 // Drinks is how many strong drinks they still feel.
@@ -91,8 +91,8 @@ func (s *State) had(id, what string) {
 	if !counted || what == Settled {
 		n = Need{Ate: now - stays, Drank: now - quenched, Drink: n.in(now), At: now}
 	}
-	if !n.Full(now) {
-		n.Over = 0
+	if now-n.Ate >= stays {
+		n.Over = map[string]int{Bite: -1}[what] // one bite takes the edge off, and fills nobody
 	} else if what == Bite || what == Meal {
 		n.Over += map[string]int{Bite: 1, Meal: overfull}[what]
 	}

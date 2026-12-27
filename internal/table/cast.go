@@ -265,7 +265,11 @@ func (t *Table) cue(ctx context.Context, a cueArgs) (string, error) {
 	before := len(t.Log.Events())
 	asks, reminder := t.asks(id)
 	tells := strings.TrimSpace(a.Tells)
-	if tells != "" {
+	switch {
+	case tells == "":
+	case sameNews(tells, t.state().Cast[id].Tells): // which they have already, or are about to
+		asks = "This is your moment to tell them what you came here to.\n\n" + asks
+	default:
 		asks = "What this is your moment to tell them: " + freelyTold(tells) + asks
 	}
 	t.Thinking(id)
