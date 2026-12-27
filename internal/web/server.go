@@ -146,6 +146,7 @@ func (s *Server) routes() *http.ServeMux {
 	mux.HandleFunc("POST /pace", s.pacing)
 	mux.HandleFunc("POST /begin", s.beginning)
 	mux.HandleFunc("POST /seat", s.seating)
+	mux.HandleFunc("POST /stay", s.staying)
 	mux.HandleFunc("POST /move", s.moving)
 	mux.HandleFunc("POST /question", s.questioning)
 	return mux

@@ -37,6 +37,9 @@ func (t *Table) lingers(seated func(string) bool) bool {
 	if len(t.able(s.At(t.view.place))) == 0 || slices.ContainsFunc(t.leftWaiting(seated), seated) {
 		return false
 	}
+	if t.stays() {
+		return true
+	}
 	if len(s.Company(t.view.place)) == 1 {
 		return t.view.turns < minAlone
 	}
@@ -63,10 +66,10 @@ func (t *Table) turnTo(id string) {
 }
 
 // goWith has play follow somebody who has walked away, if they've gone to anyone
-// or left nobody behind.
+// or left nobody behind. If it's been told to stay, only the second will do.
 func (t *Table) goWith(id string) {
 	s := t.state()
-	if len(s.Beside(id)) > 1 || len(t.able(s.At(t.view.place))) == 0 {
+	if (len(s.Beside(id)) > 1 && !t.stays()) || len(t.able(s.At(t.view.place))) == 0 {
 		t.view = view{place: t.whereabouts(id), turns: 1}
 	}
 }
@@ -76,6 +79,9 @@ func (t *Table) goWith(id string) {
 func (t *Table) tooSoon(now *turn, ids ...string) error {
 	if slices.ContainsFunc(ids, t.inView) {
 		return nil
+	}
+	if t.stays() && t.lingers(t.sits) {
+		return seat.Refuse("Whoever is watching has chosen to stay at %q for now, so whatever is going on elsewhere waits. Go on with somebody there: %s.", t.view.place, strings.Join(t.names(t.able(t.state().At(t.view.place))), ", "))
 	}
 	if t.lingers(t.sits) && now.once("cutting away") {
 		return seat.Refuse("It's too soon to cut away from %q, where hardly anything has happened since we got there. Hand over to someone there: %s. If this really can't wait, do it again just as you did.", t.view.place, strings.Join(t.names(t.able(t.state().At(t.view.place))), ", "))

@@ -12,16 +12,15 @@ import { somebody } from './book.js'
 const short = s => s?.replace(/ \(.*/, '')
 export const top = title => el('header', {}, el('h2', {}, title), label(el('button', { className: 'x' }), 'close', 'Close'))
 
-const spot = () => {
-  const { place } = world().stage
-  return place ? place[0].toUpperCase() + place.slice(1) : now.game.title
-}
+const titled = place => place[0].toUpperCase() + place.slice(1)
+const spot = () => { const { place } = world().stage; return place ? titled(place) : now.game.title }
 
 export function where() {
   const { hour, here, aims } = world().stage, { as } = now.game
   $('#spot').replaceChildren(spot(), ...(hour ? [' ', el('small', {}, hour)] : []))
   $('#spot').disabled = !hour && !here && !aims
   $('#spot').title = hour || here || aims ? 'What’s going on, and where' : ''
+  others()
   const eyes = member(as), back = $('#eyes')
   back.hidden = !eyes
   if (!eyes) return
@@ -37,6 +36,35 @@ export function where() {
   back.replaceChildren(icon('eye'), `${eyes.name}’s eyes`, icon('close'))
   back.dataset.eyes = ''
   back.title = 'Watch everyone again'
+}
+
+// staysWith is whether play has been told to stay with any of these people.
+const staysWith = who => who.some(id => now.live.staying?.includes(id))
+
+// others says that the rest of the party are somewhere else, to somebody watching
+// everyone, who can go to them.
+function others() {
+  const { elsewhere = [], people } = world().stage, box = $('#others'), next = elsewhere.find(({ who }) => staysWith(who))
+  box.hidden = !!now.game.as || !now.live.open || !elsewhere.length
+  if (box.hidden) return
+  const says = staysWith(people) ? ['stay', 'Staying here'] : next ? ['go', `Next: ${next.place}`] : ['go', elsewhere.length > 1 ? `${elsewhere.length} other places` : '1 other place']
+  box.replaceChildren(icon(says[0]), el('span', {}, says[1]))
+  box.title = 'Where the others are'
+}
+
+// going is where play could go, and who's there. Once it's where they chose, it
+// stays until they let it go.
+export function going(touched) {
+  const box = $('#choices'), { elsewhere = [] } = world().stage, again = box.classList.contains('open') && box.dataset.of === 'going'
+  box.classList.toggle('open', !again)
+  if (again) return
+  box.dataset.of = 'going'
+  box.style.setProperty('--c', 'var(--paper)')
+  const named = who => who.map(id => member(id)?.name).filter(Boolean).join(', ')
+  box.replaceChildren(el('h3', {}, 'Go to the others'),
+    ...elsewhere.map(({ place, who }) => el('button', { 'data-stay': who[0] }, icon('go'), el('span', {}, titled(place), el('small', {}, named(who))))),
+    now.live.staying?.length ? el('button', { 'data-stay': '' }, icon('everyone'), el('span', {}, 'Let the story choose', el('small', {}, 'Play goes where it likes again'))) : '')
+  beside(box, touched)
 }
 
 // Somebody elsewhere goes last, and nothing is said about how they are doing,
@@ -97,6 +125,8 @@ export function status() {
   label($('#play'), now.live.paused ? 'play' : 'pause', now.live.paused ? 'Play' : 'Pause')
 }
 
+const isAway = id => !!world().stage.elsewhere?.some(({ who }) => who.includes(id))
+
 // choices is what can be done with one of the party, beside whatever was touched.
 export function choices(id, touched) {
   const box = $('#choices'), p = member(id), again = box.classList.contains('open') && box.dataset.of === id
@@ -109,6 +139,7 @@ export function choices(id, touched) {
   const { open, played } = now.live, theirs = played?.includes(id), through = now.game.as === id
   box.replaceChildren(el('h3', {}, p.name), choice('sheet', theirs && through ? 'Your character' : 'Character sheet', { 'data-sheet': id }),
     through ? choice('everyone', 'Watch everyone', { 'data-eyes': '' }) : choice('eye', theirs ? 'Go back to playing them' : 'See through their eyes', { 'data-eyes': id }),
+    open && !now.game.as && isAway(id) ? choice('go', 'Go to where they are', { 'data-stay': id }) : '',
     open && !theirs ? choice('nudge', leaning(id) ? 'Change the nudge' : 'Nudge them', { 'data-nudge': id }) : '',
     open && !theirs && leaning(id) ? choice('close', 'Take back the nudge', { 'data-relent': id }) : '',
     open && !theirs ? choice('raise', `Play as ${p.name}`, { 'data-sit': id }) : '',
@@ -130,9 +161,10 @@ export function raising(touched) {
 }
 
 function beside(box, touched) {
-  const at = touched.getBoundingClientRect(), above = Math.max(8, Math.min(at.top, innerHeight * .8) - box.offsetHeight - 8)
+  const at = touched.getBoundingClientRect(), above = Math.min(at.top, innerHeight * .8) - box.offsetHeight - 8
+  const top = above >= 8 ? above : Math.max(8, Math.min(at.bottom + 8, innerHeight - box.offsetHeight - 8))
   box.style.setProperty('left', Math.max(8, Math.min(at.left, innerWidth - box.offsetWidth - 8)) + 'px')
-  box.style.setProperty('top', above + 'px')
+  box.style.setProperty('top', top + 'px')
   box.querySelector('button').focus()
 }
 

@@ -33,8 +33,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-
 #cog{position:absolute;right:8px;top:8px;width:46px;height:46px;min-height:0;padding:0;display:grid;place-items:center;z-index:9;background:none;color:var(--paper);opacity:.5;filter:drop-shadow(0 0 3px var(--ink)) drop-shadow(0 0 1px var(--ink));transition:opacity .15s}
 #cog:is(:hover,:focus-visible,[aria-expanded=true]){opacity:1}
 #cog[aria-expanded=true]{background:var(--ink);filter:none}
-#eyes{white-space:nowrap;display:flex;align-items:center;gap:8px;margin:5px 0 0 -10px;padding:0 10px;font:600 16px/1.1 var(--head);text-align:left;background:var(--ink);color:var(--paper);border-bottom:4px solid var(--c)}
-#eyes .icon{width:20px;height:20px}
-#eyes[hidden],#options [hidden]{display:none}
+#eyes,#others{max-width:100%;white-space:nowrap;display:flex;align-items:center;gap:8px;margin:5px 0 0 -10px;padding:0 10px;font:600 16px/1.1 var(--head);text-align:left;background:var(--ink);color:var(--paper)}
+#eyes{border-bottom:4px solid var(--c)}
+#others{min-height:34px;font-size:15px}
+#others span{font:inherit;overflow:hidden;text-overflow:ellipsis}
+:is(#eyes,#others) .icon{flex:none;width:20px;height:20px}
+#others[hidden],#eyes[hidden],#options [hidden]{display:none}
 
 @property --hp{syntax:"<percentage>";inherits:true;initial-value:100%}

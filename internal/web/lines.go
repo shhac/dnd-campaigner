@@ -132,6 +132,8 @@ type Stage struct {
 	Coming []Coming `json:"coming,omitempty"`
 	// Aims are what the party here are trying to do, as far as this viewer knows.
 	Aims []Aim `json:"aims,omitempty"`
+	// Elsewhere is where the rest of the party are, for somebody watching everyone.
+	Elsewhere []Spot `json:"elsewhere,omitempty"`
 	// Ways are where a character could walk to from here, and Earshot whether
 	// anywhere else would hear them shout.
 	Ways    []string `json:"ways,omitempty"`
@@ -142,6 +144,12 @@ type Stage struct {
 	Falls   string            `json:"falls,omitempty"`
 	Outside string            `json:"outside,omitempty"`
 	Wet     map[string]string `json:"wet,omitempty"`
+}
+
+// Spot is a place, and who of the party is there.
+type Spot struct {
+	Place string   `json:"place"`
+	Who   []string `json:"who"`
 }
 
 // Aim is what some people are trying to do. Who is empty if that's everyone.

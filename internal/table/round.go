@@ -38,7 +38,8 @@ const cutIn = "It's a while since you did anything. If there's something you'd s
 //   - someone goes where nobody has said what there is to find;
 //   - someone who has had all their turns is spoken to again, so that a
 //     conversation goes on only if the GM lets it;
-//   - the rest are somewhere else, and it's too soon to cut away from here.
+//   - the rest are somewhere else, and it's too soon to cut away from here;
+//   - whoever's watching has gone to people who have no turn coming.
 //
 // Whoever was ready for something that has just happened goes before any of that.
 // Everyone in one place goes before anyone in another.
@@ -70,6 +71,14 @@ func (t *Table) round(ctx context.Context, queue []string) ([]string, error) {
 		}
 		if len(sprung) == 0 && o.setting != "" && !t.asking(o.setting, o) {
 			return o.queue, nil
+		}
+		if len(sprung) == 0 && len(eager) == 0 && t.calledAway() {
+			i := slices.IndexFunc(o.queue, func(id string) bool { return t.whereabouts(id) == t.stayingAt() })
+			if i < 0 {
+				return o.queue, nil
+			}
+			t.turnTo(o.queue[i])
+			o.queue = t.gathered(o.queue)
 		}
 		if played && len(eager) == 0 && !t.inView(o.queue[0]) && t.lingers(t.seated) {
 			return o.queue, nil

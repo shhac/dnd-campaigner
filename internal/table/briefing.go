@@ -75,7 +75,7 @@ func (t *Table) standing(s game.State) []string {
 	if far := t.scattered(s); far != "" {
 		lines = append(lines, far)
 	}
-	if away := t.leftWaiting(t.seated); len(away) > 0 {
+	if away := t.leftWaiting(t.seated); len(away) > 0 && !(t.stays() && t.lingers(t.seated)) {
 		lines = append(lines, fmt.Sprintf("Nothing has reached %s for a good while. Narrate what they see or hear where they are, and give them a turn.", strings.Join(t.names(away), " or ")))
 	}
 	lines = append(lines, t.yetToCome()...)

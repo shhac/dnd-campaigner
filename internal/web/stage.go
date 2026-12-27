@@ -290,6 +290,28 @@ func (v *view) keepAims() {
 	}
 }
 
+// keepElsewhere puts on the stage where the rest of the party are. Only somebody
+// watching everyone could go there, and a character doesn't know.
+func (v *view) keepElsewhere() {
+	v.stage.Elsewhere = nil
+	if !v.Everyone() {
+		return
+	}
+	for _, id := range v.state.Present() {
+		place := v.placeOf(id)
+		if place == "" || place == v.stage.Place {
+			continue
+		}
+		name := v.placeName(place)
+		i := slices.IndexFunc(v.stage.Elsewhere, func(s Spot) bool { return s.Place == name })
+		if i < 0 {
+			i = len(v.stage.Elsewhere)
+			v.stage.Elsewhere = append(v.stage.Elsewhere, Spot{Place: name})
+		}
+		v.stage.Elsewhere[i].Who = append(v.stage.Elsewhere[i].Who, v.look.handle(id))
+	}
+}
+
 // open is whether an aim can be shown to somebody watching everyone who hasn't
 // asked for secrets. One that a person doesn't share with the party around them
 // may rest on something they're keeping quiet.

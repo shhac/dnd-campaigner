@@ -5,7 +5,7 @@ import { now, world, forget, current, shown, finished, caughtUp, lastPart, isPla
 import { backdrop, drawPeople, drawThinking, say, thread, alarm } from './stage.js'
 import { dice } from './dice.js'
 import { fall, patter, show, weather } from './weather.js'
-import { ahead, where, party, status, sheet, choices, raising } from './panels.js'
+import { ahead, where, party, status, sheet, choices, raising, going } from './panels.js'
 import { book, openBook, reread, unfold } from './book.js'
 import { label } from './icons.js'
 import { controls, menu, toggle } from './options.js'
@@ -115,6 +115,14 @@ async function begin(id) {
 function raise(b) {
   if (playing() && !now.live.yours) return raising(b)
   question()
+}
+
+// stay has play go to somebody who's elsewhere, and stay there, or with nobody named
+// go where it likes again.
+async function stay(id) {
+  const answer = await post('stay', { who: id })
+  if (!answer.ok) return tell(answer.says)
+  if (id) tell('Going there next. Everybody here waits for you to come back.')
 }
 
 async function cutIn() {
@@ -343,7 +351,7 @@ const carrying = {
   play: begin,
   sheet,
   eyes: id => { remember(id); open(id, false) },
-  nudge, relent, sit, rise,
+  nudge, relent, sit, rise, stay,
   line: at => jump(+at),
   page: openBook,
   person: unfold,
@@ -354,6 +362,7 @@ const carrying = {
 const named = {
   how: () => { toggle(false); ask(true) },
   eyes: b => choices(b.dataset.id, b),
+  others: going,
   raise, back, question,
   speak: cutIn,
   leave: () => { close(); leaveGame() },
@@ -387,7 +396,7 @@ document.addEventListener('click', e => {
   if (onShow()) return pressOn()
   const b = e.target.closest('button'), on = pressedOn(e)
   if (!e.target.closest('#options,#cog')) toggle(false)
-  if (!e.target.closest('#choices,.card,.who,#eyes,#raise')) $('#choices').classList.remove('open')
+  if (!e.target.closest('#choices,.card,.who,#eyes,#others,#raise')) $('#choices').classList.remove('open')
   if (e.detail) e.target.closest('button,input')?.blur() // or space would press it again
   if (on && now.game) return pressOn()
   if (!b || !now.game || b.closest('#hand,#turn') || !b.isConnected) return // hand.js has those, and may have drawn it again by now

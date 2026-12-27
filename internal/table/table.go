@@ -148,6 +148,7 @@ type Table struct {
 	// timed is how much had happened when the clock was last seen to.
 	timed int
 	view  view
+	stay  stay
 	held  held
 	// silent counts the turns others have had since each character's last.
 	silent map[string]int
@@ -301,7 +302,8 @@ func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	briefing := strings.TrimSpace(before + "\n\n" + t.gmBriefing(last))
+	there := t.goThere()
+	briefing := strings.TrimSpace(before + "\n\n" + there + "\n\n" + t.gmBriefing(last))
 	t.keepQuestions(t.owed)
 	done, err := t.exchange(ctx, briefing)
 	if err != nil {
@@ -340,6 +342,7 @@ func (t *Table) closeScene(ctx context.Context, next []string) error {
 // have still to hear what they were asked.
 func (t *Table) sceneOver(next ...string) {
 	t.rounds, t.view, t.owed = 0, view{}, nil
+	t.stay.choose(nil)
 	clear(t.spokenTo)
 	clear(t.hurried)
 	t.keepQuestions(next)
@@ -354,6 +357,9 @@ func (t *Table) keepQuestions(ids []string) {
 
 func (t *Table) quietest() []string {
 	present := t.able(t.state().Present())
+	if t.stays() {
+		present = t.able(t.state().At(t.view.place))
+	}
 	if len(present) == 0 {
 		return nil
 	}

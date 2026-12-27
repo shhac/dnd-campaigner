@@ -25,6 +25,10 @@ type Seats interface {
 	Nudged() map[string]string
 	Relent(id string) error
 	Ask(id string) error
+	// StayWith has play go to wherever somebody is and stay with them, or with nobody
+	// named go where it likes again. Staying is who it has been told to stay with.
+	StayWith(id string) error
+	Staying() []string
 	// AskGM answers a question about the game, for somebody looking through a
 	// character or through nobody, who has been shown this many of its events.
 	AskGM(ctx context.Context, who, question string, upTo int) (string, error)
@@ -113,6 +117,39 @@ type seatRequest struct {
 	Who  string `json:"who"`
 	Do   string `json:"do"`
 	Text string `json:"text"`
+}
+
+type stayRequest struct {
+	Page string `json:"page"`
+	Who  string `json:"who"` // nobody, to let play go where it likes
+}
+
+// staying is somebody who's watching everyone choosing where play is. A page that looks
+// through a character can't, because it would learn that something's going on elsewhere.
+func (s *Server) staying(w http.ResponseWriter, r *http.Request) {
+	var a stayRequest
+	if !s.asks(w, r, &a) {
+		return
+	}
+	seats, p, ok := s.playable(w, a.Page)
+	if !ok {
+		return
+	}
+	if !p.view.Everyone() {
+		http.Error(w, "Only somebody watching everyone can do that.", http.StatusForbidden)
+		return
+	}
+	id, ok := s.whose(a.Who)
+	if a.Who != "" && !ok {
+		http.Error(w, "Nobody here goes by that.", http.StatusNotFound)
+		return
+	}
+	if err := seats.StayWith(id); err != nil {
+		refuse(w, err)
+		return
+	}
+	s.pace.change(func() { s.pace.lead(p) })
+	w.WriteHeader(http.StatusNoContent)
 }
 
 // seating is somebody sitting down, standing up, or having a word with the model

@@ -341,6 +341,7 @@ func TestSomebodySeenToGoLeavesTheStage(t *testing.T) {
 type table struct {
 	who  string
 	upTo int
+	with []string // who play stays with
 }
 
 func (*table) Sit(string) error           { return nil }
@@ -350,6 +351,8 @@ func (*table) Nudged() map[string]string  { return nil }
 func (*table) Relent(string) error        { return nil }
 func (*table) Thinks() bool               { return true }
 func (*table) Ask(string) error           { return nil }
+func (t *table) Staying() []string        { return t.with }
+func (t *table) StayWith(id string) error { t.with = []string{id}; return nil }
 func (*table) Use(context.Context, string, string, json.RawMessage) (string, error) {
 	return "", nil
 }

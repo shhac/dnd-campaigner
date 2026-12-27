@@ -51,6 +51,8 @@ type live struct {
 	// Nudged is what characters are still to be told. The words are left out for
 	// a page that has no business reading them.
 	Nudged map[string]string `json:"nudged,omitempty"`
+	// Staying are who play has been told to stay with, for somebody watching everyone.
+	Staying []string `json:"staying,omitempty"`
 	// Thinks is whether whoever plays somebody can call things to mind, and get ready.
 	Thinks bool `json:"thinks,omitempty"`
 }

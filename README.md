@@ -74,6 +74,10 @@ When somebody puts on something they don't own, and there's already a picture of
 
 The biggest moments get a picture of their own: somebody owns up, is taken away, is lost or is saved. There are two in a session at most. The Game Master picks them, play carries on while they're drawn, and only those who saw the moment see the picture. If it's ready when you get there it follows the words, and a tap puts it away. If it isn't, the next pause offers it. Either way it's beside those words in the story so far. These pictures are kept with the game and never with the extras.
 
+### When the party splits up
+
+Play is in one place at a time, and moves between them by itself. If you're watching everyone, a small button under the name of the place says that there are others elsewhere. Press it to see where, and who is there, then pick a place to go to. Play goes there once whatever is going on has been settled, and stays with those people, wherever they walk to, until you choose somewhere else, press **Let the story choose**, or the scene ends. Nothing happens to anybody else while you're away, so you miss nothing. A person playing a character elsewhere still gets their turns. While you play a character, or look through one's eyes, you see only where they are.
+
 ### Playing a character
 
 Choose somebody when the game starts, or change your mind later: the cog, then **How you're playing**, or the menu that opens when you press a character. It needs a game being played with `--web`.
