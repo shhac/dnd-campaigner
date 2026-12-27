@@ -245,3 +245,45 @@ func TestSomebodyTheyMeetPays(t *testing.T) {
 		}
 	}
 }
+
+func TestMoneyLeftForThemIsPickedUpAtOnce(t *testing.T) {
+	says := func(kind game.Kind, actor, text string) game.Event {
+		return game.Event{Kind: kind, Actor: actor, Text: text, SeenBy: withGM([]string{"ossara", "drakkenne"})}
+	}
+	picked := func(by string) game.Event {
+		return game.Event{Kind: game.Hand, Actor: by, Exchange: &game.Exchange{To: by, Coin: "silver mark", Thing: game.Thing{Name: "12 silver marks"}}, SeenBy: withGM([]string{"ossara", "drakkenne"})}
+	}
+	lies := says(game.Narration, game.GM, "Twelve silver marks lie on the step.")
+	for why, c := range map[string]struct {
+		before []game.Event
+		what   string
+		gets   int
+		says   string
+	}{
+		"they were told how much":        {[]game.Event{lies}, "twelve silver marks", 12, "Ossara has"},
+		"they say which":                 {[]game.Event{lies}, "the twelve silver marks on the step", 12, "Ossara has"},
+		"they take some of it":           {[]game.Event{lies}, "5 silver marks", 5, "Ossara has"},
+		"somebody offered it aloud":      {[]game.Event{says(game.Speech, "drakkenne", "There's twelve silver marks. It's yours.")}, "12 silver marks", 12, "Ossara has"},
+		"there was so much for each":     {[]game.Event{says(game.Narration, game.GM, "There are twelve silver marks each."), picked("drakkenne")}, "12 silver marks", 12, "Ossara has"},
+		"somebody else has had it":       {[]game.Event{lies, picked("drakkenne")}, "12 silver marks", 0, "Nobody has said"},
+		"they take more":                 {[]game.Event{lies}, "13 silver marks", 0, "Nobody has said"},
+		"nobody has mentioned any":       {nil, "12 silver marks", 0, "Nobody has said"},
+		"only they have":                 {[]game.Event{says(game.Speech, "ossara", "Twelve silver marks!")}, "12 silver marks", 0, "Nobody has said"},
+		"they never heard of it":         {[]game.Event{{Kind: game.Narration, Actor: game.GM, Text: "Twelve silver marks.", SeenBy: withGM([]string{"lasinne"})}}, "12 silver marks", 0, "Nobody has said"},
+		"they've had what there was":     {[]game.Event{lies, picked("ossara")}, "12 silver marks", 0, "Nobody has said"},
+		"whoever left it has gone since": {[]game.Event{lies}, "12 silver marks", 0, "leave out from"},
+	} {
+		table := opened(t, c.before...)
+		character, _ := table.Campaign.Character("ossara")
+		had := character.Purse(table.state())["silver mark"]
+		from := ""
+		if strings.HasPrefix(why, "whoever left it") {
+			from = "Lasinne"
+			happen(t, table, placedAt("lasinne", "the well"))
+		}
+		_, answer := table.trying("ossara", takeArgs{What: c.what, From: from})
+		if got := character.Purse(table.state())["silver mark"] - had; got != c.gets || !strings.Contains(answer, c.says) {
+			t.Errorf("%s: she got %d and heard %q", why, got, answer)
+		}
+	}
+}

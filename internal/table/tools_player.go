@@ -185,9 +185,6 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 	if err := t.tellAbsent(now, id, a); err != nil {
 		return "", err
 	}
-	if err := t.changeOfSubject(now, id, a.Text); err != nil {
-		return "", err
-	}
 	heard := t.hears(id, a.To)
 	if a.Loud {
 		heard = append(heard, t.carries(id)...)
@@ -239,15 +236,6 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 	}
 	witnesses := t.sees(id, hidden)
 	a.Text = t.modestly(id, a.Text, witnesses)
-	had, err := t.having(now, id, a)
-	if err != nil {
-		return "", err
-	}
-	if had == "" {
-		if err := t.changeOfSubject(now, id, a.Text); err != nil {
-			return "", err
-		}
-	}
 	paid, err := t.prices(id, a.Using, a.Healing)
 	if err != nil {
 		return "", err
@@ -256,6 +244,7 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	had := t.having(id, a)
 	e := t.voiced(game.Event{Kind: game.Action, Reveals: gone, Actor: id, Text: a.Text, Mood: a.Mood, Had: had, SeenBy: witnesses})
 	answer, err := t.does(e, hidden, paid, "Done.")
 	if err != nil {
@@ -263,7 +252,7 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 	}
 	now.did++
 	if had != "" {
-		how, err := t.digest(id)
+		how, err := t.fed(id, "You", had)
 		return answer + how, err
 	}
 	return answer, nil

@@ -77,7 +77,7 @@ func (t *Table) gmTools() []seat.Tool {
 			gmTool(t, t.rollFor)),
 		seat.NewTool("move", "Put people in a different place from the others, or bring them back. The party go where they like on their own, and you're told when one of them wants to go somewhere further. So move one of them only to give them that, when they've agreed to go, or when they're taken or carried. They hear and see only what happens where they are. Those they leave are told that they've gone, though not where, and those they come to that they're there.",
 			seat.Object(seat.List("who", "Everyone who moves, in the party or brought in with enter."), seat.Text("place", "A short name for where they are now. Use the same name to bring people together."),
-				seat.Maybe(seat.Text("why", "Why they go, in a sentence with their name in it, such as \"Ossara has gone back for the lamp.\" Only those who move are told. Leave out if they've just said so themselves.")),
+				seat.Maybe(seat.Text("why", "Why they go, in a sentence with their name in it, such as \"Ossara has gone back for the lamp.\" Only those who move are told. Give it whenever you start a scene somewhere they weren't. Leave out if they've just said so themselves.")),
 				seat.List("agreed", "For each of the party who has agreed to go, a few of the exact words they said, or of what they did that showed it. Leave it empty if nobody has, if they're taken, or if this only sets a scene."),
 				seat.Maybe(seat.Flag("taken", "true if somebody of the party goes whether they like it or not: dragged off, carried, or swept away. Say how in why.")),
 				seat.Maybe(seat.Flag("unseen", "true if nobody they leave, or come to, should notice."))),
@@ -294,7 +294,16 @@ func (t *Table) endBeat(now *turn, a struct {
 	if err := now.stillUnsaid(); err != nil {
 		return "", err
 	}
+	over := game.Event{Kind: game.Beat, Actor: game.GM, Text: a.Summary, SeenBy: []string{game.GM}}
+	asked := t.unanswering(allBehind)
+	if stops := t.stopsOn(over, asked); stops.Of > 0 {
+		now.stopsOn = stops
+	}
+	over.Of, over.Who = now.stopsOn.Of, now.stopsOn.Who
 	if err := t.unheard(now, allBehind); err != nil {
+		if t.lastScene() && !slices.ContainsFunc(asked, t.sits) {
+			return "", seat.Refuse("%s Doing it again stops the session there on purpose, and they answer first thing in the next.", err)
+		}
 		return "", err
 	}
 	if err := t.passedOver(now); err != nil {
@@ -310,7 +319,7 @@ func (t *Table) endBeat(now *turn, a struct {
 		return "", seat.Refuse("Say in took how many minutes this scene took. If a long time passes after it, use pass_time in the next one.")
 	}
 	before := t.state().Clock
-	if _, err := t.write(t.taking(game.Event{Kind: game.Beat, Actor: game.GM, Text: a.Summary, SeenBy: []string{game.GM}}, max(0, a.Took-t.crept(opensScene)))); err != nil {
+	if _, err := t.write(t.taking(over, max(0, a.Took-t.crept(opensScene)))); err != nil {
 		return "", err
 	}
 	if err := t.lapse(); err != nil {

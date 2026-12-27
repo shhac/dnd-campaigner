@@ -18,10 +18,6 @@ func TestWhatIsOnlyAskedOnceGoesThroughTheSecondTime(t *testing.T) {
 	for what, ask := range map[string]func(now *turn) error{
 		"something left unsaid": table.leftUnsaid,
 		"how somebody seems":    table.unread,
-		"eating": func(now *turn) error {
-			_, err := table.having(now, "ossara", actArgs{Text: "Ossara eats an apple."})
-			return err
-		},
 	} {
 		for range 2 {
 			now := &turn{who: game.GM}

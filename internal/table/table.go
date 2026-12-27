@@ -128,6 +128,7 @@ type Table struct {
 	// owed is who was still to have a turn when a round was cut short, and
 	// unanswered whoever had been spoken to but had gone as often as they could.
 	owed, unanswered []string
+	late             putOffs // and how often in a row
 	// bought is what people have used that the table can't carry out, until the GM has
 	// had a turn to. edged are the advantages on a sheet it has been reminded of.
 	bought []payment
@@ -196,7 +197,7 @@ func New(c Config) *Table {
 	if c.Log != nil { // there is none when seats are only being checked
 		c.Campaign = c.Campaign.Grown(c.Log.State())
 	}
-	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, hurried: map[string]bool{}, edged: map[string]bool{}, silent: map[string]int{}, questions: map[string]question{}, spokenTo: map[string]string{}, turned: map[string]int{}, looked: map[string]int{}, unseen: map[string]stealth{}, guards: map[string]guard{}, portraits: portraits{looks: map[string]art.Looks{}, sewn: map[string]bool{}, tried: map[string]bool{}}, backdrops: backdrops{asked: map[string]bool{}}, plates: plates{asked: map[int]bool{}}, studio: newStudio(), tallying: tallying{done: make(chan func() error, 1)}, prompted: map[string]prompted{}, beside: map[string][]string{}, heard: lastTold{}, played: newPlayed()}
+	return &Table{Config: c, chairs: map[string]*chair{}, quiet: map[string]int{}, hurried: map[string]bool{}, late: putOffs{}, edged: map[string]bool{}, silent: map[string]int{}, questions: map[string]question{}, spokenTo: map[string]string{}, turned: map[string]int{}, looked: map[string]int{}, unseen: map[string]stealth{}, guards: map[string]guard{}, portraits: portraits{looks: map[string]art.Looks{}, sewn: map[string]bool{}, tried: map[string]bool{}}, backdrops: backdrops{asked: map[string]bool{}}, plates: plates{asked: map[int]bool{}}, studio: newStudio(), tallying: tallying{done: make(chan func() error, 1)}, prompted: map[string]prompted{}, beside: map[string][]string{}, heard: lastTold{}, played: newPlayed()}
 }
 
 // Play runs the session until it ends or ctx is cancelled. A cancelled session
@@ -223,6 +224,7 @@ func (t *Table) Play(ctx context.Context) error {
 	if err := t.gather(ctx); err != nil {
 		return err
 	}
+	t.takeUp()
 	t.tallyUp()
 	t.timed = len(t.Log.Events()) // nobody was playing while the game was away
 	for {
@@ -239,6 +241,7 @@ func (t *Table) Play(ctx context.Context) error {
 		if t.owed, err = t.round(ctx, t.owing(next)); err != nil {
 			return err
 		}
+		t.late.again(t.owed)
 		if len(t.state().Present()) == 0 {
 			if _, err := t.next(ctx, &turn{who: game.GM, purpose: toEnd}, nobodyLeft, ""); err != nil {
 				return err
@@ -248,9 +251,12 @@ func (t *Table) Play(ctx context.Context) error {
 	}
 }
 
-// owing adds whoever was still to come when the last round stopped early.
+// owing adds whoever was still to come when the last round stopped early. Those it has
+// happened to too often go first, once play leaves where it is.
 func (t *Table) owing(next []string) []string {
-	return append(next, slices.DeleteFunc(t.owed, func(id string) bool { return slices.Contains(next, id) || !t.about(id) })...)
+	owed := slices.DeleteFunc(slices.Clone(t.owed), func(id string) bool { return !t.about(id) })
+	late := slices.DeleteFunc(slices.Clone(owed), func(id string) bool { return !t.late.tooOften(id) })
+	return ahead(late, append(next, except(owed, next)...))
 }
 
 // about is whether someone is still in play.
@@ -263,6 +269,9 @@ func (t *Table) about(id string) bool {
 func (t *Table) state() game.State { return t.Log.State() }
 
 func (t *Table) finished() bool { return t.state().Beats >= t.Settings.Beats }
+
+// lastScene is whether the scene being played is the last of the session.
+func (t *Table) lastScene() bool { return t.state().Beats+1 >= t.Settings.Beats }
 
 // begin opens a session, unless the last one was cut short.
 func (t *Table) begin() error {
@@ -321,20 +330,20 @@ func (t *Table) gmTurn(ctx context.Context) ([]string, error) {
 	return t.quietest(), nil
 }
 
-// closeScene ends a scene that has run its length. The last one of a session
-// gets a final word from the GM, so it doesn't stop mid-breath. Whoever the GM has
+// closeScene ends a scene that has run its length. The last one of a session winds
+// down first, so that it doesn't stop mid-breath. Whoever the GM has
 // just handed over to goes first in the next.
 func (t *Table) closeScene(ctx context.Context, next []string) error {
 	defer t.sceneOver(next...)
-	if t.state().Beats+1 >= t.Settings.Beats {
-		if _, err := t.next(ctx, &turn{who: game.GM, purpose: toPart}, lastWord, ""); err != nil {
+	if t.lastScene() {
+		if err := t.windDown(ctx, next); err != nil {
 			return err
 		}
 	}
 	if t.finished() {
 		return nil
 	}
-	_, err := t.write(game.Event{Kind: game.Beat, Actor: game.GM, Text: "The scene ran its length.", SeenBy: []string{game.GM}})
+	_, err := t.write(t.stopsOn(game.Event{Kind: game.Beat, Actor: game.GM, Text: "The scene ran its length.", SeenBy: []string{game.GM}}, t.hanging()))
 	return err
 }
 
@@ -345,6 +354,7 @@ func (t *Table) sceneOver(next ...string) {
 	t.stay.choose(nil)
 	clear(t.spokenTo)
 	clear(t.hurried)
+	clear(t.late)
 	t.keepQuestions(next)
 	t.tallying.stuck = false
 	t.tallyUp()
@@ -425,7 +435,7 @@ func (t *Table) end(ctx context.Context) error {
 
 // closes has somebody write their private record.
 func (t *Table) closes(ctx context.Context, id string) error {
-	asks, reminder := journalPrompt, "Write it with journal."
+	asks, reminder := journalPrompt+t.leftHanging(id), "Write it with journal."
 	if id == game.GM {
 		asks, reminder = notePrompt+t.onMilestones(), "Write it with note."
 	} else if about := t.dealings(id); len(about) > 0 {

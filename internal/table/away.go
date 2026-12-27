@@ -1,6 +1,7 @@
 package table
 
 import (
+	"maps"
 	"slices"
 	"strings"
 
@@ -18,6 +19,24 @@ const (
 	maxAway  = 20
 	maxAlone = 10
 )
+
+// putOffs is how many rounds in a row have stopped before they got to each person who
+// was to have a turn in them.
+type putOffs map[string]int
+
+// maxPutOff is how many of them there can be before that person is where play goes next,
+// when it does cut away. With the party in several places, whoever is last in the queue
+// could be last for ever.
+const maxPutOff = 2
+
+func (p putOffs) again(owed []string) {
+	maps.DeleteFunc(p, func(id string, _ int) bool { return !slices.Contains(owed, id) })
+	for _, id := range owed {
+		p[id]++
+	}
+}
+
+func (p putOffs) tooOften(id string) bool { return p[id] >= maxPutOff }
 
 // missedBy is how much has been said, done and told in this scene since anything last
 // reached somebody.
@@ -66,12 +85,16 @@ func (t *Table) forgotten(now *turn, next []string) error {
 	return seat.Refuse("Nothing has reached %s for a good while, at %q. Narrate what they see or hear there, and hand over to them, as well as whoever you like. If it really can't be now, do it again just as you did.", t.name(waiting[0]), t.whereabouts(waiting[0]))
 }
 
-// goBack has play go to whoever has waited too long, if they've a turn coming. A person
-// who is next where play is has theirs first, unless a person is waiting as well.
+// goBack has play go to whoever has waited too long, if they've a turn coming, or if it
+// has only just been sent somewhere else, to whoever has been put off too often. A
+// person who is next where play is has theirs first, unless a person is waiting as well.
 func (t *Table) goBack(queue []string) {
-	waiting := t.leftWaiting(t.seated)
+	waiting, cutting := t.leftWaiting(t.seated), t.view.turns == 0 && !t.stays()
+	if cutting {
+		waiting = append(waiting, slices.DeleteFunc(t.able(queue), func(id string) bool { return !t.late.tooOften(id) || t.inView(id) })...)
+	}
 	i := slices.IndexFunc(waiting, func(id string) bool { return slices.Contains(queue, id) })
-	if i < 0 || t.lingers(t.seated) || len(t.state().Pending) > 0 {
+	if i < 0 || (!cutting && t.lingers(t.seated)) || len(t.state().Pending) > 0 {
 		return
 	}
 	theirs := slices.ContainsFunc(queue, func(id string) bool { return t.inView(id) && t.seated(id) })

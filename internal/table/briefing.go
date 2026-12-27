@@ -17,7 +17,8 @@ const (
 	castReminder   = "Nobody heard that: only your tools reach anyone. Use say or act, or pass."
 	gmReminder     = "The table is waiting. Text outside your tools reaches nobody. Settle anything still open, then hand_over to someone."
 	endingReminder = "The table is waiting. Text outside your tools reaches nobody. Play this part with narrate."
-	lastWord       = "This is the last scene of the session and it has run its length. Narrate one closing image, then use end_beat."
+	lastWord       = "This is the last scene of the session and it has run its length. Settle anything still open, narrate one closing image, then use end_beat."
+	lastWords      = lastWord + " If somebody of the party has to answer something first, hand over to them instead: there's time for one more turn each."
 	nobodyLeft     = "The last of the party has died, so this is where the story ends. Narrate one closing image, to everyone, and stop there."
 	journalPrompt  = "The session is over. Write one journal entry, as your character would write it tonight, in the past tense: what mattered, what you think of the others now, and what you're keeping to yourself. It is private, and it is what you'll remember next time."
 	notePrompt     = "The session is over. Write one note to yourself for next time: where things stand, threads left open, what the people you play intend, and anything you promised or set up."
@@ -29,10 +30,12 @@ func (t *Table) gmBriefing(last bool) string {
 	lines := append([]string{"[The table]", fmt.Sprintf("Scene %d of %d this session.", s.Beats+1, t.Settings.Beats)}, t.standing(s)...)
 	left := maxRounds - t.rounds
 	switch {
+	case last && t.lastScene():
+		lines = append(lines, "This is the last scene of the session, and it has run its length. If somebody still has to have their turn, or to answer something, hand over to them, and start nothing new. They each get one last turn, and you have the last word after it. If nobody does, bring it to a close now with end_beat.")
 	case last:
 		lines = append(lines, "This scene has run long. Bring it to a close this turn with end_beat: give them a reason to go on to whatever comes next, and say what it is.")
-	case s.Beats+1 >= t.Settings.Beats:
-		lines = append(lines, "This is the last scene of the session. Build it to a resting place, or a question worth coming back for. Settle anybody who's elsewhere before you get there, so that nothing is told after the moment it stops on.")
+	case t.lastScene():
+		lines = append(lines, "This is the last scene of the session. Build it to a resting place, or to something that whoever is watching will want to come back for. If it's a question to one of the party, leave time for their answer. Settle anybody who's elsewhere before you get there, so that nothing is told after the moment it stops on.")
 	}
 	if !last && left <= 0 {
 		return strings.Join(append(lines, t.windingUp()), "\n")
@@ -78,6 +81,7 @@ func (t *Table) standing(s game.State) []string {
 	if away := t.leftWaiting(t.seated); len(away) > 0 && !(t.stays() && t.lingers(t.seated)) {
 		lines = append(lines, fmt.Sprintf("Nothing has reached %s for a good while. Narrate what they see or hear where they are, and give them a turn.", strings.Join(t.names(away), " or ")))
 	}
+	lines = append(lines, t.takingUp()...)
 	lines = append(lines, t.yetToCome()...)
 	lines = append(lines, t.aims(s)...)
 	lines = append(lines, t.promises(s)...)
@@ -99,7 +103,6 @@ func (t *Table) standing(s game.State) []string {
 	if worn := t.wornOut(game.GM); len(worn) > 0 {
 		lines = append(lines, "You've used these so often lately that they've stopped meaning anything, so find other words: “"+strings.Join(worn, "”; “")+"”.")
 	}
-	lines = append(lines, t.feastLines()...)
 	lines = append(lines, t.outstanding()...)
 	var quiet []string
 	for _, id := range t.able(s.Present()) {
@@ -150,7 +153,7 @@ func (t *Table) winding(id string) string {
 		return ""
 	}
 	t.hurried[id] = true
-	if t.state().Beats+1 >= t.Settings.Beats {
+	if t.lastScene() {
 		return "This is the last scene of the session, and it may be over soon. If there's something you still want to say, ask or do, now is the time.\n\n"
 	}
 	return "This scene may be over soon. If there's something you still want to say, ask or do here, now is the time.\n\n"
@@ -158,5 +161,5 @@ func (t *Table) winding(id string) string {
 
 // reminders are what somebody is told as their turn starts, whatever has happened.
 func (t *Table) reminders(id string) string {
-	return t.surroundings(id) + t.onTheWay(id) + t.isReady(id) + t.recollect(id) + t.bearings(id) + t.vows(id) + t.lessons(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id) + t.secretive(id) + t.habits(id) + t.plainFare(id) + t.pondering(id)
+	return t.surroundings(id) + t.onTheWay(id) + t.isReady(id) + t.recollect(id) + t.bearings(id) + t.vows(id) + t.lessons(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id) + t.secretive(id) + t.habits(id) + t.pondering(id)
 }

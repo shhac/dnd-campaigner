@@ -40,6 +40,9 @@ func (t *Table) asThingsStand(id string) string {
 	if aim := s.Aims[id].What; aim != "" {
 		parts = append(parts, inFront(aim))
 	}
+	if tells := s.Cast[id].Tells; tells != "" {
+		parts = append(parts, "What you came here to tell them, once and no more: "+strings.TrimSpace(freelyTold(tells)))
+	}
 	if secrets, _ := t.keeping(id); secrets != "" {
 		parts = append(parts, strings.TrimSpace(secrets))
 	}

@@ -311,14 +311,26 @@ func (t *Table) strangersTo(owner, secret, knew string, heard []string, told gam
 
 // secretive is what somebody is keeping, as their turn starts.
 func (t *Table) secretive(id string) string {
-	if tells := t.state().Cast[id].Tells; tells != "" {
-		return "What you've come here to tell them: " + freelyTold(tells)
+	if tells := t.cameToTell(id); tells != "" {
+		return tells
 	}
 	full, names := t.keeping(id)
 	if full != "" && t.heard.again(id, "secrets", full) {
 		return "What you're keeping to yourself is as you were last told: " + strings.Join(names, "; ") + ". If anything you say or do would give one away, name it in reveals.\n\n"
 	}
 	return full
+}
+
+// cameToTell is what somebody has come to say, if their conversation hasn't had it
+// yet. Whether they've said it since is for them to know: told it again every turn,
+// they'd say it again. One that's about to begin has it from asThingsStand.
+func (t *Table) cameToTell(id string) string {
+	tells := t.state().Cast[id].Tells
+	_, talking := t.chairs[id]
+	if tells == "" || t.heard.again(id, "tells", tells) || !talking {
+		return ""
+	}
+	return "What you've come here to tell them: " + freelyTold(tells)
 }
 
 // freelyTold is something that somebody outside the party can tell without thinking

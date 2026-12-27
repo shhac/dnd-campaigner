@@ -138,7 +138,8 @@ func TestASceneDoesNotEndOnATurnThatIsStillToCome(t *testing.T) {
 	}
 	says(t, waits(t, owed, ends), coming, "last scene")
 	says(t, waits(t, func(t *Table) { owed(t); seating("ossara")(t) }, ends), "A person plays them", "A person plays them")
-	says(t, waits(t, func(t *Table) { owed(t); t.rounds = maxRounds + maxExtra }, ends), "last scene")
+	says(t, waits(t, func(t *Table) { owed(t); t.rounds = maxRounds + maxExtra }, ends), coming, "last scene")
+	says(t, waits(t, func(t *Table) { owed(t); t.rounds, t.Settings.Beats = maxRounds+maxExtra, 2 }, ends), "Closed.")
 
 	table := opened(t)
 	table.rounds = maxRounds
@@ -311,6 +312,27 @@ func TestTheGMIsToldThatHealingWhichDidNothingCostNothing(t *testing.T) {
 	for who, told := range p.told {
 		if who != game.GM && strings.Contains(strings.Join(told, ""), "cost nothing") {
 			t.Errorf("%s was told what it cost", who)
+		}
+	}
+}
+
+// Nobody has come from where the story opens, so there's nothing to explain.
+func TestTheFirstSceneCanBeSetWithoutSayingHowTheyCame(t *testing.T) {
+	table := opened(t)
+	to := func(place string) error {
+		return table.willing(&turn{who: game.GM}, []string{"drakkenne"}, moveArgs{Place: place})
+	}
+	if err := to("the mill"); err != nil {
+		t.Errorf("the GM was stopped: %v", err)
+	}
+	for why, after := range map[string]game.Event{
+		"she has been put somewhere":  placedAt("drakkenne", "the mill"),
+		"somebody has done something": {Kind: game.Speech, Actor: "ossara", Text: "Well now.", SeenBy: withGM(four)},
+		"a scene has gone by":         {Kind: game.Beat, Actor: game.GM, SeenBy: []string{game.GM}},
+	} {
+		table = opened(t, after)
+		if to("the well") == nil {
+			t.Errorf("%s: she was put elsewhere, and nobody said how she got there", why)
 		}
 	}
 }

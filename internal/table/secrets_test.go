@@ -202,8 +202,8 @@ func TestWhatSomebodyCameToTellNeedsNoRoll(t *testing.T) {
 		if !strings.Contains(answer, c.want) {
 			t.Errorf("%+v: heard %q", c, answer)
 		}
-		if told := strings.Contains(heardFirst, "come here to tell them: who did it."); told != (c.tells != "") {
-			t.Errorf("%+v: was told that they'd come to say it: %v", c, told)
+		if told := strings.Contains(fake.given["Currodze"].String(), "came here to tell them, once and no more: who did it."); told != (c.tells != "") || strings.Contains(heardFirst, "come here to tell them") {
+			t.Errorf("%+v: was told that they'd come to say it: %v, and then %q", c, told, heardFirst)
 		}
 		if told := strings.Contains(heardFirst, "your moment to tell them: who did it."); told != (c.cued != "") {
 			t.Errorf("%+v: was told that it's their moment: %v", c, told)
@@ -286,5 +286,28 @@ func TestSecretsAreToldInFullOnlyWhenSomethingHasChanged(t *testing.T) {
 	table.leave()
 	if told := table.secretive("ossara"); !strings.Contains(told, "never forgive her") {
 		t.Errorf("a new conversation was told %q", told)
+	}
+}
+
+// Told every turn what they've come to say, somebody says it every turn.
+func TestWhatSomebodyCameToTellIsToldOnce(t *testing.T) {
+	const id = "cast/currodze"
+	comes := func(tells string) game.Event {
+		return game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{id}, Name: "Currodze", Voice: "a shadow", Tells: tells, Place: game.OpeningPlace, SeenBy: []string{game.GM, id}}
+	}
+	table := opened(t, comes("The mill is on fire."))
+	if told := table.secretive(id); told != "" || !strings.Contains(table.asThingsStand(id), "The mill is on fire.") {
+		t.Errorf("before their conversation begins, which has it, they're told %q", told)
+	}
+	table.chairs[id] = &chair{id: id, seat: person{table, id}}
+	if told := table.secretive(id); told != "" {
+		t.Errorf("told again: %q", told)
+	}
+	happen(t, table, comes("The fire is out."))
+	if told := table.secretive(id); !strings.Contains(told, "The fire is out.") {
+		t.Errorf("told nothing of what's new: %q", told)
+	}
+	if told := table.secretive(id); told != "" {
+		t.Errorf("told that again: %q", told)
 	}
 }

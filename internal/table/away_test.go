@@ -218,3 +218,38 @@ func TestAPageIsGivenOnceInATurn(t *testing.T) {
 		table = opened(t)
 	}
 }
+
+// With the party in several places, whoever is last in the queue mustn't be last for
+// ever.
+func TestWhoeverIsPutOffTooOftenGoesNext(t *testing.T) {
+	var order []string
+	fake := newFake(t, func(who string, turn int, told string, use call) error {
+		if closing(told) {
+			return nil
+		}
+		if order = append(order, who); who != game.GM {
+			use("act", m{"text": "Nods."})
+			return nil
+		}
+		if turn == 1 {
+			for _, one := range []string{"Ossara", "Lasinne", "Verdakho"} {
+				use("move", m{"who": []string{one}, "place": "by " + one, "agreed": []string{}, "why": one + " has gone there."})
+			}
+		}
+		use("hand_over", handTo("Drakkenne", "Ossara", "Verdakho", "Lasinne"))
+		return nil
+	})
+	play(t, ember(t, openLog(t), 1, fake))
+	gm := 0
+	for _, who := range order {
+		if who == "Lasinne" {
+			break
+		}
+		if who == game.GM {
+			gm++
+		}
+	}
+	if gm > 2*maxPutOff {
+		t.Errorf("Lasinne went after %d of the GM's turns: %v", gm, order)
+	}
+}

@@ -2,9 +2,11 @@ package table
 
 import (
 	"fmt"
+	"regexp"
 	"slices"
 	"strings"
 
+	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 )
@@ -14,6 +16,9 @@ import (
 // takes a roll, whoever they are, and nobody learns from trying what anyone has.
 
 const snatching = "sleight of hand"
+
+// forEach is words for there being as much for everybody.
+var forEach = regexp.MustCompile(`(?i)\b(each|apiece|every one)\b`)
 
 type takeArgs struct {
 	What string `json:"what"`
@@ -46,6 +51,9 @@ func (t *Table) takes(now *turn, id string, a takeArgs) (string, error) {
 		return "", seat.Refuse("Use say for the words, and take for what goes with them.")
 	}
 	name := game.Bare(a.What)
+	if sum, money := t.Campaign.Money.Read(a.What); money {
+		name = t.Campaign.Money.Say(sum)
+	}
 	if name == "" || tooLong(name, maxThing) {
 		return "", seat.Refuse("Say what it is in a few words.")
 	}
@@ -62,7 +70,7 @@ func (t *Table) takes(now *turn, id string, a takeArgs) (string, error) {
 	}
 	from, there := t.reach(id, a.From, t.state().Beside(id))
 	if _, played := t.meaning(id, a.From); played && (from == id || !there) {
-		return "", seat.Refuse("There's nobody called %s with you.", a.From)
+		return "", seat.Refuse("There's nobody called %s with you. If it's something they've left there, leave out from.", a.From)
 	}
 	if held, ok := t.state().HeldOutTo(id, from, name); ok {
 		x, err := t.handed(from, id, held.Name, "ask them")
@@ -78,7 +86,7 @@ func (t *Table) takes(now *turn, id string, a takeArgs) (string, error) {
 	if strings.TrimSpace(a.Offered) != "" {
 		return t.accepts(now, id, from, name, a)
 	}
-	return t.snatches(now, id, game.Exchange{From: from, To: id, Thing: game.Thing{Name: name}}, a)
+	return t.snatches(now, id, game.Exchange{From: from, To: id, Thing: game.Thing{Name: game.Bare(a.What)}}, a)
 }
 
 // accepts has somebody take what they were offered in so many words. Whether that was
@@ -117,13 +125,47 @@ func (t *Table) offeredIn(id, from, name, words string) bool {
 
 // picksUp lets somebody have what they say is there. The GM can say otherwise.
 func (t *Table) picksUp(now *turn, id, name string, a takeArgs) (string, error) {
-	if _, money := t.Campaign.Money.Read(a.What); money {
-		return "", seat.Refuse("Say with act that you pick up the money, and the Game Master will say how much there is.")
+	if sum, money := t.Campaign.Money.Read(name); money {
+		if !t.lyingThere(id, sum) {
+			return "", seat.Refuse("Nobody has said that there's %s there, or you've had it already. Take as much as you were told of. If nobody has said how much there is, pick it up with act, and the Game Master will.", name)
+		}
+		x, err := t.paid(game.Exchange{To: id, Unlisted: true}, sum)
+		if err != nil {
+			return "", err
+		}
+		return t.gets(now, id, a, x)
 	}
 	if _, has := t.state().Holds(id, name); has {
 		return "", seat.Refuse("You have that already.")
 	}
 	return t.gets(now, id, a, game.Exchange{To: id, Thing: game.Thing{Name: name}, Unlisted: true})
+}
+
+// lyingThere is whether somebody has been told of this much money, or of more, by
+// anybody but themselves, since they last saw any picked up. If there was so much for
+// each of them, only what they've had themselves counts. Whether it's there for them is
+// for the GM to judge, who can put it right.
+func (t *Table) lyingThere(id string, sum campaign.Sum) bool {
+	enough, gone := t.Campaign.Money.Telling(sum), false
+	for _, e := range slices.Backward(game.Witnessed(t.Log.Events(), id)) {
+		if x := e.Exchange; e.Kind == game.Hand && x.Coin == sum.Coin && x.From == "" && x.To != "" {
+			if gone = true; x.To == id {
+				return false
+			}
+			continue
+		}
+		if e.Actor == id && e.Kind != game.Hand {
+			continue
+		}
+		told := e.Text
+		if e.Kind == game.Hand && e.Exchange.To == "" {
+			told = e.Exchange.Name
+		}
+		if enough(told) {
+			return !gone || forEach.MatchString(told)
+		}
+	}
+	return false
 }
 
 // gets records what somebody does to get something, and that they have it.

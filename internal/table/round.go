@@ -193,6 +193,7 @@ func (t *Table) goes(ctx context.Context, id, extra string) ([]game.Event, error
 	t.served(id)
 	t.view.turns++
 	t.quiet[id] = 0
+	delete(t.late, id)
 	for _, other := range t.state().Present() {
 		t.silent[other]++
 	}

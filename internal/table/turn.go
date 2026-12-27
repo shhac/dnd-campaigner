@@ -30,26 +30,27 @@ type turn struct {
 	acted     bool
 	said, did int
 	tried     bool
-	breath    bool     // whatever they're sending was sent before they heard that a try had ended their turn
-	legs      int      // how many places they've walked to
-	met       bool     // and there was somebody at the last of them
-	lost      bool     // or it hasn't been described yet
-	freely    bool     // they can tell a secret without being stopped, because the owner or the GM has seen to that
-	invited   bool     // the GM has said what this is their moment to tell
-	sneaked   bool     // they rolled to do things unseen, and nobody notices this turn
-	noticed   bool     // or somebody does
-	besides   string   // what else to answer them with, once what they're doing is done
-	torn      bool     // they've rolled on a conflict of their own
-	handed    []string // characters the GM handed over to
-	vetted    int      // how often what they were about to tell was stopped
-	stopped   []string // and what it was, which goes through a second time
-	unsaid    bool     // their last words to the party were refused, so nobody has heard them
-	thought   bool     // they've thought back over something
-	read      []string // which of the campaign's files the GM has opened
-	waits     int      // how many attacks in a row have waited for an answer
-	struck    []string // whom the table has taken harm from for an attack
-	warned    []string // what they've been stopped for once, and may now insist on
-	failure   error    // a fault of the table's own, such as a full disk
+	breath    bool       // whatever they're sending was sent before they heard that a try had ended their turn
+	legs      int        // how many places they've walked to
+	met       bool       // and there was somebody at the last of them
+	lost      bool       // or it hasn't been described yet
+	freely    bool       // they can tell a secret without being stopped, because the owner or the GM has seen to that
+	invited   bool       // the GM has said what this is their moment to tell
+	sneaked   bool       // they rolled to do things unseen, and nobody notices this turn
+	noticed   bool       // or somebody does
+	besides   string     // what else to answer them with, once what they're doing is done
+	torn      bool       // they've rolled on a conflict of their own
+	handed    []string   // characters the GM handed over to
+	vetted    int        // how often what they were about to tell was stopped
+	stopped   []string   // and what it was, which goes through a second time
+	unsaid    bool       // their last words to the party were refused, so nobody has heard them
+	thought   bool       // they've thought back over something
+	read      []string   // which of the campaign's files the GM has opened
+	waits     int        // how many attacks in a row have waited for an answer
+	struck    []string   // whom the table has taken harm from for an attack
+	stopsOn   game.Event // the question that the GM is stopping the session on, once it has said that it is
+	warned    []string   // what they've been stopped for once, and may now insist on
+	failure   error      // a fault of the table's own, such as a full disk
 
 	over   bool            // the model has finished, so a late call is refused
 	cues   int             // turns the GM has given others inside this one
@@ -95,7 +96,7 @@ func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*tur
 		return now, t.await(ctx, now, ask, reminder)
 	}
 	if now.who != game.GM && !now.closing() {
-		if _, err := t.digest(now.who); err != nil {
+		if _, err := t.digest(now.who, t.name(now.who)); err != nil {
 			return now, err
 		}
 	}

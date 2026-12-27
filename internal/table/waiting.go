@@ -50,17 +50,7 @@ func splitting(going []string) leaving {
 // that, however often the GM asks, even if whoever spoke has gone: they can always
 // pass.
 func (t *Table) unheard(now *turn, on leaving) error {
-	s := t.state()
-	waiting := slices.DeleteFunc(t.able(s.Present()), func(id string) bool {
-		by, spoken := t.spokenTo[id]
-		if !spoken || !on.matters(id, by) {
-			return true
-		}
-		if t.played.seated[id] {
-			return false
-		}
-		return !t.questioned(id, by) || !slices.Contains(s.Beside(id), by)
-	})
+	waiting := t.unanswering(on)
 	if i := slices.IndexFunc(waiting, func(id string) bool { return t.played.seated[id] }); on.skips && i >= 0 {
 		return seat.Refuse("%s has just been spoken to by %s, and a person plays them, so what they do about it is theirs to say. Hand over to them first.", t.name(waiting[i]), t.name(t.spokenTo[waiting[i]]))
 	}
@@ -74,6 +64,22 @@ func (t *Table) unheard(now *turn, on leaving) error {
 		return nil
 	}
 	return seat.Refuse("%s has just been asked something by %s, and hasn't had the chance to answer. Hand over to them first. If there's nothing to answer, do it again just as you did.", t.name(waiting[0]), t.name(t.spokenTo[waiting[0]]))
+}
+
+// unanswering is whoever of the party has been spoken to, and still has to have the turn
+// in which they could answer.
+func (t *Table) unanswering(on leaving) []string {
+	s := t.state()
+	return slices.DeleteFunc(t.able(s.Present()), func(id string) bool {
+		by, spoken := t.spokenTo[id]
+		if !spoken || !on.matters(id, by) {
+			return true
+		}
+		if t.played.seated[id] {
+			return false
+		}
+		return !t.questioned(id, by) || !slices.Contains(s.Beside(id), by)
+	})
 }
 
 // unasked stops the GM from going on while a person has asked for a turn. If a
@@ -213,7 +219,7 @@ func (t *Table) passedOver(now *turn) error {
 	if i := slices.IndexFunc(waiting, func(id string) bool { return t.played.seated[id] }); i >= 0 {
 		return seat.Refuse("You gave %s a turn in this scene, and it hasn't come yet. A person plays them, so hand over to them first.", t.name(waiting[i]))
 	}
-	if t.rounds >= maxRounds+maxExtra || !now.once("somebody still to have their turn") {
+	if (t.rounds >= maxRounds+maxExtra && !t.lastScene()) || !now.once("somebody still to have their turn") {
 		return nil
 	}
 	return seat.Refuse("You gave %s a turn in this scene, and it hasn't come yet. Hand over to them first. If there's nothing left here for them to do, do it again just as you did.", strings.Join(t.names(waiting), " and "))
@@ -235,6 +241,9 @@ func (t *Table) willing(now *turn, ids []string, a moveArgs) error {
 		return nil
 	}
 	ids = t.unwilling(s, ids, a)
+	if setting && t.unbegun() { // whoever hasn't been put anywhere yet has come from nowhere
+		ids = slices.DeleteFunc(ids, func(id string) bool { return s.Places[id] == game.OpeningPlace })
+	}
 	switch explained := strings.TrimSpace(a.Why) != ""; {
 	case len(ids) == 0 || ((a.Taken || setting) && explained):
 		return nil
@@ -253,6 +262,19 @@ func (t *Table) willing(now *turn, ids []string, a moveArgs) error {
 		return nil
 	}
 	return seat.Refuse("Where they go is up to %s. If they haven't agreed to go, give them a reason to, and hand over: they can go by themselves. If they're taken or carried, use taken, and say how in why. If they have agreed, put what they said in agreed, or do it again just as you did.", strings.Join(t.names(ids), " and "))
+}
+
+// unbegun is whether none of the party has done anything since the story opened.
+func (t *Table) unbegun() bool {
+	for _, e := range slices.Backward(t.Log.Events()) {
+		switch {
+		case e.Kind == game.Arrival:
+			return true
+		case e.Kind == game.Beat || (e.Actor != game.GM && (e.Played() || e.Walked())):
+			return false
+		}
+	}
+	return false
 }
 
 // unwilling is who, of these, nothing on record says would go.

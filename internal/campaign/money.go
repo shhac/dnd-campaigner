@@ -25,22 +25,31 @@ type Sum struct {
 }
 
 var (
-	coins       = regexp.MustCompile(`^(\d{1,6}|an?|one|two|three|four|five|six|seven|eight|nine|ten) (.+)$`)
+	coins       = regexp.MustCompile(`^` + many + ` (.+)$`)
 	inBrackets  = regexp.MustCompile(`\s*\([^)]*\)`)
 	betweenSums = regexp.MustCompile(`\s*(?:,|\band\b)\s*`)
-	counting    = []string{"", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"}
+	theirs      = regexp.MustCompile(`^(?:the|those|these|all|my|your|his|her|their|our) `)
+	counting    = strings.Fields("none one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen")
+	tens        = strings.Fields("none ten twenty thirty forty fifty sixty seventy eighty ninety")
 )
 
+// many is a number in figures or words, up to ninety-nine if it's in words.
+const many = `(\d{1,6}|an?|(?:(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?)|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)`
+
 // Read is how much money some words mean, such as "2 crowns and a bit", and
-// whether they are about money at all.
+// whether they are about money at all. What comes after several coins only says which
+// ones, as in "the forty bits on the table".
 func (m Money) Read(text string) (Sum, bool) {
 	var total Sum
-	for _, part := range betweenSums.Split(strings.ToLower(strings.TrimSpace(text)), -1) {
+	for _, part := range betweenSums.Split(theirs.ReplaceAllString(strings.ToLower(strings.TrimSpace(text)), ""), -1) {
 		found := coins.FindStringSubmatch(part)
 		if found == nil {
 			return Sum{}, false
 		}
 		smallest, worth, ok := m.coin(found[2])
+		if !ok && number(found[1]) > 1 {
+			smallest, worth, ok = m.which(found[2])
+		}
 		if !ok || (total.Coin != "" && total.Coin != smallest) {
 			return Sum{}, false
 		}
@@ -54,7 +63,53 @@ func number(word string) int {
 	if n, err := strconv.Atoi(word); err == nil {
 		return n
 	}
+	ten, one, _ := strings.Cut(strings.ReplaceAll(word, "-", " "), " ")
+	if n := slices.Index(tens, ten); n > 1 {
+		return 10*n + max(0, slices.Index(counting, one))
+	}
 	return max(1, slices.Index(counting, word)) // or "a"
+}
+
+// which finds the coins that some words start with, if there are more after them. "Bits
+// of string" aren't coins.
+func (m Money) which(text string) (smallest string, worth int, ok bool) {
+	for _, sort := range m {
+		for coin, worth := range sort {
+			if rest, found := strings.CutPrefix(text, plural(coin)+" "); found && !strings.HasPrefix(rest, "of ") {
+				return ordered(sort)[len(sort)-1], worth, true
+			}
+		}
+	}
+	return "", 0, false
+}
+
+// Telling is what tells whether some words speak of at least this much money.
+func (m Money) Telling(s Sum) func(text string) bool {
+	var names []string
+	for _, sort := range m {
+		for coin := range sort {
+			names = append(names, regexp.QuoteMeta(plural(coin)), regexp.QuoteMeta(coin))
+		}
+	}
+	slices.SortFunc(names, func(a, b string) int { return len(b) - len(a) })
+	amounts := regexp.MustCompile(`\b` + many + ` (` + strings.Join(names, "|") + `)\b`)
+	return func(text string) bool {
+		text = strings.ToLower(text)
+		told, end := 0, 0
+		for _, at := range amounts.FindAllStringSubmatchIndex(text, -1) {
+			if told > 0 && !slices.Contains([]string{",", "and", ", and"}, strings.TrimSpace(text[end:at[0]])) {
+				told = 0 // it's another amount, and not more of the last one
+			}
+			end = at[1]
+			if smallest, worth, ok := m.coin(text[at[4]:at[5]]); ok && smallest == s.Coin {
+				told += worth * number(text[at[2]:at[3]])
+			}
+			if told >= s.Many {
+				return true
+			}
+		}
+		return false
+	}
 }
 
 // coin finds a coin by its name, and the smallest one that goes with it.

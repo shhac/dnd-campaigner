@@ -163,7 +163,7 @@ type Event struct {
 	Air       string       `json:"air,omitempty"`       // and what's in the air there besides the weather
 	Sky       string       `json:"sky,omitempty"`       // for the weather
 	Name      string       `json:"name,omitempty"`      // for an entrance: who they really are. For speech: the name it tells people to know the speaker by
-	Of        int          `json:"settle,omitempty"`    // the event that this one is about. For a ruling: the attempt it answers. For a promise: where it was said. For what came of one: the promise. For something counted, or a picture: where it happened. For a reaction and what it used up, or an attack's roll: the attack
+	Of        int          `json:"settle,omitempty"`    // the event that this one is about. For a ruling: the attempt it answers. For a promise: where it was said. For what came of one: the promise. For something counted, or a picture: where it happened. For a reaction and what it used up, or an attack's roll: the attack. For a scene that stopped a session on a question to Who: the question
 	Changes   []Change     `json:"changes,omitempty"`   // what some choices changed
 	Growth    *Growth      `json:"growth,omitempty"`    // for a level offered or reached: what comes with it
 	Choices   []Way        `json:"choices,omitempty"`   // for a level offered: what they can choose between

@@ -39,22 +39,35 @@ func atTable(t *testing.T, does ...m) (answers []string, table *Table) {
 
 func having(text, what string) m { return m{"text": text, "having": what} }
 
-func TestNobodyGoesOnEating(t *testing.T) {
+// Nobody is stopped from eating, or told to leave it alone. They're told how it is.
+func TestEatingSaysHowItLeavesThem(t *testing.T) {
 	answers, table := atTable(t,
 		m{"text": "Drakkenne eats a heel of bread."},
-		having("Drakkenne eats a heel of bread.", game.Meal),
-		having("Drakkenne eats another.", game.Bite),
-		having("Drakkenne has water.", game.Drink),
-		having("Drakkenne has more water.", game.Drink),
-		having("Drakkenne takes the crust after all.", game.Bite),
-		having("Drakkenne wipes the plate with it.", game.Bite))
-	for i, want := range []string{"say what in having", "Done.", "you're full", "Done.", "don't want another", "Done.", "plenty for one turn"} {
-		if !strings.Contains(answers[i], want) {
+		having("Drakkenne eats the rest of the loaf.", game.Meal),
+		having("Drakkenne has water.", game.Drink))
+	for i, want := range []string{"You are full.", "You are overfull.", "You are not thirsty any more."} {
+		if !strings.HasPrefix(answers[i], "Done.") || !strings.Contains(answers[i], want) {
 			t.Errorf("%d: %q doesn't say %q", i, answers[i], want)
 		}
 	}
 	if n := count(table.Log, game.Action); n != 3 {
 		t.Errorf("%d things were done", n)
+	}
+	if told, err := table.fed("drakkenne", "You", game.Bite); err != nil || !strings.Contains(told, "overfull already") {
+		t.Errorf("having still more, she was told %q, %v", told, err)
+	}
+}
+
+func TestFoodCanBeTalkedOfAsMuchAsTheyLike(t *testing.T) {
+	table := opened(t, slices.Repeat([]game.Event{{Kind: game.Speech, Actor: "ossara", Text: "More soup?", SeenBy: withGM(four)}}, 12)...)
+	now := &turn{who: "drakkenne"}
+	if answer, err := table.say(now, "drakkenne", sayArgs{Text: "I counted the cups."}); err != nil {
+		t.Errorf("%q, %v", answer, err)
+	}
+	for _, told := range []string{table.reminders("drakkenne"), strings.Join(table.standing(table.state()), " ")} {
+		if strings.Contains(strings.ToLower(told), "food") {
+			t.Errorf("somebody was told %q", told)
+		}
 	}
 }
 
@@ -74,7 +87,7 @@ func TestTooMuchIsFelt(t *testing.T) {
 	if _, err := table.write(table.taking(game.Event{Kind: game.Time, SeenBy: withGM(nil)}, 3*game.Hour)); err != nil {
 		t.Fatal(err)
 	}
-	if told, err := table.digest("ossara"); err != nil || !strings.Contains(told, "isn't overfull") {
+	if told, err := table.digest("ossara", "Ossara"); err != nil || !strings.Contains(told, "isn't overfull") {
 		t.Errorf("%q, %v", told, err)
 	}
 }
@@ -102,7 +115,7 @@ func TestDrinkShowsToEverybodyAndHungerDoesnt(t *testing.T) {
 	if _, err := table.write(later); err != nil {
 		t.Fatal(err)
 	}
-	if told, err = table.digest("drakkenne"); err != nil || !strings.Contains(told, "isn't drunk") || !strings.Contains(told, "is hungry") {
+	if told, err = table.digest("drakkenne", "Drakkenne"); err != nil || !strings.Contains(told, "isn't drunk") || !strings.Contains(told, "is hungry") {
 		t.Fatalf("%q, %v", told, err)
 	}
 	for _, e := range table.Log.Events() {
@@ -117,12 +130,16 @@ func TestDrinkShowsToEverybodyAndHungerDoesnt(t *testing.T) {
 
 func TestWhatAPersonHasIsMadeOutFromTheirWords(t *testing.T) {
 	for text, want := range map[string]string{
-		"Kunle drinks the soup standing up, all of it.":             game.Meal,
-		"Jory gets both hands round the mug of tea and drinks half": game.Drink,
-		"Ossara gulps down her ale.":                                game.Strong,
-		"Kunle eats his heel of bread as ordered.":                  game.Bite,
-		"Wenna ladles soup for everybody who hasn't any.":           "",
-		"Lasinne looks at the loaf.":                                "",
+		"Lasinne has a bowl of stew and drinks the lot.": game.Meal,
+		"Verdakho drinks his tea before it cools.":       game.Drink,
+		"Ossara gulps down her ale.":                     game.Strong,
+		"Drakkenne eats an apple.":                       game.Bite,
+		"Ossara fills four bowls with stew.":             "",
+		"Lasinne swallows hard and looks away.":          "",
+		"Ossara chews her lip.":                          "",
+		"Drakkenne drains the basin into the gutter.":    "",
+		"Drakkenne drains her cup.":                      game.Drink,
+		"Lasinne looks at the loaf.":                     "",
 	} {
 		if got := madeOut(text); got != want {
 			t.Errorf("%q is %q, not %q", text, got, want)
@@ -134,55 +151,8 @@ func TestWhatAPersonHasIsMadeOutFromTheirWords(t *testing.T) {
 	}
 	table.played.seated["ossara"] = true
 	for range 3 {
-		if had, err := table.having(&turn{who: "ossara"}, "ossara", actArgs{Text: "Ossara eats another pie."}); had != game.Bite || err != nil {
-			t.Errorf("a person was stopped: %q, %v", had, err)
+		if had := table.having("ossara", actArgs{Text: "Ossara eats another pie."}); had != game.Bite {
+			t.Errorf("a person was found to have had %q", had)
 		}
-	}
-}
-
-func TestFoodIsntTheOnlySubject(t *testing.T) {
-	talk := func(texts ...string) *Table {
-		table := ember(t, openLog(t), 1, nil)
-		if err := table.arrival(); err != nil {
-			t.Fatal(err)
-		}
-		for _, text := range texts {
-			if _, err := table.write(game.Event{Kind: game.Speech, Actor: "ossara", Text: text, SeenBy: withGM([]string{"ossara", "drakkenne"})}); err != nil {
-				t.Fatal(err)
-			}
-		}
-		return table
-	}
-	feast := slices.Repeat([]string{"More soup?"}, feastMost+1)
-	table, now := talk(feast...), &turn{who: "drakkenne"}
-	if table.changeOfSubject(now, "drakkenne", "Mind that gate.") != nil {
-		t.Error("she was stopped for something else")
-	}
-	if table.changeOfSubject(now, "drakkenne", "Pass the bread.") == nil {
-		t.Error("she went on about food")
-	}
-	if table.changeOfSubject(now, "drakkenne", "Pass the bread.") != nil {
-		t.Error("she was stopped twice")
-	}
-	if table.plainFare("drakkenne") == "" || table.plainFare("lasinne") != "" || len(table.feastLines()) == 0 {
-		t.Error("whoever has heard it all should be told so, and only they")
-	}
-	if few := talk(feast[1:]...); few.changeOfSubject(&turn{}, "drakkenne", "Pass the bread.") != nil {
-		t.Error("she was stopped too soon")
-	}
-}
-
-func TestSomebodyHungryIsLeftToTalkOfFood(t *testing.T) {
-	feast := []string{"Bread?", "More bread.", "Soup.", "Pass the bread.", "And cheese.", "Bread again.", "Stew.", "Bread.", "Soup and bread.", "Ale and bread."}
-	table := opened(t)
-	for _, text := range feast {
-		happen(t, table, game.Event{Kind: game.Speech, Actor: "lasinne", Text: text, SeenBy: withGM(four)})
-	}
-	if table.plainFare("drakkenne") == "" {
-		t.Fatal("nobody minds")
-	}
-	happen(t, table, game.Event{Kind: game.Afflict, Actor: "drakkenne", Condition: &game.Condition{Name: game.Hungry}, SeenBy: withGM([]string{"drakkenne"})})
-	if table.plainFare("drakkenne") != "" || table.changeOfSubject(&turn{}, "drakkenne", "Pass the bread.") != nil {
-		t.Error("somebody hungry was told to leave it alone")
 	}
 }
