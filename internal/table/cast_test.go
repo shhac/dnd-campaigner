@@ -159,13 +159,13 @@ func TestWordsBelongToWhoeverSpeaks(t *testing.T) {
 		}
 	}
 	for text, want := range map[string]string{
-		"*Barely above the pot's ticking* I know.": "I know.",
-		"I *said* no.":                    "I *said* no.",
-		"That is *not my* problem.":       "That is *not my* problem.",
-		"*sighs* Fine. *He nods.* Go on.": "Fine. Go on.",
-		"Fine. *Shrugs once more.*":       "Fine.",
-		"*Never* do that. *Now*, please.": "*Never* do that. *Now*, please.",
-		"*looks away from her*":           "",
+		"*Under the noise of the rain* I know.": "I know.",
+		"I *said* no.":                          "I *said* no.",
+		"That is *not my* problem.":             "That is *not my* problem.",
+		"*sighs* Fine. *He nods.* Go on.":       "Fine. Go on.",
+		"Fine. *Shrugs once more.*":             "Fine.",
+		"*Never* do that. *Now*, please.":       "*Never* do that. *Now*, please.",
+		"*looks away from her*":                 "",
 	} {
 		if words, told := spokenOnly(text); words != want || (told == "") != (words == text) {
 			t.Errorf("%q was said as %q, and they were told %q", text, words, told)

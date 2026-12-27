@@ -243,7 +243,7 @@ func TestThoseLeftBehindKnowWhoHasGone(t *testing.T) {
 		if err := table.arrival(); err != nil {
 			t.Fatal(err)
 		}
-		if _, err := table.write(game.Event{Kind: game.Narration, Actor: game.GM, Text: "Two pairs of feet go up the stairs.", SeenBy: withGM([]string{"lasinne", "verdakho", "ossara"})}); err != nil {
+		if _, err := table.write(game.Event{Kind: game.Narration, Actor: game.GM, Text: "Somebody is moving about overhead.", SeenBy: withGM([]string{"lasinne", "verdakho", "ossara"})}); err != nil {
 			t.Fatal(err)
 		}
 		if _, err := table.move(&turn{who: game.GM}, moveArgs{Who: []string{"Drakkenne"}, Place: "the loft", Why: "The rope takes her up.", Taken: true, Unseen: unseen}); err != nil {

@@ -32,7 +32,7 @@ func TestALateReplySaysWhatItAnswers(t *testing.T) {
 	}{
 		"straight after":           {[]game.Event{say("ossara", "Is it true, Lasinne?"), say("lasinne", "Yes, Ossara.")}, ""},
 		"after somebody else":      {[]game.Event{say("ossara", "I wonder, and I've wondered for some days now, all the way along the canal and up that hill. Is it true, Lasinne? Sorry."), say("drakkenne", "Cold."), say("lasinne", "Yes, Ossara.")}, "Is it true, Lasinne?"},
-		"the part that names them": {[]game.Event{say("ossara", "I'd have the back off that gauge, Lasinne. Nobody ever does, and nobody ever has, not in all the years I've been coming here. Sorry, I'm shouting."), say("drakkenne", "Cold."), say("lasinne", "Don't be, Ossara.")}, "I'd have the back off that gauge, Lasinne."},
+		"the part that names them": {[]game.Event{say("ossara", "I'd put a new rope on that well, Lasinne. It has frayed since the spring, and somebody will lose a bucket, or worse, before the week's out. Sorry, I'm shouting."), say("drakkenne", "Cold."), say("lasinne", "Don't be, Ossara.")}, "I'd put a new rope on that well, Lasinne."},
 		"once in a turn":           {[]game.Event{say("ossara", "Is it true, Lasinne?"), say("drakkenne", "Cold."), say("lasinne", "Yes, Ossara."), say("lasinne", "Ossara, it is.")}, ""},
 		"it was answered before":   {[]game.Event{say("ossara", "Is it true, Lasinne?"), say("lasinne", "Hm."), say("drakkenne", "Cold."), say("lasinne", "Yes, Ossara.")}, ""},
 		"they never heard it":      {[]game.Event{unheard, say("drakkenne", "Cold."), say("lasinne", "Good evening, Ossara.")}, ""},
