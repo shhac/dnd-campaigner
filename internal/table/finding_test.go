@@ -134,3 +134,14 @@ func TestOneOfWhatSomebodyBeganWithCanBeHandedOver(t *testing.T) {
 		t.Errorf("Ossara has %v", got)
 	}
 }
+
+func TestAnAnswerThatsOnItsWayIsAnAnswer(t *testing.T) {
+	table := opened(t, game.Event{Kind: game.Action, Actor: "ossara", Text: "Ossara goes through the drawers.", Hope: "Where the key is.", SeenBy: []string{game.GM, "ossara"}})
+	if len(table.sought()) != 1 {
+		t.Fatal("nobody is waiting")
+	}
+	table.held.waits = []game.Event{{Kind: game.Narration, Actor: game.GM, Text: "Empty.", SeenBy: []string{game.GM, "ossara"}}}
+	if got := table.sought(); len(got) != 0 {
+		t.Errorf("still waiting for %v", got)
+	}
+}

@@ -103,6 +103,13 @@ func (t *Table) release(due func(game.Event) bool) error {
 	return nil
 }
 
+// heldBack is whatever is held back still.
+func (t *Table) heldBack() []game.Event {
+	t.held.mu.Lock()
+	defer t.held.mu.Unlock()
+	return slices.Clone(t.held.waits)
+}
+
 // untold is whether some words are held back still.
 func (t *Table) untold(words string) bool {
 	t.held.mu.Lock()

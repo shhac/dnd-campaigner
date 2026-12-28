@@ -139,3 +139,57 @@ func TestPeopleArentPartOfAPlace(t *testing.T) {
 		t.Errorf("what somebody alone knows can have a name in it: %v", err)
 	}
 }
+
+// Whoever comes in is told what a place was described as, and then what's different. A
+// lamp that's lit, and then is out, is hard to follow.
+func TestAChangeTakesThePlaceOfWhatItWasDescribedAs(t *testing.T) {
+	table := shop(t)
+	gm := &turn{who: game.GM}
+	answer, err := table.alter(gm, alterArgs{Place: game.OpeningPlace, Now: "the lamp is out"})
+	if err != nil || !strings.Contains(answer, "“A lamp is lit.”") {
+		t.Fatalf("the GM was told %q, %v", answer, err)
+	}
+	answer, err = table.alter(gm, alterArgs{Place: game.OpeningPlace, Now: "the lamp is out", Stale: "lamp is lit"})
+	if err != nil || strings.Contains(answer, "still described") {
+		t.Fatalf("the GM was told %q, %v", answer, err)
+	}
+	sight := table.state().Sights[game.OpeningPlace]
+	if sight.Open != "A shop. The door stands open." || !slices.Equal(sight.Since, []string{"The lamp is out."}) {
+		t.Errorf("it's %+v", sight)
+	}
+	if _, err := table.alter(gm, alterArgs{Place: game.OpeningPlace, Now: "the bell is gone", Stale: "a bell hangs there"}); err != nil {
+		t.Error(err)
+	}
+	if got := table.state().Sights[game.OpeningPlace]; got.Open != sight.Open || len(got.Since) != 2 {
+		t.Errorf("words that aren't in it changed it: %+v", got)
+	}
+	if _, err := table.alter(gm, alterArgs{Place: "the yard", Now: "the mud has frozen", Stale: "Mud"}); err != nil {
+		t.Error(err)
+	}
+	if table.state().Sights["the yard"].Open == "" {
+		t.Error("nothing is left of the yard")
+	}
+}
+
+func TestAPlaceCanBeDescribedBeforeAnybodyWalksIn(t *testing.T) {
+	table := shop(t)
+	gm := &turn{who: game.GM}
+	if _, err := table.alter(gm, alterArgs{Place: game.OpeningPlace, Now: "the hatch is open", Opens: []string{"the loft"}}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := table.describe(gm, describeArgs{Place: "the loft", What: "Hay to the rafters.", Ways: []string{game.OpeningPlace}}); err != nil {
+		t.Fatal(err)
+	}
+	if e := table.Log.Events()[len(table.Log.Events())-1]; !slices.Equal(e.SeenBy, []string{game.GM}) {
+		t.Errorf("%v know what it's like without having been", e.SeenBy)
+	}
+	if got := table.surroundings("ossara"); strings.Contains(got, "Hay") {
+		t.Errorf("Ossara was told %q", got)
+	}
+	if got := sets(table, "ossara", goArgs{Place: "the loft", How: "Ossara climbs."}); !strings.Contains(got, "Hay") {
+		t.Errorf("going there, Ossara was told %q", got)
+	}
+	if _, err := table.describe(gm, describeArgs{Place: "the vault", What: "Gold.", Ways: []string{game.OpeningPlace}}); err == nil {
+		t.Error("a place nobody knows the way to was given away")
+	}
+}

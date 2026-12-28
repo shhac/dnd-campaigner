@@ -159,6 +159,7 @@ type Event struct {
 	Here      string       `json:"here,omitempty"`      // for an introduction: why they're here. For a move by the GM: why they go, if it said
 	Place     string       `json:"place,omitempty"`     // for a move, an arrival, an entrance or a prologue
 	Ways      []string     `json:"ways,omitempty"`      // for a place's description: where somebody there could walk to
+	Stale     string       `json:"stale,omitempty"`     // for something different about a place: a sentence of its description that this takes the place of
 	Shut      []string     `json:"shut,omitempty"`      // for something different about a place: where they can't walk to any more. Ways is where they now can
 	Earshot   []string     `json:"earshot,omitempty"`   // and where a shout from there is heard
 	Sort      string       `json:"sort,omitempty"`      // and what sort of place it is, naming nobody

@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"slices"
 	"strings"
 )
@@ -72,11 +73,13 @@ func (t Tool) Answer(ctx context.Context, arguments json.RawMessage) (text strin
 }
 
 // NewTool makes a tool whose arguments decode into T. An argument T doesn't have
-// is refused: ignoring a misplaced "to" would turn a whisper into a broadcast.
+// is refused: ignoring a misplaced "to" would turn a whisper into a broadcast. One
+// that's empty says nothing, so it's let pass.
 func NewTool[T any](name, description string, schema map[string]any, run func(context.Context, T) (string, error)) Tool {
 	return Tool{Name: name, Description: description, Schema: schema, Run: func(ctx context.Context, raw json.RawMessage) (string, error) {
 		var arguments T
 		if len(bytes.TrimSpace(raw)) > 0 {
+			raw = withoutBlanks(schema, raw)
 			d := json.NewDecoder(bytes.NewReader(raw))
 			d.DisallowUnknownFields()
 			if err := d.Decode(&arguments); err != nil {
@@ -88,6 +91,30 @@ func NewTool[T any](name, description string, schema map[string]any, run func(co
 		}
 		return run(ctx, arguments)
 	}}
+}
+
+var blanks = []string{"", "null", "[]", "{}", `""`, `"[]"`}
+
+// withoutBlanks leaves out whatever is empty and isn't one of the tool's fields.
+func withoutBlanks(schema map[string]any, raw json.RawMessage) json.RawMessage {
+	var given map[string]json.RawMessage
+	if json.Unmarshal(raw, &given) != nil {
+		return raw
+	}
+	properties, _ := schema["properties"].(map[string]any)
+	before := len(given)
+	maps.DeleteFunc(given, func(name string, value json.RawMessage) bool {
+		_, known := properties[name]
+		return !known && slices.Contains(blanks, string(bytes.TrimSpace(value)))
+	})
+	if len(given) == before {
+		return raw
+	}
+	kept, err := json.Marshal(given)
+	if err != nil {
+		return raw
+	}
+	return kept
 }
 
 // offered makes sure that every choice made is one of those there were. A model

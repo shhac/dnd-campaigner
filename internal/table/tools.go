@@ -10,6 +10,7 @@ import (
 const (
 	notYourTurn = seat.Refusal("It isn't your turn any more. Stop here.")
 	noTime      = seat.Refusal("There's no time for that. Use react, or pass and let it land.")
+	notWaiting  = seat.Refusal("They aren't trying anything that you have to settle, or waiting for you to allow it, so there's nothing to put right. If they've looked for something, narrate what they find.")
 	sessionOver = seat.Refusal("The session is over. Only your private record is still open.")
 )
 

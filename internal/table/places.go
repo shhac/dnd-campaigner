@@ -55,8 +55,8 @@ func (t *Table) describe(now *turn, a describeArgs) (string, error) {
 	}
 	s, place := t.state(), t.samePlace(a.Place)
 	company := s.Company(place)
-	if len(company) == 0 {
-		return "", seat.Refuse("Nobody is there. People are at: %s", strings.Join(occupied(s), "; "))
+	if len(company) == 0 && !t.nextDoor(s, place) {
+		return "", seat.Refuse("Nobody is there. People are at: %s. If they're about to walk there, use alter first, with opens, so that it's somewhere they could.", strings.Join(occupied(s), "; "))
 	}
 	e := game.Event{Kind: game.Described, Actor: game.GM, Place: place, Text: strings.TrimSpace(a.What)}
 	if len(a.Known) == 0 {
@@ -73,7 +73,7 @@ func (t *Table) describe(now *turn, a describeArgs) (string, error) {
 		}
 		e.Ways, e.Earshot = t.nearby(place, a.Ways), t.nearby(place, a.Near)
 		e.SeenBy = withGM(perceiving(s, company, "", game.Blinded))
-		return t.record(e, "Everyone there knows what it's like."+takesTheirPlace(s.Sights[place]))
+		return t.record(e, "Everyone there knows what it's like, and so will anyone who comes."+takesTheirPlace(s.Sights[place]))
 	}
 	ids, err := t.people(a.Known)
 	if err != nil {
@@ -81,6 +81,14 @@ func (t *Table) describe(now *turn, a describeArgs) (string, error) {
 	}
 	e.Who, e.SeenBy = ids, withGM(ids)
 	return t.record(e, "Only "+strings.Join(t.names(ids), ", ")+" will know.")
+}
+
+// nextDoor is whether anybody could walk into a place from where they are, or means to go
+// there, so that it can be described before they do.
+func (t *Table) nextDoor(s game.State, place string) bool {
+	return slices.ContainsFunc(slices.Collect(maps.Keys(s.Sights)), func(from string) bool {
+		return slices.Contains(s.Sights[from].Ways, place) && len(s.Company(from)) > 0
+	}) || slices.ContainsFunc(slices.Collect(maps.Values(s.Wishes)), func(w game.Event) bool { return w.Place != "" && t.samePlace(w.Place) == place })
 }
 
 // nearby is the names already in use for some places, without the one they're

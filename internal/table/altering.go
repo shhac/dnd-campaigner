@@ -1,6 +1,7 @@
 package table
 
 import (
+	"fmt"
 	"maps"
 	"slices"
 	"strings"
@@ -25,6 +26,7 @@ const (
 type alterArgs struct {
 	Place string   `json:"place"`
 	Now   string   `json:"now"`
+	Stale string   `json:"instead_of"`
 	Opens []string `json:"opens"`
 	Shuts []string `json:"shuts"`
 	Known []string `json:"known_to"`
@@ -35,6 +37,7 @@ func (t *Table) alterTool() seat.Tool {
 		seat.Object(
 			seat.Text("place", "The place, by the name it has in play."),
 			seat.Brief("now", maxChange, "How it is now, in a few words, as somebody would find it who had never been there, such as: the shutters are closed."),
+			seat.Maybe(seat.Text("instead_of", "If its description says otherwise: a few words from the sentence that isn't true any more, exactly as they are. That whole sentence goes, so say in now whatever of it still holds.")),
 			seat.Maybe(seat.List("opens", "Every place that people can walk to from here now, and couldn't before.")),
 			seat.Maybe(seat.List("shuts", "Every place that they can't walk to from here any more.")),
 			seat.Maybe(seat.List("known_to", "Leave out if anybody there could see it. Otherwise only those who know."))),
@@ -57,7 +60,8 @@ func (t *Table) alter(now *turn, a alterArgs) (string, error) {
 	}
 	e := game.Event{Kind: game.Altered, Actor: game.GM, Place: place, Text: asItIs(a.Now), Ways: t.nearby(place, a.Opens), Shut: t.nearby(place, a.Shuts), SeenBy: withGM(perceiving(s, s.Company(place), "", game.Blinded))}
 	if len(a.Known) == 0 {
-		return t.record(e, "Everyone there knows.")
+		e.Stale = s.Sights[place].Says(a.Stale)
+		return t.record(e, "Everyone there knows."+contradicts(s.Sights[place], e))
 	}
 	if len(e.Ways)+len(e.Shut) > 0 {
 		return "", seat.Refuse("Ways are the same for everybody. Leave opens and shuts out, and say in now what these people know.")
@@ -68,6 +72,16 @@ func (t *Table) alter(now *turn, a alterArgs) (string, error) {
 	}
 	e.Who, e.SeenBy = ids, withGM(ids)
 	return t.record(e, "Only "+strings.Join(t.names(ids), ", ")+" will know.")
+}
+
+// contradicts tells the GM that a description may still say how something was, since
+// whoever comes in is told that first, and only then how it is.
+func contradicts(sight game.Sight, e game.Event) string {
+	said := sight.StillSays(e.Text)
+	if e.Stale != "" || said == "" {
+		return ""
+	}
+	return fmt.Sprintf(" It's still described like this: “%s” If that isn't so any more, do this again, with some of its words in instead_of. If that's all there is to its description, use describe.", said)
 }
 
 func leavingField() seat.Field {

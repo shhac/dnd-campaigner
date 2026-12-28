@@ -31,10 +31,11 @@ func seeking(e game.Event) bool {
 }
 
 // sought is whatever the party have looked for in this scene without having been told
-// anything since. What nobody else noticed has to be answered to them alone.
+// anything since, even if they'll only have it when play gets to them. What nobody else
+// noticed has to be answered to them alone.
 func (t *Table) sought() []game.Event {
 	var all []game.Event
-	for _, e := range t.Log.Events() {
+	for _, e := range slices.Concat(t.Log.Events(), t.heldBack()) {
 		switch {
 		case e.Kind == game.Beat, e.Kind == game.Session:
 			all = nil

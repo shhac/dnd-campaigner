@@ -175,7 +175,7 @@ func (t *Table) noRoll(_ *turn, a noRollArgs) (string, error) {
 	}
 	w, wishing := t.state().Wishes[id]
 	if !wishing {
-		return "", seat.Refuse("%s isn't waiting on you.", t.name(id))
+		return "", notWaiting
 	}
 	return t.record(game.Event{Kind: game.Ruling, Actor: game.GM, Text: fmt.Sprintf("%s %s: not now. %s", t.name(id), t.wanting(w), a.Why), Of: w.Seq, SeenBy: []string{game.GM}}, "Answered. Narrate it.")
 }

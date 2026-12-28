@@ -38,6 +38,8 @@ func TestAnswer(t *testing.T) {
 		{`{"text":"hi","mood":"sad, and he is the killer"}`, "mood has to be one of: angry; sad", true},
 		{``, "Say something.", true},
 		{`{"text":"hi","too":["Bo"]}`, "wasn't called correctly", true},
+		{`{"text":"hi","to":["Bo"],"reveals":[]}`, "Said to Bo", false},
+		{`{"text":"hi","reveals":"[]"}`, "Said to", false},
 		{`{"text":"crash"}`, "That didn't work.", true},
 	} {
 		got, failed := tool.Answer(t.Context(), json.RawMessage(c.raw))

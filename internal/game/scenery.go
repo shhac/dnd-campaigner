@@ -80,6 +80,9 @@ func (s *State) alter(e Event) {
 		s.Sights[e.Place] = sight
 		return
 	}
+	if e.Stale != "" {
+		sight.Open = strings.Join(strings.Fields(strings.Replace(sight.Open, e.Stale, "", 1)), " ")
+	}
 	sight.Since = append(slices.DeleteFunc(slices.Clone(sight.Since), func(said string) bool { return sameThing(said, e.Text) }), e.Text)
 	if len(e.Ways)+len(e.Shut) == 0 {
 		s.Sights[e.Place] = sight
@@ -88,6 +91,49 @@ func (s *State) alter(e Event) {
 	sight.Ways = slices.DeleteFunc(union(sight.Ways, e.Ways), func(way string) bool { return slices.Contains(e.Shut, way) })
 	s.Sights[e.Place] = sight
 	s.join(e.Place, sight.Ways, sight.Earshot)
+}
+
+// ended is where one sentence ends and another starts.
+var ended = regexp.MustCompile(`[.!?]['”’"]?\s+`)
+
+func sentences(text string) []string {
+	var all []string
+	from := 0
+	for _, at := range ended.FindAllStringIndex(text, -1) {
+		all, from = append(all, strings.TrimSpace(text[from:at[1]])), at[1]
+	}
+	return append(all, strings.TrimSpace(text[from:]))
+}
+
+// Says finds the sentence of what a place was described as that has these words in it.
+// There's none if it's all that was said, because something has to be.
+func (s Sight) Says(words string) string {
+	said := sentences(s.Open)
+	words = strings.Trim(strings.Join(strings.Fields(words), " "), " .")
+	if len(said) < 2 || words == "" {
+		return ""
+	}
+	i := slices.IndexFunc(said, func(one string) bool { return strings.Contains(strings.ToLower(one), strings.ToLower(words)) })
+	if i < 0 {
+		return ""
+	}
+	return said[i]
+}
+
+// StillSays is any sentence of its description that's about the same thing as this
+// change, and so may not be true any more.
+func (s Sight) StillSays(change string) string {
+	at := being.FindStringIndex(change)
+	if at == nil {
+		return ""
+	}
+	thing := Words(change[:at[0]])
+	for _, one := range sentences(s.Open) {
+		if len(thing) > 0 && Within(thing, Words(one)) {
+			return one
+		}
+	}
+	return ""
 }
 
 // being is where what's said of a thing starts.

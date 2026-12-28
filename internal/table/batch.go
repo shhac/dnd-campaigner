@@ -29,7 +29,7 @@ var (
 	// playerSteps is the same for everybody else. What they think and write down goes ahead.
 	playerSteps = []string{"say", "act", "try", "go", "give", "take", "wear", "ready", "wait", "pass"}
 	// noWays are refusals that there's nothing to put right about.
-	noWays = []error{handedOver, allOver, coming, waiting, plenty, saidPlenty, notYourTurn, noTime, sessionOver}
+	noWays = []error{handedOver, allOver, coming, waiting, plenty, saidPlenty, notYourTurn, noTime, notWaiting, sessionOver}
 )
 
 // batches is one conversation's tools, used one at a time in the order they were
