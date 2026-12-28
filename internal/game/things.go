@@ -19,6 +19,10 @@ type Exchange struct {
 	Thing
 	From string `json:"from,omitempty"`
 	To   string `json:"to,omitempty"`
+	// Of is what these were some of, and Many how many of them, when whoever had them
+	// keeps the rest.
+	Of   string `json:"of,omitempty"`
+	Many int    `json:"many,omitempty"`
 	// Coin is for money: the smallest coin of its sort. Left is what that leaves
 	// each of the party with, counted in it.
 	Coin string `json:"coin,omitempty"`
@@ -51,9 +55,25 @@ func Bare(name string) string {
 func Words(name string) []string {
 	words := strings.Fields(betweenOwn.ReplaceAllString(strings.ToLower(Bare(name)), " "))
 	for i, w := range words {
-		words[i] = strings.TrimSuffix(w, "s")
+		words[i] = strings.TrimSuffix(one(w), "s")
 	}
 	return slices.DeleteFunc(words, func(w string) bool { return w == "" || w == "the" || w == "a" || w == "of" || w == "and" })
+}
+
+// esses are the plurals that add more than an s. An axe isn't one: its plural is axes.
+var esses = regexp.MustCompile(`(?:ch|sh|ss|ox)es$`)
+
+// one is a word for several of something, as it is for one of them.
+func one(w string) string {
+	switch {
+	case len(w) > 4 && strings.HasSuffix(w, "ies"):
+		return strings.TrimSuffix(w, "ies") + "y"
+	case esses.MatchString(w):
+		return strings.TrimSuffix(w, "es")
+	case strings.HasSuffix(w, "ss"):
+		return w
+	}
+	return strings.TrimSuffix(w, "s")
 }
 
 // Within is whether every one of some words is among others.
@@ -122,7 +142,10 @@ func (s *State) exchange(x Exchange) {
 		}
 		return
 	}
-	if x.From != "" {
+	switch {
+	case x.From != "" && x.Of != "":
+		s.divides(x)
+	case x.From != "":
 		s.parts(x.From, x.Name)
 	}
 	if x.To != "" {

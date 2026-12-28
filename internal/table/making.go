@@ -1,6 +1,8 @@
 package table
 
 import (
+	"strings"
+
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 )
@@ -24,7 +26,7 @@ func (t *Table) making(id, what string) (*game.Exchange, error) {
 	if _, money := t.Campaign.Money.Read(name); money {
 		return nil, seat.Refuse("Nobody can make money. Leave out makes, and if it's false, say so in its name.")
 	}
-	if _, has := t.state().Holds(id, name); has {
+	if had, has := t.state().Holds(id, name); has && strings.EqualFold(had.Name, name) {
 		return nil, nil // they've gone on with what they had
 	}
 	return &game.Exchange{To: id, Thing: game.Thing{Name: name}, Made: true}, nil

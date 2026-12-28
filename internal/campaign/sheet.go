@@ -304,11 +304,18 @@ func section(text, name string) string {
 	return body
 }
 
+func (m Character) equipment() string {
+	things, _, _ := strings.Cut(section(m.sheet.Text, "Equipment"), "\n### Currency\n")
+	return things
+}
+
+// Lots is whatever their sheet says they began with several of, such as "10 torches".
+func (m Character) Lots() []string { return game.LotOf.FindAllString(m.equipment(), -1) }
+
 // Began finds something somebody started with on their sheet, by what they'd call
 // it.
 func (m Character) Began(name string) bool {
-	things, _, _ := strings.Cut(section(m.sheet.Text, "Equipment"), "\n### Currency\n")
-	for line := range strings.Lines(things) {
+	for line := range strings.Lines(m.equipment()) {
 		if !strings.HasPrefix(line, "#") && game.Within(game.Words(name), game.Words(line)) {
 			return true
 		}

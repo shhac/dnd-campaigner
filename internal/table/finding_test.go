@@ -1,6 +1,7 @@
 package table
 
 import (
+	"slices"
 	"strings"
 	"testing"
 
@@ -100,5 +101,36 @@ func TestOnlyTheWordsOfNobodyInPlayCanBeNarrated(t *testing.T) {
 				t.Errorf("%q, time %d: %v", text, i+1, err)
 			}
 		}
+	}
+}
+
+func TestOneOfSeveralCanBeHandedOver(t *testing.T) {
+	table := opened(t, game.Event{Kind: game.Hand, Actor: "ossara", Exchange: &game.Exchange{To: "ossara", Thing: game.Thing{Name: "three stamped passes"}}, SeenBy: withGM(four)})
+	for _, to := range []string{"Lasinne", "Drakkenne", "Verdakho"} {
+		if _, err := table.give(&turn{who: "ossara"}, "ossara", giveArgs{What: "a stamped pass", To: to}); err != nil {
+			t.Errorf("%s couldn't be given one: %v", to, err)
+		}
+	}
+	for id, want := range map[string]int{"lasinne": 1, "drakkenne": 1, "verdakho": 1, "ossara": 0} {
+		if got := len(table.state().Things[id]); got != want {
+			t.Errorf("%s has %v", id, table.state().Things[id])
+		}
+	}
+}
+
+func TestOneOfWhatSomebodyBeganWithCanBeHandedOver(t *testing.T) {
+	table := opened(t)
+	c, _ := table.Campaign.Character("lasinne")
+	if !slices.Contains(c.Lots(), "Two clay pots of salve") {
+		t.Fatalf("her sheet says she has %q", c.Lots())
+	}
+	for i := range 3 {
+		_, err := table.give(&turn{who: "lasinne"}, "lasinne", giveArgs{What: "a clay pot of salve", To: "Ossara"})
+		if (err != nil) != (i == 2) {
+			t.Errorf("handing over number %d: %v", i+1, err)
+		}
+	}
+	if got := table.state().Things["ossara"]; len(got) != 2 {
+		t.Errorf("Ossara has %v", got)
 	}
 }

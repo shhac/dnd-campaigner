@@ -180,6 +180,11 @@ func (t *Table) handed(from, to, what, unwritten string) (game.Exchange, error) 
 		return x, nil
 	}
 	s := t.state()
+	if lot, ok := t.lot(from, what); ok {
+		x.Of = lot
+		x.Many, x.Name, _ = game.Portion(what, lot)
+		return x, nil
+	}
 	if had, ok := s.Holds(from, x.Name); ok {
 		x.Name = had.Name // what the last one could tell about it is still theirs alone
 		return x, nil
@@ -188,6 +193,27 @@ func (t *Table) handed(from, to, what, unwritten string) (game.Exchange, error) 
 		return x, seat.Refuse("%s has no %s. Use its name from the sheet, or from what they've come by since: %s. If they'd have had it all along, or have made it, and nobody has written that down, %s.", c.Name, x.Name, cmp.Or(t.carrying(s, from), "nothing yet"), unwritten)
 	}
 	return x, nil
+}
+
+// lot is what somebody has several of, when they mean only some of them.
+func (t *Table) lot(id, what string) (string, bool) {
+	s := t.state()
+	some := func(whole string) bool { _, _, ok := game.Portion(what, whole); return ok }
+	for _, had := range s.Things[id] {
+		if some(had.Name) {
+			return had.Name, true
+		}
+	}
+	c, ok := t.Campaign.Character(id)
+	if !ok || s.Parted(id, what) {
+		return "", false
+	}
+	lots := c.Lots()
+	i := slices.IndexFunc(lots, some)
+	if i < 0 {
+		return "", false
+	}
+	return lots[i], true
 }
 
 // trifle is whether a thing that somebody isn't down as having could still be about
