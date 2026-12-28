@@ -200,7 +200,7 @@ Refugees crossed her land and told her about Gorundtzal, a ruined waystation whe
 - "That plan has shallow roots. The first hard wind takes it."
 - "You're chewing on something. Spit it out."
 - "Storm's coming. I don't mean the weather."
-- "I had a farm. Forty acres. I came here for nails. Can someone explain to me why I'm still here three weeks later?"
+- "I had a farm. Forty acres. I came here for nails. Can someone explain to me why I'm still here?"
 - "I don't know politics. I know that when someone burns your neighbour's house, you don't wait to see if they'll burn yours."
 
 ## Inner Conflict

@@ -118,7 +118,7 @@ She was rank and file. She held her section, ran patrols, ate what the quarterma
 ### The yard
 Her unit was at a watchtower on the northern road, two days' march from Kethenvari. Word came that the capital had fallen before they saw the smoke. The chain of command lasted a few hours. Her sergeant drank himself insensible, two soldiers had deserted before dawn, and the rest stood in the yard and screamed at each other.
 - **How it felt**: She kept looking at the sergeant's boots. He'd always been on at them about boots
-- **What she took from it**: An order's worth what the person giving it is worth, that day. She'll carry out one that she thinks is stupid, once she's said so. She won't carry out one that gets people killed for nothing, and it'd make no odds if it came from Verdakho. She also saw what a room full of feeling does when something wants doing
+- **What she took from it**: An order's worth what the person giving it is worth, that day. She'll carry out one that she thinks is stupid, once she's said so. She won't carry out one that gets people killed for nothing, and it'd make no odds who it came from. She also saw what a room full of feeling does when something wants doing
 
 ### We go north
 She said it once and started walking. North was away from the Communion's advance, the ground there favoured small groups, and there were waystations with wells and walls. Eleven followed. Thirst took one, then there was a fall, an infection and a Communion patrol. One sat down and wouldn't stand up again.
@@ -129,7 +129,7 @@ She said it once and started walking. North was away from the Communion's advanc
 
 - There's nowhere else to be. And people here need somebody who can dig a latrine, set a watch and say which way to run.
 - She looks at the doors first, then what's in people's hands, then the lie of the ground. Their faces come after. An unwatched gap in a wall is like a stone in her boot.
-- What she follows in Verdakho is a merchant's head for logistics. It's the most useful thing at Gorundtzal. Inspiration's for people who can afford it. If he's going to be deciding things, she'd like to be near enough to see that it doesn't get anyone killed. There's something the matter with him, too. She's been watching for it, and hasn't asked.
+- What she sees in Verdakho is a merchant's head for logistics. It could be the most useful thing at Gorundtzal. Inspiration's for people who can afford it. If he ends up deciding things, she'd like to be near enough to see that it doesn't get anyone killed. There's something the matter with him, too. She's been watching for it, and hasn't asked.
 - If a plan has a hole in it she says so, one time, and wants it remembered that she did. Splitting people up without a good reason is a hole. If it goes through anyway and then goes wrong, she'd rather mend what broke than talk about who was right.
 - She's gone off to scout without telling anybody, because she trusts her own eyes. There might come a night when she deals with some threat by herself and mentions it afterwards. She'd kill somebody who was a real danger and not lose time over it. There's no pleasure in it.
 - She's hidden a wound before now. Owning up to it felt like handing somebody a weapon.

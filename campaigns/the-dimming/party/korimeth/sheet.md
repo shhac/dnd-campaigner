@@ -125,7 +125,7 @@
 - Rations (5 days)
 - Tinderbox
 - Small brass hand-lens (for examining fine details)
-- Sealed letter from the order (instructions to "await further contact" - three weeks old now)
+- Letter from Nethara'kora, its seal broken (it called her to the Watch Rock, alone - three weeks old now)
 
 ### Special Equipment
 

@@ -44,6 +44,4 @@
 
 He knows the house's seal, and would recognize Kesvaren's ring at a glance. He'd see no harm in saying so, because he doesn't know there is any.
 
-Kesvaren set out with two household guards and a clerk. Only this guard has a name. Whether the other is still with them is open.
-
 If Kesvaren isn't in this party, leave Brenakho out, or let him arrive looking for him.

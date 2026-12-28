@@ -36,7 +36,7 @@ A dockside tavern that serves as Kes's unofficial headquarters. Named for its ow
 
 ## Points of Interest
 
-- **The Chandlery Walk**: A covered market street where the famous wage strike began. Now a symbol of labor organizing. Guild posters cover every surface.
+- **The Chandlery Walk**: A covered market street where the famous safety strike began. Now a symbol of labor organizing. Guild posters cover every surface.
 - **The Tidewall Steps**: Stairs carved into the harbor wall, leading from the water to the second terrace. The fastest route between Salthook and the upper city — and the place where class boundaries are most visible.
 - **The Guild Hall Row**: Six guild halls packed into a single block. Chandlers, Coopers, Rope-makers, Fishers, Stevedores, and the combined Trades Guild.
 

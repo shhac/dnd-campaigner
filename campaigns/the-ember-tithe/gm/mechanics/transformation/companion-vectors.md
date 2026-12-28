@@ -123,7 +123,7 @@ Her transformation speaks to the hero's hidden desires. Verdakho's attraction to
 
 ### Arrival: Mid-campaign (Sessions 4-5)
 
-Arrives at Gorundtzal not as a refugee but as someone who assessed the situation, identified a settlement in need of structure, and walked in with the bearing of a man who expected to be useful. Brings 2-3 followers (household guard Brenakho, clerk Gavrinne) giving him a small political base independent of the hero.
+Arrives at Gorundtzal not as a refugee but as someone who assessed the situation, identified a settlement in need of structure, and walked in with the bearing of a man who expected to be useful. Brings two followers (household guard Brenakho, clerk Gavrinne) giving him a small political base independent of the hero.
 
 ### Romance Arc: Rival / Equal
 

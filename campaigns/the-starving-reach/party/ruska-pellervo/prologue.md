@@ -1,6 +1,6 @@
 # Ruska Pellervo, this morning
 
-You're twenty-six, seven feet tall, and a trapper, and it's the morning that your sibling goes north. You're at the gate in Kylmaharju, in the first hard frost. Forty of the Crown's soldiers are marching out to find what's making the hum, and Eero's their scout.
+You're twenty-six, seven feet tall, and a trapper, and it's the morning that your sibling goes north. You're at the gate in Kylmaharju, in the first frost of the autumn. Forty of the Crown's soldiers are marching out to find what's making the hum, and Eero's their scout.
 
 ## Who you are
 

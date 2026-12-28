@@ -98,6 +98,7 @@ When raging, the first creature Ruska hits with an attack on her turn has spectr
 - Three javelins (strapped across her back)
 - No armor (Goliath cold resistance + Unarmored Defense)
 - Fur-lined vest and heavy wool trousers (concession to extreme cold, not modesty)
+- Heavy wool cloak (oftener round somebody else than on her)
 
 ### Pack Contents
 - Explorer's pack (adapted for northern travel)

@@ -1,6 +1,6 @@
 # Kesvaren: GM notes
 
-Companion 5, the Noble. Mid-campaign arrival, sessions 4-5, with 2-3 followers (the household guard Brenakho, the clerk Gavrinne).
+Companion 5, the Noble. Mid-campaign arrival, sessions 4-5, with two followers (the household guard Brenakho, the clerk Gavrinne).
 
 Transformation profile, romance arc, arrival and mortality: `gm/mechanics/transformation/companion-vectors.md`.
 

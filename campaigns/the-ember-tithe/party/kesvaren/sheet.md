@@ -113,7 +113,7 @@ His older brother was to have the seat. Kesvaren was given three scripts, two la
 - **What he took from it**: Everything that people do has a structure, and he can find it if he watches who stands next to whom. He's studied men whom others followed: governors, guild masters, his own father. Charm can be taken apart, and it can be predicted and countered. He also learnt to settle what's relevant before anyone else does, and to give out a part of the truth in the manner of someone giving all of it. It was taught to him as tact
 
 ### The provincial seat
-His father died holding it, which bought time for the clerks and servants to get the records away. His mother vanished. Nobody knows what became of his brother. Kesvaren gathered up two household guards and a clerk who'd worked for his father, and went south.
+His father died holding it, which bought time for the clerks and servants to get the records away. His mother vanished. Nobody knows what became of his brother. Kesvaren gathered up Brenakho, a household guard, and Gavrinne, a clerk who'd worked for his father, and took to the road.
 - **How it felt**: They were some miles off before he looked at what the clerk had saved. It was tax rolls
 - **What he took from it**: His father thought that a list of who owns which field was worth dying for, since there'd be people afterwards who'd need it. That's the whole of what Kesvaren believes, and he'd be ashamed to hold it more cheaply. You don't spend civilians to win a position. That door was held for clerks and servants
 
@@ -227,6 +227,6 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 
 ## Notes
 
-**The retinue**: What's left of the household came with him, two or three people, and none of them adventurers. Brenakho's a household guard, getting old and slowing down, loyal, and good with a spear. Gavrinne was his father's administrative assistant, and she carries records and habits from a world that no longer exists. They followed him because he was the authority that they had left. They're loyal to him and not to Verdakho, which gives him a small base of his own.
+**The retinue**: What's left of the household came with him, two people, and neither of them an adventurer. Brenakho's a household guard, getting old and slowing down, loyal, and good with a spear. Gavrinne was his father's administrative assistant, and she carries records and habits from a world that no longer exists. They followed him because he was the authority that they had left. They're loyal to him and not to Verdakho, which gives him a small base of his own.
 
 **The signet ring**: Silver, with the house's bridge over flowing water, worn with the seal turned in. It's the last thing he has of his family. If somebody knew the ring, and knew what his mother had been doing, he'd be finished here. He could throw it away. He can't.

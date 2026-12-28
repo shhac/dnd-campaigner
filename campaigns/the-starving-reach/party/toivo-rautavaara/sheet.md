@@ -138,7 +138,7 @@ He was competent and disciplined. He also turned out to be good at leading, whic
 - **What he took from it**: Ask whoever knows the trade, and take their word on it. But where people stand, when they move and who's on watch is for him to settle, since it's him who'll answer for it. And have the truth told in the field. People who lie to each other out there get killed
 
 ### The mountain pass
-It was a routine patrol on a disputed stretch of the border. The bandits knew the ground better than his maps did, and they came from a side that his scouts had cleared. Three of his soldiers went down in the first volley. He stood there for five seconds. Then he ordered the counterattack, and they won the skirmish.
+It was a routine patrol on a disputed stretch of the border. The bandits knew the ground better than his maps did, and they came from a side that his scouts had cleared. He stood there for five seconds, and three of his soldiers went down. Then he ordered the counterattack, and they won the skirmish.
 - **How it felt**: The slope was empty. He knew that it was empty. There were arrows coming out of it
 - **What he took from it**: Three soldiers died because he hesitated. He'd sooner act and pay for it, even if it costs more than waiting would have. Bad news he wants at once
 

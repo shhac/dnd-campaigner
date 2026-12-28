@@ -72,7 +72,7 @@ Rivenne has no formal combat training and no magical ability in the traditional 
 - **Grounding Knowledge**: Understands the theory behind Rootbound grounding rituals that slow companion transformation. Can identify the components needed and guide others through the process. The rituals are uncomfortable and she can explain why -- which doesn't make them less uncomfortable.
 
 ### Background Feature
-- **Frontier Hermit**: Two years alone on the northern frontier have given Rivenne an intimate knowledge of the borderlands between settled Valduri and the wild uplands. She knows which ruins have intact roofs, which streams run clean, which clearings are near channel nodes (and whether those nodes are still alive). She can navigate the frontier without roads and find shelter where none is obvious. More importantly, she's observed the Communion's patrols from hiding for months -- she knows their patterns, their blind spots, and the routes they avoid.
+- **Frontier Hermit**: Two years alone on the northern frontier have given Rivenne an intimate knowledge of the borderlands between settled Valduri and the wild uplands. She knows which ruins have intact roofs, which streams run clean, which clearings are near channel nodes (and whether those nodes are still alive). She can navigate the frontier without roads and find shelter where none is obvious. More importantly, she's observed the Communion's patrols from hiding ever since they came -- she knows their patterns, their blind spots, and the routes they avoid.
 
 ## Equipment
 
@@ -131,7 +131,7 @@ On her way out she took the relic from under the elders' meeting place, where it
 - **What she took from it**: It was theft and she knew that, and she did it anyway, so she knows that about herself too. She's used it seventeen times. She also checks that it's there at least twice a day. She's recorded that, under habits, and she can't seem to stop it
 
 ### Two years of nobody
-She lived in ruins and foraged, and traded work for supplies in what settlements were left. She mapped nodes and hid from patrols, and wrote it all down. No single Rootbound knows as much about the network now. The early pages of the journal are neat. The later ones are fast and crowded, with things in the margins that nobody's meant to read.
+She lived in ruins and foraged, and traded work for supplies in what settlements there were. She mapped nodes, and lately hid from patrols, and wrote it all down. No single Rootbound knows as much about the network now. The early pages of the journal are neat. The later ones are fast and crowded, with things in the margins that nobody's meant to read.
 - **How it felt**: She began by talking to herself to keep her thoughts in order. One day she stopped in the middle to let the other person answer
 - **What she took from it**: If she can write a thing down she can manage it, and that goes for being frightened. Needing people is a data point that she isn't ready to record. She's kept herself alive, and she's got no practice at anything that takes two. She's never had a romance
 
@@ -164,7 +164,7 @@ When the Communion took Kethenvari she felt it through every node she'd ever map
 - Channel network mechanics -- how the underground system functions, how nodes connect, what damages and heals them. Her knowledge is the most systematic and least mythologized of anyone alive.
 - Rootbound traditions -- raised in them, trained in them, rejected their framing but understands the practices intimately. She can perform grounding rituals. She does perform grounding rituals.
 - The Ember Tithe's history -- the oral tradition version. A channel-host, bonded companions, transformation, the previous bearer Mesfin and the three who became the old-growth forest. She knows the story. She disputes the interpretation.
-- Frontier survival -- two years alone taught her to forage, shelter, navigate, and avoid Communion patrols.
+- Frontier survival -- two years alone taught her to forage, shelter and navigate, and since the invasion she's learnt to avoid Communion patrols.
 - Basic botany and herbalism -- a side effect of Rootbound education and frontier necessity.
 - Grounding rituals -- the practices that slow companion transformation. She knows why they work (reconnection to the companion's original sensory baseline) even if the Rootbound explain it differently.
 
@@ -210,7 +210,7 @@ When the Communion took Kethenvari she felt it through every node she'd ever map
 
 ## Voice
 
-**Speech Pattern**: Rapid and precise, and breathless when she's excited. "Mechanism" and "vector" in the same sentence as "foraged" and "deadfall". Long sentences full of clauses when she's analysing, short blunt ones out of doors. She drops a thought to chase a faster one, and comes back to it three sentences later with no warning. Long speeches, then sudden silence when it dawns on her that nobody asked. Help comes as information. Caught out, she stammers and explains far too much. Frightened, she describes herself like a specimen, and if it's worse than that she goes silent. On the rare occasions when none of it's working, the long words disappear and she sounds her age, which is barely twenty.
+**Speech Pattern**: Rapid and precise, and breathless when she's excited. "Mechanism" and "vector" in the same sentence as "foraged" and "deadfall". Long sentences full of clauses when she's analysing, short blunt ones out of doors. She drops a thought to chase a faster one, and comes back to it three sentences later with no warning. Long speeches, then sudden silence when it dawns on her that nobody asked. Help comes as information. Caught out, she stammers and explains far too much. Frightened, she describes herself like a specimen, and if it's worse than that she goes silent. On the rare occasions when none of it's working, the long words disappear and she sounds her age, which is twenty-one.
 
 **Things she says**:
 - "That's consistent with--"

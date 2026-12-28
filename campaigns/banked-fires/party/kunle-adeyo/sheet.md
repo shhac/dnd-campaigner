@@ -149,6 +149,7 @@ The Office pays five crowns for a Notice of Unusual Recovery. Every dresser sign
 
 **Suspects**:
 - That Jory's got something the matter with him, and isn't telling. It can't be witchery, because men don't get it
+- That Abeni's a witch, if anybody in the city is. She's twenty-nine, she hasn't changed since she was twenty-six, and in three years she's not had so much as a cold. He's never said a word about it, to her or anybody
 - That the Office gets a good many of them wrong. He's helped
 - That Loveday would forgive him for Ebrel, and that it would be worse than if she didn't
 

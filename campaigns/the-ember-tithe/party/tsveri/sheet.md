@@ -67,7 +67,7 @@
 Tsveri has no formal class. What she has is Communion infantry training -- six months of brutal conditioning -- and the instincts of someone who killed three people in under a minute and walked away.
 
 - **Killing Blow**: Once per short rest, when Tsveri hits with a melee attack, she can deal an additional 1d6 damage. This isn't technique -- it's the lethality of someone who knows exactly where a blade goes to end things quickly. She doesn't announce it. The strike just lands differently.
-- **Soldier's Instinct**: Proficiency in initiative rolls. Cannot be surprised while conscious. Years of sleeping in camps where discipline was enforced with beatings trained this into her nervous system.
+- **Soldier's Instinct**: Proficiency in initiative rolls. Cannot be surprised while conscious. Months of sleeping in camps where discipline was enforced with beatings trained this into her nervous system.
 
 ### Background Feature
 - **Communion Deserter**: Tsveri knows Communion military structure from the inside -- patrol schedules, chain of command, the hymns they sing before a cauterization, the substance they pour into the channels, the blessing the officers read over the dead. This knowledge is tactically valuable and emotionally unbearable. When the party encounters Communion forces, she can identify unit types, estimate strength, and predict tactics -- but each time she does, it costs her something she doesn't show.
@@ -123,7 +123,7 @@ The last village had surrendered. There was white cloth on the gateposts. The ch
 - **What she took from it**: She was both things, the butcher and the holy uniform, and she won't say that she wasn't. She's sorry, and not for him. She's sorry for the ones she didn't stop before him. Killing isn't brave. It's easy, and that's what's wrong with it. She won't hurt people who aren't soldiers again, for anyone
 
 ### Eleven days
-She walked south. She ate what she could find and stole what she couldn't, and she slept in ditches. At every stream she scrubbed her hands. The blood was gone after the first day. She kept on scrubbing. She got to Gorundtzal half starved, and she hadn't the Valduri to explain why she was there.
+She walked north. She ate what she could find and stole what she couldn't, and she slept in ditches. At every stream she scrubbed her hands. The blood was gone after the first day. She kept on scrubbing. She got to Gorundtzal half starved, and she hadn't the Valduri to explain why she was there.
 - **How it felt**: Cold water, and her knuckles split. She counted streams, for something to count
 - **What she took from it**: She has one thing that anybody wants, which is what she knows about them. So she pays with it. She goes flat and she tells people how the patrols work, and the bad part comes later
 

@@ -77,7 +77,7 @@ A branching ember-veined pattern across his chest and left arm, like the veins o
 - The Mark appeared during the fall. He doesn't know why.
 - He feels more intensely since it appeared. He assumed this was trauma.
 - He feels drawn to certain people -- a pull he can't explain.
-- He hasn't told anyone about it. "The Mark" is his own word; nobody else has a name for it.
+- He hasn't told anyone at Gorundtzal about it. "The Mark" is his own word; nobody else has a name for it.
 
 **What It Looks Like**: The lines are dark -- near-black in daylight -- but threaded with a faint ember glow visible in low light. The pattern is organic, asymmetric, and beautiful in a way that unsettles him if he looks too long. Clothing hides it, but he always feels it. It is warm to the touch: not feverish, more like sun-warmed stone. Anyone pressing a hand to his chest would feel it immediately.
 
@@ -135,7 +135,7 @@ By twenty-five he was who they sent when a shipment had gone wrong or a contract
 - **What he took from it**: People told him things because they went no further, and he's never thought that he had any other credit. Most threats have a price in them somewhere, if you wait. He reads people as he'd read a contract, for the terms and for what's been left out. Debts paid, work valued, nobody cheated: to him that's only good business. A deal that only works because one side's been kept in the dark is a bad deal, and he's seen who ends up paying for those. It's also a comfortable way to live. If everything has terms, nobody can surprise you, and a kindness with no bill attached makes him look for the bill
 
 ### The canal junction
-The night Kethenvari fell he was under the merchant house, checking a water-damaged shipment by lantern light. The Communion's fire reached the city before the warnings did. The ground shook. The canal rose, drew back, and came in again warm and tasting of copper. He doesn't remember the moment clearly. There was heat going over his chest like spilt ink, and then everything was louder and brighter, and the Mark was there. He climbed out into a city on fire.
+The night Kethenvari fell he was under the merchant house, checking a water-damaged shipment by lantern light. The Communion's fire reached the city before the warnings did. The ground shook. The canal drew back, and came in again warm and tasting of copper. He doesn't remember the moment clearly. There was heat going over his chest like spilt ink, and then everything was louder and brighter, and the Mark was there. He came to on the street above, with the city on fire round him, and couldn't have said how he'd got there.
 - **How it felt**: What he's kept is the taste, like a coin held in the teeth
 - **What he took from it**: Something happened to him down there, and it wasn't only that he lived. He can't find one quality in himself that it could have chosen him for. He goes back over that night as he would a column that won't add up, and stops at the same line
 
@@ -182,7 +182,7 @@ There was nothing left behind him, so he went where the other survivors were goi
 - **What**: There's a pattern across his chest and left arm like the veins of a burning leaf. It's warm, it glows in low light, and it makes everything he feels stronger
 - **Learnt**: It came the night Kethenvari fell
 - **Why**: He doesn't know what it is, so he can't tell what it'd cost to share. People would be frightened of him, or want something from it. He says that it's an old injury
-- **Knows**: Nobody
+- **Knows**: Ostrakhe, the dock foreman, who saw it glowing that night. Nobody at Gorundtzal
 - **Would tell**: Keeping quiet costing somebody their life
 
 ### The pull
