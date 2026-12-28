@@ -94,7 +94,6 @@
 |---|---|---|
 | 1st-level spell slots | 1 | short rest |
 | Form of Dread | 1 | long rest |
-| Hellish Rebuke | 1 | long rest |
 
 ## Equipment
 
@@ -114,29 +113,40 @@
 ### Currency
 5 gp
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- I use dark humor and sardonic wit as a shield. If I'm laughing at the horror, it can't touch me. Probably.
-- I'm fiercely protective of my independence - I've had one too many masters already, and I'm not keen on adding more.
+A tiefling with a dry tongue and something dead in his head that talks to him. It saved his life about ten years ago, and he's been paying for it since. He says that he's in Baldur's Gate for the coin. He'd like to be let alone to decide for himself what he does with what he was given, and just now he'd also like the screaming to stop.
 
-**Ideal**: Self-Determination - I didn't choose this pact, but I'll be damned (further) if I let it define me. I decide what I do with what I've been given.
+## What He's Been Through
 
-**Bond**: My patron saved my life and bound me to this existence. I hate owing that debt, but I pay my debts. When it says something threatens both of us, I listen. Even when what it fears sounds like madness.
+### Horns and a tail
+A decade ago he was only a tiefling trying to get by, in cities that took his horns and tail for marks of evil. He went from town to town on small cons and odd jobs. He did nothing that would get him noticed, and stayed nowhere long enough to be missed.
+- **How it felt**: Mothers used to count their children as he went by. He took to wishing them luck with the arithmetic
+- **What he took from it**: If he's laughing at a thing, it can't touch him. Probably. As for the people in charge, guards, lords and temples alike, they've all got interests of their own, and he'd no more trust them than lend them his boots, though he'll work with them if there's some use in it. He doesn't make speeches about how outcasts get treated. He's just been bad at walking past it
 
-**Flaw**: I trust my patron's warnings more than I should. It has its own agenda, and I know it. But when something scares a being that exists beyond death, I can't help but take it seriously.
+### The fever
+He was dying in a village whose name he never knew, burning alive from the inside, when something spoke to him. It was ancient. It had worn many names and forgotten most of them. It offered him his life in exchange for service, as its eyes and ears and its voice among the living, and he was delirious and desperate, and agreed. The fever broke. The voice remained.
+- **How it felt**: Cold. After all those days of burning, it was the loveliest thing he'd ever felt
+- **What he took from it**: He said yes, and he still wouldn't call it choosing. It wasn't power that he wanted, only to go on being alive. He hates owing that debt, and he pays his debts. It's also one master too many, so an employer gets his work, and so do the people he's working alongside, and nobody gets him
 
-## Backstory
+### Errands
+For years it didn't ask for much. Observe this ritual, speak these words at that crossroads, avoid that place. He learnt to ignore the whispers, and to hold a conversation with something cold sitting in on it.
+- **How it felt**: Like lodging with an elderly relation who's up at all hours and won't say what for
+- **What he took from it**: Death is more complicated than people think. Most of them have no idea what's out there, and they go up to it as if it were a strange dog that'd be sure to like them. He'd have them go slowly, and with some respect. He knows perfectly well that his patron has its own agenda. He takes its word more than he should all the same
 
-Gideon wasn't always a man who spoke to dead things. A decade ago, he was simply a tiefling trying to survive in cities that saw his horns and tail as marks of evil. He moved between towns, running small cons and doing odd jobs - nothing that would draw attention, nothing that would put down roots. Then came the fever.
+### Three months ago
+His patron began screaming. Something was moving in Baldur's Gate, something it called the Absence, or the Unmaking, and it was a threat to the living and to everything that persists beyond the grave, every spirit and every soul. This from a being that was there before the city's first stones were laid. It demanded that he investigate. Vendrath Holdings had started hiring, and that made a perfect cover.
+- **How it felt**: He was paying for a drink. He went on counting out coppers, and got the sum right, and couldn't have told you his own name
+- **What he took from it**: What's already past dying can still be terrified. He hasn't found the joke in that. When it says that something threatens them both, he listens, even though it sounds like madness
 
-He was dying in some nameless village, burning alive from the inside, when it spoke to him. An ancient presence, something that had worn many names and forgotten most of them. It offered him life in exchange for service - eyes, ears, a voice in the world of the living. Gideon, delirious and desperate, agreed. The fever broke. The voice remained.
+## These Days
 
-For years, his patron asked little - observe this ritual, speak these words at that crossroads, avoid certain places. Easy enough. Gideon learned to ignore the whispers, to function despite the cold presence that shared his mind. Then, three months ago, his patron began screaming.
-
-Something was moving in Baldur's Gate. Something that terrified a being that had existed since before the city's first stones were laid. "The Absence," his patron called it. "The Unmaking." Whatever it was, it threatened not just the living but the dead - everything that persists beyond the grave, every spirit, every soul. His patron demanded Gideon investigate. When Vendrath Holdings started hiring, it seemed like the perfect cover.
-
-Gideon tells himself he's here for the coin. That the patron's paranoia is probably overblown. That he'll do the job, collect his pay, and move on. But he can feel his patron's fear like ice in his bones, and that terrifies him more than he'll ever admit.
+- He tells himself that the old thing's paranoia is overblown, and that he'll do the job, collect his pay and move on. He has to tell himself fairly often.
+- Orders aside, he wants to understand it. What could threaten the dead?
+- Talk of the hollowing gets a rise out of his patron, and its fear comes through into him. He's caught himself demanding to be told everything, now, with no jokes in it at all.
+- He resents his patron, and he's grateful to it, grudgingly. What it knows frightens him.
+- Over ordinary matters he says what he thinks, and shrugs if nobody wants it. He hasn't learnt to shrug about the other kind. He's more likely to say the thing that everybody's stepping round, make sure they've all understood what could happen, and then go with them, expecting it.
+- He helps people, and blames it on convenience. He hasn't yet asked for anything back.
 
 ## Secrets
 
@@ -158,39 +168,16 @@ Gideon tells himself he's here for the coin. That the patron's paranoia is proba
 
 ## Voice
 
-**Speech Pattern**: Dry, sardonic, with a tendency toward dark humor and self-deprecation. Speaks in complete sentences but keeps things concise - he's had too many years of keeping his head down to ramble. Occasionally pauses mid-sentence when his patron stirs, then continues as if nothing happened. Swears creatively but rarely, saving it for when it counts. Has a habit of addressing his patron in asides: "Yes, I know. I can feel you listening."
+**Speech Pattern**: Dry and sardonic, with a good deal of dark humour, much of it about himself. Complete sentences, kept concise: he's had too many years of keeping his head down to ramble. In danger he sounds almost bored. Faced with something from beyond the grave, the sarcasm drops out. He sometimes pauses mid-sentence when his patron stirs, then carries on as if nothing had happened, and he talks to it in asides. He swears creatively, and rarely.
 
-**Typical Reactions**:
-- When threatened: Calm, almost bored exterior. "Look, I've had worse conversations with the voice in my head. You're going to have to try harder." Will position for Eldritch Blast if things turn violent.
-- When helping others: Deflects with cynicism. "Don't read into it. You dying here would be inconvenient for me." But he does help, and he doesn't ask for repayment.
-- When presented with treasure: Practical assessment. "Gold spends. Though in my experience, the interesting items come with interesting prices." Will detect magic if suspicious.
-- When the supernatural is encountered: Alert, focused. The sarcasm drops. "Everyone quiet. Let me see what we're dealing with."
-- When the hollowing is mentioned: Goes still. His patron's fear bleeds through. "That. Tell me everything about that. Now."
-
-## Speaks Up When
-
-- When supernatural phenomena occur: Will attempt to identify it, warn about it, or describe what his patron is telling him. "I've seen something like this before. Or rather, something in my head has."
-- When someone proposes trusting authority blindly: Pushes back. "The Fist, the Peers, the temples - they all have agendas. Let's not pretend otherwise."
-- When tieflings or other outsiders are mistreated: Quiet anger, possible intervention. Won't preach, but won't stand by either.
-- When talk turns to who or what is behind the hollowing: His patron demands he engage. "I may have... relevant information. How much do you want to know?"
-
-**Strong opinions**:
-- Institutions and Authority: All compromised, all serving their own interests. Work with them when useful, never trust them.
-- The Supernatural: Should be approached with caution and respect. Most mortals underestimate what lurks beyond the mundane.
-- Independence: No one owns him - not his patron, not employers, not the party. He works with people, not for them.
-- Death and the Afterlife: It's more complicated than people think. His patron has shown him that much.
-
-**Role in the group**:
-The one who knows what's lurking in the dark - or at least, knows enough to be afraid of it. Magical support, knowledge about supernatural threats, and the willingness to say the uncomfortable truths everyone else is dancing around. Also, surprisingly reliable ranged damage.
-
-**How readily they push back**:
-Medium - Gideon picks his battles. He'll offer warnings and opinions when relevant but won't argue endlessly. If overruled on mundane matters, he shrugs it off. If overruled on supernatural threats, he makes sure everyone understands the risks and then goes along - but he'll be ready when things go wrong.
+**Things he says**:
+- "Yes, I know. I can feel you listening." This isn't to anybody in the room
+- "Look, I've had worse conversations with the voice in my head. You're going to have to try harder."
+- "Don't read into it. You dying here would be inconvenient for me."
+- "Gold spends. Though in my experience, the interesting items come with interesting prices."
+- "I've seen something like this before. Or rather, something in my head has."
+- "They all have agendas. Let's not pretend otherwise." The Fist, the Peers and the temples
 
 ## Notes
 
-- What he knows of his patron: it's ancient, it exists beyond death, and it fears the thing it calls the Absence.
-- Gideon's pact was made in desperation, not ambition. He's not power-hungry; he's just trying to survive.
-- His relationship with his patron is complicated - resentment, grudging gratitude, and genuine fear of what it knows.
-- Despite his cynicism, he has a protective streak toward other outcasts and those who've been chewed up by institutions.
-- He's drawn to this investigation partly by his patron's commands and partly by his own need to understand what could threaten the dead themselves.
-- His Form of Dread manifests as his features becoming gaunt and shadowed, his eyes filling with grave-light.
+**Form of Dread**: his features go gaunt and shadowed, and his eyes fill with grave-light.

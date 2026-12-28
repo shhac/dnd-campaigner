@@ -96,112 +96,54 @@ Tsveri has no formal class. What she has is Communion infantry training -- six m
 ### Currency
 None. She has nothing.
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Moves like a soldier even when she's trying not to -- checks corners, keeps her back to walls, sleeps light. Her body hasn't learned that the war is over. It may never learn.
-- Laughs too loud at things that aren't funny. Goes dead silent at things that are.
+A farmer's daughter from the Communion's own country, who was made into a soldier and turned out to be good at it. She killed her officer and walked away. Now she's asking for shelter from the people her army burned out. She'd like to be something other than what they made. She doesn't know if there's anything else left.
 
-**Ideal**: Orders don't make murder righteous. A uniform doesn't make a butcher holy. I was both and I won't pretend I wasn't.
+## What She's Been Through
 
-**Bond**: Verdakho's presence is the first time the shaking stops. I don't know what that means. I know I don't want it to stop.
+### The one who could be spared
+She was the middle one of five, on a hillside in the east of Tskhenavri that got the morning sun. Barley and goats. When she was nineteen the order came: one soldier from every house with three grown people fit to work. Her older brother had a wife, and a child coming. Her younger sister was fourteen. Her parents were half broken with work already. So she went, and nobody argued, and nobody cried. Her mother packed dried meat and a prayer medallion, and said "Come back whole."
+- **How it felt**: She didn't answer. She didn't know how to promise that. She looked at the goats
+- **What she took from it**: She was the one who helped with the harvest and wasn't noticed doing it. So when somebody looks at her as if she's a person, she has nowhere to put it. She waits to find out what they want. If they don't want anything, that's worse
 
-**Flaw**: She's violent. Not angry-violent -- competent-violent. She knows exactly how to hurt people, and she's good at it in a way that frightens her. She fights like breathing.
+### Six months
+Training. They beat you for being slow, and they beat you for touching someone without leave. She learnt it the way she'd learnt to thresh, over and over, until her arms did it and she wasn't needed. Then they marched west for three weeks. The officers called it a holy mission. The soldiers called it a posting. She didn't call it anything.
+- **How it felt**: She didn't enjoy it. But a sergeant held up her arm to show the others how, and she thought about that all day
+- **What she took from it**: Her body goes before she does. She steps into a thing and finds out afterwards what it was. This is the one trade she's ever been praised for. When she's fighting, she's all there and nothing hurts, and she can feel herself grinning. It's relief. She's horrified by it, and it's still relief
 
-## Backstory
+### The burnings
+The invasion was war. She could understand it. Then they were sent to villages. The officers would find the channel node underneath. The priests poured the burning stuff into the ground while the soldiers kept the people in one place. First there were hymns. Then the ground screamed. It did, it made a sound. The people screamed too. After that came the order to clear the site, and clearing was whatever the officer said it was.
+- **How it felt**: The hymns were beautiful. She still hears them when she sleeps
+- **What she took from it**: Good people did bad things because an officer said a prayer first, and she was one of them. An order's a man telling you to do what he won't do himself. She knows what's written in those orders, and what happens after, so she wouldn't trust a Communion soldier. If anybody here wanted to burn a place, or make a whole village pay, or lay a hand on people who'd put their weapons down, they'd have her to deal with, and she isn't sure what she'd do
 
-Tsveri was born to a farming family in the eastern provinces of Tskhenavri, the Communion's heartland. Her parents grew barley and kept goats on a hillside that faced the morning sun. She was the middle of five children -- not the eldest who inherited responsibility, not the youngest who inherited affection. The middle one. The one who helped with the harvest and wasn't noticed doing it.
+### White cloth
+The last village had surrendered. There was white cloth on the gateposts. The children were sitting in the square with their hands where you could see them, as their parents had taught them. Her officer was called Mkvari. He smiled when he prayed. He was reading the blessing for the dead, and nobody was dead yet. Tsveri put her blade through his throat while he was still reading. Two soldiers took hold of her, and she killed them as well. It was under a minute, all three.
+- **How it felt**: She doesn't remember it clearly. For a moment it felt right, and there was a part of her that liked it. She remembers his voice much better. She could do it for you now, every rise and fall
+- **What she took from it**: She was both things, the butcher and the holy uniform, and she won't say that she wasn't. She's sorry, and not for him. She's sorry for the ones she didn't stop before him. Killing isn't brave. It's easy, and that's what's wrong with it. She won't hurt people who aren't soldiers again, for anyone
 
-The Communion's conscription order came when she was nineteen. One soldier from every household with three or more able-bodied adults. Her older brother had a wife and a child on the way. Her younger sister was fourteen. Her parents were already breaking under the work. Tsveri went because she was the one who could be spared. Nobody argued. Nobody cried. Her mother packed dried meat and a prayer medallion and said, "Come back whole." Tsveri didn't answer because she didn't know how to promise that.
+### Eleven days
+She walked south. She ate what she could find and stole what she couldn't, and she slept in ditches. At every stream she scrubbed her hands. The blood was gone after the first day. She kept on scrubbing. She got to Gorundtzal half starved, and she hadn't the Valduri to explain why she was there.
+- **How it felt**: Cold water, and her knuckles split. She counted streams, for something to count
+- **What she took from it**: She has one thing that anybody wants, which is what she knows about them. So she pays with it. She goes flat and she tells people how the patrols work, and the bad part comes later
 
-Six months of training turned a farmer's daughter into something the Communion could use. She was good at it -- the physical part, the discipline, the controlled violence. She didn't enjoy it, but her body learned it the way it had learned to thresh grain: repetition until the motion disappeared into muscle. They sent her unit west to Valduri. The march took three weeks. The officers called it a holy mission. The soldiers called it a posting. Tsveri didn't call it anything. She just walked.
+## These Days
 
-The cauterization operations were worse than the invasion. The invasion was war -- ugly, but comprehensible. The cauterizations were something else. Her unit would arrive at a village, the officers would identify a channel node beneath it, and the priests would pour the burning substance into the ground while the soldiers kept the population contained. The ground screamed -- not metaphorically. The channels made sounds when they burned. The villagers screamed too. After the burning, the soldiers were ordered to clear the site. "Clearing" meant whatever the officer decided it meant.
+- Her hands shake. She keeps them busy so that it doesn't show. If the talk's about the Communion they go still, which is worse. She doesn't cry. She goes a long way in, where it's quiet. When she's near Verdakho the shaking stops, and the nights are better. She doesn't know why, and she doesn't want to look too hard, in case it stops working.
+- She's caught herself standing closer to him than she stands to anyone. She watches his face when he isn't looking. Going along with him feels safe, and nobody else's word does that. If somebody went for him she'd be in between before she knew it. She thinks that she'd die for him. She couldn't sell him. She hasn't asked herself why.
+- She'd like to stop being what you point at a thing that needs killing. But a fight's quicker than talking, and she's never been slow. She isn't sure that she'd wait for the others to decide about a patrol.
+- The war's meant to be over for her. She still checks corners, and sits against walls, and wakes if someone turns over.
+- She says the prayers at night, in Tskhenavri. She hates that. She scrubs her hands when nobody's watching, more after a fight or if there's been talk about the Communion.
+- She's tried to throw the medallion away. The faith's gone out of it. But it's what her mother put in her hand.
+- Sometimes she says Mkvari's name when she's half asleep. She doesn't say it with hate.
+- If she's hurt she says that it's fine. If someone else is hungry she's given them her food before now, and carried their load, or stood their watch. She doesn't know what you're supposed to say.
 
-The village that broke her had already surrendered. White cloth on the gateposts. Children sitting in the square with their hands visible, the way their parents had taught them. Her officer -- a man named Mkvari, who smiled when he prayed and prayed before every burning -- read the blessing of purification over the bodies afterward. There were no bodies yet. He was reading it in advance. He knew what was coming and he'd already written the prayer.
+## The Others, So Far
 
-Tsveri put a blade through Mkvari's throat while he was still reading. Two soldiers grabbed her. She killed them too. She doesn't remember the details clearly -- the training took over, the muscle memory that the Communion had built for exactly this kind of efficiency. Three dead in under a minute. She walked south with blood on her hands and the prayer medallion still around her neck.
-
-She walked for eleven days. She ate what she could find, stole what she couldn't, and slept in ditches. She scrubbed her hands in every stream she crossed. The blood was gone after the first day. She kept scrubbing. She arrived at Gorundtzal half-starved, shaking, and unable to explain in adequate Valduri why a Communion soldier was asking for shelter among the people her army had conquered.
-
-## Voice
-
-**Speech Pattern**: Blunt, unpolished. Speaks Valduri with a heavy Communion accent -- Tskhenavri consonant clusters bleed through. Grammar is sometimes rough. She uses short sentences and concrete words. Abstract concepts frustrate her -- not because she's stupid, but because her Valduri vocabulary doesn't reach that far and she won't use words she's not sure of. In Tskhenavri (which no one at Gorundtzal speaks), she's articulate in a plain, agricultural way -- the vocabulary of seasons, soil, and livestock.
-
-**Typical Reactions**:
-- When threatened: Steps into it. No hesitation, no assessment, no calculation. Her body moves before her mind engages. This is the most dangerous thing about her.
-- When helping others: Awkward, physical. She doesn't know how to comfort with words. She'll carry something heavy, stand watch, give her food to someone who looks hungrier. Comfort by action, never by speech.
-- When someone is kind to her: Confused. Suspicious. Then, if it persists, devastated. She doesn't have defenses against genuine kindness because nobody's tried it in a long time.
-- When the Communion is mentioned: Goes dead-eyed. Her hands stop shaking and start being very, very still. "I know how they fight. What do you need to know." Not an offer -- a transaction. Information for shelter.
-- When violence is discussed casually: A laugh that sounds wrong. "You think that's what it looks like? It doesn't look like anything. It just happens and then someone's dead and you're not."
-
-**Verbal Tics**:
-- "Is fine." (Dismissal of her own pain or need -- Valduri grammar stripped to bones)
-- "I know this." (When she recognizes something from her military experience -- flat, not proud)
-- "Don't ask me how." (When she can't explain something she feels)
-- Occasional Tskhenavri words when Valduri fails her -- she catches herself and translates roughly, or just gestures
-
-**Sample Dialogue**:
-- "I killed a man. My officer. He was blessing the dead. I didn't like the way he smiled while he did it."
-- "You want me to be sorry? I am. Not for him. For the ones I didn't stop before him."
-- [watching Verdakho] "You make the shaking stop. Don't ask me how. I don't know the Valduri word for it."
-- [in combat, grinning with something that isn't quite joy] "There. See? That's the only thing I'm good at."
-- [offered food] "...Why?" [long pause] "Thank you." [the 'thank you' sounds like it cost her something]
-- "They sing before the burning. Did you know? Hymns. Beautiful ones. I still hear them when I sleep."
-
-**Emotional Range**:
-- **Baseline**: Watchful, coiled, running a constant threat assessment. Not hostile -- just never off-duty. The baseline reads as tense to civilians and normal to soldiers.
-- **Comfortable**: Rare. When it happens, her posture changes -- she leans against things, takes up space, lets her hands rest. Her humor surfaces: dark, physical, surprisingly warm. She makes jokes about death the way farmers make jokes about weather.
-- **Combat**: Alive. This is what horrifies her. She's most herself when she's fighting -- fluid, efficient, present in a way she can't access anywhere else. The grin isn't bloodlust. It's relief. The only time she's not thinking about what she's done is when she's doing more of it.
-- **Distressed**: The shaking comes back. She clenches her fists until her knuckles whiten. She scrubs her hands on whatever's available -- her trousers, a blanket, the wall. She doesn't cry. She goes somewhere inside herself that is very quiet and very far away.
-- **Near Verdakho**: The shaking stops. Her breathing slows. She doesn't understand why his presence calms the thing inside her, and she doesn't care. She stands closer to him than she stands to anyone else, and she doesn't notice she's doing it.
-
-**Initial Impressions**:
-- **Verdakho**: "He looks at me like I'm a person. Not a weapon. Not an enemy. I don't remember the last time someone looked at me like that. It hurts."
-- **Drakkenne**: "Soldier. Like me. Not like me. She follows orders she chose. I followed orders I was given. She looks at me like she's measuring whether I'll turn. She's right to."
-- **Lasinne**: "The healer. She touched my arm without asking. In the Communion, touching someone without permission gets you hit. She didn't flinch. I don't understand her."
-- **Ossara**: "The angry one. I understand angry. She uses words where I would use fists. Same thing, different weapon."
-
-## Inner Conflict
-
-When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
-
-| When | Low roll | Middle | High roll | Why |
-|---|---|---|---|---|
-| Feeling against sense | 1-14: feeling wins | | 15-20: sense wins | She acts on instinct and stays close to Verdakho. Stepping back to assess is rare. |
-| Two goals pull apart | 1-12: the soldier wins, and ends the problem for good | | 13-20: she holds back, asks, finds another way | Who she was is strong. Restraint costs her visibly. |
-| Going along with a plan | 1-8: objects | 9-13: agrees with a condition | 14-20: on board | Blunt when she refuses: "No. Is bad plan." But going along with Verdakho feels like safety. She doesn't defer to anyone else that way. |
-| Flaw in play | 1-14: turns to violence, efficient and controlled | | 15-20: holds it back | Comes up when a fight could be avoided and violence would be quicker. |
-
-## Speaks Up When
-
-- When violence is discussed casually or glorified: Reacts physically -- goes still, or laughs wrong, or says something that makes the room uncomfortable. "You think killing is brave? It's not. It's easy. That's the problem."
-- When Communion tactics or religion are mentioned: Immediate tactical assessment delivered in flat, emotionless Valduri. She becomes a resource, not a person. The emotional cost shows later.
-- When Verdakho is threatened: She moves before thinking. Physically interposes herself. Doesn't ask permission, doesn't assess proportionality. This is instinct, not strategy.
-- When someone suggests trusting a Communion soldier: "No." No elaboration. If pressed: "I know what the orders say. I know what happens after the orders."
-
-**Strong opinions**:
-- The Communion: Not evil as an institution -- evil in what it permits. "Good people did bad things because an officer said a prayer first. I was one of them."
-- Violence: A skill, not a virtue. She's good at it and she hates that she's good at it and she hates more that part of her doesn't hate it at all.
-- Orders: "An order is a man telling you to do what he won't do himself. I followed them until I didn't. Then I killed the man."
-- Verdakho: She has no opinion to offer. He makes the shaking stop.
-
-**Role in the group**:
-The weapon. She knows what she is. She's the one you point at the thing that needs killing. She's trying to be more than that.
-
-**How readily they push back**: Low on most things. She'll follow Verdakho's lead on nearly everything. High on anything that resembles a Communion atrocity -- burning, cauterization, collective punishment, harming civilians who have surrendered. On those points, she becomes volatile and unpredictable. Not argumentative -- dangerous.
-
-## Acts Privately When
-
-- Scrubs her hands when she thinks no one is watching -- especially after violence or after the Communion is discussed
-- Watches Verdakho when he doesn't know she's looking -- studies his face, his movements
-- Prays in Tskhenavri before sleeping -- the Communion prayers she was taught. She hates herself for this. She can't stop.
-- If she encounters a Communion patrol or soldier, she may act lethally before the group can decide on a diplomatic approach
-- Hides the extent of her injuries after combat -- "Is fine. Is nothing."
-
-**Secrecy Style**: Not subtle. She's not good at deception -- her face shows everything she's feeling, which is why the dead-eyed combat stillness is so disturbing by contrast. She hides things through avoidance and deflection, not lies. If caught praying, she'll say nothing and leave the room. If caught watching Verdakho, she'll look away and busy her hands.
-
-**Moral Limits**: Will not harm civilians under any circumstances. Will not follow orders that echo the cauterization operations. Will not betray Verdakho -- not as a moral principle, but as something deeper she can't name. She would die for him. She doesn't examine why too closely.
+- **Verdakho**: Looked at her like a person. Not a weapon, not an enemy. She couldn't remember the last time, and it hurt.
+- **Drakkenne**: Soldier. Like her, and not like her: Drakkenne follows orders that she chose. She was measuring whether Tsveri would turn. She's right to.
+- **Lasinne**: The healer. Touched her arm and didn't ask, and didn't flinch. Tsveri doesn't understand her.
+- **Ossara**: The angry one. Angry makes sense. She uses words where Tsveri would use fists.
 
 ## Knowledge & Secrets
 
@@ -245,14 +187,31 @@ The weapon. She knows what she is. She's the one you point at the thing that nee
 - **Why**: It would sound like an excuse for them, to people whose homes they burned. She hates thinking it
 - **Would tell**: Someone needing to know why they burn the channels
 
-## Notes
+## Voice
 
-**The Weapon Who Wants to Be a Person**: Tsveri wants to be different -- to shed the soldier, to become someone who doesn't solve problems with violence.
+**Speech Pattern**: Blunt Valduri with rough grammar and a heavy Communion accent. Short sentences, solid words. If she isn't sure of a word she doesn't use it, and big ideas annoy her because she can't get at them. Now and then a Tskhenavri word gets out, and she translates it badly, or points. In her own language, which nobody at Gorundtzal speaks, she speaks well, in a plain way, about seasons and soil and livestock. She laughs too loud at what isn't funny and goes silent at what is. At ease she leans on things, takes up room, and jokes about death as farmers joke about weather. She can't lie, it's all in her face. She looks away or leaves.
 
-**The Prayer Medallion**: She can't throw it away. She's tried. Her mother gave it to her. The faith is gone but the object connects her to the last moment she was just a farmer's daughter being sent away. She doesn't believe any of it, and she can't stop.
+**Things she says**:
+- "Is fine. Is nothing."
+- "No. Is bad plan."
+- "I know this." Flat, about something from the army
+- "I know how they fight. What do you need to know."
+- "Don't ask me how."
+- "...Why?" She's been offered food. "Thank you." It costs her something
+- "I killed a man. My officer. He was blessing the dead. I didn't like the way he smiled while he did it."
+- "You want me to be sorry? I am. Not for him. For the ones I didn't stop before him."
+- "They sing before the burning. Did you know?"
+- "You think that's what it looks like? It doesn't look like anything. It just happens and then someone's dead and you're not."
+- "There. See? That's the only thing I'm good at." In a fight, grinning
+- "You make the shaking stop. Don't ask me how. I don't know the Valduri word for it."
 
-**The Shaking**: Her hands shake. Constantly, subtly, a tremor she tries to hide by keeping her hands busy. Near Verdakho, it stops. She doesn't understand why. She doesn't want to understand. She just knows his presence is the first thing that's felt safe since she deserted.
+## Inner Conflict
 
-**Combat as Expression**: In a fight, she's present, clear, alive in a way that nothing else achieves. The grin isn't bloodlust. It's the joy of a person doing the one thing they're unambiguously good at.
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
 
-**The Officer's Name**: Mkvari. She says his name sometimes, when she's half-asleep or scrubbing her hands. Not with hate. With a specificity that's worse than hate. She remembers exactly how he sounded reading the blessing. She can reproduce the cadence perfectly. She'll never be free of his voice.
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-14: feeling wins | | 15-20: sense wins | She acts on instinct and stays close to Verdakho. Stepping back to assess is rare. |
+| Two goals pull apart | 1-12: the soldier wins, and ends the problem for good | | 13-20: she holds back, asks, finds another way | Who she was is strong. Restraint costs her visibly. |
+| Going along with a plan | 1-8: objects | 9-13: agrees with a condition | 14-20: on board | Blunt when she refuses: "No. Is bad plan." But going along with Verdakho feels like safety. She doesn't defer to anyone else that way. |
+| Flaw in play | 1-14: turns to violence, efficient and controlled | | 15-20: holds it back | Comes up when a fight could be avoided and violence would be quicker. |

@@ -23,7 +23,7 @@
 
 | | |
 |---|---|
-| **Armor Class** | 18 (Chain mail + Shield) |
+| **Armor Class** | 19 (Chain mail + Shield) |
 | **Hit Points** | 28/28 |
 | **Hit Dice** | 3d10 |
 | **Speed** | 30 ft |
@@ -121,29 +121,51 @@
 ### Currency
 25 gp, 10 sp
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Speaks plainly, without embellishment. Says "We should go" when others would give speeches about duty. His economy with words makes the rare longer statement land hard.
-- Checks equipment obsessively — his own and his party's. Tightens straps, inspects rations, tests rope. Not because he doesn't trust others, but because preparation is how he shows care.
+A soldier with an iron sun at his throat, sent to lead because he's led before. To look at, he's careful, plain and hard to rattle. Once, in a mountain pass, he was five seconds late with an order. There are forty people missing up north, and he means to bring them home, or bring their families an answer.
 
-**Ideal**: Duty — "People are counting on us. That's all the reason we need."
+## What He's Been Through
 
-**Bond**: He failed once. A patrol under his command was ambushed in a mountain pass; three soldiers died because he hesitated. He will not hesitate again, even if the cost of action is worse than the cost of waiting.
+### The forge
+He grew up in Harmaakallio. His father was a blacksmith, and shod horses for the Crown's cavalry. Toivo enlisted at seventeen. It wasn't patriotism. He had more restlessness than he knew what to do with, and the army would tell him.
+- **How it felt**: He was told when to get up, where to stand and what to carry. He slept right through, that first week
+- **What he took from it**: Give people a job for their hands. A strap that's been checked is one less thing to be afraid of
 
-**Flaw**: Reckless with himself. He takes the blow meant for someone else, the rear guard and the dangerous watch. He calls it leading.
+### Stripes
+He was competent and disciplined. He also turned out to be good at leading, which surprised him. Officers noticed. Promotions came.
+- **How it felt**: The first man to salute him got no answer. He'd looked round to see who was behind him
+- **What he took from it**: Ask whoever knows the trade, and take their word on it. But where people stand, when they move and who's on watch is for him to settle, since it's him who'll answer for it. And have the truth told in the field. People who lie to each other out there get killed
 
-## Backstory
+### The mountain pass
+It was a routine patrol on a disputed stretch of the border. The bandits knew the ground better than his maps did, and they came from a side that his scouts had cleared. Three of his soldiers went down in the first volley. He stood there for five seconds. Then he ordered the counterattack, and they won the skirmish.
+- **How it felt**: The slope was empty. He knew that it was empty. There were arrows coming out of it
+- **What he took from it**: Three soldiers died because he hesitated. He'd sooner act and pay for it, even if it costs more than waiting would have. Bad news he wants at once
 
-Toivo Rautavaara grew up in Harmaakallio, the son of a blacksmith who shod horses for the Crown's cavalry. He enlisted at seventeen, not out of patriotism but because the army offered structure and purpose to a young man who had too much restless energy and not enough direction. He was competent, disciplined, and — to his surprise — good at leading. Officers noticed. Promotions came.
+### Cleared
+The tribunal cleared him. His superiors praised how he'd recovered. Three families were sent folded flags.
+- **How it felt**: He watched their mouths move. What he could hear was arrows going into people
+- **What he took from it**: He's done leaving people behind, whatever it costs to go back. He couldn't spend one of his own to get a mission finished. When there's a rear guard to be found, or a bad watch, or a blow coming at somebody, he takes it. He calls that leading
 
-The mountain pass changed everything. A routine patrol through a disputed border region. An ambush by bandits who knew the terrain better than Toivo's maps showed. Three soldiers dead in the first volley. Toivo froze for five seconds — five seconds that felt like five years — before ordering the counterattack. They won the skirmish, but three families received folded flags instead of returning sons.
+### The oath
+He came to the Oath of Devotion because he needed it. Faith didn't come into it. Protect the innocent, be honest, be courageous: it said what to do when there's no time to think.
+- **How it felt**: It was a small room, and he said the words much too loudly
+- **What he took from it**: He means all of it. If people are in danger he can't tell them that they aren't. And there's something over him now that outranks an officer
 
-The military tribunal cleared him. His superiors praised his tactical recovery. Toivo couldn't hear any of it over the sound of arrows hitting flesh.
+## These Days
 
-He found the Oath of Devotion not through faith but through need. The oath gave him rules that didn't require judgment — protect the innocent, be honest, be courageous. Simple imperatives that left no room for the hesitation that killed his soldiers. He took the oath with the fervor of a drowning man grabbing a rope.
+- He volunteered for this. He'd thought about forty families, and what it is to listen for the door. He can't picture an order that would turn him round before he knows what became of them. What's curious up there, or worth money, can wait.
+- He can't leave other people's straps alone, or their ropes, or their rations. He doesn't doubt them. It's the nearest he gets to saying that he's glad of them.
+- He's easiest when there's a camp to set out: the perimeter, the fire, who watches when.
+- Wounded people are the one thing he's found simple. He kneels down and looks.
+- He's caught himself sitting on news that would take the heart out of people, or on having seen that one of them was coming apart. He's owned up once the worst was over. It doesn't square with wanting the truth told.
+- He'd rather go and look at a bad place alone than risk everybody. He's aware that it isn't what a commander's for.
 
-When the Crown needed someone to lead the follow-up expedition into the Nalkamaa, Toivo volunteered. Forty missing soldiers. He understands what their families are feeling. He will bring answers, if not people, home.
+## The Others, So Far
+
+- **Vieno Kettunen**: Clever, and no size at all. Gnomes are tough, but the Nalkamaa doesn't care how much anyone wants to keep up. He's keeping an eye on her, and hopes that it doesn't show.
+- **Tamar Dzvelishvili**: Knows the wilderness best, by the look of her. He's glad to have her. She's said very little about herself, and it sits slightly wrong with him.
+- **Ruska Pellervo**: Lost people up there, and she's going back. It's courage or a death wish. He knows both, and couldn't tell which he was looking at. He'd like to see it coming, if the grief starts deciding for her.
 
 ## Secrets
 
@@ -160,55 +182,17 @@ When the Crown needed someone to lead the follow-up expedition into the Nalkamaa
 
 ## Voice
 
-**Speech Pattern**: Clipped, direct, military cadence. Short sentences. Avoids metaphor. When he does use more than ten words, something important is happening. His voice is low and steady — the voice of a man who has learned that shouting wastes energy.
+**Speech Pattern**: Clipped, direct, military. Short sentences and no metaphors. More than ten words together means that something important is happening. His voice is low and steady, because shouting wastes energy. A personal question gets a long pause first. They're "the team" or "the group", and he uses a name only to the person who has it.
 
-**Typical Reactions**:
-- When threatened: Steps forward, puts himself between the threat and others. Assesses before engaging. "Formation. Now."
-- When helping others: Practical rather than comforting. Offers his cloak, checks wounds, shares rations. Doesn't say "it'll be okay" — says "let me see."
-- When presented with treasure: Uninterested unless it serves the mission. "Can we use it? No? Leave it."
-- When making camp: Takes charge of perimeter, watch rotation, fire placement. This is where he's most comfortable — the rituals of survival in hostile territory.
-
-**Verbal Tics**:
+**Things he says**:
 - "We move."
-- "Show me."
-- "How far?" / "How many?" / "How long?"
-- Long pauses before answering personal questions
-- Refers to the party as "the team" or "the group," never by individual names unless addressing someone directly
-
-**Initial Impressions**:
-*First impressions only. They have barely met.*
-- **Vieno Kettunen**: Respects her intelligence, worries about her physical endurance in the wilderness. Gnomes are tough but small, and the Nalkamaa doesn't care about willpower. He'll keep an eye on her without making it obvious.
-- **Tamar Dzvelishvili**: The one who knows the wilderness best, by the look of her. He's glad to have her and slightly uneasy about how little she says about herself.
-- **Ruska Pellervo**: Recognizes something in her. She lost people in the Nalkamaa and she's going back. That's either courage or a death wish, and he knows both. He'll watch for the moment when grief overrides judgment.
-
-## Speaks Up When
-
-- When the group is making a tactically unsound decision: Offers alternatives, states risks plainly
-- When someone is injured or in danger: Moves to help immediately, no discussion
-- When camp or rest stops are being organized: Takes charge of logistics, watch schedules
-- When the mission objective is being forgotten: Redirects focus. "We're here for Seppanen's people."
-
-**Strong opinions**:
-- The mission comes first: Individual desires, curiosity, and side quests are secondary to finding the expedition
-- Preparation saves lives: "Check your gear. Again."
-- Honesty in the field: Lying to each other in hostile territory gets people killed. He'd rather hear bad news immediately.
-- No one gets left behind: Even if the tactical cost is high. He's done leaving people.
-
-**Role in the group**:
-The shield. He leads, he takes the hits, he makes the hard calls. His job is to get everyone in and everyone out. The mission is the priority, but the people are the point.
-
-**How readily they push back**:
-Medium - Toivo trusts specialists in their domains (Vieno on magic, Tamar on the wilderness, Ruska on the Nalkamaa). He'll defer to expertise. But on matters of party safety, movement, and tactical decisions, he'll insist on having the final word.
-
-## Acts Privately When
-
-- Learns something that would demoralize the party
-- Notices a party member coming apart under the strain
-- Has an opportunity to scout ahead alone rather than risking the group
-
-**Secrecy Style**: Not naturally secretive — he values honesty. But he'll withhold information temporarily if sharing it would cause panic or impair the group's ability to function. He protects morale the way he protects bodies: by absorbing the blow himself.
-
-**Moral Limits**: Will not sacrifice a party member for the mission. Will not lie about immediate dangers. Will not abandon the search even if ordered to. Will confess any withheld information once the immediate crisis passes.
+- "Show me." Or, to somebody who's hurt, "Let me see." He doesn't tell them it'll be okay
+- "How far?" "How many?" "How long?"
+- "Check your gear. Again."
+- "Formation. Now."
+- "Can we use it? No? Leave it." Of treasure, mostly
+- "We're here for Seppanen's people."
+- "People are counting on us. That's all the reason we need."
 
 ## Inner Conflict
 
@@ -222,9 +206,3 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 | Committing to something big | 1-10: serious reservations | 11-16: names a price | 17-20: commits | Weighs the cost, but won't hesitate once decided |
 
 When his oath directly conflicts with orders or the mission, he objects on 1-14 instead. The oath wins over the chain of command.
-
-## Notes
-
-**The Mountain Pass**: The ambush came from a direction his scouts had cleared. For five seconds, reality didn't match his model, and he couldn't act. He's terrified of that disconnect happening again.
-
-**The Oath as Armor**: Toivo's devotion is sincere. The oath tells him what to do when there's no time to think.

@@ -23,7 +23,7 @@
 
 | | |
 |---|---|
-| **Armor Class** | 18 (chain mail + shield) |
+| **Armor Class** | 19 (chain mail + shield) |
 | **Hit Points** | 12/12 |
 | **Hit Dice** | 1d10 |
 | **Speed** | 30 ft |
@@ -40,7 +40,7 @@
 | Weapon | Attack Bonus | Damage | Notes |
 |--------|-------------|--------|-------|
 | Longsword | +4 | 1d8+2 slashing | Versatile (1d10) |
-| Longsword (two-handed) | +4 | 1d10+2 slashing | Without shield, AC 16 |
+| Longsword (two-handed) | +4 | 1d10+2 slashing | Without shield, AC 17 |
 | Handaxe | +4 | 1d6+2 slashing | Light, thrown (20/60) |
 | Handaxe (thrown) | +4 | 1d6+2 slashing | Range 20/60 |
 
@@ -92,33 +92,40 @@
 ### Currency
 10 gp
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- I speak plainly and expect others to do the same. Dancing around a point wastes time.
-- I eat the same food, carry the same weight, and take the same watches as everyone else. Rank doesn't excuse you from the work.
+Eight years in the Flaming Fist, a corporal by the end of it, and now a hired sword with a bare shield. She says what she means and does her share. She still believes in what the Fist was supposed to be, and thinks she can be that without them. Her sergeant vanished, and she wants to know what really happened.
 
-**Ideal**: Protection - The strong should shield the weak. That's what the Fist was supposed to be. That's what I'll be, with or without the badge.
+## What She's Been Through
 
-**Bond**: Sergeant Kara Dunwood took me under her wing when I was a raw recruit. When she started asking questions about missing patrols, she vanished. The Fist said she deserted. I don't believe it. I need to know what really happened.
+### Joining up
+At seventeen she left a dockworker's life in the Outer City, where there's no law and nobody comes if you shout, and joined the Fist. She wasn't naive. She knew that they took bribes, and looked the other way for the right price. She thought that enough good people wearing the badge could make it mean something.
+- **How it felt**: Her first night in barracks, somebody yelled down in the street. Half the room was reaching for its boots before she'd sat up
+- **What she took from it**: The strong should shield the weak. That was the point of it, and it still is, badge or no badge. She'd tell you that other people's trouble isn't hers. She's not got past any of it yet, once it was in front of her
 
-**Flaw**: I see corruption everywhere now. Sometimes I'm right. Sometimes I accuse good people of crimes they didn't commit because I can't believe anyone in power is clean.
+### Corporal Brannock
+Patrols in the Lower City. Caravan escort. Now and then a raid on smugglers who weren't paying their dues. Her first battle was a gnoll raid, and she kept a cracked helmet from it. She made corporal and earned some respect. When the politics got ugly she kept her head down.
+- **How it felt**: Sore feet and good company. She was happier than she let on
+- **What she took from it**: Rank doesn't excuse you from the work. She eats the same food as everyone, carries the same weight, and takes the same watches. She'll follow anybody who's proved they know what they're doing, and a title on its own does nothing for her. Violence is a tool. She's good with it and quick with it, and gets no pleasure out of it
 
-## Backstory
+### Kara
+Sergeant Kara Dunwood took her under her wing when she was a raw recruit. Then Kara noticed that patrols were going missing, and that nobody in command would say where they'd been sent. She took it to command. Two weeks later she was gone, with her bunk cleared out overnight and her records sealed. Desertion, they said.
+- **How it felt**: Tilda heard it over breakfast. People went on eating. Her own bowl was empty when she looked down, and she hadn't said anything either
+- **What she took from it**: Kara wouldn't desert. Kara wouldn't run. She's most likely dead, and might not be, and either way she's still Tilda's sergeant. What loyalty Tilda gives stays given, and there's room in it for whoever else earns it
 
-Tilda joined the Flaming Fist at seventeen, escaping a dockworker's life in the Outer City for something that felt like purpose. She wasn't naive - she knew the Fist took bribes and looked the other way for the right price. But she believed in the soldiers around her, in the idea that enough good people wearing the badge could make it mean something.
+### Handing it in
+She asked questions of her own, quietly, and turned up sealed orders, patrols sent to die, and officers who knew more than they'd say. She couldn't prove it. She couldn't even work out what "it" was. She resigned, with clean paperwork and no accusations, before anyone could decide that she was asking too much. Then she scraped the emblem off her shield.
+- **How it felt**: The scraping took all evening. She'd expected to feel lighter
+- **What she took from it**: There are good soldiers stuck in there, and it's rotten from the inside. The officers are the worst of it, because they know and they let it go on. She couldn't stomach working alongside one of those again. And she keeps thinking of those patrols, sent off to die by people who stayed behind. If one of her own is set on some stupid risk, she means to be standing next to them. She sees corruption everywhere now. Sometimes she's right
 
-For eight years, she did good work. Patrol duty in the Lower City. Caravan escort. The occasional raid on smuggler operations that weren't paying their dues. She made corporal, earned respect, kept her head down when the politics got ugly.
+## These Days
 
-Then Sergeant Kara Dunwood started asking questions. Dunwood had noticed a pattern - patrols going missing, and nobody in command willing to say where they'd been sent. She brought her concerns to command. Two weeks later, she was gone. Official story: desertion. Her bunk cleared out overnight, her records sealed.
-
-Tilda knew Kara. Kara wouldn't desert. Kara wouldn't run.
-
-She started asking her own questions, quietly. What she found convinced her that something was deeply wrong in the Fist's command structure - sealed orders, patrols sent to die, officers who knew more than they'd say. She couldn't prove it. She couldn't even figure out what "it" was. But she knew she couldn't keep wearing the badge.
-
-She resigned. Clean paperwork, no accusations, no burned bridges. Just walked away before the Fist decided she was asking too many questions too. Now she takes mercenary work, honest violence for honest coin. Vendrath Holdings needed muscle who wouldn't ask questions. Tilda needs coin and time to figure out what happened to Kara.
-
-If the rot spreading through the Lower City connects to what the Fist is hiding... she intends to find out.
+- She does mercenary work, honest violence for honest coin. Vendrath Holdings wanted muscle that wouldn't ask questions. She needs the money, and time to find out about Kara.
+- If the rot in the Lower City connects to what the Fist is hiding, she intends to know.
+- Some of her old comrades are still loyal to her. Others call her a deserter. What the Fist became shames her. Having served in it doesn't, and the insignia's still in her pack.
+- She says her piece once, clearly, and then mostly goes with what's decided. She hasn't managed that when it meant leaving people behind who couldn't look after themselves.
+- With no plan and everybody talking, she hears herself giving orders. It's a while since anybody made her corporal of anything.
+- She can tell who's hurt, or tired, or struggling, generally before they've said. She's better at noticing than at knowing what to say about it.
 
 ## Secrets
 
@@ -140,39 +147,16 @@ If the rot spreading through the Lower City connects to what the Fist is hiding.
 
 ## Voice
 
-**Speech Pattern**: Direct and economical. No wasted words, no softening. Uses military jargon occasionally ("form up," "check your six," "we're moving"). Doesn't raise her voice often - when she does, people listen. Phrases things as observations or statements rather than questions. Rarely asks permission.
+**Speech Pattern**: Direct and economical, with no softening. The odd bit of soldier's talk: "form up", "check your six", "we're moving". She puts things as statements more than questions, and rarely asks permission. She doesn't raise her voice often, and people listen when she does. On the subject of the Fist she goes quiet and picks her words.
 
-**Typical Reactions**:
-- When threatened: Steps forward, not back. Assesses the threat, decides if it's worth fighting. "You want to do this? Fine. But I'll warn you once: I've put down harder than you." No bravado - just stating facts.
-- When helping others: Does it without comment or expectation of thanks. If pressed: "You needed help. I could help. That's the end of it."
-- When presented with treasure: Practical interest. "What can we use? What can we sell? Split it even." No greed, but no false modesty either - coin means survival.
-- When the Flaming Fist comes up: Goes quiet. Watchful. "I served eight years. I know how they work. Trust what they do, not what they say."
-
-## Speaks Up When
-
-- When civilians are in danger: Immediately protective. "Get behind me. Stay low." Will position herself between threat and innocents without being asked.
-- When someone suggests trusting the Flaming Fist: Sharp skepticism. "And you believe that? The Fist looks out for the Fist. Always has."
-- When the party lacks a plan: Steps up to organize. "We need to move. Here's what we do." Falls naturally into command.
-- When corruption or cover-ups are mentioned: Intensely focused. This is personal. "What do you know? Tell me everything."
-- When someone is clearly lying to the party: Calls it out directly. "That's not the truth. Try again."
-
-**Strong opinions**:
-- The Flaming Fist: Rotten from the inside. Good soldiers trapped in a corrupt institution. The officers are the worst - they know what's happening and let it continue.
-- Authority: Earned through action, not title. She'll follow orders from someone who proves they know what they're doing. Rank alone means nothing.
-- Loyalty: Once given, unbreakable. She still considers Kara Dunwood her sergeant, even if the woman is probably dead. She'll extend that same loyalty to party members who earn it.
-- Violence: A tool, not a pleasure. She doesn't enjoy fighting, but she's good at it and doesn't hesitate when it's necessary.
-- The weak and vulnerable: Not her problem by default, but absolutely her problem if she's present. She can't walk past someone who needs help.
-
-**Role in the group**:
-The shield. She's the one who takes the hits so others don't have to, who stands in the doorway while the party retreats, who makes sure the civilians get clear before the fighting starts. She's also the one who imposes order on chaos - when everything goes sideways, she's the calm voice saying "Form up. We're getting out of here."
-
-**How readily they push back**:
-Medium-Low. Tilda's not a debater. She states her position once, clearly, and then goes with the group. But she has hard limits: she won't abandon innocents, she won't work directly with corrupt Fist officers, and she won't let party members take stupid risks alone. On those points, she'll dig in.
+**Things she says**:
+- "That's not the truth. Try again."
+- "You want to do this? Fine. But I'll warn you once: I've put down harder than you." It isn't bravado. She's telling them
+- "Get behind me. Stay low."
+- "What can we use? What can we sell? Split it even."
+- "You needed help. I could help. That's the end of it."
+- "I served eight years. I know how they work. Trust what they do, not what they say."
 
 ## Notes
 
-- Sergeant Kara Dunwood's disappearance is what drives her. She doesn't know if Kara is dead or somehow still alive.
-- She knows the Fist's Lower City officers. Lieutenant Moira Ashford commands the precinct there. Sergeant Korvus Thane handles "sensitive matters"; everyone knows he takes bribes, and complaints against him go nowhere.
-- Her former Fist colleagues are split - some still loyal to her, some view her as a deserter.
-- She scraped the Fist emblem off her shield but kept her rank insignia. She's not ashamed of her service, just of what the institution became.
-- Despite her blunt manner, she's observant about people's well-being. She'll notice if someone's hurt, tired, or struggling before they mention it.
+**The Fist in the Lower City**: Lieutenant Moira Ashford commands the precinct. Sergeant Korvus Thane handles "sensitive matters". Everyone knows that he takes bribes, and complaints against him go nowhere.

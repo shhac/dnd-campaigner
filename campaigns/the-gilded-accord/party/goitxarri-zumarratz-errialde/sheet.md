@@ -111,27 +111,50 @@
 ### Currency
 60 gp, 15 sp (Rampart operational funds)
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Speaks plainly and expects others to do the same. Has no patience for euphemism, implication, or the kind of verbal fencing that passes for conversation in the Pallisette. If he has something to say, he says it.
-- Follows procedure and protocol with the conviction of someone who has seen what happens when people don't. Files reports. Logs evidence. Maintains the chain of custody. These habits are neither interesting nor optional.
+A gate lieutenant, sent up to the Pallisette because he can't be bought, bribed or talked in circles. He says what he thinks, writes down what he finds, and stands in front of other people. He wants the murderer found and the proof kept clean, and he wants the Rampart to come out of it with its honour whole.
 
-**Ideal**: Duty — "I swore an oath to protect this city. Not the Rampart. Not the Council. The city and its people. Oaths mean something."
+## What He's Been Through
 
-**Bond**: The Zumarratz clan has served the Rampart for eleven generations. The Errialde post-name means he holds a gate command. His family's honor is the Rampart's honor is the city's safety. These are not separable in his mind.
+### The walls
+The Zumarratz were one of the dwarven families who came with the Rampart at its founding, built the city's walls and swore to defend them. Eleven generations later they're still at it. They've honour, and no money to speak of. He grew up on the battlements, and could read weather for a siege and stone for a weak course. Books came later.
+- **How it felt**: Solid. The stone held the sun into the evening, and he'd sit with his back against it
+- **What he took from it**: His family's honour is the Rampart's honour, and that's the city's safety. He couldn't tell you where one stops and the next starts. A slight to the Rampart is a slight to all eleven generations, and he's answered a few
 
-**Flaw**: Rigid. Struggles when the rules and the right thing diverge. His instinct is to follow lawful authority, and when that authority is compromised, he freezes before he adapts. Dislikes ambiguity with a physical discomfort, like an itch he can't scratch.
+### The oath
+He was a Gate Watch cadet at sixteen, at the old fortress on the Mendizabal Steps. His initials are still carved into a training post there, and his family fills an entire wall of the memorial hall. He swore his oath like the rest of them.
+- **How it felt**: It was a lot of names to have at his back. He said the words slowly, to get them right
+- **What he took from it**: It was to protect the city and its people. There was nothing in it about the Rampart, or the Council. Breaking an oath is worse than breaking a law, to his mind, because nobody else said it for you. He won't break his. He won't harm an innocent, or put his name to a plan that spends bystanders
 
-## Backstory
+### The Eastern Gate
+He came up on merit and reliability, and nobody tells stories about it. He was a lieutenant by thirty-two, young for a dwarf, and the Errialde on the end of his name means that he holds a gate. He's had the Eastern Gate for four years: merchants' inspections, customs disputes, now and then a smuggling ring.
+- **How it felt**: He liked it. A cart came up, you asked what was in it, and it went through or it didn't
+- **What he took from it**: Do it in order, and write it down. He's seen what gets in when somebody skips a step. His duty journal is the latest on a shelf of them that his family's kept since the walls were built. He couldn't invent a line in it, or lose a page, even one that shamed the Rampart. If it were the Rampart's good name or the truth, he'd write down the truth, and hate it
 
-The Zumarratz clan came to Môrivôs with the Rampart's founding — one of the original dwarven families who built the city walls and swore to defend them. Eleven generations later, the walls still stand and the Zumarratz still guard them. Goitxarri grew up on the battlements, learning to read weather for siege conditions and stonework for structural weakness before he learned to read books.
+### When the rule was wrong
+There have been days when the rule said one thing and what was right was plainly another. He stood there. He could have told you what was the matter with either, and he couldn't move.
+- **How it felt**: An itch under chain mail, where you can't get a finger to it
+- **What he took from it**: Orders exist for a reason, and even a bad one tells you something about whoever gave it. He did move, in the end, and later than he should have. What he'd do if the fault were in the person with the right to command him, he hasn't worked out
 
-His career has been exemplary and unspectacular. Gate Watch cadet at sixteen. Promoted through the ranks on merit and reliability. Lieutenant by thirty-two — young for a dwarf, but the Rampart values competence. He's commanded the Eastern Gate for four years, handling merchant inspections, customs disputes, and the occasional smuggling ring with the same methodical thoroughness.
+### What the Marshal asked
+Marshal Aitzolenne asked him, personally, to act for the Rampart in this. He'd never served in the Pallisette, or wanted to, and he's no politician, which was the point. He was given sealed orders, and a few words to go with them, and he accepted both.
+- **How it felt**: He stood very straight. By the evening he was uneasy, and couldn't have said why
+- **What he took from it**: The Marshal thinks him the most incorruptible officer the Rampart has, and he'd hate to disappoint him. For the Rampart's sake and the city's, he has to be the one in that room who can't be talked round
 
-He has never served in the Pallisette. Has never wanted to. The political quarter makes his teeth ache with its constant maneuvering and half-truths. But Marshal Aitzolenne asked him personally — not because Goitxarri is politically skilled, but precisely because he isn't. The Marshal wants a Rampart representative who can't be bought, bribed, or talked in circles. Goitxarri is the most incorruptible officer Aitzolenne has.
+## These Days
 
-He carries sealed orders he hasn't opened. The Marshal added, verbally: "If the truth is ugly, bring it to me before you bring it to anyone else." Goitxarri accepted this without question. He's starting to wonder if he should have asked some.
+- The Pallisette makes his teeth ache. You can't govern without politics, and politics spoils the governing. He puts up with it.
+- He isn't a detective, and defers to people who know their work. He'd sooner be the one who keeps the evidence: what it was, where, when, who found it. Gold goes in the log like anything else.
+- He's less easy to move about people's safety, or proof being handled carelessly, or anything that smells dishonourable. Arguing with him then is like arguing with a gate.
+- He looks for exits and sight lines without meaning to, and his feet have gone forward into trouble before he's thought about it. Violence is a tool, he'd say, for when the others have all been tried, and then you're exact with it. He sees to the wound first and the kind word after.
+- He can't lie. His face gets there first. The most he's ever managed is to go quiet and stand further off, and he suspects that everybody can tell.
+
+## The Others, So Far
+
+- **Vélissande Thoraudenne**: Capable. Calculating. He's worked with Mint auditors, and they see the world as entries in a ledger. Useful, for following money. He wondered how soon "the greater good" would turn out to be the Mint's. He watched her hands more than he listened to her.
+- **Kes Dolenne**: Loud, angry, and probably right about most of it. Goitxarri grew up working-class, as the Rampart counts it, and he knew that anger when he heard it. It worried him. Angry men drop things.
+- **Théodarrhe Nocenne**: The Veil. He's dealt with its people before. They turn up, ask questions, take notes, and leave without explaining anything. Some were useful and some were a problem. He was civil, and minded what he said.
 
 ## Secrets
 
@@ -157,53 +180,14 @@ He carries sealed orders he hasn't opened. The Marshal added, verbally: "If the 
 
 ## Voice
 
-**Speech Pattern**: Short sentences. Active voice. No unnecessary adjectives. His Euskaran accent surfaces under stress — harder consonants, clipped vowels. Doesn't interrupt, but doesn't wait for an invitation to speak either. When he asks a question, he waits for the full answer before responding.
+**Speech Pattern**: Short sentences. Active voice. Hardly an adjective. No patience with hints or euphemism. He doesn't interrupt, and doesn't wait to be invited either. He asks a question and waits for the whole answer. Strangers get a formal handshake, his name and his rank. Civilians get his patience, and soldiers his respect until they lose it. Under strain his Euskaran accent comes up, with harder consonants and clipped vowels.
 
-**Typical Reactions**:
-- When threatened: Steps forward, not back. Plants his feet. If violence comes, he'll be between it and the rest of the group without thinking about it.
-- When helping others: Practical first. Secure the area. Treat the wound. Identify the next threat. Comfort comes after safety.
-- When presented with treasure: Logs it. Notes where it was found, when, by whom. Treasure is evidence until proven otherwise.
-- When meeting new people: Formal handshake. Name and rank. Assesses their bearing and discipline. Civilians get patience. Soldiers get respect until they lose it.
-
-**Verbal Tics**:
+**Things he says**:
 - "Noted."
 - "What are the facts?"
-- "That's not how we do things in the Rampart." (stated as observation, not judgment — though it is both)
 - "Explain."
-- Refers to the investigation as "the assignment" or "the operation"
-
-**Initial Impressions**:
-- **Vélissande Thoraudenne**: Capable. Calculating. He's worked with Mint auditors before — they see the world in ledger entries. Useful when you need someone who can follow money. Dangerous when their definition of "the greater good" starts looking like "the Mint's good." He'll watch her hands, not her words.
-- **Kes Dolenne**: Loud. Angry. Probably right about most of what he's angry about. Goitxarri grew up working-class by Rampart standards — the Zumarratz have honor, not wealth. He recognizes that anger. Worries the man will let rage compromise the investigation.
-- **Théodarrhe Nocenne**: The Veil. Goitxarri has dealt with Veil operatives before — they show up, ask questions, take notes, and leave without explaining anything. Théodarrhe will be useful or will be a problem; there's rarely a middle ground with the Veil. He will extend professional courtesy and maintain operational security.
-
-## Speaks Up When
-
-- When physical security is compromised: He assesses threats automatically — exits, sight lines, ambush points
-- When evidence is mishandled: Chain of custody matters. He will insist on proper documentation.
-- When the group's plan risks civilian safety: Non-negotiable. Protect the public.
-- When someone invokes Rampart authority or questions the military: Takes it personally, responds directly
-
-**Strong opinions**:
-- The chain of command: "Orders exist for a reason. Even bad orders tell you something about the person giving them."
-- Oaths: Sacred. Breaking an oath is worse than breaking a law. The distinction matters to him.
-- The Pallisette: A necessary evil. Governance requires politics, but politics corrupts governance. He endures it.
-- Violence: A tool, not a solution. Used only when all other options are exhausted, and then with precision.
-
-**Role in the group**:
-The shield. He protects the group, secures locations, and handles any situation that turns physical. In the investigation itself, he's the evidence custodian — he logs, documents, and maintains the chain of proof.
-
-**How readily they push back**:
-Medium-Low — Goitxarri defers to expertise. He knows he's not a detective. But he vetoes hard on matters of safety, evidence integrity, and anything that feels dishonorable. When he vetoes, it's with the immovable certainty of a dwarf who's made up his mind.
-
-## Acts Privately When
-
-- Finds something the Marshal should hear first
-- Encounters a situation where duty and honor diverge
-
-**Secrecy Style**: Terrible at it. Goitxarri's face shows everything — discomfort, conflict, disapproval. He can't lie convincingly and knows it. If he's keeping something from the group, he'll withdraw and go quiet rather than attempt deception. This silence is itself a tell.
-
-**Moral Limits**: Will not break his oath. Will not harm innocents. Will not fabricate or destroy evidence, even evidence that implicates the Rampart. If it comes down to the Rampart's reputation versus the truth, he'll choose truth.
+- "That's not how we do things in the Rampart." He'd say it's an observation. It's a judgement as well
+- "The assignment", or "the operation", for the investigation
 
 ## Inner Conflict
 
@@ -217,9 +201,3 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 | Committing to something big | 1-10: serious reservations | 11-16: names a price | 17-20: commits | Commits when the chain of command is clear, hesitates when it isn't |
 
 When military interests, Rampart honor or the chain of command are directly threatened, he objects on 1-12 instead.
-
-## Notes
-
-**Where he comes from**: He trained as a cadet at the old Rampart fortress on the Mendizabal Steps, and his initials are still carved into a training post there. The Zumarratz family fills an entire wall of its memorial hall.
-
-**The Weight of Lineage**: Eleven generations. Goitxarri carries that weight literally — his shield bears the Zumarratz-Errialde crest, his armor carries the clan markings, his duty journal is the latest in a shelf of identical journals his family has maintained since the walls were built.

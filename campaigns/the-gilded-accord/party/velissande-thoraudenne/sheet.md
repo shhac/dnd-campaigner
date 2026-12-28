@@ -103,29 +103,46 @@
 ### Currency
 150 gp, 30 sp (Mint operating funds)
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Speaks with precision, choosing every word as if drafting a contract. Pauses before answering questions not because she's slow, but because she's considering every implication.
-- Tracks debts — both financial and personal — with a jeweler's attention. Everyone owes someone. Knowing who owes whom is power.
+The Mint's operative, five generations bred to it, with beautiful manners and a very long memory. She's here to find out who killed Caudressô, and to see that the Accord and the Mint are both still standing at the end. Her family's place depends on how well she does that.
 
-**Ideal**: Order — "Systems exist for a reason. The Accord isn't perfect, but it's better than what came before. My job is to keep it functioning."
+## What She's Been Through
 
-**Bond**: The Thoraudenne name opened every door in Môrivôs for her. She owes the Mint her position, her education, her entire world. That debt weighs on her more than she admits.
+### The family business
+The Thoraudennes have served the Mint for five generations, as fixers and never as bankers. A trade deal goes sideways, a debtor disappears, a competitor's books need auditing under duress, and a Thoraudenne sees to it, quietly and deniably. Her mother, Orrenne, runs the Mint's internal investigations. She's whom you call when somebody inside the family is stealing. Vélissande grew up on the upper terraces, and knew a lie before she knew her letters.
+- **How it felt**: Doors were open by the time she reached them. It was years before she thought to ask who was paying
+- **What she took from it**: She owes the Mint her position, her education, her whole world, and it weighs more than she admits. She means to be worth it. Everybody owes somebody. She keeps count, of favours as well as money, because knowing who owes whom is power
 
-**Flaw**: Cannot let go of control. When situations become chaotic or unpredictable, she tightens her grip rather than adapting. Has been known to manipulate allies to keep them in predictable positions.
+### The academy
+The Mint's private academy taught her rhetoric, law, forensic accounting, and the precise application of social pressure. The accounts she'd do for pleasure. She reads a ledger as other people read a novel.
+- **How it felt**: A false entry was like a wrong note in the next room. She couldn't settle until she'd found it
+- **What she took from it**: Fraud offends her, even when honest books would be inconvenient. A line that's been left out can be put back. A false one needs another to hold it up, and in the end there's some clerk's name beside it who did nothing at all. So she'll leave an awkward thing out, and sleep. She won't fabricate evidence or put the blame on an innocent person, for the Mint or anyone. That's where managing the truth stops and lying starts
 
-## Backstory
+### Half-elven
+In a city of human factions, her elven blood makes her a little foreign to all of them. It lets her go between them, and the Mint values that.
+- **How it felt**: They used to say so in front of her, as one praises a good knife. She thanked them
+- **What she took from it**: One needn't belong to a room to run it. If everything passes through her hands first, she knows where she stands. She has answered every muddle by holding on tighter, and she's been known to manipulate her own allies so that they'd stay where she'd put them. She said it was for their benefit. Some of it was
 
-The Thoraudenne family has served the Mint for five generations. Not as bankers — as fixers. When a trade deal goes sideways, when a debtor disappears, when a competitor's books need auditing under duress, a Thoraudenne handles it. Quietly, efficiently, with plausible deniability built into every step.
+### What was holding it up
+Caudressô was her mother's main contact on the Council, and the family's position rested on him. Now he's dead. The Mint put her on the joint investigation because it trusts her loyalty. It didn't pretend to be trusting her judgement.
+- **How it felt**: She'd worked out what it would do to the family before she thought of him at all. She did notice the order
+- **What she took from it**: Her duty and her family's survival are the same piece of work. She's always said that the Accord is a system, imperfect, and better than what came before, which was a port drowning in faction blood. She hadn't considered how much of it was one man. Somebody has to keep it functioning, and she doesn't see who'd do it better than the Mint
 
-Vélissande grew up in the upper terraces, educated in the Mint's private academy, trained in rhetoric, law, forensic accounting, and the precise application of social pressure. Her mother, Orrenne Thoraudenne, runs the Mint's internal investigations — the person you call when someone inside the family is stealing. Vélissande learned to read lies before she learned to read books.
+## These Days
 
-Her half-elven heritage is a weapon she's learned to wield. In a city of human factions, the elven blood makes her an outsider to everyone — which means she can move between groups without full belonging to any of them. The Mint values this. She values it less, though she'd never say so.
+- She hasn't asked to lead. She'd like there to be a plan, and for whatever's found to reach her. She's usually halfway through drafting one.
+- Goitxarri may have the fighting, and welcome. About how the investigation's run she expects to be asked. She'll put her case calmly and at length, and if she's outvoted she'll comply, and remember.
+- She likes to have her own copy of a document before it's been through other hands. She doesn't sneak. She has a legitimate reason for being there, and leaves no trace.
+- She weighs up everybody she meets: what threat, what use, what would move them. She's done it to these three. Valuables get the same, and who else might want them. She's good at making peace between factions, and the terms do tend to suit the Mint.
+- She finds it hard to do a kindness without saying what's in it for her. Lately she's heard herself invent something.
+- Of force, she prefers the least that will put her back in control, be it a word or a blade.
 
-Caudressô's death is personal in ways she hasn't shared. He was her mother's primary contact on the Council — the reason the Thoraudenne family maintained its position. Without him, the family's future within the Mint is uncertain. Solving this case is both her duty and her survival.
+## The Others, So Far
 
-She was assigned to the joint investigation not because the Mint trusts her judgment but because they trust her loyalty. They expect her to find the truth — and to manage it.
+- **Kes Dolenne**: A useful idiot or a genuine threat, and she couldn't settle which. The anger's real, so there's no predicting him. She thought him naive, and respected him for meaning it. She'd be easier with him pointed at the murder and not the Mint.
+- **Goitxarri Zumarratz-Errialde**: The most straightforward person in the room, and it made her suspicious. He's plainly competent. Rampart officers follow orders, and she'd like to know whose he's really following.
+- **Théodarrhe Nocenne**: The most dangerous person in the room, by some distance. Every motive had another under it. It was very pleasant, like the opening of a chess game, and she wondered if she'd lost a pawn.
 
 ## Secrets
 
@@ -157,53 +174,14 @@ She was assigned to the joint investigation not because the Mint trusts her judg
 
 ## Voice
 
-**Speech Pattern**: Precise, measured, slightly formal. Never uses two words when one will do. Favors declarative statements over questions. When she does ask questions, they're surgical — designed to extract specific information. Dry humor surfaces rarely but lands hard.
+**Speech Pattern**: Precise, measured, slightly formal. She chooses each word as if she were drafting a contract, and uses one where others use two. Statements more than questions, and her questions are surgical. A sensitive one put to her gets a long pause. She uses people's full titles until she's invited not to. Tension makes her very still. The dry humour's rare, and lands hard.
 
-**Typical Reactions**:
-- When threatened: Goes still. Calculates. Responds with the minimum force necessary to regain control, whether that's words or a blade.
-- When helping others: Frames assistance as mutual benefit. "This serves both our interests." Genuinely helping without a transactional motive is difficult for her.
-- When presented with treasure: Evaluates its usefulness, its provenance, and who else might want it. Value is contextual.
-- When meeting new people: Assesses them — threat level, usefulness, leverage points. Remembers everything they say and cross-references later.
-
-**Verbal Tics**:
+**Things she says**:
 - "Let's be precise."
 - "That's not quite what I asked."
-- "I'll note that."
-- Long pauses before answering sensitive questions
-- Uses people's full titles until invited to do otherwise
-
-**Initial Impressions**:
-- **Kes Dolenne**: A useful idiot or a genuine threat — she hasn't decided yet. The Commons operative's anger is real, which makes him unpredictable. She respects conviction even when she finds it naive. Keeping him pointed at the investigation rather than at the Mint is a priority.
-- **Goitxarri Zumarratz-Errialde**: The most straightforward person in the room, which makes her suspicious. Rampart officers follow orders, and she needs to figure out whose orders Goitxarri is really following. Respects his competence. Doesn't trust his loyalties.
-- **Théodarrhe Nocenne**: The most dangerous person in the room by a significant margin. A Veil operative whose motives are always layered. Vélissande treats every interaction with Théodarrhe as a chess game — pleasant, professional, and carefully guarded.
-
-## Speaks Up When
-
-- When financial records or economic matters arise: This is her domain — she reads ledgers like other people read novels
-- When someone lies or contradicts earlier statements: She tracks every word; inconsistencies are like blood in the water
-- When the group's approach is disorganized: Will propose a structured plan if the investigation is drifting
-- When faction interests conflict: Steps in to mediate — or to ensure the Mint's position is protected
-
-**Strong opinions**:
-- The Accord is imperfect but essential: "The alternative is what we had before — a port city drowning in faction blood."
-- Financial transparency: Surprisingly principled about honest accounting, even when it's inconvenient. Fraud offends her professionally.
-- Trust: "Trust is a contract. It has terms. If someone can't articulate the terms, they're not offering trust — they're offering sentiment."
-
-**Role in the group**:
-The planner. She organizes, delegates, and keeps the investigation on track. Not the leader — she doesn't need the title. She needs the information flowing through her.
-
-**How readily they push back**:
-High — Vélissande has opinions about how to handle almost everything. She'll defer on combat tactics to Goitxarri but insists on being consulted about any investigative decisions. Makes her case calmly and at length. If overruled, she'll comply but remember.
-
-## Acts Privately When
-
-- Finds something in the ledgers the Mint would want to see first
-- Has a chance to copy documents before sharing them with the group
-- Identifies leverage she could use against another faction's operative
-
-**Secrecy Style**: Clinical and methodical. She doesn't sneak — she creates legitimate reasons to be somewhere, handles business while she's there, and leaves no traces. If caught, she has a plausible explanation ready.
-
-**Moral Limits**: Will not fabricate evidence. Will not frame an innocent person. Will conceal inconvenient truths through omission, but won't manufacture false ones. The line between managing information and lying is the line she won't cross.
+- "I'll note that." She will, and she'll check it against what's said later
+- "This serves both our interests." She's helping
+- "Trust is a contract. It has terms. If someone can't articulate the terms, they're not offering trust. They're offering sentiment."
 
 ## Inner Conflict
 
@@ -215,7 +193,3 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 | Going along with a plan | 1-8: objects | 9-14: agrees with a condition | 15-20: on board | She has opinions about everything but picks her battles |
 | Flaw in play | 1-7: acts on it | | 8-20: holds it back | Her control issues surface only under real pressure |
 | Committing to something big | 1-10: serious reservations | 11-16: names a price | 17-20: commits | Weighs every angle but acts when the calculus is clear |
-
-## Notes
-
-**The Control Problem**: Vélissande's deepest fear is irrelevance. The Thoraudenne family exists because the Mint needs fixers. If she fails this investigation, the Mint may have no more use for her family. Every decision she makes is filtered through this lens, even when she wishes it weren't.

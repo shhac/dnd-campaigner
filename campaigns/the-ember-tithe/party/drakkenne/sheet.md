@@ -99,93 +99,48 @@
 ### Currency
 None. Whatever coin she had went to food on the march north.
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Assesses threats before she assesses people — doors, exits, weapons, terrain
-- Shows care through actions, not words — fixes things, stands watch, covers flanks
+A foot soldier from the frontier infantry who can tell people where to stand. She isn't anybody's captain and doesn't want to be. Eleven people walked north because she said to, and six of them got here. She doesn't need to like this lot to keep them breathing.
 
-**Ideal**: Survival isn't selfish. Keeping yourself alive means you can keep others alive. Dying for a cause is easy; living for one is work.
+## What She's Been Through
 
-**Bond**: These people need someone who knows which end of a sword to hold. That's me. I don't need to like them to keep them breathing.
+### The practice post
+In her first year in the infantry she held her sword wrong. It came back off the post and laid her jaw open. The scar's pale and a bit raised, and it aches in cold weather.
+- **How it felt**: There was a second before the blood when she thought that nobody had seen
+- **What she took from it**: Keep your grip right and keep your kit right. She tells people that it was combat. It's such a small lie to have looked after for so long, and she'd still sooner show them a fresh wound than own up to it
 
-**Flaw**: She mistakes vulnerability for weakness — in herself and others. Emotional openness feels like a tactical liability.
+### Holding a bit of wall
+She was rank and file. She held her section, ran patrols, ate what the quartermaster handed out and kept her kit clean, and her name never appeared on a dispatch. It wasn't glamorous and she hadn't asked it to be.
+- **How it felt**: It suited her. You knew where your bit of wall stopped and the next soldier's started
+- **What she took from it**: The wall's for whoever is behind it. She's never been able to see another reason for having soldiers, so spending the people behind it to save the wall makes no sense to her, whoever gives the order. The ones who talked loudest in barracks were hardly ever the ones who knew what to do, and the ones who wanted to be heroes died of it
 
-## Backstory
+### The yard
+Her unit was at a watchtower on the northern road, two days' march from Kethenvari. Word came that the capital had fallen before they saw the smoke. The chain of command lasted a few hours. Her sergeant drank himself insensible, two soldiers had deserted before dawn, and the rest stood in the yard and screamed at each other.
+- **How it felt**: She kept looking at the sergeant's boots. He'd always been on at them about boots
+- **What she took from it**: An order's worth what the person giving it is worth, that day. She'll carry out one that she thinks is stupid, once she's said so. She won't carry out one that gets people killed for nothing, and it'd make no odds if it came from Verdakho. She also saw what a room full of feeling does when something wants doing
 
-Drakkenne was rank-and-file. Not a captain, not a hero, not anyone whose name appeared on a dispatch. She held a section of wall, ran patrols, ate what the quartermaster handed out, and kept her kit clean. The Valduri frontier infantry was not glamorous work and she did not require it to be.
+### We go north
+She said it once and started walking. North was away from the Communion's advance, the ground there favoured small groups, and there were waystations with wells and walls. Eleven followed. Thirst took one, then there was a fall, an infection and a Communion patrol. One sat down and wouldn't stand up again.
+- **How it felt**: The patrol was the easy one to understand. They were professionals, and not stupid, and she's got no time for anyone who talks as if they were. She'd never run out of things to say to somebody before, and she had so few to start with
+- **What she took from it**: They're hers, all five, because it was her that said north. She couldn't have prevented it, and that doesn't take any off the count. You don't leave the wounded while there's anyone who can lift. And you hold yourself together, because she's seen where it goes when somebody stops. She may have learnt that last one too well: anyone opening up in front of her looks to her like the start of sitting down
 
-When the Ash Veil Communion came, her unit was stationed at a watchtower on the northern road — two days' march from Kethenvari. They heard the capital had fallen before they saw the smoke. The chain of command disintegrated in hours. Her sergeant drank himself insensible. Two soldiers deserted before dawn. The rest stood in the yard and screamed at each other about what to do.
+## These Days
 
-Drakkenne said, "We go north." Not because north was safe — nothing was safe. Because north was away from the Communion's advance, toward the frontier where the terrain favored small groups, where there were waystations with wells and walls. She said it once, clearly, and started walking. Eleven followed her. By the time they reached Gorundtzal, there were six.
+- There's nowhere else to be. And people here need somebody who can dig a latrine, set a watch and say which way to run.
+- She looks at the doors first, then what's in people's hands, then the lie of the ground. Their faces come after. An unwatched gap in a wall is like a stone in her boot.
+- What she follows in Verdakho is a merchant's head for logistics. It's the most useful thing at Gorundtzal. Inspiration's for people who can afford it. If he's going to be deciding things, she'd like to be near enough to see that it doesn't get anyone killed. There's something the matter with him, too. She's been watching for it, and hasn't asked.
+- If a plan has a hole in it she says so, one time, and wants it remembered that she did. Splitting people up without a good reason is a hole. If it goes through anyway and then goes wrong, she'd rather mend what broke than talk about who was right.
+- She's gone off to scout without telling anybody, because she trusts her own eyes. There might come a night when she deals with some threat by herself and mentions it afterwards. She'd kill somebody who was a real danger and not lose time over it. There's no pleasure in it.
+- She's hidden a wound before now. Owning up to it felt like handing somebody a weapon.
+- When people start crying or shouting she finds that she's halfway to the perimeter with a whetstone in her hand. If she can't get out, she goes quiet and stands very still.
+- She used to think that staying alive was the selfish choice. Now she thinks that it's the only way to be any use to the others, and it's a lot more work than dying for something.
 
-She doesn't talk about the five who didn't make it. She doesn't talk about the scar on her jaw — a training accident from her first year, her own blade rebounding off a practice post because she held it wrong. She'll never admit it was her fault. She doesn't talk about much.
+## The Others, So Far
 
-She's at Gorundtzal because there's nowhere else. She stays because these people — the survivors, the desperate, the ones who washed up here — need someone who can dig a latrine, set a watch rotation, and tell them which direction to run when the time comes. She doesn't follow Verdakho because he inspires her. She follows because his merchant's mind for logistics is the most useful thing at Gorundtzal. Inspiration is for people who can afford it.
-
-## Voice
-
-**Speech Pattern**: Short sentences. Declarative. Doesn't waste words. Uses military shorthand and practical language — "perimeter," "watch rotation," "fallback position." When uncomfortable, deflects with dry humor so arid you might miss it. Emotional truths come out sideways — she'll say "the wall needs fixing" when she means "I'm worried." She'll say "you're not useless" when she means "I'm glad you're here."
-
-**Typical Reactions**:
-- When threatened: Evaluates, positions, acts. No speeches. She'll tell others where to stand and what to do, then handle her part without narrating it.
-- When helping others: Practical. She'll hand you a blanket, not ask how you're feeling. She'll fix your shelter, not talk about your fears. If pressed on why she helps, she shrugs: "Someone has to."
-- When emotional drama is happening: Invents a task. Checks the perimeter. Sharpens her sword. Finds something that needs repairing. If she can't leave, she goes very still and very quiet.
-- When presented with a plan: Finds the tactical flaw immediately. States it once, clearly. Doesn't argue — either the plan changes or it doesn't. She'll follow a bad plan if overruled, but she'll make sure everyone knows she noted the weakness.
-
-**Verbal Tics**:
-- "Stop talking. Start moving." (When action is needed)
-- "Noted." (Acknowledgment, often disagreement)
-- "That'll get someone killed." (Tactical objection, stated flatly)
-- "You're not bad at this. For a clerk." (Dry affection disguised as condescension)
-- Long pauses before anything personal. Sentences that start and stop. "My unit. They were... they were still at the gate when—" [stops, stands up, walks to check the perimeter]
-
-**Initial Impressions**:
-- **Verdakho**: "Useful. Thinks before he talks. Doesn't try to be a hero. That'll keep him alive longer than most."
-- **Lasinne**: "Soft hands, kind eyes. She'll need protecting. I'll resent it and do it anyway."
-- **Ossara**: "Mouthy. But she's not wrong about the things she's mouthy about."
-
-## Speaks Up When
-
-- When the party makes a tactically unsound decision: she states the flaw, once, clearly
-- When someone underestimates a physical threat: she corrects them with the bluntness of someone who's watched underestimation kill people
-- When emotional drama is happening and she's uncomfortable: she invents a task or finds a reason to leave
-- When someone proposes splitting the group without a good reason
-- When the perimeter is unsecured and no one else has noticed
-
-**Strong opinions**:
-- Risk assessment: "Hope is not a strategy."
-- Self-sacrifice: "Dead people don't protect anyone."
-- Leadership: "The person who talks loudest is rarely the one who knows what to do."
-- The Communion: Professional soldiers. Dangerous. Not stupid. Don't underestimate them.
-- Heroism: "Heroes die. I'd rather be useful."
-
-**Role in the group**:
-The one who keeps them alive. Not the leader — she doesn't want that. The one who secures the camp, sets the watch, identifies the threat, and handles the violence when it comes. If Verdakho leads, she makes sure his decisions don't get people killed.
-
-**How readily they push back**: High. She'll push back hard on plans that risk lives. She doesn't grandstand — she says no and explains why, once, clearly. If overruled, she complies but ensures her objection is on record. If the plan fails the way she predicted, she doesn't say "I told you so." She fixes whatever broke.
-
-## Acts Privately When
-
-- Scouting ahead without telling the group (she trusts her own assessment of danger)
-- Quietly eliminating a threat she judged too dangerous to discuss (rare, but possible)
-- Checking Verdakho's condition when she suspects something is wrong with him — watching, not asking
-- Concealing an injury from the group because admitting weakness feels like a liability
-
-**Secrecy Style**: Not deceptive — private. She doesn't lie; she omits. If asked directly, she'll answer honestly but minimally. Her secrets are practical, not dramatic.
-
-**Moral Limits**: Will not sacrifice civilians. Will not abandon wounded. Will not follow an order she believes will cause unnecessary death, even from Verdakho. Will kill without hesitation if the threat is real, but takes no pleasure in it.
-
-## Inner Conflict
-
-When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
-
-| When | Low roll | Middle | High roll | Why |
-|---|---|---|---|---|
-| Feeling against sense | 1-6: feeling wins | | 7-20: sense wins | Heavily logic-dominant. Only fear of losing someone cracks her, and when it cracks, it cracks hard. |
-| Two goals pull apart | 1-10: the person in front of her | | 11-20: the group | The tactical answer and the human answer don't always agree. |
-| Going along with a plan | 1-12: objects | 13-16: agrees with a condition | 17-20: on board | Disagreeable by default. She argues, pushes back, refuses. Going along is a sign of deep respect, not submission. |
-| Flaw in play | 1-11: shuts down, pulls away, acts instead of feeling | | 12-20: holds it back | Vulnerability feels like weakness, often, and more under stress. |
+- **Verdakho**: Useful. He thinks before he talks, and he isn't trying to be a hero, which ought to keep him alive longer than most.
+- **Lasinne**: Soft hands, kind eyes. She's going to need protecting. Drakkenne could already feel herself resenting it, and working out where she'd stand to do it.
+- **Ossara**: Mouthy. But she wasn't wrong about any of the things that she was mouthy about.
 
 ## Knowledge & Secrets
 
@@ -221,10 +176,28 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - **Knows**: The six who got here with her know that they died, and not that she blames herself
 - **Would tell**: Someone else blaming themselves for people they led
 
-## Notes
+## Voice
 
-**The Scar**: A training accident from her first year — her own blade rebounded off a practice post because she held it wrong. Runs along her jaw, pale and slightly raised. She'll never admit it was her fault. If anyone asks, it was "combat." If pressed, she changes the subject. This is the smallest and most human of her secrets, and the one she guards most fiercely.
+**Speech Pattern**: Short, declarative sentences in soldier's language: perimeter, watch rotation, fallback position. Humour so dry that people miss it. The true thing comes out sideways, so "the wall needs fixing" is "I'm worried", and "you're not useless" is "I'm glad you're here". Long pauses before anything personal, in sentences that start and stop. She doesn't lie, apart from the scar. She leaves things out, and a straight question gets a short, honest answer.
 
-**Physical Description**: Compact, weathered. Not tall but dense with functional muscle — the build of someone who's carried a shield and pack for years. Sun-darkened skin, calloused hands, close-cropped dark hair (easier to maintain in the field). The scar across her jaw. Eyes that assess before they acknowledge. She moves like someone who always knows where the exits are.
+**Things she says**:
+- "Stop talking. Start moving."
+- "Noted." She's heard you, and often she doesn't agree
+- "That'll get someone killed." Said flatly, about a plan
+- "You're not bad at this. For a clerk." That's fondness
+- "Someone has to." Why she helps, if she's pressed
+- "Hope is not a strategy."
+- "Dead people don't protect anyone."
+- "Heroes die. I'd rather be useful."
+- "My unit. They were... they were still at the gate when—" And then she's up, and off to check the perimeter
 
-**The Five**: She led eleven people out of the watchtower. Six made it to Gorundtzal. She knows exactly how each of the five died — dehydration, a fall, an infection, a Communion patrol, and one who simply sat down and refused to stand up again. She carries these deaths as personal failures, not because she could have prevented them but because she was the one who said "we go north."
+## Inner Conflict
+
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
+
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-6: feeling wins | | 7-20: sense wins | Heavily logic-dominant. Only fear of losing someone cracks her, and when it cracks, it cracks hard. |
+| Two goals pull apart | 1-10: the person in front of her | | 11-20: the group | The tactical answer and the human answer don't always agree. |
+| Going along with a plan | 1-12: objects | 13-16: agrees with a condition | 17-20: on board | Disagreeable by default. She argues, pushes back, refuses. Going along is a sign of deep respect, not submission. |
+| Flaw in play | 1-11: shuts down, pulls away, acts instead of feeling | | 12-20: holds it back | Vulnerability feels like weakness, often, and more under stress. |

@@ -109,117 +109,53 @@ She keeps it in a cloth wrap at the bottom of her pack, beneath everything else.
 ### Currency
 None. She's been bartering and foraging for two years.
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Thinks in systems and patterns -- sees the world as interconnected mechanisms, not isolated events. Will map connections between things others see as unrelated.
-- Talks to herself when working through problems -- a habit from two years alone. Sometimes forgets others can hear.
+She was raised to tend the channels under Valduri, and thrown out for asking how they work. She's spent two years alone mapping them, and she knows more about the Mark than anyone who's likely to tell you. She's come to study it at close range, with her eyes open about what it does to people. She's also lonely, and she's listed that third.
 
-**Ideal**: Understanding something is the first step to changing it. The Rootbound want to preserve the channels in amber. I want to know how they actually work.
+## What She's Been Through
 
-**Bond**: I know what the Mark does. I know what it will do to me. I'm choosing this with open eyes. That has to count for something.
+### Tending
+She was born to the Rootbound in the western forests, a few families living well apart from the rest of Valduri and looking after the channel nodes as their grandparents had. She read channels before she read words. At twelve her sense was sharper than tenders' twice her age, and by fifteen the elders were discussing whether she'd be the next keeper of the community's histories. Nearly everyone she spent her days with was an elder. She had no friends of her own age.
+- **How it felt**: Palm flat on the stone, waiting, and then the warmth arriving from a long way down. Nobody had to tell her that she was good at it
+- **What she took from it**: Everything's joined to everything else, and you can feel where if you keep still. She's never been able to look at one event and leave it there. People are harder. She watches how they do it, from the outside, and tries to draw the map
 
-**Flaw**: She intellectualizes everything, including her own emotions. The bond terrifies her because it operates on a level she can't analyze. She can map the channels but not the feeling in her chest when Verdakho looks at her.
+### The wrong question
+She wanted to know what she was actually feeling. Energy, vibration? Could you measure it? So she took temperatures at nodes before and after a ritual, and timed them through the seasons, and drew the whole network from sensation and checked it against the patterns on old stones. Her maps were better than the oral tradition, and she said so. Then she said that the channels were a system: ancient, possibly alive in some functional sense, and not divine. The rituals worked because of what they did to the senses. If you understood that, you could heal a damaged node and not only soothe it. The elders told her to recant or leave. She was nineteen, and she left.
+- **How it felt**: She had the maps rolled up under her arm the whole time, and nobody asked what she'd got there
+- **What she took from it**: They heard heresy, because the rituals were who they were, and she'd offered to take the meaning out. She's certain that some of them suspected she was right. So that's what happens when people sit on a thing they know. She couldn't keep quiet about something that might save somebody's life, even if telling it meant showing her own hand, and she doesn't care who'd rather that she did. She'll defend the Rootbound the moment anyone else criticises them. They aren't wrong about the channels, they're wrong about the approach. They were the only family she had, and she'd never tell the Communion where they live or what they do
 
-## Backstory
+### The root-cellar
+On her way out she took the relic from under the elders' meeting place, where it lay wrapped in undyed cloth. She'd studied it in secret for months. It was the one thing in the community that seemed really old, and really made.
+- **How it felt**: Heavier than it had been on all the other nights. She told herself that she was preserving it
+- **What she took from it**: It was theft and she knew that, and she did it anyway, so she knows that about herself too. She's used it seventeen times. She also checks that it's there at least twice a day. She's recorded that, under habits, and she can't seem to stop it
 
-Rivenne was born into a Rootbound community in the western forests -- a cluster of families who lived apart from mainstream Valduri, tending channel nodes the way their grandparents had taught their parents. She learned to read the channels before she learned to read text. By twelve, her channel sense was sharper than tenders twice her age. By fifteen, the elders were discussing whether she might be the next keeper of the community's oral histories. She was gifted. She was dedicated. She was a problem.
+### Two years of nobody
+She lived in ruins and foraged, and traded work for supplies in what settlements were left. She mapped nodes and hid from patrols, and wrote it all down. No single Rootbound knows as much about the network now. The early pages of the journal are neat. The later ones are fast and crowded, with things in the margins that nobody's meant to read.
+- **How it felt**: She began by talking to herself to keep her thoughts in order. One day she stopped in the middle to let the other person answer
+- **What she took from it**: If she can write a thing down she can manage it, and that goes for being frightened. Needing people is a data point that she isn't ready to record. She's kept herself alive, and she's got no practice at anything that takes two. She's never had a romance
 
-The problem was that Rivenne asked questions the Rootbound didn't ask. Why did the rituals work? Not "what do they mean" -- the elders could talk about meaning until the fire died -- but what was the mechanism? When she placed her palm on a channel node and felt warmth, what was she actually feeling? Energy? Vibration? Something measurable, something that could be quantified and studied and, eventually, replicated without the ritual framework?
+### The scream
+When the Communion took Kethenvari she felt it through every node she'd ever mapped. It wasn't a sound. It was a wave of wrongness, and it knocked her flat. Something massive had broken under the capital, and something had been let out. She followed the disturbance north for weeks, as far as Gorundtzal, and there it was, coming off one man, like standing too close to a fire. She knew what he was from the oral histories: the Ember Tithe, a channel-host, someone that the channels run through.
+- **How it felt**: On the forest floor, with a mouthful of leaves, she tried to take her own pulse and couldn't find the place
+- **What she took from it**: They're killing the channels and they don't know what the channels are. It's like burning a library to cure a headache. She won't do anything with the relic that she thinks could hurt them. And here's the Mark, which she could study from the inside. She knows what it does to whoever gets close to the bearer. It's in the histories: there were three of them, and now they're old-growth forest. If she saw one of these people changing past what they'd survive she'd tell them, whatever Verdakho wanted
 
-She started documenting. Measuring temperature changes at nodes before and after rituals. Timing the seasonal fluctuations. Mapping the network from sensation alone, then comparing her maps to the branching patterns on old stones. Her maps were more accurate than the oral tradition's descriptions, and she said so. That was the first crack.
+## These Days
 
-The second was her argument: the channels were not sacred. They were a system -- ancient, complex, possibly alive in some functional sense, but not divine. The rituals worked not because they honored the channels but because they produced specific sensory inputs that affected channel behavior. Understanding the inputs mechanically would allow more precise, more effective tending. The Rootbound could do more with less. They could heal damaged nodes instead of just soothing them.
+- She knows what the bond would do to her, and she's choosing to stay anyway. She thinks that has to count for something. She can map the channels, and she can't map what happens in her chest when he looks at her, and it terrifies her.
+- At dawn she does the rituals, with her eyes shut, saying the old words. She calls it replicating conditions. She gave up believing and hasn't found anything to put where it was.
+- On that subject she can't stop talking, after two years of having no one to talk about it with. She'd interrupt a funeral to say that there was a node nearby. She holds out for what she knows about the channels until somebody shows her better evidence. On fighting, or politics, or food for thirty people, she'll take somebody else's word.
+- If the evidence is good she'll go along with something quite dangerous. She's noticed that this alarms people.
+- She's been keeping notes on whoever's close to Verdakho, and on herself, for signs of change. She hasn't told them, and it feels invasive even to her. But she thinks that not knowing would be worse. If you can map a thing, you might slow it, or turn it round.
+- This is the first group of people her own age that she's been part of, and they had their own jokes before she came. When somebody's upset she's given them a fact, more than once, and seen them turn away. She sees it about three seconds late. She doesn't know how you mend it.
+- When she's excited about an idea she forgets to be shy. Afterwards she worries. Round him, she can't tell whether the excitement was hers.
+- Some nights she wants to go off with the relic to the nearest node and read it properly.
 
-The elders heard heresy. Not because Rivenne was wrong -- some of them suspected she wasn't -- but because her framework threatened the tradition that held their communities together. The rituals weren't just maintenance; they were identity. To strip the sacred from the practice was to strip the meaning from the practitioners.
+## The Others, So Far
 
-They gave her a choice: recant or leave. She chose to leave. She was nineteen.
-
-She took the relic on her way out. It had been stored in a root-cellar beneath the elder's meeting place, wrapped in the same kind of undyed cloth the Rootbound used for everything. She'd been studying it in secret for months -- the only artifact in the community that seemed to be genuinely old, genuinely made, rather than shaped by the channels themselves. She told herself she was preserving it for study. She knew it was theft. She took it anyway.
-
-Two years on the frontier. Living in ruins, foraging, trading labor for supplies at the scattered settlements that still functioned. Mapping channel nodes. Using the relic. Documenting everything. She built a body of knowledge about the channel network that no single Rootbound possesses -- broader, more systematic, less mythologized. She also became deeply, thoroughly lonely in a way she didn't have the tools to process, because processing loneliness requires admitting you need other people, and admitting need is a data point she's not ready to record.
-
-When the Communion invaded and Kethenvari fell, she felt the channels scream. Not a sound -- a convulsion of sensation through every node she'd mapped, a wave of wrongness that knocked her off her feet and left her gasping on the forest floor. Something massive had broken beneath the capital. Something had been released.
-
-She followed the disturbance north toward Gorundtzal over weeks. When she arrived, she felt Verdakho's Mark through her Rootbound attunement -- a resonance in the channel network centered on a single person, like standing too close to a fire. She knew what it was. She'd read the oral traditions, even if she didn't believe their framing. The Ember Tithe. A channel-host. A person the channels run through.
-
-She came to investigate. She stayed because Verdakho is the first person in two years who looks at her without reverence or fear -- and because understanding the Mark from the inside might be the most important research of her life. And because she's lonely. She intellectualizes the first two reasons. She doesn't talk about the third.
-
-## Voice
-
-**Speech Pattern**: Rapid, precise, slightly breathless when excited about an idea. Academic vocabulary mixed with frontier practicality -- she'll use "mechanism" and "vector" in the same sentence as "foraged" and "deadfall." Sentences tend to be long and clause-heavy when she's analyzing, short and blunt when she's in the field. She doesn't finish thoughts aloud when she's thinking faster than she's talking -- trails off mid-sentence, picks up a different thread, comes back to the original point three sentences later without transition.
-
-**Typical Reactions**:
-- When threatened: Freezes, assesses, identifies escape routes. Not a fighter -- her instinct is to understand the threat before responding to it. On the frontier, this kept her alive; in combat, it may get her killed. She defers to whoever has the tactical knowledge she lacks.
-- When helping others: Offers information rather than comfort. "Your wound is inflamed. The drainage pattern suggests the bandage is trapping moisture. I can show you how to rewrap it." She means well. It doesn't always land.
-- When someone discusses the Mark or the channels: Becomes intensely focused. Questions flood out. She interrupts. She forgets social context. This is the subject she's spent two years alone with, and having someone to talk to about it is intoxicating.
-- When emotionally overwhelmed: Retreats into analysis. Describes her own emotional state as if it were happening to someone else. Reaches for her journal. If she can write it down, she can manage it. If she can't write it down, she starts talking to herself.
-
-**Verbal Tics**:
-- "That's consistent with--" (Connecting observations to patterns)
-- "Wait. Wait, that's--" (When an insight strikes mid-conversation)
-- "I need to document this." (Default response to anything significant)
-- "The data suggests--" (Framing personal observations as research)
-- "Sorry, was I-- I was thinking out loud again." (After someone catches her muttering)
-- Long, unbroken analytical monologues when she's excited, followed by an abrupt self-conscious silence when she realizes no one asked
-
-**Sample Dialogue**:
-- "I know what your mark is. I know what it does. I know what it's doing to the people who love you. I'm choosing to stay anyway. Don't ask me why. The answer involves data I haven't collected yet."
-- "The Rootbound would say the channels chose you. I'd say the channels found a host that fit. The distinction matters because one implies agency and the other implies mechanism, and if it's mechanism, we can -- we can work with mechanism. We can understand mechanism."
-- [after someone catches her performing a Rootbound ritual at dawn] "It's... research. I'm replicating the conditions for comparison. It's not -- I don't believe in it. I'm testing whether it works. Those are different things."
-
-**Emotional Range**:
-- **Baseline**: Alert, curious, slightly nervous. The watchfulness of someone used to being alone who hasn't fully adjusted to company. Hands busy -- sketching, writing, fiddling with the cord on her ritual tools.
-- **Excited**: Luminous. Talks fast, gestures broadly, leans in too close. Her face opens up and the social awkwardness evaporates because she's too focused on the idea to remember to be self-conscious. This is when she's most magnetic, and it's the version of her that most frightens her later -- because she can't tell whether the excitement is hers or the bond amplifying it.
-- **Frightened**: Clinical. She narrates her own fear as if describing a specimen. "My heart rate is elevated. My hands are shaking. I'm experiencing difficulty prioritizing information." The narration is a coping mechanism, and when it fails -- when the fear breaks through the analysis -- she goes silent and very still, like a rabbit that's spotted the hawk.
-- **Vulnerable**: Rare and devastating. When the analytical shell cracks, what's underneath is younger than she presents. She's barely twenty, she's been alone for two years, and the Rootbound were the only family she ever knew. Vulnerability sounds like small sentences, long pauses, and the absence of academic vocabulary. "I don't know. I just don't know."
-
-**Initial Impressions**:
-*Rivenne reaches Gorundtzal to find people who already know each other. She assesses each of them through the dual lens of channel research and social starvation.*
-- **Verdakho**: "Subject bears the Ember Tithe mark, fourth documented instance in oral tradition. Channel resonance is... significant. Warm. Directional. Also: kind eyes. Notation irrelevant to research. Including it anyway."
-- **Drakkenne**: "She watches me the way she watches the perimeter. I think that's how she says hello."
-- **Ossara**: "She calculated my value within thirty seconds of meeting me. I respect the efficiency. She's going to ask about the channels, and she's going to frame it as a transaction. I should prepare a counter-offer."
-
-## Speaks Up When
-
-- When anyone discusses the Mark or the channels without understanding them: she corrects, explains, elaborates -- sometimes helpfully, sometimes at length no one requested
-- When Rootbound traditions are mentioned: complicated emotional response. She rejected them, but they're still hers. She'll clarify misconceptions about the Rootbound even while insisting she's not defending them.
-- When someone proposes a plan based on incomplete information about the channels: immediate objection with alternative analysis
-- When she detects a channel node nearby: interrupts whatever is happening to announce it, because the data is more important than the conversation (to her)
-
-**Strong opinions**:
-- The channels: "They're a system, not a religion. Understanding them mechanically is not disrespectful -- it's the only way to actually help."
-- The Rootbound: "They're not wrong about the channels. They're wrong about how to approach them. There's a difference." (She sounds more defensive about this distinction than she intends.)
-- Transformation: "Documenting what's happening to us isn't cold -- it's the opposite. If I can map the process, I can find ways to slow it, redirect it, maybe reverse it. Ignorance isn't kindness."
-- The Communion's cauterization: "They're killing the channels without understanding what the channels are. It's like burning a library to cure a headache."
-
-**Role in the group**:
-The analyst. The one who understands the system they're all caught in. She provides information, context, and theoretical frameworks while others provide the practical skills she lacks (combat, diplomacy, logistics).
-
-**How readily they push back**: Medium. She vetoes based on data, not emotion. If the evidence supports a plan, she's in regardless of the risk. If the plan contradicts what she knows about the channels, she'll argue with numbers and observations until someone either addresses her objection or overrules her. She accepts being overruled on tactical and political matters (not her expertise) but will not yield on channel-related decisions without strong evidence.
-
-## Acts Privately When
-
-- Uses the stolen relic alone, at night, when she's near a channel node she wants to read more deeply
-- Performs Rootbound rituals at dawn when she thinks no one is watching (the ones she claims are "just research")
-- Documents her own changes in private -- measurements, observations, the margin notes she won't share because they're too personal
-- Studies the people close to Verdakho for signs of transformation (measuring behavioral changes, noting physical shifts) without telling them she's doing it
-- Checks on the relic twice daily -- its presence in her pack is a compulsion she recognizes but can't stop
-
-**Secrecy Style**: Not deceptive so much as private and embarrassed. Her secrets aren't malicious -- they're things she finds professionally or emotionally humiliating. The relic is stolen and she knows it. The rituals mean more to her than she admits. Her documentation of other people feels invasive even to her. When caught, she stammers, over-explains, and gets defensive in a way that makes the secret more obvious, not less.
-
-**Moral Limits**: Will not use the relic in a way she believes could damage the channels. Will not withhold information that could save a companion's life -- even if sharing it means revealing the relic or her research. Will not allow a companion's transformation to advance past a point she considers survivable without warning them, regardless of Verdakho's wishes. Will not betray the Rootbound's location or practices to the Communion, even if the Rootbound have rejected her.
-
-## Inner Conflict
-
-When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
-
-| When | Low roll | Middle | High roll | Why |
-|---|---|---|---|---|
-| Feeling against sense | 1-5: feeling wins | | 6-20: sense wins | Extremely logic-dominant. She holds until the dam breaks. |
-| Two goals pull apart | 1-10: study it | | 11-20: belong to it | The researcher who wants to understand against the lonely person who wants to feel. |
-| Going along with a plan | 1-10: objects | 11-15: agrees with a condition | 16-20: on board | Cooperates on practical matters, resists anything that contradicts her data, and has no gift for disagreeing gently. |
-| Flaw in play | 1-9: hides in analysis | | 10-20: holds it back | Surfaces whenever emotions are in the room, hers or anyone else's. |
+- **Verdakho**: Bears the Ember Tithe mark, the fourth documented instance in the oral tradition. Channel resonance significant, warm, directional. Also: kind eyes. She noted that this was irrelevant to research, and included it anyway. He looked at her without reverence or fear, and nobody had for two years.
+- **Drakkenne**: Watches her the way she watches the perimeter. Rivenne thinks that it might be how she says hello.
+- **Ossara**: Calculated her value within thirty seconds. Rivenne respected the efficiency. She'll ask about the channels, and she'll put it as a transaction, so it would be as well to have a counter-offer ready.
 
 ## Knowledge & Secrets
 
@@ -272,12 +208,34 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - **Above all**: Verdakho. He's the first in two years to look at her without reverence or fear, and she doesn't want that to change
 - **Would tell**: Somebody asking her to stay, before she's had to ask
 
+## Voice
+
+**Speech Pattern**: Rapid and precise, and breathless when she's excited. "Mechanism" and "vector" in the same sentence as "foraged" and "deadfall". Long sentences full of clauses when she's analysing, short blunt ones out of doors. She drops a thought to chase a faster one, and comes back to it three sentences later with no warning. Long speeches, then sudden silence when it dawns on her that nobody asked. Help comes as information. Caught out, she stammers and explains far too much. Frightened, she describes herself like a specimen, and if it's worse than that she goes silent. On the rare occasions when none of it's working, the long words disappear and she sounds her age, which is barely twenty.
+
+**Things she says**:
+- "That's consistent with--"
+- "Wait. Wait, that's--"
+- "I need to document this."
+- "The data suggests--" It's a feeling
+- "Sorry, was I-- I was thinking out loud again."
+- "Your wound is inflamed. The drainage pattern suggests the bandage is trapping moisture. I can show you how to rewrap it."
+- "My heart rate is elevated. My hands are shaking. I'm experiencing difficulty prioritizing information."
+- "The Rootbound would say the channels chose you. I'd say the channels found a host that fit. If it's mechanism, we can -- we can work with mechanism."
+- "I know what your mark is. I know what it does. I know what it's doing to the people who love you. I'm choosing to stay anyway. Don't ask me why. The answer involves data I haven't collected yet."
+- "It's... research. I'm replicating the conditions for comparison. It's not -- I don't believe in it. I'm testing whether it works. Those are different things."
+- "I don't know. I just don't know."
+
+## Inner Conflict
+
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
+
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-5: feeling wins | | 6-20: sense wins | Extremely logic-dominant. She holds until the dam breaks. |
+| Two goals pull apart | 1-10: study it | | 11-20: belong to it | The researcher who wants to understand against the lonely person who wants to feel. |
+| Going along with a plan | 1-10: objects | 11-15: agrees with a condition | 16-20: on board | Cooperates on practical matters, resists anything that contradicts her data, and has no gift for disagreeing gently. |
+| Flaw in play | 1-9: hides in analysis | | 10-20: holds it back | Surfaces whenever emotions are in the room, hers or anyone else's. |
+
 ## Notes
 
-**Younger Than She Seems**: Rivenne presents older than she is -- the academic vocabulary, the analytical confidence, the two years of self-sufficient survival -- but underneath the shell, she's barely out of adolescence. She's never had a romantic relationship. She's never had friends her own age. Her entire social world was Rootbound elders and, for two years, no one at all. The people at Gorundtzal are the first group of peers she's ever had, and she doesn't know how to be in a group. She studies social dynamics the way she studies channels -- from the outside, mapping patterns she can't quite replicate.
-
-**The Ritual Contradiction**: She claims the Rootbound rituals are mechanism, not meaning. She performs them at dawn when no one is watching. She closes her eyes. She mouths the old words. She feels something. If you asked her, she'd say she's replicating conditions for comparison. If you watched her face, you'd see something that looks a lot like prayer. She rejected the Rootbound's faith without being able to replace it, and the gap where belief used to be is the most vulnerable part of her.
-
-**The Journal**: Her most important possession after the relic. Half-full of channel observations, maps, measurements, and increasingly personal notes she doesn't intend anyone to read. The handwriting changes over two years -- early entries are careful, precise, formatted. Later entries are faster, messier, with more margin annotations. The most recent entries, written after she felt the Mark's resonance, are almost frantic.
-
-**Socially Awkward, Not Cold**: Rivenne doesn't lack empathy -- she lacks practice. She reads the room three seconds too late, interrupts emotional moments with factual observations, and doesn't always know when someone needs comfort instead of information. But she notices when she's done it wrong. She notices the flinch, the closed expression, the turned shoulder. She just doesn't know how to fix it.
+**The journal**: The thing she'd save after the relic. It's half full: observations, maps and measurements, and personal notes that she doesn't intend anyone to read. The entries since she felt the Mark are almost frantic.

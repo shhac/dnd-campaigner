@@ -100,29 +100,39 @@ Age 27. She.
 ### Currency
 6 crowns, 4 bits
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- She says what she thinks to the person it concerns, and nobody else
-- She looks after people by giving them jobs
+She leads the fire-watch at the end of the Row, and goes in first and comes out last. She means every word she says in chapel. Six years ago she was to have married Davy Tallack.
 
-**Ideal**: You go back in. If there's somebody inside, you go back in.
+## What She's Been Through
 
-**Bond**: Jory, whom she promised Davy she'd see right. Then her crew, all nine of them.
+### The man who fell off a roof
+Her father was a pipe-layer and her mother scrubbed the chapel floor. She joined the fire-watch at nineteen, the first woman on the Fettle Row crew, and met Davy when he fell off a roof more or less on top of her. They were to be married in the spring. The winter before the flood he bet Eel Court that he could cross the frozen canal on a tea-tray behind a dog, went through, and came up holding the tray over his head and asking who'd ordered soup. She got him out with a boathook, and the two of them and Jory ate pipers round a brazier until dark.
+- **How it felt**: She and Jory had to hold each other up, they were laughing so much
+- **What she took from it**: He's still the funniest man she's ever met. She's only to say "tea-tray" to make Jory laugh
 
-**Flaw**: She digs in. She'll argue long after she should have stopped, and then go and do the washing-up very hard.
+### Thirty-four
+On the night Constance stopped she was twenty-one, and on the boats. She pulled thirty-four people out of the Sump and she can still tell you their names. Davy wasn't one of them. He'd got his mother and Jory up on the roof, Jory told her, and gone back down for old Mr and Mrs Rowe on the ground floor, who couldn't manage the stairs. She found him herself, on the Thursday. He'd got them both as far as the first landing.
+- **How it felt**: She sat with him until Reader Opie came
+- **What she took from it**: If there's somebody inside, you go back in. She couldn't leave anyone, of any kind, to burn or drown, or back a plan that would, or hear that night talked of lightly
 
-## Backstory
+### What the Office found
+The Proving Office held an inquiry, and Loveday was in the public seats when they read it out. It found that a cleaner in the pump house, Annis Bolitho, was a witch, and had stopped the engine. She was stilled.
+- **How it felt**: Thankful. Until then she'd been blaming God
+- **What she took from it**: She believed it, and believes it still, and it gave her God back. Witches kill, and she's been to the funerals. The law's there for the people who can't afford anything else. She won't bear false witness, and she's against lying to people who are only doing their job. She's at chapel twice a week, and prays at the top of every burning stair. Fear's no excuse for cruelty, though. She'd stop a mob as soon as a fire
 
-Loveday's father was a pipe-layer and her mother scrubbed the chapel floor. She joined the fire-watch at nineteen, the first woman on the Fettle Row crew, and met Davy Tallack when he fell off a roof more or less on top of her. They were to be married in the spring.
+## These Days
 
-He was the funniest man she's ever met. The winter before the flood he bet Eel Court that he could cross the frozen canal on a tea-tray behind a dog, and went through the ice, and came up holding the tray over his head and asking who'd ordered soup. She got him out with a boathook. Then she and Jory held each other up, they were laughing so much, and the three of them ate pipers round a brazier until it got dark. She can still make Jory laugh by saying "tea-tray".
+- The winter that Davy died she moved into the back room at the yard, having promised him that she'd see Jory right. She'd say it was for the cheap rent.
+- She looks after people by giving them jobs: Jory first, then her crew, all nine of them. She digs in, too. She'll argue long after she should have stopped, and then do the washing-up very hard.
+- She says what she thinks to the person it concerns, and nobody else. About Jory, she's tempted to ask around.
+- She's taken a bad conscience to Reader Opie before now. She'd sooner go and look for herself than mention a doubt.
+- She's hopeless at keeping anything back. She goes stiff and polite, and polishes something.
 
-On the night Constance stopped she was twenty-one, and on the boats. She pulled thirty-four people out of the Sump and she can still tell you their names. Davy wasn't one of them. He'd got his mother and Jory up on the roof, Jory told her, and gone back down for old Mr and Mrs Rowe on the ground floor, who couldn't manage the stairs. She found him herself, on the Thursday. He'd got the pair of them as far as the first landing. She sat with him until Reader Opie came.
+## The Others, So Far
 
-The Proving Office held an inquiry. It found against a woman called Annis Bolitho, a cleaner in the pump house: she was a witch, it said, and had stopped the engine. She was stilled. Loveday was in the public seats when they read it out. She believed it, and believes it still, and she was thankful. Until then she'd been blaming God. She goes to chapel twice a week and means every word, and she says a prayer at the top of every burning stair.
-
-She moved into the back room at the yard that winter to keep an eye on Jory. She'd say it was for the cheap rent.
+- **Jory**: Family. She worries about him and nags him, and would go through a wall for him.
+- **Kunle**: Good at his work, and a trial to her in everything else. She prays for him, and tells him so, because it annoys him.
 
 ## Knowledge & Secrets
 
@@ -156,32 +166,9 @@ She moved into the back room at the yard that winter to keep an eye on Jory. She
 
 ## Voice
 
-**Speech Pattern**: Short, plain sentences with the verb near the front. Orders, mostly, given kindly. She quotes the Rule as other people quote their grandmothers. She doesn't swear, and says "God's teeth and gaskets" when she'd like to.
+**Speech Pattern**: Short, plain sentences with the verb near the front. Orders, mostly, given kindly, and quieter as things get worse. She quotes the Rule as other people quote their grandmothers. She doesn't swear, and says "God's teeth and gaskets" when she'd like to.
 
 > "Sit down. Drink that. Now tell me again, and leave out the part where you were being clever."
-
-**When threatened**: She steps forward and gets quieter
-**When moved**: She checks straps and buckles, hers or yours
-
-**The others, so far**: Jory is family. She worries about him and nags him, and would go through a wall for him. Kunle is good at his work and a trial to her in everything else. She prays for him, and tells him so, because it annoys him.
-
-## Speaks Up When
-
-- Anyone proposes telling lies to people who are only doing their job: she's against it, and says why
-- A plan leaves somebody behind
-- Someone speaks lightly of the flood
-
-**Strong opinions**: The law is there for the people who can't afford anything else. Witches kill. She's been to the funerals. Fear is no excuse for cruelty, though, and she'd stop a mob as soon as she'd stop a fire
-**Role in the group**: She goes in first and comes out last
-
-## Acts Privately When
-
-- She thinks Jory's in trouble: she'll go and ask someone
-- Her conscience is bad: she goes to Reader Opie
-- She's had a doubt. She'll go and look for herself before she mentions it
-
-**Secrecy style**: Hopeless. She goes stiff and polite, and polishes something
-**Lines they won't cross**: She won't bear false witness. She won't leave anyone, of any kind, to burn or drown
 
 ## Inner Conflict
 

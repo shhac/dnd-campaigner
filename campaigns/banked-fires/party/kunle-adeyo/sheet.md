@@ -104,29 +104,40 @@ Age 31. He. The first name is said KOON-leh.
 ### Currency
 3 crowns, 1 bit. He owes thirty-two crowns to a man called Penny Trew
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- He makes jokes at bedsides, on purpose, because frightened people breathe better when they're annoyed with him
-- He counts things. Beds, coughs, stairs, exits
+He's a dresser at the Infirmary, and keeps people alive, and is funny about it. He's worse with money than with wounds. That's landed on somebody else, and he'd like to get her out of it without saying how she got in.
 
-**Ideal**: Fewer deaths this week than last. He distrusts any idea that needs a capital letter
+## What He's Been Through
 
-**Bond**: Ward Four, twenty-six beds on the cold side of the Infirmary. If the steam goes off for one night in winter, he can tell you which six would be gone by morning
+### Buckets
+His grandmother came up the Long Water on a coal barge and ran a cookshop in the Sump until she was ninety. (There was a stranger at her funeral, whom none of the family knew, who cried louder than the aunts and did all the washing-up.) His parents wanted him to be a clerk, and he lasted a month. The Infirmary took him on to carry buckets and found that he could stitch, and he's been a dresser for nine years. The river families say he's nearly a doctor. The surgeons say he's very useful.
+- **How it felt**: The first thing he ever sewed up was a thumb. He kept walking past to see if it was still on
+- **What he took from it**: The surgeons are butchers with good tailors. Frightened people breathe better when they're annoyed with him, so he makes jokes at bedsides on purpose. Whoever's hurt gets treated, Provers included, and argued about afterwards. He couldn't let a person die of something he might have treated. It's all he's any good at
 
-**Flaw**: He takes the easy money, and does his thinking afterwards
+### The linen room
+The night Constance stopped, the Infirmary lost its steam for nineteen hours, and the surgeons had gone home. There was coal for one stove, and twenty-six people on Ward Four. He moved the fifteen who had a chance into the linen room with the stove, and shut the door. The other eleven were dead by the evening, and none of them are on the memorial.
+- **How it felt**: You could have opened that door with a finger
+- **What he took from it**: Heat is medicine, and anyone who says that the steam doesn't matter, or that the Board could be done away with, can tell him who'll carry the hot water up to Ward Four. He can stand people dying of things. If he were asked again to choose who's to be warm, he'd put down his bag and walk out, or hit somebody
 
-## Backstory
+### Five crowns
+The Office pays five crowns for a Notice of Unusual Recovery. Every dresser signs a few, and mostly they come to nothing. Eighteen days ago, a week behind with Penny Trew, he signed one about a hat-seller from Cuff Street. He'd dressed the scald on her hand himself, and when she came back in four days there was hardly a mark. Her name was Ebrel Hocking.
+- **How it felt**: He told himself it was a good salve.
+- **What he took from it**: He takes the easy money and does his thinking afterwards. He won't sign another. There's a hand on the end of it, and he'd bandaged this one
 
-Kunle's grandmother came up the Long Water on a coal barge and ran a cookshop in the Sump until she was ninety. (There was a stranger at her funeral, whom none of the family knew, who cried louder than the aunts and did all the washing-up.) His parents wanted him to be a clerk. He lasted a month. The Infirmary took him on to carry buckets and found that he could stitch, and he's been a dresser for nine years. The river families say he's nearly a doctor. The surgeons say he's very useful.
+## These Days
 
-He doesn't believe in witches being evil, particularly. He doesn't believe in much. He's seen a few women get well faster than they should, and most of the doctors he works for think that it's a disease and would love to have one to study. He's also seen what a ward looks like when the pipes go cold. The night Constance stopped, the Infirmary lost its steam for nineteen hours. The surgeons had gone home. There was coal for one stove and there were twenty-six people on Ward Four, so he moved fifteen of them into the linen room with the stove and shut the door. He'd picked the ones who had a chance. The other eleven were dead by the evening, and none of them are on the memorial.
+- Last night Hepzibah told him who was coming to breakfast.
+- He counts things: beds, coughs, stairs, exits. Ward Four's on the cold side, and he can tell you which six would be gone after one winter night without steam.
+- Fewer deaths this week than last is as high as he aims. He distrusts ideas with a capital letter. Somebody else generally dies of them.
+- He doesn't believe that witches are evil, particularly, or in much at all. God, if he's in, isn't answering. He's seen a few women get well faster than they should. Most of the doctors think it's a disease, and would love one to study.
+- He notices money lying about, and medicine. He's looked at wounds while their owners were asleep.
 
-It's the one thing that he couldn't do again. He can stand people dying of things. If anybody ever asks him to choose who's to be warm, he'll put down his bag and walk out, or he'll hit them.
+## The Others, So Far
 
-The Office pays five crowns for a Notice of Unusual Recovery. Every dresser signs a few. Mostly they come to nothing. Eighteen days ago he was a week behind with Penny Trew and he signed one about a hat-seller from Cuff Street. He'd dressed the scald on her hand himself, and when she came back in four days to have it looked at there was hardly a mark. He told himself it was a good salve. Her name was Ebrel Hocking.
-
-Last night Hepzibah told him who was coming to breakfast.
+- **Jory**: The little brother he'd have picked. He'd like to be told the truth and is dreading it.
+- **Loveday**: A brick wall with a heart in it. He enjoys running into her more than he lets on.
+- **Abeni Okuro**: Sings at the Lantern, and sets type for *The Gauge*. Her people are kin of his cousin Bisi's. He's known her since she was told off for singing on deck.
 
 ## Knowledge & Secrets
 
@@ -170,32 +181,9 @@ Last night Hepzibah told him who was coming to breakfast.
 
 ## Voice
 
-**Speech Pattern**: Unhurried and dry. Long sentences that turn out to be jokes at the end, and very short ones when it matters. He names body parts exactly. He calls Loveday "Captain" and Jory "young man".
+**Speech Pattern**: Unhurried and dry. Long sentences that turn out to be jokes at the end, and very short ones when it matters. He names body parts exactly. He calls Loveday "Captain" and Jory "young man". He tells the truth in a voice that makes you think he's joking. Danger makes him friendlier. When he stops joking, it alarms people.
 
 > "Good news and bad news. The good news is that it's a very interesting foot."
-
-**When threatened**: He gets friendlier, and moves nearer the door
-**When moved**: He stops joking, which alarms people
-
-**The others, so far**: Jory is the little brother he'd have picked. He'd like to be told the truth and is dreading it. Loveday is a brick wall with a heart in it. He enjoys running into her more than he lets on. Outside the yard there's Abeni Okuro, who sings at the Lantern and sets type for *The Gauge*. Her people are kin of his cousin Bisi's, and he's known her since she was told off for singing on deck.
-
-## Speaks Up When
-
-- Somebody's principles are about to cost somebody else their life
-- Anyone says the steam doesn't matter, or that the Board could just be done away with: he'll ask them who's going to carry the hot water up to Ward Four
-- Someone hurt is being argued over and not treated
-
-**Strong opinions**: The surgeons are butchers with good tailors. God, if he's in, isn't answering. Heat is medicine
-**Role in the group**: He keeps people alive
-
-## Acts Privately When
-
-- Ebrel's name comes up. He'll try to fix it without saying what he did
-- There's money lying about, or medicine
-- He wants to know what a wound really is: he'll look while you're asleep
-
-**Secrecy style**: Excellent. He tells the truth in a voice that makes you think he's joking
-**Lines they won't cross**: He won't sign another slip. He won't let anyone die of something he could have treated, and that includes Provers
 
 ## Inner Conflict
 

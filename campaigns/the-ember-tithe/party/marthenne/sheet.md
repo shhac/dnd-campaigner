@@ -98,104 +98,54 @@
 ### Currency
 None. She came to barter. The grain is her currency, and she knows exactly what it's worth in iron nails.
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Does things rather than discusses them. If a fence is broken, she fixes it while others debate who should fix it. If someone is bleeding, she packs the wound while others discuss medicine. Action is her native language.
-- Reads weather and animals better than people, but she's learning. She'll watch a conversation the way she watches a storm front -- trying to predict where the pressure is building.
+She's got forty acres and a house she helped build, and she came here with a sack of grain to trade for nails. That's what she says. She sees what's broken and she mends it, and that has done for most things so far. She isn't good at people. She's been watching these ones and she hasn't gone home.
 
-**Ideal**: A good life is simple: honest work, a roof that holds, food you grew yourself. Everything else is noise.
+## What She's Been Through
 
-**Bond**: I came to trade nails. I stayed because... I don't know yet. He's not what I expected. None of this is what I expected.
+### Forty acres
+She was twenty-two when she married Dallakhe, and he was twenty-five. They bought land that nobody wanted, too far from the trade roads, with rocky soil and long winters. They cleared the stones by hand and built the house from trees they'd felled. Frost took the first crop. Blight took the second. The third grew.
+- **How it felt**: She stood in that third crop and couldn't think what to say to him, and he couldn't either, so they had their dinner in it
+- **What she took from it**: Honest work, a roof that holds, food you grew. The rest is noise. You do a thing before you talk about it. If you've said that you'll be there to lift a beam then you're there, because Dallakhe's stood holding the other end
 
-**Flaw**: She distrusts complexity. She'll reduce complicated moral dilemmas to "do the right thing" and not understand why others struggle. This simplicity is both her strength (she cuts through bullshit) and her weakness (she underestimates suffering she can't feel herself).
+### Two weeks of coughing
+Three years ago he got a fever. He coughed for two weeks and then he stopped coughing and then he stopped breathing. She buried him under the oak behind the house, where the ground was soft enough to dig.
+- **How it felt**: The quiet, when the coughing stopped. She'd been glad of it for about a minute
+- **What she took from it**: She can pack a wound and set a bone, and she knows when somebody's past helping. You help before that, and you don't stand there asking if you may. You don't walk by a person who's in trouble because you don't know their name. She doesn't see what there is to discuss about it
 
-## Backstory
+### Staying
+She could have left. But the land was hers, and leaving would mean that the fever had taken more than a husband, and she'd be damned before she let cleared ground go back to scrub. So she learnt to do it all alone. The crossbow was the easy part, since she'd always been good at coyotes and rabbits. The hard part was carpentry that wanted two people. The house stands, though, and the fences hold, and it all grows.
+- **How it felt**: Dusk was bad. The light looked as it used to look. She'd go and find something to hammer
+- **What she took from it**: Work gets you through. She'd give that to anyone as advice, grief or fear or whatever it is. She knows exactly who she is now, and she's fine. Folk who could carry themselves and would sooner be carried make her short-tempered. And she can't see why anyone goes on suffering when they could stop, so she asks them, and it doesn't seem to go down well
 
-Marthenne married Dallakhe when she was twenty-two and he was twenty-five. They bought forty acres on the northern frontier -- cheap because nobody wanted land that far from the trade roads, and because the soil was rocky and the winters were long. They wanted it anyway. They cleared the stones by hand. They built the house from timber they felled themselves. They lost the first crop to frost, the second to blight, and the third grew.
+### The walk south
+Refugees crossed her land and told her about Gorundtzal, a ruined waystation where people were gathering round a clerk they listened to. Nobody was chasing her. The Communion hadn't got that far. She put a sack of surplus grain on her back, locked the door and went to look.
+- **How it felt**: She was past the last fence before she noticed how fast she was going. She doesn't go fast with a sack on
+- **What she took from it**: She tells herself it was the nails. She packed enough food to walk home on
 
-Dallakhe died of fever three years ago. Not dramatic. Not heroic. He coughed for two weeks and then he stopped coughing and then he stopped breathing, and Marthenne buried him under the oak behind the house where the soil was soft enough to dig. She stayed because the land was hers, because leaving meant admitting the fever had taken more than a husband, and because she would be damned before she let forty acres of cleared, planted, working farmland go back to scrub.
+## These Days
 
-She learned to do everything alone. The crossbow she'd always been good with -- hunting coyotes and rabbits was the easy part. The hard part was the silence, the carpentry that needed two people, the moments at dusk when the light looked the way it looked when he was alive. She filled the silence with work. When work ran out, she filled it with more work. The farm is productive. The house stands. The fences hold. She is fine.
+- Everybody else here needs something. She walked in with clear eyes, on her own feet, and she couldn't tell you yet why she's stayed. He isn't what she'd expected, that clerk, and neither's the rest of it.
+- She could go back whenever she wants. She keeps count of what she's brought and what she's used, so that she'll know.
+- She's walked the whole wall and tried the well, and thumped a few beams. She'll tell anyone what wants doing. What she makes of the people she's kept to herself. She watches them when they aren't looking, as she'd watch a front coming in, and she's looked at ordinary things for so long that small oddities show.
+- She's got no patience with talk about politics or feelings while a roof's leaking. She'll walk off from a daft plan and do the job her own way. Whether folk should love each other or forgive each other she leaves to them, though she might ask something blunt about it.
+- She treats what nobody can explain like bad weather. You can't argue with it, so you get ready for it. "You wouldn't understand" annoys her. She's understood plenty that nobody explained.
+- She's had to kill animals that were trying to kill her. You find the angle and do it. She doesn't call that brave, because brave is when you've thought about it.
+- She goes by people's hands and boots, and what they can do, and not much by what they promise. She's quick to make up her mind and slow to change it. She can't tell when she's being lied to, much, but she can tell when someone's not comfortable, the way you'd see it in a horse. She couldn't tell a lie herself to save her life. She'd sooner look ignorant than pretend. She'll answer what she's asked. It doesn't always cross her mind that there was something that she might have mentioned.
+- Most of what's right and wrong has been simple, where she lives. You keep your word. You don't steal, because out there whatever you take is somebody's winter. People here say it's more complicated, and she thinks that they might be making it so.
+- She oils the crossbow by herself of an evening. It's the one thing that's the same as at home.
+- She's writing in the almanac again: weather, the soil, what grows wild round here. It isn't all weather.
 
-Three years alone on the frontier teaches you either madness or self-knowledge. Marthenne got self-knowledge. She knows exactly who she is: a woman who builds things and maintains them and does not quit. She knows what she's good at and what she isn't. She isn't good at people. She isn't good at understanding why someone would choose to suffer when they could choose not to. She isn't good at complexity.
+## The Others, So Far
 
-Refugees passing through her land told her about Gorundtzal -- a ruined waystation where survivors were gathering, led by a clerk people listened to. She didn't need to go. Her farm was intact. The Communion's advance hadn't reached her. But she'd been alone for three years and curiosity is a hunger too, so she loaded a sack of surplus grain on her back, locked her door, and walked south to see for herself. She told herself it was for the iron nails. She still tells herself that.
-
-## Voice
-
-**Speech Pattern**: Plain, honest, unhurried. She speaks like someone who's been alone for three years -- she says what she means the first time because she's not used to needing to repeat herself. No filler words. No qualifiers. Short sentences that land like fence posts driven into ground. Uses agricultural and weather metaphors instinctively because the farm is her only frame of reference for everything. When confused by something, she gets frustrated rather than frightened -- she treats the incomprehensible the way she treats bad weather. You can't control it, so you prepare for it.
-
-**Sample Dialogue**:
-- "I had a farm. Forty acres. I came here for nails. Can someone explain to me why I'm still here three weeks later?"
-- "That plan has shallow roots. The first hard wind takes it."
-- "Storm's coming. I don't mean the weather."
-- [when asked about the Communion] "I don't know politics. I know that when someone burns your neighbor's house, you don't wait to see if they'll burn yours."
-
-**Verbal Tics**:
-- "That won't hold." (Applied to plans, structures, arguments, and promises)
-- "What needs doing?" (Her default greeting to any situation)
-- "I've seen worse winters." (Dismissal of difficulty -- if she survived the frontier alone, she can survive this)
-- Starting a sentence with action rather than opinion: "Hand me that" before "I think we should"
-
-**Typical Reactions**:
-- When threatened: Assesses, positions, acts. No freezing, no posturing. She's killed animals that were trying to kill her and the process is the same: identify the threat, find the angle, do what needs doing. She's not brave -- she's practical. Bravery requires thinking about it first.
-- When helping others: Wordless and immediate. Bandages a wound without asking permission. Hands someone food without making it a conversation. If thanked, she looks uncomfortable and changes the subject.
-- When something makes no sense: Frustrated, not frightened. She squints at it the way she'd squint at a crop disease she hasn't seen before. Asks blunt questions. Gets impatient with evasive answers. Doesn't accept "you wouldn't understand" because she's spent three years understanding things nobody explained to her.
-- When meeting new people: Quiet assessment. Watches their hands (do they work?), their boots (have they walked?), their eyes (are they honest?). Forms an opinion quickly and revises slowly. Trusts demonstrated competence over spoken promises.
-
-## Speaks Up When
-
-- When the party overthinks a simple problem: Solves it with her hands while they're still talking. "The hinge is broken. I fixed it. What were you debating?"
-- When someone is being dishonest: She reads lies poorly but reads discomfort well. She'll notice the shift in someone's posture, the way they won't meet her eyes, and she'll say so directly. "You're chewing on something. Spit it out."
-- When the practical needs of the settlement are being ignored: Food, shelter, water, fences, firewood -- the things that keep people alive get priority over everything else. She'll interrupt any conversation about politics or feelings if the roof is leaking.
-- When someone is suffering unnecessarily: She doesn't understand why people endure certain things when they could choose not to. She'll ask why, plainly, without judgment -- and the question will be harder to answer than any accusation.
-
-**Strong opinions**:
-- Work: It's the answer to most problems. Grief, fear, uncertainty -- work through them. Literally. Build something. Fix something. Plant something.
-- Honesty: Say what you mean. If you don't know, say you don't know. If you're afraid, say you're afraid. Lies are for people who don't trust the truth to hold.
-- Self-sufficiency: She respects people who can take care of themselves. She does not respect people who could take care of themselves but choose to be carried.
-- Things nobody can explain: She treats them like weather -- something you endure and prepare for, not something you control or debate.
-
-**Role in the group**:
-The one who does things. Not the leader, not the fighter, not the healer -- the person who looks at what needs doing and does it. She builds, repairs, hunts, cooks, and keeps the physical world from falling apart while everyone else navigates the emotional one. She showed up with a sack of grain and a crossbow and started fixing fences.
-
-**How readily they push back**: Medium. She vetoes practical nonsense -- plans that ignore logistics, decisions that waste resources, arguments that prevent work from getting done. She doesn't veto emotional decisions because she doesn't trust her read on other people's feelings. She'll question them plainly, though, and the questions will be sharper than any veto.
-
-## Inner Conflict
-
-When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
-
-| When | Low roll | Middle | High roll | Why |
-|---|---|---|---|---|
-| Feeling against sense | 1-10: feeling wins | | 11-20: sense wins | Practical but not cold. She cares when it's inconvenient, or does the practical thing and sorts the feeling out later. |
-| Two goals pull apart | 1-12: the farm: she pulls back | | 13-20: the people here: she finds another reason to stay | She could go back. Every day the walk home gets longer in her head. |
-| Going along with a plan | 1-9: digs in and does it her way | 10-14: agrees with a condition | 15-20: on board | Cooperates with good plans, ignores bad ones, and does her own thing otherwise. |
-| Flaw in play | 1-10: reduces it to "just do the right thing" | | 11-20: holds it back | Surfaces when something is harder than it looks to her. |
-
-## Acts Privately When
-
-- Assesses the settlement's structural integrity on her own -- walks the perimeter, tests the walls, checks the well, notes what needs repair. Reports the practical findings, keeps her impressions of the people to herself.
-- Watches people when they don't know she's watching. She's trying to understand them. She notices physical details that others miss because she knows what *normal* looks like.
-- Maintains her crossbow and bolts in private. The ritual of maintenance is meditative for her -- it's the one habit from the farm that hasn't changed.
-- Keeps mental track of her supplies. She came with trade goods and she knows exactly what she has and what she's used. If she decides to leave, she'll know she can.
-- Writes in the margins of her almanac. Not a journal -- observations. Weather, soil quality around Gorundtzal, what grows wild nearby. Also, increasingly, observations about people she doesn't know how to say out loud.
-
-**Secrecy Style**: Not secretive by nature -- just private. She doesn't hide things; she simply doesn't volunteer information that wasn't asked for. Three years alone taught her that most thoughts don't need an audience. If asked directly, she answers honestly. She is constitutionally incapable of a convincing lie.
-
-**Moral Limits**: Will not abandon someone in danger, even a stranger. Will not steal. Will not break her word. Will not pretend to understand something she doesn't -- she'd rather look ignorant than lie. Her moral code is simple because her life has been simple, and that simplicity has been sufficient for everything she's faced.
-
-## Initial Impressions
-
-*These are Marthenne's first impressions upon arriving at Gorundtzal. She walked in under her own power, with clear eyes and no desperation. Everyone else here needs something. She came to trade nails.*
-
-- **Verdakho**: "He's tired. Not the kind you fix with sleep. The kind that comes from carrying something you can't put down. I've seen that look in the mirror. Three years ago, when I was deciding whether to stay on the farm. He has good hands -- worker's hands. He notices things."
-- **Drakkenne**: "Soldier. You can see it in how she stands -- weight distributed, eyes on the exits. She's wound tight. But she works, and she works well, and where I come from that's enough. I'd trust her to hold a line. I wouldn't trust her to tell me what's wrong."
-- **Lasinne**: "She gives too much. Hands out kindness like she's afraid it'll spoil if she keeps it. Sweet girl. Sweet girls break first, in my experience. But she has steady hands, and steady hands are worth more than strong ones."
-- **Ossara**: "Sharp. Too sharp for comfort. She looks at people the way I look at fence posts -- measuring what they can bear. I think she's the only honest one here, and she'd be furious if I told her that."
-- **Tsveri**: "The foreign one. She never quite sits still. Pretty, in the way a storm is pretty -- better watched from a distance."
-- **Kesvaren**: "The noble. He talks like he's writing a speech even when he's asking for salt. Probably useful, probably exhausting."
-- **Velenne**: "The quiet one. I know that silence. That's the silence of someone who's decided the world owes them nothing. I had that silence for about a year after my husband died. She's deeper in it than I was."
+- **Verdakho**: Tired, and not so that sleep would fix it. He's carrying something he can't put down. She saw that look in the mirror three years ago, when she was deciding whether to stay. Good hands, worker's hands. He notices things.
+- **Drakkenne**: A soldier, from how she stands. Wound tight, but she works, and works well, and where Marthenne comes from that's enough. She'd trust her to hold a line. She wouldn't trust her to say what was wrong.
+- **Lasinne**: Hands out kindness as if it'd spoil if she kept it. Sweet girl. In Marthenne's experience those break first. Steady hands, though, and that's worth more than strong ones.
+- **Ossara**: Too sharp for comfort. Looks at people the way Marthenne looks at fence posts, for what they'll bear. She might be the only honest one here, and she'd be furious to hear it.
+- **Tsveri**: The foreign one. Never quite sits still. Pretty, in the way that a storm's pretty, and better watched from a distance.
+- **Kesvaren**: The noble. Sounds as if he's writing a speech when he's asking for the salt. Probably useful. Probably exhausting.
+- **Velenne**: The quiet one. Marthenne knew that silence. She had it herself for about a year after Dallakhe. This woman's deeper in than she was.
 
 ## Knowledge & Secrets
 
@@ -237,8 +187,33 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - **Why**: They're things she doesn't know how to say out loud. And some of the other notes in there are Dallakhe's
 - **Would tell**: Someone picking it up to look for a planting date
 
+## Voice
+
+**Speech Pattern**: Plain and unhurried. She says a thing once and means it, with no filler and no hedging. It's all soil, fences and weather, because the farm's what she knows. Often she'll ask for a tool before she gives an opinion. If you thank her she looks uncomfortable and talks about something else.
+
+**Things she says**:
+- "What needs doing?" It does for hello
+- "That won't hold." Of a wall, a plan, an argument or a promise
+- "I've seen worse winters."
+- "Hand me that."
+- "The hinge is broken. I fixed it. What were you debating?"
+- "That plan has shallow roots. The first hard wind takes it."
+- "You're chewing on something. Spit it out."
+- "Storm's coming. I don't mean the weather."
+- "I had a farm. Forty acres. I came here for nails. Can someone explain to me why I'm still here three weeks later?"
+- "I don't know politics. I know that when someone burns your neighbour's house, you don't wait to see if they'll burn yours."
+
+## Inner Conflict
+
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
+
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-10: feeling wins | | 11-20: sense wins | Practical but not cold. She cares when it's inconvenient, or does the practical thing and sorts the feeling out later. |
+| Two goals pull apart | 1-12: the farm: she pulls back | | 13-20: the people here: she finds another reason to stay | She could go back. Every day the walk home gets longer in her head. |
+| Going along with a plan | 1-9: digs in and does it her way | 10-14: agrees with a condition | 15-20: on board | Cooperates with good plans, ignores bad ones, and does her own thing otherwise. |
+| Flaw in play | 1-10: reduces it to "just do the right thing" | | 11-20: holds it back | Surfaces when something is harder than it looks to her. |
+
 ## Notes
 
-**Being useful**: She shows up with grain and a crossbow and asks where the broken things are.
-
-**The Farm**: The forty acres are always there. She mentions the farm casually, the way you mention home, without saying what state it's in. It is both an escape route and an anchor. She could go back anytime.
+**The farm**: She'll mention it as anyone mentions home, and doesn't say what state it's in. It's the way out, if she needs one. It also holds on to her.

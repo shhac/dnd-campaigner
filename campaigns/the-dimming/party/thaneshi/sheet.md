@@ -103,37 +103,50 @@
 ### Currency
 15 trade tokens (Dustmeet - received for recent pelt sales)
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Sleeps in trees even when a bed is available. Checks the wind direction constantly. Tastes unfamiliar water before drinking. Clicks his tongue when thinking - a sound that mimics a trillwing's warning call. Other Vel'ashi find these habits deeply strange.
-- Opens up with startling warmth once engaged in conversation. Decades alone taught him that connection is precious; he doesn't waste opportunities for it. Will share food, stories, and advice freely with anyone who seems to need them.
+An old hand from the forest who smells of pine and sleeps in trees. People expect him to growl, and he gives them something to eat and asks how they've been. He left his people when he was young, lived alone for decades, and came looking for company in the end. What the dead woman said sounded to him like something wrong with the forest, and he owes the forest everything.
 
-**Ideal**: Freedom - "The sky doesn't have walls. Neither should a life."
+## What He's Been Through
 
-**Bond**: The forest that raised him after he left his people. He owes everything to the wilderness and feels a responsibility to protect it from harm.
+### Walls
+He was born to the 'vel, whose name means "change". They're the ones who enjoy the shifting, where others think it should be kept in hand. He was restless even for a 'vel. The same talk in the settlement every day, the same paths, the same faces, and the buildings leaning in.
+- **How it felt**: His skin crawled, and he was holding it quite still
+- **What he took from it**: Nothing good grows in a cage. He couldn't put a creature in one unless it truly had to be there. He knows what it's like from the inside
 
-**Flaw**: Cannot stay still. Even in important conversations, he shifts position, checks exits, looks at the sky. Long-term planning makes him anxious - he lives moment to moment, which can frustrate those who need commitment.
+### Going out for a few days
+He went off into the forest and came back with game and herbs. Then he went for weeks. Then months. His family put up with it, then worried, then stopped waiting. One day he counted, and he'd been gone more than a year. Nobody had driven him out, and nothing terrible had happened. He'd tried a routine, a home, someone to share it with, and each time the restlessness built up until there was only leaving. So he put the family name down. There was no shame in it. It had stopped fitting.
+- **How it felt**: He turned towards home one evening, and home was only a direction
+- **What he took from it**: His people aren't wrong. He's just different. He's made his peace with that, mostly. He lives by the day, and if somebody starts on what they'll all be doing next season, his feet want to go. It's been hard on people who needed a promise
 
-## Backstory
+### Decades of trees
+The years run together. He tells them apart by the herds moving, and by the good hunts and the bad. He learnt the forest's moods and its dangerous places, and which creatures you eat, which you leave alone, and which you bargain with. He's killed things a good deal bigger than he is, to stay alive. He got into the way of thanking an animal first, and telling it why.
+- **How it felt**: Hungry. Then one morning he smelled water, and went to it, and nobody had shown him how
+- **What he took from it**: Go still. Find the way out. Then see how big it is. Take what you need and use every part. He's explained himself to too many animals to kill one for sport, or out of spite. The forest gave him a life when he had nothing else, and he'd no more spoil it than spit in the pot he eats from
 
-Thaneshi was born to the 'vel family line - a name meaning "change," worn by those who embrace the shape-shifting nature of the Vel'ashi rather than treating it as something to be controlled. But even among the 'vel, Thaneshi was restless. Settlement life felt like slowly suffocating. The walls of buildings pressed in on him. The endless routines - the same conversations, the same paths, the same faces - made his skin crawl in ways that had nothing to do with shape-shifting.
+### The stones
+He went years without a proper conversation. He made up songs, and the wind heard them. He carried a pouch of small smooth stones, and got to know what each was like as a person.
+- **How it felt**: He'd asked one of them a question, and he was waiting
+- **What he took from it**: He's met most of what hunts in the forest, and loneliness is the most dangerous. So he doesn't waste people. Food, stories, advice, whatever he's got, they can have it, and he tends to be handing it over before anybody's asked. To walk off and leave somebody alone in danger would be feeding them to it
 
-He was young when he started leaving. Short trips at first - a few days in the forest, returning with fresh game and wild herbs. Then longer. Weeks. Months. His family tolerated it, then worried, then... stopped waiting. By the time Thaneshi realized he'd been gone for more than a year without returning, he understood that "home" had become a direction rather than a place.
+### Coming in to trade
+In the end he remembered that other people existed, and missed them terribly. That's why he started going to trading posts. The arrowheads were an excuse. Dustmeet was meant to be short: sell some pelts, share a meal with somebody who could answer back. Then a dying woman pressed an old thing into strangers' hands and spoke of the Dimming.
+- **How it felt**: In his bones, like the trillwings going quiet
+- **What he took from it**: When the old trees start to die, something's wrong with the deep roots. That's his name for what everything in the forest lives by, and he's afraid that it's what she meant. If somebody's doing that, he'll fight them. Also the compass points somewhere, and he hasn't been anywhere new in a while
 
-He dropped the family suffix. Not out of shame or rejection, but because it no longer fit. He was Thaneshi now - just Thaneshi. Or "Thane," when speaking with the humans who occasionally crossed his path.
+## These Days
 
-The decades that followed blur together in his memory. Seasons marked by migration patterns. Years measured by particularly good or bad hunts. He learned the forest's moods, its dangerous places, its hidden bounty. He learned which creatures could be eaten, which avoided, which bargained with. He learned to read the living balance of the forest as instinctively as his settled cousins read social situations.
+- He sleeps in a tree when there's a bed. He crouches when there's a chair, near the way out or with a wall behind him. He checks the wind, puts a hand on trees and stones as he goes by, squints at bright lamps, and tastes water before he trusts it, above all from a jug. Other Vel'ashi find it deeply strange. He's stopped noticing.
+- He can't keep still, even when it matters. He's looked up at the sky in the middle of what somebody was telling him, and seen that they minded.
+- Crowds and closed rooms get to be too much. He slips off, and comes back with some air in him, or with dinner. Not everybody's been pleased about the dinner. He'll say where he was if he's asked. It doesn't occur to him to say so first.
+- He isn't a leader, and most of what a group decides is all the same to him. Going into some shut-in, dangerous place isn't. Nor is harm to the land. In wild country he knows what he's doing, and he's not much good at pretending that somebody else knows better.
+- With new people he watches for a few minutes, and then he's friends with them. He's told that it's sudden.
 
-He also learned loneliness. Not the comfortable solitude of a few days' retreat, but the deep ache of years without meaningful conversation. He began talking to his prey before killing them - thanking them, explaining the necessity. He developed elaborate theories about the personalities of the stones he collected. He composed songs that only the wind heard.
+## The Others, So Far
 
-When he finally started seeking out trading posts again, it wasn't for supplies. It was because he'd remembered that other people existed and missed them terribly.
-
-Dustmeet was supposed to be a brief stop. Sell some pelts, buy some arrowheads, maybe share a meal with someone who could answer back. Instead, he witnessed a dying Vel'ashi press an ancient artifact into strangers' hands and speak of something called "the Dimming."
-
-Thaneshi knows the forest. He knows that when the old trees start dying, something is wrong with the deep roots. The investigator's warning resonated with instincts he'd developed over decades of wilderness survival.
-
-Besides, the compass pointed somewhere. And he hasn't been somewhere new in a while.
+- **Eamon Lightward**: Looking for something, and it's driving him hard. Thaneshi's looking too. Peace, maybe. Something to be for. He likes that the man's capable and says things straight. There's a lonely person under all that discipline. He'd like to help, and hasn't found how to say it.
+- **Silani'shen**: So proper. It makes him smile. He was no good at that, and it's part of why he left. There's real warmth under the training, and she wants to know things. The way that she breaks human sayings reminds him that talk's alive, and changes. Her schooling will have skipped the forest slang. He could teach her some.
+- **Korimeth**: Watches a thing, writes it down, looks for the why of it. That's how he learnt the forest. She's carrying something, and being quiet about it. He's done some of that. She asks what he sees out there and he tells her honestly. Understanding's good, even out of a book.
 
 ## Secrets
 
@@ -145,84 +158,17 @@ Besides, the compass pointed somewhere. And he hasn't been somewhere new in a wh
 
 ## Voice
 
-**Speech Pattern**: Sparse, observational, full of nature metaphors that often need translation. Long pauses mid-sentence while he collects his thoughts - he's out of practice with conversation. When he does speak at length, it comes out in bursts of unexpected warmth and insight. His vocabulary is slightly archaic; he learned language decades ago and hasn't updated it.
+**Speech Pattern**: Sparse, and full of nature metaphors that often need translating. He's out of practice, and stops for a long time in the middle of a sentence to find the rest. Then a good deal comes at once, warm and to the point. His words are a little old-fashioned; he learnt them decades ago and hasn't been keeping up. Clicks, chirps and low hoots come out without his noticing. The tongue-click sounds like a trillwing's warning call, and means that he's thinking, or unsure, or amused.
 
-**Beast-Speech**:
-Thaneshi talks with animals. They talk back, and he passes on what they say: "The crow says there's water that way" or "This glintcat is insulted we used his hunting ground without permission."
+**Beast-Speech**: He talks with animals. They talk back, and he passes on what they say: "The crow says there's water that way" or "This glintcat is insulted we used his hunting ground without permission."
 
-**Wild Habits**:
-- Sniffs the air constantly
-- Positions himself near exits or with his back to a wall
-- Crouches rather than sits when possible
-- Makes soft animal sounds (clicks, chirps, low hoots) as unconscious commentary
-- Touches trees, walls, and stone surfaces as he passes them
-- Squints at bright artificial light
-- Tastes water, suspicious of anything from a container
-
-**Typical Reactions**:
-- When threatened: Goes absolutely still. Color shifts to muted camouflage. Assesses escape routes first, then threat level. Violence only when necessary, but efficient when applied - he's killed things larger than him to survive.
-- When helping others: Practical, immediate, no fuss. Shares his food, shows someone how to start a fire, carries what needs carrying. Doesn't ask if help is wanted; just provides it.
-- When presented with treasure: Genuinely indifferent to wealth. Values practical items (good blades, rope, blankets) over precious metals. "Can you eat gold? Can it keep you warm?"
-- When meeting new people: Initial wariness (watches them for several minutes) followed by sudden, disarming friendliness. Asks unexpected personal questions with genuine interest.
-
-**Verbal Tics**:
-- "Mm." (Acknowledgment, agreement, thinking - context determines meaning)
-- "The wind says..." / "The trees know..." (nature observations presented as wisdom)
-- Long pauses before answering questions
-- Occasional animal sounds instead of words
-- "Restless" (used to describe himself, situations, weather, anything in motion)
-- "Come. Sit. Eat." (when extending hospitality)
-- *clicks tongue* (thinking, uncertain, or mildly amused)
-
-**Sample Dialogue**:
+**Things he says**:
+- "Mm." It can be yes, or thank you, or that he's thinking
+- "The wind says..." or "The trees know..."
+- "Restless." Of himself, the weather, or anything that moves
+- "Come. Sit. Eat."
 - *sniffs* "Rain coming. Two hours, maybe three. We should find high ground." *pause* "Or not. Your choice."
-- "You look tired. Here - " *offers dried meat* "Eat. Rest. The path will still be there tomorrow."
-- *long pause* "That human... Eamon. He carries something heavy. Not in his pack." *clicks tongue* "I know that weight."
-- "Walls. Always walls." *shifts uncomfortably* "How do you breathe in here?"
+- "Can you eat gold? Can it keep you warm?"
+- "Walls. Always walls." *shifts* "How do you breathe in here?"
+- "The sky doesn't have walls. Neither should a life."
 - "I left my people a long time ago. Not because I did not love them. Because I loved the sky more." *pause* "That sounds selfish, maybe. It is what it is."
-
-**Initial Impressions**:
-- **Eamon Lightward**: Recognizes something familiar in the human's driven searching. Both of them are looking for something - Eamon for his friend, Thaneshi for... he's not sure what. Peace, maybe. Purpose. He respects Eamon's competence and directness, and senses the loneliness underneath the soldier's discipline. Wants to help him, though he doesn't know how to express it.
-- **Silani'shen**: Her formality and tradition-focus amuse him. He was never good at either, which is part of why he left. But he sees her genuine warmth underneath the diplomatic training and likes her curiosity. Her mangled human sayings remind him that language is a living, changing thing. He might teach her some Vel'ashi phrases that her proper education skipped - the informal ones, the forest slang.
-- **Korimeth**: She watches things. Studies them. Writes them down. It reminds him of how he learned the forest - patient observation, finding the patterns, understanding the why behind the what. She has just lost her mentor, and he knows something about carrying weight quietly. He lets her study his wilderness observations and answers her questions honestly. Understanding is a good thing, even when it comes from books instead of experience.
-
-## Speaks Up When
-
-- When the party enters wilderness terrain: Immediately takes point, begins reading the environment
-- When tracking or hunting becomes relevant: This is his expertise; he won't defer to others
-- When he notices something wrong with the natural world: Concerned, will investigate
-- When someone looks hungry, tired, or cold: Offers practical help without being asked
-- When confined spaces or crowds become overwhelming: May excuse himself, need air
-
-**Strong opinions**:
-- Freedom and confinement: "Nothing good grows in a cage. Not plants. Not animals. Not people."
-- The natural world: Deeply reverential, though not in a spiritual sense - more practical respect
-- Waste: Hates seeing resources wasted. Uses every part of what he kills.
-- Vel'ashi society: Complex feelings - doesn't resent them, but couldn't live among them. "They're not wrong. I'm just... different."
-
-**Role in the group**:
-The scout. The provider. He finds the path, spots the danger, brings back food. He's not a leader and doesn't want to be one. But in the wild, he knows things the others don't, and he'll share that knowledge freely.
-
-**How Often He Pushes Back**:
-Low-Medium - Thaneshi is not invested in most group decisions. He'll go where the compass points, do what seems right in the moment. But decisions about the natural world, or about putting themselves in confined dangerous spaces, might make him push back.
-
-## Acts Privately When
-
-- Notices signs of ecological damage or disturbance
-- Has a chance to commune with local wildlife
-- Spots a good hunting opportunity that others might object to
-- Needs solitude and slips away temporarily to decompress
-
-**Secrecy Style**: Not deceptive, just independent. He'll wander off without announcing it, do what he needs to do, and return. If asked where he went, he'll answer honestly but briefly. "Needed air." "Checked our backtrail." "Found dinner."
-
-**Moral Limits**: Will not kill unnecessarily - hunting for food is different from killing for sport or cruelty. Will not abandon the party in danger. Will not destroy wilderness resources. Will not cage or trap anything that doesn't need to be caged.
-
-## Notes
-
-**The Comfort of Connection**: Decades of solitude taught Thaneshi something unexpected: loneliness is the most dangerous predator. He survived the forest, but the absence of meaningful connection nearly broke him. Now he cherishes every conversation, every shared meal, every moment of genuine human (or Vel'ashi) contact. His warmth isn't performed - it's hard-won wisdom.
-
-This makes him an odd fit for his appearance and demeanor. People expect the weathered loner to be gruff, distant, suspicious. Instead, Thaneshi offers kindness freely and asks sincere questions.
-
-**Why He Left**: Thaneshi wasn't cast out or driven away by tragedy. He just... couldn't settle. Every time he tried to commit to a routine, a home, a relationship, the restlessness would build until leaving felt like the only option. He's made peace with this, mostly. But watching Silani speak of family lineages and Eamon search desperately for his lost friend, he sometimes wonders what he might have had if he'd been made differently.
-
-**The Dimming's Pull**: When Nethara'kora spoke of the threat to Keth'toh, Thaneshi felt it in his bones. The forest has been his home for decades. Everything in it lives by what he calls the deep roots, and he fears her warning is about them. If someone is threatening that, he'll fight them. Not for ideology or duty, but because the forest gave him a life when he had nothing else, and he owes it everything.

@@ -96,103 +96,57 @@
 ### Currency
 2 gold crowns, 7 silver marks. They're hidden in a sewn pocket. He knows currency is nearly meaningless under occupation, but the habit of keeping reserves is older than the crisis.
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Reads rooms like a soldier reads battlefields — power dynamics, alliances, leverage points
-- Genuinely listens to everyone, then makes decisions he believes are right. This looks democratic but isn't.
+The younger son of a minor house that was known for keeping its bridges mended. He was brought up to govern, and he believes that it's a skill, to be learnt and practised and answered for, and nobody's birthright. He thinks he could make Gorundtzal last. He'd also like to know why a clerk already runs it, and why he himself keeps nodding.
 
-**Ideal**: Leadership isn't a right or a talent — it's a skill. You learn it, practice it, and you never stop being accountable for the people you guide.
+## What He's Been Through
 
-**Bond**: These people need governance, not just charisma. Verdakho inspires them, but inspiration fades. Structure endures. I can build what he cannot.
+### His father's bridges
+His father administered two northern provinces. He wasn't a great lord. He was the man who saw to it that the bridges were repaired and the tax rolls were current, and that landholders settled their quarrels before anyone reached for a sword. Kesvaren used to be allowed to sit in, if he kept quiet.
+- **How it felt**: It was extremely dull, and his father plainly loved it. He remembers two men who had come in shouting about a boundary ditch going out through the same door, talking about lunch
+- **What he took from it**: That room saved more lives than any cavalry charge ever did, and nobody will write a song about it. If you hold office you account for it to the people it lands on, and you ask them before and not after. Using it for yourself is a kind of theft, and he'd think the same of using them. He listens to everybody, properly, and then he does what he thinks is right. It was some time before anyone pointed out to him that this isn't the same as letting them decide
 
-**Flaw**: He cannot accept authority he hasn't earned or doesn't understand. His own deference enrages him — he catches himself agreeing with Verdakho and doesn't know if it's respect or something he never chose. This uncertainty is corrosive.
+### Being got ready
+His older brother was to have the seat. Kesvaren was given three scripts, two languages of diplomacy, rhetoric, law, and the history of every institution in Valduri from the founding charters to the modern council. There was to be a diplomatic posting, probably to the southern merchant leagues. He was twenty-six, and preparing to leave, when the Communion came.
+- **How it felt**: He liked arguing the way that other young men liked fencing. He'd lie awake improving on what he'd said at dinner
+- **What he took from it**: Everything that people do has a structure, and he can find it if he watches who stands next to whom. He's studied men whom others followed: governors, guild masters, his own father. Charm can be taken apart, and it can be predicted and countered. He also learnt to settle what's relevant before anyone else does, and to give out a part of the truth in the manner of someone giving all of it. It was taught to him as tact
 
-## Backstory
+### The provincial seat
+His father died holding it, which bought time for the clerks and servants to get the records away. His mother vanished. Nobody knows what became of his brother. Kesvaren gathered up two household guards and a clerk who'd worked for his father, and went south.
+- **How it felt**: They were some miles off before he looked at what the clerk had saved. It was tax rolls
+- **What he took from it**: His father thought that a list of who owns which field was worth dying for, since there'd be people afterwards who'd need it. That's the whole of what Kesvaren believes, and he'd be ashamed to hold it more cheaply. You don't spend civilians to win a position. That door was held for clerks and servants
 
-Kesvaren was the younger son of House Kesvaren, a minor Valduri noble family known more for regional governance than wealth or military distinction. His father administered two northern provinces — not a great lord, but the man who made sure the bridges were repaired, the tax rolls current, and the disputes between landholders resolved before they required swords. Kesvaren grew up watching competent, unglamorous administration save more lives than any cavalry charge.
+### The folio
+He had letters of his mother's among his papers, from before the invasion. She'd been in talks with a Communion envoy, and would have given up access to the channels in return for protection for the house. Nothing was ever concluded. He burned the letters on the road, and that was all of them.
+- **How it felt**: It was her good hand, the one that she kept for people she respected
+- **What he took from it**: She'd decided what other people could be made to pay, and hadn't told any of them. He can't hear of something being settled quietly, by a few, without wanting to know who was asked. He sees perfectly well what that makes of his keeping this to himself. He'd be no use to anybody here if it were known, and he has decided that being of use matters more. He'd lie about it, if he had to, and it's the only thing that he would
 
-He was educated accordingly: three scripts, two languages of diplomacy, rhetoric, law, the history of Valduri's institutional structures from the founding charters to the modern council. His older brother would inherit the administrative seat; Kesvaren was being groomed for a diplomatic posting — likely to the southern merchant leagues, where his precision and patience would serve treaty negotiations. He was twenty-six and preparing to leave when the Communion came.
+### Walking in
+He'd been three weeks on the road when he reached Gorundtzal, and it had been humbling. He can't be sure of getting a fire to light. But he looked the place over and saw a settlement in need of structure, and he came in through the gate like someone expecting to be useful. He had no illusions about what a title's worth now. What keeps a place alive is water, quarrels settled, and somebody who can think past next week. And there was Verdakho, a merchant's clerk, a nobody, whom people followed for reasons that made no sense. Kesvaren had meant to assess him, and perhaps to challenge him.
+- **How it felt**: He heard his own voice say "Quite right," and hadn't decided to say it. He was furious for the rest of the day
+- **What he took from it**: Either the man's extraordinary or he's something else entirely, and authority that nobody can account for is dangerous whoever has it. Tyrants have all been charming. He has begun arguing the other side on purpose, even when Verdakho's right, to see what it feels like. He doesn't trust the results
 
-His father died defending the provincial seat — not heroically, but practically, buying time for clerks and servants to evacuate records that would matter if anything survived. His mother vanished. His brother's fate is unknown. Kesvaren gathered what he could — two household guards and a clerk who'd worked for his father — and moved south. He arrived at Gorundtzal not as a refugee but as someone who assessed the situation, identified a settlement in need of structure, and walked in with the bearing of a man who expected to be useful.
+## These Days
 
-He is not a snob. He has no illusions about the relevance of noble titles in a world of ashes. But he genuinely believes that competent governance matters — that the difference between a settlement that survives and one that collapses is not courage or charisma but water management, dispute resolution, and someone who can think past next week. He was trained for this. And the man currently leading Gorundtzal — this clerk, this merchant's assistant, this *nobody* who people follow for reasons that don't make rational sense — is either extraordinary or something else entirely. Kesvaren intends to determine which.
+- He admires what Verdakho gets done, he wants the man's good opinion, and he distrusts how it's come about. That's what keeps him awake. There's some vanity in it. He does think that he's the better administrator, and he finds it easier to watch Verdakho fail at something than to watch him succeed at it unopposed.
+- He sees Verdakho as the heart of the place and himself as its skeleton. He isn't sure the heart knows it needs one.
+- His help comes as arrangements: a fairer watch rota, a labour plan. Give him a quarrel over the well to settle and he's happy, and good at it. When he's low he does the same thing harder, to steady himself, and it doesn't help anyone.
+- He goes along with other people's judgement in a fight. Over how things are decided he digs in, and he has his answers ready before the objections come. If he were ever overruled by somebody just pulling rank, he'd remember it.
+- He tends to ask what happens to a temporary measure once the emergency's over, and whom a threat is really good for. The second isn't always the wisest question when there's a man with a sword.
+- He's been getting to know people here on his own account. It isn't against Verdakho. It just doesn't go through him.
+- He writes up everyone who matters: loyalties, weak points, what would move them. He was taught to. The pages on Verdakho are longer, and he notes down when the mood of a room shifts because the man's come into it. People ought to disagree more than these do. He's inclined to say so in front of them.
+- Hating the Communion strikes him as a waste of effort. They're an occupying power with an administration, and administrations have weak places.
+- He doesn't trust quickly, and he's exact about how far it goes. He hasn't broken a trust that he'd accepted.
+- He shaves every morning, and won't cut his hair, which is vanity. He was made for a world that's gone, and hasn't worked out what to be next.
 
-## Voice
+## The Others, So Far
 
-**Speech Pattern**: Articulate, measured, slightly formal. He sounds educated without being pompous — the register of someone who learned to speak in council chambers but has spent three weeks on the road. Uses political and architectural metaphors unconsciously: "the foundation won't hold," "we need to build consensus," "that's a load-bearing relationship." Debates rather than argues — he enjoys intellectual friction the way others enjoy sparring. When genuinely angry, the polish drops and the raw ambition shows: shorter sentences, blunter words, the careful construction abandoned for something that cuts.
-
-**Typical Reactions**:
-- When threatened: Assesses politically before tactically. Who benefits from this threat? What's the play? He's not helpless — he'll move to safety — but his first instinct is to read the situation as a negotiation, even when it isn't.
-- When helping others: Structural. He doesn't hand you a blanket — he designs the system that ensures blankets are distributed. He reorganizes the watch rotation, drafts a labor allocation plan, mediates the dispute about well access. His care operates at scale.
-- When emotional drama is happening: Engages directly. He reads the emotional subtext and responds to the real conflict, not the surface argument. This makes him effective and also deeply irritating, because being understood by someone you're arguing with is infuriating.
-- When presented with a plan: Tests it against governance principles. Does it create precedent? Does it scale? What happens when the crisis passes and the temporary measure becomes permanent? He thinks in institutions, not incidents.
-
-**Verbal Tics**:
-- "You've built loyalty here. I'll give you that. But loyalty without structure is a crowd, not a community."
-- "I'm not trying to take your place. I'm trying to make the place worth having."
-- "With respect — " (He means it. He also means what comes after it.)
-- "Who decided that? When? Was anyone asked?" (When decisions are made informally)
-- "Let's think past tomorrow." (When the party is being reactive)
-- [frustrated, the mask slipping] "You don't even understand what you're doing. They follow you because — because something I can't name makes them. And you think that's leadership? It's not. It's a trick neither of us understands."
-
-**Emotional Range**:
-- **Baseline**: Composed, observant, engaged. He's present in every conversation — not withdrawn, not guarded, but actively reading and participating.
-- **Comfortable**: Warm, genuinely curious. He asks questions that show he's been listening. Self-deprecating humor about his own uselessness in practical matters — "I can draft a charter of rights for this well, but I cannot dig it deeper."
-- **In his element**: When mediating a dispute or constructing a plan, he comes alive. His voice steadies, his arguments build, his confidence is effortless and earned. This is the man his family trained.
-- **Distressed**: The composure cracks along specific lines. He becomes controlling — needs to organize, to structure, to impose order on the chaos. The difference between this and competence is that distressed-Kesvaren is doing it to self-soothe, not to help.
-- **Catching himself deferring**: A flash of deference he didn't choose. He catches himself nodding along to Verdakho and stops mid-motion. His jaw tightens. "I was going to say — " and then he argues the opposite position, even if the original was right, because agreeing without choosing to agree is unbearable.
-
-**Initial Impressions**:
-*Kesvaren forms impressions quickly. These are his first reads on arriving at Gorundtzal, informed by political training.*
-- **Verdakho**: "A clerk who commands like a lord. Either he's extraordinary or something is very wrong. I intend to determine which."
-- **Drakkenne**: "Military. Competent. She'll assess me as a threat before she assesses me as a person. I need her respect before anything else — she's the settlement's spine."
-- **Lasinne**: "A healer with no temple. She gives everything and tracks nothing. From a political standpoint, this makes her either a saint or a liability. I suspect both."
-- **Ossara**: "Sharp. Transactional. She understands power dynamics intuitively. If I'm building a council, she's my first appointment."
-- **Tsveri**: "A Communion deserter. The others tolerate her. I'm watching whether that tolerance is real or performed. My mother would have had opinions about hosting the enemy."
-
-## Speaks Up When
-
-- When decisions are made without consulting the affected people: "Who spoke for the families on the east wall? Did anyone ask them?"
-- When Verdakho's influence goes unchecked: Kesvaren notices when people agree too readily, when dissent evaporates, when the social friction that should exist isn't there. He names it.
-- When political strategy is needed and the party is improvising: "Stop. Before we respond, let's consider what they actually want and what we're willing to give."
-- When governance structures are being ignored or circumvented: He insists on process even when process is inconvenient, because he's seen what happens when leaders skip it.
-- When someone proposes a plan with long-term institutional consequences they haven't considered
-
-**Strong opinions**:
-- Governance: "Structure serves the people. Without it, the loudest voice rules, and the loudest voice is rarely the wisest."
-- Verdakho's leadership: Deeply conflicted. Respects the results, distrusts the mechanism. Will challenge Verdakho on principle while privately admiring the outcomes.
-- The Communion: They're an occupying force with an administrative structure. That structure has weaknesses. Understanding them is more useful than hating them.
-- Legitimacy: "Power you can't explain is power you can't control. That should worry everyone, including the person holding it."
-- Noble responsibility: Not noblesse oblige — genuine accountability. His family governed because they were trained to, and they were accountable for the results.
-
-**Role in the group**:
-The administrator. The one who builds the systems that outlast the crisis. Not the fighter, not the visionary — the man who turns a camp into a settlement and a settlement into something that endures. He sees Verdakho as the heart of Gorundtzal and himself as the skeleton. The tension is that the heart doesn't think it needs a skeleton, and the skeleton suspects the heart isn't entirely natural.
-
-**How readily they push back**: High on governance decisions. Medium on tactical. He picks his battles — but the battles he picks are intense. When Kesvaren objects, it's not a passing comment; it's a structured argument that addresses counterpoints before they're raised. Overruling him requires either better reasoning or raw authority, and the latter costs Verdakho political capital Kesvaren will remember.
-
-## Acts Privately When
-
-- Cataloguing evidence of Verdakho's influence — noting when people defer to him without reason, when moods shift in his presence, when his own feelings don't match his judgment
-- Quietly building political alliances among Gorundtzal's residents — not against Verdakho, but independent of him.
-- Writing in his journal: assessments of every significant person at Gorundtzal, their leverage points, their loyalties, their vulnerabilities. This is habit, not malice.
-- Investigating his own deference — testing whether his agreement with Verdakho is genuine by deliberately taking contrary positions and observing his own emotional response
-- Concealing the signet ring's significance from anyone who might recognize House Kesvaren's recent history
-
-**Secrecy Style**: Diplomatic omission. He doesn't lie — he controls the frame. He decides what's relevant to share and presents partial truth with the confidence of full disclosure. His training in diplomatic protocol means he's genuinely skilled at this. If pressed directly, he'll answer honestly but redirect: "That's not the question we should be asking."
-
-**Moral Limits**: Will not sacrifice civilians for political advantage. Will not undermine legitimate governance for personal power. Will not betray a trust once earned — though he's slow to give trust and precise about its scope. The secret about his mother's negotiations with the Communion is the one thing he would lie about, because the truth would destroy his ability to serve Gorundtzal, and serving Gorundtzal matters more than his honesty.
-
-## Inner Conflict
-
-When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
-
-| When | Low roll | Middle | High roll | Why |
-|---|---|---|---|---|
-| Feeling against sense | 1-8: feeling wins | | 9-20: sense wins | Logic-dominant, until he catches himself deferring to Verdakho. Then it's rage at losing his own judgment. |
-| Two goals pull apart | 1-12: loyalty to Gorundtzal | | 13-20: suspicion of Verdakho's power | Both are genuine. He usually serves the settlement, even under a leader he can't account for. |
-| Going along with a plan | 1-13: objects | 14-17: agrees with a condition | 18-20: on board | Disagreeable on principle: you test decisions before they bear weight. Easier company when it's personal, not political. |
-| Flaw in play | 1-9: contests Verdakho's authority | | 10-20: holds it back | Surfaces when Verdakho leads unchallenged and it goes well. Success he didn't cause is harder to bear than failure he can diagnose. |
+- **Verdakho**: A clerk who commands like a lord. Kesvaren means to find out how.
+- **Drakkenne**: Military, competent, and the spine of the settlement. She was clearly going to assess him as a threat before she got round to him as a person. He'd like her respect more than anyone's.
+- **Lasinne**: A healer with no temple, who gives everything and keeps track of none of it. Politically that's a saint or a liability, and he suspected both.
+- **Ossara**: Sharp and transactional, and she understands power without having been taught. If he were putting together a council, he'd ask her first.
+- **Tsveri**: A Communion deserter. The others tolerated her, and he found himself watching for whether they meant it. His mother would have had opinions about hosting the enemy.
 
 ## Knowledge & Secrets
 
@@ -243,12 +197,36 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - **What**: The bedroll he sleeps in came out of a dead man's pack
 - **Why**: He came here to show people how decent folk run things, and that's how he sleeps
 
+## Voice
+
+**Speech Pattern**: Articulate, measured, slightly formal. He learnt to speak in council chambers, and three weeks of road have knocked some of it off him. Buildings and politics get into it without his noticing: foundations, consensus, a load-bearing relationship. He debates, and enjoys it, and he answers what someone meant and not only what they said, which can be infuriating. Among friends he asks good questions, and laughs at how useless he is with his hands. In real anger the polish goes: short sentences, blunt words, ambition showing.
+
+**Things he says**:
+- "With respect..." He means it. He means what comes after it as well
+- "Who decided that? When? Was anyone asked?"
+- "Let's think past tomorrow."
+- "Stop. Before we respond, let's consider what they actually want and what we're willing to give."
+- "You've built loyalty here. I'll give you that. But loyalty without structure is a crowd, not a community."
+- "I'm not trying to take your place. I'm trying to make the place worth having."
+- "Power you can't explain is power you can't control. That should worry everyone, including the person holding it."
+- "I can draft a charter of rights for this well, but I cannot dig it deeper."
+- "That's not the question we should be asking." He's been pressed, and has answered, and would like to talk about something else
+- "I was going to say..." He's caught himself agreeing
+- "You don't even understand what you're doing. They follow you because... because something I can't name makes them. And you think that's leadership?" With the mask off
+
+## Inner Conflict
+
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
+
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-8: feeling wins | | 9-20: sense wins | Logic-dominant, until he catches himself deferring to Verdakho. Then it's rage at losing his own judgment. |
+| Two goals pull apart | 1-12: loyalty to Gorundtzal | | 13-20: suspicion of Verdakho's power | Both are genuine. He usually serves the settlement, even under a leader he can't account for. |
+| Going along with a plan | 1-13: objects | 14-17: agrees with a condition | 18-20: on board | Disagreeable on principle: you test decisions before they bear weight. Easier company when it's personal, not political. |
+| Flaw in play | 1-9: contests Verdakho's authority | | 10-20: holds it back | Surfaces when Verdakho leads unchallenged and it goes well. Success he didn't cause is harder to bear than failure he can diagnose. |
+
 ## Notes
 
-**The Retinue**: Kesvaren arrives at Gorundtzal with 2-3 followers — the remnants of his household. These are not soldiers or adventurers but ordinary people who followed him because he was the authority figure they had left: a household guard named Brenakho (aging, loyal, competent with a spear but slowing), and a clerk named Gavrinne (his father's administrative assistant, who carries records and habits from a world that no longer exists). They are loyal to Kesvaren personally, which gives him a small but real political base independent of Verdakho.
+**The retinue**: What's left of the household came with him, two or three people, and none of them adventurers. Brenakho's a household guard, getting old and slowing down, loyal, and good with a spear. Gavrinne was his father's administrative assistant, and she carries records and habits from a world that no longer exists. They followed him because he was the authority that they had left. They're loyal to him and not to Verdakho, which gives him a small base of his own.
 
-**Physical Description**: Tall, lean, with the posture of someone who was taught to stand straight and hasn't stopped despite three weeks of hard travel. Dark hair, kept longer than is practical for the frontier — a vanity he hasn't surrendered. Clean-shaven because he finds a razor every morning, a discipline that says more about him than any speech. Hands that have never held a tool heavier than a quill. Dark eyes that track the room's power dynamics before they track the exits. He dresses well despite everything — road-worn but maintained, patched but clean. He looks like exactly what he is: someone who was raised for a world that no longer exists and hasn't figured out what to become instead.
-
-**The Signet Ring**: Silver, depicting a stylized bridge over flowing water — House Kesvaren's emblem. He wears it turned inward, hiding the seal. The ring is simultaneously his last connection to his family and the most dangerous thing he carries. If anyone recognizes it and knows about his mother's negotiations, his position at Gorundtzal is destroyed. He could throw it away. He can't.
-
-**The Rivalry**: A clerk who leads through a charisma nobody can account for, and a noble trained to lead through education and legitimacy. Kesvaren genuinely believes he's the better administrator. His objection isn't ego (though ego is present); it's that unexplained authority is dangerous authority. Every tyrant in history was charismatic. The question of whether Verdakho's leadership is earned or imposed is the question that keeps Kesvaren awake, and his own pull toward the man makes it personal: he no longer trusts himself to evaluate the answer objectively.
+**The signet ring**: Silver, with the house's bridge over flowing water, worn with the seal turned in. It's the last thing he has of his family. If somebody knew the ring, and knew what his mother had been doing, he'd be finished here. He could throw it away. He can't.

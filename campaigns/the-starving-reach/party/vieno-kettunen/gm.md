@@ -18,7 +18,7 @@ Vieno's Gnome Cunning gives her advantage on mental saves against magic, which p
 
 ## Triggers
 
-- The academic in her wants to document everything carefully. The human in her wants to touch everything and see what happens. This tension will define her behavior at Tsikhe-Dzveli (`gm/locations/tsikhe-dzveli.md`).
+- The academic in her wants to document everything carefully. The rest of her wants to touch everything and see what happens. This tension will define her behavior at Tsikhe-Dzveli (`gm/locations/tsikhe-dzveli.md`).
 - She learns something about the Mtskhuri that contradicts official Crown narratives. She may study it alone first.
 - Her Researcher feature points her to a source. You may rule that the knowledge is hidden in an unreachable place.
 

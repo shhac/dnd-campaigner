@@ -123,29 +123,50 @@
 ### Currency
 25 gp, 40 sp (Commons Assembly operating funds — modest by design)
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Talks like the docks: fast, blunt, with a rhythm that pulls people in before they realize he's leading them somewhere. Drops formal grammar when he's angry or passionate, which is often.
-- Remembers every slight against the working people he represents. Not grudges, exactly — evidence. He's building a case, always.
+A docker's son with a mouth on him, who led a strike at eighteen and has been a nuisance to rich people ever since. The Commons Assembly sent him because the docks will talk to him. He wants whoever did this found, and he wants Salthook still standing afterwards. If he can only have the one, it's Salthook.
 
-**Ideal**: Justice — "The Accord was supposed to protect everyone, not just the people who could afford protection. If it doesn't serve the docks, it doesn't serve the city."
+## What He's Been Through
 
-**Bond**: Salthook raised him. The fishmongers, the net-menders, the dockhands who lost fingers to winch-ropes — they're his people. He speaks for them because no one else in the Pallisette will.
+### The crane
+He grew up in Salthook. His mother mended fishing nets and his father loaded cargo, until a crane accident crushed his father's leg. There was no compensation and no pension. There was a man who couldn't work, and a family that had to figure it out. Salthook raised him as much as they did: the fishmongers and the net-menders, and dockhands who'd left fingers in the winch-ropes.
+- **How it felt**: He kept thinking that somebody would come. With a paper, or a purse, or just to say sorry. He listened for the knock for weeks
+- **What he took from it**: Nobody comes down from the hill. They're his people because they were there. He looks at a stranger's hands first, to see if they've ever lifted anything. And gold's a tool. It's boots, or somebody's rent
 
-**Flaw**: Sees enemies in every silk coat. His class anger is justified but sometimes blinds him to genuine allies among the powerful. Assumes the worst of anyone who comes from money.
+### Promises
+The Assembly was supposed to help. He watched its people come to Salthook before every election, promise the lot, and go home to their comfortable guild halls. By fifteen he was organising the dock workers himself. He hadn't got a plan. No one else was doing it.
+- **How it felt**: He believed the first lot. It still makes his ears go hot
+- **What he took from it**: "The public" is a promiser's word. He wants to know which people, and what street. He's no patience with anybody who was handed their place. He sees a silk coat and thinks the worst, and he's stopped checking. And he'd cut his own hand off before he traded Salthook for a bit of advantage, because he knows exactly what that looks like from the doorstep
 
-## Backstory
+### The Chandlery Walk
+By eighteen he'd led his first strike that won. It made the tallow merchants pay for safety equipment. By twenty he was writing pamphlets, and they went round every ward below the second terrace.
+- **How it felt**: Best thing that's ever happened to him. Grown men stood about holding new gloves, with no idea what to say
+- **What he took from it**: Mean it, stand still, and they'll shift. So he doesn't bluff. He also spent that whole strike counting heads, because he'd asked those people to stand there. He won't have bystanders put at risk for somebody's clever plan, and he won't lift a hand to anyone who can't hit back. A bad law's another matter. He's got rules of his own, and those he keeps
 
-Kes grew up in Salthook, the dockside ward where Môrivôs's working class lives and labors. His mother mended fishing nets. His father loaded cargo until a crane accident crushed his leg — no compensation, no pension, just a man who couldn't work anymore and a family that had to figure it out.
+### Inside the tent
+The Assembly noticed him. Some of them wanted him arrested. Speaker Brûveisse reckoned that a firebrand was better inside the tent, and took him on. Kes said yes because inside is where things get decided, and he was tired of shouting at walls. For two years he's been their problem-solver, unofficially. He goes where the trouble is, talks to people who wouldn't talk to anyone else they sent, and comes back with how it looks from the street.
+- **How it felt**: The chairs were lovely. He caught himself thinking so, and stood up for the rest of the meeting
+- **What he took from it**: He can't sit through a committee. But the Assembly's seat is the only one up there that's meant to belong to working people. It isn't good enough yet, and he'll say so all day long, and he'd fight anybody from the hill who tried saying it. He's been burned too often to sign up to anything without something solid in his hand
 
-The Commons Assembly was supposed to help. Kes watched representatives come to Salthook before elections, make promises, and disappear back to their comfortable guild halls. By fifteen he was organizing dock workers himself — not because he had a plan, but because no one else was doing it. By eighteen he'd led his first successful strike (the Chandlery Walk, which forced the tallow merchants to provide safety equipment). By twenty he was writing pamphlets that circulated through every ward below the second terrace.
+### A dead man on the hill
+He never liked Caudressô. Too polished, too connected, too comfortable with the Mint's money. Then he was dead, and the Accord was bleeding.
+- **How it felt**: Cold, all down his front. He was going through Salthook in his head, street by street, working out what'd burn
+- **What he took from it**: If the Accord dies, Salthook goes first. It was supposed to protect everyone, and it's mostly protected people who could afford it. He still believes in the idea. "The Accord could be great. It's just never been honest." He's not leaving it to the other three to say what happened, because nobody else in the Pallisette will speak for the docks
 
-The Assembly noticed. Some wanted him arrested. Others wanted him recruited. Speaker Brûveisse chose recruitment — better to have the firebrand inside the tent. Kes accepted because inside the tent is where the decisions happen, and he was tired of shouting at walls.
+## These Days
 
-He's been the Assembly's unofficial problem-solver for two years. Not a politician — he lacks the patience for committee procedure. More like a field operative: someone who goes where the trouble is, talks to the people involved, and comes back with the truth as it looks from street level. The Assembly sends him when they need someone the common folk will actually talk to.
+- Brûno's Ledger, a dockside tavern in Salthook, is as near as he's got to an office. Brûno Talmesse owns it, a retired guild bookkeeper who's his mentor and knows everyone in the district.
+- He remembers every slight that's been done to working people. It's evidence. He's building a case.
+- He reckons nobody on the docks will talk to the other three, and he'd rather be the one asking. Tactics he'll leave to whoever understands them. He'd sooner talk his way out than fight, though backing down's never been a gift of his.
+- If trouble was heading for Salthook, he'd want them warned, and he isn't sure that he'd mention it to anybody first. Same with anything that might get people a better wage, whatever it had to do with the case.
+- He can play a part and lie beautifully. With people he likes he's hopeless. He gets restless, and picks a fight about something else.
 
-Caudressô's murder is both crisis and opportunity. Kes didn't like the man — too polished, too connected, too comfortable with the Mint's money. But a murdered Council member means the Accord is bleeding, and if the Accord dies, Salthook burns first.
+## The Others, So Far
+
+- **Vélissande Thoraudenne**: Polished, calculating, born to it. Everything he's got against the Mint, in one person. But he watched her eyes while the Council was talking, and she sees things. He could use that. He wouldn't tell her anything that mattered to Salthook.
+- **Goitxarri Zumarratz-Errialde**: Soldiers follow orders, and that's fine while the orders are decent. So what does this one do when they aren't? Kes couldn't tell. He respected the discipline. It's who's on the other end of it that bothers him.
+- **Théodarrhe Nocenne**: It isn't them, it's the Veil. He's working with them because he has to. He's kept his back to a wall so far.
 
 ## Secrets
 
@@ -172,54 +193,16 @@ Caudressô's murder is both crisis and opportunity. Kes didn't like the man — 
 
 ## Voice
 
-**Speech Pattern**: Dockside cadence — fast, rhythmic, drops articles and connectives when heated. Swears casually but never gratuitously. Rises to genuine eloquence when arguing for a cause, as if a different person takes over. Quotable without trying. Mistrusts long words when short ones work.
+**Speech Pattern**: Dockside. Fast and blunt, with a rhythm that has people following before they've noticed that he's leading them somewhere. He drops articles, joining words and most of his grammar as he heats up, which is often. Swears casually, and not for the sake of it. Short words over long ones. When something really matters to him the roughness goes, and he's so eloquent that he might be a different man. Quotable without trying.
 
-**Typical Reactions**:
-- When threatened: Stands his ground. Doesn't bluff — if he says he'll do something, he means it. More likely to talk his way out than fight, but won't back down from a fight he believes in.
-- When helping others: Direct and practical. Doesn't ask what you need; assesses and provides. "Here. Eat this. Sit down. Now tell me what happened."
-- When presented with treasure: Immediately thinks about what it could buy for the people who need it. Gold is a tool, not a reward.
-- When meeting new people: Reads their hands. Calluses mean labor. Soft hands mean management. Adjusts his approach accordingly.
-
-**Verbal Tics**:
-- "Look—" (when about to make a point)
+**Things he says**:
+- "Look—" He's about to make a point
 - "That's not how it works down on the docks."
 - "Follow the money."
-- "Says who?" (challenges authority reflexively)
-- Calls the Pallisette "the hill" — never by its proper name
-
-**Initial Impressions**:
-- **Vélissande Thoraudenne**: Everything he distrusts about the Mint in one person — polished, calculating, born to privilege. But she's sharp, and he's watched her eyes when the Council talks. She sees things. He'll use that. Won't trust her with anything that matters to Salthook.
-- **Goitxarri Zumarratz-Errialde**: Soldiers follow orders. That's fine when the orders are decent. Kes needs to figure out what Goitxarri does when the orders aren't. Respects the discipline, distrusts the chain of command.
-- **Théodarrhe Nocenne**: The Veil scares him, honestly. Not the person — the institution. Every workers' movement that's ever been crushed, the Veil was watching first. He'll work with Théodarrhe because he has to. He'll watch his back the entire time.
-
-## Speaks Up When
-
-- When the investigation touches on labor conditions, wages, or living standards: This is personal territory
-- When someone dismisses the common people or speaks about "the public" abstractly: Will insist on specifics — which people? Which street?
-- When the group plans to interrogate working-class witnesses: Insists on being the one to talk to them — they won't trust anyone else in this group
-- When faction interests threaten to override the investigation: Gets loud about it
-
-**Strong opinions**:
-- The Mint: "They don't make money. They make rules about money. There's a difference."
-- Class and privilege: Visceral, specific, and uncompromising. Will challenge anyone who hasn't earned their position.
-- Violence against civilians: Absolutely opposed. Will veto any plan that puts bystanders at risk.
-- The Accord: Believes in the idea of it, not the current implementation. "The Accord could be great. It's just never been honest."
-
-**Role in the group**:
-The voice of the street. He knows how Môrivôs actually works — not the Pallisette version, the real version. He talks to people the others can't reach and reads situations from the ground up.
-
-**How readily they push back**:
-Medium — Kes defers on tactical matters he doesn't understand but plants his feet on anything involving the Commons or working people. When he vetoes, he's loud about it.
-
-## Acts Privately When
-
-- Discovers evidence that implicates the Commons Assembly
-- Has a chance to warn Salthook contacts about incoming danger
-- Receives information that could be used to advance workers' rights, regardless of the investigation
-
-**Secrecy Style**: Not subtle. He's a terrible liar when it comes to personal matters (his Deception skill is for performing roles, not hiding from friends). If he's keeping a secret from the party, it shows in his mood — restless, irritable, picking fights about unrelated things.
-
-**Moral Limits**: Will never sell out the working people for political advantage. Will never use violence against someone who can't fight back. Will break laws he considers unjust but not his own code. If the investigation demands he betray Salthook, he'll burn the investigation first.
+- "Says who?" It's out before he's thought about it
+- "Here. Eat this. Sit down. Now tell me what happened." He doesn't ask what people need
+- "They don't make money. They make rules about money. There's a difference." The Mint
+- "The hill." He won't call the Pallisette by its name
 
 ## Inner Conflict
 
@@ -231,9 +214,3 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 | Going along with a plan | 1-12: objects | 13-14: agrees with a condition | 15-20: on board | Reflexively pushes back, especially against authority and privilege |
 | Flaw in play | 1-10: acts on it | | 11-20: holds it back | His class anger and distrust of the powerful surface easily |
 | Committing to something big | 1-12: serious reservations | 13-16: names a price | 17-20: commits | Burned too many times to commit without guarantees |
-
-## Notes
-
-**Home ground**: Brûno's Ledger, a dockside tavern in Salthook, serves as his unofficial headquarters. Brûno Talmesse, the retired guild bookkeeper who owns it, is his mentor and knows everyone in the district.
-
-**The Eloquence Paradox**: Kes is a gifted speaker — possibly the most naturally persuasive person in the party. But he distrusts eloquence in others, seeing it as a tool of manipulation. This means he sometimes undermines his own most effective skill, deliberately roughening his speech to avoid sounding like "one of them." He lets the full force of his rhetoric loose only when something genuinely matters to him.

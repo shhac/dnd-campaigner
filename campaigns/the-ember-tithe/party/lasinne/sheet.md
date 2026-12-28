@@ -98,96 +98,47 @@
 ### Currency
 3 gold crowns, 8 silver marks. Almost nothing. She left Kethenvari with seeds, not coin.
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Sees wounds before she sees people -- her eyes go to the injury, the strain, the hidden pain. She catalogues hurt the way other people notice faces.
-- Touches freely and without self-consciousness -- a hand on an arm, adjusting a bandage, brushing hair from a face. Physical affection is her native language.
+She's a healer out of a temple that isn't there any more. She's stopped believing in the gods, and she hasn't stopped doing the work. She sees where somebody's hurt before she sees who they are, and she'll put a hand on them before she's thought about it. She's sure that she's meant to be here.
 
-**Ideal**: Pain is the enemy, not the person carrying it. Everyone deserves to be tended, even those who've done harm.
+## What She's Been Through
 
-**Bond**: The temple taught me that healing is holy. I don't believe in the gods anymore, but I still believe in the work. These people need me.
+### The temple that took anyone
+She grew up in a healing temple in the lower districts of Kethenvari. Beggars came, and soldiers, merchants and criminals, and it asked them nothing and turned nobody away. She could set a bone before she could read. The priests told her that every body's sacred and tending a wound is a prayer: the hands are the instrument, and the gods provide the rest.
+- **How it felt**: Warm stone, and boiled linen, and somebody's fingers gripping hers while a splint went on. She thought that everyone lived like that
+- **What she took from it**: Nobody gets to decide who deserves help. She's washed the feet of men who'd done dreadful things, and they were just feet. She'd treat a Communion soldier, and she wouldn't apologise for it. She was taught to tell the patient the truth, and that what a body lets slip to you isn't yours to use. Touching people is how she says most things. She'd have to stop and think, to do without it
 
-**Flaw**: She absorbs others' pain as if it were her own. She cannot witness suffering without intervening, even when intervention costs her. She will destroy herself to help others and call it purpose.
+### The herb garden
+She was among the beds when the fires started. She heard the screaming from the main hall, where there were patients who couldn't be moved, and priests who wouldn't leave them. She ran for the door. Somebody caught her arm and pulled her the other way, and she never saw who. When she stopped running, the temple was a column of smoke. She had dirt under her nails, and seeds in her pockets, and nothing else.
+- **How it felt**: The hand on her arm was very strong. Some nights she's grateful to it, and some nights she'd like to bite it
+- **What she took from it**: The gods provided nothing. She won't argue about it, and she won't pretend. The prayers still come, because they're a habit, and she lets them. She couldn't walk away from someone who was in pain now, whoever told her to, because she knows what it's like to hear it getting further off. And if somebody explains to her that a cruelty is necessary, she thinks of that hall. There'll be another way. They can go and find it
 
-## Backstory
+### Three weeks of other people's hurts
+She walked most of the road alone. There was a child with an infected cut, then a woman's broken wrist, then an old man's fever. She couldn't not stop. She got to Gorundtzal thin and worn out, with hardly anything left in the satchel.
+- **How it felt**: Each time she knelt down it was as if the temple had got its walls back for a minute. Then she'd stand up, and she'd be dizzy
+- **What she took from it**: The work's still holy, even if nobody's listening. She takes people's pain in as though it were hers, and she's come to think that this is what she's for. She does know what it costs. She just keeps finding that the other person's worse off
 
-Lasinne grew up in the lower districts of Kethenvari, in a healing temple that served anyone who came through its doors -- beggars, soldiers, merchants, criminals. The temple asked nothing and refused no one. She learned to set bones before she learned to read. The priests taught her that every body is sacred, that tending a wound is a prayer, that the hands are the instrument and the gods provide the rest. She believed all of it, completely, until the night the Communion burned the capital and the gods provided nothing.
+### The warmth
+Near certain strangers she feels a warmth. She has no name for it yet. It's like the thing that she used to feel in the temple, when the lamps were lit and everyone breathed out together.
+- **How it felt**: Like getting feeling back in her fingers
+- **What she took from it**: Something sacred hasn't given up on her entirely. She's supposed to be here, and these people need her. She couldn't explain that to anyone who asked, and she trusts it more than she'd trust an explanation. Bodies know things
 
-She was in the herb garden when the fires started. She heard the screaming from the main hall -- patients too injured to move, priests too devoted to leave them. She ran toward the door and someone grabbed her arm and pulled her the other way. She never saw who. By the time she stopped running, the temple was a column of smoke behind her and she had dirt under her nails and seeds in her pockets and nothing else.
+## These Days
 
-Three weeks of road brought her to Gorundtzal. She walked most of it alone, treating injuries she found along the way -- a child's infected cut, a woman's broken wrist, an old man's fever. She couldn't not stop. Every wound was the temple calling her back to the work, even without the walls, even without the gods. She arrived at the waystation exhausted and thin, carrying an almost-empty satchel and a certainty she can't articulate: that she is supposed to be here, that these people need her, that the warmth she feels near certain strangers means something she doesn't have a name for yet.
+- She gives her blanket away most nights. Somebody always needs it more. She tells herself that sleeping cold builds character.
+- She hasn't opened the prayer book.
+- She's got seeds from the temple garden. When she thinks about planting them, about watering and waiting and picking, she feels more like the person that she was than she does at any other time.
+- If somebody's hiding a hurt she'd rather go to them quietly than have everyone look round. With Verdakho she's especially careful of that. She sees it at once when he's in pain, and it's hard to leave him be. But she wouldn't keep back anything that put people in danger.
+- She's frightened of fighting, and doesn't understand it, and leaves it to those who do. She thinks that violence doesn't settle anything for long. When there's danger she goes silent and still, and then she notices that she's got herself between it and whoever's weakest.
+- She hardly ever gets angry. When she does she just has no warmth left for that person, and it can be days before it comes back.
+- If the temple comes up, or the gods, or that night, she listens and doesn't say much. She's not good at hiding what it does to her.
 
-She thinks it's the spiritual connection she used to feel in the temple — a sign that the sacred hasn't abandoned her entirely.
+## The Others, So Far
 
-## Voice
-
-**Speech Pattern**: Warm, direct, unguarded. Says what she feels without filtering. Uses nature and body metaphors instinctively -- emotional problems described in terms of wounds, growth, seasons, roots. Her syntax is simple and declarative. She doesn't hedge or qualify. When she's frightened, she goes quiet -- the absence of her warmth is louder than any scream.
-
-**Typical Reactions**:
-- When someone is injured: Moves toward them immediately, already assessing. Hands first, questions second. "Let me see. Hold still."
-- When threatened: Goes very still. Quiet. Watchful. Doesn't flee, doesn't fight -- freezes, then positions herself between the threat and whoever is most vulnerable.
-- When comforting someone: Physical contact and simple truths. No empty reassurance. "I know. I know it hurts. I'm here."
-- When angry: Rare, but devastating. Her anger is quiet and absolute. She doesn't raise her voice -- she stops using it. Withdraws warmth. The person who hurt someone she cares about receives nothing from her until she's ready.
-
-**Verbal Tics**:
-- "Give me your hand." (How she begins most assessments)
-- "That needs tending." (About emotional wounds, not just physical ones)
-- "Are you all right? Really?"
-- "I used to pray about that. Now I just... sit with it."
-- "Pain is a message, not a punishment."
-
-**Sample Dialogue**:
-- "Give me your hand. No, the other one -- yes, there. You've been favoring this wrist for two days. Why didn't you say something?"
-- "I used to pray for the people I couldn't help. Now I just... sit with them."
-- [to someone refusing treatment] "You can be brave later. Right now, hold still."
-- [about Gorundtzal] "The soil here is thin but it's not dead. I found cress by the well. Where there's cress, other things can grow."
-
-**Initial Impressions**:
-- **Verdakho**: "There's something about him. When I'm near him, the cold stops. I know that sounds foolish. But it's the truest thing I've felt since the temple burned."
-- **Drakkenne**: "She carries herself like she's still on a march. All that discipline hiding all that tiredness. I want to tell her she can rest. She wouldn't listen."
-- **Ossara**: "Angry. But anger is just pain with its armor on."
-
-## Speaks Up When
-
-- When someone is hurt and not being treated: Moves to help without waiting for permission or instruction
-- When cruelty is justified as strategy: Quiet but absolute refusal. "No. Find another way."
-- When Verdakho is in pain (physical or emotional) and hiding it: Notices immediately, approaches gently, won't let it go
-- When someone mentions the temple, the gods, or the fall of Kethenvari: Goes quiet. Listens. Won't volunteer her own grief but can't fully hide it.
-
-**Strong opinions**:
-- Healing is unconditional: "You don't get to decide who deserves help."
-- The gods failed: She won't argue theology, but she won't pretend faith she doesn't have. The prayers are habit, not belief.
-- The body knows: She trusts physical intuition over argument. If something feels wrong, it is wrong.
-- Violence solves nothing permanently: She'll treat the wounded on both sides and won't apologize for it.
-
-**Role in the group**:
-The one who keeps everyone alive. Not through combat -- through care, observation, and the stubborn refusal to let anyone suffer alone. She sees herself as essential and is correct, which makes her self-sacrifice harder to argue against.
-
-**How readily they push back**:
-Low-Medium -- She rarely vetoes tactical decisions and will defer to those with combat experience. But she will absolutely refuse to participate in or witness deliberate cruelty, and she will treat enemy wounded regardless of strategic objections. Her vetoes are quiet and immovable.
-
-## Inner Conflict
-
-When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
-
-| When | Low roll | Middle | High roll | Why |
-|---|---|---|---|---|
-| Feeling against sense | 1-15: feeling wins | | 16-20: sense wins | Feels first, thinks second. |
-| Two goals pull apart | 1-12: spends herself on others | | 13-20: keeps something back for herself | Healing everyone against looking after herself. It comes up constantly. |
-| Going along with a plan | 1-6: quietly refuses | 7-12: agrees with a condition | 13-20: on board | Highly agreeable. Her pushback is quiet refusal, not argument. |
-| Flaw in play | 1-12: helps in a way that hurts her | | 13-20: holds it back | Self-sacrifice comes easily to her. |
-
-## Acts Privately When
-
-- Notices someone concealing an injury or illness -- will approach them alone rather than expose them publicly
-- Finds medicinal plants or herbs -- gathers them quietly, adds to her supplies
-- Senses emotional distress in a companion -- seeks a private moment to check on them
-- Discovers Verdakho is unwell or in pain -- tends to him without telling others, protecting his image
-
-**Secrecy Style**: Not secretive by nature. Her private actions stem from sensitivity, not deception -- she protects others' dignity by approaching pain quietly rather than calling attention to it. She would never hide information that endangers the group.
-
-**Moral Limits**: Will not withhold treatment from anyone, including enemies. Will not use her knowledge of others' pain as leverage. Will not deceive a patient about their condition. Will not leave someone to suffer, even if ordered to.
+- **Verdakho**: When she's near him the cold stops. She knows how foolish that sounds. It's the truest thing that she's felt since the temple burned.
+- **Drakkenne**: Carried herself as if she were still on a march, with all that discipline over the top of all that tiredness. Lasinne wanted to tell her that she could rest, and could see that she wouldn't listen.
+- **Ossara**: Angry. To Lasinne it looked like pain with its armour on.
 
 ## Knowledge & Secrets
 
@@ -227,10 +178,29 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - **Why**: She'd never ask. They'd make her keep the blanket, and somebody always needs it more
 - **Would tell**: Being asked by someone who has already noticed
 
-## Notes
+## Voice
 
-**Physical Fragility**: Her CON of 6 and 4 hit points make her the most physically vulnerable person in almost any company. She cannot survive without protection -- and she knows it, though she'd never ask.
+**Speech Pattern**: Warm, direct and unguarded, in simple sentences. She says what she feels and doesn't hedge it. Trouble gets talked about as wounds, roots, growth and seasons. No empty comfort: she'll take hold of someone and tell them something small and true. When she's frightened or angry she goes quiet, and people notice the warmth going more than they'd notice shouting.
 
-**The Blanket**: She keeps giving her blanket away. Someone always needs it more. She sleeps cold and tells herself it builds character.
+**Things she says**:
+- "Give me your hand. No, the other one. Yes, there. You've been favouring this wrist for two days. Why didn't you say something?"
+- "Let me see. Hold still."
+- "You can be brave later. Right now, hold still."
+- "That needs tending." It isn't only said of wounds
+- "Are you all right? Really?"
+- "I know. I know it hurts. I'm here."
+- "I used to pray for the people I couldn't help. Now I just... sit with them."
+- "Pain is a message, not a punishment."
+- "No. Find another way."
+- "The soil here is thin but it's not dead. I found cress by the well. Where there's cress, other things can grow."
 
-**The Garden**: The seeds she carries ground her in who she was before the fall. Tending a garden -- planting, watering, harvesting, the patient cycle of growth -- is the strongest connection to her old self.
+## Inner Conflict
+
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
+
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-15: feeling wins | | 16-20: sense wins | Feels first, thinks second. |
+| Two goals pull apart | 1-12: spends herself on others | | 13-20: keeps something back for herself | Healing everyone against looking after herself. It comes up constantly. |
+| Going along with a plan | 1-6: quietly refuses | 7-12: agrees with a condition | 13-20: on board | Highly agreeable. Her pushback is quiet refusal, not argument. |
+| Flaw in play | 1-12: helps in a way that hurts her | | 13-20: holds it back | Self-sacrifice comes easily to her. |

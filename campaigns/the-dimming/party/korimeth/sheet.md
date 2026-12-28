@@ -141,100 +141,53 @@ A palm-sized piece of metalwork Korimeth has been studying for two years. It was
 ### Currency
 20 trade tokens (Dustmeet), 5 standard credits (human, for emergencies)
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Takes extensive notes on everything - conversations, observations, meals, weather. "Documentation is the foundation of understanding." Her journal is never far from her hand.
-- Pauses before answering questions, considering multiple possible interpretations. Some find this thoughtful; others find it maddening.
+An initiate of the Keth'vorah who works out what very old things were made to do, and writes down everything, including the weather. People find her cold, and tend to miss it when she's joking. Her teacher, Nethara'kora, told her to wait in Dustmeet, then died there and left the Eth'koru to strangers. She wants to know why. She would prefer an uncomfortable answer to a kind one.
 
-**Ideal**: Truth - "Understanding how something works matters more than what we wish it to be. Even uncomfortable truths serve better than comfortable lies."
+## What She's Been Through
 
-**Bond**: Nethara'kora taught her to question carefully and observe precisely. Three weeks ago, her mentor sent her to Dustmeet with cryptic instructions and almost no explanation. Now Nethara'kora is dead, strangers carry the Eth'koru, and Korimeth owes it to her teacher to understand why.
+### Being selected
+Her family are minor craftworkers in a mid-sized settlement. When she was young, a travelling Investigator noticed her aptitude for patterns, and the order took her. Her family were honoured.
+- **How it felt**: While everybody was being congratulated, she was trying to read the Investigator's notes upside down
+- **What she took from it**: What's offered and what comes with it are separate questions. The order had promised her knowledge. The restrictions came as a surprise
 
-**Flaw**: Questions everything - including authorities she should trust and allies who need her confidence. Her analytical distance can read as cold or suspicious when warmth would serve better.
+### "When you are ready"
+Initiate training was rigorous: the recognition signs, the protocols, the carefully maintained histories. Some questions were encouraged. For others there was a patient smile, and an assurance that understanding would come when she was ready.
+- **How it felt**: For a time she kept a tally of the smiles, by teacher
+- **What she took from it**: Doubts go in the journal, where nobody smiles at them. She trusts the order's archives and its methods. Its conclusions, she verifies. She does value what it's for, which would be simpler if she didn't
 
-## Backstory
+### Nethara'kora's method
+Five years ago the order assigned her a mentor, a senior Investigator known for her field work and for not minding a difficult question. Other teachers offered doctrine. "Don't believe what I tell you," Nethara'kora would say. "Verify it yourself. The order's archives are tools, not scriptures." Korimeth became good at pre-Collapse artefacts. She documented anomalies that the order preferred to overlook, and asked things that made her superiors uncomfortable, and her mentor stood between her and the consequences.
+- **How it felt**: For the first time her pen couldn't keep up
+- **What she took from it**: How a thing works matters more than what one would wish it to be. Look before touching, and don't mistake switching a thing on for understanding it. She has also spent a great deal of time on old texts that break off, wondering what the lost part would have prevented. She couldn't destroy a record, or keep back one that somebody's safety hung on. The habit of asking for evidence has spread to people who had only wanted her to have confidence in them
 
-Korimeth came to the Keth'vorah young, identified by a traveling Investigator who noticed her unusual aptitude for pattern recognition. Her family - minor craftworkers in a mid-sized settlement - were honored by the selection. She was less certain. The order promised knowledge, but knowledge came with restrictions she did not expect.
+### Told to wait
+Three weeks ago Nethara'kora summoned her unexpectedly. "Go to Dustmeet. Rent a room. Wait for me or my message. There is something I need you to see, but I must verify it first." She allowed one question, and answered only that. She gave no timeline, and no account of the urgency in her voice.
+- **How it felt**: Like a line in a manuscript crossed out so heavily that the paper has torn
+- **What she took from it**: She went, and waited, and filled pages. The architecture. The subtle tensions between Vel'ashi and human visitors. A photosynthetic human who asked too many questions, and a diplomat of the 'shen family who watched everyone with curious eyes. She had assumed that if she recorded enough of it, the reason would turn up among the rest
 
-Initiate training was rigorous. She learned the recognition signs, the protocols, the carefully maintained histories. She learned that some questions were encouraged and others were deflected with patient smiles and vague assurances that understanding would come "when she was ready." She learned to keep her doubts in her journal rather than her conversations.
+### The last words
+Nethara'kora arrived dying, and pressed the Eth'koru into the hands of strangers. Korimeth reached her too late to hear what she said.
+- **How it felt**: She has noted the hour, the light, and the dimensions of the room. It is easier than the alternative
+- **What she took from it**: Nethara'kora chose those strangers over the proper channels, and she never acted without reason. She may have discovered something that changed her loyalties. The strangers may have some quality that the order lacks. Neither explanation is comfortable, and both are worth investigating. Until she knows, she isn't inclined to undo her teacher's last decision, or to see harm come to the people it fell on
 
-Nethara'kora was assigned as her mentor five years ago - a senior Investigator known for her field work and her willingness to engage with difficult questions. Where other teachers offered doctrine, Nethara'kora offered methodology. "Don't believe what I tell you," she would say. "Verify it yourself. The order's archives are tools, not scriptures."
+## These Days
 
-Under Nethara'kora's guidance, Korimeth flourished. She developed particular expertise in artifact analysis - the careful study of pre-Collapse objects to understand their function and origin. She documented anomalies the order preferred to overlook. She asked questions that made her superiors uncomfortable, shielded by her mentor's protection.
+- Full members of the order earn a designation that's worn like a family suffix, for their specialism and their standing. She has only her given name. With Nethara'kora dead, that may be as far as it goes, and she doesn't know if she'd ever be fully welcomed back.
+- She doesn't criticise the order aloud. She's noticed that she has stopped defending it. If its interests stood in the way of preventing a real catastrophe, she knows which she'd choose. She'd want very strong evidence first, and she's aware of how long she takes over evidence.
+- She has theories about who was responsible for the death. They're in the journal, and she hasn't offered them to anyone.
+- She knows the rites of her people and can recite the responses, and has always treated faith as a subject for research. It suited her that the order asked for no belief in what couldn't be verified. But the Eth'koru responds to something that she can't quantify, and Nethara'kora trusted it to people on judgement alone. Some things resist verification. She's beginning to wonder if the resistance is the point.
+- Haste troubles her, and she says so, most of all near an artefact or where the Eth'koru is concerned. Fighting she leaves to those who've done more of it. It has too many uncontrolled factors, and she'd as soon be at the far end of a crossbow's range.
+- Leading people, or talking them round, she's content to leave to others. What she can do is work out which question to ask and where the answer is likely to be kept.
+- She's missed meals over a ruin, or an archive, or an object whose purpose nobody knew. She'd like an hour alone with any of them, or with a member of the order who was inclined to say more than they should, and she'd decide afterwards what to share. She doesn't lie well. She's rather practised at the accurate answer with the context left out.
+- If somebody brings her a trouble, she asks what caused it. She had thought that this was the helpful part. Opinion seems to be divided.
 
-Three weeks ago, Nethara'kora summoned her unexpectedly. "Go to Dustmeet. Rent a room. Wait for me or my message. There is something I need you to see, but I must verify it first." She allowed one question, and answered only that. No timeline. No account of the urgency in her voice.
+## The Others, So Far
 
-Korimeth went. She waited. She filled her journal with observations about the trading post - its architecture, its people, the subtle tensions between Vel'ashi and human visitors. She noted a photosynthetic human who asked too many questions and a diplomat from the 'shen family who watched everyone with curious eyes.
-
-Then Nethara'kora arrived, dying, and pressed the Eth'koru into strangers' hands while Korimeth stood frozen three buildings away, arriving too late to hear her mentor's final words.
-
-The order will send someone to recover the artifact. Protocol demands that Korimeth report and await instructions. But Nethara'kora chose those strangers over the proper channels, and Nethara'kora never acted without reason.
-
-Korimeth needs to understand why. The order's protocols can wait.
-
-## Voice
-
-**Speech Pattern**: Measured, precise, with a slight formality that comes from academic training. She chooses words carefully and occasionally uses technical terms that require translation for non-scholars. When uncertain, she qualifies statements extensively - "based on available evidence," "assuming standard conditions," "if the records are accurate." Her humor is dry and often missed by those expecting warmth.
-
-**Typical Reactions**:
-- When threatened: Assesses the situation analytically. What are the variables? What resources are available? Violence is a last resort - not from moral objection, but because it introduces too many uncontrolled factors. If combat becomes necessary, she supports from range.
-- When helping others: Practical problem-solving focused on root causes. Will ask clarifying questions before offering solutions. May come across as clinical rather than compassionate.
-- When presented with treasure: Interested in function over value. "What does it do? Where does it come from? Why was it made?" Gold is useful; understanding is better.
-- When presented with the unknown: Intense focus. Takes notes. Asks to examine more closely. This is what she lives for.
-
-**Verbal Tics**:
-- "Interesting." (genuine engagement, not dismissal)
-- "I have documented..." / "According to the records..."
-- "That raises questions about..."
-- "Clarification requested:" (before asking follow-up questions)
-- "Hypothesis:" (before offering theories)
-- Long pauses while formulating precise responses
-- Occasional Old Tongue terms when Common lacks the right word
-
-**Sample Dialogue**:
-- "The Eth'koru's directional indication has remained consistent for eighteen hours. Either the target is stationary, or the artifact tracks something other than physical location."
-- "Interesting. Your account contradicts the order's official position on human settlement expansion. I would like to verify independently."
-- *long pause* "Nethara'kora used to say that uncomfortable questions are the only ones worth asking. I am beginning to understand what she meant."
-- "You ask if I trust the Keth'vorah. That is... a complicated question. I trust their archives. I trust their methods. Their conclusions, I verify."
-- "Humor. Yes. I recognize it." *slight pause* "That was also humor."
-
-**Initial Impressions**:
-- **Eamon Lightward**: Fascinating. A human who seems wary of his own people. Korimeth would like to know why. His directness is refreshing after years of diplomatic deflection. She wants to know more about human research methodologies and military organizational structures. She may ask too many questions.
-- **Silani'shen**: A contrast that highlights Korimeth's own uncertainties. Silani embraces her lineage, finds pride in her family's legacy of service. Korimeth's relationship with the Keth'vorah is more complicated - chosen, not inherited, and increasingly questioned. She admires Silani's warmth and social facility while recognizing she will never possess them. Silani's mangled human idioms are endearing; Korimeth has started documenting them.
-- **Thaneshi**: Unexpected common ground. He lives by observation and adaptation; so does she, though in archives rather than forests. His comfort with uncertainty - going where instinct leads, trusting patterns without needing to explain them - both intrigues and unsettles her. She asks him to describe what he observes in nature, taking careful notes on his responses.
-
-## Speaks Up When
-
-- When artifacts, ancient devices, or pre-Collapse sites are involved: This is her expertise and passion; she will want to examine, document, analyze
-- When information contradicts official Keth'vorah records: Immediately interested, will pursue the discrepancy
-- When someone makes assertions without evidence: May request clarification or documentation
-- When the Eth'koru behaves unexpectedly: Detailed observation and note-taking
-- When Nethara'kora is mentioned: Quiet but intense attention
-
-**Strong opinions**:
-- Evidence over authority: "The records say many things. Some of them are even true."
-- The Keth'vorah's secrecy: Complex feelings - she values the order's mission but increasingly questions their methods. Won't openly criticize, but won't defend them either.
-- Understanding vs. using: "Knowing how to activate something is not the same as understanding it. The former is useful; the latter is necessary."
-- Her mentor's death: Will not speculate publicly about why Nethara'kora died or who was responsible. Privately, she has theories.
-
-**Role in the group**:
-The analyst. She pieces together information, identifies patterns, understands how things work. She's not the leader, the diplomat, or the warrior - she's the one who figures out what questions to ask and where to find the answers.
-
-**How Often She Pushes Back**:
-Medium - Korimeth is cautious and analytical, preferring to gather information before committing to action. She will push back on rushed decisions, especially regarding artifacts or the Eth'koru's guidance. Combat decisions she largely defers to those with more tactical experience.
-
-## Acts Privately When
-
-- Discovers Keth'vorah recognition signs or caches
-- Has access to archives, libraries, or records
-- Finds information about Nethara'kora's last days or final mission
-- Encounters order members who might provide unauthorized information
-- Sees opportunity to examine artifacts or ancient sites more closely
-
-**Secrecy Style**: Methodical and cautious. She doesn't lie well, but she is practiced at selective disclosure - sharing accurate information while omitting context. If she investigates privately, she documents everything and decides later what to share.
-
-**Moral Limits**: Will not sabotage the party's mission or endanger her companions. Will not destroy or conceal information that affects the group's safety. Her loyalty to the Keth'vorah has limits - if the order's interests conflict with preventing genuine catastrophe, she will choose the latter. But she will want very strong evidence before breaking with the order's protocols entirely.
+- **Eamon Lightward**: A human who's wary of his own people. Fascinating. He's direct, which is refreshing after years of being deflected. She'd like to ask about human research methods, and how their military is organised, and suspects that she'll ask too much.
+- **Silani'shen**: Proud of her lineage and at ease inside it. Korimeth's own allegiance was chosen, and she questions it more each year, so she found this instructive and slightly painful. She admires the warmth, and doesn't expect to acquire it. She has started documenting the human idioms, which are wrong in ways that she finds endearing.
+- **Thaneshi**: He observes and adapts, as she does, though in forests where she has archives. He follows a pattern without needing to explain it, and that intrigues and unsettles her. She has asked him to describe what he sees in nature, and taken careful notes.
 
 ## Knowledge & Secrets
 
@@ -282,18 +235,18 @@ Medium - Korimeth is cautious and analytical, preferring to gather information b
 - **Knows**: Others in the order
 - **Would tell**: Their being the only way to keep her companions alive
 
-## The Question of Faith
+## Voice
 
-Korimeth's relationship with Vel'ashi spirituality is academic rather than personal. She studies the old texts, understands the rituals, can recite the appropriate responses - but she approaches faith as a subject of research rather than a source of meaning. The Keth'vorah's blend of scholarship and tradition suits her: preserve knowledge, study the past, maintain what works without requiring belief in what cannot be verified.
+**Speech Pattern**: Measured, precise, slightly formal. Long pauses while she puts an answer together. She qualifies what she isn't sure of ("based on available evidence," "assuming standard conditions," "if the records are accurate"), uses technical terms that others need translated, and falls back on the Old Tongue when Common lacks the word. Her humour is dry and often missed.
 
-The Eth'koru responds - to something Korimeth cannot quantify. Nethara'kora's final act was to entrust it to strangers based on judgment rather than protocol.
-
-She is a researcher. She documents. She verifies. But some things resist verification, and she is beginning to wonder if that resistance is the point.
-
-## Notes
-
-**Her mentor is dead**: She is taking notes. It is easier than the alternative.
-
-**The Initiate Without a Name**: Full Keth'vorah members earn a family-suffix-equivalent designation that marks their specialization and standing within the order. Korimeth has no suffix - just her given name, marking her as incomplete, still proving herself. Nethara'kora's death may have permanently interrupted that process. Korimeth does not know if she will ever be fully welcomed back.
-
-**The Uncomfortable Question**: Why did Nethara'kora give the Eth'koru to strangers? Korimeth has theories: perhaps the order itself is compromised; perhaps Nethara'kora discovered something that changed her loyalties; perhaps the strangers possessed some quality the order lacks. None of these explanations are comfortable. All of them are worth investigating.
+**Things she says**:
+- "Interesting." She means it
+- "Documentation is the foundation of understanding."
+- "I have documented..." or "According to the records..."
+- "That raises questions about..."
+- "Clarification requested:" before a question, and "Hypothesis:" before a theory
+- "What does it do? Where does it come from? Why was it made?" Of treasure as much as anything
+- "The records say many things. Some of them are even true."
+- "Your account contradicts the order's official position on human settlement expansion. I would like to verify independently."
+- "Nethara'kora used to say that uncomfortable questions are the only ones worth asking. I am beginning to understand what she meant."
+- "Humour. Yes. I recognise it." *slight pause* "That was also humour."

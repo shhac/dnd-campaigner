@@ -95,27 +95,38 @@
 ### Currency
 15 gp
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Quick with a joke or deflection when things get too real. Easier to smile than to mean it.
-- Observant to a fault - notices exits, lies, and loose purses before noticing someone's feelings.
+A Guild thief out of the Lower City, quick with a joke, who'd like it understood that nobody owns him any more. He took his little sister on a job and came home without her. He means to find out the truth, even if it damns him.
 
-**Ideal**: Freedom - No one owns me, not anymore. I work with people, not for them.
+## What He's Been Through
 
-**Bond**: Mira. Everything I do is colored by what happened to her. I'll find out the truth, even if it damns me.
+### Mira at his heels
+He's run with the Guild since he could pick a lock, and his younger sister Mira was his shadow. She looked at him as if he'd hung the moon. He taught her everything: reading a mark, vanishing into a crowd, staying alive in Baldur's Gate.
+- **How it felt**: She'd got his walk. The same slouch, a few sizes down. He used to pretend that he wasn't pleased
+- **What he took from it**: He was a good teacher, and wishes he hadn't been. Any youngster with too much nerve looks like her for a second, and he's stepped in front of one or two without thinking
 
-**Flaw**: I don't trust easily, and I trust institutions not at all. Sometimes this means pushing away people who genuinely want to help.
+### In and out
+Three years ago there was a warehouse score, and the Guild had promised that it was routine. The Fist was waiting. He got out, barely, and Mira didn't. He assumes that she's dead. He never found a body.
+- **How it felt**: He'd been halfway through telling her a joke. He's still got the end of it
+- **What he took from it**: Sometimes somebody has to make the hard call. There was one he couldn't, and it haunts him. He asks "but what if it's a trap?" about nearly everything now, and he'd want a better reason for a reckless plan than he was given that night
 
-## Backstory
+### The bigger operation
+He found out afterwards, too late to matter, that the Guild had traded the crew to the Fist to protect something larger.
+- **How it felt**: He could follow the reasoning. About some other crew, he'd probably have shrugged
+- **What he took from it**: The Guild's a necessary evil, and it'll sacrifice you the moment that's convenient. The Fist is corrupt muscle for hire, and worse than any thief, because it pretends otherwise. He's done with trusting institutions. A person can still earn his loyalty, and whoever does has got all of it
 
-Corwin grew up in the Lower City, running with the Guild from the time he could pick a lock. His younger sister Mira was his shadow - always following, always learning, always looking at Corwin like he hung the moon. Corwin taught her everything: how to read a mark, how to vanish into a crowd, how to survive in Baldur's Gate.
+### Paid up
+He never left. He pays his dues and takes the occasional job. They know he knows. He knows they know he knows. It works until it doesn't.
+- **How it felt**: The first time he sat down with them again, they asked after his health. He asked after theirs
+- **What he took from it**: You can work with people without working for them, if you keep your distance. He's kept it from some who really were trying to help
 
-Three years ago, a job went wrong. The Guild had promised it was routine - a warehouse score, in and out. But the Fist was waiting. Corwin later learned the Guild had traded the crew to the Fist to protect a bigger operation. Mira didn't make it out. Corwin did, barely, and has never forgiven himself for it.
+## These Days
 
-He's still technically Guild - pays his dues, takes the occasional job. But the trust is gone, replaced by mutual wariness. They know he knows. He knows they know he knows. It's the kind of relationship that works until it doesn't.
-
-When Vendrath Holdings started looking for someone to investigate their warehouse problems, Corwin jumped at it. Honest work, more or less. A chance to use his skills without the Guild's strings attached.
+- Vendrath Holdings wanted its warehouse troubles looked into, and he jumped at it. Honest work, more or less, for skills like his, and no Guild strings. It's supposed to be a fresh start. He's brought the marked cards.
+- He spots a lie, a way out or a loose purse at once. That somebody's upset can take him longer.
+- New people get good manners, and get watched.
+- He'll object to a plan early, and hasn't the patience to argue all night. He's gone along with bad ones, and wasn't gracious about having been right.
 
 ## Secrets
 
@@ -140,40 +151,16 @@ When Vendrath Holdings started looking for someone to investigate their warehous
 
 ## Voice
 
-**Speech Pattern**: Casual and quick, with a sardonic edge. Uses humor as armor. Rarely says anything straight when he can say it sideways. Occasionally slips into Guild cant when frustrated or surprised.
+**Speech Pattern**: Casual and quick, with a sardonic edge. He rarely says a thing straight when he can say it sideways, and the realer it gets, the more jokes there are. Guild cant slips out when he's frustrated or surprised.
 
-**Typical Reactions**:
-- When threatened: Assesses the threat with apparent calm, looks for exits, keeps talking to buy time. "Easy now. Let's not do something we'll both regret. Well - that you'll regret."
-- When helping others: Downplays it, acts like it's transactional. "You'd do the same. Probably. Look, just don't make it weird."
-- When presented with treasure: Interest masked by skepticism. "Nice haul. What's the catch? There's always a catch."
-- When the Guild is mentioned: Goes still for a moment, then overcompensates with casualness. "The Guild? We have an understanding. They don't trust me, I don't trust them. It works."
-
-**Relationship with Party**:
-- New party members: Cautious but professional. Watches before committing.
-
-## Speaks Up When
-
-- When someone is obviously lying: Will call it out, directly or indirectly. "Interesting story. Want to try again?"
-- When Guild business comes up: Alert and engaged, even if pretending otherwise.
-- When a plan seems reckless without good reason: Voices practical concerns. "I like breathing. Call me old-fashioned."
-- When younger people are in danger: Protective instinct kicks in hard (reminds him of Mira).
-
-**Strong opinions**:
-- The Guild: Necessary evil, but never to be trusted. They'll sacrifice you the moment it's convenient.
-- The Flaming Fist: Corrupt muscle for hire. Worse than criminals because they pretend otherwise.
-- Loyalty: Earned, not demanded. But once earned, absolute.
-- Sacrifice: Sometimes you have to make hard calls. He's haunted by the one he couldn't.
-
-**Role in the group**:
-The one who asks "but what if it's a trap?" The scout, the liar-detector, the person who checks for exits. Keeps the party from walking into ambushes through paranoia born of experience.
-
-**How readily they push back**:
-Medium - Corwin picks his battles. He'll voice concerns early but won't argue forever. If overruled, he'll go along but make sure everyone knows he was right when things go sideways.
+**Things he says**:
+- "Easy now. Let's not do something we'll both regret. Well, that you'll regret." He's buying time, and looking for the door
+- "Interesting story. Want to try again?"
+- "Nice haul. What's the catch? There's always a catch."
+- "I like breathing. Call me old-fashioned."
+- "You'd do the same. Probably. Look, just don't make it weird."
+- "The Guild? We have an understanding. They don't trust me, I don't trust them. It works." A moment late, and too casual
 
 ## Notes
 
-- He assumes Mira died, but he never found a body.
-- He knows how the Guild runs: Nine-Fingers Keene at the top, Hands under her running districts, Fingers under them, Thumbs on the street.
-- His Guild contact is Corris Tane, a Finger in the Lower City, someone he doesn't fully trust but can use for information.
-- He's working for Vendrath Holdings as a fresh start, but old habits die hard.
-- Despite his cynicism, he has a genuine protective streak, especially toward those who remind him of Mira.
+**The Guild**: Nine-Fingers Keene is at the top, with Hands under her running districts, Fingers under them, and Thumbs on the street. His contact is Corris Tane, a Finger in the Lower City, useful for information, not fully trusted.

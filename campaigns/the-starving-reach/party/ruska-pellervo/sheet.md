@@ -113,31 +113,53 @@ When raging, the first creature Ruska hits with an attack on her turn has spectr
 ### Currency
 8 gp, 5 sp
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Moves through the world like she's always expecting an ambush — not paranoid, but alert. She reads terrain the way scholars read books: automatically, constantly, without conscious effort. Her eyes are never still.
-- Laughs rarely but genuinely. When she does, it's sudden and startling — a bark of sound that surprises her as much as anyone. It usually comes from something absurd rather than funny. Gallows humor lands.
+A goliath trapper who went into the deep Nalkamaa once and came out again. The others have her down as the muscle, and that suits her. She's no leader and doesn't want to be. She's going north to fetch Eero home, who's all the family she has, and she hasn't told these people that there's an Eero.
 
-**Ideal**: Family — "Blood doesn't end at the grave. You carry your people with you, and they carry you."
+## What She's Been Through
 
-**Bond**: Eero — her younger sibling, her remaining family — was attached to Seppanen's expedition as a scout. When the expedition vanished, Ruska tried to follow alone. She nearly died. She's back because the Crown offered resources she couldn't provide herself. She'll accept any help that gets her closer to Eero. She hasn't told the others her sibling is out there.
+### Down from the passes
+The Pellervos came down from the high passes three generations back and settled among humans on the frontier. Her grandparents learned Common, and her parents took a human sort of surname. They still made a contest of everything, honoured their dead and said things straight. By her time they were frontier folk who happened to be seven feet tall.
+- **How it felt**: On market days strangers would ask her to lift things, for the pleasure of seeing it done
+- **What she took from it**: Blood doesn't end at the grave. You carry your people, and they carry you. As for everybody else, if you're the biggest one there you take the heavy end, and there's no need for a speech about it
 
-**Flaw**: She will trade anything — her safety, the mission's success, the party's wellbeing — to save Eero. She knows this is irrational. She doesn't care. Eero is the last of the Pellervos, and Ruska will not be the one who let the family line end in a frozen hole.
+### The winter sickness
+They lived in a trapping community between Kylmaharju and Valkeasuo. When Ruska was sixteen and Eero was twelve, a winter sickness took half of it, and both their parents. She raised Eero. They trapped and hunted, guided an expedition now and then, and got by through being tougher than what was trying to kill them. Eero's twenty-two now, a leaner version of her with an open smile, who laughs at anything. She calls them Harakka, which is Magpie. Nobody else does.
+- **How it felt**: There was wood to get in, and a twelve-year-old who needed feeding. She got the wood in
+- **What she took from it**: Nobody else is coming to do it. Eero's the last of the Pellervos, and the line doesn't finish in a frozen hole while she can still walk
 
-## Backstory
+### Seven nights
+Two years ago she led a small trapping party deep into the Nalkamaa. It was a good season for fur, and there was so much game about that they kept on north, further than usual. The dreams started on the fourth night. On the sixth, two of them walked off into the tundra in the middle of their watch, and didn't come back. On the seventh there was singing, and it came from everywhere and nowhere. She got the rest out, barely. One more died on the way south. Exposure, people said, but he'd been whispering to himself for two days.
+- **How it felt**: It was beautiful. She'd wanted to go to it
+- **What she took from it**: Treat that country as if it's nothing and you'll die there. She'd know those signs again at once. And she's had her fill of coming back with fewer than she took. She'd put her own neck down for Eero. She couldn't put down somebody who was walking behind her, or leave them out there while she went off, and she hopes to all her dead that she's never brought right up against it
 
-The Pellervo family were Goliaths who came down from the high passes three generations ago and settled among the human communities of the northern frontier. They kept their Goliath traditions — the competitive culture, the ancestor reverence, the blunt honesty — but adapted to human society. Ruska's grandparents learned Common. Her parents took human-style surnames. By Ruska's generation, the Pellervos were frontier folk who happened to be seven feet tall.
+### Six weeks
+The Crown put Eero on Seppanen's expedition as a scout. She begged them not to go. The pay was good, and the Crown doesn't ask twice, so they went. The two of them were going to set a trapline this winter. Since then there's been no word.
+- **How it felt**: Every time a dog barked she was out of the door
+- **What she took from it**: Begging's no use. Neither is sitting still. Any day that gets spent on something else, she feels it go
 
-Ruska and Eero grew up in a trapping community between Kylmaharju and Valkeasuo. Their parents died when Ruska was sixteen and Eero was twelve — a winter sickness that took half the community. Ruska raised Eero, who is twenty-two now: a leaner version of her, with an open, ready smile and an easy laugh. She calls Eero "Harakka" (Magpie), and nobody else does. They trapped, hunted, guided the occasional expedition, and survived the way frontier people do: by being tougher than what was trying to kill them.
+### Three days north
+She went after them by herself. Three days out a blizzard caught her and nearly killed her, and she crawled back into Kylmaharju half frozen.
+- **How it felt**: Furious. She'd have hit the snow if she could have stood up
+- **What she took from it**: She can't do it alone. That's why she's eating the Crown's rations. It sent forty, and when it lost them it didn't care enough to send another forty. It sent four. She reckons that they've been sent to die, and she's kept that to herself
 
-Two years ago, Ruska led a small trapping party deep into the Nalkamaa during a good-fur season. They went further north than usual, drawn by signs of abundant game. On the fourth night, the dreams started. On the sixth night, two trappers walked into the tundra during their watch and didn't come back. On the seventh night, Ruska heard singing — beautiful, sourceless, coming from everywhere and nowhere.
+## These Days
 
-She got the remaining trappers out. Barely. One more died on the retreat south — exposure, they said, but he'd been whispering to himself for two days before he collapsed. Ruska never went back. She told people the Nalkamaa was "bad country up north" and left it at that.
+- It's the people that she's going for, forty soldiers and one scout. The old stones and the hum can look after themselves. If somebody holds up a treasure, all she wants to know is whether it can find Eero.
+- She'll let people who know their own trade get on with it. Stopping is what she can't stand. Where it's to do with Eero, nobody's managed to talk sense into her yet.
+- If she thought that Eero was close, she'd want to be off by herself that minute. She likes to get out ahead anyway, and to chew a thing over before she hands it round.
+- She's a bad liar, and doesn't practise. There's just a good deal that she doesn't bring up. If somebody asked her outright they'd get a true answer, and a short one.
+- She reads the ground as she walks, and expects something to come out of it. More than once she's found herself in front of somebody smaller, with the axe in her hand, before she'd worked out what the noise was.
+- Her cloak's generally round somebody else, and she's often got their pack as well. She hates being thanked for it.
+- She goes through rations faster than the rest will, a gnome-sized tent is no use to her, and on white tundra she shows up like a boulder on the move. On the other hand, she can carry any of them out.
+- When the talk turns to the deep Nalkamaa, she looks down and her hands are fists.
 
-When Eero was assigned to Seppanen's expedition as a scout, Ruska begged her sibling not to go. Eero went anyway — the pay was good, and the Crown doesn't ask twice. The two of them were going to set a trapline this winter. Six weeks of silence. Ruska tried to follow alone, got three days north before a blizzard nearly killed her. She crawled back to Kylmaharju half-frozen and furious.
+## The Others, So Far
 
-The Crown's follow-up expedition is her second chance. She doesn't care about the ruins, the hum, or the Crown's interests. She's going north to bring Eero home.
+- **Toivo Rautavaara**: Another army man taking people into the Nalkamaa. She doesn't trust the Crown's judgment. He seemed less like the Crown, though, and more like a man trying to do right. She'll go where he says while it's north. If it stopped being north, she'd walk.
+- **Vieno Kettunen**: Small, soft and brilliant, and that country's going to find every place where she's breakable. Ruska moved round to keep the draught off her, and was annoyed with herself. Then the gnome got excited about the ruins, and it made her skin crawl.
+- **Tamar Dzvelishvili**: The only one who understands the land. It took about a minute to see it. She doesn't say much, which suits Ruska.
 
 ## Secrets
 
@@ -165,55 +187,14 @@ The Crown's follow-up expedition is her second chance. She doesn't care about th
 
 ## Voice
 
-**Speech Pattern**: Direct, unvarnished, economical. Doesn't waste words on politeness. Not rude — just efficient. Her voice is deep for a woman's, with the flat vowels of the northern frontier. She swears casually and descriptively. When emotional, she gets quieter, not louder.
+**Speech Pattern**: Direct and unvarnished. She doesn't spend words on politeness, and doesn't mean it rudely. Deep for a woman's voice, with the flat vowels of the northern frontier. She swears casually and with some imagination. The more she feels, the quieter she gets. Some of her sentences are a grunt. People are a surname or a job to her until she trusts them. She doesn't laugh often, and when she does it's one bark that startles her as much as anybody, generally at something absurd or something grim.
 
-**Typical Reactions**:
-- When threatened: Steps toward it. Puts herself between the threat and someone smaller. Reaches for the greataxe before assessing — instinct first, judgment second.
-- When helping others: Gruff, practical assistance. Throws her cloak over someone cold. Carries their pack without asking. Doesn't acknowledge the kindness if they try to thank her.
-- When presented with treasure: "Can it find Eero? No? Then I don't care."
-- When the Nalkamaa is discussed: Goes tense. Her hands clench. She knows this land and what it does to people.
-
-**Verbal Tics**:
+**Things she says**:
 - "Let's go." / "We're wasting light."
-- "I've seen this before." (rarely elaborated)
-- Grunts that serve as complete sentences
-- "Eero would have—" (catches herself, stops)
-- Addresses people by surname or role, not first name, until she trusts them
-
-**Initial Impressions**:
-*First impressions only. They have barely met.*
-- **Toivo Rautavaara**: Another military man leading people into the Nalkamaa. She doesn't trust the Crown's judgment, but Toivo seems less like the Crown and more like a man trying to do right. She'll follow his lead as long as it takes them north. The moment it doesn't, she walks.
-- **Vieno Kettunen**: Small, soft, brilliant, and fragile in ways the Nalkamaa will test. Ruska feels protective of her despite herself. The gnome's excitement about the ruins makes Ruska's skin crawl.
-- **Tamar Dzvelishvili**: The only one who understands the land. Ruska respects that immediately. She doesn't say much. That suits Ruska.
-
-## Speaks Up When
-
-- When the party makes a decision that delays reaching the expedition: Pushes back hard. "We're not here to explore. We're here to find them."
-- When wilderness dangers are being underestimated: Speaks from experience. "You don't hear the frost wolves until they're close enough to touch."
-- When someone mentions Eero or the expedition's scout contingent: Immediately attentive, possibly emotional
-- When she recognizes terrain or signs she's seen before: Warns the party, drawing on her previous disastrous trip
-
-**Strong opinions**:
-- The mission is about the people, not the ruins: She doesn't care about Mtskhuri artifacts. She cares about forty missing soldiers and one missing sibling.
-- The Nalkamaa demands respect: Anyone treating the wilderness casually is going to die. She's seen it.
-- The Crown sent these people to die: She believes this privately. The Crown sent forty soldiers and doesn't care enough to send forty more. They sent four.
-- Family is everything: The Pellervo ancestors watch over their own. She carries them with her.
-
-**Role in the group**:
-The muscle and the survivor. She knows this land, she can fight what lives in it, and she can carry the others out if everything goes wrong. She's not the leader and doesn't want to be. She just wants to find her sibling.
-
-**How readily they push back**:
-Medium - Usually defers to specialists on their expertise. But anything that affects the pace of travel north or delays finding the expedition will get strong pushback. When Eero is involved, her veto is absolute.
-
-## Acts Privately When
-
-- Thinks Eero might be close — she'll go alone if possible
-- Learns something about the expedition that she wants to process before sharing
-- Has a chance to scout ahead using her knowledge of the terrain
-
-**Secrecy Style**: Not deceptive by nature — she's too blunt for subtlety. Her secrets are things she doesn't talk about: the previous expedition, the dreams, the singing. If asked directly, she'll answer honestly but minimally. Her dangerous secret actions will be impulsive rather than planned.
-
-**Moral Limits**: Will not sacrifice another party member to save Eero — she'll sacrifice herself instead. Will not betray the group's trust deliberately. Will not abandon the party in hostile territory, even if Eero seems close. But she'll push every boundary up to that line.
+- "I've seen this before." She doesn't often say where
+- "Eero would have—" She stops there
+- "You don't hear the frost wolves until they're close enough to touch."
+- "We're not here to explore. We're here to find them."
 
 ## The Ancestral Guardians
 
@@ -232,9 +213,3 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 | Flaw in play | 1-10: follows Eero, judgment or no judgment | | 11-20: holds it back | Anything involving Eero bypasses her judgment |
 | Committing to something big | 1-12: serious reservations | 13-16: names a price | 17-20: commits | Experienced survivor, doesn't rush without reason |
 | Committing to something big for Eero | 1-6: serious reservations | 7-10: names a price | 11-20: commits | Will charge in when her sibling is at stake |
-
-## Notes
-
-**The Previous Expedition**: Ruska's first trip into the deep Nalkamaa is her most closely guarded experience. The singing, the dreams, the two trappers who walked into the tundra — she's never told anyone the full story. She would know those signs again at once, but explaining how she knows means revisiting something she's buried.
-
-**Goliath Among Humans**: Ruska is seven feet tall and built like a siege engine. In frontier communities, this is an asset. In the party, it means she can carry more, hit harder, and survive conditions that would kill anyone else. It also means she struggles to fit in gnome-sized tents, burns through rations faster, and stands out against the white tundra like a moving boulder.

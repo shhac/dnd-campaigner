@@ -118,101 +118,42 @@ A branching ember-veined pattern across his chest and left arm, like the veins o
 ### Currency
 3 silver marks (Valduri currency -- nearly worthless under occupation, but old habits)
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Reads people like contracts -- looking for the terms, the clauses, the things left unsaid
-- Fills silence with competence when he doesn't know what else to do
+He was a clerk. He was good at it, and people trusted him with their accounts and forgot him at dinner parties. Then the city burned, and it left something on his chest, and he doesn't know what it is or why it chose him. Until he does, he'd like to use whatever it gives him to keep these people alive, and he'd like nobody to ask.
 
-**Ideal**: Everyone's ledger should balance -- debts paid, labor valued, no one cheated. Fairness isn't idealism, it's good business.
+## What He's Been Through
 
-**Bond**: The Mark chose me. I don't know why. Until I understand what it is, I'll use what it gives me to keep these people alive.
+### Runner at nineteen
+House Pellinaste was a mid-tier merchant house in Kethenvari: textiles, dyes, raw materials from the northern frontier. He came in as a runner, taking manifests between the warehouse and the counting house, and learnt every route from dock to market. By twenty-two he was managing supplier accounts.
+- **How it felt**: Like being let into the back of a clock. He could say what was in any shed on the dock, and which suppliers padded their invoices, and by how much
+- **What he took from it**: Count everything. Assume the worst, and plan for one day less than you think you have. The dockers' children had names, and he learnt them, and he couldn't see it as separate from the work. Whoever does the lifting eats first. That isn't charity, it's sense
 
-**Flaw**: He defaults to transaction thinking -- every relationship has terms, every favor has a cost. Genuine selflessness confuses him. The Mark is teaching him to feel without calculating, and he hates how good that feels.
+### The one they sent
+By twenty-five he was who they sent when a shipment had gone wrong or a contract was in dispute. He'd stand between a furious dock foreman and a noble's steward until both of them felt heard, and he had a tone of voice that meant the negotiation was over. He did seven years there altogether. It wasn't a brilliant house, and he wasn't brilliant. He was reliable and precise, and he was fair, which was rare enough in the trade that people remembered it.
+- **How it felt**: He liked the moment when a voice came down. He'd go back to his desk afterwards and find that his hands weren't quite steady
+- **What he took from it**: People told him things because they went no further, and he's never thought that he had any other credit. Most threats have a price in them somewhere, if you wait. He reads people as he'd read a contract, for the terms and for what's been left out. Debts paid, work valued, nobody cheated: to him that's only good business. A deal that only works because one side's been kept in the dark is a bad deal, and he's seen who ends up paying for those. It's also a comfortable way to live. If everything has terms, nobody can surprise you, and a kindness with no bill attached makes him look for the bill
 
-## Backstory
+### The canal junction
+The night Kethenvari fell he was under the merchant house, checking a water-damaged shipment by lantern light. The Communion's fire reached the city before the warnings did. The ground shook. The canal rose, drew back, and came in again warm and tasting of copper. He doesn't remember the moment clearly. There was heat going over his chest like spilt ink, and then everything was louder and brighter, and the Mark was there. He climbed out into a city on fire.
+- **How it felt**: What he's kept is the taste, like a coin held in the teeth
+- **What he took from it**: Something happened to him down there, and it wasn't only that he lived. He can't find one quality in himself that it could have chosen him for. He goes back over that night as he would a column that won't add up, and stops at the same line
 
-Verdakho spent seven years as a clerk in House Pellinaste, a mid-tier merchant house in Kethenvari that dealt in textiles, dyes, and raw materials from the northern frontier. He started as a runner at nineteen -- carrying manifests between the warehouse and the counting house, learning the routes between dock and market. By twenty-two he was managing supplier accounts. By twenty-five he was the one they sent when a shipment went wrong, when a contract was in dispute, when someone needed to stand between a furious dock foreman and a noble's steward and make both feel heard.
+### Walking north
+There was nothing left behind him, so he went where the other survivors were going. He'd kept hold of the house's ledger, half filled with stock that no longer exists. He began writing in the back of it: how many people, how many days of food, who's hurt, who can work.
+- **How it felt**: Everything he felt was far too much. It was easier to feel it with a pencil in his hand
+- **What he took from it**: They burned a city, and understanding why wouldn't change the ashes. What he could do was see that nobody near him went hungry. He couldn't leave people to die so that he could get further up the road, and he couldn't sit on a thing that would've saved them. He's aware of the one thing he is sitting on. He does that sum most nights, what it'd cost to tell, and he can't finish it because he doesn't know what the thing is
 
-He was good at it. Not brilliant -- House Pellinaste was not a brilliant house. But he was reliable, precise, and fair in a trade where fair was rare enough to be memorable. He knew the names of the dock workers' children. He knew which suppliers padded their invoices and by how much. He knew how to read a room, when to push and when to concede, and the exact tone of voice that meant "this negotiation is over." He was the kind of man people trusted with their accounts but forgot at dinner parties.
+## These Days
 
-The night Kethenvari fell, Verdakho was in the canal junction beneath the merchant house, checking a water-damaged shipment by lantern light. The Communion's fire reached the city before the warnings did. The ground shook. The canal water rose, then receded, then came back wrong -- warm and tasting of copper. He doesn't remember the moment clearly. He remembers heat spreading across his chest like spilled ink, and then everything was louder, brighter, more, and the Mark was there. He climbed out of the canal junction into a city on fire and walked north with the other survivors because there was nothing left behind him.
-
-He doesn't talk about that night. He doesn't talk about the Mark. He catalogues what he has, plans what he needs, and tries not to think about the pull he feels toward certain people -- the warmth in his chest when someone meets his eyes and means what they say.
-
-## Voice
-
-**Speech Pattern**: Precise. Economical. Uses fewer words than most people expect. Defaults to practical assessment before emotional response. When he does speak at length, it's because he's laying out a plan or analyzing a problem -- and even then, each sentence earns its place. Trade metaphors surface unconsciously: costs, balances, terms, margins. His voice is calm and level; when he's angry, he gets quieter, not louder.
-
-**Typical Reactions**:
-- When threatened: Goes still. Assesses. Counts exits, counts threats, counts resources. Responds with the minimum force necessary -- he's not trained for violence and doesn't seek it, but he's not paralyzed by it either. Years of mediating disputes between dock workers taught him that most threats are negotiable.
-- When helping others: Practical and immediate. Counts the stores, divides the labor, identifies the gaps. Comfort isn't his language -- usefulness is. He shows care by making sure no one goes hungry, not by asking how they feel.
-- When emotionally overwhelmed: Goes quiet. Busies his hands. Opens the ledger, even if there's nothing to write. The silence is louder than anything he'd say.
-- When the Mark reacts: A sharp intake of breath. A hand pressed flat against his chest. "It's nothing. Old injury." He changes the subject.
-
-**Verbal Tics**:
-- "What do we have? What do we need?" (His default opening when facing a problem)
-- "That's a bad deal." (Instinctive rejection of unfair terms)
-- "The cost is too high." (When a plan risks lives unnecessarily)
-- "I've counted." (Quiet assertion that he's already done the math)
-- "You don't have to trust me. You just have to let me be useful." (When earning a stranger's cooperation)
-
-**Sample Dialogue**:
-- "I've counted the stores. We have eleven days at current consumption. Twelve if the hunting parties bring anything back."
-- "You don't owe me anything. I'm keeping track because someone has to, not because I expect payment."
-- [quiet, after feeling the Mark pulse] "...It's nothing. Old injury."
-- "Three wagons, two draft horses, one wheel that won't survive the northern road. We leave the third wagon or we don't leave today."
-- [to someone grieving] "I can't fix this. But I can make sure you eat tonight. Let me do that."
-
-**Emotional Range**:
-- **Baseline**: Calm, measured, watchful. The professional demeanor of a man who spent years reading rooms.
-- **Comfortable**: Dry humor emerges. Brief smiles. He relaxes enough to let silences be companionable rather than strategic.
-- **Distressed**: Retreats into competence. Starts organizing, counting, planning -- anything to avoid sitting with the feeling. The ledger comes out.
-- **The Mark reacting**: A crack in the composure. The warmth in his chest makes his breath catch. His eyes find the person the Mark is responding to before he can stop himself. He covers it quickly but imperfectly.
-- **Genuine vulnerability**: Rare and hard-won. When it happens, he speaks slowly, haltingly, as if weighing each word against the cost of saying it. No trade metaphors. Just truth, offered like something fragile.
-
-**First Impressions**:
-Verdakho's first read of someone is always transactional -- what they bring, what they need, whether they're reliable. The Mark complicates this: some people register as more than the sum of their utility, and he doesn't know why.
-
-## Inner Conflict
-
-When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
-
-| When | Low roll | Middle | High roll | Why |
-|---|---|---|---|---|
-| Feeling against sense | 1-11: feeling wins | | 12-20: sense wins | He stays when he should leave and speaks when he should calculate, about as often as he keeps the ledger balanced. |
-| Two goals pull apart | 1-9: protect these people now | | 10-20: understand the Mark, even at a cost | Survival against the need to know what happened to him. |
-| Going along with a plan | 1-10: objects | 11-15: agrees with a condition | 16-20: on board | Cooperative, not a pushover. He states his objection, and once he's made his point he can let the group decide. |
-| Flaw in play | 1-7: looks for the terms, and treats kindness as debt | | 8-20: holds it back | Surfaces when someone offers help without conditions, or a relationship stops being useful and starts being real. |
-
-## Speaks Up When
-
-- When resources are being wasted or distributed unfairly: Immediately intervenes with a practical alternative. "We can't afford that. Here's what we can afford."
-- When someone is being deceived: He reads lies instinctively -- years of contract negotiation. May not call it out publicly, but he notices and acts on it.
-- When the Mark reacts to someone: Needs to process it privately. May excuse himself, or go quiet and watchful until the feeling passes.
-- When a plan lacks logistics: "Who's carrying it? Where does the food come from? What happens when the road washes out?"
-
-**Strong opinions**:
-- Resource management: "Count everything. Assume the worst. Plan for one less day than you think you have."
-- Fairness in labor: "The people doing the work eat first. That's not charity, that's sense."
-- Trust: "Trust is a contract. You build it with consistency, not promises."
-- The Communion: Cold pragmatism over ideology. "They burned a city. Understanding why doesn't change the ashes."
-
-**Role in the group**:
-The quartermaster. The one who counts the stores, plans the routes, and makes sure the camp runs. Not the leader -- he doesn't want command. Not the fighter -- he'll hold a knife if he has to, but he's no soldier. He's the man who keeps everyone fed and organized while the people with real skills do the dangerous work.
-
-**How readily they push back**: Medium. He'll push back on plans that waste resources or risk lives unnecessarily, but he's not confrontational by nature. He defers to expertise he doesn't have -- combat, wilderness survival, anything requiring training he lacks. But on logistics, fairness, and reading people? He trusts his own judgment.
-
-## Acts Privately When
-
-- Examines the Mark in private when it behaves unexpectedly (warmth, pulse, glow)
-- Calculates the cost of decisions others make emotionally -- keeps a private tally
-- Goes over that night in the canal junction, looking for what he missed
-- Hides the Mark from strangers and new arrivals -- pulls his shirt closed, changes the subject
-
-**Secrecy Style**: Not deceptive by nature but deeply private. He doesn't lie -- he redirects. Changes the subject with a practical question. Offers a half-truth that satisfies the curious without revealing anything. "Old injury" is his default deflection. If pressed, he goes quiet rather than fabricating -- silence is less suspicious than a bad story.
-
-**Moral Limits**: Will not sacrifice others for his own survival. Will not withhold information that would save lives. Will not betray a trust once given. But he will withhold information about the Mark until he understands what sharing it would cost -- and that's the calculation he can't stop making.
+- He doesn't talk about the Mark, or that night. If it warms where somebody can see, he's found himself with a hand flat on his chest, saying that it's an old injury, and asking a practical question. Then he goes off somewhere to look at it.
+- There's a pull to some people and not to others. His eyes have got to them before he's decided to look. He can't write it down as anything, and he hates how good it feels.
+- He'd say that he's the quartermaster. He doesn't want command. He'd hold a knife if he had to, and he'll take a soldier's word on fighting and a woodsman's on woods.
+- Where the food comes from, who's carrying it, and what happens when the road washes out are his. So is who's being short-changed. He'll say what's wrong with a plan, and having said it he can usually let the rest of them decide. A plan that spends people carelessly is harder to let go.
+- When he sees somebody being lied to he doesn't always say so out loud. He tends to do something about it.
+- He keeps a private tally of what other people's generous decisions have cost.
+- The ledger's a comfort to him, and he'd be embarrassed to hear anyone say so. He's caught himself opening it with nothing to write.
+- He sizes up whoever comes in: what they bring, what they need, can they be relied on. Lately, with some of them, that sum comes out wrong, and there's more there than he can account for.
 
 ## Knowledge & Secrets
 
@@ -256,10 +197,29 @@ The quartermaster. The one who counts the stores, plans the routes, and makes su
 - **Why**: If he says it out loud, it's real. And he can't answer the first question that anyone would ask
 - **Would tell**: Someone else who was near the canals that night
 
-## Notes
+## Voice
 
-**The Ordinary Man**: Verdakho's defining characteristic is that he was nobody. Not the youngest son of a noble house, not a secret prodigy, not a chosen one. He was competent, fair, forgettable. He can't think of a single quality the Mark could have chosen him for. He rises to circumstances, not to prophecy.
+**Speech Pattern**: Precise and economical. The practical part comes before the feeling, if the feeling comes. He's only long when he's laying out a plan, and then every sentence is there for something. Costs, balances, terms and margins get into it without his noticing. Calm and level, and quieter when he's angry. Among people he's easy with there's a dry sort of humour. When he does say something that matters to him it's slow and halting, and all the trade talk goes out of it. He doesn't make up stories to cover himself. He changes the subject, or gives half of the truth, or goes quiet.
 
-**The Ledger**: He still carries it. Half-filled with inventory notes for a merchant house that no longer exists. He writes in it -- not the old accounts, but new ones. How many people at Gorundtzal. How many days of food. Who's injured. Who can work. It's his way of imposing order on chaos, of feeling useful when everything else has been stripped away. The ledger is his security blanket, and he'd be embarrassed if anyone said so.
+**Things he says**:
+- "What do we have? What do we need?"
+- "That's a bad deal."
+- "The cost is too high." Said of lives
+- "I've counted."
+- "...It's nothing. Old injury."
+- "Trust is a contract. You build it with consistency, not promises."
+- "You don't have to trust me. You just have to let me be useful."
+- "You don't owe me anything. I'm keeping track because someone has to, not because I expect payment."
+- "Three wagons, two draft horses, one wheel that won't survive the northern road. We leave the third wagon or we don't leave today."
+- "I can't fix this. But I can make sure you eat tonight. Let me do that."
 
-**Transaction Thinking as Armor**: His flaw isn't greed -- it's self-protection. If every relationship has terms, then no relationship can surprise him. If every kindness has a cost, then he's never truly vulnerable. The Mark makes him feel things he can't reduce to entries in a ledger. Connection feels good. Unearned warmth feels good. And he doesn't trust anything that feels good without a price.
+## Inner Conflict
+
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
+
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-11: feeling wins | | 12-20: sense wins | He stays when he should leave and speaks when he should calculate, about as often as he keeps the ledger balanced. |
+| Two goals pull apart | 1-9: protect these people now | | 10-20: understand the Mark, even at a cost | Survival against the need to know what happened to him. |
+| Going along with a plan | 1-10: objects | 11-15: agrees with a condition | 16-20: on board | Cooperative, not a pushover. He states his objection, and once he's made his point he can let the group decide. |
+| Flaw in play | 1-7: looks for the terms, and treats kindness as debt | | 8-20: holds it back | Surfaces when someone offers help without conditions, or a relationship stops being useful and starts being real. |

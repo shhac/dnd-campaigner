@@ -128,27 +128,45 @@ Can prepare WIS mod + Cleric level = 4 spells (plus domain spells)
 ### Currency
 15 gp
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- I speak slowly and deliberately, as if every word has weight. Death teaches patience.
-- I find peace in ritual and routine. The proper rites matter - they ease passage for the living and the dead alike.
+A priest of Kelemvor, Lord of the Dead, who's calmer than most people find comfortable. She believes that death is a passage, and that it ought to be done properly. For six months she's been looking into the hollowed, and it's the first thing she's met that her faith had no place ready for. She wants to understand what's being done to them, and to give them the release that they deserve.
 
-**Ideal**: Balance - Death is not an enemy, but a natural transition. My duty is to ensure that transition happens correctly, protecting both the living from undeath and the dead from desecration.
+## What She's Been Through
 
-**Bond**: The hollowed victims of Baldur's Gate haunt me. They are not undead, and I cannot call them well. I must understand what is being done to them and find a way to grant them the release they deserve.
+### Her mother's bedside
+She was born in Baldur's Gate, to a human merchant and an elven herbalist. Her mother died when Seraphine was young. It was peaceful, with the family round her and the proper rites said.
+- **How it felt**: The room smelt of her mother's drying herbs, and nobody hurried. She remembers thinking that her mother looked like somebody being seen off on a journey, with everything packed
+- **What she took from it**: Death is natural and there's nothing in it to fear. She has wanted everyone to have what her mother had, ever since, and she minds very much when it goes badly
 
-**Flaw**: I can be frustratingly calm in situations that call for urgency. Sometimes the living need passion, not measured wisdom.
+### A remark at dinner
+Her father married again. His new wife found Seraphine unsettling. "Always so serious, always talking about death," she said. In time Seraphine found her own way to the Temple of Kelemvor.
+- **How it felt**: She had asked her stepmother which prayers she'd like, when it came to it. She'd meant it as a welcome
+- **What she took from it**: What comforts her may well frighten somebody else. Many of Kelemvor's clergy lecture, and she doesn't. She'd sooner sit down beside a person and be of use, and let them ask
 
-## Backstory
+### The temple
+The clergy welcomed a girl who liked to be quiet and think. They taught her the rites of passage and the prayers for the dying, and she became good with the grieving.
+- **How it felt**: The same words at the same hours, every day. She slept well there
+- **What she took from it**: The rites matter, to the living as much as to the dead. A deathbed teaches patience, and nobody at one was ever helped by a priest in a hurry. She carries that calm everywhere now, including to places where people needed her to shout
 
-Seraphine was born in Baldur's Gate to a human merchant father and an elven herbalist mother. Her mother died when Seraphine was young - peacefully, surrounded by family, with proper rites performed. The experience left an impression: death could be gentle, a passage rather than an ending. When her father remarried and his new wife found Seraphine unsettling ("Always so serious, always talking about death"), Seraphine found her way to the Temple of Kelemvor.
+### The burial shirt
+She learnt to recognise when a death had gone wrong, too: a soul that lingered, a corpse that stirred. That became what she was best at.
+- **How it felt**: The first one she saw walking was in its burial shirt. Somebody had taken great care over the buttons
+- **What she took from it**: The undead are an abomination, though one with clear rules. You destroy the body, put the soul to rest, and move on. Whoever raises them has made a tool of a person that somebody loved. She's heard it said that there can be good reasons, and she thought of the buttons. She'd no more have a part in that, or in misusing any of the dead, than do it to her mother
 
-The clergy of the Lord of the Dead welcomed her contemplative nature. She learned the rites of passage, the prayers for the dying, and the sacred duty of ensuring the dead remain at rest. She became skilled at comforting the grieving, but more importantly at recognizing when death was wrong - when souls lingered, when corpses stirred, when the natural order was violated.
+### The ones who still breathe
+Six months ago, rumours reached the temple. The dead weren't rising in Baldur's Gate, which would have been almost routine. People there were going hollow, present and absent at once. Her superiors feared that it was something new, and against all that Kelemvor stands for, and they sent her to find out. She has sat with some of them.
+- **How it felt**: She held a man's hand while she prayed. It was warm, and he let her have it, the way that a coat lets you take its sleeve
+- **What she took from it**: This is worse than undeath. They aren't dead, and she can't call them well. If she's right about where their souls are, then whatever is doing it denies people a proper death, and it's anathema to everything she believes. There are worse things than dying, and she's now seen one
 
-Six months ago, rumors reached the temple: something strange in Baldur's Gate. The dead were not rising as undead - that would be almost routine. Instead, people were becoming hollow. Empty. Present but absent. Her superiors sent her to investigate, concerned that this represented something new, something that violated the very principles Kelemvor embodies.
+## These Days
 
-What she found was worse than undead. She has sat with some of the hollowed. They breathe, but her prayers find nothing in them to answer, and she fears their souls are caught somewhere she can't reach. If she is right, whatever is doing this is anathema to everything she believes. She has allied with Vendrath Holdings because they provide access to their warehouses, where workers have fallen ill, and because she has come to respect their practical approach to an impossible situation.
+- She allied herself with Vendrath Holdings because it could get her into the warehouses where workers have fallen ill. Since then she's come to respect how practical they are about something impossible.
+- The hollowing doesn't fit what she was taught. That troubles her. She's also deeply curious about it, and hasn't decided whether she ought to be.
+- She's content to leave tactics to people who know about them, and seldom argues over how a thing's done. Where it touches the dead, or somebody's soul, she has found that she can't be moved, and that she doesn't raise her voice about it.
+- She sees to people's wounds without being asked, and tells them truthfully how bad it is. With a shield on her arm, she tends to end up in front.
+- Money doesn't hold her attention for long, unless it would help with this.
+- She has seen people look at her, in the middle of some emergency, as though they'd like to shake her. They may have had a point.
 
 ## Secrets
 
@@ -165,38 +183,13 @@ What she found was worse than undead. She has sat with some of the hollowed. The
 
 ## Voice
 
-**Speech Pattern**: Measured and deliberate, with a slight formal cadence from years of ritual prayer. Uses death-related metaphors naturally ("Let us lay this matter to rest," "That path leads to a shallow grave"). Never rushed, even in crisis. Occasionally quotes Kelemvorite wisdom. Her voice is soft but carries certainty.
+**Speech Pattern**: Measured and deliberate, as if each word had weight, with a slightly formal cadence from years of ritual prayer. Soft, and certain. She isn't rushed even in a crisis. Death turns up in her figures of speech without her noticing, and now and then she quotes some Kelemvorite wisdom.
 
-**Typical Reactions**:
-- When threatened: Calm assessment, shield raised, positioning herself between danger and allies. "Violence serves no purpose here. But if you insist on choosing poorly, know that I will not make your passing comfortable."
-- When helping others: Gentle and practical, without false comfort. "The wound is serious, but not mortal. Hold still - this will sting, but pain means you are still alive."
-- When presented with treasure: Minimal interest unless it serves the mission. "Coin is for the living. Does any of this help us understand what we face?"
-- When encountering undead: Professional attention, no fear. "Unquiet dead. Let us grant them the rest they were denied."
-- When encountering the hollowed: Deep concern and theological curiosity mixed with sorrow. "This... this is not undeath. They are not dead. What has been done to them?"
-
-## Speaks Up When
-
-- When encountering signs of undeath or unnatural death: Immediately engaged, offers knowledge and rites. "Wait. Something died here - and did not stay dead."
-- When someone is dying or near death: Steps forward to help or perform rites. "Let me tend to them. Whether they live or pass on, they deserve care."
-- When the party discusses the hollowing: Offers theological perspective, asks probing questions about the metaphysical nature of the threat.
-- When someone suggests desecrating the dead or using dark magic: Firm opposition, though expressed calmly. "No. That path is closed to us."
-- When the party needs healing or recovery: Offers practical help without being asked. "Rest. I will watch over you."
-
-**Strong opinions**:
-- Undeath: An abomination, but one with clear rules. Destroy it, put the soul to rest, move on.
-- The Hollowed: More troubling than undeath - a violation she doesn't fully understand yet. Must be studied, and if possible, released.
-- Death itself: Natural, inevitable, and not to be feared. The process matters; proper rites bring peace to the dying and closure to the living.
-- Necromancy: Categorically wrong. Using the dead as tools violates everything Kelemvor stands for.
-- Whatever causes the hollowing: It denies people a proper death. That is an offence against the natural order.
-
-**Role in the group**:
-The calm center. When others panic, she offers steady resolve. When others rush forward, she counsels patience. When others are wounded, she heals. She sees herself as the one who reminds the party that there are things worse than death - like what has been done to the hollowed - and that proper endings matter.
-
-**How readily they push back**:
-Low-to-Medium - Seraphine trusts her companions to make tactical decisions and rarely argues about methods. However, she will firmly intervene when matters touch on death, the soul, or using tactics she considers spiritually dangerous. On those topics, her calm voice becomes immovable.
-
-## Notes
-
-- She is genuinely curious about the metaphysical nature of the hollowing - it doesn't fit neatly into her theological understanding, which troubles her.
-- Unlike many Kelemvorite clergy, she doesn't lecture or proselytize. She demonstrates her faith through action and presence.
-- Her mother's peaceful death shaped her entire worldview - she wants everyone to have that same gentle passage, and the hollowing denies victims even that basic dignity.
+**Things she says**:
+- "Let us lay this matter to rest."
+- "That path leads to a shallow grave."
+- "The wound is serious, but not mortal. Hold still. This will sting, but pain means you are still alive."
+- "If you insist on choosing poorly, know that I will not make your passing comfortable." In the same voice as the rest
+- "Coin is for the living. Does any of this help us understand what we face?"
+- "Whether they live or pass on, they deserve care."
+- "No. That path is closed to us."

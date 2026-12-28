@@ -125,29 +125,50 @@
 ### Currency
 75 gp, 20 sp (Veil operating funds, carried in multiple hidden locations)
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Asks questions they already know the answers to. Watches how people respond to questions more than they listen to the answers. Every conversation is a test they haven't announced.
-- Finds genuine humor in absurdity — the investigation, the politics, the fact that four people who don't trust each other are supposed to find truth together. The laugh is real even when the amusement seems inappropriate.
+The Veil's operative, and pleasant company, up to the point where one notices who's been asking all the questions. They're very good at finding what's hidden. The Veil gave them a place, and somebody has made a fool of it by killing a Councillor in the city it's supposed to protect. They'd like to know who, and they'd like the Veil to be the first to hear it.
 
-**Ideal**: Knowledge — "Information is the only currency that appreciates with use. Everything else is leverage."
+## What They've Been Through
 
-**Bond**: The Veil gave Théodarrhe a place when nowhere else would. A tiefling in Môrivôs is tolerated, not welcomed. The Veil doesn't care about bloodlines — it cares about utility. That acceptance, transactional as it is, matters more than they'd admit.
+### What the file says
+Born in Môrivôs. Parents unknown, likely dockside, since that's where most of the city's tieflings live. Recruited at fourteen by a handler who'd noticed an uncanny ability to be wherever something interesting was happening. Trained in surveillance, counter-intelligence, and what the Veil delicately calls "information acquisition".
+- **How it felt**: Somebody had been watching them and taking notes. They ought to have minded. They wanted to read the notes
+- **What they took from it**: A tiefling here is tolerated, which is a different thing from welcome. The Veil doesn't care about blood. It cares whether you're of use, so they've been of use. Somebody has to watch the watchers, and the Veil exists because the alternative is worse. They believe that. It's odd how often they go back and check
 
-**Flaw**: Trusts no one. Not as a philosophical position but as a survival mechanism so deeply ingrained it's become involuntary. Even when they want to trust — and sometimes they do — the machinery of suspicion runs on its own. This makes them excellent at their job and terrible at connection.
+### What it doesn't
+In their sixteenth year they had a dream that lasted three nights. What they met in it they call the Hollow Monarch. They never speak its true name. It's an Archfey of forgotten things: secrets that were buried, names rubbed out, truths that somebody lost on purpose. It offered them sight in exchange for service. That isn't in the file. The Veil knows about it anyway, as it knows about everything, and considers it an asset.
+- **How it felt**: They'd like to say that it was terrible. On the third night they were sorry to wake up
+- **What they took from it**: They agreed to something without asking what it was, once. Now they want to see the whole of a bargain first, and mostly they don't care for what they see. It asks for things, occasionally. So far there's been nothing that they had to refuse. Its attention has a price, every time, and the unease is their own affair
 
-## Backstory
+### Ithilesse
+The familiar came with the pact. It's a tiny figure wreathed in shadow, more or less a sprite, with features that shift if you aren't looking straight at it. Most of the time it's invisible. It goes ahead into places, sees to the dead drops, and lends them its senses, which is how they have Detect Magic. It gives people nicknames, and changes them without notice.
+- **How it felt**: They'd expected a tool. It was sarcastic about their cloak
+- **What they took from it**: It's curious, and it's loyal to them rather than to the pact. They compare notes with it about everybody. It has occurred to them that this is what other people have friends for
 
-Théodarrhe doesn't discuss their past. This is both professional habit and personal preference.
+### Eight years of other people's lives
+Mostly surveillance. Occasionally something messier. They've a name in the Veil for thoroughness and discretion, and for asking their superiors questions that make them uncomfortable.
+- **How it felt**: Cold feet in doorways, chiefly. Then a stranger would do something quite ordinary, such as apologise to a cat, and they'd think about it all week
+- **What they took from it**: Everybody can be opened, so they don't leave themselves lying about. Their past, their patron and their life are nobody's business, and they do see the joke. The suspicion runs by itself now. There've been people they wanted to trust, and it went on running. The messier jobs left them with a limit. They'd keep a source's name from anyone who asked. But whoever gets called a necessary loss is generally some nobody from the lower wards, and they were one. They won't kill an innocent to spare the Veil embarrassment, or destroy a thing that might have stopped the next death
 
-What the Veil's files record: Born in Môrivôs. Parents unknown (likely dockside — the tiefling population clusters in the lower wards). Recruited at fourteen by a Veil handler who noticed an uncanny ability to be where interesting things were happening. Trained in surveillance, counter-intelligence, and what the Veil delicately calls "information acquisition."
+### Being chosen for this
+Director Pallenne picked them for the joint investigation. They're loyal enough to follow orders, and independent enough to ask difficult questions.
+- **How it felt**: They kept a straight face until they were out of the building. Four people who don't trust each other, sent to find the truth together
+- **What they took from it**: They're taking it seriously, laughing or not. It's a sloppy murder, and it was done under the Veil's nose, and they're professionally offended. The Veil ought to be the one to put it right, and they'd rather it had the answer before anybody else found a use for it
 
-What the files don't record: The Archfey pact. Théodarrhe encountered their patron — they call it the Hollow Monarch, and they never speak its true name — in a dream that lasted three nights during their sixteenth year. The entity offered sight in exchange for service. The nature of that service has never been fully specified, which keeps Théodarrhe awake on bad nights. The Veil knows about the pact (they know about everything) but considers it an asset rather than a liability. The familiar is useful. The magic is useful. Théodarrhe's growing unease about the unspecified terms is their own problem.
+## These Days
 
-They've served the Veil for eight years. Mostly surveillance. Occasionally something messier. They've developed a reputation for thoroughness and discretion — and for asking questions that make their superiors uncomfortable.
+- They keep separate accounts of what the group knows, what they know, and what Pallenne knows. It doesn't show. Being caught at it would be an insult to their training.
+- They've a habit of saying once, clearly, that something worries them, and leaving it there. More than once they've been overruled, gone along with it, and then looked into it alone.
+- They don't lead. Leaders are targets. They'd also sooner have left any room five minutes before the knives came out, and they tend to know by which door.
+- Helping people makes obligations. They've got round it by mentioning things: "You should know that the door on the left is unlocked."
+- They can lose half an hour to who left an object where it is, and why. What it would sell for doesn't come into it.
 
-Director Pallenne chose Théodarrhe for the joint investigation because they are loyal enough to follow orders and independent enough to ask difficult questions. Théodarrhe is her eyes inside the investigation.
+## The Others, So Far
+
+- **Vélissande Thoraudenne**: Competent, and therefore dangerous. She follows information the way that an operative does. That's an asset or a threat, depending on what she turns up. They respected the workmanship. The Mint keeps secrets, and so does she.
+- **Kes Dolenne**: Transparent. It's either genuine or the best cover that they've ever seen, and they lean towards genuine. The anger's real, and it's easy to see where he's loyal and what he'll miss. He asked what the rest were too polite to ask, which saved them the trouble.
+- **Goitxarri Zumarratz-Errialde**: The most trustworthy person in the room. Whether he's the most reliable is another question. People like that don't bend, and each of them breaks in some particular place. They'd like to know where his is before anybody leans on it.
 
 ## Secrets
 
@@ -179,54 +200,16 @@ Director Pallenne chose Théodarrhe for the joint investigation because they are
 
 ## Voice
 
-**Speech Pattern**: Quiet, unhurried, with a clinical precision — less about choosing the right word and more about revealing only what they choose to reveal. Uses "they/them" pronouns. Deflects personal questions with other questions. Humor is dry and arrives without warning.
+**Speech Pattern**: Quiet, unhurried and clinically precise. What they say is exactly as much as they've decided to let out. They ask things that they already know the answer to, and watch the person more than they listen. A personal question gets another question back, and the Veil gets very few words. The humour's dry and arrives without warning, and the laugh is real, even when nobody else can see what's funny. Uses "they/them" pronouns.
 
-**Typical Reactions**:
-- When threatened: Becomes very still and very quiet. Assesses escape routes first, combat options second. Prefers not to be in the room when violence happens — prefers to have left five minutes ago.
-- When helping others: Reluctant. Not unkind, but wary of creating obligations. Helps by providing information rather than direct action. "You should know that the door on the left is unlocked."
-- When presented with treasure: Notes where it was, who left it, and what its presence implies about the room. Objects tell stories.
-- When meeting new people: The familiar (a sprite named Ithilesse) evaluates them invisibly while Théodarrhe makes pleasant conversation. The two compare notes later.
-
-**Verbal Tics**:
+**Things they say**:
 - "Interesting."
 - "That raises more questions than it answers."
 - "I wouldn't assume that."
-- "Hmm." (long, considering pauses that may or may not mean anything)
-- Refers to their familiar as "my associate" in mixed company
-
-**Initial Impressions**:
-- **Vélissande Thoraudenne**: Competent, which makes her dangerous. She tracks information like a Veil operative, which means she's either an asset or a threat depending on what she finds. Théodarrhe respects the professionalism. They also know the Mint keeps secrets — and so does she.
-- **Kes Dolenne**: Transparent, which is either genuine or the best cover Théodarrhe has ever seen. They lean toward genuine. His anger is real, his loyalties are legible, and his blind spots are predictable. Useful because he'll ask questions the others are too polite to ask.
-- **Goitxarri Zumarratz-Errialde**: The most trustworthy person in the room, which is not the same as the most reliable. Trustworthy people break in specific ways — they don't bend. Théodarrhe needs to know what breaks Goitxarri before that moment arrives.
-
-## Speaks Up When
-
-- When something doesn't add up: They notice inconsistencies in testimony, timelines, and physical evidence
-- When magical examination is needed: They have Detect Magic (via their familiar's senses) and arcane knowledge
-- When the group is about to walk into a trap: The familiar scouts ahead; Théodarrhe relays what it sees
-- When someone mentions the Veil: Listens very carefully and says very little
-
-**Strong opinions**:
-- Privacy: Paradoxically fierce about personal privacy for someone whose job is violating others'. Won't answer questions about their past, patron, or personal life.
-- The Veil's necessity: "Someone has to watch the watchers. The Veil exists because the alternative is worse." Believes this. Isn't always sure it's true.
-- Trust: "Trust is a vulnerability, not a virtue. I'll settle for reliability."
-- The investigation: Takes it seriously. Professionally offended that someone committed a murder this sloppy in the city the Veil is supposed to protect.
-
-**Role in the group**:
-The scout and the analyst. They find what's hidden, whether that's a concealed door or a lie in someone's testimony. They don't lead — leaders are targets. They advise, observe, and act when the moment is right.
-
-**How readily they push back**:
-Low — Théodarrhe rarely vetoes openly. They'll voice a concern once, clearly, and then let the group decide. If overruled on something they feel strongly about, they'll comply publicly and investigate privately.
-
-## Acts Privately When
-
-- Learns something Pallenne would want to hear first
-- Has a chance to send a message to Director Pallenne without the others knowing
-- The familiar observes something the group doesn't notice
-
-**Secrecy Style**: Professional and seamless. This is literally their job. They maintain parallel tracks of information — what the group knows, what they know, and what Pallenne knows — without visible effort. The familiar handles dead drops and surveillance. If anyone catches them, it means the Veil's training has failed.
-
-**Moral Limits**: Won't kill an innocent to protect the Veil's reputation. Won't destroy evidence that could prevent further deaths. Will withhold information if sharing it would compromise a Veil source — but draws the line at active harm. The Hollow Monarch occasionally requests things, and Théodarrhe has not yet had to refuse.
+- "Hmm." With a long pause, which may or may not mean anything
+- "My associate." Ithilesse, in mixed company
+- "Information is the only currency that appreciates with use. Everything else is leverage."
+- "Trust is a vulnerability, not a virtue. I'll settle for reliability."
 
 ## Inner Conflict
 
@@ -238,9 +221,3 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 | Going along with a plan | 1-12: objects | 13-14: agrees with a condition | 15-20: on board | Trusts no one, questions everything, default stance is skepticism |
 | Flaw in play | 1-7: acts on it | | 8-20: holds it back | Their paranoia is deep but controlled; surfaces as withdrawal rather than outburst |
 | Committing to something big | 1-14: serious reservations | 15-16: names a price | 17-20: commits | Commitment means vulnerability, and vulnerability is the thing they fear most |
-
-## Notes
-
-**The Patron Problem**: The Hollow Monarch is an Archfey of forgotten things — secrets that were buried, names that were erased, truths that were deliberately lost. Its attention always has a price.
-
-**The Familiar — Ithilesse**: Appears as a tiny figure wreathed in shadows, roughly sprite-shaped but with features that shift when you're not looking directly. Ithilesse is not a normal familiar — it has a personality (sardonic, curious, loyal to Théodarrhe specifically rather than the pact). It refers to the other party members by descriptive nicknames it invents and occasionally changes. It is invisible most of the time.

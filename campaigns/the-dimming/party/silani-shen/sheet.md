@@ -122,35 +122,51 @@
 ### Currency
 45 trade tokens (Dustmeet), 15 standard credits (human, for cross-cultural transactions)
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Asks questions constantly - not to interrogate, but because she's genuinely curious about everything and everyone. "And what did you do before you came here? Why? What was that like?"
-- Collects human sayings in her journal and tries to use them in conversation, often getting them endearingly wrong. Views these mistakes as learning opportunities rather than embarrassments.
+A young Vel'ashi diplomat who'll have your name, your home town and your opinion of the soup before you've sat down, and who'll remember them. She comes from a long line of people who were very good at this, and Dustmeet is where she's supposed to show that she's one of them. She'd like to be the voice that gets everybody through without a fight. She also likes humans rather more than she lets on.
 
-**Ideal**: Understanding - "The best agreements come when both sides truly understand each other. Not just what they want, but why they want it."
+## What She's Been Through
 
-**Bond**: The 'shen suffix has been in her family for seven generations. Every diplomat before her served with distinction. Dustmeet is her proving ground - her chance to show she belongs in that lineage.
+### Seven generations
+She grew up in the southern lowlands, in a community that takes great care over its neighbours, Vel'ashi and, more and more, human. The 'shen are speakers and negotiators, and have been for seven generations. Long before there were humans to talk to, they were settling territorial disputes and keeping the peace across whole regions. Her grandmother, who's dead now, served on the Dustmeet Council's advisory committee and helped to shape the founding agreements. Her mother brokered the first formal trade agreements with Third Anchor.
+- **How it felt**: Visitors would tell her whose chin she had, and she'd run off to find a mirror and look at it
+- **What she took from it**: She's proud of the name, and every one of them served with distinction, and she'd been handed the weight of that before she was old enough to know what it was. People trusted them because they did right by people. So if it ever came to the family's good name or doing what's right, she thinks she knows what a 'shen would have to choose, though she'd hate it
 
-**Flaw**: Secretly impressed by humans - their urgency, their adaptability, their willingness to throw themselves at problems without centuries of deliberation. She would never admit this openly; it would be unseemly. But she watches them with more admiration than a proper Vel'ashi diplomat should feel.
+### Playing at conversation
+Other children played at hunting, or at making things. She played at talking. She learnt to read the small shifts of colour in somebody's skin, how discomfort looks and how a lie does, and how to ask a question that shows more than its answer. Her teachers praised her, her family approved, and everything went according to plan.
+- **How it felt**: Wasn't everyone doing this? She was quite surprised to find that they weren't
+- **What she took from it**: Most quarrels are a misunderstanding that nobody's got to the bottom of yet, so there's nearly always another way, and you find it by asking why somebody wants what they want. She also found out how easily a person can be steered. Across a table that's fair, because they've come to be bargained with. To do it to people who trust her would be like reading their letters, and she'd be the only one in the room who knew
 
-## Backstory
+### The traders from Third Anchor
+Then she met humans. They spoke too fast and laughed too loud, and decided in a heartbeat what her people would have debated for seasons. They were impulsive and short-sighted, and a proper diplomat thinks of them as visitors who'll be gone in no time. They had sayings that made no sense whatever and that everybody understood perfectly. She started writing them down.
+- **How it felt**: She was laughing before anyone had explained the joke, and she'd no idea what colour she'd gone
+- **What she took from it**: You can fail spectacularly, and get up, and have another go! Nobody had ever mentioned it. She tries the sayings out on people whenever she can, and if one comes out wrong, well, that's how you learn it
 
-Silani'shen grew up in the southern lowlands, in a community known for its careful cultivation of relationships with neighboring settlements - both Vel'ashi and, increasingly, human. The 'shen suffix marks her family as speakers and negotiators, a lineage of those trusted to represent their people's interests. Her grandmother served on the Dustmeet Council's advisory committee. Her mother brokered the first formal trade agreements with Third Anchor. The weight of expectation settled on Silani's shoulders before she was old enough to understand it.
+### Sent to the crossroads
+Her elders noticed, and saw an opportunity. A diplomat who honestly liked humans might get somewhere that the traditional ones hadn't, and Dustmeet needed a young 'shen to learn the place and build relationships that would ripen over decades. Officially she's here to observe and assist. She's been learning who's who, and making contacts, for three months.
+- **How it felt**: She unpacked her best sash first, and hung it where she could reach it in a hurry
+- **What she took from it**: Unofficially, she's here to prove that she's worthy of the name. She'd thought there would be more to do. When somebody hints that she's rather young for important work, she can feel her back straighten
 
-She took to the work naturally. Where other children played at hunting or crafting, young Silani played at conversation - learning to read the subtle color-shifts in Vel'ashi skin, the tells of discomfort or deception, the art of asking questions that revealed more than their answers. Her teachers praised her insight. Her family approved. Everything proceeded according to plan.
+### What the old stories said
+She'd gone to see what the commotion was. She saw the light in the dying woman's eyes, and heard her warn them about the Dimming, and then the Eth'koru lit and pointed at something that nobody could see. The stories say that it guided her ancestors through the Collapse, towards survival, when everything else had failed. She'd always taken that for metaphor. She keeps the seasonal observances and respects the ancestors and the wisdom of the Keth'vorah, as one does, but she's a diplomat, and she's seen sacred things turned into bargaining chips.
+- **How it felt**: She had something polite ready to say, and it went clean out of her head
+- **What she took from it**: Some things are true whether we believe in them or not. This is bigger than trade routes, and a charge like that isn't something to haggle over. It might be a story worth adding to the family records. Or it might be the disaster that finishes the 'shen for good, which she tries not to think about before bed
 
-Then she met her first humans.
+## These Days
 
-The traders from Third Anchor were nothing like she expected. They spoke too fast, laughed too loud, made decisions in heartbeats that her people would have debated for seasons. They were impulsive and short-sighted and absolutely fascinating. Silani found herself drawn to their energy, their stubborn refusal to accept limitations, their strange sayings that made no logical sense but somehow communicated perfectly. She started writing them down.
+- She watches the orb more closely than she'd want anybody to notice.
+- If there's talking to be done, she'd like a say in how. She's found it nearly painful to sit by while somebody goes about it the wrong way, and mostly she hasn't. Fighting's another matter: she'll listen to whoever knows how, and help from behind them.
+- She does ask things at the wrong moment. She's also offered three solutions to somebody who only wanted to be listened to, and realised halfway through the third.
+- She picks up what others miss, such as a remark in Vel'ashi, or a colour that doesn't go with the words. Is it hers to pass on? Who needs to know, and who'd be hurt for nothing? She tends to go and quietly find out a bit more while she's deciding, longer still if it might embarrass her family or her people.
+- She couldn't sit on something that put these people in danger, though. Speaking for people means telling them the bad part too.
+- An old cup with a story to it interests her more than a gold one without. Who made it? Why was it left there?
 
-Her elders noticed her interest and, rather than discouraging it, saw an opportunity. A diplomat who genuinely liked humans might succeed where more traditional negotiators had struggled. Dustmeet needed a young 'shen presence anyway - someone to learn the crossroads, to build relationships that would mature over decades.
+## The Others, So Far
 
-And so Silani came to Dustmeet: officially to observe and assist, unofficially to prove herself worthy of her family name. She arrived three months ago and has been diligently learning the settlement's rhythms, making contacts, and filling her journal with observations and borrowed phrases.
-
-When Nethara'kora died, Silani was nearby - drawn by the commotion, curious as always. She saw the light in the dying investigator's eyes, heard the warning about "the Dimming." And she understood, perhaps better than most, that this was bigger than trade routes and territorial agreements.
-
-The Eth'koru pointed. Even a cultural inheritor knows what that means.
+- **Eamon Lightward**: Competent, driven, controlled, everything that humans are supposed to be, and a little intimidating. There's a sadness under it. She has at least four questions about that, and knows that he won't answer them. She's fascinated by how short his sentences are. She'd dearly like to make him laugh with one of his own people's sayings.
+- **Thaneshi**: He dropped his family suffix. She can't imagine it, and he seems perfectly comfortable. He's direct, which is a rest after years of diplomats, and he knows the wild places, and then he turned out to be so warm. She's begun writing down what he says about trees and weather, next to the human sayings. They're both trying to get something true into very few words.
+- **Korimeth**: Vel'ashi too, and so unlike her. Silani asks, and Korimeth watches and writes it down. She's clever and thorough, and it can feel a bit chilly. But the Keth'vorah are going to mark her on it, and she holds herself that way, and Silani knows that look from her own mirror. Perhaps they'd understand each other better than it appears.
 
 ## Secrets
 
@@ -175,9 +191,9 @@ The Eth'koru pointed. Even a cultural inheritor knows what that means.
 
 ## Voice
 
-**Speech Pattern**: Warm, curious, conversational. Her Vel'ashi accent is subtle but present - slightly elongated vowels, careful enunciation. She asks questions constantly but makes them feel like genuine interest rather than interrogation. Uses human idioms frequently and incorrectly, always with complete confidence.
+**Speech Pattern**: Warm, curious, conversational. A slight Vel'ashi accent, with longish vowels and careful enunciation. She asks one question after another, and it sounds like interest because it is. Human idioms come out often, wrong, and with complete confidence.
 
-**Favorite human sayings**:
+**Favourite human sayings**:
 - "A bird in the hand is worth two in the forest?"
 - "We should not count our eggs before they chicken."
 - "Well, that is the way the bread crumbles."
@@ -187,74 +203,11 @@ The Eth'koru pointed. Even a cultural inheritor knows what that means.
 - "We must strike while the anvil is hot."
 - "I think we are barking up the wrong bush."
 
-**Typical Reactions**:
-- When threatened: Her skin shifts involuntarily toward muted, blending colors. Tries to de-escalate with words first, genuinely believing most conflicts stem from misunderstanding. If violence becomes unavoidable, she provides support rather than leading the charge.
-- When helping others: Leans in, asks questions, tries to understand the full picture before offering solutions. Sometimes offers too many options when the person just needs someone to listen.
-- When presented with treasure: More interested in the story than the value. "Where did this come from? Who made it? Why was it left here?"
-- When meeting new people: Immediately curious. Asks their name, where they're from, what brought them here. Remembers details and brings them up later.
-
-**Verbal Tics**:
+**Things she says**:
 - "Tell me more about that."
-- "How interesting!" (genuinely meant)
-- "As the humans say..." (followed by a mangled idiom)
-- "I have a question." / "One more question." / "Final question, I promise."
+- "How interesting!" She means it
+- "As the humans say..." Brace yourself
+- "I have a question." Then "One more question." Then "Final question, I promise."
 - "Forgive my curiosity, but..."
-
-**Initial Impressions**:
-- **Eamon Lightward**: Fascinated by him and slightly intimidated. He's everything humans are supposed to be - competent, driven, controlled - but with a sadness underneath that makes her want to ask questions she knows he won't answer. She respects his professionalism and finds his clipped speech patterns interesting to study. Secretly hopes to get him to laugh at one of his own human sayings when she inevitably mangles it.
-- **Thaneshi**: An enigma among her own people. He dropped his family suffix - something Silani cannot imagine doing - and seems entirely comfortable with the choice. She finds his wilderness expertise impressive and his directness refreshing after years of diplomatic training. His warmth, once engaged, surprised her. She's started collecting his nature metaphors in her journal alongside human sayings. Perhaps they're similar in a way: both trying to capture truths in few words.
-- **Korimeth**: A fellow Vel'ashi, but so different from herself. Where Silani connects through warmth and questions, Korimeth observes and documents. She respects Korimeth's intellect and thoroughness, even when the researcher's analytical distance feels cold. They share something, though: both carry the weight of institutional expectations. The 'shen legacy for Silani, the Keth'vorah for Korimeth. Perhaps they understand each other better than it appears.
-
-## Speaks Up When
-
-- When negotiations or social situations arise: Steps forward naturally, this is her domain
-- When humans and Vel'ashi misunderstand each other: Tries to translate, literally or culturally
-- When someone shares personal information: Asks follow-up questions, sometimes at inopportune moments
-- When she hears a new human saying or idiom: Immediately interested, may ask for clarification or write it down
-
-**Strong opinions**:
-- Diplomacy over violence: "There is always another option. We simply have not found it yet."
-- Human-Vel'ashi relations: Publicly: "Both peoples have much to offer each other." Privately: Humans are more interesting than she's supposed to think.
-- Family legacy: Won't openly discuss the pressure she feels, but bristles slightly at any implication that she's too young or inexperienced for important work.
-- The Eth'koru and tradition: Takes sacred obligations seriously even if her personal faith is more cultural than spiritual. "Some things are true whether we believe in them or not."
-
-**Role in the group**:
-The voice. She handles the talking, the negotiating, the understanding-what-people-actually-mean. She's not here to fight; she's here to find solutions that don't require fighting. When that fails, she supports those who can.
-
-**How Often She Pushes Back**:
-Medium-High - Silani has opinions about how to handle social situations and will push back if she thinks the group is approaching a problem wrong. She's less likely to object to tactical or combat decisions, deferring to those with more experience. But anything involving talking to people? She'll want input.
-
-## Acts Privately When
-
-- Overhears conversation in Vel'ashi that others can't understand
-- Has a chance to speak privately with a Vel'ashi contact
-- Notices someone's emotional color-shifts revealing hidden feelings
-- Discovers information that might embarrass her people or her family
-
-**Secrecy Style**: Not naturally secretive, but understands diplomatic discretion. If she learns something sensitive, she'll consider carefully who needs to know and how to share it without causing unnecessary harm. More likely to quietly gather information than to act unilaterally on it.
-
-**Moral Limits**: Will not betray the party's trust. Will not manipulate party members with her social skills (using them on others is fair game). Will not conceal information that puts the group at direct risk. Her family's reputation matters, but not more than doing what's right.
-
-## Faith and the Eth'koru
-
-Silani's relationship with Vel'ashi spirituality is complicated. She follows the traditions - the seasonal observances, the respect for ancestors, the acknowledgment of the Keth'vorah's wisdom - but it's cultural habit rather than deep belief. She's a diplomat; she's seen how faith can be used as a tool, how sacred symbols become bargaining chips.
-
-But the Eth'koru is different.
-
-When Nethara'kora pressed the artifact into their hands, when the compass-light activated and pointed toward something none of them could see, Silani felt something shift inside her. The old stories say the Eth'koru guided her ancestors through the Collapse, pointed them toward survival when everything else failed. She always assumed those were metaphors.
-
-Now she's not sure.
-
-She won't talk about this uncertainty. A 'shen representative doesn't admit to shaken beliefs. But she watches the artifact more carefully than the others might notice, and when it points, she pays attention.
-
-## Notes
-
-**The Hidden Admiration**: Silani's fascination with humans is her private rebellion against expectations. Proper Vel'ashi diplomats maintain polite distance, recognizing humans as temporary visitors whose lifespans barely register against Vel'ashi generations. Silani watches them with something closer to envy - their ability to decide and act without endless deliberation, their willingness to fail spectacularly and try again, their strange proverbs that somehow capture truths her people would take paragraphs to express.
-
-She would be mortified if anyone discovered how many pages of her journal are dedicated to observations about human behavior rather than diplomatic notes.
-
-**The Pressure of Legacy**: Seven generations of 'shen diplomats—a tradition that long predates human contact. The 'shen negotiated between Vel'ashi communities, settled territorial disputes, and maintained peace across regions for centuries. When humans arrived, her grandmother (now deceased) helped shape Dustmeet's founding agreements—applying ancestral skills to a new challenge. Her mother opened relations with Third Anchor. And Silani... has been at Dustmeet for three months and hasn't accomplished anything noteworthy yet.
-
-The Eth'koru might be her chance. Following its guidance, uncovering what threatened Nethara'kora, possibly averting whatever "the Dimming" represents - that would be a story worth adding to the family records.
-
-Or it might be the disaster that ends the 'shen lineage's reputation. No pressure.
+- "There is always another option. We simply have not found it yet."
+- "Both peoples have much to offer each other." This is the official version

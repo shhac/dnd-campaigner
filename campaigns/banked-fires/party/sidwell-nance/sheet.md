@@ -118,36 +118,42 @@ Heat into a wound, to close it. Heat into the rod, till it glows. A stillness th
 ### Currency
 9 crowns
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- She does what she says, on the day she said
-- She gives people time to put on their coats
-- She's addicted to penny sea-romances. She's never seen the sea. She'd sooner be found with stolen goods
+She's a sergeant of the Proving Office. She says little, and does what she says, on the day she said. She'd sooner be inside a boiler.
 
-**Ideal**: The Rule. If it's true it applies to everyone, and that includes her
+## What She's Been Through
 
-**Bond**: The eleven women on the back page. She knows their names and the dates, and what each of them said on the way up
+### Lag Alley
+She was a stair-sweeper's daughter who wanted to be useful. When she was twenty-two an untested boiler in Lag Alley killed forty people, and she joined the Office. For nine years she was happy, climbing inside boilers and finding cracks.
+- **How it felt**: Nobody stares at you inside a boiler. You tap it and it tells you
+- **What she took from it**: Most boilers don't burst because somebody checked. A law ought to stand being looked at too. If the Rule's true it applies to everyone, and that includes her
 
-**Flaw**: She believes she deserves whatever happens to her, and it makes her careless of herself and hard on anyone who asks for mercy
-
-## Backstory
-
-Sidwell Nance was a stair-sweeper's daughter who wanted to be useful. She joined the Office at twenty-two, after a boiler in Lag Alley killed forty people because nobody had tested it, and for nine years she was happy. She climbed inside boilers. She found cracks. She brought in frightened women, gently, because someone had to, and it ought to be somebody gentle.
-
+### The flue
 In her first winter she got stuck in a flue, head down in the soot, with the boiler still ticking. Prover Vosper crawled in from the other end in his good coat and lay there for two hours, talking through the iron about his sister's three boys, while they cut her out. Afterwards he gave her half a tin of pears and lent her his teaspoon. He's never mentioned it since.
+- **How it felt**: She still knows a great deal about those boys
+- **What she took from it**: People talk about the Office as though there were nobody in it. Somebody got her out. She wouldn't kill anyone in a grey coat unless there was no other way
 
-Three years ago a boiler gave way in front of her. She put up her hands, and the steam stopped. It hung there, and then it was frost, and it fell on her coat like sugar. She was thirty-one. Nobody else was in the room.
+### The way up
+She brought in frightened women, gently, because someone had to, and it ought to be somebody gentle. The sergeants take turns to escort them up to the Rim, seldom more than one at a time until this autumn. She's taken eleven in twelve years, as far as the gate, where a porter signs the book. She's never been inside. *Honor Jago*, 44, a baker's wife, was the first. She said, "Who's going to do the bread?" *Nessa Carthew*, 32, was the seventh. The wind kept catching her hair ribbon, so she took it off and said, "Hold that for me. I'll want it back." *Lowena Pask*, 27, was the eleventh, last spring. She said nothing until the gate. Then she took hold of Sidwell's hand and said, "Oh, you poor thing. You too?"
+- **How it felt**: The hand was perfectly steady
+- **What she took from it**: She knows all the names and dates, and what each of them said. She gives people time to put on their coats. She couldn't raise a hand to a prisoner, or see one ill-treated, whoever's it was
 
-She ought to have reported it. The Rule's plain. She's tried to, four times. Each time she's got as far as Prover Vosper's door. What she's done instead is keep to her work and put her hand in the basin every spring with the rest, having stood an hour with her arms in the cistern first. The sergeants take turns to escort prisoners up to the Rim, and four times since then it's been hers. Until this autumn there was seldom more than one aboard. That makes eleven in twelve years, and her turn's coming round again. She thinks that God is waiting to see how long she'll go on.
+### The steam stopped
+Three years ago, when she was thirty-one, a boiler gave way in front of her. She put up her hands, and the steam stopped. It hung there, and then it was frost, and it fell on her coat like sugar. Nobody else was in the room. She ought to have reported it. The Rule's plain. She's kept to her work, and put her hand in the basin every spring with the rest, having stood an hour with her arms in the cistern first. Four of the eleven have been since then, and her turn's coming round again.
+- **How it felt**: It was pretty. She brushed it off
+- **What she took from it**: She's tried to report it four times, and got as far as Prover Vosper's door. She thinks that God is waiting to see how long she'll go on, and that she deserves whatever happens. It's made her careless of herself, and hard on anyone who asks for mercy
 
-She takes them as far as the gate. A porter signs the book. Sidwell's never been inside.
+## These Days
 
-Some of the eleven, and what they said on the way up:
+- She doesn't expect to be forgiven, and dislikes being asked to help people with it, or lied to for comfort.
+- She'd keep it to herself if she saw a chance to pay for one of the eleven, or thought she was a danger to anyone.
+- She's slow to say so when the Rule wants one thing and the people round her another. They take it for calm. Asked straight out, she'd answer.
+- She's addicted to penny sea-romances. She's never seen the sea. She'd sooner be found with stolen goods.
 
-- *Honor Jago*, 44, a baker's wife. She was the first. She said, "Who's going to do the bread?"
-- *Nessa Carthew*, 32, the seventh. The wind kept catching her hair ribbon, so she took it off and said, "Hold that for me. I'll want it back."
-- *Lowena Pask*, 27, the eleventh, last spring. She said nothing until the gate. Then she took hold of Sidwell's hand and said, "Oh, you poor thing. You too?"
+## The Others, So Far
+
+- **Angove, of the fire-watch**: Went into a burning stairwell twice in one night. Sidwell's thought about it since. The rest are names in a district.
 
 ## Knowledge & Secrets
 
@@ -194,29 +200,6 @@ Some of the eleven, and what they said on the way up:
 **Speech Pattern**: Few words, no ornament. She calls people by rank or surname until she's asked not to. Long pauses, which she doesn't find awkward.
 
 > "You'll want your coat, miss. It's cold on the way up."
-
-**When threatened**: She says what she's going to do, and then does it
-**When moved**: She stands closer to the door, with her back to you
-
-**The others, so far**: She's seen the fire-watch woman, Angove, go into a burning stairwell twice in one night, and has thought about it since. The rest are names in a district.
-
-## Speaks Up When
-
-- Somebody lies to make her feel better
-- A prisoner's being ill-treated, whoever's prisoner it is
-- People talk about the Office as though there were nobody in it
-
-**Strong opinions**: Most boilers don't burst because somebody checked. A law ought to be able to stand being looked at. She doesn't expect to be forgiven, and dislikes being asked to help people with it
-**Role in the group**: The wall
-
-## Acts Privately When
-
-- She sees a chance to pay for one of the eleven
-- She thinks she's a danger to the people she's with
-- The Rule and the party want different things, and she hasn't told them so
-
-**Secrecy style**: She's silent, which people take for calm. If you ask her straight out, she'll answer
-**Lines they won't cross**: She won't raise a hand to a prisoner. She won't kill anyone in a grey coat unless there's no other way
 
 ## Inner Conflict
 

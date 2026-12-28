@@ -124,33 +124,49 @@ He doesn't call them spells. They're things that happen when he pushes at the wa
 ### Currency
 2 crowns, 7 bits, 12 pennies
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- He can't leave a thing alone if it's running badly. He'll take the back off a clock in someone else's parlour.
-- He jokes when he's frightened, and apologises when he's angry.
+He mends engines at Nancarrow's Yard, and he can't leave a thing alone if it's running badly. Two weeks ago something got into his hand, and he's told nobody. He'd like to be ordinary again.
 
-**Ideal**: Good work. A thing properly made is a kind of prayer.
+## What He's Been Through
 
-**Bond**: His mother, Morwen, who takes in washing at the bottom of the Sump and has a chest like a cracked bellows. She lives because the pumps run and the Infirmary's steam-tent is free on Thursdays.
+### The tea-tray
+The winter before the flood, his brother Davy bet the whole of Eel Court that he could cross the frozen canal on a tea-tray, pulled by a dog. Davy was six years older, and could make anybody laugh. Two-thirds of the way over he went in, and came up with the tray held over his head like a waiter, asking if anyone had ordered soup. Loveday hauled him out with a boathook.
+- **How it felt**: Jory laughed until he was sick. The three of them ate pipers round a brazier, with Davy in somebody's grandmother's shawl. It's the memory he takes out most
+- **What he took from it**: You can get through a fright if somebody's funny quickly enough. He hasn't Davy's timing
 
-**Flaw**: He hides trouble until it's too big to hide, and tells himself that he's sparing people.
+### The roof
+He was seventeen, in the two rooms in the Sump where he and Davy grew up, when Wheal Constance stopped in the night. Davy got Jory and their mother up on to the roof, went back down for the old couple on the ground floor, and wasn't seen again until Thursday. The Office held an inquiry, and said that a cleaner at the pump house was a witch, and had done it.
+- **How it felt**: He kept listening for feet on the stairs, and it kept being water
+- **What he took from it**: He's hated her for six years, in a steady, ordinary way, like a bad tooth, and never doubted that she did it. He's seen what it costs when an engine stops, and he'd stand on the valve before he let one be run past what it'll bear. And Davy went down those stairs for two neighbours. Jory couldn't sit by, after that, while somebody else was punished for what he'd done
 
-## Backstory
+### Nine bits a week
+Hepzibah Nancarrow took him on at the yard the week they buried Davy. Since last spring he's been her improver: he's served his time, he's not yet a fitter, and he's glad of the nine bits. His masterpiece is a gauge, for people like his mother. A dial inside an engine house tells the engineer that something's wrong. This one would hang in the street and tell everybody.
+- **How it felt**: Hot flux, and a din, and Hepzibah shouting the wrong names at people. He loves it
+- **What he took from it**: A thing properly made is a kind of prayer, and tools should be put back. He'll have the back off a clock in someone else's parlour. He's raked out enough clinker to mind hearing a person called it. He's seen the meters, too: the Heat Board charges the Sump more than the Rim
 
-Jory grew up in two rooms in the Sump with his mother and his brother Davy, who was six years older and could make anybody laugh. When Jory was seventeen, Wheal Constance stopped in the night. Davy got their mother and Jory up on to the roof, went back down for the old couple on the ground floor, and wasn't seen again until Thursday. The Office held an inquiry and said that a cleaner at the pump house was a witch, and had done it. Jory has never doubted it. He's hated her for six years, in a steady, ordinary way, like a bad tooth.
+### That Friday
+Two weeks ago last Friday a crate of scrap came in, rods and valve chests and clinker. Hepzibah was in bed with her back, so he signed the goods-in book for it. Sorting it that night, alone, he picked out a crystal the size of his thumb, glassy and grey-blue, and warm, though the crate had been standing in the frost. It went into his left hand. He woke on the workshop floor before dawn with all the lamps out, Little Nan, the yard's small engine, turning over by herself with no fire in her, and a mark in his palm like a frosted star.
+- **How it felt**: It didn't hurt. He's had worse from a bit of swarf
+- **What he took from it**: He knows what the Chapel calls this in a woman. Everybody knows that a witch is a woman and men don't get it, so there isn't even a word for what he is. He says his prayers twice a night now
 
-The winter before that, Davy bet the whole of Eel Court that he could cross the frozen canal on a tea-tray, pulled by a dog. He got two-thirds of the way. He came up through the ice with the tray held over his head like a waiter, and asked if anyone had ordered soup. Loveday hauled him out with a boathook. Jory laughed until he was sick, and the three of them sat round a brazier eating pipers, with Davy in somebody's grandmother's shawl. It's the memory he takes out most.
+## These Days
 
-Hepzibah Nancarrow took him on at the yard the week they buried Davy. He served his time, and since last spring he has been her improver: past his apprenticeship, not yet a fitter, on nine bits a week and glad of it. He loves the yard. He loves the noise of it, and the smell of hot flux, and Hepzibah shouting the wrong names at people.
+- The Tuesday after that Friday, he burnt his forearm to the blister in front of Kunle, and by Wednesday there was nothing there. He bandaged it for a week, over good skin, and said it was healing slowly.
+- He lies well, but he can't leave his left hand alone. He hides trouble until it's too big to hide, and tells himself that he's sparing people.
+- His old smallpox scars have faded. Half the Row has the grippe, and he hasn't sneezed. When he's upset the lamps lean.
+- The rest of the crate's still in the yard, where he left it that night. He's been through it twice, and it's only scrap. Hepzibah knows that some came in, and hasn't asked. On Saturday a notice about it went up on the gate.
+- The Guild looks at masterpieces once a year, on a Monday six weeks from today. If it passes his, he's a fitter, on a crown and a half. If he misses it, that's another year.
+- His mother, Morwen, takes in washing at the bottom of the Sump, and has a chest like a cracked bellows. She lives because the pumps run and the Infirmary's steam-tent is free on Thursdays. He's wondered what he could do for somebody ill, with nobody watching.
+- He slips off alone to find cold water. He'd do it to meet anyone who could say what he is.
+- He's lying to Hepzibah and his mother, and can't bear to hear anybody else suggest it.
+- In trouble he finds he's stood in front of whoever was nearest.
+- Davy should have a proper stone.
 
-The Guild looks at masterpieces once a year, on a Monday six weeks from today. If it passes his, he's a fitter, on a crown and a half. If he misses it, that's another year. The gauge is for people like his mother. A dial inside an engine house tells the engineer that something's wrong. This one would hang in the street and tell everybody.
+## The Others, So Far
 
-Two weeks ago last Friday a crate of scrap came in, rods and valve chests and clinker. Hepzibah was in bed with her back, so he signed the yard's goods-in book for it. Sorting it that night, alone, he picked out a crystal the size of his thumb, glassy and grey-blue. It was warm, and the crate had been standing in the frost. It went into his left hand, and it didn't hurt. He woke on the workshop floor before dawn with all the lamps out, Little Nan, the yard's small engine, turning over by herself with no fire in her, and a mark in his palm like a frosted star.
-
-The rest of the crate's still in the yard, where he left it that night. He's been through it twice and it's only scrap. Hepzibah knows that some came in and hasn't asked. On Saturday a notice went up on the gate, asking after it.
-
-Since that night his old smallpox scars have faded. On the Tuesday after, he burnt his forearm to the blister in front of Kunle, and by Wednesday there was nothing there. He bandaged it for a week, said that it was healing slowly, and has kept his sleeves down since. Half the Row has the grippe, and he hasn't so much as sneezed. When he's upset the lamps lean. He knows what the Chapel calls this in a woman. Everybody knows that men don't get it, and that a witch is a woman, so there isn't even a word for what he is. He thinks that something evil has touched him, and he says his prayers twice a night now.
+- **Loveday**: As near to a sister as he's got, and the best person he knows. Either can still set the other off by saying "tea-tray".
+- **Kunle**: Makes him laugh, and sees far too much. If a sleeve rides up, Jory looks at something else.
 
 ## Knowledge & Secrets
 
@@ -200,32 +216,9 @@ Since that night his old smallpox scars have faded. On the Tuesday after, he bur
 
 ## Voice
 
-**Speech Pattern**: Quick and low, with half-finished sentences and shop words. Precise about machines, vague about himself. He says "it's nothing" when it's something.
+**Speech Pattern**: Quick and low, with half-finished sentences and shop words. Precise about machines, vague about himself: "it's nothing" when it's something. Fright makes him faster, with jokes. Anger makes him apologise.
 
 > "Hold on. Hear that? No, under that. She's not broken, she's just asking for something."
-
-**When threatened**: He talks faster, makes a joke, and puts himself between the trouble and the nearest person
-**When moved**: He goes quiet and finds something of yours to repair
-
-**The others, so far**: Loveday is as near to a sister as he's got, and the best person he knows, and he's afraid of her finding out. The two of them can still set each other off by saying "tea-tray". Kunle makes him laugh, and sees far too much. He's started avoiding Kunle's eye when his sleeves are up.
-
-## Speaks Up When
-
-- Someone means to run a machine past what it will bear: he'll say so, and stand on the valve if he has to
-- Someone calls a person "clinker"
-- Somebody else suggests lying to Hepzibah or his mother. He's doing it himself, and can't bear to hear it said
-
-**Strong opinions**: Tools should be put back. Davy should have a proper stone. The Heat Board charges the Sump more than the Rim, and he's seen the meters
-**Role in the group**: The one who can fix it
-
-## Acts Privately When
-
-- Somebody he loves is ill and he thinks he might be able to help
-- He's running hot and has to find cold water
-- There's a chance to learn what he is, from anybody at all
-
-**Secrecy style**: Good lies and bad nerves. The words are convincing. His hands aren't: he can't leave the left one alone
-**Lines they won't cross**: He won't let someone else be punished for what he's done
 
 ## Inner Conflict
 

@@ -127,25 +127,40 @@ It all goes through her voice and her breath: a shimmer of hot air that changes 
 ### Currency
 2 crowns, 5 bits
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- She treats every silence as a stage somebody's left empty
-- She remembers exactly what you said, and will quote it back to you
+She can get anybody to listen. She's three years into a secret that she'd sooner shout. She's tired of being told to wait.
 
-**Ideal**: Print it. What everyone's afraid to say, everyone already half knows
+## What She's Been Through
 
-**Bond**: The women who wrote the thirteen letters. She's promised that their words will be read aloud one day, and she's never told them how
+### Two disgraceful trades
+She was born on a barge, and her family still works one. She sings at the Lantern three nights a week, in a tailcoat, and otherwise sets type for *The Gauge*, the Combination's halfpenny paper. Her mother thinks the paper's the more disgraceful.
+- **How it felt**: She pulled her first proof, and the whole street could read it
+- **What she took from it**: Print it. What everyone's afraid to say, everyone already half knows. She remembers what you said, exactly, and quotes it back
 
-**Flaw**: She'd sooner be right in public than safe in private, and she doesn't always check who's standing next to her
+### The night the lamps went blue
+It woke in her at twenty-six, in the middle of a song. Every lamp in the house went down to blue, and the audience stood up and cheered. She finished the verse. She went home and was sick with fright, and then, around dawn, she started to laugh.
+- **How it felt**: Like hitting the note
+- **What she took from it**: She's never been able to believe that something which felt like that was the Devil's work. Every silence looks to her like a stage somebody's left empty
 
-## Backstory
+### Gloves, lost
+Women talk to her, and she's begun to write things down. Each believes she's the only one. She's promised thirteen that their words will be read aloud one day, and never told them how.
+- **How it felt**: She read the first in the wings, and missed her cue
+- **What she took from it**: There are more than anybody thinks, she's sure. Secrets rot. Charity's a way of keeping people quiet, and the sort who save one woman and keep quiet about the rest make her want to scream. But they told her everything except their names, and she won't print a living woman's without her leave
 
-Abeni sings at the Lantern on Treacle Stair three nights a week, in a tailcoat, and the rest of the time she sets type for *The Gauge*, the Combination's halfpenny paper. She was born on a barge and her family still works one. Her mother thinks the paper is the more disgraceful of the two.
+## These Days
 
-It woke in her at twenty-six, in the middle of a song. Every lamp in the house went down to blue, and the audience stood up and cheered. She finished the verse. She went home and was sick with fright, and then, around dawn, she started to laugh. She's never been able to believe that something which felt like that was the Devil's work. It felt like hitting the note.
+- When there are Provers about she paints a few lines on for the street, as half the women in Kerrow do. They don't fool anybody much. On stage, being too good-looking is what they pay for, and a true thing hides best inside a performance of it.
+- She can't sit by while somebody decides things for a woman who's in the room.
+- She'd sooner be right in public than safe in private, and she doesn't always check who's standing next to her.
+- People say that the city isn't ready. She keeps asking when it's planning to be.
+- She'd use a well-aimed paragraph on a liar, and warn nobody. She'd keep quiet about a fourteenth letter, too.
+- She likes a plan with a crowd, a distraction or a false name in it.
 
-She's careful, for her. When there are Provers about she paints a few lines on for the street, as half the women in Kerrow do. They don't fool anybody much. On stage, being too good-looking is what they pay for. But she's begun to write things down. Women talk to her. They leave notes at the stage door. There are more of them than anybody thinks, she's sure of it, and each of them believes she's the only one.
+## The Others, So Far
+
+- **Kunle Adeyo**: From the Infirmary. She's known him all her life. Her people are kin to his cousin Bisi's, and tie up at the same wharf. She thinks he's guessed what she is. He's never let on.
+- She's sung for half the Steps, and may know a face or two from the cheap seats.
 
 ## Knowledge & Secrets
 
@@ -181,32 +196,9 @@ She's careful, for her. When there are Provers about she paints a few lines on f
 
 ## Voice
 
-**Speech Pattern**: Low, teasing and quick on the turn. She talks in headlines, then undercuts them. She'll drop into Ilu to swear, and to be kind. She gives people names: "maestro", "constable", "my conscience".
+**Speech Pattern**: Low, teasing and quick on the turn. She talks in headlines, then undercuts them, and plays to the gallery when she's in trouble. She'll drop into Ilu to swear, and to be kind. She gives people names: "maestro", "constable", "my conscience".
 
 > "I'm not reckless. I'm early."
-
-**When threatened**: She plays to the gallery
-**When moved**: She sings something, very quietly, and pretends she was only humming
-
-**The others, so far**: Kunle Adeyo, from the Infirmary, she's known all her life. Her people and his cousin Bisi's are kin, and tie up at the same wharf. He's never let on that he's guessed what she is. She's sung for half the Steps. She may know a face or two from the cheap seats.
-
-## Speaks Up When
-
-- Anyone says the city isn't ready: she'll ask when it's planning to be
-- Somebody makes a decision for a woman who's in the room
-- A plan needs a crowd, a distraction or a false name
-
-**Strong opinions**: Secrets rot. Charity's a way of keeping people quiet. The sort who save one woman and keep quiet about the rest make her want to scream
-**Role in the group**: She gets people to listen
-
-## Acts Privately When
-
-- Someone who's lying to the group might be made to tell the truth by a well-aimed paragraph
-- A fourteenth letter comes
-- She's been told to wait
-
-**Secrecy style**: She hides a true thing inside a performance of it
-**Lines they won't cross**: She won't print a living woman's name without her leave
 
 ## Inner Conflict
 

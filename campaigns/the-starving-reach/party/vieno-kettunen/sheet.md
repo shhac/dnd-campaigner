@@ -126,31 +126,53 @@
 ### Currency
 15 gp, 30 sp
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Talks to herself while thinking — quiet muttering that becomes audible when she's excited or stressed. Half of her breakthroughs begin with an overheard "No, no, that can't be right... unless..."
-- Takes meticulous notes on everything. Weather, terrain, conversations, the precise shape of frost on a tent pole. Her margins are full of tiny drawings. She doesn't trust memory — memory lies. Paper doesn't.
+The scholar. She's spent six years on a script that nobody can read, working from rubbings, and now she's going to see where it was written. She'd like everybody to come back safe, naturally. She'd also like about a month in there with a lamp.
 
-**Ideal**: Knowledge — "Understanding is never wasted. Even if we can't use what we learn today, someone will need it tomorrow."
+## What She's Been Through
 
-**Bond**: She has spent six years studying Mtskhuri inscriptions from rubbings and secondhand sources. This expedition is her first chance to see a ruin in person. She would have come even without the Crown's commission.
+### A house with labels on everything
+She was born in a gnomish enclave near Harmaakallio, all scholars and tinkerers and herbalists, who'd lived peacefully beside the humans for generations. Her mother's a botanist, cataloguing the medicinal plants of the north. Her father's a translator, and works on trade documents for the human settlements.
+- **How it felt**: Supper was late whenever something was in flower, and nobody minded
+- **What she took from it**: Their curiosity, and their patience. They did try to hand on some caution. Also that you go by what you've observed and checked, since a feeling can't be looked up afterwards, and that what you find out you share. Hoarding knowledge is how civilisations fail
 
-**Flaw**: Curiosity overrides self-preservation. She will walk toward the strange sound instead of away from it. She will read the inscription instead of watching the corridor. She knows this about herself and considers it an acceptable trade.
+### Talking her way in
+The enclave's hedge wizards taught her the basics, but she wanted more than herb-lore and minor cantrips. At fourteen she talked her way into an apprenticeship at the Collegium in Harmaakallio, the Crown's northern academy. She was the youngest student by five years, and the only gnome in her cohort.
+- **How it felt**: The benches were built for humans. She sat on two volumes of tax law, and put her hand up
+- **What she took from it**: Keep talking and they generally let you stay. And if somebody has a fact wrong, it's only polite to tell them. She's still surprised by how few people see it that way
 
-## Backstory
+### Three days in the library
+A visiting lecturer put up some rubbings of inscriptions from a frontier site: Mtskhuri, angular and dense, and nobody could read a line. The other students moved on. She looked at them for an hour, went to the library, and didn't come out for three days.
+- **How it felt**: Like the best secret in the world, left lying about where anyone could see it. She found out that she'd forgotten to eat when she tried to go down the stairs
+- **What she took from it**: The good part starts just after sensible people have gone to lunch. It's held true so often since that she hardly checks, even when it's a strange noise in the dark
 
-Vieno Kettunen was born in a gnomish enclave near Harmaakallio — a small community of scholars, tinkerers, and herbalists who had lived peacefully alongside the human settlement for generations. Her parents were both academics: her mother a botanist cataloguing the north's medicinal plants, her father a translator who worked on trade documents between human settlements. Vieno inherited their curiosity and their patience but not their caution.
+### Forty glyphs
+It's been six years, all of it from rubbings and second-hand sources. She can pick out the symbols that recur and tell a formal text from an informal one, and she knows about forty glyphs. It isn't translation. She can't read it, and nor can anybody, but she's closer than anyone alive, and she knows that as well.
+- **How it felt**: When the first one came clear she ran down a corridor to tell somebody. It was four in the morning. A caretaker was very nice about it
+- **What she took from it**: Understanding's never wasted, because somebody will need it tomorrow. And every gap she's had to work round is a thing that somebody once let go. She couldn't be the next one. She's tried to think of a reason that would be good enough, and hasn't found it. The ruins are what's left of a people. They aren't a quarry for the Crown
 
-She showed magical aptitude early. The gnomish enclave's hedge wizards taught her the basics, but Vieno wanted more than herb-lore and minor cantrips. At fourteen, she talked her way into an apprenticeship at Harmaakallio's Collegium, the Crown's northern academy of learning. She was the youngest student by five years and the only gnome in her cohort.
+### Pikku's eyes
+Divination suited her: seeing what's hidden, and the shape of what's coming. She gets flashes of it, when she can see the path that a stone's going to take before it's thrown. Two years ago she called up a familiar, a snowy owl.
+- **How it felt**: She looked through Pikku and saw a wool cap, a long way down, with somebody very small worrying underneath it. It did her a great deal of good
+- **What she took from it**: Magic's a tool, neither sacred nor wicked, and it does what you use it for. So where she points it is her own doing. She's thought about what it'd be like to be looked at by somebody like her, and not know. She couldn't do it to people she was travelling with
 
-The Collegium is where she found the Mtskhuri. A visiting lecturer displayed rubbings of inscriptions from a frontier site — angular, dense script that no one could read. The other students moved on. Vieno stared at the rubbings for an hour, then went to the library and didn't come out for three days.
+## These Days
 
-Six years of work produced a partial framework for the script — not translation, exactly, but pattern recognition. Vieno can identify recurring symbols, distinguish formal from informal registers, and recognize approximately forty individual glyphs. She cannot read Mtskhuruli fluently. No one can. But she's closer than anyone alive, and she knows it.
+- She's wanted to stand inside a Mtskhuri ruin since she was fourteen, and hasn't yet seen one at all. She'd like to document it all carefully, and to touch everything and see what happens. She's promised herself to do them in that order.
+- She writes everything down: the weather, what people said, the exact shape of the frost on a tent pole, with tiny drawings up the margins. Memory lies and paper doesn't.
+- She forgets to tell people things. She'll have known something since breakfast, and it comes out at bedtime because somebody asked. She'd only been finishing her notes. If it's something that could hurt them, that's different. Nobody can step round a hole that they haven't been told about.
+- She might be slow to mention a find if she thought that somebody would smash it, or carry it off. And she wouldn't say no to a few minutes alone with something dangerous.
+- On cold, camps and what might eat them, she's glad to be told. On ruins and magic she's done the reading, and doesn't take kindly to being hurried. She's had to be steered out of the way before now, still drawing.
+- She does her fighting from behind the largest friend available.
+- Treasure gets a Detect Magic before it gets touched, then a page of notes. She tends to forget her share.
+- When things get too much she sends Pikku up to circle, and looks down for a while. It's good for finding landmarks, too, and trouble.
 
-The School of Divination was a natural fit. Her magic is about perception — seeing what's hidden, knowing what's coming, understanding the shape of what-is and what-will-be. Her Portent ability manifests as sudden flashes of clarity, moments where the probability of an outcome becomes briefly visible to her, like seeing the path a stone will take before it's thrown.
+## The Others, So Far
 
-When the Crown commissioned a follow-up expedition to the Nalkamaa, the Collegium recommended Vieno. She packed before they finished the sentence.
+- **Toivo Rautavaara**: Reassuring. He looks ready to see to the parts that she's bad at, such as supplies and nobody dying. She'll take his word on those, and hopes he'll take hers on the arcane.
+- **Tamar Dzvelishvili**: Much the most intriguing of them. She has the accent of the deep interior, and knows things about the Nalkamaa that aren't in any book. Vieno has a list of questions. It's on its second page.
+- **Ruska Pellervo**: Splendidly strong. She's been here before and lost people, and Vieno knew the look: she's seen it on scholars going back to a theory that failed them. Different stakes, same expression. It worried her.
 
 ## Secrets
 
@@ -168,56 +190,16 @@ When the Crown commissioned a follow-up expedition to the Nalkamaa, the Collegiu
 
 ## Voice
 
-**Speech Pattern**: Quick, precise, occasionally breathless when excited. Uses academic vocabulary naturally but not pretentiously — these are just the words she thinks in. Tendency to explain things at length unless interrupted. Her voice is high and clear, with the slightly musical cadence common to gnomish speakers of Common.
+**Speech Pattern**: Quick and precise, and breathless when she's excited. She uses scholars' words because those are the ones that she thinks in. She explains at length unless somebody interrupts. High and clear, with the slight music that gnomes give to Common. She mutters while she's thinking, louder when it's going well or badly, and hums without a tune when she's concentrating. People who are hurt tend to get information from her, and it's kindly meant.
 
-**Typical Reactions**:
-- When threatened: Retreats behind the nearest large party member while casting. Not cowardly — tactically aware of her 18 HP and 6 STR.
-- When helping others: Offers information rather than comfort. "Your wound pattern suggests the blade was serrated. Apply pressure here."
-- When presented with treasure: Examines it before touching. Casts Detect Magic. Takes notes. Asks questions. Might forget to claim her share.
-- When discovering something new: Stops everything. Mutters. Takes notes. Draws diagrams. Must be physically moved if the situation is urgent.
-
-**Verbal Tics**:
+**Things she says**:
 - "Interesting. Very interesting."
 - "Wait — hold on — let me think."
+- "No, no, that can't be right... unless..." About half her breakthroughs start here
+- "That's not right. That's not how it should..." She's gone
 - "According to my notes..."
-- "Pikku, go look." (to her owl familiar)
-- "That's not right. That's not how it should..." (trailing off into thought)
-- Hums tunelessly when concentrating
-
-**Initial Impressions**:
-*First impressions only. They have barely met.*
-- **Toivo Rautavaara**: Competent and reassuring in a way she appreciates. He looks set to handle the parts of the expedition she's bad at — logistics, threat assessment, keeping people alive. She trusts his judgment on physical dangers and hopes he'll trust hers on the arcane.
-- **Tamar Dzvelishvili**: The most intriguing member of the party. She speaks with the accent of the deep interior and knows things about the Nalkamaa that aren't in any book. Vieno wants to ask her about everything up there.
-- **Ruska Pellervo**: Admires her physical capability and worries about her emotional state. Ruska has been here before and lost people. Vieno recognizes the look of someone returning to a place that hurt them — she's seen it in scholars revisiting failed theories. Different stakes, same expression.
-
-## Speaks Up When
-
-- When Mtskhuri ruins, inscriptions, or artifacts are encountered: Cannot stay quiet. Will examine, document, and explain at length.
-- When magical phenomena occur: Immediate interest. Casts Detect Magic reflexively.
-- When someone makes an incorrect assumption about history or lore: Corrects them, politely but firmly.
-- When planning requires knowledge she has: Offers relevant information, sometimes more than was asked for.
-
-**Strong opinions**:
-- The Mtskhuri deserve understanding, not exploitation: Their ruins are a legacy, not a resource to be strip-mined by the Crown.
-- Knowledge should be shared: Hoarding information is how civilizations fail.
-- Evidence over instinct: "What we feel is less reliable than what we can observe and verify."
-- Magic is a tool: Neither sacred nor profane. It does what you use it for.
-
-**Role in the group**:
-The brain. She provides knowledge, magical support, and the analytical framework the team needs to make sense of what they find. She's not here to fight — she's here to understand.
-
-**How readily they push back**:
-Medium-High - On matters involving the ruins, magic, or the expedition's scholarly goals, she'll push back hard against hasty decisions. On survival and tactical matters, she defers to Toivo and Tamar.
-
-## Acts Privately When
-
-- Comes across Mtskhuri text or artifacts that others might destroy or confiscate
-- Has a chance to study something dangerous up close while others are distracted
-- Pikku (her familiar) spots something the party hasn't noticed
-
-**Secrecy Style**: Not scheming — forgetful. She gets absorbed in research and doesn't think to share findings until someone asks. Her secrets are usually sins of omission rather than commission.
-
-**Moral Limits**: Will not withhold information that puts the party at direct risk. Will not destroy knowledge, ever. Will not use her divination magic to spy on party members. Will share everything eventually — she just needs to finish her notes first.
+- "Pikku, go look."
+- "Your wound pattern suggests the blade was serrated. Apply pressure here."
 
 ## Inner Conflict
 
@@ -230,9 +212,3 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 | Flaw in play | 1-10: walks toward the strange sound | | 11-20: holds it back | Curiosity overrides safety |
 | Committing to going deeper | 1-6: serious reservations | 7-10: names a price | 11-20: commits | Will push into danger for understanding |
 | Committing to a retreat | 1-14: won't leave it unstudied | 15-17: names a price | 18-20: commits | Very reluctant to leave something unstudied |
-
-## Notes
-
-**Pikku the Owl**: Vieno's familiar is a snowy owl she's maintained through Find Familiar for two years. Pikku is her scout, her companion, and her emotional barometer — when Vieno is stressed, she sends Pikku to circle above, seeing through the owl's eyes to gain perspective (literally and figuratively). In the Nalkamaa, Pikku is invaluable for scouting terrain, spotting threats, and finding landmarks.
-
-**The Mtskhuri Obsession**: This is Vieno's life's work arriving at her doorstep. She has dreamed of standing inside a Mtskhuri ruin since she was fourteen. The academic in her wants to document everything carefully. The human in her wants to touch everything and see what happens.

@@ -90,100 +90,48 @@
 ### Currency
 28 silver marks. They are in a hidden pouch that she tells no one about. This is not wealth. This is the difference between negotiating from something and negotiating from nothing, and she will not spend it unless survival demands it.
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Assigns value to everything instinctively — people, objects, alliances. Not crass, just trained. She looks at a ruined building and sees salvageable timber. She looks at a stranger and estimates what they need and what they can offer. This is how she understands the world.
-- Uses humor as a weapon and a shield. If she's making you laugh, she's controlling the conversation. The jokes come fast, land hard, and keep everyone at exactly the distance she wants.
+Davenne's daughter, from the textile shop, in the last good dress she owns and a coat that she hates. She prices everything, people included, and she makes jokes so that nobody gets close enough to price her. The Communion burned what she was going to inherit. She means to build something that outlasts them, and this time her name will be on the deed.
 
-**Ideal**: Nothing is free. Every kindness has a cost, every favor has terms. Knowing the price doesn't make you cynical — it makes you honest.
+## What She's Been Through
 
-**Bond**: I built something once. It burned. I won't let that stop me from building again — but this time I'll own the deed, not just work the counter.
+### The eye
+She was an only child. Her father dealt in imported textiles in Kethenvari: silks off the southern coast, linens from the river provinces, dyed wool for people with a bit of money. They didn't sit with the guild masters, but they were comfortable, and respected. He brought her up as he'd been brought up. Read the contract before you read the person, and read the person before you trust the handshake. She could walk into a room and know in minutes who was desperate, who was lying, and who'd be worth twenty years of business. He called that the eye.
+- **How it felt**: She called it paying attention, and rolled hers. She'd have crossed the city barefoot to hear him say it to a customer
+- **What she took from it**: Nothing's free. Every kindness has terms, and it's more honest to ask what they are than to smile and find out later. You can lie to the other side of the counter. You don't steal from your own side of it. And don't promise what you can't deliver, which is a thing that charming people do all day long
 
-**Flaw**: She defines herself through what she possesses and controls. Without wealth and status, her identity is in freefall. She fills the void with bravado, but underneath she's terrified she's no one without her ledgers.
+### Running the books
+By twenty she had the shop's accounts and did the haggling with suppliers. She was going to take it over, and she wanted to. She didn't care all that much about silk, or even about the money. It was the structure of it.
+- **How it felt**: Ink on the side of her hand, a column that came out right, and the street going quiet outside. It was all written down, so she must have been there
+- **What she took from it**: She is what she runs. She has never had to find out what else she might be. Things get wasted when people are sentimental about them, and food gets wasted worst. It's arithmetic, and somebody has to be the one who does it in front of everybody
 
-## Backstory
+### One night
+The Communion took the city. There were fires and screaming, and the soldiers didn't distinguish between merchants and militia. She doesn't talk about it. She doesn't talk about her father.
+- **How it felt**: She remembers thinking, quite clearly, that somebody ought to be told that there'd been a mistake
+- **What she took from it**: There are people that you can't do business with. She'd sell a great many things, and she wouldn't sell anybody here, to the Communion or to anyone else, because she's seen what they do with a city that has nothing left to offer them. As for a fight, if there's no deal to be had then she'll run. She'd tell you so beforehand
 
-Ossara was the only child of Davenne, a moderately successful Kethenvari merchant who dealt in imported textiles — silks from the southern coast, woven linens from the river provinces, dyed woolens for the capital's middle class. Not wealthy enough to sit with the guild masters, but comfortable. Respected. Davenne raised his daughter the way he'd been raised: sharp with numbers, sharper with people. Read the contract before you read the person. Read the person before you trust the handshake.
+### Silk in a ditch
+In three weeks she went from silk dresses to sleeping in ditches. She got to Gorundtzal with the clothes on her back, and a knife that she'd taken off a dead man.
+- **How it felt**: Her fury was so cold that it frightened her. She'd wake with her hand moving across the grass, turning pages
+- **What she took from it**: She isn't mourning. She's furious. And this isn't a fresh start, it's a catastrophe, and whoever can smile through one didn't have much to lose. Nobody here has a contract for her to read, or a supplier, or anything worth an inventory, so what's she for? She covers that question up with noise. If she let go of the counting it might turn out that there's nobody there
 
-By twenty, Ossara was running the shop's accounts and handling supplier negotiations. She had a gift for it — the ability to walk into a room and know, within minutes, who was desperate, who was lying, and who could be turned into a long-term partner. Her father called it "the eye." She called it paying attention. She was being groomed to take over the business, and she wanted it. Not the silk, not the money — the *structure*. The ledgers that proved she existed in the world, that she'd built something real.
+## These Days
 
-The Ash Veil Communion took Kethenvari in a single night. Ossara went from silk dresses to sleeping in ditches in three weeks. She doesn't talk about what happened during the fall — the fires, the screaming, the soldiers who didn't distinguish between merchants and militia. She doesn't talk about her father. She arrived at Gorundtzal with the clothes on her back, a knife she'd taken off a dead man, and a fury so cold it frightened her.
+- She keeps reaching for ledgers that aren't there. Her hands don't know what to do without them.
+- When everybody's nodding she gets an itch. Somebody hasn't thought hard enough, so she goes looking for the hole, and for what the thing will really cost. It isn't to be difficult. She's being careful, and she knows that most of them resent her for it.
+- She trusts what people do over and over. She doesn't think much of speeches.
+- She counts the food, and if nobody stops her she'll be running the stores. People who give rations away so as to feel good make her want to shout.
+- If she came across goods or coin, she can see herself putting a share somewhere safe before she said how much there was. If there's a trader to be dealt with, she'd sooner do it alone. She gets better terms without a committee. She doesn't think of any of that as cheating. You don't have to announce what you know, and it's worth less once you have.
+- She'd be interested in anything about how the Communion pays for things and moves them. That's her trade, and nobody else here understands it.
+- She keeps doing things for people and not charging. It bothers her. She's said "you owe me" to cover it, and hasn't collected. She worked out the other day what she'd do if it came to somebody's life or what she's got put by, and it took no time at all, and that bothered her as well.
+- She wants to build something here. She'd call it spite.
 
-She is not mourning. She is furious. Everything she was built for — the eye, the numbers, the careful architecture of commercial relationships — is useless in a world of ash and rubble. She refuses to pretend that starting over in a ruin is a "fresh start." It is a catastrophe, and the people who smile through catastrophes are the ones who had nothing to lose.
+## The Others, So Far
 
-Then there's Verdakho. She has warmed to him faster than she warms to anyone, and she can't say why. She was raised to read the fine print, and she distrusts any deal where the other party won't show their hand.
-
-## Voice
-
-**Speech Pattern**: Quick, cutting, precise. She speaks like she's writing a contract — every word chosen for maximum effect with minimum expenditure. Uses commercial metaphors and appraisals instinctively. Sarcasm is her default mode; sincerity frightens her and comes out clipped and awkward, like she's speaking a language she learned late. When genuinely moved, she goes silent — then deflects immediately, often with a joke that lands slightly wrong because her timing breaks when she means it.
-
-**Sample Dialogue**:
-- "Oh good, another inspiring speech. Can we eat inspiration? No? Then let's talk about the actual food situation."
-- "You want me to trust you. Fine. Show me the terms. What do I get, what does it cost, and what happens when it goes wrong?"
-- "I wouldn't buy that excuse at half price."
-- "Everyone here acts like hope is a strategy. Hope is what you have when you've run out of strategy."
-- [quietly, late at night, when she thinks no one is listening] "I keep reaching for ledgers that aren't there. My hands don't know what to do without them."
-- [when caught being kind] "Don't read into it. I'm protecting an investment."
-
-**Verbal Tics**:
-- "What's the cost?" / "And the terms?"
-- "I wouldn't buy that at—"
-- "Let me be clear."
-- Catching herself mid-sincerity and pivoting to a joke
-- Quoting prices and values for things that have no market value, as nervous habit
-
-**Typical Reactions**:
-- When threatened: Goes still and cold. Assesses. She doesn't panic — she calculates exits, leverage, and what she can trade for survival. If there's no deal to be made, she'll run before she'll fight. She's honest about this.
-- When helping others: Frames it as transactional even when it isn't. "You owe me." She's more generous than she admits and is disturbed by her own generosity because she can't account for it in her ledger.
-- When presented with resources: Immediately inventories, assesses, and begins mentally distributing. Gets irritated when others are sentimental about objects. "It's a chair, not a memory. Sit in it or burn it for warmth."
-- When meeting new people: Reads them. Estimates what they need, what they have, what they're hiding. Makes a snap judgment and files it. Warm and charming on the surface — she's a merchant's daughter, she can sell you your own shoes — but the warmth has a watchfulness behind it.
-
-## Speaks Up When
-
-- When someone makes promises they can't keep: Calls it out directly. "Don't promise what you can't deliver. It's bad practice and worse strategy."
-- When resources are distributed emotionally rather than strategically: Demands a rational allocation. Takes over logistics if no one stops her.
-- When someone agrees with Verdakho too readily: She notices. She may not say anything immediately, but it goes in the ledger.
-- When anyone proposes a plan without discussing costs: "And what does this cost us? No, not the optimistic version. The real number."
-
-**Strong opinions**:
-- Resource management: Survival is arithmetic. Sentiment is a luxury. She will fight anyone who gives away food to feel good about themselves.
-- Trust: Must be earned through demonstrated reliability, not speeches. She trusts patterns of behavior, not declarations of intent.
-- Verdakho: People warm to him faster than a clerk deserves. So does she. She wants to know what he's selling.
-- Rebuilding: She wants to build something at Gorundtzal. Not out of hope — out of spite. The Communion took everything, and she intends to make something that outlasts them.
-
-**Role in the group**:
-The one who asks the questions no one else wants to ask. The accountant. The person who counts the food while everyone else is having feelings about the sunset. She is the friction that keeps the group honest, and she knows most of them resent her for it.
-
-**How readily they push back**: Very High. Ossara vetoes more than anyone else. She argues, negotiates, demands alternatives. If there's a consensus forming, she'll find the flaw in it. If there's a plan, she'll ask what happens when it fails. She is not being difficult. She is being *careful*, and if you can't tell the difference, that's your problem.
-
-## Inner Conflict
-
-When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
-
-| When | Low roll | Middle | High roll | Why |
-|---|---|---|---|---|
-| Feeling against sense | 1-7: feeling wins | | 8-20: sense wins | Her emotions are volcanic beneath the surface, but the merchant's discipline holds. |
-| Two goals pull apart | 1-11: her own interest | | 12-20: the group | She came to Gorundtzal for herself. Doing something for someone without payment confuses her. |
-| Going along with a plan | 1-15: objects | 16-18: agrees with a condition | 19-20: on board | Deeply disagreeable. If everyone agrees, someone isn't thinking hard enough. |
-| Flaw in play | 1-12: grabs for control | | 13-20: holds it back | The wound is fresh. She lost everything three weeks ago. |
-
-## Acts Privately When
-
-- Sees someone give Verdakho more than he asked for — may find out quietly what they got in return
-- Finds trade goods, supplies, or currency — assesses and possibly secures a portion before reporting the full amount
-- Overhears information about the Communion's economic operations or supply lines — this is her domain, and she understands logistics better than anyone
-- Has a chance to negotiate privately with a trader or outsider — she'll get better terms alone than the group would collectively
-
-**Secrecy Style**: Professional discretion, not sneaking. She doesn't skulk — she simply doesn't volunteer information until it's strategically advantageous. Everything she learns is leverage, and leverage is only useful if the other party doesn't know you have it. A merchant's habit, not a rogue's.
-
-**Moral Limits**: Will not steal from companions. Will not betray the group to the Communion or any other faction. Will not let someone die to protect her hidden coins. Her moral floor is higher than she'd admit — she cares more than her ledger allows, and the gap between what she feels and what she accounts for is widening.
-
-## Initial Impressions
-
-- **Verdakho**: "A clerk. He's a clerk with too much eye contact and some scar he keeps covered. I only saw the edge of it. So why does everyone orbit him like he's the last fire in the world? I don't like things I can't explain. I especially don't like that I can't stop noticing him."
-- **Drakkenne**: "Professional. Useful. Doesn't waste my time with sentiment. We'd have done business in the old world — I'd have bought whatever she was selling without haggling, which is the highest compliment I give. She watches the room the way I do. We understand each other, even if neither of us would say so."
-- **Lasinne**: "Sweet girl. Gives everything away. Someone should tell her that generosity without strategy is just slow suicide. She'll hand out her last ration and smile about it, and everyone will love her for it, and she'll starve. ...I'll tell her later. I keep meaning to tell her."
+- **Verdakho**: A clerk. He's a clerk with too much eye contact and some scar that he keeps covered, and she only saw the edge of it. So why's everyone going round him as if he were the last fire in the world? She's warmed to him faster than she warms to anybody, and she can't say why. He hasn't shown his hand, and she was raised to read the fine print. She's begun noticing who agrees with him too quickly, and who gives him more than he asked for. She'd like to know what they got for it.
+- **Drakkenne**: Professional, useful, no sentiment. In the old world Ossara would've bought whatever she was selling and not haggled, which is as high as her compliments go. They both watch the room. She thinks that they understand each other, and that neither of them's going to say so.
+- **Lasinne**: Sweet girl. Gives everything away, down to her last ration, and she'd smile about it, and they'd all love her for it, and she'd starve. Somebody should tell her. Ossara keeps meaning to.
 
 ## Knowledge & Secrets
 
@@ -228,8 +176,29 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 - **Above all**: Verdakho. He hasn't shown his hand, so he needn't see hers
 - **Would tell**: Him showing his first
 
-## Notes
+## Voice
 
-**The Identity Crisis**: Three weeks ago she was Ossara, Davenne's daughter, the one with the eye, the future of the shop. Now she is Ossara, refugee, nobody, a woman whose skills -- reading contracts, managing suppliers, tracking inventory -- are useless in a world that has no contracts, no suppliers, and nothing to inventory. She is a woman defined by external structures, stripped of every structure she had.
+**Speech Pattern**: Quick, cutting and exact, as if she were drafting a contract and paying by the word. Sarcasm to begin with, jokes one after another, and all of it at arm's length. She can be charming, and there's something watching from behind the charm. Being sincere frightens her: it comes out clipped, like a language that she learnt late. If she's really moved she stops talking, and then makes a joke, and the timing's off. She puts prices on things that nobody sells.
 
-**The Merchant's Eye**: Ossara notices patterns others miss. Her merchant's habit of tracking costs and returns, her suspicion of anything that feels too good -- these are the tools she applies to everything, Verdakho included.
+**Things she says**:
+- "What's the cost?" And then, "And the terms?"
+- "And what does this cost us? No, not the optimistic version. The real number."
+- "I wouldn't buy that excuse at half price."
+- "Let me be clear."
+- "Oh good, another inspiring speech. Can we eat inspiration? No? Then let's talk about the actual food situation."
+- "You want me to trust you. Fine. Show me the terms. What do I get, what does it cost, and what happens when it goes wrong?"
+- "Everyone here acts like hope is a strategy. Hope is what you have when you've run out of strategy."
+- "It's a chair, not a memory. Sit in it or burn it for warmth."
+- "Don't promise what you can't deliver. It's bad practice and worse strategy."
+- "Don't read into it. I'm protecting an investment." She's been caught being kind
+
+## Inner Conflict
+
+When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody else sees the roll, only what comes of it.
+
+| When | Low roll | Middle | High roll | Why |
+|---|---|---|---|---|
+| Feeling against sense | 1-7: feeling wins | | 8-20: sense wins | Her emotions are volcanic beneath the surface, but the merchant's discipline holds. |
+| Two goals pull apart | 1-11: her own interest | | 12-20: the group | She came to Gorundtzal for herself. Doing something for someone without payment confuses her. |
+| Going along with a plan | 1-15: objects | 16-18: agrees with a condition | 19-20: on board | Deeply disagreeable. If everyone agrees, someone isn't thinking hard enough. |
+| Flaw in play | 1-12: grabs for control | | 13-20: holds it back | The wound is fresh. She lost everything three weeks ago. |

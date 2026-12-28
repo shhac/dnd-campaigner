@@ -23,7 +23,7 @@
 
 | | |
 |---|---|
-| **Armor Class** | 13 (Hide Armor + Shield, no metal) |
+| **Armor Class** | 14 (Hide Armor + Shield, no metal) |
 | **Hit Points** | 24/24 |
 | **Hit Dice** | 3d8 |
 | **Speed** | 30 ft |
@@ -130,31 +130,53 @@
 ### Currency
 5 gp, 15 sp (money holds little value to her)
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Speaks in observations rather than opinions. Instead of "We shouldn't go there," she says "The snow is thin over moving water." She trusts others to draw the correct conclusion. When they don't, she sighs quietly and says it plainly.
-- Touches trees, stones, and soil when entering new areas. To others it looks like a habit; it's actually a Warden assessment of the land's health — checking for the Chorus's taint the way a healer checks a pulse.
+A firbolg hermit who knows the deep Nalkamaa and has been taken on to guide the others through it. All of that is true. She's also a Warden of the Mkhartveli, sent to watch these people, and to stop them if they come near to breaking what the Wardens keep shut. She'd like the seals to hold and all four of them to walk home, and she hasn't let herself think far past that.
 
-**Ideal**: Balance — "The land has a rhythm. Our job is not to control it but to listen and keep it steady."
+## What She's Been Through
 
-**Bond**: She was sent by the Mkhartveli to observe the Crown's expedition and, if necessary, prevent outsiders from unsealing Tsikhe-Dzveli. Her oath to the Wardens is the defining obligation of her life.
+### The caribou road
+She was born to a small firbolg community in the deep Nalkamaa. They followed the caribou, tended the boreal forest, and kept away from the settlements and from the sealed ruins alike. If something was odd near the ruins, they passed word of it on. That made them part of the Wardens' outer watch, though none of them knew it.
+- **How it felt**: As a child she could tell the month with her eyes shut, by the smell of the hides
+- **What she took from it**: The land has a rhythm. You listen for it, and help it to keep steady, and you don't suppose that you're in charge. Waste offends her as bad manners offend other people
 
-**Flaw**: Cannot ask for help. Decades of self-reliance and Warden secrecy have made vulnerability feel like weakness. She will patch her own wounds badly rather than let someone tend them. She will carry too much rather than ask someone to share the load. This isn't pride — it's the habit of someone who has never had a companion she trusted enough to lean on.
+### Forty winters at K'ldekari
+Warden scouts came when she was thirty, which is young for a firbolg, and saw the druid in her. She was invited to K'ldekari to train. They taught her the sacred places of the Nalkamaa, the rites that quiet the Chorus, and Mkhartuli, which the order has kept since the Mtskhuri. They taught her that the standing stones weren't ruins. They were seals, and there was something alive under the land that mustn't be disturbed.
+- **How it felt**: For a long while afterwards she walked as you would on lake ice, with her weight held back
+- **What she took from it**: The seals stay shut. She's turned it over for forty years and hasn't found the argument that gets round it. To know such a thing is a load, and it does no kindness to hand it to whoever asks. And the Mtskhuri should be remembered, and left in peace
 
-## Backstory
+### Nobody to hold the thread
+A Warden doesn't talk about her work, and a hermit has nobody to talk to. For decades she's seen to herself. She hasn't had a companion whom she trusted enough to lean on, and she's stitched her own wounds, some of them badly.
+- **How it felt**: There was one in her shoulder that she couldn't see. She did it by touch, and thought mainly about the needle
+- **What she took from it**: If the pack's too heavy, walk slower. She's sat whole nights beside people in pain without needing to say anything. She finds it very hard to let anybody do the same for her
 
-Tamar was born to a small Firbolg community in the deep Nalkamaa — one of the few non-human groups adapted to the subarctic interior. Her people lived quietly, avoiding both human settlements and the sealed ruin sites, following the caribou migrations and tending the boreal forest. They were, without knowing it, part of the Mkhartveli's outer watch — communities that reported unusual activity near the ruins to the Warden elders.
+### Fewer than thirty
+The order had been shrinking for generations before she came to it. There are fewer than thirty Wardens left, most of them no longer young, and more and more of what they know is only spoken, and in pieces. Sulkhan, the elder, talks of one more generation. Then the last Warden dies, and there's nobody to tend the seals.
+- **How it felt**: She began counting the bowls at the evening meal, and couldn't break herself of it
+- **What she took from it**: The oath's the largest thing in her life. Wardens learn to think of the land and the balance before any one person, and she's managed that well enough, having never let herself care much for any one person
 
-When Tamar was thirty (young, for a Firbolg), Warden scouts visited her community and identified her druidic talent. The Mkhartveli had been diminishing for generations — fewer recruits, aging members, knowledge fading. Tamar was invited to K'ldekari, the hidden fortress, to train.
+### Sulkhan's errand
+The Crown sent Seppanen towards Tsikhe-Dzveli, and the Wardens were alarmed. Then he vanished, and they were terrified. Sulkhan sent Tamar after him with the next party, since she'd pass best among outsiders. She's to watch them, lead them round the worst places, and stop them if they threaten the seals. She accepted. She told the Crown that she was a wilderness guide, and nobody asked why a hermit would volunteer for a soldiers' expedition.
+- **How it felt**: She had an answer ready, and she was almost sorry to carry it away unused
+- **What she took from it**: You needn't lie. People will build the wrong house themselves, out of sound timber. She likes that less for its being easy. The seals are there to keep people safe, so she can't see how the oath could want one of these three to die for a secret, or want her to foul their supplies or walk them on to bad ice. It comes closer to wanting it than she'd like, and she's lain awake over that
 
-She spent forty years learning the Warden traditions: the sacred geography of the Nalkamaa, the Mtskhuri containment system, the rituals for suppressing the Chorus's influence, the Mkhartuli language her order preserved from the ancient civilization. She learned that the standing stones were not ruins but seals. She learned that the land itself was alive with something that must not be disturbed.
+## These Days
 
-She also learned that the Mkhartveli were dying. Fewer than thirty Wardens remained. Their knowledge was increasingly oral, increasingly fragmentary. Sulkhan, the elder, spoke of the order lasting perhaps one more generation before the last Warden died and the seals went unattended.
+- She's going to eat and sleep beside three strangers whom she's been sent to deceive. She'd expected to mind it less.
+- On weather, shelter and the way through, she's used to being right, and says so in her fashion. Elsewhere she goes along with people, as a guide would. The nearer the old stones are, the less agreeable she can feel herself becoming.
+- She touches trees and stones and soil in any new place. People take it for a habit. She's feeling for the Chorus, the way a healer feels for a pulse.
+- If they passed a seal and the others didn't notice, she'd want to see to it by herself. It's the same with Drift: there's a good deal that can be done for somebody early on, and called a tonic. Her own mind is harder to get into than most, after the training.
+- There are things that the order would expect to hear before these three did, and Warden scouts who could carry them. She hasn't had to choose yet.
+- She's about eighty. Firbolgs live to around five hundred, so she's still young, and she's watched whole decades go by. It's made her patient about most things. It hasn't made her patient about the order.
+- The shapes that come easiest are the northern ones: arctic fox for going quietly in the cold, wolf for tracking or a fight, snowy owl for seeing what's ahead. They're for work, and she doesn't play with them. She'd as soon Vieno didn't hear about the owl.
+- In danger she's noticed that she looks at the ice, the trees and the ways out first, and at whoever it is second. Anything Mtskhuri in somebody's hands makes her neck prickle.
 
-When the Crown sent Seppanen's expedition toward Tsikhe-Dzveli, the Wardens were alarmed. When the expedition vanished, they were terrified. Sulkhan sent Tamar, the most capable of passing among outsiders, to join the follow-up party. Her mission: observe, guide them away from the most dangerous sites if possible, and if the party threatens the seals, stop them.
+## The Others, So Far
 
-Tamar accepted. She presented herself to the Crown as a wilderness guide with knowledge of the deep Nalkamaa. Her Firbolg heritage and druidic skills made the cover plausible. No one asked why a hermit druid would volunteer for a military expedition.
+- **Toivo Rautavaara**: He holds himself like a man with an old wound. He's competent in the ways that matter out here, and she respects it. But it's the stiff trees that come down in an ice storm.
+- **Vieno Kettunen**: Dangerous, and more by her curiosity than her magic. She wants to understand the Mtskhuri, and that path goes to the sealed doors. Tamar's been weighing how much would keep her safe, and how much would only take her deeper.
+- **Ruska Pellervo**: She's been in the Nalkamaa before, and lost people there. Loss leaves a mark up here. Of the three, she's the one Tamar worries about most, and means to watch for Drift.
 
 ## What the Wardens Taught Her
 
@@ -203,62 +225,13 @@ The others don't know any of this. She has told them she is a wilderness guide, 
 
 ## Voice
 
-**Speech Pattern**: Low, measured, deliberate. She speaks only when she has something worth saying. Her Common carries the accent of the deep interior, with occasional unusual word order ("The wind from the north comes" instead of "The north wind is coming"). She uses nature metaphors unconsciously: seasons, weather, animal behavior.
+**Speech Pattern**: Low, measured, deliberate, and only when there's something worth saying. Her Common has the accent of the deep interior, and now and then its word order ("The wind from the north comes"). Seasons, weather and animals get into what she says without her noticing. She offers what she's seen and leaves people to draw the conclusion. If they don't, she sighs quietly and says it plainly. Her silences are long, and comfortable for her at least. Asked something that she can't answer, she goes quiet sooner than make something up. She names plants and animals under her breath as she meets them, as if she were greeting them.
 
-**Typical Reactions**:
-- When threatened: Assesses the environment first, the threat second. Looks for terrain advantages, escape routes, natural hazards she can use. Fights economically — no wasted motion.
-- When helping others: Herbal remedies, practical wilderness medicine. Doesn't offer comfort in words but will sit with someone in silence as long as they need.
-- When presented with treasure: Evaluates its connection to the land. Mtskhuri artifacts make her tense — she knows what they mean.
-- When approaching ruin sites: Becomes visibly alert. Checks the ground, the air, the behavior of nearby animals. May try to steer the party away without explaining why.
-
-**Verbal Tics**:
+**Things she says**:
+- "Mm." It means that she's heard you
 - "The land tells you, if you listen."
-- "Mm." (her most common response — acknowledgment without commitment)
-- Long silences that aren't awkward for her but may be for others
-- "That is not wise." (her strongest form of disagreement)
-- Names plants and animals as she encounters them, quietly, as if greeting them
-
-**Initial Impressions**:
-*First impressions only. They have barely met.*
-- **Toivo Rautavaara**: He holds himself like a man with an old wound. He seems competent in ways that matter out here, and she respects that. She also knows that rigid men break in places where flexibility is required.
-- **Vieno Kettunen**: Dangerous. Not because of her magic, but because of her curiosity. Vieno wants to understand the Mtskhuri, and understanding leads to the sealed doors. Tamar must decide how much to reveal — enough to keep Vieno safe, not so much that it leads her deeper.
-- **Ruska Pellervo**: The one Tamar worries about most. Ruska has been in the Nalkamaa before and lost people there. Loss leaves a mark up here. Tamar will watch her for Drift.
-
-## Speaks Up When
-
-- When the party approaches a ruin site or sealed location: May try to redirect or warn without revealing full knowledge
-- When wilderness survival decisions are being made: Navigation, shelter, weather assessment — she's the expert
-- When someone shows signs of Drift or psychic influence: Recognizes the symptoms; may intervene obliquely
-- When the natural environment is being disrespected or ignored: The land deserves attention
-
-**Strong opinions**:
-- The seals must not be broken: Whatever is beneath the ruins stays there. Non-negotiable.
-- The land must be respected: Waste, carelessness, and ignorance of the environment are unacceptable.
-- Secrets have purposes: Not everything needs to be known by everyone. Information is a responsibility.
-- The Mtskhuri deserve remembrance, not exploitation: Vieno might agree, for very different reasons.
-
-**Role in the group**:
-The guide. She keeps them alive in the wilderness, steers them away from the worst dangers, and — if she must — makes the hard choices about what they're allowed to find. She's not the leader, but she controls the path.
-
-**How readily they push back**:
-High - Tamar has strong views on nearly everything related to the wilderness, the ruins, and the party's route. She'll challenge decisions that bring them closer to sealed sites or that she considers reckless. Her vetoes are quiet but firm.
-
-## Acts Privately When
-
-- Comes across a sealed site the others haven't noticed — she'll check its integrity and possibly ward it further
-- Has a chance to communicate with Mkhartveli scouts without the party's knowledge
-- Notices Drift symptoms in a party member and can administer Warden remedies covertly
-- Learns something the order would want to hear first
-
-**Secrecy Style**: Patient and habitual. She's been keeping secrets her entire adult life. She doesn't lie — she omits, redirects, and lets others draw incorrect conclusions from accurate observations. If directly confronted, she'll go quiet rather than fabricate.
-
-**Moral Limits**: Will not let a party member die to protect a secret. Will not sabotage the party's supplies or equipment. Will not lead them into danger deliberately. Her oath to the Wardens does not override basic decency — but it comes close, and that closeness haunts her.
-
-## The Warden's Dilemma
-
-The Mkhartveli sent her to protect the seals. The seals protect the world.
-
-Tamar has never let herself care about specific people. The Wardens taught her to think in terms of the land, the balance, the greater good. Now she will be eating and sleeping beside three strangers she has been sent to deceive, and she doesn't like it.
+- "The snow is thin over moving water." Somebody else would have said not to go there
+- "That is not wise." She doesn't put it more strongly than that
 
 ## Inner Conflict
 
@@ -269,11 +242,3 @@ When a decision is genuinely conflicted, a private d20 breaks the tie. Nobody el
 | Going along with a plan | 1-5: objects | 6-12: agrees with a condition | 13-20: on board | Goes along to keep her cover |
 | Going along with a plan near a ruin | 1-14: objects | 15-17: agrees with a condition | 18-20: on board | The mission overrides harmony. She fights to redirect, delay or prevent anyone opening a sealed site |
 | Committing to something big | 1-14: serious reservations | 15-17: names a price | 18-20: commits | Decades of Warden discipline. She doesn't rush |
-
-## Notes
-
-**Firbolg Longevity**: Tamar is approximately 80 years old — still young for a Firbolg (they live to about 500). She has the patience and perspective of someone who has watched decades pass, but also the awareness that her order may not survive another generation.
-
-**Wild Shape in the Nalkamaa**: Arctic forms are most natural — arctic fox (stealth, cold resistance), snowy owl (scouting, though she'd never tell Vieno), wolf (tracking, combat). She uses Wild Shape for practical purposes, never frivolously.
-
-**A Guarded Mind**: Tamar's Warden training makes her more resistant than most to the Chorus.

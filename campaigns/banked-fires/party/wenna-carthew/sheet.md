@@ -123,38 +123,56 @@ It's a knack with warmth, and that's all it is: moving it out of here and into t
 ### Currency
 4 crowns, 9 bits
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- She feeds people first and asks questions afterwards
-- She's bossy when she's frightened, and she'd deny being either
-- She's in no hurry about anything that can wait. Most things that are shouted about on Monday are forgotten by the spring. A handcart stopping at somebody's gate can't wait
+She walks the pipes for the Heat Board. She's loud, and she's got a pasty for you. She's three times the age she says, and knows the way out.
 
-**Ideal**: One at a time. You get the one in front of you out, then you go back for the next
+## What She's Been Through
 
-**Bond**: Her granddaughter Nessa, who passed for her sister, and was stilled four years ago. Wenna was two streets away, eating her dinner. She heard the handcart go by over the cobbles, and wondered who it was for, and finished her pie. And her daughter Keren, who's seventy-three
+### Under a lid
+She was born Wenna Tregear, in the Sump, a hundred and one years ago, when it was lit by candles and choked by nine hundred private furnaces. It woke in her at twenty-seven, one bad winter, when a neighbour was dying of the rattles, and then wasn't. Gran, who had it, sat her down and told her what she was, and to keep it under a lid. Wenna's mother didn't.
+- **How it felt**: The neighbour asked was there any broth, and Wenna stood out in the yard with her hands up her sleeves
+- **What she took from it**: Folk who've had a shock want feeding first, and the questions will keep
 
-**Flaw**: She does things herself and tells people later. She can't stand to watch somebody else take a risk she could have taken
+### Sam
+At twenty-five she'd married Sam Carthew, a pipe-layer. He dug the first street main in Kerrow, down Treacle Stair. She brought the gang their dinner, and a sun-picture was taken of it. Keren was born the year after it woke, and then Perran. She and Sam had thirty-six years. By the end he was a stout old man of sixty-three, and she took his arm in the street and called him Father.
+- **How it felt**: He thought it was funny, most days
+- **What she took from it**: The pipes did more good than she ever has, whoever's getting rich by them. She remembers the smoke. Neither she nor Sam knew what he was marrying, that day. Anyone who got fond of her in earnest now would have to be told her age
 
-## Backstory
+### Fifteen years at a time
+You can stay fifteen years in a place, if you're careful. Then somebody says you never change. She's been Mrs Carthew, and Jane Moyle at the dye works, and a cousin from down the canal. For the last nine years she's been Wenna Carthew again, pipe-walker, on Sam's old name, and granddaughter to an old lady in Lag Alley. That's Keren, whom it skipped. She's seventy-three, white-haired and bent, forgetful since last winter, and she used to be carried about on Wenna's hip.
+- **How it felt**: Perran went down the canal at twenty, and wrote to his mother, and when she got too young for that he wrote to her as if she were a niece. He died an old man. She's buried Sam, and two lots of friends
+- **What she took from it**: Most things that are shouted about on Monday are forgotten by the spring. She's seen it tried three times, standing up in public to tell the truth, and it never put a coat on anyone's back
 
-Wenna Tregear was born in the Sump a hundred and one years ago, when it was lit by candles and choked by nine hundred private furnaces. At twenty-five she married Sam Carthew, a pipe-layer. He dug the first street main in Kerrow, down Treacle Stair, and she brought the gang their dinner. There was a sun-picture taken of it.
+### The handcart
+Keren's girl Nessa had it. It woke in her at twenty-six, and Wenna taught her, and they passed for sisters and had such a time of it. Nessa wasn't careful, because she was happy. Four years ago a man she'd turned down went to the Office. She was thirty-two.
+- **How it felt**: Wenna was two streets away, eating her dinner. She heard the handcart go by over the cobbles, and wondered who it was for, and finished her pie
+- **What she took from it**: A handcart stopping at somebody's gate can't wait. And that man thought he was owed her. Wenna won't hear a woman called a prize, a cause or a risk while she's in the room, or trade one for another
 
-It woke in her at twenty-seven, one bad winter, when a neighbour was dying of the rattles, and then wasn't. Gran sat her down and told her what she was, and to keep it under a lid. Gran had it. Her mother didn't. The next year Keren was born, and then Perran.
+### Two nights in the cold
+They came for the rest of the family the same week, since it runs in families. Keren's hand went white at once, there being nothing in her. They had Wenna in an iced cell for two nights before the basin, and she stood all that time with her arms against the wall to get the cold into them. It went white, and it has every spring since, when they've had her back.
+- **How it felt**: By the second night she couldn't tell where her arms stopped and the wall began
+- **What she took from it**: She can't stand to watch somebody else take a risk that she could have taken. She does things herself, and tells people later, most of all if a plan's going to hurt somebody who needn't be hurt. She's kept the name. To change it now would be as good as telling them
 
-She and Sam had thirty-six years. By the end he was a stout old man of sixty-three, and she took his arm in the street and called him Father. He thought it was funny, most days. She's buried him, and two lots of friends. Perran went down the canal at twenty, and wrote to his mother. When she got too young for that, he wrote to her as if she were a niece. He died an old man.
+### Twenty-three
+She works for the Mending Rooms, Bersaba Pender's charity, which darns stockings for the poor and also gets women out of the city by barge. Wenna fetches them, down the tunnels. She's fetched twenty-three.
+- **How it felt**: They nearly all say sorry to her
+- **What she took from it**: You get the one in front of you out, then go back for the next, with a meal inside everybody and a second way out. Nobody's moved who hasn't said yes. It all hangs on people opening doors, and she won't be the reason one gets shut
 
-You can stay fifteen years in a place, if you're careful. Then somebody says that you never change. She's been Mrs Carthew, and Jane Moyle at the dye works, and a cousin from down the canal, and for the last nine years she's been Wenna Carthew again, pipe-walker, on Sam's old name, and granddaughter to an old lady in Lag Alley. The old lady's Keren. It skipped her. She's white-haired and bent, and forgetful since last winter, and she used to be carried about on Wenna's hip.
+## These Days
 
-Keren's girl Nessa had it, though. It woke in her at twenty-six, and Wenna taught her, and they passed for sisters and had such a time of it. Nessa wasn't careful, because she was happy. A man she'd turned down went to the Office. She was thirty-two.
+- She does her own rounds, too, a hand on a chest here and there in the worst streets. She doesn't tell Bersaba, who'd be right to shout.
+- A fortnight ago the main under Nancarrow's Yard started running cold at night, just at one spot, under somebody's bed. She's been back four times to listen. Someone up there has just woken, and hasn't a notion what to do. There are two women in the house, and one's past sixty, so she thinks it's the one in the fire-watch.
+- This morning the iceman told her that he's got a box to take to Fettle Row for the Office. Nobody buys ice in this weather, except to fill a basin. He didn't know which yard, or when. She'd meant to leave it another week, and now she can't.
+- Keren has bad days, and calls her Mam in front of people. Wenna keeps that quiet. If there were ever news of Nessa, she'd keep that quiet too.
+- She doesn't owe the city anything it hasn't asked for politely.
+- She's bossy when she's frightened, and she'd deny being either.
+- She hides by being loud. It works on everyone but children and cats. She's also caught herself making a noise and walking towards trouble, so that somebody else could go the other way.
 
-They came for the rest of the family the same week, since it runs in families. Keren's hand went white at once, there being nothing in her. They had Wenna in an iced cell for two nights first, and then in the basin, and she'd stood all that time with her arms against the wall to get the cold into them. It went white. They've had her back every spring since, and it's gone white every time. She's kept the name, because to change it now would be as good as telling them.
+## The Others, So Far
 
-Wenna works for the Mending Rooms, which is a charity that darns stockings for the poor, and which also gets women out of the city by barge. Bersaba Pender runs it. Wenna goes down the tunnels to fetch them. She's fetched twenty-three. She does her own rounds as well, a hand on a chest here and there in the worst streets, and doesn't tell Bersaba about that, because Bersaba would be right to shout.
-
-A fortnight ago the main under Nancarrow's Yard started running cold at night, just at one spot, under somebody's bed. She's been back four times to listen. Someone up there has just woken, and hasn't a notion what to do about it. There are two women in the house, and one of them's past sixty. So she thinks it's the one in the fire-watch.
-
-This morning the iceman told her that he's got a box to take to Fettle Row for the Office. Nobody buys ice in this weather, except to fill a basin. He didn't know which yard, or when. She'd meant to leave it another week, and now she can't.
+- **The yard**: She knows it by its pipes. Somebody up there sings to engines. Somebody paces at night. Somebody eats a great deal of toast.
+- **Kunle Adeyo**, from the Infirmary: The toast's his. He's never shown any sign of knowing her. His grandmother was the best friend Wenna had in forty years. She ate at that cookshop when it was a barrow, and at the end she promised the old lady that she'd keep an eye on the boy. For all she knows, he put her down as a stranger who'd come to the funeral for the food.
 
 ## Knowledge & Secrets
 
@@ -203,33 +221,9 @@ This morning the iceman told her that he's got a box to take to Fettle Row for t
 
 ## Voice
 
-**Speech Pattern**: Loud, homely and unhurried, all food and plumbing. She asks a question and answers it herself. "My lover" and "my bird" to everyone, as the old Sump families say it, and it means nothing. Her slang's fifty years behind: the Cage is "the new lift", a crown's "a pumper", and anything good is "bettermost". She gives directions by buildings that aren't there, and then catches herself and says that her gran used to call it that. She doesn't argue with the young. She waits.
+**Speech Pattern**: Loud, homely and unhurried, all food and plumbing. She asks a question and answers it herself. "My lover" and "my bird" to everyone, as the old Sump families say it, and it means nothing. Her slang's fifty years behind: the Cage is "the new lift", a crown's "a pumper", and anything good is "bettermost". She gives directions by buildings that aren't there, then catches herself and says that her gran used to call it that. She doesn't argue with the young. She waits.
 
 > "Well, you're lit, aren't you, my lover? Don't fret. So's a kettle. Now, have you eaten?"
-
-**When threatened**: She makes a lot of noise and goes toward it, so that somebody else can go the other way
-**When moved**: She gives you food
-
-**The others, so far**: She knows the yard by its pipes. Somebody up there sings to engines. Somebody paces at night. Somebody eats a great deal of toast, and that one she does know, though he's never shown any sign of knowing her: he's Kunle Adeyo, from the Infirmary, and his grandmother was the best friend Wenna had in forty years. She ate at that cookshop when it was a barrow. At the end she promised the old lady that she'd keep an eye on the boy. For all she knows, he put her down as a stranger who'd come to the funeral for the food.
-
-## Speaks Up When
-
-- Someone wants to stand up in public and tell the truth: she'll say that Nessa was happy too. She's seen it tried three times
-- People are planning a rescue on an empty stomach, or with no second way out
-- Anyone calls a woman a prize, a cause or a risk while she's in the room
-
-**Strong opinions**: You don't owe the city anything it hasn't asked you for politely. The pipes did more good than she ever has, whoever's getting rich by them: she remembers the smoke. Nobody should be moved who hasn't said yes. The truth won't put a coat on anyone's back
-**Role in the group**: The one who knows the way out
-
-## Acts Privately When
-
-- Someone's sick and she's within reach
-- She thinks a plan will get a person hurt who needn't be
-- There's any news at all of Nessa
-- Keren's had a bad day, and has started calling her Mam in front of people
-
-**Secrecy style**: She hides in plain sight by being loud. It works on everyone but children and cats
-**Lines they won't cross**: She won't trade one woman for another. She won't let anybody get fond of her in earnest without telling them how old she is. She won't be the reason a door gets shut
 
 ## Inner Conflict
 

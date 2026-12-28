@@ -122,32 +122,45 @@ It's all one thing to her, the moving of warmth from here to there: frost to sto
 ### Currency
 45 crowns
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- She corrects people's grammar when she's afraid
-- She keeps an old woman's habits. She expects to be stood up for, and remembers too late that nobody stands up for a poor cousin
-- She plans for the worst and is quietly cross when it doesn't come
+Miss Rosewarne, a poor cousin and very capable, nurses old Mrs Rosewarne. She is also old Mrs Rosewarne. She did it for her daughter, and by asking what happens afterwards.
 
-**Ideal**: Order. A bad roof is better than no roof, in winter
+## What She's Been Through
 
-**Bond**: Her daughter Tryphena, who's twenty-eight and has just begun to run warm
+### The glassblower
+The summer when she was nineteen, a glassblower on Lantern Hill went strange. It was said afterwards that he'd been touched by something. He was gentle for a month, and in the fifth week he burned down nine houses with the people in them, and her aunt was in the third. They hushed it up.
+- **How it felt**: He came down the hill like a man who couldn't find the valve. She's never forgotten it
+- **What she took from it**: One does not leave a man like that by himself near anything that burns, however gentle he is
 
-**Flaw**: She thinks that being right about people entitles her to manage them
+### The nursery grate
+She married a mill, more or less. When her daughter Tryphena was a baby she had the croup, and it woke in Gwenifer that night. By morning the child was breathing, and the fire in the nursery was a block of ice.
+- **How it felt**: She got it out in lumps with the poker, before the maid came, and kept stopping to listen to the breathing
+- **What she took from it**: She'd do worse for Tryphena, at other people's expense. But any woman the Office takes may have been on her knees at a grate the night before. She couldn't hand one over with her own hands
 
-## Backstory
+### Becoming delicate
+She'd been hiding for four years when she was widowed, at thirty-four. She took up powder and shawls, and dismissed every doctor who was any good. She taught herself from the other recipes in the old receipt book, alone, with a thermometer. It served until she was forty-five and couldn't be made to look it by daylight. So Mrs Rosewarne took to her bed for good, and a cousin of thirty-odd came to nurse her, much too handsome for the post.
+- **How it felt**: She was very good at it, with nobody to tell
+- **What she took from it**: Lies are what civilised people live in, like houses, and a bad roof is better than no roof, in winter. Courage is mostly bad planning. She plans for the worst, and is quietly cross when it doesn't come
 
-Gwenifer Rosewarne married a mill, more or less, and was widowed out of it at thirty-four. She'd been hiding for four years by then. It had woken in her when her daughter was a baby with the croup, and by morning the child was breathing and the fire in the nursery was a block of ice.
+### The first Restday of the month
+The servants see to Miss Rosewarne, and only Miss Rosewarne sees to the invalid, who receives once a month in a dim room. From behind a curtain she's watched her old friends go grey. Two are dead now, and she went to the funerals as a cousin, who'd hardly known them.
+- **How it felt**: She had to be careful not to know anybody's name
+- **What she took from it**: On the way out they tell the cousin what they think of her. She's read the letters of people she doubted, and put them back in order. She thinks that being right about people entitles her to manage them
 
-She did what an intelligent woman with money could do. She became delicate. She took up powder and shawls, and dismissed every doctor who was any good. She found the other recipes in the old receipt book and taught herself, alone, with a thermometer. It served until she was forty-five and couldn't be made to look it by daylight. So Mrs Rosewarne took to her bed for good, and a cousin of thirty-odd came to nurse her, a good deal too handsome for the post, and was found to be very capable.
+## These Days
 
-She's been both of them for twelve years. The servants see to Miss Rosewarne, and only Miss Rosewarne sees to the invalid. Mrs Rosewarne receives on the first Restday of the month, in a dim room. Her old friends sit by the bed. She's watched them go grey, one after another, from behind a curtain, and she's heard what they say about her to the cousin on the way out. Two are dead now. She went to the funerals as a cousin, who'd hardly known them.
+- Tryphena, who's twenty-eight, goes out in the snow with no coat on. She's to marry a young man in the Proving Office in the spring.
+- In company Tryphena calls her Cousin, and people say they might be sisters. She can't hear "Mama" any more without looking round.
+- She expects to be stood up for, and remembers too late that poor cousins aren't. Worse, people of thirty tell her that she'll feel differently when she's older.
+- She dislikes hearing someone's daughter discussed like a chess piece, unless she's doing it.
+- The Board is greedy, and it's also the reason the hospitals are warm.
+- She can't sit quietly while anybody proposes telling the city anything. Dangerous papers are best burnt, without discussion.
 
-In company Tryphena calls her Cousin. People say that they might be sisters. Gwenifer has lost the knack of hearing "Mama" without looking round to see who's in the room.
+## The Others, So Far
 
-She remembers the summer when she was nineteen, when a man on Lantern Hill went strange. He was a glassblower. It was said afterwards that he'd been touched by something. He was gentle for a month, and in the fifth week he burned down nine houses with the people in them, and her aunt was in the third. They hushed it up. She's never forgotten what he looked like coming down the hill, like a man who couldn't find the valve.
-
-And now Tryphena goes out in the snow with no coat on. She's engaged to be married in the spring to a young man in the Proving Office.
+- **Hepzibah Nancarrow's yard**: She knows Hepzibah's hand, and has read in it about a Mr Tallack who's good with his. The rest are strangers.
+- **Miss Hocking**, of Cuff Street: Sold her a hat. Overfamiliar, and rather good.
 
 ## Knowledge & Secrets
 
@@ -187,33 +200,9 @@ And now Tryphena goes out in the snow with no coat on. She's engaged to be marri
 
 ## Voice
 
-**Speech Pattern**: Complete sentences, dry and finished, in the manner of the Rim thirty years ago. "One" for "I" when it's painful. She never raises her voice, and never repeats an instruction.
+**Speech Pattern**: Complete sentences, dry and finished, in the manner of the Rim thirty years ago. "One" for "I" when it's painful. She never raises her voice, and never repeats an instruction. Fear makes her extremely polite, and she corrects people's grammar. She hides a secret behind a smaller one.
 
-> "I am not unkind, Mr Tallack. I have merely seen it tried."
-
-**When threatened**: She becomes extremely polite
-**When moved**: She adjusts something: a cuff, a curtain, your collar
-
-**The others, so far**: She knows Hepzibah's hand, and has read in it about a Mr Tallack who's good with his. She doesn't know any of the rest. She's bought a hat on Cuff Street from a Miss Hocking, and thought her overfamiliar and rather good.
-
-## Speaks Up When
-
-- Anyone proposes telling the city anything
-- A man with this in him is left alone near anything that burns
-- Somebody of thirty tells her that she'll feel differently when she's older
-- Someone's daughter is discussed as if she were a chess piece, unless Gwenifer's doing it
-
-**Strong opinions**: Lies are what civilised people live in, like houses. The Board is greedy, and it's also the reason the hospitals are warm. Courage is mostly bad planning
-**Role in the group**: The one who asks what happens afterwards
-
-## Acts Privately When
-
-- Tryphena's safety can be bought with somebody else's
-- She doubts somebody: she'll read their letters, and put them back in order
-- She sees a chance to make sure that a dangerous paper is burnt
-
-**Secrecy style**: Immaculate. She tells you a smaller secret in the same breath
-**Lines they won't cross**: She won't hand a woman to the Office with her own hands
+> "I am not unkind. I have merely seen it tried."
 
 ## Inner Conflict
 

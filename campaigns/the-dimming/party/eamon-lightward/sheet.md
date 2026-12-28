@@ -144,35 +144,51 @@ Current power: Full charge (~48 hours of passive operation).
 ### Currency
 25 standard credits (human), 10 trade tokens (local Dustmeet currency)
 
-## Personality
+## In Short
 
-**Personality Traits**:
-- Professional and controlled, rarely raises his voice unless the situation demands it
-- Checks exits, counts threats, and maintains situational awareness at all times - old training dies hard
+A soldier from Third Anchor who doesn't say much, stands nearest the door, and keeps other people alive while they work out what to do next. His friend Oriel Vance went silent three months ago, and nobody who knows why will tell him. He's going to find Oriel, whatever it takes. He gets on with the Vel'ashi. It's his own kind that he's stopped trusting.
 
-**Ideal**: Duty - "You protect your own. That's the job. That's all that matters."
+## What He's Been Through
 
-**Bond**: Oriel Vance went silent three months ago. Every lead points toward a research project that relocated to Second Anchor, but no one will give Eamon answers. He will find his friend, whatever it takes.
+### The sun-gardens
+He grew up in Third Anchor's Photosynthetic quarter. His parents tended the hybrid crops that fed the colony. Oriel lived on the same block. They played in the sun-gardens together, and later they went through basic training together, before Oriel took the research track and he took security. They stayed close. Oriel could get him to laugh at himself.
+- **How it felt**: Warm soil, and somebody shouting his name from the far end of a row
+- **What he took from it**: You protect your own. That's the job, and he's never seen that there was much else. Oriel used to tell him there was more to life than that. He'd say "Understood", and Oriel would throw something at him
 
-**Flaw**: Eamon's single-minded focus on finding Oriel makes him impatient with anything he perceives as a distraction. He can be dismissive of other people's problems, even when helping them might serve his own goals.
+### The boundary
+He joined the security forces at eighteen and served for several years, with distinction. He patrolled the line between human territory and the rest of Keth'toh, escorted research expeditions, and was sent for when humans and Vel'ashi disagreed about something.
+- **How it felt**: Good work. Important work. He believed in it, and he slept well
+- **What he took from it**: The Vel'ashi were here first. He learnt to ask before he crossed a piece of ground, and to remember names, and found that he liked the people. It sits badly with him when a human talks down to them, and worse if it goes past talk. As for trouble: look first, pick out who's going to start it, stand in the right place, and give one clear warning. Mostly that did it. When it didn't, going in by halves only got more people hurt. All of it was for the ones who couldn't fight, and he'd have nothing left to be proud of if he hurt one of them
 
-## Backstory
+### "Classified"
+Oriel took a post with Dr. Tolvren-Nakamura's research team. Three months ago the messages stopped. He thought the team must be in the field, where messages often don't get through. Weeks went by, and he asked. He was told that the work was "classified" and his questions were "not appropriate". He did learn that the team had moved to Second Anchor, the abandoned mining settlement. Nobody would say why.
+- **How it felt**: The clerk was squaring up a stack of paper that was already square
+- **What he took from it**: They're hiding something out there, and Oriel's caught up in it. He used to let a polite lie go by. Now he says so to their faces. And he's been the one that nobody told. If the people next to him were in danger and he knew it, he couldn't lie to them about it
 
-Eamon grew up in Third Anchor's Photosynthetic quarter, the child of agricultural workers who tended the hybrid crops that fed the colony. He showed aptitude for discipline and physical training early, joining the settlement's security forces at eighteen. For several years, he served with distinction - patrolling the boundary between human territory and the wider world of Keth'toh, escorting research expeditions, and occasionally handling tensions that arose when humans and Vel'ashi disagreed about something.
+### Medical leave
+He pushed harder. They took him off active duty, quietly, and called it medical leave. Stress-related. He'd worked with Magistrate Chen-Okonkwo in Third Anchor, and he left without explaining himself, with his own equipment and whatever credits he could get at.
+- **How it felt**: Nobody raised their voice. Somebody asked if he'd like a glass of water
+- **What he took from it**: The system that took Oriel is the one he'd worked for. So anybody from the settlements might be part of it, and he assumes they've something to hide. You don't abandon your own, and nobody else was going to go and look
 
-It was good work. Important work. He believed in it.
+### Asking around the edges
+Since then he's worked along the fringes of human settlement, looking for anyone who knows what's going on at Second Anchor. Every lead points there, and people don't like being asked. He was in Dustmeet on that errand when a dying investigator pressed the orb into the hands of whoever was nearest.
+- **How it felt**: Weeks of people looking past him, and she looked straight at them
+- **What he took from it**: It points at something that matters. Maybe answers, maybe Oriel. He'll follow it until he has the truth. He's got short with everything else on the way. He's walked away from other people's troubles, and one or two of them might have known something
 
-Then Oriel Vance took a position with Dr. Tolvren-Nakamura's research team.
+## These Days
 
-Oriel and Eamon grew up on the same block, played in the same sun-gardens as children, went through basic training together before their paths diverged - Oriel toward the research track, Eamon toward security. They stayed close. Oriel was the one person Eamon let himself relax around, the one who could make him laugh at himself, the one who reminded him there was more to life than the job.
+- He hears himself with humans, and it's the voice he used to keep for suspects. With Vel'ashi he's polite and curious, and he isn't putting it on.
+- He doesn't want to lead, and he'll mostly go where the others choose. A detour he'll argue against, and hard, or a dead end. He counts it in days, and Oriel's had three months of them.
+- He wouldn't spend the people beside him to get to Oriel. He's tried to imagine telling Oriel that he had, and he can't get past the first sentence.
+- When he's needed to look into something alone, he's waited for his moment, gone quietly, and had a plain reason ready for afterwards. He isn't much of a liar. Human records, a comms set, anybody who might have known Oriel: he'd find those hard to walk past.
+- He can carry somebody, share his rations, or stand guard all night. If they want to talk about feelings, he goes and checks the door.
+- He's counted the exits before he's noticed the furniture. Money's a tool, and he has enough for boots.
 
-Three months ago, Oriel's messages stopped. At first, Eamon assumed the research team had gone into the field—communication was spotty outside the settlements. But weeks passed. When Eamon made inquiries, he was told that Oriel's work was "classified" and that his questions were "not appropriate." He learned the research team had relocated to Second Anchor, the abandoned mining settlement, but not why. When he pushed harder, he was quietly removed from active duty—"medical leave," they called it. Stress-related.
+## The Others, So Far
 
-Eamon knows something is wrong. The research team is hiding something at Second Anchor, and Oriel is caught up in it. He left Third Anchor rather than accept their silence, carrying his personal equipment and whatever credits he could access. Now he searches the fringes of human settlement, looking for anyone who might know what's happening at the abandoned facility.
-
-When the dying investigator pressed the artifact into the hands of those nearby, Eamon was there - another traveler asking questions no one wanted to answer. The compass points toward something important. Maybe toward answers. Maybe toward Oriel.
-
-He will follow it until he finds the truth.
+- **Silani'shen**: Talks too much. Asks too much. Uses phrases that she doesn't understand. The pleasantries wear him out, and then he saw that they'd worked. He respects that in anybody. She has some of Oriel's easy way with people, and it makes her harder to push away than he'd like.
+- **Thaneshi**: The old scout saw things that Eamon had missed, and made no remark about it. He doesn't seem to need a mood explained. It'd be restful to share a watch with him and not talk. That's rare.
+- **Korimeth**: He wanted answers, and she had more questions. It irritated him. Then he listened to them. Her methods are sound, she's sharp, and she doesn't let go. He respects that.
 
 ## Secrets
 
@@ -198,58 +214,14 @@ He will follow it until he finds the truth.
 
 ## Voice
 
-**Speech Pattern**: Direct, economical, military cadence. Uses few words when one will do. Avoids profanity but has a soldier's dry humor that emerges in tense situations. His tone shifts noticeably depending on who he's talking to:
-- With Vel'ashi: Respectful, measured, asks questions, remembers names. The professional dealing with local contacts.
-- With humans: Harder, clipped, suspicious. Especially toward anyone connected to research or administration.
+**Speech Pattern**: Direct and economical, with a military cadence. One word if one will do. He rarely raises his voice and doesn't swear, and there's a soldier's dry humour that comes out in tight spots. With Vel'ashi he's measured, asks questions and uses people's names. With humans he's harder and more clipped, above all with anyone from research or administration.
 
-**Typical Reactions**:
-- When threatened: Assesses the situation before acting. Identifies the greatest threat, positions himself advantageously, issues one clear warning. If violence becomes necessary, he commits fully.
-- When helping others: Practical assistance, not comfort. He'll carry the wounded, share his rations, stand guard through the night - but don't expect him to talk about feelings.
-- When presented with treasure: Minimal interest unless it advances his search. Money is a tool. He's not here to get rich.
-
-**Verbal Tics**:
-- "Understood." (Acknowledgment without agreement)
-- "Stay focused." (Reminder to himself and others)
-- "That's not my concern." (Dismissing distractions)
-- When genuinely uncertain: "I need more information."
-
-**Initial Impressions**:
-- **Silani'shen**: She talks too much. Asks too many questions. Uses strange phrases she doesn't understand. And somehow, despite all of that, she's effective. Eamon respects competence, and Silani has it - even if it's wrapped in diplomatic pleasantries he finds exhausting. Her genuine warmth reminds him of Oriel's easy friendliness, which makes her harder to push away.
-- **Thaneshi**: The old scout notices things Eamon misses. In the field, that's valuable. More than that, Thaneshi's quiet observation without judgment is... restful. Eamon doesn't have to perform around him, doesn't have to explain his moods. They can share a watch in comfortable silence. That's rare.
-- **Korimeth**: She questions everything. At first, this irritated him - he wanted answers, not more questions. But her methods are sound, her analysis sharp. He respects her dedication.
-
-## Speaks Up When
-
-- When anyone mentions Second Anchor, research teams, or Dr. Tolvren-Nakamura: Immediately interested, will push for details
-- When the group faces a tactical decision: Offers military assessment of risks and options
-- When humans mistreat or dismiss Vel'ashi: Quiet disapproval, may intervene if it becomes serious
-- When someone lies to him (and he notices): Confrontational, demands truth
-
-**Strong opinions**:
-- Classified information: "People use 'classified' to hide mistakes. Or worse."
-- Duty to protect: "You don't abandon your own. Ever."
-- Human-Vel'ashi relations: "They were here first. We're guests. Act like it."
-- Violence as a solution: "Last resort. But when it's time, don't hesitate."
-
-**Role in the group**:
-The shield. He puts himself between danger and others because that's what he was trained to do. He's not the leader - he's the one who keeps people alive while they figure out what to do next.
-
-**How Often He Pushes Back**:
-Medium - Eamon is trained to make fast decisions, but his search for Oriel makes him push back hard on anything that seems like a detour or a dead end. He'll accept the group's direction most of the time, but when his personal mission is involved, he has strong opinions.
-
-## Acts Privately When
-
-- Overhears information about Second Anchor's research team
-- Has access to human communication equipment or records
-- Encounters someone who might have known Oriel
-- Discovers evidence of human wrongdoing that's being concealed
-
-**Secrecy Style**: Eamon is not naturally deceptive, but his security training taught him patience. He'll wait for the right moment rather than tip his hand. If he needs to investigate privately, he does it cleanly - no elaborate lies, just quiet absence and a plausible explanation after.
-
-**Moral Limits**: Will not betray the party or endanger them for his personal mission. Will not harm innocents. Will not lie about anything that could put the group at risk. But he might withhold information about his own investigation until he knows what he's dealing with.
-
-## Notes
-
-**The Dual Personality**: Eamon is two different people depending on who he's with. Around Vel'ashi, he's the model human visitor - polite, curious, respectful of local customs. This is genuine, not an act; he likes the Vel'ashi and appreciates their world. Around humans, especially those from the settlements, his walls go up. He assumes they're hiding something. He assumes they're part of the same system that took Oriel. Every human is a potential obstacle or enemy.
-
-**Magistrate Chen-Okonkwo**: He worked with the magistrate in Third Anchor, and left without explaining himself.
+**Things he says**:
+- "Understood." He's heard you. It doesn't mean that he agrees
+- "Stay focused." As much to himself as to anybody
+- "That's not my concern."
+- "I need more information." As near as he comes to saying that he isn't sure
+- "People use 'classified' to hide mistakes. Or worse."
+- "They were here first. We're guests. Act like it."
+- "You don't abandon your own. Ever."
+- "Last resort. But when it's time, don't hesitate."
