@@ -85,12 +85,13 @@ func TestSomebodyIsStoppedOnceForAllThatALineGivesAway(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	both := telling{Reveals: []string{"The map", "The debt"}, MovedBy: movedBy[0], Because: "They'll need to know"}
+	both := telling{Reveals: []string{"The map", "The debt"}}
 	heard := table.hears("ossara", nil)
 	_, err := table.letSlip(table.turn, "ossara", both, heard)
-	if err == nil || !strings.Contains(err.Error(), "burnt The map") || !strings.Contains(err.Error(), "burnt The debt") || !strings.Contains(err.Error(), "just as it was") {
+	if err == nil || !strings.Contains(err.Error(), "burnt The map") || !strings.Contains(err.Error(), "burnt The debt") || !strings.Contains(err.Error(), "say why in moved_by") {
 		t.Fatalf("she was told %v", err)
 	}
+	both.MovedBy, both.Because = movedBy[0], "They'll need to know"
 	if _, err := table.letSlip(table.turn, "ossara", both, heard); err != nil {
 		t.Errorf("she'd said why, and was stopped again: %v", err)
 	}
@@ -206,7 +207,7 @@ func TestWhatSomebodyCameToTellNeedsNoRoll(t *testing.T) {
 		if told := strings.Contains(fake.given["Currodze"].String(), "came here to tell them, once and no more: who did it."); told != (c.tells != "") || strings.Contains(heardFirst, "come here to tell them") {
 			t.Errorf("%+v: was told that they'd come to say it: %v, and then %q", c, told, heardFirst)
 		}
-		if told := strings.Contains(heardFirst, "your moment to tell them: who did it."); told != (c.cued != "" && c.tells == "") {
+		if told := strings.Contains(heardFirst, "could tell them now: who did it. You know that, and you decide"); told != (c.cued != "" && c.tells == "") {
 			t.Errorf("%+v: was told that it's their moment: %v", c, told)
 		}
 		if told := strings.Contains(heardFirst, "your moment to tell them what you came here to."); told != (c.cued != "" && c.tells != "") {
@@ -328,5 +329,33 @@ func TestWhatSomebodyCameToTellIsToldOnce(t *testing.T) {
 	}
 	if told := table.secretive(id); told != "" {
 		t.Errorf("told that again: %q", told)
+	}
+}
+
+// Somebody who has already said why isn't asked again, unless it would reach the very
+// person they're keeping it from.
+func TestSomebodyWhoSaysWhyIsntStopped(t *testing.T) {
+	for above, stopped := range map[string]bool{"": false, "Lasinne, whose it was": true, "Tsveri, who'd laugh": false} {
+		table := opened(t, game.Event{Kind: game.Kept, Actor: "ossara", Secret: &game.Secret{Name: "The map", What: "She burnt it.", Why: "Shame.", Above: above}, SeenBy: []string{game.GM, "ossara"}})
+		now := &turn{who: "ossara"}
+		line := telling{Reveals: []string{"The map"}, MovedBy: movedBy[1], Because: "They took the blame"}
+		if _, err := table.letSlip(now, "ossara", line, withGM(four)); (err != nil) != stopped {
+			t.Errorf("kept above all from %q: %v", above, err)
+		}
+		if _, err := table.letSlip(now, "ossara", line, withGM(four)); err != nil {
+			t.Errorf("kept above all from %q, and stopped twice: %v", above, err)
+		}
+	}
+}
+
+// Somebody told that the one thing they're hiding is no secret has nothing left to
+// hold out for.
+func TestWhatSomebodyCouldTellIsTheirsToDecide(t *testing.T) {
+	const what = "who poisoned the well"
+	if told := couldTell(what); !strings.Contains(told, "you decide whether") || !strings.Contains(told, "put them off or lie") || strings.Contains(told, "no secret") {
+		t.Errorf("told %q", told)
+	}
+	if told := cameFor(what); !strings.Contains(told, "How you say it, and when, is up to you") || strings.Contains(told, "no secret") {
+		t.Errorf("somebody who came to say it was told %q", told)
 	}
 }

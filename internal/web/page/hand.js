@@ -273,6 +273,8 @@ const does = {
   quietly: () => { draft.unmet = !draft.unmet; build() },
   offer: () => { draft.offer = !draft.offer; build() },
   welcome: () => { draft.welcome = !draft.welcome; build() },
+  seek: () => { draft.seek = !draft.seek; build() },
+  make: () => { draft.make = !draft.make; build() },
   vow: () => { draft.vow = !draft.vow; build() },
   itsme: () => { draft.itsme = !draft.itsme; build() },
   sing: () => { draft.sung = !draft.sung; build() },

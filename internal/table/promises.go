@@ -82,7 +82,7 @@ func (t *Table) outcomeTool() seat.Tool {
 			seat.Number("which", "Its number, from the list you're given."),
 			seat.OneOf("how", "What came of it.", game.PromiseKept, game.PromiseBroken, game.LetOff),
 			seat.List("known_to", "Everyone in play who knows that this came of it. Leave out anyone who'd still be waiting.")),
-		gmTool(t, t.outcome))
+		during(t, game.GM, wondering, t.outcome))
 }
 
 // vowed is who a promise in somebody's words is made to, if there's one in them.

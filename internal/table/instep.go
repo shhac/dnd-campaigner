@@ -27,6 +27,20 @@ var putRight = map[string]string{
 	continuity.Time:   "Use pass_time, or put the hour right in what you tell them.",
 }
 
+// lag is something for the GM to put right when they next have a turn, unless somebody
+// has seen to the place by then.
+type lag struct {
+	place, line string
+	after       int
+}
+
+// misleads is whether people would do something they can't by going by this: speak to
+// somebody who has gone, or walk through a door that's shut. A bucket that's empty by now
+// can wait.
+func misleads(l continuity.Lag) bool {
+	return l.About == continuity.People || l.About == continuity.Ways
+}
+
 // handsOn hands over, once somebody else has read what's asked for anything that
 // gives a secret away, and what has happened for anything the record has missed.
 // Both are only advice, and are read at once, because everybody is waiting.
@@ -55,8 +69,9 @@ func (t *Table) handsOn(ctx context.Context, a handOverArgs) (string, error) {
 	return gmTool(t, t.handOver)(ctx, a)
 }
 
-// behind warns the GM, once in a turn, of whatever on record the story has left
-// behind. It doesn't hold the table while it waits.
+// behind stops the GM, once in a turn, if what's on record of who is where or how to
+// get about has been left behind by the story. The rest keeps until their next turn. It
+// doesn't hold the table while it waits.
 func (t *Table) behind(ctx context.Context) error {
 	if t.Compare == nil {
 		return nil
@@ -76,14 +91,30 @@ func (t *Table) behind(ctx context.Context) error {
 	t.mu.Lock()
 	defer t.mu.Unlock()
 	t.compared = len(t.Log.Events())
-	if len(lags) == 0 || !now.once(notInStep) {
+	t.lagging = nil
+	for _, l := range lags {
+		line := fmt.Sprintf("- On record, at %q: %s. But then this: “%s”. %s", l.Where, sentence(l.Still), game.Unquoted(l.Words), putRight[l.About]+t.missed(s, l, story))
+		t.lagging = append(t.lagging, lag{t.samePlace(l.Where), line, t.compared})
+	}
+	if !slices.ContainsFunc(lags, misleads) || !now.once(notInStep) {
 		return nil
 	}
-	lines := []string{"What everyone goes by no longer fits what has happened, and they're about to act on it:"}
-	for _, l := range lags {
-		lines = append(lines, fmt.Sprintf("- On record, at %q: %s. But then this: “%s”. %s", l.Where, sentence(l.Still), game.Unquoted(l.Words), putRight[l.About]+t.missed(s, l, story)))
-	}
+	lines := append([]string{"What everyone goes by no longer fits what has happened, and they're about to act on it:"}, t.lagged()...)
 	return seat.Refusal(strings.Join(append(lines, "Put it right, then hand over again. If the record is right as it is, hand over again just as you did."), "\n"))
+}
+
+// lagged is what's still to be put right, which the GM is told of only once.
+func (t *Table) lagged() []string {
+	var lines []string
+	for _, l := range t.lagging {
+		if !slices.ContainsFunc(t.Log.Events()[l.after:], func(e game.Event) bool {
+			return (e.Kind == game.Described || e.Kind == game.Altered) && strings.EqualFold(e.Place, l.place)
+		}) {
+			lines = append(lines, l.line)
+		}
+	}
+	t.lagging = nil
+	return lines
 }
 
 const notInStep = "a record that has fallen behind"

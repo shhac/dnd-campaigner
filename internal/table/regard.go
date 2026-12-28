@@ -57,6 +57,9 @@ func (t *Table) journal(now *turn, id string, a journalArgs) (string, error) {
 		return "", seat.Refuse("You've written that already. Choose with grow.")
 	}
 	if len(a.People) == 0 || (now.closing() && !game.Outside(id)) {
+		if strings.TrimSpace(a.Text) == "" {
+			return "", seat.Refuse("Put what you want to remember in text. The rest goes with it.")
+		}
 		if err := needs(a.Text); err != nil {
 			return "", err
 		}
@@ -108,8 +111,10 @@ func (t *Table) regards(id string, all []regardArgs) (notes []game.Event, strang
 
 // prompted is when each person was last asked for their notes, and about whom.
 type prompted struct {
-	at  int
-	who map[string]int
+	at     int
+	who    map[string]int
+	before *prompted // how it was before they were last asked, until they've written
+	again  bool      // they've been asked that twice
 }
 
 // dealings is whoever somebody has seen enough of since they last wrote about
@@ -182,11 +187,14 @@ func (t *Table) ponder(id string, who []string) string {
 	for _, other := range who {
 		about[other] = last
 	}
-	t.prompted[id] = prompted{at: last, who: about}
+	before := t.prompted[id]
+	before.before = nil
+	t.prompted[id] = prompted{at: last, who: about, before: &before}
 	return fmt.Sprintf("use journal to note, under people, what you make of them now: %s. A sentence or two each, in your own words: what they are to you, how you feel about them, and what's unsettled. Leave out anybody nothing has changed with.", strings.Join(t.namesTo(id, who[:min(maxAbout, len(who))]), ", "))
 }
 
-// pondering is that, as a turn starts.
+// pondering is that, for once they've had their turn. Asked before it, they'd break off
+// from whatever was going on, and write down what they hadn't done yet.
 func (t *Table) pondering(id string) string {
 	if t.seated(id) {
 		return ""
@@ -195,7 +203,26 @@ func (t *Table) pondering(id string) string {
 	if len(who) == 0 {
 		return ""
 	}
-	return "Before anything else, " + t.ponder(id, who) + " Then take your turn.\n\n"
+	return "\n\nThat first. Once you've done everything you're going to this turn, and not before, " + t.ponder(id, who)
+}
+
+// unwritten has somebody be asked once more, next time, if they've had their turn and
+// forgotten.
+func (t *Table) unwritten(id string) {
+	asked := t.prompted[id]
+	if asked.before == nil {
+		return
+	}
+	wrote := slices.ContainsFunc(t.Log.Events()[asked.at:], func(e game.Event) bool {
+		return e.Actor == id && (e.Kind == game.Noted || e.Kind == game.Journal)
+	})
+	if before := *asked.before; !wrote && !before.again {
+		before.again = true
+		t.prompted[id] = before
+		return
+	}
+	asked.before, asked.again = nil, false
+	t.prompted[id] = asked
 }
 
 // recollect is what somebody has noted of whoever has joined them, or whom

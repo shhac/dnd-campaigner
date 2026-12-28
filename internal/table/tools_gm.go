@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/shhac/dnd-campaigner/internal/campaign"
 	"github.com/shhac/dnd-campaigner/internal/game"
 	"github.com/shhac/dnd-campaigner/internal/seat"
 )
@@ -57,8 +58,8 @@ func (t *Table) gmTools() []seat.Tool {
 		seat.NewTool("narrate", "Describe what the party perceives. People speak for themselves, so don't write their words here: cue them.",
 			seat.Object(seat.Text("text", "Prose for the players. No DCs, no numbers, nothing they couldn't perceive."), to),
 			narrating(t, vetted(t, t.narrated, gmTool(t, func(now *turn, a narrateArgs) (string, error) {
-				if spoken.MatchString(a.Text) {
-					return "", seat.Refuse("Someone speaks in that. Leave their words out and cue them instead. If it's something written, put it in *asterisks*.")
+				if err := t.putsWords(now, a.Text); err != nil {
+					return "", err
 				}
 				if err := t.unmasking(now, t.narrated(a)); err != nil {
 					return "", err
@@ -111,6 +112,24 @@ func (t *Table) gmTools() []seat.Tool {
 			gmTool(t, t.endBeat)),
 		t.handOverTool(),
 	))
+}
+
+// putsWords stops the GM from speaking for people. Once it has been asked, it can still
+// give the words of somebody who isn't in play, such as a voice in somebody's head or a
+// shout from a crowd.
+func (t *Table) putsWords(now *turn, text string) error {
+	if !spoken.MatchString(text) {
+		return nil
+	}
+	const instead = "Someone speaks in that. Leave their words out and cue them instead. If it's something written, put it in *asterisks*."
+	s := t.state()
+	if slices.ContainsFunc(s.Outsiders(), func(id string) bool { return campaign.Named(text, s.Cast[id].Name, t.knownAs(id)) }) {
+		return seat.Refuse(instead)
+	}
+	if now.once("words of nobody's") {
+		return seat.Refuse("%s If they aren't the words of anybody in play, such as a voice in somebody's head or a shout from a crowd, do it again just as it was.", instead)
+	}
+	return nil
 }
 
 // gmTool is one that moves the game on, which stops once the GM has handed over

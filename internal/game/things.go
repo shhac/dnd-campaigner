@@ -27,6 +27,8 @@ type Exchange struct {
 	// Unlisted is somebody giving away something small that nobody had written down
 	// that they had.
 	Unlisted bool `json:"unlisted,omitempty"`
+	// Made is whoever has it having just made it.
+	Made bool `json:"made,omitempty"`
 	// Offered is whoever got it having taken it as offered to them.
 	Offered bool           `json:"offered,omitempty"`
 	Left    map[string]int `json:"left,omitempty"`
@@ -161,6 +163,8 @@ func (x Exchange) How(name func(id string) string, noticed bool) (who, how strin
 	switch {
 	case x.Missed:
 		return name(x.From), "finds " + what + " gone"
+	case x.Made:
+		return name(x.To), "makes " + what
 	case x.From == "":
 		return name(x.To), "gets " + what
 	case x.To == "":

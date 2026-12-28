@@ -24,7 +24,7 @@ const (
 
 	earned = "you'd tell someone who'd earned it"
 	never  = "you never tell"
-	came   = "it's what you came here to tell"
+	came   = "you've chosen to tell them what you were just told you could"
 
 	maxSecret = 400
 )
@@ -207,7 +207,9 @@ func (t *Table) letSlip(now *turn, id string, a telling, heard []string) ([]stri
 	for _, k := range t.secrets(id) {
 		news := t.strangersTo(id, k.Name, k.Knows, heard, told)
 		if slices.Contains(named, k.Name) && len(news) > 0 {
-			out = append(out, outing{k, strings.Join(t.namesTo(id, news), ", ")})
+			names := t.namesTo(id, news)
+			worst := slices.ContainsFunc(names, func(name string) bool { return campaign.Named(k.Above, name) })
+			out = append(out, outing{k, strings.Join(names, ", "), worst})
 		}
 	}
 	return named, t.weighs(now, id, out, a)
@@ -216,20 +218,22 @@ func (t *Table) letSlip(now *turn, id string, a telling, heard []string) ([]stri
 // outing is a secret, and the names of those who'd now hear it for the first time.
 type outing struct {
 	game.Secret
-	news string
+	news  string
+	worst bool // one of them is whom it's kept from above all
 }
 
 // weighs makes one of the party think before secrets are out, and say what is
 // moving them. What they then do is up to them. They're stopped once for all that
-// something gives away, not once for each.
+// something gives away, not once for each, and not at all if they've said why already,
+// unless somebody would hear whom they keep it from above all.
 func (t *Table) weighs(now *turn, id string, out []outing, a telling) error {
+	saidWhy := a.MovedBy != "" && strings.TrimSpace(a.Because) != ""
 	var stakes []string
 	for _, o := range out {
-		if now.once("telling " + o.news + " of " + o.Name) {
+		if (!saidWhy || o.worst) && now.once("telling "+o.news+" of "+o.Name) {
 			stakes = append(stakes, o.stakes())
 		}
 	}
-	saidWhy := a.MovedBy != "" && strings.TrimSpace(a.Because) != ""
 	if len(stakes) > 0 {
 		if now.torn {
 			stakes = append(stakes, "The roll you made doesn't decide this. You do.")
@@ -330,7 +334,7 @@ func (t *Table) cameToTell(id string) string {
 	if tells == "" || t.heard.again(id, "tells", tells) || !talking {
 		return ""
 	}
-	return "What you've come here to tell them: " + freelyTold(tells)
+	return "What you've come here to tell them: " + cameFor(tells)
 }
 
 // sameNews is whether two accounts of something to be told are the same one, give or
@@ -349,11 +353,18 @@ func sameNews(one, other string) bool {
 	return 3*shared >= 2*len(those) && shared > 0
 }
 
-// freelyTold is something that somebody outside the party can tell without thinking
-// twice, and how they say so.
-func freelyTold(what string) string {
-	return ended(what) + " That's no secret from them, so say it when you're ready to. If it counts as giving something away, how_tightly is “" + came + "”. Only that is. Whatever else you're keeping, you keep as closely as ever.\n\n"
+// cameFor is what somebody outside the party came to say.
+func cameFor(what string) string {
+	return ended(what) + " How you say it, and when, is up to you, and so is what you ask for it." + withoutThinking
 }
+
+// couldTell is what the GM thinks somebody might say now. Whether they do is for them:
+// told that it's no secret, they'd hand over the one thing they had to lose.
+func couldTell(what string) string {
+	return ended(what) + " You know that, and you decide whether they hear it. What would you lose by it, and what would you gain? You can tell them all of it or some, want something for it first, put them off or lie." + withoutThinking
+}
+
+const withoutThinking = " If you do tell them, and it counts as giving something away, how_tightly is “" + came + "”. Only that is. Whatever else you're keeping, you keep as closely as ever.\n\n"
 
 // keeping is all that somebody is keeping to themselves, and what each thing is
 // called.

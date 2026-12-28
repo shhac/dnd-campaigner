@@ -303,8 +303,8 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			if split && strings.Contains(company, "V") {
 				later = "GVTM"
 			}
-			use("act", m{"text": say(me+"-act", company), "leaves": say(me+"-leaves", later)})
-			use("act", m{"text": say(me+"-hidden", "G"+me), "hidden": true, "mood": "hurt", "leaves": say(me+"-bolt", "G"+me)})
+			use("act", m{"text": say(me+"-act", company), "leaves": say(me+"-leaves", later), "to_find_out": say(me+"-seeks", "G"+me)})
+			use("act", m{"text": say(me+"-hidden", "G"+me), "hidden": true, "mood": "hurt", "leaves": say(me+"-bolt", "G"+me), "makes": say(me+"-makes", "G"+me)})
 			use("act", m{"text": say(me+"-misplaced", ""), "to": []string{"Lasinne"}})
 			use("keep", m{"name": say(me+"-kept", "G"+me), "what": say(me+"-what", "G"+me), "why": say(me+"-why", "G"+me), "above_all": say(me+"-above", "G"+me)})
 			if turn > 1 {
@@ -427,6 +427,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("end_beat", m{"summary": say("summary", "G")})
 			use("aim", m{"what": "<<aim-above=GV>>", "who": []string{"Verdakho"}})
 			use("aim", m{"what": "<<aim-below=GDLO>>", "who": []string{"Drakkenne", "Lasinne", "Ossara"}})
+			use("hand_over", handTo("Verdakho", "Drakkenne", "Lasinne", "Ossara")) // and is told who is waiting to hear what they found
 			use("hand_over", handTo("Verdakho", "Drakkenne", "Lasinne", "Ossara"))
 		case 3, 4:
 			if turn == 3 {
@@ -436,6 +437,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 				above = "GVTM"
 			}
 			for range 2 { // it may be too soon to cut away, and then it takes asking twice
+				use("hand_over", handTo("Tsveri", "Verdakho")) // and is told who is waiting to hear what they found
 				use("hand_over", handTo("Tsveri", "Verdakho"))
 			}
 		default:
@@ -448,6 +450,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 				use("strike", m{"who": "Drakkenne", "by": "<<fist=" + below + ">>", "to_hit": 20, "mode": "advantage", "damage": "1", "to": []string{"Lasinne", "Ossara", "Currodze"}})
 			}
 			use("end_beat", m{"summary": say("summary", "G")})
+			use("hand_over", handTo("Lasinne")) // and is told who is waiting to hear what they found
 			use("hand_over", handTo("Lasinne"))
 		}
 		return nil
@@ -538,7 +541,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Lasinne nudge-V1=L",
 		"Drakkenne hurt2=GD", "Lasinne hurt-below2=GDLOC", "Drakkenne ill-notes2=GD", "Ossara lit2=GDLOC", "gm marked2=G",
 		"Verdakho sent2=GV", "Verdakho plan-v1=GV", "Currodze square-first=" + everyone, "Ossara loose-stone=GO", "Tsveri bells=GVTM", "Tsveri roof=GVTM", "Tsveri street=GVTM", "Mardvex bells=GVTM", "Mardvex ledge=GM", "Lasinne square-later=GDLOC", "gm ledge=GM",
-		"Tsveri rope-gone=GVTM", "Mardvex rope-cut=GM", "Lasinne square-lamp=GDLOC", "Drakkenne O-amid1=" + everyone, "Ossara O-bolt1=GO", "gm O-bolt1=GO",
+		"Tsveri rope-gone=GVTM", "Mardvex rope-cut=GM", "Lasinne square-lamp=GDLOC", "Drakkenne O-amid1=" + everyone, "Ossara O-bolt1=GO", "gm O-bolt1=GO", "gm O-seeks1=GO", "Ossara O-seeks1=GO", "gm O-makes1=GO", "Ossara O-makes1=GO",
 		"Ossara O-kept1=GO", "gm O-what1=GO", "Ossara O-above1=GO", "Ossara power=GO", "gm power=GO", "gm asked=GO", "gm look=G", "Verdakho lent2=GV", "Drakkenne fury=GD",
 		"Drakkenne due=GD", "gm due-gm=G", "Ossara due-below=GDLOC",
 		"Drakkenne trinket=GD", "Drakkenne trinket-notes=GD", "Lasinne jewel=GDLOC", "Ossara jewel-notes=GO", "Drakkenne theft=GD",

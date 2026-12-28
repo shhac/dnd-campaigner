@@ -116,6 +116,7 @@ func (t *Table) take(ctx context.Context, now *turn, ask, reminder string) (*tur
 		return now, nil
 	}
 	t.turned[now.who] = len(t.Log.Events())
+	t.unwritten(now.who)
 	for _, id := range t.addressed(t.Log.Events()[before:]) {
 		t.spokenTo[id] = now.who
 	}

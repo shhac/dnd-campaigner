@@ -18,8 +18,8 @@ export const moves = {
   },
   act: {
     name: 'Do', sent: 'Done. Add something more, or you’re done.', tab: () => true, asks: p => `What ${p.name} does, such as: ${p.name} sits down.`, send: () => 'Do it',
-    details: () => [...spending(), ...healing(), unseen(), face()],
-    args: text => ({ text, using: using(), healing: healed(), hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
+    details: () => [...spending(), ...healing(), unseen(), face(), ...seeking(), ...making()],
+    args: text => ({ text, to_find_out: (draft.seek && draft.sought.trim()) || undefined, makes: (draft.make && draft.made.trim()) || undefined, using: using(), healing: healed(), hidden: draft.hidden || undefined, mood: draft.mood || undefined }),
   },
   try: {
     name: 'Try', tab: () => true, asks: p => `What ${p.name} attempts, but not how it goes. Then your turn is over.`, send: () => 'Try it',
@@ -99,7 +99,7 @@ export const moves = {
 export const once = () => ({
   whisper: false, to: [], hidden: false, sung: false, loud: false, mood: '', spend: false, using: {}, heal: '',
   far: '', along: [], asking: false, unmet: false, until: '', trigger: '', hope: '', offer: false, loot: '', robbed: '', welcome: false, garb: '', guise: '', itsme: false,
-  vow: false, vowed: '', sworn: '', label: '', reason: '',
+  seek: false, sought: '', make: false, made: '', vow: false, vowed: '', sworn: '', label: '', reason: '',
 })
 const fresh = () => ({ ...once(), way: 'say', more: false, skill: '', over: '', place: '', pause: 'wait', given: null, outfit: '', whom: '', learnt: '', grow: '', react: '' })
 export const draft = fresh()
@@ -143,6 +143,12 @@ function promising() {
   const to = [...(heard.length > 1 ? [['', 'Everybody who hears']] : []), ...heard.map(p => [p.name, p.name])]
   return [button, choose('sworn', 'To', to), el('input', { name: 'vowed', value: draft.vowed, maxLength: 160, placeholder: 'Only some of those words? Which?', 'aria-label': 'Which of those words are the promise, if not all' })]
 }
+
+// seeking is what they want to find out by it, which the Game Master has to answer.
+const seeking = () => [toggle('seek', 'question', 'To find out…', draft.seek), ...(draft.seek ? [el('input', { name: 'sought', value: draft.sought, maxLength: 160, placeholder: 'What? Only the Game Master knows', 'aria-label': 'What you want to find out' })] : [])]
+
+// making is something that's theirs once they've made it.
+const making = () => [toggle('make', 'act', 'Makes…', draft.make), ...(draft.make ? [el('input', { name: 'made', value: draft.made, maxLength: 80, placeholder: 'What? Such as: the painted sign', 'aria-label': 'What it makes' })] : [])]
 
 // elsewhere is anywhere that they can't simply walk to.
 const elsewhere = () => el('input', { name: 'far', value: draft.far, maxLength: 80, placeholder: 'Where? Such as: the harbour', 'aria-label': 'Where you’re going' })

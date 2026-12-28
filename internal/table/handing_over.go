@@ -91,6 +91,9 @@ func (t *Table) nextUp(now *turn, a handOverArgs) ([]string, error) {
 	if err := t.unpaid(now); err != nil {
 		return nil, err
 	}
+	if err := t.unfound(now); err != nil {
+		return nil, err
+	}
 	if err := t.unreplied(); err != nil {
 		return nil, err
 	}

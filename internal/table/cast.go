@@ -63,7 +63,7 @@ func (t *Table) castGMTools() []seat.Tool {
 				seat.Text("who", "Who."),
 				seat.Text("prompt", "What is in front of them, in a sentence. Only they see this. Say what they notice or feel, not what to say."),
 				seat.Maybe(seat.Flag("won_over", "true if the party has earned or forced the truth out of them, as with a check that went well. Otherwise they may think better of telling a secret.")),
-				seat.Maybe(seat.Text("here_to_tell", "What this is their moment to tell, in a few words, if they'd tell it freely now and the party doesn't have to earn it. They can say that without thinking twice, and nothing else they're keeping."))),
+				seat.Maybe(seat.Text("here_to_tell", "Something they could tell now, in a few words, if the party doesn't have to earn it. It's put to them as their choice: they may tell it, want something for it, or hold it back, so listen for what they do say. Nothing else they're keeping comes any easier."))),
 			vetted(t, t.cued, t.cue)),
 		seat.NewTool("exit", "Let someone you brought in go, once they've left the story for now.",
 			seat.Object(seat.Text("who", "Who.")),
@@ -268,9 +268,9 @@ func (t *Table) cue(ctx context.Context, a cueArgs) (string, error) {
 	switch {
 	case tells == "":
 	case sameNews(tells, t.state().Cast[id].Tells): // which they have already, or are about to
-		asks = "This is your moment to tell them what you came here to.\n\n" + asks
+		asks = "This could be your moment to tell them what you came here to.\n\n" + asks
 	default:
-		asks = "What this is your moment to tell them: " + freelyTold(tells) + asks
+		asks = "Something you could tell them now: " + couldTell(tells) + asks
 	}
 	t.Thinking(id)
 	defer t.Thinking(game.GM)

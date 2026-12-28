@@ -293,7 +293,7 @@ func (t *Table) tellSwayed(to string, e game.Event) string {
 	how := swaying[strings.ToLower(strings.TrimSpace(e.Skill))]
 	verdict, show := how.failed, "Make that plain in what you say or do next. If they asked for something, say what they aren't getting. Repeating their terms sounds like agreeing to them."
 	if e.Worked {
-		verdict, show = how.worked, "Let it show in what you say or do next."
+		verdict, show = how.worked, "Let it show in what you say or do next. How you come round, and how far beyond that you go, is up to you."
 	}
 	if e.Untold {
 		show = "They can't tell yet, and it's up to you whether you let them."

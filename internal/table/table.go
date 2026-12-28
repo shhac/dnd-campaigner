@@ -146,6 +146,8 @@ type Table struct {
 	looked map[string]int
 	// compared is how much had happened when the record was last held up against it.
 	compared int
+	// lagging is what was found then that could wait for the GM's next turn.
+	lagging []lag
 	// timed is how much had happened when the clock was last seen to.
 	timed int
 	view  view

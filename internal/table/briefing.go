@@ -28,6 +28,9 @@ const (
 func (t *Table) gmBriefing(last bool) string {
 	s := t.state()
 	lines := append([]string{"[The table]", fmt.Sprintf("Scene %d of %d this session.", s.Beats+1, t.Settings.Beats)}, t.standing(s)...)
+	if late := t.lagged(); len(late) > 0 {
+		lines = append(append(lines, "What everyone goes by has fallen behind what happened. Put right whatever still matters:"), late...)
+	}
 	left := maxRounds - t.rounds
 	switch {
 	case last && t.lastScene():
@@ -116,6 +119,7 @@ func (t *Table) standing(s game.State) []string {
 	for _, a := range s.Pending {
 		lines = append(lines, fmt.Sprintf("Waiting for you to settle: %s, %s", t.name(a.Actor), a.Trying()+t.reaching(game.GM, a)))
 	}
+	lines = append(lines, t.soughtLines()...)
 	lines = append(lines, t.wantedLines(s)...)
 	return lines
 }
@@ -159,9 +163,9 @@ func (t *Table) addressing(id string) string {
 
 func (t *Table) asks(id string) (ask, reminder string) {
 	if game.Outside(id) {
-		return t.reminders(id) + fmt.Sprintf(castBriefing, t.addressing(id)), castReminder
+		return t.reminders(id) + fmt.Sprintf(castBriefing, t.addressing(id)) + t.pondering(id), castReminder
 	}
-	return t.reminders(id) + t.winding(id) + playerBriefing, playerReminder
+	return t.reminders(id) + t.winding(id) + playerBriefing + t.pondering(id), playerReminder
 }
 
 // winding tells one of the party that a scene is nearly over, so that nothing they
@@ -180,5 +184,5 @@ func (t *Table) winding(id string) string {
 
 // reminders are what somebody is told as their turn starts, whatever has happened.
 func (t *Table) reminders(id string) string {
-	return t.surroundings(id) + t.onTheWay(id) + t.isReady(id) + t.recollect(id) + t.bearings(id) + t.vows(id) + t.lessons(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id) + t.secretive(id) + t.habits(id) + t.pondering(id)
+	return t.surroundings(id) + t.onTheWay(id) + t.isReady(id) + t.recollect(id) + t.bearings(id) + t.vows(id) + t.lessons(id) + t.time(id) + t.clothes(id) + t.health(id) + t.used(id) + t.possessions(id) + t.exposed(id) + t.secretive(id) + t.habits(id)
 }

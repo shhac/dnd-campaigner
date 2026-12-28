@@ -41,7 +41,7 @@ func (t *Table) asThingsStand(id string) string {
 		parts = append(parts, inFront(aim))
 	}
 	if tells := s.Cast[id].Tells; tells != "" {
-		parts = append(parts, "What you came here to tell them, once and no more: "+strings.TrimSpace(freelyTold(tells)))
+		parts = append(parts, "What you came here to tell them, once and no more: "+strings.TrimSpace(cameFor(tells)))
 	}
 	if secrets, _ := t.keeping(id); secrets != "" {
 		parts = append(parts, strings.TrimSpace(secrets))

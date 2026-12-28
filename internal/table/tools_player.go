@@ -50,6 +50,8 @@ type (
 		Using  []useArgs `json:"using"`
 		Having string    `json:"having"`
 		Leaves string    `json:"leaves"`
+		Makes  string    `json:"makes"`
+		Seeks  string    `json:"to_find_out"`
 
 		Healing []healArgs `json:"healing"`
 		telling
@@ -80,7 +82,7 @@ func (t *Table) playerTools(id string) []seat.Tool {
 		conflicts = append(conflicts, c.When)
 	}
 	uses := append(usingField(spendable(character)), healingField(character)...)
-	more := append(slices.Clone(uses), tellingFields(id)...)
+	more := append(append(slices.Clone(uses), soughtField()), tellingFields(id)...)
 	return append(slices.Concat(t.thinkTools(id), t.readyTools(id)),
 		t.wardrobe(id),
 		t.sayTool(id),
@@ -142,7 +144,7 @@ func (t *Table) sayTool(id string) seat.Tool {
 
 func (t *Table) actTool(id, about string, more ...seat.Field) seat.Tool {
 	return seat.NewTool("act", about,
-		seat.Object(append([]seat.Field{seat.Text("text", "What your character does, as a full sentence that names them."), hiddenFlag(), moodField(), havingField(), leavingField()}, more...)...),
+		seat.Object(append([]seat.Field{seat.Text("text", "What your character does, as a full sentence that names them."), hiddenFlag(), moodField(), havingField(), leavingField(), makingField()}, more...)...),
 		during(t, id, playing, func(now *turn, a actArgs) (string, error) { return t.act(now, id, a) }))
 }
 
@@ -238,6 +240,13 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 	if err := t.leaving(a.Leaves); err != nil {
 		return "", err
 	}
+	if tooLong(a.Seeks, maxSought) {
+		return "", seat.Refuse("Say in to_find_out what you want to know in a sentence.")
+	}
+	thing, err := t.making(id, a.Makes)
+	if err != nil {
+		return "", err
+	}
 	hidden, err := t.sneaks(now, id, a.Hidden)
 	if err != nil {
 		return "", err
@@ -253,12 +262,19 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 		return "", err
 	}
 	had := t.having(id, a)
-	e := t.voiced(game.Event{Kind: game.Action, Reveals: gone, Actor: id, Text: a.Text, Mood: a.Mood, Had: had, SeenBy: witnesses})
-	answer, err := t.does(e, hidden, paid, "Done.")
+	e := t.voiced(game.Event{Kind: game.Action, Reveals: gone, Actor: id, Text: a.Text, Hope: strings.TrimSpace(a.Seeks), Mood: a.Mood, Had: had, SeenBy: witnesses})
+	done := "Done."
+	if seeking(e) && t.Campaign.InParty(id) {
+		done += " The Game Master will tell you what you find."
+	}
+	answer, err := t.does(e, hidden, paid, done)
 	if err != nil {
 		return "", err
 	}
 	now.did++
+	if err := t.made(id, thing, witnesses); err != nil {
+		return "", err
+	}
 	if err := t.remains(id, a.Leaves, hidden); err != nil {
 		return "", err
 	}

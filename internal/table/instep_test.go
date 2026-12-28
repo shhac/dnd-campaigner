@@ -44,7 +44,10 @@ func TestTheRecordIsPutRightBeforePlayPassesOn(t *testing.T) {
 		mu.Lock()
 		defer mu.Unlock()
 		records, stories = append(records, record), append(stories, strings.Join(story, "\n"))
-		return []continuity.Lag{{About: continuity.Place, Where: game.OpeningPlace, Words: "The shutters swing open", Still: "the shutters are closed"}}
+		return []continuity.Lag{
+			{About: continuity.Place, Where: game.OpeningPlace, Words: "The shutters swing open", Still: "the shutters are closed"},
+			{About: continuity.Ways, Where: game.OpeningPlace, Words: "The shutters swing open", Still: "nobody can climb out"},
+		}
 	}
 	play(t, table)
 	if len(answers) != 2 || !strings.Contains(answers[0], "the shutters are closed") || !strings.Contains(answers[0], "Use alter") || !strings.Contains(answers[1], "Over to") {
@@ -375,5 +378,34 @@ func TestAnOutfitSomebodyWasDrawnInIsUsedBeforeAnotherIsDrawn(t *testing.T) {
 	wear(strings.ToUpper(drawn[i].Clothes), drawn[i].Look)
 	if compared != 3 {
 		t.Error("the very same clothes needed looking for")
+	}
+}
+
+// Of what the record gets wrong, most is a bucket that's empty by now. Stopping for each
+// cost the GM a turn that was finished.
+func TestSmallThingsWaitForTheGMsNextTurn(t *testing.T) {
+	for about, stops := range map[string]bool{continuity.Place: false, continuity.Time: false, continuity.People: true, continuity.Ways: true} {
+		table := opened(t)
+		table.turn = &turn{who: game.GM}
+		records(t, table, game.Event{Kind: game.Narration, Actor: game.GM, Text: "The bucket is empty.", SeenBy: withGM(four)})
+		table.Compare = func(context.Context, string, []string) []continuity.Lag {
+			return []continuity.Lag{{About: about, Where: game.OpeningPlace, Words: "The bucket is empty", Still: "the bucket is full"}}
+		}
+		if err := table.behind(t.Context()); (err != nil) != stops {
+			t.Errorf("%s: %v", about, err)
+		}
+		if told := table.gmBriefing(false); strings.Contains(told, "the bucket is full") == stops {
+			t.Errorf("%s: at the next turn, the GM is told %q", about, told)
+		}
+		if told := table.gmBriefing(false); strings.Contains(told, "the bucket is full") {
+			t.Errorf("%s: and again", about)
+		}
+		table.turn = &turn{who: game.GM}
+		records(t, table, game.Event{Kind: game.Action, Actor: "ossara", Text: "Ossara kicks it.", SeenBy: withGM(four)})
+		_ = table.behind(t.Context())
+		records(t, table, game.Event{Kind: game.Altered, Actor: game.GM, Place: game.OpeningPlace, Text: "The bucket is empty.", SeenBy: withGM(four)})
+		if told := table.gmBriefing(false); strings.Contains(told, "the bucket is full") {
+			t.Errorf("%s: told of what somebody has seen to since", about)
+		}
 	}
 }

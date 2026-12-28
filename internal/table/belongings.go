@@ -109,7 +109,7 @@ func (t *Table) give(now *turn, id string, a giveArgs) (string, error) {
 	return answer, t.remains(id, a.Leaves, hidden)
 }
 
-func (t *Table) changeHands(_ *turn, a handArgs) (string, error) {
+func (t *Table) changeHands(now *turn, a handArgs) (string, error) {
 	from, err := t.holder(a.From)
 	if err != nil {
 		return "", err
@@ -136,6 +136,9 @@ func (t *Table) changeHands(_ *turn, a handArgs) (string, error) {
 	x, err := t.handed(from, into, a.What, "leave out from")
 	if err != nil {
 		return "", err
+	}
+	if _, has := t.state().Holds(into, x.Name); from == "" && x.Coin == "" && has && now.once("another "+x.Name) {
+		return "", seat.Refuse("%s has %s already, so that's done. If this is another one, do it again just as it was.", t.name(into), x.What())
 	}
 	if x.Coin == "" && notes != "" {
 		x.Notes = notes
@@ -182,7 +185,7 @@ func (t *Table) handed(from, to, what, unwritten string) (game.Exchange, error) 
 		return x, nil
 	}
 	if c, ok := t.Campaign.Character(from); ok && (!c.Began(x.Name) || s.Parted(from, x.Name)) {
-		return x, seat.Refuse("%s has no %s. Use its name from the sheet, or from what they've come by since: %s. If it's something they'd have had all along that nobody has written down, %s.", c.Name, x.Name, cmp.Or(t.carrying(s, from), "nothing yet"), unwritten)
+		return x, seat.Refuse("%s has no %s. Use its name from the sheet, or from what they've come by since: %s. If they'd have had it all along, or have made it, and nobody has written that down, %s.", c.Name, x.Name, cmp.Or(t.carrying(s, from), "nothing yet"), unwritten)
 	}
 	return x, nil
 }
@@ -357,6 +360,9 @@ func (t *Table) tellHand(to string, e game.Event) string {
 	}
 	if x.Unlisted && x.From == "" && to == game.GM {
 		return line + ". Nobody had said that it was there for the taking. If it couldn't be, or somebody would stop them, say so in play, and put it right with change_hands]"
+	}
+	if x.Made && to == game.GM {
+		return line + ". They've just made it. If they couldn't have, say so in play, and put it right with change_hands]"
 	}
 	if x.Offered && to == game.GM {
 		line += ". They took it as offered to them. If it wasn't, or not as much, say so in play, and put it right with change_hands"

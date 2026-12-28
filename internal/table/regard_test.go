@@ -324,3 +324,27 @@ func TestANoteIsntAskedForAgainUntilThereIsMoreToSay(t *testing.T) {
 		}
 	}
 }
+
+func TestNotesAreAskedForAfterATurnAndOnceMoreIfForgotten(t *testing.T) {
+	over := game.Event{Kind: game.Beat, Actor: game.GM, Text: "Done.", SeenBy: withGM(nil)}
+	table := opened(t, append(talk("drakkenne", manyDealings, four...), over)...)
+	asks, _ := table.asks("ossara")
+	if turn, notes := strings.Index(asks, playerBriefing), strings.Index(asks, "use journal"); notes < turn || !strings.Contains(asks, "and not before") {
+		t.Errorf("she's asked for notes at %d, and to take her turn at %d", notes, turn)
+	}
+	table.unwritten("ossara")
+	if asks, _ = table.asks("ossara"); !strings.Contains(asks, "use journal") {
+		t.Error("she forgot, and wasn't asked again")
+	}
+	table.unwritten("ossara")
+	if asks, _ = table.asks("ossara"); strings.Contains(asks, "use journal") {
+		t.Error("she was asked a third time")
+	}
+	table = opened(t, append(talk("drakkenne", manyDealings, four...), over)...)
+	table.asks("ossara")
+	happen(t, table, game.Event{Kind: game.Journal, Actor: "ossara", Text: "Nothing new.", SeenBy: []string{"ossara"}})
+	table.unwritten("ossara")
+	if asks, _ = table.asks("ossara"); strings.Contains(asks, "use journal") {
+		t.Error("she'd written, and was asked again")
+	}
+}
