@@ -3,6 +3,7 @@ package table
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -25,6 +26,8 @@ const (
 	// often. Anything more is worth doing by itself.
 	maxAmid   = 80
 	maxPauses = 2
+	// maxFidgets is how many lines in a row can have something like that in them.
+	maxFidgets = 2
 )
 
 // spokenOnly tells what somebody does as they say something from the words, and keeps
@@ -55,6 +58,24 @@ func spokenOnly(text string) (words, told string) {
 		return words, ""
 	}
 	return words, fmt.Sprintf(" Nobody saw %s: only %d small things, of a few words each, fit in the middle of what you say. Do the rest by itself.", strings.Join(left, " or "), maxPauses)
+}
+
+// fidgets tells somebody who keeps doing things as they talk to stop for a while, since
+// it soon says nothing. A model can't see that every line it writes has one.
+func (t *Table) fidgets(id string) string {
+	lines := 0
+	for _, e := range slices.Backward(t.Log.Events()) {
+		if e.Kind != game.Speech || e.Actor != id {
+			continue
+		}
+		if game.Said(e.Text, "") == e.Text {
+			break
+		}
+		if lines++; lines == maxFidgets {
+			return fmt.Sprintf(" Each of your last %d lines had something done in the middle of it, and by now nobody notices. Let the next few be words alone.", maxFidgets)
+		}
+	}
+	return ""
 }
 
 // directs is whether something between asterisks is what they do, not a word they lean

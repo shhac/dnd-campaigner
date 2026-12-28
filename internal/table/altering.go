@@ -1,6 +1,7 @@
 package table
 
 import (
+	"maps"
 	"slices"
 	"strings"
 
@@ -30,7 +31,7 @@ type alterArgs struct {
 }
 
 func (t *Table) alterTool() seat.Tool {
-	return seat.NewTool("alter", "Set down one thing that's different about a place now, without describing all of it again: a door barred, a lamp out, something brought in or gone. Everyone there is told on their turns, and so is anyone who comes later. The party do it for what they change themselves.",
+	return seat.NewTool("alter", "Set down one thing that's different about a place now, without describing all of it again: a door barred, a lamp out, something brought in or gone. It isn't for where people are or what they're doing, which changes by the minute. Everyone there is told on their turns, and so is anyone who comes later. The party do it for what they change themselves.",
 		seat.Object(
 			seat.Text("place", "The place, by the name it has in play."),
 			seat.Brief("now", maxChange, "How it is now, in a few words, as somebody would find it who had never been there, such as: the shutters are closed."),
@@ -40,7 +41,7 @@ func (t *Table) alterTool() seat.Tool {
 		gmTool(t, t.alter))
 }
 
-func (t *Table) alter(_ *turn, a alterArgs) (string, error) {
+func (t *Table) alter(now *turn, a alterArgs) (string, error) {
 	if err := needs(a.Now); err != nil {
 		return "", err
 	}
@@ -50,6 +51,9 @@ func (t *Table) alter(_ *turn, a alterArgs) (string, error) {
 	s, place := t.state(), t.samePlace(a.Place)
 	if s.Sights[place].Open == "" {
 		return "", seat.Refuse("Nobody has been told what it's like at %q, so use describe.", place)
+	}
+	if len(a.Known) == 0 && t.peopled(a.Now) && now.once("peopling "+place) {
+		return "", inPlace
 	}
 	e := game.Event{Kind: game.Altered, Actor: game.GM, Place: place, Text: asItIs(a.Now), Ways: t.nearby(place, a.Opens), Shut: t.nearby(place, a.Shuts), SeenBy: withGM(perceiving(s, s.Company(place), "", game.Blinded))}
 	if len(a.Known) == 0 {
@@ -79,14 +83,20 @@ func (t *Table) leaving(now string) error {
 	if tooLong(now, maxChange) {
 		return seat.Refuse("Say in leaves how it is now in a few words.")
 	}
-	named := slices.ContainsFunc(t.Campaign.Party, func(c campaign.Character) bool { return c.Mentioned(now) })
-	for _, role := range t.state().Cast {
-		named = named || campaign.Named(now, role.Name)
-	}
-	if named {
+	if t.peopled(now) {
 		return seat.Refuse("Name nobody in leaves, because it's told to people who weren't there. Say only what they'd find.")
 	}
 	return nil
+}
+
+// inPlace is for a GM who has put people in what a place is like. They'd still be there,
+// to whoever's told of it, when they've long gone.
+var inPlace = seat.Refuse("Leave people out of what a place is like: they come and go, everyone's told who's with them, and whoever comes later may not know the name. Say only what stays there, or do it again just as you did if that's what somebody's name is there for, such as their shop.")
+
+// peopled is whether this names anybody in play.
+func (t *Table) peopled(text string) bool {
+	return slices.ContainsFunc(t.Campaign.Party, func(c campaign.Character) bool { return c.Mentioned(text) }) ||
+		slices.ContainsFunc(slices.Collect(maps.Values(t.state().Cast)), func(r game.Role) bool { return campaign.Named(text, r.Name) })
 }
 
 // asItIs is that as a sentence of its own, since it's told beside others.

@@ -118,3 +118,24 @@ func TestAlteringAPlaceLetsNothingHeldBackOut(t *testing.T) {
 		t.Error("it does")
 	}
 }
+
+// People come and go, and somebody who comes later may not know what they're called.
+func TestPeopleArentPartOfAPlace(t *testing.T) {
+	table := shop(t)
+	gm := &turn{who: game.GM}
+	for range 2 {
+		_, err := table.alter(gm, alterArgs{Place: game.OpeningPlace, Now: "Lasinne is asleep in the chair"})
+		if len(table.state().Sights[game.OpeningPlace].Since) == 0 && err == nil || err != nil && !strings.Contains(err.Error(), "come and go") {
+			t.Fatalf("the GM was told %v", err)
+		}
+	}
+	if since := table.state().Sights[game.OpeningPlace].Since; len(since) != 1 {
+		t.Errorf("it's stopped once, and then up to the GM: %q", since)
+	}
+	if _, err := table.describe(&turn{who: game.GM}, describeArgs{Place: game.OpeningPlace, What: "A shop, with Lasinne asleep in it."}); err == nil {
+		t.Error("she's part of the shop")
+	}
+	if _, err := table.alter(&turn{who: game.GM}, alterArgs{Place: game.OpeningPlace, Now: "Lasinne hid a key under the chair", Known: []string{"Lasinne"}}); err != nil {
+		t.Errorf("what somebody alone knows can have a name in it: %v", err)
+	}
+}

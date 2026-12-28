@@ -64,3 +64,24 @@ func TestAVoiceFromTheNextPlaceHasNoFace(t *testing.T) {
 		t.Errorf("Verdakho was told %q", told)
 	}
 }
+
+func TestSomebodyWhoKeepsFidgetingIsToldToStop(t *testing.T) {
+	table := opened(t)
+	table.rounds = 1
+	says := func(text string) string {
+		t.Helper()
+		answer, err := table.say(&turn{who: "ossara"}, "ossara", sayArgs{Text: text})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return answer
+	}
+	for i, c := range []struct {
+		text string
+		told bool
+	}{{"No. *She shuts the door.* Not today.", false}, {"Well. *She opens it again.* Perhaps.", true}, {"Come in, then.", false}, {"Sit. *She pulls out a chair.* There.", false}} {
+		if got := says(c.text); strings.Contains(got, "words alone") != c.told {
+			t.Errorf("after line %d she's told %q", i+1, got)
+		}
+	}
+}

@@ -123,7 +123,7 @@ func moodField() seat.Field {
 
 func (t *Table) sayTool(id string) seat.Tool {
 	fields := []seat.Field{
-		seat.Text("text", "Only the words spoken, without quotation marks. Where you stop, or do some small thing that others would see, you can put it among them between asterisks, in a few words: My father. *He looks at the clock.* Never mind. Use act for anything that matters by itself."),
+		seat.Text("text", "Only the words spoken, without quotation marks. Most lines need nothing else. Now and then, where a pause or some small thing that others would see says what the words don't, you can put it among them between asterisks: My father. *He looks at the clock.* Never mind. Use act for anything that matters by itself."),
 		seat.Maybe(seat.List("to", "Names, to say it quietly so that only they hear. Leave out to speak normally.")), moodField(),
 		seat.Maybe(seat.Brief("talking_to", maxToward, "Only when these words are for yourself, or for an animal or thing that can't answer: which it is, in a few plain words, such as \"herself\" or \"the old mule\". Use say again for words to anyone or anything else.")),
 		seat.Maybe(seat.Flag("sung", "true if you sing these words.")),
@@ -218,6 +218,7 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 	}
 	now.said++
 	said, err := t.write(t.voiced(game.Event{Kind: game.Speech, Reveals: gone, Actor: id, Name: name, Text: a.Text, To: a.To, Toward: strings.TrimSpace(a.Toward), Sung: a.Sung, Loud: a.Loud, Mood: a.Mood, SeenBy: heard, Unseen: t.unsighted(id, heard)}))
+	directed += t.fidgets(id)
 	if err != nil || len(vow) == 0 {
 		return "Said." + directed, err
 	}
