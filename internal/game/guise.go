@@ -122,12 +122,13 @@ func union(lists ...[]string) []string {
 
 // ownWords are the kinds whose text is somebody's own, and isn't put into other
 // words: a name said aloud is heard, and the GM is asked first about one of its own.
-var ownWords = []Kind{Speech, Narration, Prompt, Described, Journal, Noted, Note, Inner, Kept, Nudge, Recap, Changed, Aside, Promised, Reached, Grew}
+var ownWords = []Kind{Speech, Narration, Prompt, Described, Altered, Journal, Noted, Note, Inner, Kept, Nudge, Recap, Changed, Aside, Promised, Reached, Grew}
 
 // For is an event as somebody perceives it who may take one of the party for somebody
 // else. It goes through everything the event holds, so that a field added later can't
 // give away what the others keep.
 func (e Event) For(by string) Event {
+	e = e.heardOnly(by)
 	fooled := map[string]Guise{}
 	for id, g := range e.Guises {
 		if beheld(e.Guises, by, id) != id {
@@ -163,6 +164,8 @@ func (e Event) For(by string) Event {
 					return g.ID()
 				case !plain && beheld(e.Guises, sees, id) == id:
 					s = Renamed(s, g.Names, g.As)
+				case name == "text" && e.Kind == Speech && beheld(e.Guises, e.Actor, id) == id:
+					s = renamedAmid(s, g)
 				}
 			}
 			return s
@@ -198,6 +201,12 @@ func mapped(value any, by func(string) string) any {
 		}
 	}
 	return value
+}
+
+// renamedAmid is Renamed for what's done in the middle of some words, and not for the
+// words: a name said aloud is heard.
+func renamedAmid(text string, g Guise) string {
+	return amid.ReplaceAllStringFunc(text, func(done string) string { return Renamed(done, g.Names, g.As) })
 }
 
 // Renamed has a text call somebody something else, wherever it has one of their

@@ -21,9 +21,9 @@ const maxStory = 60
 
 // putRight is how the GM can bring each part of the record up to date.
 var putRight = map[string]string{
-	continuity.Place:  "Use describe, with the whole place as it is now and its ways and earshot again.",
+	continuity.Place:  "Use alter, with how it is now.",
 	continuity.People: "Use enter, exit or move.",
-	continuity.Ways:   "Use describe again as it is, with all the ways there are now and its earshot.",
+	continuity.Ways:   "Use alter, with opens or shuts.",
 	continuity.Time:   "Use pass_time, or put the hour right in what you tell them.",
 }
 
@@ -96,7 +96,7 @@ func (t *Table) onRecord(s game.State) string {
 		lines = append(lines, "It's "+t.Campaign.Time.Dated(s.Clock)+".")
 	}
 	for _, place := range occupied(s) {
-		there := s.Sights[place].Open
+		there := s.Sights[place].Now()
 		if there == "" {
 			there = "Not described yet."
 		}

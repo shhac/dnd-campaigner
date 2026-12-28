@@ -42,7 +42,7 @@ func (t *Table) tell(to string, e game.Event) string {
 		return t.tellFooting(to, e)
 	case game.Promised:
 		return t.tellPromise(to, e)
-	case game.Described:
+	case game.Described, game.Altered:
 		return t.placed(to, e)
 	case game.Ruling:
 		return "[Your ruling] " + e.Text

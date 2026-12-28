@@ -151,7 +151,7 @@ func (t *Table) waysKnown(id string) map[string][]string {
 	for _, e := range t.Log.Events() {
 		s.Apply(e)
 		at, _ := s.Where(id)
-		if at == last && e.Kind != game.Described {
+		if at == last && e.Kind != game.Described && e.Kind != game.Altered {
 			continue
 		}
 		last = at

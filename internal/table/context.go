@@ -34,7 +34,7 @@ func (t *Table) asThingsStand(id string) string {
 	var parts []string
 	if place, there := s.Where(id); there {
 		if like := t.likeness(id, s); like != "" {
-			parts = append(parts, "You're "+standingAt(place)+"."+like)
+			parts = append(parts, "You're "+standingAt(place)+"."+like+t.differences(id, s))
 		}
 	}
 	if aim := s.Aims[id].What; aim != "" {

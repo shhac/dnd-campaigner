@@ -210,6 +210,8 @@ func (s *State) Apply(e Event) {
 		s.set(e)
 	case Described:
 		s.describe(e)
+	case Altered:
+		s.alter(e)
 	case Introduced:
 		s.introduce(e)
 	case Aimed:

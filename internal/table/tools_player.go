@@ -49,6 +49,7 @@ type (
 		Mood   string    `json:"mood"`
 		Using  []useArgs `json:"using"`
 		Having string    `json:"having"`
+		Leaves string    `json:"leaves"`
 
 		Healing []healArgs `json:"healing"`
 		telling
@@ -122,7 +123,7 @@ func moodField() seat.Field {
 
 func (t *Table) sayTool(id string) seat.Tool {
 	fields := []seat.Field{
-		seat.Text("text", "Only the words spoken, without quotation marks."),
+		seat.Text("text", "Only the words spoken, without quotation marks. Where you stop, or do some small thing that others would see, you can put it among them between asterisks, in a few words: My father. *He looks at the clock.* Never mind. Use act for anything that matters by itself."),
 		seat.Maybe(seat.List("to", "Names, to say it quietly so that only they hear. Leave out to speak normally.")), moodField(),
 		seat.Maybe(seat.Brief("talking_to", maxToward, "Only when these words are for yourself, or for an animal or thing that can't answer: which it is, in a few plain words, such as \"herself\" or \"the old mule\". Use say again for words to anyone or anything else.")),
 		seat.Maybe(seat.Flag("sung", "true if you sing these words.")),
@@ -141,7 +142,7 @@ func (t *Table) sayTool(id string) seat.Tool {
 
 func (t *Table) actTool(id, about string, more ...seat.Field) seat.Tool {
 	return seat.NewTool("act", about,
-		seat.Object(append([]seat.Field{seat.Text("text", "What your character does, as a full sentence that names them."), hiddenFlag(), moodField(), havingField()}, more...)...),
+		seat.Object(append([]seat.Field{seat.Text("text", "What your character does, as a full sentence that names them."), hiddenFlag(), moodField(), havingField(), leavingField()}, more...)...),
 		during(t, id, playing, func(now *turn, a actArgs) (string, error) { return t.act(now, id, a) }))
 }
 
@@ -189,22 +190,25 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 	if a.Loud {
 		heard = append(heard, t.carries(id)...)
 	}
+	a.Text = t.modestlyAmid(id, a.Text, heard)
+	aloud := a
+	aloud.Text = game.Said(a.Text, " ")
 	if err := t.unknown(id, a.Toward, heard); err != nil {
 		return "", err
 	}
 	if now.said == maxSaid {
 		return "", saidPlenty
 	}
-	vow, err := t.vowed(id, a)
+	vow, err := t.vowed(id, aloud)
 	if err != nil {
 		return "", err
 	}
-	name, err := t.given(id, a.Text, a.KnownAs)
+	name, err := t.given(id, aloud.Text, a.KnownAs)
 	if err != nil {
 		return "", err
 	}
 	if t.Campaign.InParty(id) {
-		if name, err = t.reveals(now, id, a, heard); err != nil {
+		if name, err = t.reveals(now, id, aloud, heard); err != nil {
 			return "", err
 		}
 	}
@@ -213,7 +217,7 @@ func (t *Table) say(now *turn, id string, a sayArgs) (string, error) {
 		return "", err
 	}
 	now.said++
-	said, err := t.write(t.voiced(game.Event{Kind: game.Speech, Reveals: gone, Actor: id, Name: name, Text: a.Text, To: a.To, Toward: strings.TrimSpace(a.Toward), Sung: a.Sung, Loud: a.Loud, Mood: a.Mood, SeenBy: heard}))
+	said, err := t.write(t.voiced(game.Event{Kind: game.Speech, Reveals: gone, Actor: id, Name: name, Text: a.Text, To: a.To, Toward: strings.TrimSpace(a.Toward), Sung: a.Sung, Loud: a.Loud, Mood: a.Mood, SeenBy: heard, Unseen: t.unsighted(id, heard)}))
 	if err != nil || len(vow) == 0 {
 		return "Said." + directed, err
 	}
@@ -229,6 +233,9 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 	}
 	if now.did == maxDid {
 		return "", plenty
+	}
+	if err := t.leaving(a.Leaves); err != nil {
+		return "", err
 	}
 	hidden, err := t.sneaks(now, id, a.Hidden)
 	if err != nil {
@@ -251,6 +258,9 @@ func (t *Table) act(now *turn, id string, a actArgs) (string, error) {
 		return "", err
 	}
 	now.did++
+	if err := t.remains(id, a.Leaves, hidden); err != nil {
+		return "", err
+	}
 	if had != "" {
 		how, err := t.fed(id, "You", had)
 		return answer + how, err

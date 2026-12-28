@@ -206,7 +206,7 @@ func (v *view) stageWithout(ids []string) []string {
 // keepPlace puts on the stage what the place is like.
 func (v *view) keepPlace() {
 	sight := v.state.Sights[v.stage.Place]
-	v.stage.Here, v.stage.Known = sight.Open, sight.Known[v.As]
+	v.stage.Here, v.stage.Known = sight.Now(), sight.Known[v.As]
 	if v.state.Has(v.As, game.Blinded) {
 		v.stage.Here = ""
 	}

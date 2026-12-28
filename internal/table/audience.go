@@ -64,6 +64,12 @@ func (t *Table) hears(id string, to []string) []string {
 	return heard
 }
 
+// unsighted is who, of those who hear somebody, can't see them: they're in the next
+// place, or blinded.
+func (t *Table) unsighted(id string, heard []string) []string {
+	return except(heard, t.sees(id, false))
+}
+
 func (t *Table) sees(id string, hidden bool) []string {
 	if hidden {
 		return []string{game.GM, id}

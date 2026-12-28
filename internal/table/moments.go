@@ -111,7 +111,7 @@ func (t *Table) illustrate(_ *turn, a illustrateArgs) (string, error) {
 	case len(a.Who) == 0 || len(a.Who) > maxInPlate:
 		return "", seat.Refuse("Name everyone to be seen in it, at most %d.", maxInPlate)
 	}
-	m := art.Moment{What: what, Like: s.then.Sights[s.place].Open, Light: cmp.Or(s.then.Light, game.Day)}
+	m := art.Moment{What: what, Like: s.then.Sights[s.place].Now(), Light: cmp.Or(s.then.Light, game.Day)}
 	for _, name := range a.Who {
 		id, ok := t.find(name)
 		if !ok || !t.plainlyThere(id, s) {

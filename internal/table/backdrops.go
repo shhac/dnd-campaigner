@@ -46,7 +46,7 @@ func (t *Table) furnish() error {
 				}
 				continue
 			}
-			t.sendFor(place, place, art.Scene{Sort: sight.Sort, What: sight.Open, Light: light})
+			t.sendFor(place, place, art.Scene{Sort: sight.Sort, What: sight.Now(), Light: light})
 		case shown && p.Stocked && chosen.Light == light && !slices.Contains(p.Lights, light):
 			t.sendFor(p.ID+" "+light, place, art.Scene{Of: p.ID, Light: light})
 		}

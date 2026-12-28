@@ -41,6 +41,7 @@ func TestALateReplySaysWhatItAnswers(t *testing.T) {
 		"it was said to another":   {[]game.Event{say("ossara", "Is it true, Verdakho?"), say("drakkenne", "Cold."), say("lasinne", "Yes, Ossara.")}, ""},
 		"they've spoken since":     {[]game.Event{say("ossara", "Is it true, Lasinne?"), say("ossara", "What if she never meant it?"), say("drakkenne", "Cold."), say("lasinne", "Don't, Ossara.")}, ""},
 		"a second person is named": {[]game.Event{say("ossara", "Is it true, Lasinne?"), say("drakkenne", "Cold."), say("lasinne", "Thank you, Verdakho. Later, Ossara.")}, ""},
+		"they were only looked at": {[]game.Event{say("ossara", "Is it true? [She looks at Lasinne.] Well?"), say("drakkenne", "Cold."), say("lasinne", "Yes, Ossara.")}, ""},
 		"all of it, if it's short": {[]game.Event{say("ossara", "Wait... Lasinne. Is it true?"), say("drakkenne", "Cold."), say("lasinne", "Yes, Ossara.")}, "Wait... Lasinne. Is it true?"},
 	} {
 		lines := through(open(t, "the-ember-tithe", append(slices.Clone(start), c.said...)...), "").catchUp()

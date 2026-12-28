@@ -68,6 +68,46 @@ func TestTheGMIsAskedOnceNotToCutAwayTooSoon(t *testing.T) {
 	}
 }
 
+func TestItIsNeverTooSoonToGoToWhoeverIsDue(t *testing.T) {
+	who := game.CastID("miller")
+	miller := game.Event{Kind: game.Enter, Actor: game.GM, Who: []string{who}, Name: "Perrin", Voice: "the miller", Place: "the mill", SeenBy: withGM([]string{who})}
+	for why, c := range map[string]struct {
+		missed, seen int
+		owed         []string
+		to           string
+		stopped      bool
+	}{
+		"nobody has waited":                        {1, 1, nil, "ossara", true},
+		"she was to have had a turn":               {1, 1, []string{"ossara"}, "ossara", false},
+		"and so was whoever is with him":           {1, 1, []string{"ossara"}, who, false},
+		"somebody here was":                        {1, 1, []string{"drakkenne"}, "ossara", true},
+		"nearly as much has gone by her as a stay": {minStay - 1, 1, nil, "ossara", true},
+		"as much has":                              {minStay, 1, nil, "ossara", false},
+	} {
+		table := apart(t, c.missed, miller)
+		table.owed = c.owed
+		table.view = view{place: game.OpeningPlace, turns: 1, from: len(table.Log.Events()) - c.seen}
+		if err := table.tooSoon(&turn{who: game.GM}, c.to); (err != nil) != c.stopped {
+			t.Errorf("%s: the GM is told %v", why, err)
+		}
+	}
+}
+
+// A long talk with somebody the GM cues is only a turn or two of the party's.
+func TestALongTalkIsEnoughHoweverFewTurnsItTook(t *testing.T) {
+	for said, want := range map[int]bool{plentySaid - 1: true, plentySaid: false} {
+		table := apart(t, 3)
+		if table.cameTo(game.OpeningPlace); !table.lingers(table.seated) {
+			t.Error("what was said before play came counts")
+		}
+		happen(t, table, talk("ossara", plentySaid, "verdakho")...)
+		happen(t, table, talk("lasinne", said, "drakkenne")...)
+		if table.view.turns = 1; table.lingers(table.seated) != want {
+			t.Errorf("after %d things said, staying on is %v", said, !want)
+		}
+	}
+}
+
 func TestHearingFromSomebodyWithinEarshotIsntCuttingAway(t *testing.T) {
 	for _, near := range []bool{true, false} {
 		sight := game.Event{Kind: game.Described, Actor: game.GM, Place: game.OpeningPlace, Text: "A square.", SeenBy: withGM(four)}
@@ -110,7 +150,7 @@ func TestSomebodyAloneIsLeftSooner(t *testing.T) {
 		{game.OpeningPlace, minAlone, true}, {game.OpeningPlace, minStay, false},
 		{"nowhere anybody is", 0, false},
 	} {
-		if table.view = (view{c.place, c.turns}); table.lingers(table.seated) != c.want {
+		if table.view = (view{place: c.place, turns: c.turns, from: len(table.Log.Events())}); table.lingers(table.seated) != c.want {
 			t.Errorf("after %d turns at %q, lingering is %v", c.turns, c.place, !c.want)
 		}
 	}

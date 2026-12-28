@@ -1,40 +1,60 @@
 package table
 
 import (
+	"fmt"
 	"regexp"
 	"strings"
 	"unicode"
 	"unicode/utf8"
+
+	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
 // This file tells what somebody says from what they do as they say it.
 
-// starred is whatever has been put between asterisks: a stage direction, or a word or
-// two that they lean on.
-var starred = regexp.MustCompile(`\*+([^*]+)\*+`)
+// starred is whatever has been put between asterisks: something they do, or a word or
+// two that they lean on. Between brackets it can only be something they do.
+var starred = regexp.MustCompile(`\*+[^*]+\*+|\[[^\[\]]+\]`)
 
 // written is somebody putting words down or reading them, which can be quoted as what
 // they do.
 var written = regexp.MustCompile(`(?i)\b(writes?|writing|written|pens?|scratch(es|ing)?|scrawls?|scribbles?|chalks?|carves?|paints?|prints?|signs?|note|letters|label|spells? out)\b`)
 
-// spokenOnly leaves stage directions out of what somebody says, and has what to tell
-// them if there were any.
+const (
+	// maxAmid is how much somebody can do in the middle of a line, and maxPauses how
+	// often. Anything more is worth doing by itself.
+	maxAmid   = 80
+	maxPauses = 2
+)
+
+// spokenOnly tells what somebody does as they say something from the words, and keeps
+// it among them if it's small enough. If it isn't, it's left out, and they're told.
 func spokenOnly(text string) (words, told string) {
 	var left []string
-	from := 0
+	from, pauses := 0, 0
 	var kept strings.Builder
-	for _, m := range starred.FindAllStringSubmatchIndex(text, -1) {
-		if inner := text[m[2]:m[3]]; directs(text[:m[0]], inner, text[m[1]:]) {
-			kept.WriteString(strings.TrimRight(text[from:m[0]], " ") + " ")
-			from = m[1] + len(text[m[1]:]) - len(strings.TrimLeft(text[m[1]:], " "))
-			left = append(left, "“"+strings.TrimSpace(inner)+"”")
+	for _, m := range starred.FindAllStringIndex(text, -1) {
+		inner := strings.TrimSpace(strings.Trim(text[m[0]:m[1]], "*[]"))
+		if inner == "" || (text[m[0]] == '*' && !directs(text[:m[0]], inner, text[m[1]:])) {
+			continue
 		}
-	}
-	if len(left) == 0 {
-		return text, ""
+		kept.WriteString(strings.TrimRight(text[from:m[0]], " ") + " ")
+		from = m[1] + len(text[m[1]:]) - len(strings.TrimLeft(text[m[1]:], " "))
+		if pauses++; pauses > maxPauses || tooLong(inner, maxAmid) {
+			left = append(left, "“"+inner+"”")
+			continue
+		}
+		kept.WriteString(game.Amid(inner) + " ")
 	}
 	kept.WriteString(text[from:])
-	return strings.TrimSpace(kept.String()), " Nobody heard " + strings.Join(left, " or ") + ", which reads as something done, not said. Do that by itself."
+	words = strings.TrimSpace(kept.String())
+	if strings.TrimSpace(game.Said(words, "")) == "" {
+		return "", ""
+	}
+	if len(left) == 0 {
+		return words, ""
+	}
+	return words, fmt.Sprintf(" Nobody saw %s: only %d small things, of a few words each, fit in the middle of what you say. Do the rest by itself.", strings.Join(left, " or "), maxPauses)
 }
 
 // directs is whether something between asterisks is what they do, not a word they lean

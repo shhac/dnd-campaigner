@@ -142,5 +142,5 @@ func (t *Table) leftHanging(id string) string {
 	if !slices.Contains(who, id) {
 		return ""
 	}
-	return fmt.Sprintf(" The session stopped, on purpose, just as %s asked you: “%s” You'll answer first thing next time, so don't write that you have.", t.calling(id)(asked.Actor), asked.Text)
+	return fmt.Sprintf(" The session stopped, on purpose, just as %s asked you: “%s” You'll answer first thing next time, so don't write that you have.", t.calling(id)(asked.Actor), asked.For(id).Text)
 }

@@ -7,6 +7,7 @@ import (
 	"unicode"
 
 	"github.com/shhac/dnd-campaigner/internal/campaign"
+	"github.com/shhac/dnd-campaigner/internal/game"
 )
 
 type spelling struct {
@@ -57,6 +58,23 @@ func (v *view) spans(text string) []Span {
 		from = m[1]
 	}
 	return append(all, v.named(text[from:], false)...)
+}
+
+// saying is the same for what somebody says, with whatever they do in the middle of it
+// set apart.
+func (v *view) saying(text string) []Span {
+	var all []Span
+	for i, s := range game.Stretches(text) {
+		if i > 0 {
+			all = append(all, Span{Text: " "})
+		}
+		spans := v.spans(s.Text)
+		for n := range spans {
+			spans[n].Done = s.Done
+		}
+		all = append(all, spans...)
+	}
+	return all
 }
 
 // named picks out names. The longest wins, so that somebody's yard isn't taken

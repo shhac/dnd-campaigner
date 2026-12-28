@@ -25,7 +25,7 @@ func (v *view) answers(e game.Event, line Line) *Answered {
 func spokenTo(line Line) []string {
 	to := slices.Clone(line.Aimed)
 	for _, s := range line.Text {
-		if s.Person != "" && s.Person != line.From && !slices.Contains(to, s.Person) {
+		if s.Person != "" && !s.Done && s.Person != line.From && !slices.Contains(to, s.Person) {
 			to = append(to, s.Person)
 		}
 	}
@@ -93,7 +93,7 @@ const brief = 110
 // point is what's most likely to be answered: all of it if it's short, or else
 // the last question once they've been named, or the sentence that names them.
 func (v *view) point(l Line, to string) string {
-	raw := game.Unquoted(l.raw)
+	raw := game.Said(game.Unquoted(l.raw), " ")
 	all := sentences(raw)
 	if len(all) == 0 || len([]rune(raw)) <= brief {
 		return strings.TrimSpace(raw)

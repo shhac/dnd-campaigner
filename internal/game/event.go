@@ -79,6 +79,7 @@ const (
 	Exit       Kind = "exit"       // that player isn't needed any more
 	Setting    Kind = "setting"    // the GM chose how a place looks
 	Described  Kind = "described"  // what a place is like, or what only those in Who know about it
+	Altered    Kind = "altered"    // one thing about a place is different now, or those in Who know that it is
 	Introduced Kind = "introduced" // who somebody is, and why they're here
 	Promised   Kind = "promised"   // somebody gave their word, or this is what came of it
 	Aimed      Kind = "aim"        // what some of the party are trying to do
@@ -141,6 +142,7 @@ type Event struct {
 	Toward string            `json:"toward,omitempty"` // for speech: what it was said to, if that can't answer
 	Sung   bool              `json:"sung,omitempty"`   // for speech
 	Loud   bool              `json:"loud,omitempty"`   // for speech: shouted, so that places nearby heard it too
+	Unseen []string          `json:"unseen,omitempty"` // for speech: who heard it without seeing who said it, and so neither their face nor what they did meanwhile
 	SeenBy []string          `json:"seen_by"`
 
 	Roll      *dice.Result `json:"roll,omitempty"`
@@ -157,6 +159,7 @@ type Event struct {
 	Here      string       `json:"here,omitempty"`      // for an introduction: why they're here. For a move by the GM: why they go, if it said
 	Place     string       `json:"place,omitempty"`     // for a move, an arrival, an entrance or a prologue
 	Ways      []string     `json:"ways,omitempty"`      // for a place's description: where somebody there could walk to
+	Shut      []string     `json:"shut,omitempty"`      // for something different about a place: where they can't walk to any more. Ways is where they now can
 	Earshot   []string     `json:"earshot,omitempty"`   // and where a shout from there is heard
 	Sort      string       `json:"sort,omitempty"`      // and what sort of place it is, naming nobody
 	Over      string       `json:"over,omitempty"`      // and what's over it: Sky or Roof, if that was said

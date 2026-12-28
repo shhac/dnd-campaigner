@@ -203,6 +203,9 @@ func (t *Table) goes(ctx context.Context, id, extra string) ([]game.Event, error
 	if err := t.put(id); err != nil {
 		return nil, err
 	}
+	if err := t.letGo(id); err != nil { // so that what they're reminded of goes by all of it
+		return nil, err
+	}
 	before := len(t.Log.Events())
 	asks, reminder := t.asks(id)
 	if _, err := t.next(ctx, &turn{who: id}, extra+asks, reminder); err != nil {
@@ -283,7 +286,7 @@ func (t *Table) addressed(events []game.Event) []string {
 			if id == game.GM || id == e.Actor || slices.Contains(found, id) {
 				continue
 			}
-			if len(e.To) > 0 || t.mentioned(id, e.Text) {
+			if len(e.To) > 0 || t.mentioned(id, game.Said(e.Text, " ")) {
 				found = append(found, id)
 			}
 		}

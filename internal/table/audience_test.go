@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"os"
 	"path"
 	"path/filepath"
@@ -296,10 +297,14 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			}
 			use("journal", m{"people": []m{{"who": about, "note": say(me+"-regard", me)}}})
 			use("think_back", m{"of": "What has happened?"})
-			use("say", m{"text": say(me+"-aloud", company), "talking_to": say(me+"-toward", company), "sung": true})
+			use("say", m{"text": say(me+"-aloud", company) + " *" + say(me+"-amid", company) + "*", "talking_to": say(me+"-toward", company), "sung": true})
 			use("say", m{"text": say(me+"-whisper", whispered(company, me)), "to": []string{"Lasinne", "Takkele <<name-tried=G" + me + ">>"}})
-			use("act", m{"text": say(me+"-act", company)})
-			use("act", m{"text": say(me+"-hidden", "G"+me), "hidden": true, "mood": "hurt"})
+			later := company // and whoever comes there afterwards finds it so
+			if split && strings.Contains(company, "V") {
+				later = "GVTM"
+			}
+			use("act", m{"text": say(me+"-act", company), "leaves": say(me+"-leaves", later)})
+			use("act", m{"text": say(me+"-hidden", "G"+me), "hidden": true, "mood": "hurt", "leaves": say(me+"-bolt", "G"+me)})
 			use("act", m{"text": say(me+"-misplaced", ""), "to": []string{"Lasinne"}})
 			use("keep", m{"name": say(me+"-kept", "G"+me), "what": say(me+"-what", "G"+me), "why": say(me+"-why", "G"+me), "above_all": say(me+"-above", "G"+me)})
 			if turn > 1 {
@@ -375,7 +380,7 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			split = true
 			use("pass_time", m{"until": "22:00"})
 			use("show_place", m{"place": "<<tower=GVTM>>", "picture": "planted-belfry", "light": "night"})
-			use("describe", m{"place": "<<tower=GVTM>>", "what": "<<bells=GVTM>>", "ways": []string{"<<roof=GVTM>>"}, "earshot": []string{"<<street=GVTM>>"}, "over": "roof"})
+			use("describe", m{"place": "<<tower=GVTM>>", "what": "<<bells=GVTM>>", "ways": []string{"<<roof=GVTM>>", "<<hatch=GVTM>>"}, "earshot": []string{"<<street=GVTM>>"}, "over": "roof"})
 			use("weather", m{"sky": "storm", "under": []string{"where the story opens"}, "soaked": []string{"Verdakho"}})
 			use("describe", m{"place": "where the story opens", "what": "<<square-later=GDLOC>>"})
 			use("narrate", m{"text": say("nowhere", ""), "to": all})
@@ -387,6 +392,9 @@ func plantedGame(t *testing.T) (web.Config, *fakeOpener) {
 			use("dress", m{"who": []string{"Verdakho"}, "outfit": "garb-secret"})
 			use("dress", m{"who": []string{"Drakkenne"}, "into": say("clad", below)})
 			use("describe", m{"place": "<<tower=GVTM>>", "what": "<<ledge=GM>>", "known_to": []string{"the watchman"}})
+			use("alter", m{"place": "<<tower=GVTM>>", "now": "<<rope-gone=GVTM>>", "shuts": []string{"<<hatch=GVTM>>"}})
+			use("alter", m{"place": "<<tower=GVTM>>", "now": "<<rope-cut=GM>>", "known_to": []string{"the watchman"}})
+			use("alter", m{"place": "where the story opens", "now": "<<square-lamp=GDLOC>>"})
 			use("found_out", m{"who": []string{"Lasinne"}, "whose": "Verdakho", "secret": "<<V-kept1=GV>>", "owner_knows": false})
 			for range 2 { // as above, it takes asking twice
 				use("cue", m{"who": "the watchman", "prompt": say("cue-m", "GM")})
@@ -530,6 +538,7 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 		"Lasinne nudge-V1=L",
 		"Drakkenne hurt2=GD", "Lasinne hurt-below2=GDLOC", "Drakkenne ill-notes2=GD", "Ossara lit2=GDLOC", "gm marked2=G",
 		"Verdakho sent2=GV", "Verdakho plan-v1=GV", "Currodze square-first=" + everyone, "Ossara loose-stone=GO", "Tsveri bells=GVTM", "Tsveri roof=GVTM", "Tsveri street=GVTM", "Mardvex bells=GVTM", "Mardvex ledge=GM", "Lasinne square-later=GDLOC", "gm ledge=GM",
+		"Tsveri rope-gone=GVTM", "Mardvex rope-cut=GM", "Lasinne square-lamp=GDLOC", "Drakkenne O-amid1=" + everyone, "Ossara O-bolt1=GO", "gm O-bolt1=GO",
 		"Ossara O-kept1=GO", "gm O-what1=GO", "Ossara O-above1=GO", "Ossara power=GO", "gm power=GO", "gm asked=GO", "gm look=G", "Verdakho lent2=GV", "Drakkenne fury=GD",
 		"Drakkenne due=GD", "gm due-gm=G", "Ossara due-below=GDLOC",
 		"Drakkenne trinket=GD", "Drakkenne trinket-notes=GD", "Lasinne jewel=GDLOC", "Ossara jewel-notes=GO", "Drakkenne theft=GD",
@@ -539,6 +548,15 @@ func TestNobodyIsGivenWhatTheirCharacterDoesNotKnow(t *testing.T) {
 	} {
 		if !seen[want] {
 			t.Errorf("never happened: %s", want)
+		}
+	}
+	// Who goes first is down to the dice, so which of these anybody hears of isn't known.
+	for _, where := range []string{"=GDLOC", "=GVTM"} {
+		if !slices.ContainsFunc(slices.Collect(maps.Keys(seen)), func(s string) bool {
+			who, what, _ := strings.Cut(s, " ")
+			return who != game.GM && strings.Contains(what, "-leaves") && strings.HasSuffix(what, where) && !strings.HasPrefix(what, initial(who))
+		}) {
+			t.Errorf("nobody else was told how somebody had left a place, of %s", where)
 		}
 	}
 	for who, given := range fake.given {

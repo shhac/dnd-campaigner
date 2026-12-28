@@ -89,7 +89,7 @@ func (t *Table) goThere() string {
 	}
 	went := t.calledAway()
 	if went {
-		t.view = view{place: t.stayingAt()}
+		t.cameTo(t.stayingAt())
 	}
 	if !t.stays() {
 		return ""

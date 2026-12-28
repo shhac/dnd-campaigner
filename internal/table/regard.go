@@ -204,11 +204,11 @@ func (t *Table) recollect(id string) string {
 	here := t.company(id)
 	fresh := except(here, t.beside[id])
 	t.beside[id] = here
-	lines := t.regarding(id, t.known(id), fresh)
-	if len(lines) == 0 {
-		return ""
+	told := t.unshared(id, fresh)
+	if lines := t.regarding(id, t.known(id), fresh); len(lines) > 0 {
+		told += "What you have on those who are newly with you:\n" + strings.Join(lines, "\n") + "\n\n"
 	}
-	return "What you have on those who are newly with you:\n" + strings.Join(lines, "\n") + "\n\n"
+	return told
 }
 
 // regarding is somebody's last note on each of these people, and what they know

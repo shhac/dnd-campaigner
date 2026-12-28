@@ -33,7 +33,7 @@ func (t *Table) describeTool() seat.Tool {
 	if t.DrawPlace != nil {
 		sort = []seat.Field{seat.Maybe(seat.Brief("sort", maxSort, "What sort of place it is, in a few words, such as: a cramped cobbler's shop. Needed the first time for a place that no picture shows, because it's drawn from this and what. Name nobody, and nothing that happened there."))}
 	}
-	return seat.NewTool("describe", "Set down what a place is like, once somebody is there. Everyone in it is told on each of their turns, and so is anyone who comes later, so they all picture the same thing. Do it again when something about it changes. It isn't narration: the party still hears how it strikes them from narrate.",
+	return seat.NewTool("describe", "Set down what a place is like, once somebody is there. Everyone in it is told on each of their turns, and so is anyone who comes later, so they all picture the same thing. When one thing about it changes, use alter. It isn't narration: the party still hears how it strikes them from narrate.",
 		seat.Object(append([]seat.Field{
 			seat.Text("place", "The place, by the name it has in play."),
 			seat.Brief("what", maxSight, "What anybody there can plainly see, in two or three sentences: whether it's indoors, how big, the ways in and out, and what's in it that could be used or matters. Nothing hidden. It takes the place of what you said before."),
@@ -70,7 +70,7 @@ func (t *Table) describe(_ *turn, a describeArgs) (string, error) {
 		}
 		e.Ways, e.Earshot = t.nearby(place, a.Ways), t.nearby(place, a.Near)
 		e.SeenBy = withGM(perceiving(s, company, "", game.Blinded))
-		return t.record(e, "Everyone there knows what it's like.")
+		return t.record(e, "Everyone there knows what it's like."+takesTheirPlace(s.Sights[place]))
 	}
 	ids, err := t.people(a.Known)
 	if err != nil {
@@ -129,17 +129,36 @@ func (t *Table) surroundings(id string) string {
 	if place == game.OpeningPlace {
 		told = "You're still where the story opened."
 	}
-	switch like := t.likeness(id, s); {
-	case like == "":
-	case t.heard.again(id, "place", place+like):
-		told += " It's as you were last told."
-	default:
-		told += like
+	if like := t.likeness(id, s); like != "" {
+		told += t.asBefore(id, place, like, t.differences(id, s))
 	}
 	if t.changedSince(id, place) {
 		told += " Whatever you've seen happen here since that was said counts for more."
 	}
 	return told + t.among(id, s) + t.weathered(id, s) + "\n\n"
+}
+
+// asBefore is what a place is like and what's different about it, without what they were
+// last told of either.
+func (t *Table) asBefore(id, place, like, since string) string {
+	known, same := t.heard.again(id, "place", place+like), t.heard.again(id, "changes", place+like+since)
+	switch {
+	case known && same:
+		return " It's as you were last told."
+	case known && since != "":
+		return " It's as you were first told." + since
+	}
+	return like + since
+}
+
+// differences is what has changed about a place since it was described, to somebody in
+// it.
+func (t *Table) differences(id string, s game.State) string {
+	place, _ := s.Where(id)
+	if s.Has(id, game.Blinded) {
+		return ""
+	}
+	return s.Sights[place].Changes()
 }
 
 // likeness is what somebody has been told a place they're in is like.
@@ -159,7 +178,7 @@ func (t *Table) likeness(id string, s game.State) string {
 // was last described, so that what they were told of it may not hold any more.
 func (t *Table) changedSince(id, place string) bool {
 	for _, e := range slices.Backward(t.Log.Events()) {
-		if (e.Kind == game.Described && e.Place == place && len(e.Who) == 0) || e.Puts(id) {
+		if alters(e, place) || e.Puts(id) {
 			return false
 		}
 		if e.Witnessed(id) && slices.Contains([]game.Kind{game.Narration, game.Action, game.Attempt, game.Roll}, e.Kind) {
@@ -175,7 +194,7 @@ func (t *Table) sight(s game.State, place string) string {
 	if sight.Open == "" {
 		return " Nobody has been told what it's like. Use describe."
 	}
-	told := " What's there: " + sight.Open + overhead(s, place)
+	told := " What's there: " + sight.Open + sight.Changes() + wornThin(sight) + overhead(s, place)
 	if len(sight.Ways) > 0 {
 		told += " People can walk to: " + strings.Join(sight.Ways, "; ") + "."
 	} else {
@@ -199,6 +218,9 @@ func (t *Table) placed(to string, e game.Event) string {
 	who := "anybody there"
 	if len(e.Who) > 0 {
 		who = "only " + strings.Join(t.names(e.Who), ", ")
+	}
+	if e.Kind == game.Altered {
+		return fmt.Sprintf("[What's different now at %q, as %s knows] %s", e.Place, who, e.Text)
 	}
 	return fmt.Sprintf("[What %s knows of %q] %s", who, e.Place, e.Text)
 }

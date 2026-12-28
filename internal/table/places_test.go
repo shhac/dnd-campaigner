@@ -61,15 +61,17 @@ func TestSomebodyBlindIsntToldWhatAPlaceLooksLike(t *testing.T) {
 	for _, e := range []game.Event{
 		{Kind: game.Described, Place: game.OpeningPlace, Text: "A square with a well.", SeenBy: []string{game.GM}},
 		{Kind: game.Afflict, Actor: "ossara", Condition: &game.Condition{Name: game.Blinded}, SeenBy: []string{game.GM, "ossara"}},
+		{Kind: game.Altered, Actor: game.GM, Place: game.OpeningPlace, Text: "The well is dry.", SeenBy: withGM(four)},
+		{Kind: game.Described, Place: game.OpeningPlace, Text: "One of the steps is loose.", Who: []string{"ossara"}, SeenBy: []string{game.GM, "ossara"}},
 	} {
 		if _, err := table.Log.Record(e); err != nil {
 			t.Fatal(err)
 		}
 	}
-	if told := table.surroundings("ossara"); strings.Contains(told, "well") {
+	if told := table.surroundings("ossara"); strings.Contains(told, "well") || !strings.Contains(told, "loose") {
 		t.Errorf("Ossara was told %q", told)
 	}
-	if told := table.surroundings("lasinne"); !strings.Contains(told, "well") {
+	if told := table.surroundings("lasinne"); !strings.Contains(told, "with a well") || !strings.Contains(told, "well is dry") {
 		t.Errorf("Lasinne was told %q", told)
 	}
 }

@@ -79,7 +79,7 @@ func TestSomebodyLeftWaitingGoesBeforeThoseWherePlayIs(t *testing.T) {
 		"something is up in the air":  {maxAway, minStay, []string{"drakkenne", "ossara"}, nil, []game.Event{{Kind: game.Attempt, Actor: "drakkenne", Text: "Drakkenne jumps.", SeenBy: withGM([]string{"drakkenne", "lasinne"})}}, game.OpeningPlace},
 	} {
 		table := apart(t, c.said, c.more...)
-		table.view.turns = c.turns
+		table.view.turns, table.view.from = c.turns, len(table.Log.Events())
 		for _, id := range c.persons {
 			seating(id)(table)
 		}

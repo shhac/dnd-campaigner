@@ -47,7 +47,7 @@ func TestTheRecordIsPutRightBeforePlayPassesOn(t *testing.T) {
 		return []continuity.Lag{{About: continuity.Place, Where: game.OpeningPlace, Words: "The shutters swing open", Still: "the shutters are closed"}}
 	}
 	play(t, table)
-	if len(answers) != 2 || !strings.Contains(answers[0], "the shutters are closed") || !strings.Contains(answers[0], "Use describe") || !strings.Contains(answers[1], "Over to") {
+	if len(answers) != 2 || !strings.Contains(answers[0], "the shutters are closed") || !strings.Contains(answers[0], "Use alter") || !strings.Contains(answers[1], "Over to") {
 		t.Fatalf("the GM was told %q", answers)
 	}
 	if !strings.Contains(answers[0], "Drakkenne") || !strings.Contains(answers[0], "known_to") || strings.Contains(answers[0], "Ossara, ") {

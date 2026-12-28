@@ -14,12 +14,14 @@ import (
 // perceived, so it can be out of date: nobody is told that a companion has
 // slipped away unseen, until the GM next describes something.
 func (t *Table) company(id string) []string {
+	return t.companyThrough(id, func(game.Event, []string) {})
+}
+
+// companyThrough is that, and what it was after each thing they witnessed.
+func (t *Table) companyThrough(id string, after func(e game.Event, with []string)) []string {
 	s := game.Begin()
 	var with, unaware []string
-	for _, e := range t.Log.Events() {
-		if with = s.Follow(id, e, with); !e.Witnessed(id) {
-			continue
-		}
+	next := func(e game.Event) {
 		who := e.Actor
 		e = e.For(id)
 		e.Actor = s.Beheld(id, who) // by the end of it, when they may have said who they are
@@ -30,22 +32,28 @@ func (t *Table) company(id string) []string {
 		mine := slices.Contains(e.Who, id) && (e.Kind == game.Move || e.Kind == game.Arrival || e.Kind == game.Enter || e.Kind == game.Prologue)
 		if mine || e.Kind == game.Session || e.Kind == game.Narration {
 			with = s.BeheldAll(id, s.Beside(id))
-			continue
+			return
 		}
 		if e.Kind == game.Passing {
 			if with = except(with, e.Who); !e.Closed {
 				with = append(with, e.Who...)
 			}
-			continue
+			return
 		}
 		if e.Actor == "" || e.Actor == game.GM {
-			continue
+			return
 		}
 		here, _ := s.Where(id)
 		if at, ok := s.Where(who); ok && at == here {
 			with = append(except(with, []string{e.Actor}), e.Actor)
 		} else if e.Walked() {
 			with = except(with, []string{e.Actor})
+		}
+	}
+	for _, e := range t.Log.Events() {
+		if with = s.Follow(id, e, with); e.Witnessed(id) {
+			next(e)
+			after(e, with)
 		}
 	}
 	return t.noticed(id, except(with, s.BeheldAll(id, unaware)))

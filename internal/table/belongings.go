@@ -23,6 +23,7 @@ type (
 		To     string `json:"to"`
 		Offer  bool   `json:"offer"`
 		Hidden bool   `json:"hidden"`
+		Leaves string `json:"leaves"`
 	}
 	handArgs struct {
 		What  string   `json:"what"`
@@ -51,7 +52,7 @@ func (t *Table) giveTool(id string) seat.Tool {
 		seat.Object(
 			seat.Text("what", "One of your things, or money, such as \"3 "+t.Campaign.Money.First()+"\"."),
 			seat.Maybe(seat.Text("to", "Who gets it. Leave out to spend it, leave it somewhere or throw it away.")),
-			seat.Maybe(seat.Flag("offer", "true to hold it out for them to take or leave, and for anybody here if you leave out to. Otherwise it's in their hands.")), hiddenFlag()),
+			seat.Maybe(seat.Flag("offer", "true to hold it out for them to take or leave, and for anybody here if you leave out to. Otherwise it's in their hands.")), hiddenFlag(), leavingField()),
 		during(t, id, playing, func(now *turn, a giveArgs) (string, error) { return t.give(now, id, a) }))
 }
 
@@ -73,6 +74,9 @@ func (t *Table) give(now *turn, id string, a giveArgs) (string, error) {
 		return "", seat.Refuse("Nobody keeps count of your money but you. If you'd have that much on you and mean to part with it, do it again just as you did.")
 	}
 	if err := t.misses(id, a.What); err != nil {
+		return "", err
+	}
+	if err := t.leaving(a.Leaves); err != nil {
 		return "", err
 	}
 	x, err := t.handed(id, to, a.What, "send it again")
@@ -98,10 +102,11 @@ func (t *Table) give(now *turn, id string, a giveArgs) (string, error) {
 	}
 	who, how := x.How(t.calling(id), true)
 	answer, err := t.does(t.voiced(game.Event{Kind: game.Hand, Actor: id, Exchange: &x, SeenBy: seen}), hidden, price{}, who+" "+how+"."+t.leaves(x, id))
-	if err == nil {
-		now.did++
+	if err != nil {
+		return "", err
 	}
-	return answer, err
+	now.did++
+	return answer, t.remains(id, a.Leaves, hidden)
 }
 
 func (t *Table) changeHands(_ *turn, a handArgs) (string, error) {

@@ -153,6 +153,18 @@ func (t *Table) modestly(id, text string, witnesses []string) string {
 	return game.Renamed(text, append(strings.Fields(role.Name), role.Name), role.Called)
 }
 
+// modestlyAmid is the same for what they do in the middle of saying something.
+func (t *Table) modestlyAmid(id, text string, witnesses []string) string {
+	var line []string
+	for _, s := range game.Stretches(text) {
+		if s.Done {
+			s.Text = game.Amid(t.modestly(id, s.Text, witnesses))
+		}
+		line = append(line, s.Text)
+	}
+	return strings.Join(line, " ")
+}
+
 // lost is whether these words have the name of somebody outside the party in them,
 // and one of these people doesn't know whose it is.
 func (t *Table) lost(id, text string, witnesses []string) bool {

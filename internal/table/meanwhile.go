@@ -54,7 +54,7 @@ func overdue(e, h game.Event) bool {
 		if e.Crept() {
 			return false
 		}
-	case game.Described, game.Introduced, game.Promised, game.Setting, game.Aimed, game.Face, game.Fitted, game.Sorted, game.Pictured, game.Passing, game.Ate, game.Noted, game.Counted, game.Aside, game.Weather, game.Soaked:
+	case game.Described, game.Altered, game.Introduced, game.Promised, game.Setting, game.Aimed, game.Face, game.Fitted, game.Sorted, game.Pictured, game.Passing, game.Ate, game.Noted, game.Counted, game.Aside, game.Weather, game.Soaked:
 		return false // these only say how things stand, whenever they're shown
 	}
 	return slices.ContainsFunc(h.SeenBy, func(id string) bool { return id != game.GM && e.Witnessed(id) })
@@ -68,7 +68,7 @@ func (t *Table) later(e game.Event) bool {
 			continue
 		}
 		if len(t.able(t.state().At(t.view.place))) == 0 { // a scene begins wherever the GM first describes
-			t.view = view{place: t.whereabouts(id)}
+			t.cameTo(t.whereabouts(id))
 		}
 		if t.inView(id) {
 			return false

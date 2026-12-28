@@ -271,4 +271,5 @@ type Span struct {
 	Person  string `json:"p,omitempty"`
 	Is      string `json:"is,omitempty"` // a place, a skill, or a person not met yet
 	Written bool   `json:"w,omitempty"`
+	Done    bool   `json:"d,omitempty"` // something they do in the middle of saying the rest
 }

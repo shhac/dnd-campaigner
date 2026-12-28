@@ -238,9 +238,9 @@ export function words(l, from = 0, to = Infinity) {
     const t = s.t.slice(Math.max(0, from - i), Math.max(0, to - i))
     i += s.t.length
     if (!t) continue
-    if (l.sung && !s.p && !s.is) { out.push(...sway(t)); continue }
+    if (l.sung && !s.p && !s.is && !s.d) { out.push(...sway(t)); continue }
     const inner = named(s, t)
-    out.push(s.w ? el('em', { className: 'written' }, inner) : inner)
+    out.push(s.d ? el('em', { className: 'amid' }, inner) : s.w ? el('em', { className: 'written' }, inner) : inner)
   }
   return out
 }

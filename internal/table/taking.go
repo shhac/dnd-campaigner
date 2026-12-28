@@ -28,6 +28,7 @@ type takeArgs struct {
 	Offered string `json:"offered"`
 	Hidden  bool   `json:"hidden"`
 	Mood    string `json:"mood"`
+	Leaves  string `json:"leaves"`
 }
 
 func (t *Table) takeTool(id string) seat.Tool {
@@ -36,7 +37,7 @@ func (t *Table) takeTool(id string) seat.Tool {
 			seat.Brief("what", maxThing, "One thing, such as \"the brass key\"."),
 			seat.Maybe(seat.Text("from", "Who has it. Leave out if nobody does.")),
 			seat.Maybe(seat.Text("offered", "If they've plainly offered it to you, a few of the exact words they said, or that you were told, in which they did. Then it's yours. Leave out if they haven't.")),
-			seat.Text("how", "What you do to get it, as a full sentence that names you, third person, present tense. Never how it turns out."), hiddenFlag(), moodField()),
+			seat.Text("how", "What you do to get it, as a full sentence that names you, third person, present tense. Never how it turns out."), hiddenFlag(), moodField(), leavingField()),
 		during(t, id, playing, func(now *turn, a takeArgs) (string, error) { return t.takes(now, id, a) }))
 }
 
@@ -59,6 +60,9 @@ func (t *Table) takes(now *turn, id string, a takeArgs) (string, error) {
 	}
 	if now.did == maxDid {
 		return "", plenty
+	}
+	if err := t.leaving(a.Leaves); err != nil {
+		return "", err
 	}
 	var err error
 	if a.Hidden, err = t.sneaks(now, id, a.Hidden); err != nil {
@@ -179,6 +183,9 @@ func (t *Table) gets(now *turn, id string, a takeArgs, x game.Exchange) (string,
 		return "", err
 	}
 	now.did++
+	if err := t.remains(id, a.Leaves, a.Hidden); err != nil {
+		return "", err
+	}
 	return t.record(t.voiced(game.Event{Kind: game.Hand, Actor: id, Exchange: &x, SeenBy: seen}), answer+t.leaves(x, id))
 }
 

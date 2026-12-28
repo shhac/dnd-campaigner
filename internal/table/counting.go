@@ -149,6 +149,9 @@ func (t *Table) seenBy(scene []game.Event, group []string) []remember.Line {
 		if !happens(e) || strings.TrimSpace(e.Text) == "" || !everyoneSaw(e, group) {
 			continue
 		}
+		if slices.ContainsFunc(group, func(id string) bool { return slices.Contains(e.Unseen, id) }) {
+			e.Text = game.Blindly(e.Text)
+		}
 		line := remember.Line{Text: e.Text}
 		if e.Actor != game.GM {
 			line.Text = t.name(e.Actor) + ": " + e.Text

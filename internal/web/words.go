@@ -168,7 +168,7 @@ func (v *view) deed(e game.Event, line *Line) {
 	line.Mood = e.Mood
 	switch e.Kind {
 	case game.Speech:
-		line.Text = v.spans(game.Unquoted(e.Text))
+		line.Text = v.saying(game.Unquoted(e.Text))
 		line.Quiet, line.Sung, line.Loud = len(e.To) > 0, e.Sung, e.Loud
 	case game.Roll:
 		line.Roll = &Roll{What: e.RolledFor(), Dice: e.Roll.Dice, Kept: e.Roll.Kept, Modifier: e.Roll.Modifier, Total: e.Roll.Total, Sides: e.Roll.Sides(), Need: e.Need, Untold: e.Untold, Came: e.Outcome, Made: e.Made(), Attack: e.Attack, Helped: e.Helped, Asked: v.asked(e)}

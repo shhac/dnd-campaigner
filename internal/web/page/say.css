@@ -56,6 +56,8 @@
 .place,.skill{color:color-mix(in oklab,var(--is) 62%,currentColor);text-decoration:underline dotted 1px color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:.22em}
 .place{--is:#1fa27a}
 .skill{--is:#8f5bea}
+/* Something they do in the middle of what they say. */
+.amid{font:italic 500 .8em/1.2 var(--read);letter-spacing:0;opacity:.75}
 .written{font-style:normal;letter-spacing:.03em;border-bottom:2px solid currentColor}
 #skip{display:flex;align-items:center;gap:6px;border:0;background:var(--paper);color:var(--ink);font:inherit;padding:7px 11px 8px;cursor:pointer}
 #stage.past #place{filter:sepia(.55) saturate(.7) brightness(.8)}

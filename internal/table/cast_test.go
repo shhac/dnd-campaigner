@@ -159,15 +159,26 @@ func TestWordsBelongToWhoeverSpeaks(t *testing.T) {
 		}
 	}
 	for text, want := range map[string]string{
-		"*Under the noise of the rain* I know.": "I know.",
+		"*Under the noise of the rain* I know.": "[Under the noise of the rain] I know.",
+		"My brother... *He stops.* No.":         "My brother... [He stops.] No.",
+		"My brother, [looks at the door] well.": "My brother, [looks at the door] well.",
 		"I *said* no.":                          "I *said* no.",
 		"That is *not my* problem.":             "That is *not my* problem.",
-		"*sighs* Fine. *He nods.* Go on.":       "Fine. Go on.",
-		"Fine. *Shrugs once more.*":             "Fine.",
+		"*sighs* Fine. *He nods.* Go on.":       "[sighs] Fine. [He nods.] Go on.",
+		"Fine. *Shrugs once more.*":             "Fine. [Shrugs once more.]",
 		"*Never* do that. *Now*, please.":       "*Never* do that. *Now*, please.",
 		"*looks away from her*":                 "",
 	} {
-		if words, told := spokenOnly(text); words != want || (told == "") != (words == text) {
+		if words, told := spokenOnly(text); words != want || told != "" {
+			t.Errorf("%q was said as %q, and they were told %q", text, words, told)
+		}
+	}
+	long := "goes to the window, and stands looking down into the lane until the cart has gone by and it's quiet again"
+	for text, want := range map[string]string{
+		"No. *" + long + "* No.":                                   "No. No.",
+		"One. *He nods.* Two. *He sits.* Three. *He gets up.* So.": "One. [He nods.] Two. [He sits.] Three. So.",
+	} {
+		if words, told := spokenOnly(text); words != want || !strings.Contains(told, "Do the rest by itself") {
 			t.Errorf("%q was said as %q, and they were told %q", text, words, told)
 		}
 	}

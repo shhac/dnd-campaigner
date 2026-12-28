@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"maps"
 	"slices"
+	"strings"
 )
 
 // This file has what places are like, and how the picture of each is chosen.
@@ -23,6 +24,8 @@ type Sight struct {
 	Open  string
 	Sort  string
 	Known map[string]string
+	// Since is what has changed since Open was said, oldest first.
+	Since []string
 	// Over is Sky or Roof once that has been said, and Air what's in the air there
 	// besides the weather.
 	Over, Air string
@@ -44,7 +47,7 @@ func (s *State) describe(e Event) {
 	sight := s.Sights[e.Place]
 	if len(e.Who) == 0 {
 		sight.Open, sight.Sort, sight.Ways, sight.Earshot = e.Text, cmp.Or(e.Sort, sight.Sort), e.Ways, e.Earshot
-		sight.Over, sight.Air = cmp.Or(e.Over, sight.Over), e.Air
+		sight.Over, sight.Air, sight.Since = cmp.Or(e.Over, sight.Over), e.Air, nil
 	}
 	known := maps.Clone(sight.Known)
 	for _, id := range e.Who {
@@ -58,6 +61,48 @@ func (s *State) describe(e Event) {
 	if len(e.Who) == 0 {
 		s.join(e.Place, e.Ways, e.Earshot)
 	}
+}
+
+// alter has one thing about a place be different, for anybody there or for those who
+// know of it.
+func (s *State) alter(e Event) {
+	sight := s.Sights[e.Place]
+	if len(e.Who) > 0 {
+		known := maps.Clone(sight.Known)
+		if known == nil {
+			known = map[string]string{}
+		}
+		for _, id := range e.Who {
+			known[id] = strings.TrimSpace(known[id] + " " + e.Text)
+		}
+		sight.Known = known
+		s.Sights[e.Place] = sight
+		return
+	}
+	sight.Since = append(slices.Clone(sight.Since), e.Text)
+	if len(e.Ways)+len(e.Shut) == 0 {
+		s.Sights[e.Place] = sight
+		return
+	}
+	sight.Ways = slices.DeleteFunc(union(sight.Ways, e.Ways), func(way string) bool { return slices.Contains(e.Shut, way) })
+	s.Sights[e.Place] = sight
+	s.join(e.Place, sight.Ways, sight.Earshot)
+}
+
+// Changes is what's different at a place from how it was described, if anything is.
+func (s Sight) Changes() string {
+	if len(s.Since) == 0 {
+		return ""
+	}
+	return " Anybody can see what's different since, the latest last: " + strings.Join(s.Since, " ")
+}
+
+// Now is what a place is like as things stand, to be read or drawn.
+func (s Sight) Now() string {
+	if len(s.Since) == 0 {
+		return s.Open
+	}
+	return s.Open + " Now: " + strings.Join(s.Since, " ")
 }
 
 // join has the places near one agree with what was last said of it, so that a
