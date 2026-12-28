@@ -59,7 +59,7 @@ func TestSomebodyWhoGoesToAnotherIsHeardThereAndNotWhereTheyWere(t *testing.T) {
 		answers = append(answers, use("go", m{"place": game.OpeningPlace, "how": "Drakkenne runs back."}))
 		use("say", m{"text": "There you are."})
 	}})
-	for i, want := range []string{"From here you can walk to: the yard; the lane.", "Mud and a pump. Here with you: Ossara.", "There's somebody here, so stop"} {
+	for i, want := range []string{"From here you can walk to: the yard; the lane.", "Mud and a pump. Here with you: Ossara.", "There's somebody here, who'll see you hurry past"} {
 		if !strings.Contains(answers[i], want) {
 			t.Errorf("answer %d should say %q: %q", i, want, answers[i])
 		}

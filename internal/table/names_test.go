@@ -69,10 +69,7 @@ func TestANameIsKnownOnlyToThoseToldIt(t *testing.T) {
 			if refused := use("say", m{"text": "I'm " + name + ".", "to": []string{"Verdakho"}}); !strings.Contains(refused, "known_as") {
 				t.Errorf("somebody said their name without deciding whether they were telling it: %s", refused)
 			}
-			if refused := use("say", m{"text": "I'm " + name + ".", "known_as": name + " Vael"}); !strings.Contains(refused, "no fuller") {
-				t.Errorf("a name was given that nobody said: %s", refused)
-			}
-			use("say", m{"text": "I'm " + name + ".", "to": []string{"Verdakho"}, "known_as": name})
+			use("say", m{"text": "I'm " + name + ".", "to": []string{"Verdakho"}, "known_as": name + " Vael"}) // the rest of it goes unsaid, and unlearnt
 		case who == name:
 			use("act", m{"text": name + " shrugs."})
 			use("act", m{"text": "The innkeeper pours for them both."})

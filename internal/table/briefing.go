@@ -13,7 +13,7 @@ const (
 
 	playerBriefing = "It's your turn. What do you do?"
 	playerReminder = "Nobody heard that: only your tools reach the table. Use say, act or try, or pass."
-	castBriefing   = "It's your moment. The people around you know you as %q, unless you've told them a name. What do you do?"
+	castBriefing   = "It's your moment. %s What do you do?"
 	castReminder   = "Nobody heard that: only your tools reach anyone. Use say or act, or pass."
 	gmReminder     = "The table is waiting. Text outside your tools reaches nobody. Settle anything still open, then hand_over to someone."
 	endingReminder = "The table is waiting. Text outside your tools reaches nobody. Play this part with narrate."
@@ -138,9 +138,28 @@ func (t *Table) outstanding() []string {
 	return lines
 }
 
+// addressing is what those around somebody outside the party call them, and whom they've
+// told their name.
+func (t *Table) addressing(id string) string {
+	called, told := game.Names(t.Log.Events(), id)
+	behind := t.state().Behind
+	var others, knowing []string
+	for _, other := range t.company(id) {
+		if told[behind(other)] == "" {
+			others = append(others, other)
+			continue
+		}
+		knowing = append(knowing, fmt.Sprintf("%s knows you as %s.", capital(t.calling(id)(other)), told[behind(other)]))
+	}
+	if len(others) > 0 || len(knowing) == 0 {
+		knowing = append([]string{fmt.Sprintf("People who haven't been told your name know you as %q.", called)}, knowing...)
+	}
+	return strings.Join(knowing, " ")
+}
+
 func (t *Table) asks(id string) (ask, reminder string) {
 	if game.Outside(id) {
-		return t.reminders(id) + fmt.Sprintf(castBriefing, t.called(id)), castReminder
+		return t.reminders(id) + fmt.Sprintf(castBriefing, t.addressing(id)), castReminder
 	}
 	return t.reminders(id) + t.winding(id) + playerBriefing, playerReminder
 }

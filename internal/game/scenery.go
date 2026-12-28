@@ -3,6 +3,7 @@ package game
 import (
 	"cmp"
 	"maps"
+	"regexp"
 	"slices"
 	"strings"
 )
@@ -79,7 +80,7 @@ func (s *State) alter(e Event) {
 		s.Sights[e.Place] = sight
 		return
 	}
-	sight.Since = append(slices.Clone(sight.Since), e.Text)
+	sight.Since = append(slices.DeleteFunc(slices.Clone(sight.Since), func(said string) bool { return sameThing(said, e.Text) }), e.Text)
 	if len(e.Ways)+len(e.Shut) == 0 {
 		s.Sights[e.Place] = sight
 		return
@@ -87,6 +88,20 @@ func (s *State) alter(e Event) {
 	sight.Ways = slices.DeleteFunc(union(sight.Ways, e.Ways), func(way string) bool { return slices.Contains(e.Shut, way) })
 	s.Sights[e.Place] = sight
 	s.join(e.Place, sight.Ways, sight.Earshot)
+}
+
+// being is where what's said of a thing starts.
+var being = regexp.MustCompile(`(?i) (is|are|has|have|stands?|sits?|lies|lie|hangs?)\b`)
+
+// sameThing is whether two changes are to the same thing, so that the later is how it is
+// now: a hatch that was open and has been shut isn't both.
+func sameThing(one, other string) bool {
+	a, b := being.FindStringIndex(one), being.FindStringIndex(other)
+	if a == nil || b == nil {
+		return false
+	}
+	of, to := Words(one[:a[0]]), Words(other[:b[0]])
+	return Within(of, to) || Within(to, of)
 }
 
 // Changes is what's different at a place from how it was described, if anything is.

@@ -48,8 +48,8 @@ func (t *Table) walk(now *turn, id string, a goArgs) (string, error) {
 	if spoken.MatchString(a.How) {
 		return "", seat.Refuse("Use say for the words, before you go or once you're there.")
 	}
-	if now.met {
-		return "", seat.Refuse("There's somebody here, so stop and do what you came to do. You can go on when your turn comes again.")
+	if now.met && now.once("hurrying past") {
+		return "", seat.Refuse("There's somebody here, who'll see you hurry past without a word. If you mean to, do this again just as it was. Otherwise do what you came to do.")
 	}
 	if now.legs >= maxLegs {
 		return "", seat.Refuse("That's far enough for one turn.")
@@ -85,7 +85,21 @@ func (t *Table) walk(now *turn, id string, a goArgs) (string, error) {
 			return "", err
 		}
 	}
-	return t.walkOn(now, id, a, route)
+	answer, err := t.walkOn(now, id, a, route)
+	if err != nil || len(asked) == 0 {
+		return answer, err
+	}
+	return answer + t.undecided(id, asked), nil
+}
+
+// undecided tells somebody that those they asked along are still where they were. They'd
+// otherwise take it that whoever they asked had come, and lock the door behind them.
+func (t *Table) undecided(id string, asked []string) string {
+	var who []string
+	for _, other := range asked {
+		who = append(who, t.calling(id)(other))
+	}
+	return fmt.Sprintf(" You asked %s to come. Each decides on their own turn, so they aren't with you yet: don't say that they are. If you're carrying or dragging somebody, the Game Master says whether they've come with you, so end your turn.", strings.Join(who, " and "))
 }
 
 func freeing(id string) string {
@@ -315,7 +329,7 @@ func spokenTo(text, name string) bool {
 func (t *Table) missing(id string, a sayArgs) string {
 	with := t.company(id)
 	for _, other := range t.acquaintance(id) {
-		if slices.Contains(with, other) || (a.Loud && slices.Contains(t.state().BeheldAll(id, t.carries(id)), other)) {
+		if slices.Contains(with, other) {
 			continue
 		}
 		name := t.namesTo(id, []string{other})[0]
@@ -327,9 +341,10 @@ func (t *Table) missing(id string, a sayArgs) string {
 }
 
 // tellAbsent warns somebody, once in a turn, that whoever they're talking to
-// isn't there.
+// isn't there. Anybody can shout for somebody, and being told that it won't reach them
+// would say where they aren't.
 func (t *Table) tellAbsent(now *turn, id string, a sayArgs) error {
-	if a.Toward != "" {
+	if a.Toward != "" || a.Loud {
 		return nil
 	}
 	name := t.missing(id, a)

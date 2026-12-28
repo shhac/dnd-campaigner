@@ -279,3 +279,38 @@ func TestAWishIsAnsweredBeforePlayGoesOn(t *testing.T) {
 		}
 	}
 }
+
+// Somebody took it that whoever they'd asked had come, and had the doors locked on them.
+func TestWhoeverWasAskedAlongIsntTakenToHaveCome(t *testing.T) {
+	table := lane(t)
+	near := off("the lane")
+	near.Along = []string{"Lasinne"}
+	if told := sets(table, "drakkenne", near); !strings.Contains(told, "You asked Lasinne to come") || !strings.Contains(told, "aren't with you yet") {
+		t.Errorf("she was told %q", told)
+	}
+	if told := sets(table, "drakkenne", off(game.OpeningPlace)); strings.Contains(told, "You asked") {
+		t.Errorf("having asked nobody, she was told %q", told)
+	}
+}
+
+func TestSomebodyInAHurryCanGoStraightPast(t *testing.T) {
+	table := lane(t, placedAt("lasinne", "the lane"))
+	now := &turn{who: "drakkenne"}
+	for i, want := range []string{"the lane", "the lane", "the mill"} {
+		_, err := table.walk(now, "drakkenne", off("the mill"))
+		if at := table.whereabouts("drakkenne"); at != want || (err != nil) != (i == 1) {
+			t.Errorf("after %d: she's at %q, and was told %v", i+1, at, err)
+		}
+	}
+}
+
+// Being told that a shout won't reach somebody would say where they aren't.
+func TestAnybodyCanShoutForSomebody(t *testing.T) {
+	table := lane(t, game.Event{Kind: game.Speech, Actor: "verdakho", Text: "This way!", SeenBy: withGM(four)})
+	if _, err := table.say(&turn{who: "drakkenne"}, "drakkenne", sayArgs{Text: "Verdakho! Where are you?", Loud: true}); err != nil {
+		t.Errorf("she was told %v", err)
+	}
+	if _, err := table.say(&turn{who: "drakkenne"}, "drakkenne", sayArgs{Text: "Verdakho, where are you?"}); err == nil {
+		t.Error("she wasn't told that he isn't there")
+	}
+}

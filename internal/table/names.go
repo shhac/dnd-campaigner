@@ -119,7 +119,9 @@ func (t *Table) given(id, text, knownAs string) (string, error) {
 	if !ok {
 		return "", nil
 	}
-	knownAs = strings.TrimSpace(knownAs)
+	knownAs = strings.Join(slices.DeleteFunc(strings.Fields(knownAs), func(part string) bool {
+		return !strings.EqualFold(knownAs, role.Called) && !campaign.Named(text, part) // nobody learns more of it than they've been told
+	}), " ")
 	switch {
 	case strings.EqualFold(knownAs, role.Called):
 		return "", nil
@@ -127,8 +129,6 @@ func (t *Table) given(id, text, knownAs string) (string, error) {
 		return "", seat.Refuse("That has your own name in it. If it tells them who you are, say it again with known_as as the name they'd now use. If they still wouldn't know, put %q there.", role.Called)
 	case knownAs == "":
 		return "", nil
-	case slices.ContainsFunc(strings.Fields(knownAs), func(part string) bool { return !campaign.Named(text, part) }):
-		return "", seat.Refuse("known_as is only for a name that is in these words, no fuller than you say it.")
 	case t.Campaign.Answers(knownAs):
 		return "", seat.Refuse("Someone here already goes by %s.", knownAs)
 	}
