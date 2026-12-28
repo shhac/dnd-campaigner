@@ -125,7 +125,7 @@ func moodField() seat.Field {
 
 func (t *Table) sayTool(id string) seat.Tool {
 	fields := []seat.Field{
-		seat.Text("text", "Only the words spoken, without quotation marks. Most lines need nothing else. Now and then, where a pause or some small thing that others would see says what the words don't, you can put it among them between asterisks: My father. *He looks at the clock.* Never mind. Use act for anything that matters by itself."),
+		seat.Text("text", "Only the words spoken, without quotation marks. Most lines need nothing else. Now and then, where a pause or some small thing that others would see says what the words don't, you can put it among them between asterisks: My father. *He looks at the clock.* Never mind. At most two in a line, of a few words each, and not in one line after another, even if it's a habit of yours. Use act for anything that matters by itself."),
 		seat.Maybe(seat.List("to", "Names, to say it quietly so that only they hear. Leave out to speak normally.")), moodField(),
 		seat.Maybe(seat.Brief("talking_to", maxToward, "Only when these words are for yourself, or for an animal or thing that can't answer: which it is, in a few plain words, such as \"herself\" or \"the old mule\". Use say again for words to anyone or anything else.")),
 		seat.Maybe(seat.Flag("sung", "true if you sing these words.")),

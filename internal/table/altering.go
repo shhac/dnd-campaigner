@@ -55,8 +55,8 @@ func (t *Table) alter(now *turn, a alterArgs) (string, error) {
 	if s.Sights[place].Open == "" {
 		return "", seat.Refuse("Nobody has been told what it's like at %q, so use describe.", place)
 	}
-	if len(a.Known) == 0 && t.peopled(a.Now) && now.once("peopling "+place) {
-		return "", inPlace
+	if who := t.namesIn(a.Now); len(a.Known) == 0 && who != "" && now.once("peopling "+place) {
+		return "", inPlace(who)
 	}
 	e := game.Event{Kind: game.Altered, Actor: game.GM, Place: place, Text: asItIs(a.Now), Ways: t.nearby(place, a.Opens), Shut: t.nearby(place, a.Shuts), SeenBy: withGM(perceiving(s, s.Company(place), "", game.Blinded))}
 	if len(a.Known) == 0 {
@@ -81,7 +81,7 @@ func contradicts(sight game.Sight, e game.Event) string {
 	if e.Stale != "" || said == "" {
 		return ""
 	}
-	return fmt.Sprintf(" It's still described like this: “%s” If that isn't so any more, do this again, with some of its words in instead_of. If that's all there is to its description, use describe.", said)
+	return fmt.Sprintf(" It's still described like this: “%s” If that isn't so any more, use alter to say how it is, with some of those words in instead_of. If that's all there is to its description, use describe.", said)
 }
 
 func leavingField() seat.Field {
@@ -97,7 +97,7 @@ func (t *Table) leaving(now string) error {
 	if tooLong(now, maxChange) {
 		return seat.Refuse("Say in leaves how it is now in a few words.")
 	}
-	if t.peopled(now) {
+	if t.namesIn(now) != "" {
 		return seat.Refuse("Name nobody in leaves, because it's told to people who weren't there. Say only what they'd find.")
 	}
 	return nil
@@ -105,12 +105,24 @@ func (t *Table) leaving(now string) error {
 
 // inPlace is for a GM who has put people in what a place is like. They'd still be there,
 // to whoever's told of it, when they've long gone.
-var inPlace = seat.Refuse("Leave people out of what a place is like: they come and go, everyone's told who's with them, and whoever comes later may not know the name. Say only what stays there, or do it again just as you did if that's what somebody's name is there for, such as their shop.")
+func inPlace(who string) error {
+	return seat.Refuse("That names %s. Leave people out of what a place is like: they come and go, everyone's told who's with them, and whoever comes later may not know the name. Say only what stays there, or do it again just as you did if that's what the name is there for, such as their shop.", who)
+}
 
-// peopled is whether this names anybody in play.
-func (t *Table) peopled(text string) bool {
-	return slices.ContainsFunc(t.Campaign.Party, func(c campaign.Character) bool { return c.Mentioned(text) }) ||
-		slices.ContainsFunc(slices.Collect(maps.Values(t.state().Cast)), func(r game.Role) bool { return campaign.Named(text, r.Name) })
+// namesIn is somebody in play whom this names, if it does.
+func (t *Table) namesIn(text string) string {
+	for _, c := range t.Campaign.Party {
+		if c.Mentioned(text) {
+			return c.Name
+		}
+	}
+	cast := t.state().Cast
+	for _, id := range slices.Sorted(maps.Keys(cast)) {
+		if campaign.Named(text, cast[id].Name) {
+			return cast[id].Name
+		}
+	}
+	return ""
 }
 
 // asItIs is that as a sentence of its own, since it's told beside others.
@@ -127,8 +139,14 @@ func (t *Table) remains(id, now string, hidden bool) error {
 	if hidden && t.watched(id) {
 		e.Who, e.SeenBy = []string{id}, []string{game.GM, id}
 	}
-	_, err := t.write(e)
-	return err
+	still := contradicts(t.state().Sights[place], e)
+	if _, err := t.write(e); err != nil {
+		return err
+	}
+	if still != "" && len(e.Who) == 0 {
+		t.lagging = append(t.lagging, lag{place, fmt.Sprintf("- %s left %q like this: “%s”%s", t.name(id), place, e.Text, still), len(t.Log.Events())})
+	}
+	return nil
 }
 
 // takesTheirPlace tells the GM which changes a new description has taken the place of,

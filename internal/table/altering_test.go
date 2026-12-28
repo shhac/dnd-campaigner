@@ -193,3 +193,26 @@ func TestAPlaceCanBeDescribedBeforeAnybodyWalksIn(t *testing.T) {
 		t.Error("a place nobody knows the way to was given away")
 	}
 }
+
+func TestAnEarlierChangeCanBeOutOfDateToo(t *testing.T) {
+	table := shop(t)
+	gm := &turn{who: game.GM}
+	if _, err := table.alter(gm, alterArgs{Place: game.OpeningPlace, Now: "straw lies round a hatch that's standing open"}); err != nil {
+		t.Fatal(err)
+	}
+	acting(t, table, "ossara", actArgs{Text: "Ossara kicks the hatch shut.", Leaves: "the hatch is shut"})
+	late := strings.Join(table.lagged(), "")
+	if !strings.Contains(late, "Ossara left") || !strings.Contains(late, "“Straw lies round a hatch that's standing open.”") {
+		t.Fatalf("the GM was told %q", late)
+	}
+	if _, err := table.alter(gm, alterArgs{Place: game.OpeningPlace, Now: "the floor has been swept", Stale: "straw lies round a hatch"}); err != nil {
+		t.Fatal(err)
+	}
+	if since := table.state().Sights[game.OpeningPlace].Since; !slices.Equal(since, []string{"The hatch is shut.", "The floor has been swept."}) {
+		t.Errorf("what has changed is %q", since)
+	}
+	acting(t, table, "ossara", actArgs{Text: "Ossara opens the hatch.", Leaves: "the hatch is open"})
+	if late := table.lagged(); len(late) != 0 {
+		t.Errorf("the GM was told %q of a change that goes by itself", late)
+	}
+}

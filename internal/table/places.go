@@ -60,8 +60,8 @@ func (t *Table) describe(now *turn, a describeArgs) (string, error) {
 	}
 	e := game.Event{Kind: game.Described, Actor: game.GM, Place: place, Text: strings.TrimSpace(a.What)}
 	if len(a.Known) == 0 {
-		if t.peopled(a.What) && now.once("peopling "+place) {
-			return "", inPlace
+		if who := t.namesIn(a.What); who != "" && now.once("peopling "+place) {
+			return "", inPlace(who)
 		}
 		e.Sort = strings.TrimSpace(a.Sort)
 		if err := t.sorted(s, place, e.Sort); err != nil {

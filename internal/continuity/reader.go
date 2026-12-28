@@ -28,13 +28,13 @@ const task = `You keep the record straight for a story that is told aloud. The p
 
 These are the only things to look for:
 - place: the description says something is one way, and it's now another. It says the shutters are closed, and somebody has thrown them open.
-- people: somebody has plainly gone and is still on record as there, or a particular person is plainly there and is nowhere on record. Somebody whom a place's description mentions is on record as being there.
+- people: somebody has plainly gone and is still on record as there, or a particular person is plainly there and is nowhere on record. Somebody whom a place's description mentions is on record as being there. It's also wrong if people have plainly walked on: they're on record at one place, and the story has since brought them to another, such as from a street to the gates at the far end of it, so that what they were near is behind them. Say so once for all of them.
 - ways: a way that people can now plainly walk through isn't listed, or one that is listed has been shut to them.
 - time: the story gives an hour, as when a clock strikes, that is more than a few minutes from the one on record.
 
 Most of the time nothing is wrong, and then you hand in an empty list. These are never wrong:
 - anything the record simply doesn't mention, unless it's a person or a way as above
-- where in the place somebody stands, what they hold or wear, how things feel or sound
+- where in the place somebody stands, or that they've crossed it, what they hold or wear, how things feel or sound
 - small things that somebody has moved, taken or used, unless it changes what people there could do next
 - what somebody only says, plans, tries, remembers or is about to do
 - a crowd, or people seen or heard from somewhere else

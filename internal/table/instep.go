@@ -22,7 +22,7 @@ const maxStory = 60
 // putRight is how the GM can bring each part of the record up to date.
 var putRight = map[string]string{
 	continuity.Place:  "Use alter, with how it is now.",
-	continuity.People: "Use enter, exit or move.",
+	continuity.People: "Use enter, exit or move. If they've all walked on, move them, and describe where they are now.",
 	continuity.Ways:   "Use alter, with opens or shuts.",
 	continuity.Time:   "Use pass_time, or put the hour right in what you tell them.",
 }

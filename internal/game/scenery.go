@@ -82,6 +82,7 @@ func (s *State) alter(e Event) {
 	}
 	if e.Stale != "" {
 		sight.Open = strings.Join(strings.Fields(strings.Replace(sight.Open, e.Stale, "", 1)), " ")
+		sight.Since = slices.DeleteFunc(slices.Clone(sight.Since), func(said string) bool { return said == e.Stale })
 	}
 	sight.Since = append(slices.DeleteFunc(slices.Clone(sight.Since), func(said string) bool { return sameThing(said, e.Text) }), e.Text)
 	if len(e.Ways)+len(e.Shut) == 0 {
@@ -105,14 +106,19 @@ func sentences(text string) []string {
 	return append(all, strings.TrimSpace(text[from:]))
 }
 
-// Says finds the sentence of what a place was described as that has these words in it.
-// There's none if it's all that was said, because something has to be.
+// Says finds the sentence with these words in it, of what a place was described as or
+// of what has changed there since. There's none if it's the whole description, because
+// something has to be said.
 func (s Sight) Says(words string) string {
 	said := sentences(s.Open)
+	if len(said) < 2 {
+		said = nil
+	}
 	words = strings.Trim(strings.Join(strings.Fields(words), " "), " .")
-	if len(said) < 2 || words == "" {
+	if words == "" {
 		return ""
 	}
+	said = append(said, s.Since...)
 	i := slices.IndexFunc(said, func(one string) bool { return strings.Contains(strings.ToLower(one), strings.ToLower(words)) })
 	if i < 0 {
 		return ""
@@ -120,16 +126,17 @@ func (s Sight) Says(words string) string {
 	return said[i]
 }
 
-// StillSays is any sentence of its description that's about the same thing as this
-// change, and so may not be true any more.
+// StillSays is anything still said of a place that's about the same thing as this
+// change, and so may not be true any more. An earlier change that starts by saying how
+// that thing is goes by itself.
 func (s Sight) StillSays(change string) string {
 	at := being.FindStringIndex(change)
 	if at == nil {
 		return ""
 	}
 	thing := Words(change[:at[0]])
-	for _, one := range sentences(s.Open) {
-		if len(thing) > 0 && Within(thing, Words(one)) {
+	for _, one := range slices.Concat(sentences(s.Open), s.Since) {
+		if len(thing) > 0 && Within(thing, Words(one)) && !(slices.Contains(s.Since, one) && sameThing(one, change)) {
 			return one
 		}
 	}
